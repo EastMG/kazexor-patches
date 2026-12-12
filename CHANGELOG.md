@@ -1,3 +1,9 @@
+## [1.128.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.127.0...v1.128.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add Stealth Unread Digest (0 Seen), Anti-Scam CCCD Watermark presets/colors & 2 verified client limit unlocks (96 flags total) ([25eb081](https://github.com/k4z3x0r/kazexor-patches/commit/25eb081f89c158e95f4f15212c424af6cfaac9bb))
+
 ## [1.127.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.1...v1.127.0) (2026-12-12)
 
 ### ✨ New Features
