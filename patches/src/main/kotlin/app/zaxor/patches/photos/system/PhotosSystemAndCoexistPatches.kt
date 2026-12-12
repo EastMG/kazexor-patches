@@ -237,6 +237,12 @@ val photosDeviceProfileSpoofPatch = patch(
             "debug.photos.hdrify_for_sdr_images",
             "debug.photos.hdrify_for_exported_motion_photo_frames",
             "debug.photos.enable_pano_detailed_viewer",
+            "debug.photos.enable_background_blur",
+            "debug.photos.enable_magic_enhance_pregeneration",
+            "debug.photos.enchilada_magic_enhance_lite_recipes_enabled",
+            "debug.photos.enchilada_magic_enhance_lite_crop_and_rotate_enabled",
+            "debug.photos.hdrify_on_save",
+            "debug.photos.enable_eoy_raw_stream_download",
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
         }
