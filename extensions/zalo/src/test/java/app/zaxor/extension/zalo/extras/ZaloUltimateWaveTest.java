@@ -196,11 +196,28 @@ public class ZaloUltimateWaveTest {
     }
 
     @Test
-    public void callVideoRecordingSupports1080pFullHdLevel() {
-        assertEquals(3, RecordingCodecs.MAX_VIDEO_LEVEL);
+    public void callVideoRecordingSupports1080p2k4k60fpsAndAutoMax() {
+        assertEquals(7, RecordingCodecs.MAX_VIDEO_LEVEL);
+        assertEquals(7, RecordingCodecs.LEVEL_AUTO_MAX);
         assertEquals(8_000_000, RecordingCodecs.videoBitRate(3, RecordingCodecs.AVC));
-        assertEquals(5_000_000, RecordingCodecs.videoBitRate(3, RecordingCodecs.HEVC));
-        assertEquals("8", RecordingCodecs.mbps(RecordingCodecs.videoBitRate(3, RecordingCodecs.AVC)));
-        assertEquals("5", RecordingCodecs.mbps(RecordingCodecs.videoBitRate(3, RecordingCodecs.HEVC)));
+        assertEquals(12_000_000, RecordingCodecs.videoBitRate(4, RecordingCodecs.AVC));
+        assertEquals(18_000_000, RecordingCodecs.videoBitRate(5, RecordingCodecs.AVC));
+        assertEquals(28_000_000, RecordingCodecs.videoBitRate(6, RecordingCodecs.AVC));
+        assertEquals(18_000_000, RecordingCodecs.videoBitRate(6, RecordingCodecs.HEVC));
+
+        long gb = 1024L * 1024L * 1024L;
+        assertEquals(6, RecordingCodecs.pickAutoMaxLevel(12L * gb, 6)); // Flagship -> 4K60
+        assertEquals(5, RecordingCodecs.pickAutoMaxLevel(8L * gb, 6));  // 8GB -> 2K60
+        assertEquals(4, RecordingCodecs.pickAutoMaxLevel(6L * gb, 6));  // 6GB -> 1080p60
+        assertEquals(3, RecordingCodecs.pickAutoMaxLevel(4L * gb, 6));  // 4GB -> 1080p30
+        assertEquals(1, RecordingCodecs.pickAutoMaxLevel(2L * gb, 6));  // 2GB weak phone -> 720p20
+        assertEquals(2, RecordingCodecs.pickAutoMaxLevel(12L * gb, 2)); // Capped by encoder
+
+        int[][] chain = RecordingCodecs.fallbackChainForLevel(6);
+        assertEquals(2160, chain[0][0]);
+        assertEquals(60, chain[0][2]);
+        assertEquals(2160, chain[1][0]);
+        assertEquals(30, chain[1][2]); // Steps down 4K60 -> 4K30 before 2K60
+        assertEquals(480, chain[chain.length - 1][0]);
     }
 }
