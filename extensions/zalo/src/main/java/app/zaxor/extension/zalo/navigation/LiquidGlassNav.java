@@ -1633,13 +1633,17 @@ public final class LiquidGlassNav {
         private static final String TIMELINE_TAB_HEADER_CLASS =
             "com.zing.zalo.social.presentation.timeline.components.filter_timeline.TimelineTabsHeaderContainerLayout";
         private static final String TAG_INBOX_FILTER_BAR = "zaxor-inbox-filter-bar";
+        private static final String TAG_TIMELINE_GLASS = "zaxor_timeline_glass";
 
         private final Map<View, int[]> paddedViews = new WeakHashMap<>();
         private final Map<View, int[]> topPaddedViews = new WeakHashMap<>();
         private final Map<View, int[]> shiftedTopViews = new WeakHashMap<>();
         private final Map<View, int[]> liftedViews = new WeakHashMap<>();
+        private final Map<View, Boolean> scrollSheenHooked = new WeakHashMap<>();
+        private final Map<View, LiquidGlassView> timelineGlassPills = new WeakHashMap<>();
         private final int[] location = new int[2];
         private final Runnable walk = this::walkPages;
+        private long lastSheenNudgeMs;
 
         Screen(ViewGroup frame, View tab, View pager) {
             this.frame = frame;
@@ -1952,6 +1956,9 @@ public final class LiquidGlassNav {
                     && view.findViewWithTag(TAG_INBOX_FILTER_BAR) == null
                     && (reachesTopHeader(view, pagerTop) || shiftedTopViews.containsKey(view))) {
                 shiftTopDown(view, topOverlap);
+                if (fullBleed && isTimelineTabHeader(view)) {
+                    ensureTimelineTabGlassCapsule(view);
+                }
                 if (view.getVisibility() == View.VISIBLE) {
                     int h = view.getHeight() > 0 ? view.getHeight() : view.getMeasuredHeight();
                     if (h > 0) {
@@ -1994,6 +2001,9 @@ public final class LiquidGlassNav {
                     view.getLocationOnScreen(location);
                     padTopToClear(target, location[1], pagerTop, topOverlap, pageHeaderBottom);
                 }
+                if (view.getHeight() >= pager.getHeight() / 3) {
+                    attachScrollSpecularSheen(view);
+                }
                 return;
             }
             if (!(view instanceof ViewGroup) || depth > 24) return;
@@ -2001,6 +2011,154 @@ public final class LiquidGlassNav {
             for (int index = 0; index < group.getChildCount(); index++) {
                 visit(group.getChildAt(index), pagerTop, pagerBottom, overlap, topOverlap, pageHeaderBottom, depth + 1);
             }
+        }
+
+        private boolean isTimelineTabHeader(View view) {
+            if (view == null) return false;
+            int vid = view.getId();
+            if (vid != View.NO_ID && vid == tabHeaderContainerId) return true;
+            return TIMELINE_TAB_HEADER_CLASS.equals(view.getClass().getName());
+        }
+
+        /**
+         * Wraps Timeline's {@code Nhật ký / Zalo Video} strip in a translucent crystal glass
+         * capsule in Full-Bleed mode so it matches the floating Search pill and bottom dock.
+         */
+        private void ensureTimelineTabGlassCapsule(View header) {
+            if (header == null || timelineGlassPills.containsKey(header)) return;
+            try {
+                Context context = header.getContext();
+                if (context == null) return;
+                boolean canEmbedInside = (header instanceof FrameLayout
+                    || header instanceof android.widget.RelativeLayout);
+                ViewGroup hostParent = !canEmbedInside && header.getParent() instanceof ViewGroup
+                    ? (ViewGroup) header.getParent()
+                    : null;
+                boolean canMountSibling = hostParent != null
+                    && (hostParent instanceof FrameLayout || hostParent instanceof android.widget.RelativeLayout);
+                if (!canEmbedInside && !canMountSibling) return;
+
+                LiquidGlassView pill = new LiquidGlassView(context);
+                pill.setTag(TAG_TIMELINE_GLASS);
+                pill.setBackdropSource(pager);
+                pill.setBackdropBaseColor(baseColor(frame, context));
+                pill.setSampleBelowSource(false);
+                pill.setSampleNearestSourceEdge(false);
+                pill.setDynamicBackground(true);
+                pill.setClickable(false);
+                pill.setFocusable(false);
+                pill.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                pill.setElevation(0f);
+
+                int marginH = dp(header, 10);
+                int marginV = dp(header, 2);
+                int initialH = Math.max(dp(header, 36), header.getHeight() > 0 ? header.getHeight() : dp(header, 40));
+                pill.setCornerRadius(Math.max(dp(header, 16), (initialH - marginV * 2) / 2f));
+
+                header.setBackground(null);
+                header.setElevation(0f);
+                header.setTranslationZ(dpf(header, Math.max(1f, FULL_BLEED_Z_DP - 0.5f)));
+
+                if (canEmbedInside) {
+                    ViewGroup vg = (ViewGroup) header;
+                    ViewGroup.MarginLayoutParams lp = header instanceof FrameLayout
+                        ? new FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                        : new android.widget.RelativeLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                    lp.leftMargin = marginH;
+                    lp.rightMargin = marginH;
+                    lp.topMargin = marginV;
+                    lp.bottomMargin = marginV;
+                    vg.addView(pill, 0, lp);
+                } else {
+                    int hIdx = hostParent.indexOfChild(header);
+                    ViewGroup.MarginLayoutParams lp = hostParent instanceof FrameLayout
+                        ? new FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, initialH, Gravity.TOP)
+                        : new android.widget.RelativeLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, initialH);
+                    lp.leftMargin = marginH;
+                    lp.rightMargin = marginH;
+                    pill.setTranslationZ(dpf(header, Math.max(0.5f, FULL_BLEED_Z_DP - 0.75f)));
+                    hostParent.addView(pill, Math.max(0, hIdx), lp);
+                    header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or2, ob) -> {
+                        int h = b - t;
+                        if (h > 0 && pill.getParent() == hostParent) {
+                            ViewGroup.LayoutParams plp = pill.getLayoutParams();
+                            int targetH = Math.max(dp(v, 32), h - marginV * 2);
+                            if (plp != null && plp.height != targetH) {
+                                plp.height = targetH;
+                                pill.setLayoutParams(plp);
+                                pill.setCornerRadius(targetH / 2f);
+                            }
+                            pill.setTranslationY(v.getY() + marginV);
+                            pill.setVisibility(v.getVisibility());
+                        }
+                    });
+                }
+
+                registerHeader(pill);
+                timelineGlassPills.put(header, pill);
+            } catch (RuntimeException | LinkageError failure) {
+                ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG,
+                    "timeline glass pill mount failed", failure);
+            }
+        }
+
+        /**
+         * Additive scroll observer (never replaces Zalo's own scroll listeners) that drives
+         * subtle scroll-linked specular sheen across the floating dock and header glass pills.
+         */
+        private void attachScrollSpecularSheen(View scroller) {
+            if (scroller == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+            if (scrollSheenHooked.containsKey(scroller)) return;
+            scrollSheenHooked.put(scroller, Boolean.TRUE);
+            final int[] lastTrackY = new int[] { Integer.MIN_VALUE };
+            final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
+                if (!scroller.isShown() || !scroller.isAttachedToWindow()) return;
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - lastSheenNudgeMs < 24L) return;
+                int curY = scroller.getScrollY();
+                if (curY == 0 && scroller instanceof ViewGroup && ((ViewGroup) scroller).getChildCount() > 0) {
+                    View first = ((ViewGroup) scroller).getChildAt(0);
+                    if (first != null) curY = -first.getTop();
+                }
+                int prev = lastTrackY[0];
+                lastTrackY[0] = curY;
+                if (prev == Integer.MIN_VALUE) return;
+                int dy = curY - prev;
+                if (Math.abs(dy) < 3) return;
+                lastSheenNudgeMs = now;
+                float norm = Math.max(-1f, Math.min(1f, dy / 48f));
+                if (glass != null) glass.nudgeSpecularSheen(norm);
+                if (dockX0rPill != null) dockX0rPill.nudgeSpecularSheen(norm);
+                for (LiquidGlassView headerGlass : HEADERS.keySet()) {
+                    if (headerGlass != null && headerGlass.isShown()) {
+                        headerGlass.nudgeSpecularSheen(norm);
+                    }
+                }
+            };
+            ViewTreeObserver vto = scroller.getViewTreeObserver();
+            if (vto != null && vto.isAlive()) {
+                vto.addOnScrollChangedListener(scrollListener);
+            }
+            scroller.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View v) {
+                    ViewTreeObserver o = v.getViewTreeObserver();
+                    if (o != null && o.isAlive()) {
+                        o.removeOnScrollChangedListener(scrollListener);
+                        o.addOnScrollChangedListener(scrollListener);
+                    }
+                }
+
+                @Override public void onViewDetachedFromWindow(View v) {
+                    ViewTreeObserver o = v.getViewTreeObserver();
+                    if (o != null && o.isAlive()) {
+                        o.removeOnScrollChangedListener(scrollListener);
+                    }
+                }
+            });
         }
 
         private boolean reachesTop(View view, int pagerTop) {

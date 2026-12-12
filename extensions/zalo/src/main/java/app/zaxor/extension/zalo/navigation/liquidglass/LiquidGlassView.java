@@ -79,6 +79,8 @@ public class LiquidGlassView extends FrameLayout {
     private float pointerY;
     private boolean pointerDown;
     private ValueAnimator pressSpring;
+    private float specularSheenShift;
+    private ValueAnimator sheenReturnAnim;
 
     private PrismOpticsRenderer prismRenderer;
     private FrostedGlassSurface frostedSurface;
@@ -217,6 +219,46 @@ public class LiquidGlassView extends FrameLayout {
     public void setSpecular(float strength) {
         rimIntensity = Math.max(0f, strength);
         invalidate();
+    }
+
+    /**
+     * Pure key-light direction vector for the crystal bevel rim, sweeping smoothly around the
+     * canonical 30-degree diagonal key light in response to scroll momentum ({@code sheenShift in [-1, 1]}).
+     */
+    public static float[] computeKeyLightVector(float sheenShift) {
+        float clamped = Math.max(-1f, Math.min(1f, sheenShift));
+        if (Math.abs(clamped) < 0.005f) {
+            return new float[] { KEY_LIGHT_DIR_X, KEY_LIGHT_DIR_Y };
+        }
+        double rad = Math.toRadians(30.0 + clamped * 28.0);
+        return new float[] { (float) Math.cos(rad), (float) Math.sin(rad) };
+    }
+
+    /**
+     * Nudges the crystal bevel specular highlight along the rim as content scrolls underneath,
+     * then glides smoothly back to the resting key-light angle (zero GPU rebuilds when idle).
+     */
+    public void nudgeSpecularSheen(float normalizedDelta) {
+        if (frostedOnly || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        if (getVisibility() != VISIBLE || !isAttachedToWindow()) return;
+        float target = Math.max(-1f, Math.min(1f, specularSheenShift * 0.65f + normalizedDelta * 0.55f));
+        if (Math.abs(target - specularSheenShift) < 0.02f && Math.abs(target) < 0.02f) return;
+        specularSheenShift = target;
+        invalidate();
+        if (sheenReturnAnim != null) sheenReturnAnim.cancel();
+        ValueAnimator anim = ValueAnimator.ofFloat(specularSheenShift, 0f);
+        anim.setDuration(260L);
+        anim.setInterpolator(new DecelerateInterpolator(1.6f));
+        anim.addUpdateListener(a -> {
+            float next = (Float) a.getAnimatedValue();
+            if (Math.abs(next) < 0.015f) next = 0f;
+            if (Math.abs(next - specularSheenShift) >= 0.015f || next == 0f) {
+                specularSheenShift = next;
+                invalidate();
+            }
+        });
+        sheenReturnAnim = anim;
+        anim.start();
     }
 
     public void setTouchObserver(OnTouchListener observer) {
@@ -365,8 +407,10 @@ public class LiquidGlassView extends FrameLayout {
         }
         frame.falloffPow = snapStep(refractExponent, 100f);
         frame.cauchySplit = cauchyDispersion;
-        frame.keyLightX = KEY_LIGHT_DIR_X;
-        frame.keyLightY = KEY_LIGHT_DIR_Y;
+        float snappedSheen = snapStep(specularSheenShift, 50f);
+        float[] keyLight = computeKeyLightVector(snappedSheen);
+        frame.keyLightX = keyLight[0];
+        frame.keyLightY = keyLight[1];
         frame.rimStrength = rimIntensity;
         frame.tintArgb = glassOverlayArgb;
         frame.vibrancy = vibrancyPct / 100f;
@@ -483,6 +527,9 @@ public class LiquidGlassView extends FrameLayout {
         boundObserver = null;
         if (pressSpring != null) pressSpring.cancel();
         pressSpring = null;
+        if (sheenReturnAnim != null) sheenReturnAnim.cancel();
+        sheenReturnAnim = null;
+        specularSheenShift = 0f;
         pressAmount = 0f;
         pointerDown = false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && prismRenderer != null) {
