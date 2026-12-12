@@ -436,6 +436,9 @@ public final class PhotosSettingsDialog extends Dialog {
             case "device_profile":
             case "quota_watchdog":
                 return PhotosSettings.isApplied(PhotosPatchFeature.DEVICE_PROFILE_SPOOF);
+            case "hidden_labs":
+                return PhotosSettings.isApplied(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                        || PhotosSettings.isApplied(PhotosPatchFeature.HIDE_AI_TOOLS);
             case "timeline":
                 return PhotosSettings.isApplied(PhotosPatchFeature.TIMELINE_FOLDER_FILTER);
             case "viewer":
@@ -525,6 +528,8 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosI18n.formatProfileBadgeLocalized(
                                 PhotosDeviceProfileEngine.formatShortBadge(false),
                                 PhotosDeviceProfileEngine.formatShortBadge(true)), "blue", "PIXEL_CLOUD", "1"},
+                {"hidden_labs", PhotosI18n.t("8.4.0 Hidden Labs", "Cờ Ẩn 8.4.0 Labs"),
+                        PhotosI18n.t("45 flags \u2022 Live Hits", "45 cờ ẩn \u2022 Đếm thực"), "violet", "PIXEL_CLOUD", "1"},
                 {"backup_health", PhotosI18n.hub("studio_backup_health"),
                         scoreIso + " \u2022 " + (PhotosMicroGNotice.isMicroGInstalled(host) ? "MicroG" : "GMS"), "blue", "PIXEL_CLOUD", "1"},
                 {"exif", PhotosI18n.hub("studio_exif"),
@@ -1054,6 +1059,8 @@ public final class PhotosSettingsDialog extends Dialog {
     private void openStudioModal(String id) {
         if ("exif".equals(id)) {
             showCleanShareExifStudioDialog();
+        } else if ("hidden_labs".equals(id)) {
+            showHiddenLabsModal();
         } else if ("privacy_mosaic".equals(id)) {
             PhotosPrivacyStudioEngine.openStudioMenu(host);
         } else if ("raw_sidecar".equals(id)) {
@@ -1992,5 +1999,47 @@ public final class PhotosSettingsDialog extends Dialog {
                                 PhotosI18n.t("Live spoofed Build properties", "Thông số giả lập hiện tại"),
                                 PhotosDeviceProfileEngine.formatDiagnosticLine(), true,
                                 PhotosI18n.t("Close", "Đóng"), null, null, null, null, null));
+    }
+
+    private void showHiddenLabsModal() {
+        final String[] keys = {
+                PhotosSettings.KEY_LAB_UDON_MAGIC,
+                PhotosSettings.KEY_LAB_FONDUE_KEPLER,
+                PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI,
+                PhotosSettings.KEY_LAB_HDR_PRO_TONE,
+                PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT
+        };
+        final String[] hitKeys = {
+                "lab_udon", "lab_fondue_kepler", "lab_video_audio", "lab_hdr_pro", "lab_ask_ext"
+        };
+        final String[] titles = {
+                PhotosI18n.t("Magic Editor / Udon & Eraser v3 (12)", "Magic Editor / Udon & Tẩy v3 (12)"),
+                PhotosI18n.t("Best Take (fondue) & Zoom Enhance (kepler) (5)", "Best Take & Zoom Enhance (5)"),
+                PhotosI18n.t("Video Unblur, Audio Eraser & Spotlight (7)", "Khử mờ Video, Lọc âm & Spotlight (7)"),
+                PhotosI18n.t("HDRify, Pro Tone, Blur & Quality (16)", "HDRify, Pro Tone, Xóa phông & Chất lượng (16)"),
+                PhotosI18n.t("Ask Photos 1-Up, Stories & Agentic (8)", "Ask Photos 1-Up, Stories & Agentic (8)")
+        };
+        String[] rows = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            boolean on = PhotosSettings.isLabEnabled(keys[i]);
+            int hits = PhotosHooks.getHitCount(hitKeys[i]);
+            rows[i] = (on ? "[ON] " : "[OFF] ") + titles[i] + "  (hits: " + hits + ")";
+        }
+        PhotosAuroraModal.showChoices(host,
+                PhotosI18n.t("8.4.0 Hidden Labs (45 Flags)", "Cờ Ẩn 8.4.0 Labs (45 Cờ)"),
+                PhotosI18n.t("Tap any group to toggle live (restart Photos to refresh cached flags)",
+                        "Chạm từng nhóm để bật/tắt trực tiếp (khởi động lại Photos để áp dụng)"),
+                rows, -1, which -> {
+                    boolean next = !PhotosSettings.isLabEnabled(keys[which]);
+                    PhotosSettings.setLabEnabled(keys[which], next);
+                    showHiddenLabsModal();
+                },
+                PhotosI18n.t("Enable All", "Bật hết"), () -> {
+                    for (String k : keys) {
+                        PhotosSettings.setLabEnabled(k, true);
+                    }
+                    Toast.makeText(host, PhotosI18n.t("All 8.4.0 Labs enabled", "Đã bật toàn bộ 8.4.0 Labs"), Toast.LENGTH_SHORT).show();
+                    showHiddenLabsModal();
+                });
     }
 }

@@ -63,18 +63,53 @@ public final class PhotosHooks {
     public static final BooleanSupplier MAGIC_EDITOR_ON_SUPPLIER = new BooleanSupplier() {
         @Override
         public boolean getAsBoolean() {
-            boolean allow = !PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS);
-            if (allow) recordHit("enable_udon_hidden_features");
+            boolean allow = !PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_UDON_MAGIC);
+            if (allow) recordHit("lab_udon");
             return allow;
         }
     };
 
-    /** Dynamic BooleanSupplier for debug.photos.avoid_bitmap_recompress when Pixel/Original profile is active. */
+    /** Dynamic BooleanSupplier enabling extended Ask Photos 1-Up/Stories/Agentic flows when AI tools are visible. */
+    public static final BooleanSupplier LAB_ASK_EXT_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean allow = !PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT);
+            if (allow) recordHit("lab_ask_ext");
+            return allow;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for Best Take (fondue) & Zoom Enhance (kepler) flags when Pixel profile is active. */
+    public static final BooleanSupplier LAB_FONDUE_KEPLER_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_FONDUE_KEPLER);
+            if (active) recordHit("lab_fondue_kepler");
+            return active;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for Video Unblur, Audio Magic Eraser & Spotlight flags when Pixel profile is active. */
+    public static final BooleanSupplier LAB_VIDEO_AUDIO_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI);
+            if (active) recordHit("lab_video_audio");
+            return active;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for HDRify, Pro Tone, Blur & Bitmap quality flags when Pixel/Original profile is active. */
     public static final BooleanSupplier AVOID_RECOMPRESS_SUPPLIER = new BooleanSupplier() {
         @Override
         public boolean getAsBoolean() {
-            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF);
-            if (active) recordHit("avoid_bitmap_recompress");
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_HDR_PRO_TONE);
+            if (active) recordHit("lab_hdr_pro");
             return active;
         }
     };

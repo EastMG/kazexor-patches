@@ -71,9 +71,12 @@ private val UDON_HIDDEN_ENABLE_FLAGS = listOf(
     "debug.photos.bluejay_enable_all_photos_in_picker",
     "debug.photos.enable_nanastand_and_remix_on_ai_pro",
     "debug.photos.enable_magic_eraser_v3_models",
+    "debug.photos.magic_eraser_on_3gb_devices",
+)
+
+private val ASK_EXT_ENABLE_FLAGS = listOf(
     "debug.photos.enable_agentic_automations",
     "debug.photos.enable_agentic_album",
-    "debug.photos.magic_eraser_on_3gb_devices",
     "debug.photos.enable_ask_in_1up",
     "debug.photos.enable_ask_in_stories",
     "debug.photos.enable_ask_album_creation_flows",
@@ -368,6 +371,9 @@ val photosHideAiToolsPatch = patch(
         // 1f. Wire hidden Magic Editor (Udon) experimental & expansion flags when AI tools are enabled
         UDON_HIDDEN_ENABLE_FLAGS.forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "MAGIC_EDITOR_ON_SUPPLIER")
+        }
+        ASK_EXT_ENABLE_FLAGS.forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_ASK_EXT_SUPPLIER")
         }
         ASK_PROMO_HIDE_FLAGS.forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "MAGIC_EDITOR_OFF_SUPPLIER")
