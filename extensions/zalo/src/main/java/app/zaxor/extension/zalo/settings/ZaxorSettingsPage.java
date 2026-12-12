@@ -4945,8 +4945,8 @@ public final class ZaxorSettingsPage {
             ? "Hoàn tác xóa tin (10s), Ngày nổi & Xem trước tức thì"
             : "10s Undo Delete, Floating Date & Realtime Inbox Preview";
         String chatUxNote = vietnamese
-            ? "Mở rộng thời gian hoàn tác xóa tin nhắn lên 10 giây, hiện thanh ngày nổi khi cuộn chat, xem trước hộp thư tức thì và xem/gỡ chi tiết cảm xúc"
-            : "Extends undo-delete snackbar to 10s, enables floating chat date header, realtime inbox preview, and detailed reaction undo/removal";
+            ? "Hoàn tác xóa tin 10s, ngày nổi, xem trước tức thì, ghi âm UI v2.3, kéo mở bảng Sticker, ghim tin người lạ, lọc/quản lý thẻ Comm4Work và tag nhóm không cần @"
+            : "10s undo-delete, floating date, realtime preview, voice UI v2.3, expandable sticker panel, pin stranger chats, Comm4Work labels, and prefix-free @mention search";
         View chatUxRow = ZaloUi.toggleRow(list, context, chatUxLabel, "chat",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_UX, false), darkMode,
             (button, checked) -> {
@@ -4961,8 +4961,8 @@ public final class ZaxorSettingsPage {
             ? "Trình phát Audio chat, Xem PDF MiniApp & Ảnh Gốc Native"
             : "In-Chat Audio Player, MiniApp PDF & Native View Origin";
         String mediaNote = vietnamese
-            ? "Bật trình phát file âm thanh trực tiếp trong chat, xem PDF trong MiniApp, nút xem ảnh gốc, xóa EXIF/tải ảnh gốc native, tự tải HD và bật/tắt chú thích khi chia sẻ"
-            : "Enables built-in chat audio file player, MiniApp PDF preview, native View Original, picker original/EXIF clear, auto-download HD, and share caption toggle";
+            ? "Trình phát Audio trong chat, xem PDF MiniApp, tab Thoại trong Kho Media, vuốt chọn nhiều ảnh, tự mở tệp sau tải, ảnh gốc/xóa EXIF native và tự tải HD"
+            : "In-chat audio player, MiniApp PDF preview, MediaStore voice tab, gallery swipe multi-select, auto-open downloaded files, native original/EXIF clear, and auto-HD";
         View mediaRow = ZaloUi.toggleRow(list, context, mediaLabel, "my_documents",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_MEDIA_READER, false), darkMode,
             (button, checked) -> {
@@ -4977,8 +4977,8 @@ public final class ZaxorSettingsPage {
             ? "Tăng tốc mạng HTTP/3 (QUIC), CameraX, Quét PDF & phím ESC"
             : "HTTP/3 (QUIC), Modern CameraX, Doc Scanner & Hardware ESC";
         String netCamNote = vietnamese
-            ? "Kích hoạt HTTP/3 QUIC, chuyển camera sang CameraX hiện đại + mở khóa máy quét tài liệu Camera, dùng phím ESC để quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
-            : "Enables HTTP/3 QUIC transport, switches camera to modern CameraX + unlocks Camera Document Scanner, maps ESC to Back, and syncs OS font size (restart required)";
+            ? "HTTP/3 QUIC, CameraX + máy quét tài liệu PDF, Tìm kiếm toàn cục v3 (Global Search v3), phím ESC quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
+            : "HTTP/3 QUIC, CameraX + Camera Doc Scanner, Global Search v3, hardware ESC back, and OS font size sync (restart required)";
         View netCamRow = ZaloUi.toggleRow(list, context, netCamLabel, "setting",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false), darkMode,
             (button, checked) -> {
@@ -4994,8 +4994,8 @@ public final class ZaxorSettingsPage {
             ? "Hiệu ứng MediaPipe, Làm đẹp Story & Bảng tin nâng cao"
             : "MediaPipe Face FX, Story Beauty & Enhanced Feed UI v3";
         String socialNote = vietnamese
-            ? "Mở hiệu ứng khuôn mặt MediaPipe, làm đẹp Story, bố cục ghép nhiều ảnh trên Bảng tin, trạng thái Emoji, giao diện cảm xúc v3 và trình duyệt nội bộ hợp nhất"
-            : "Unlocks MediaPipe face effects, Story beauty mode, multi-photo feed collage layout, emoji status, feed reactions UI v3, and unified in-app browser";
+            ? "MediaPipe Face FX, làm đẹp Story, Mini Profile mới, tìm bạn mới, font Text Story, Typography bảng tin mới, Gallery mini trong Camera Story, Emoji Status & Reactions v3"
+            : "MediaPipe Face FX, Story beauty, new Mini Profile, new friend finder UI, Text Story thumb fonts, new feed typography, camera mini gallery, Emoji Status & Reactions v3";
         View socialRow = ZaloUi.toggleRow(list, context, socialLabel, "search",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY, false), darkMode,
             (button, checked) -> {
@@ -5010,8 +5010,8 @@ public final class ZaxorSettingsPage {
             ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm & Xuất dữ liệu"
             : "Friend Cleanup, E2EE Incognito, Clone Group & Data Export";
         String toolsNote = vietnamese
-            ? "Mở công cụ lọc & chọn nhanh bạn bè ít tương tác, E2EE Ẩn danh, nhân bản nhóm chat, hỗ trợ OCR đăng nhập QR PC/Web, Xuất dữ liệu tài khoản và sao lưu PC sang điện thoại"
-            : "Unlocks Friend Relation Cleanup (with select-all), E2EE Incognito, Clone Group, QR PC-Web OCR helper, Account Data Export, and PC-to-Mobile backup restore";
+            ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm, OCR đăng nhập QR PC/Web, Trung tâm Dữ liệu nhạy cảm, Danh bạ chuyển tiền, Xuất dữ liệu tài khoản và sao lưu PC→Mobile"
+            : "Friend Cleanup, E2EE Incognito, Clone Group, QR PC-Web OCR, Sensitive Data Hub, Transfer Address Book, Account Data Export & PC-to-Mobile backup";
         View toolsRow = ZaloUi.toggleRow(list, context, toolsLabel, "group",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, false), darkMode,
             (button, checked) -> {
@@ -5026,8 +5026,8 @@ public final class ZaxorSettingsPage {
             ? "Đọc chữ TTS / Thoại STT (E2EE), Dịch Native & CallStyle"
             : "Native TTS/STT (incl. E2EE), AI OCR, Translate & CallStyle";
         String speechNote = vietnamese
-            ? "Mở khóa chuyển văn bản↔giọng nói gốc của Zalo (cả chat E2EE), bộ công cụ AI Vision & quét chữ OCR, dịch tin nhắn/bảng tin gốc, CallStyle Android 12+ và cài đặt chặn cuộc gọi người lạ v2"
-            : "Unlocks native TTS/STT (incl. E2EE), AI Vision features & quick OCR, native chat/feed translation, Android 12+ CallStyle, and Stranger Call Settings v2";
+            ? "TTS/STT gốc (cả E2EE), AI Vision & OCR, Dịch gốc, Phụ đề gọi VoIP (Live Call ASR), Đổi nền cuộc gọi VoIP, Nhạc chuông hệ thống v2, CallStyle & chặn gọi người lạ v2"
+            : "Native TTS/STT (incl. E2EE), AI Vision & OCR, native Translate, Live Call ASR captions, VoIP Call Background, System Ringtone v2, CallStyle & Stranger Call v2";
         View speechRow = ZaloUi.toggleRow(list, context, speechLabel, "edit",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, false), darkMode,
             (button, checked) -> {

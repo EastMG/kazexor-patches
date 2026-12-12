@@ -1,3 +1,9 @@
+## [1.127.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.1...v1.127.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** TikTok Studio video call beauty v2, fix bidirectional inbox tab swipe vs dock, +21 verified hidden flags (94 total) ([3e47f6e](https://github.com/k4z3x0r/kazexor-patches/commit/3e47f6e7e761889d8499bbe7a72b23b381ce244c))
+
 ## [1.126.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.0...v1.126.1) (2026-12-12)
 
 ### 🐛 Bug Fixes

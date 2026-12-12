@@ -22,8 +22,10 @@ import java.util.List;
 import java.util.TimeZone;
 
 import app.zaxor.extension.zalo.call.CallRecordingIndex;
+import app.zaxor.extension.zalo.call.VideoCallBeautyFilter;
 import app.zaxor.extension.zalo.chat.ChatExporter;
 import app.zaxor.extension.zalo.chat.ZaloSlashSnippets;
+import app.zaxor.extension.zalo.messages.InboxFilter;
 import app.zaxor.extension.zalo.messages.NotificationRules;
 import app.zaxor.extension.zalo.settings.SettingsBackup;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
@@ -134,5 +136,38 @@ public class ZaloUltimateWaveTest {
         assertTrue(csv.contains("\"'=HYPERLINK(\"\"bad\"\")\""));
         assertTrue(csv.contains("\"'+SUM(1,2)\""));
         assertFalse(csv.contains(",=HYPERLINK"));
+    }
+
+    @Test
+    public void videoCallBeautyTikTokStudioPresetAndShaderAreValid() {
+        VideoCallBeautyFilter.Config cfg = VideoCallBeautyFilter.Config.forPreset(
+            true, true, VideoCallBeautyFilter.PRESET_TIKTOK_STUDIO);
+        assertEquals(VideoCallBeautyFilter.PRESET_TIKTOK_STUDIO, cfg.matchingPreset());
+        assertEquals("TikTok Studio", VideoCallBeautyFilter.presetName(VideoCallBeautyFilter.PRESET_TIKTOK_STUDIO, true));
+        assertTrue(cfg.smoothPct >= 90);
+        String rewritten = VideoCallBeautyFilter.rewriteFragmentShader(
+            "#extension GL_OES_EGL_image_external : require\n"
+            + "precision mediump float;\n"
+            + "varying vec2 interp_tc;\n"
+            + "uniform samplerExternalOES oes_tex;\n"
+            + "void main() { gl_FragColor = texture2D(oes_tex, interp_tc); }\n");
+        assertTrue(rewritten.contains("shadowLift"));
+        assertTrue(rewritten.contains("centerW"));
+    }
+
+    @Test
+    public void inboxFilterBidirectionalSwipeBlocksDockUntilTrueBoundary() {
+        List<InboxFilter.TabSlot> tabs = InboxFilter.buildTabOrder(
+            false, Collections.emptyList(), InboxFilter.allToggleableModes());
+        assertTrue(tabs.size() >= 6);
+        // On ALL (index 0): swiping left (+1 -> next tab) must NOT hand off to dock; swiping right (-1) hits boundary -> hand off.
+        assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.ALL, null, 1));
+        assertTrue(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.ALL, null, -1));
+        // On middle tab (GROUPS): BOTH left (+1) AND right (-1) swipes must stay inside classifier tabs!
+        assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.GROUPS, null, 1));
+        assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.GROUPS, null, -1));
+        // On last tab (OA): swiping right (-1 -> previous tab) stays inside classifier; swiping left (+1) hands off to dock.
+        assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, -1));
+        assertTrue(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, 1));
     }
 }

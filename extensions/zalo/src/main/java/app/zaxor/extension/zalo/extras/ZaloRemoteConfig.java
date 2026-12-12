@@ -245,6 +245,7 @@ public final class ZaloRemoteConfig {
                 && !"ENABLE_FEED_TRANSLATE".equals(key)
                 && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)
                 && !"ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key)
+                && !"ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT".equals(key)
                 && !"ENABLE_SUGGEST_PROMOTION".equals(key)
                 && !"ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL".equals(key)
                 && !"ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER".equals(key)) {
@@ -263,18 +264,23 @@ public final class ZaloRemoteConfig {
         return "ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
             || "ENABLE_FEED_TRANSLATE".equals(key)
             || "CONFIG_ENABLE_CLONE_GROUP".equals(key)
-            || "ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key);
+            || "ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key)
+            || "ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT".equals(key);
     }
 
     public static int filterLegacyInt(String key, int original) {
         if (!"CONFIG_AUTO_DOWNLOAD_HD".equals(key)
-                && !"CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key)) {
+                && !"CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key)
+                && !"ENABLE_SEARCH_MENTION_WITHOUT_PREFIX".equals(key)) {
             return original;
         }
         int flags = loadLiveFlags();
-        if ((flags & FLAG_HIDDEN_MEDIA_READER) == 0) return original;
-        markHiddenHit();
-        return evaluateLegacyInt(key, original, flags);
+        if (flags == 0) return original;
+        int out = evaluateLegacyInt(key, original, flags);
+        if (out != original) {
+            markHiddenHit();
+        }
+        return out;
     }
 
     // -------------------------------------------------------------------------
@@ -321,7 +327,7 @@ public final class ZaloRemoteConfig {
 
     private static boolean isHiddenIntKey(String k) {
         switch (k) {
-            // Toggle 1: Chat UX & Reactions
+            // Toggle 1: Chat UX, Reactions, Voice UI v2.3, Expandable Sticker, Pin Stranger & Comm4Work
             case "undo_delete_message@enable":
             case "undo_delete_message@timeout":
             case "chat@enable_floating_date_view":
@@ -329,7 +335,13 @@ public final class ZaloRemoteConfig {
             case "reaction_ui@enable_undo_reaction_message_type":
             case "reaction_ui@show_reaction_on_detail":
             case "reaction_ui@show_remove_in_detail":
-            // Toggle 2: Media, Audio Player, PDF & View Origin
+            case "chat_voice_record@new_ui_v2_3":
+            case "features@chat_sticker@expand_panel@enable":
+            case "features@pin_setting@enable_pin_stranger":
+            case "features@comm4work@chat_label@enable_chat_filter":
+            case "features@comm4work@chat_label@enable_manage_tag":
+            case "features@comm4work@chat_label@tag_show_beta_badge":
+            // Toggle 2: Media, Audio Player, PDF, MediaStore Voice & View Origin
             case "chat_file@audio_file_player":
             case "android@miniapp@pdf_preview@enable":
             case "media_viewer@enable_view_origin":
@@ -337,23 +349,32 @@ public final class ZaloRemoteConfig {
             case "media_picker@pick_quality@free_user_can_reupload_original":
             case "media_picker@pick_quality@clear_exif":
             case "share_view@show_caption_toggle":
-            // Toggle 3: Network HTTP/3, ESC & OS Font Sync
+            case "mediastore@show_voice":
+            // Toggle 3: Network HTTP/3, Global Search v3, ESC & OS Font Sync
             case "network@enable_http3":
             case "platform@enable_esc_as_back":
             case "features@setting@sync_os_font_size@enable":
-            // Toggle 4: MediaPipe Face FX, Story Beauty & Enhanced Feed/Browser
+            case "features@globalsearch@globalsearch_v3@enable":
+            // Toggle 4: MediaPipe Face FX, Story Beauty, Mini Profile, Text Story Font & Feed Typography
             case "mediapipe@faceeffect@enable":
             case "social@story@enable_beauty_mode":
             case "social@feed_multi_photo@enable_layout_multi_photo":
             case "social@emoji_status@enable":
             case "social@feed_reactions@enable_ui_v3":
             case "inapp_browser_config@unified_ui@enable":
-            // Toggle 5: E2EE Incognito, Account Export, QR PC-Web OCR & PC-to-Mobile Backup
+            case "new_mini_profile@enable":
+            case "friend_new_finding_ui@enable":
+            case "story@text_story@enable_thumb_font":
+            case "social@post_feed@new_typo":
+            case "social@story@enable_camera_gallery_mini":
+            // Toggle 5: E2EE Incognito, Account Export, Sensitive Data Hub, Transfer Address Book & Backup
             case "features@e2ee@incognito":
             case "features@setting@account@export_data@enable":
             case "backup_pc2mobile@enable":
             case "qr_login_pcweb@ocr@enable":
-            // Toggle 6: Native TTS/STT (incl. E2EE), AI Vision & Quick OCR, Translate & CallStyle/Stranger v2
+            case "sensitive_data_hub@enable":
+            case "zalo_transfer@address_book@enable":
+            // Toggle 6: Native TTS/STT, AI Vision, Translate, Live Call ASR, Call Background & Ringtone v2
             case "text_to_speech@enable":
             case "text_to_speech@enable_e2ee":
             case "voice_to_text@enable":
@@ -366,6 +387,10 @@ public final class ZaloRemoteConfig {
             case "voip@enable_notif_call_style":
             case "voip@fullscreen_notification@enable":
             case "features@voip@stranger_call_setting_v2":
+            case "voip@asr@enable":
+            case "voip@asr@beta_label":
+            case "voip@setting_call_background@enable":
+            case "features@voip@enable_item_base_on_system_ringtone_v2":
             // Toggle 7: Next-Gen JPEG XL (JXL)
             case "jxl_chat@enable_upload":
             case "jxl_chat@upload_e2ee":
@@ -412,18 +437,25 @@ public final class ZaloRemoteConfig {
             case "platform@qos_log@enable_native_multi_files":
                 return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? 0 : original;
 
-            // --- Package 1 / Toggle 1: Undo Delete (10s), Floating Date, Realtime Preview & Reactions ---
+            // --- Package 1 / Toggle 1: Undo Delete (10s), Floating Date, Realtime Preview, Voice v2.3 & Comm4Work ---
             case "undo_delete_message@enable":
             case "chat@enable_floating_date_view":
             case "chat@message@preview_inbox@create_realtime@enable":
             case "reaction_ui@enable_undo_reaction_message_type":
             case "reaction_ui@show_reaction_on_detail":
             case "reaction_ui@show_remove_in_detail":
+            case "chat_voice_record@new_ui_v2_3":
+            case "features@chat_sticker@expand_panel@enable":
+            case "features@pin_setting@enable_pin_stranger":
+            case "features@comm4work@chat_label@enable_chat_filter":
+            case "features@comm4work@chat_label@enable_manage_tag":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 1 : original;
+            case "features@comm4work@chat_label@tag_show_beta_badge":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 0 : original;
             case "undo_delete_message@timeout":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, UNDO_DELETE_TIMEOUT_MS) : original;
 
-            // --- Package 1 / Toggle 2: In-Chat Audio Player, MiniApp PDF & Native View Origin ---
+            // --- Package 1 / Toggle 2: In-Chat Audio Player, MiniApp PDF, MediaStore Voice & View Origin ---
             case "chat_file@audio_file_player":
             case "android@miniapp@pdf_preview@enable":
             case "media_viewer@enable_view_origin":
@@ -431,31 +463,40 @@ public final class ZaloRemoteConfig {
             case "media_picker@pick_quality@free_user_can_reupload_original":
             case "media_picker@pick_quality@clear_exif":
             case "share_view@show_caption_toggle":
+            case "mediastore@show_voice":
                 return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 3: HTTP/3 (QUIC), ESC Back & OS Font Sync ---
+            // --- Package 1 / Toggle 3: HTTP/3 (QUIC), Global Search v3, ESC Back & OS Font Sync ---
             case "network@enable_http3":
             case "platform@enable_esc_as_back":
             case "features@setting@sync_os_font_size@enable":
+            case "features@globalsearch@globalsearch_v3@enable":
                 return (flags & FLAG_HIDDEN_NETWORK_CAMERA) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 4: MediaPipe Face FX, Story Beauty, Multi-Photo Feed & Unified Browser ---
+            // --- Package 1 / Toggle 4: MediaPipe Face FX, Story Beauty, Mini Profile, Text Story Font & Feed UI ---
             case "mediapipe@faceeffect@enable":
             case "social@story@enable_beauty_mode":
             case "social@feed_multi_photo@enable_layout_multi_photo":
             case "social@emoji_status@enable":
             case "social@feed_reactions@enable_ui_v3":
             case "inapp_browser_config@unified_ui@enable":
+            case "new_mini_profile@enable":
+            case "friend_new_finding_ui@enable":
+            case "story@text_story@enable_thumb_font":
+            case "social@post_feed@new_typo":
+            case "social@story@enable_camera_gallery_mini":
                 return (flags & FLAG_HIDDEN_SOCIAL_BEAUTY) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 5: E2EE Incognito, Account Export, QR PC-Web OCR & PC-to-Mobile Backup ---
+            // --- Package 1 / Toggle 5: E2EE Incognito, Account Export, Sensitive Data Hub & Transfer Address Book ---
             case "features@e2ee@incognito":
             case "features@setting@account@export_data@enable":
             case "backup_pc2mobile@enable":
             case "qr_login_pcweb@ocr@enable":
+            case "sensitive_data_hub@enable":
+            case "zalo_transfer@address_book@enable":
                 return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 6: Native TTS/STT (incl. E2EE), AI Vision & OCR, Translate & CallStyle/Stranger v2 ---
+            // --- Package 1 / Toggle 6: Native TTS/STT, AI Vision, Translate, Live Call ASR, Call BG & Ringtone v2 ---
             case "text_to_speech@enable":
             case "text_to_speech@enable_e2ee":
             case "voice_to_text@enable":
@@ -467,8 +508,12 @@ public final class ZaloRemoteConfig {
             case "voip@enable_notif_call_style":
             case "voip@fullscreen_notification@enable":
             case "features@voip@stranger_call_setting_v2":
+            case "voip@asr@enable":
+            case "voip@setting_call_background@enable":
+            case "features@voip@enable_item_base_on_system_ringtone_v2":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 1 : original;
             case "chat_translate@show_beta":
+            case "voip@asr@beta_label":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 0 : original;
 
             // --- Package 1 / Toggle 7: Next-Gen JPEG XL (JXL) ---
@@ -535,6 +580,8 @@ public final class ZaloRemoteConfig {
                 return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? true : original;
             case "ENABLE_CAMERA_DOCUMENT_SCANNER":
                 return (flags & FLAG_HIDDEN_NETWORK_CAMERA) != 0 ? true : original;
+            case "ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT":
+                return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? true : original;
             case "ENABLE_SUGGEST_PROMOTION":
                 return (flags & FLAG_ADS_SUPPRESSED) != 0 ? false : original;
             case "ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL":
@@ -549,6 +596,10 @@ public final class ZaloRemoteConfig {
         if (("CONFIG_AUTO_DOWNLOAD_HD".equals(key)
                 || "CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key))
                 && (flags & FLAG_HIDDEN_MEDIA_READER) != 0) {
+            return 1;
+        }
+        if ("ENABLE_SEARCH_MENTION_WITHOUT_PREFIX".equals(key)
+                && (flags & FLAG_HIDDEN_CHAT_UX) != 0) {
             return 1;
         }
         return original;
