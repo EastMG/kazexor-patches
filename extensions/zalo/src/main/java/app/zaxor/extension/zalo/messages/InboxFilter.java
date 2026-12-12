@@ -855,6 +855,7 @@ public final class InboxFilter {
         int[] modeUnread = showCounts ? new int[Mode.values().length] : null;
         Map<String, Integer> tagUnread = (showCounts && tagsEnabled) ? new LinkedHashMap<>() : null;
         ArrayList filtered = needFilter ? new ArrayList(items.size()) : null;
+        List<app.zaxor.extension.zalo.chat.StealthUnreadDigest.UnreadEntry> unreadSnapshot = new ArrayList<>();
 
         for (Object item : items) {
             try {
@@ -869,6 +870,12 @@ public final class InboxFilter {
                 boolean stranger = !group && !official && !MY_CLOUD_UID.equals(uid) && isStranger(conv);
                 List<String> rowTags = tagsEnabled ? ChatTags.getAssignedTagIds(context, uid) : Collections.emptyList();
 
+                if (unread && uid != null && !uid.isEmpty()
+                        && unreadSnapshot.size() < app.zaxor.extension.zalo.chat.StealthUnreadDigest.MAX_SNAPSHOT_ENTRIES) {
+                    String title = app.zaxor.extension.zalo.chat.ConversationMenuRegistry.extractConversationTitle(item, uid);
+                    unreadSnapshot.add(new app.zaxor.extension.zalo.chat.StealthUnreadDigest.UnreadEntry(
+                        uid, title, group, stranger));
+                }
                 if (showCounts) {
                     recordUnreadRow(modeUnread, tagUnread, unread, group, stranger, official, rowTags);
                 }
@@ -886,6 +893,7 @@ public final class InboxFilter {
             }
         }
 
+        app.zaxor.extension.zalo.chat.StealthUnreadDigest.updateSnapshot(unreadSnapshot);
         if (showCounts) {
             CountSnapshot nextCounts = new CountSnapshot(
                 modeUnread, tagUnread != null ? tagUnread : Collections.emptyMap());

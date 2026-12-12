@@ -78,6 +78,10 @@ public final class ZaloRemoteConfig {
 
     /** Expanded undo-delete snackbar window in milliseconds (clamped inside Zalo's 3000..15000 ms range). */
     public static final int UNDO_DELETE_TIMEOUT_MS = 10_000;
+    /** Boosted batch file selection cap for client-side file picker (file@max_file_count). */
+    public static final int BOOSTED_MAX_FILE_COUNT = 50;
+    /** Boosted conversation cap per Comm4Work chat label (features@comm4work@chat_label@max_conversation_ids). */
+    public static final int BOOSTED_COMM4WORK_LABEL_CONVS = 200;
 
     private static final long CACHE_TTL_MS = 2_000L;
     private static volatile int cachedFlags = -1;
@@ -341,6 +345,7 @@ public final class ZaloRemoteConfig {
             case "features@comm4work@chat_label@enable_chat_filter":
             case "features@comm4work@chat_label@enable_manage_tag":
             case "features@comm4work@chat_label@tag_show_beta_badge":
+            case "features@comm4work@chat_label@max_conversation_ids":
             // Toggle 2: Media, Audio Player, PDF, MediaStore Voice & View Origin
             case "chat_file@audio_file_player":
             case "android@miniapp@pdf_preview@enable":
@@ -350,6 +355,7 @@ public final class ZaloRemoteConfig {
             case "media_picker@pick_quality@clear_exif":
             case "share_view@show_caption_toggle":
             case "mediastore@show_voice":
+            case "file@max_file_count":
             // Toggle 3: Network HTTP/3, Global Search v3, ESC & OS Font Sync
             case "network@enable_http3":
             case "platform@enable_esc_as_back":
@@ -454,6 +460,8 @@ public final class ZaloRemoteConfig {
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 0 : original;
             case "undo_delete_message@timeout":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, UNDO_DELETE_TIMEOUT_MS) : original;
+            case "features@comm4work@chat_label@max_conversation_ids":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, BOOSTED_COMM4WORK_LABEL_CONVS) : original;
 
             // --- Package 1 / Toggle 2: In-Chat Audio Player, MiniApp PDF, MediaStore Voice & View Origin ---
             case "chat_file@audio_file_player":
@@ -465,6 +473,8 @@ public final class ZaloRemoteConfig {
             case "share_view@show_caption_toggle":
             case "mediastore@show_voice":
                 return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? 1 : original;
+            case "file@max_file_count":
+                return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? Math.max(original, BOOSTED_MAX_FILE_COUNT) : original;
 
             // --- Package 1 / Toggle 3: HTTP/3 (QUIC), Global Search v3, ESC Back & OS Font Sync ---
             case "network@enable_http3":
