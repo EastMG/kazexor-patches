@@ -1269,7 +1269,7 @@ val photosCustomAppNameAndIconsPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosDisablePlayAutoUpdatesPatch = patch(
-    name = "Disable Play Store auto-updates",
+    name = "Photos Play Store update shield",
     description = "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
     default = false,
 ) {

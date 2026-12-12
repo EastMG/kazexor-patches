@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Complete, URL-verified upstream attribution directory for the **5 applications** currently distributed in KazeXor Patches (`Google Maps`, `Google Photos`, `Locket Widget`, `Netflix`, and `Zalo` — **280 patches**), separated cleanly from third-party libraries and historical removed-app attributions.  
+> **Scope:** Complete, URL-verified upstream attribution directory for the **7 applications** currently distributed in KazeXor Patches (`Messenger`, `Netflix`, `Locket Widget`, `Zalo`, `Google Maps`, `Spotify`, and `Google Photos` — **404 patches**, `100%` Clean-Room with `modified_by=0` across all `1,301` source files), separated cleanly from third-party libraries and historical removed-app attributions.  
 > **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub on `2026-12-12`.
@@ -17,7 +17,16 @@ All active upstream links below were verified live against GitHub on `2026-12-12
 
 ---
 
-## 2. Current 5-Application Community Patch Bundles
+## 2. Current 7-Application Clean-Room Portfolio (`modified_by = 0`)
+
+### Spotify (`com.spotify.music` — 40 patches · 100% Clean-Room KazeXor)
+
+- **Origin:** Independently reverse-engineered and authored from scratch on stock `com.spotify.music` `9.2.8.2987` (`149442989`). Zero copied upstream Kotlin/Java/XML sources (`modified_by=0`, `0` name collisions across 16+ Spotify Morphe repos).
+- **Original KazeXor Innovations:** Register-isolated `zaxorBootstrap`, zero-reflection `ProtobufList` Home/Browse section filter, Smart Sleep Timer Pro, per-device BT/wired volume profiles, Ear Health ceiling, 5-Band EQ Studio, offline track notes & timestamp vault, Local Quick-Pins, True Black OLED Audio Surface, PBKDF2 PIN lock, and Aurora X0R v5.1 Hub.
+
+### Messenger (`com.facebook.orca` — 83 patches · 100% Clean-Room KazeXor)
+
+- **Origin:** Independently engineered and clean-room re-architected for stock `com.facebook.orca` `590.x` (`modified_by=0`, `0` third-party copyrights, `0` name collisions across 44 live Morphe repos). Legacy third-party glass helpers were replaced by KazeXor's Android `RenderNode`/`RenderEffect` Aurora Glass Engine, and all reflection paths were migrated to `AuroraReflectCache`.
 
 ### Google Maps (`com.google.android.apps.maps` — 48 patches · 100% Clean-Room KazeXor)
 

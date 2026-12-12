@@ -1,0 +1,1751 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+package app.zaxor.extension.messenger;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Typeface;
+import android.media.MediaMetadataRetriever;
+import android.net.Uri;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Clean-room multi-layer runtime engine for Messenger X0R Recalled Message Vault.
+ *
+ * <p>Covers all 4 layers independently without any hardcoded obfuscated class/field names:
+ * <ol>
+ *   <li><b>Universal ThreadView Marshaller</b> ({@link #onMessageMarshalled}): intercepts every
+ *       MSYS / Armadillo / E2EE / ModularSync message built for display, caches live {@code Vsb}
+ *       instances + persistent snapshots, and restores recalled text, photo, video, audio,
+ *       sticker, file, and link bubbles natively in-chat with crimson {@code [Đã thu hồi]} spans.</li>
+ *   <li><b>ModularSync Delete Delta</b> ({@link #shouldBlockModularUnsend}): captures pre-delete
+ *       message state and blocks remote unsend-for-everyone overwrites in ModularSync chats.</li>
+ *   <li><b>Inbox Last-Message Snippet</b> ({@link #onInboxSnippetBuilt}): caches live chat snippets
+ *       and rewrites unsent tombstones in the inbox list with crimson {@code [Đã thu hồi]} badges.</li>
+ *   <li><b>Background Push Capture &amp; Guard</b> ({@link #onNewMessageNotification},
+ *       {@link #shouldKeepRecalledNotification}): captures incoming messages while backgrounded
+ *       and preserves recall notifications.</li>
+ * </ol>
+ * All host DEX class/method/field names are resolved structurally at patch time and injected via
+ * {@link #configureBridge(String)}. Zero root dependencies, Android API 26 compile-clean.
+ */
+@SuppressWarnings("unused")
+public final class MessengerRecalledMessageKeeper {
+    private static final int MAX_LIVE_VSB_CACHE = 300;
+    private static final int BADGE_CRIMSON = 0xFFE11D48;
+
+    private static final Map<String, String> BRIDGE = new ConcurrentHashMap<>();
+
+    private static final Map<String, Object> LIVE_VSB_CACHE = Collections.synchronizedMap(
+            new LinkedHashMap<String, Object>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Object> eldest) {
+                    return size() > MAX_LIVE_VSB_CACHE;
+                }
+            });
+
+    private static final Map<Object, Boolean> RESTORED_INSTANCES =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    // Cached reflection handles (lazy initialized once per classloader)
+    private static volatile boolean reflectionReady = false;
+    private static volatile Class<?> clsTextMsg;
+    private static volatile Class<?> clsPhotoMsg;
+    private static volatile Class<?> clsVideoMsg;
+    private static volatile Class<?> clsAudioMsg;
+    private static volatile Class<?> clsStickerMsg;
+    private static volatile Class<?> clsStickerAssetMsg;
+    private static volatile Class<?> clsAttachmentMsg;
+    private static volatile Class<?> clsXmaMsg;
+    private static volatile Class<?> clsTombstoneMsg;
+    private static volatile Class<?> clsTextBuilder;
+    private static volatile Class<?> clsAudioBuilder;
+    private static volatile Class<?> clsPhotoBuilder;
+    private static volatile Class<?> clsVideoBuilder;
+    private static volatile Class<?> clsPhotoModel;
+    private static volatile Class<?> clsPhotoItemBuilder;
+    private static volatile Class<?> clsVideoAttachment;
+    private static volatile Class<?> clsVideoDataSource;
+    private static volatile Class<?> clsVdsBuilder;
+    private static volatile Class<?> clsImmutableList;
+    private static volatile Class<?> clsT6mBase;
+    private static volatile Class<?> clsT6nBase;
+    private static volatile Class<?> clsSpanKey;
+    private static volatile Class<?> clsSpanVal;
+    private static volatile Class<?> clsMustacheKey;
+    private static volatile Class<?> clsMustacheVal;
+    private static volatile Class<?> clsSnippetBox;
+    private static volatile Constructor<?> ctorTextBuilderEmpty;
+    private static volatile Constructor<?> ctorTextBuilderCopy;
+    private static volatile Constructor<?> ctorAudioBuilderEmpty;
+    private static volatile Constructor<?> ctorPhotoBuilderEmpty;
+    private static volatile Constructor<?> ctorPhotoItemBuilderEmpty;
+    private static volatile Constructor<?> ctorPhotoFromBuilder;
+    private static volatile Constructor<?> ctorVideoBuilderEmpty;
+    private static volatile Constructor<?> ctorVideoAttachment;
+    private static volatile Constructor<?> ctorVdsBuilderEmpty;
+    private static volatile Constructor<?> ctorVdsFromBuilder;
+    private static volatile Method mImmutableListOfOne;
+    private static volatile Field fPhotoBuilderList;
+    private static volatile Field fVideoBuilderAttachment;
+    private static volatile Field fVdsUri;
+    private static volatile Field fVdsStreamType;
+    private static volatile Field fVideoAttachmentDuration;
+    private static volatile int vaThumbIdx = -1;
+    private static volatile int vaIdIdx = -1;
+    private static volatile int vaHeightIdx = -1;
+    private static volatile int vaWidthIdx = -1;
+    private static volatile int vaDurIdx = -1;
+    private static volatile int vaEndPosIdx = -1;
+    private static volatile int vaStartPosIdx = -1;
+    private static volatile int vaFileSizeIdx = -1;
+    private static volatile Field fPhotoItemId;
+    private static volatile Field fPhotoItemMsgId;
+    private static volatile Field fPhotoItemMime;
+    private static volatile Field fPhotoItemUri;
+    private static volatile Field fPhotoItemThumbUri;
+    private static volatile Field fPhotoItemW;
+    private static volatile Field fPhotoItemH;
+    private static volatile Field fPhotoItemThumbW;
+    private static volatile Field fPhotoItemThumbH;
+    private static volatile Constructor<?> ctorSpanVal;
+    private static volatile Constructor<?> ctorMustacheVal;
+    private static volatile Constructor<?> ctorSnippetBox;
+    private static volatile Object spanKeySingleton;
+    private static volatile Object mustacheKeySingleton;
+    private static volatile Method mT6mBuild;
+    private static volatile Method mT6mMetaPut;
+    private static volatile Method mT6nWithMeta;
+    private static volatile Method mT6nGetId;
+    private static volatile Method mT6nOfflineId;
+    private static volatile Method mT6nSender;
+    private static volatile Method mT6nTimestamp;
+    private static volatile Method mT6nIsSelf;
+    private static volatile Field fTextBuilderCharSeq;
+    private static volatile Field fTextMsgString;
+    private static volatile Field fTextMsgCharSeq;
+    private static volatile Field fTombstoneText;
+    private static volatile Field fAudioBuilderDur;
+    private static volatile Field fAudioBuilderUri;
+    private static volatile Field fAudioMsgDur;
+    private static volatile Field fAudioMsgUri;
+    private static volatile Field fSenderName;
+    private static volatile Field fSenderId;
+    private static volatile Field fSnippetCharSeq;
+    private static volatile List<FieldPair> t6nToT6mCopyPairs = Collections.emptyList();
+
+    private static final class FieldPair {
+        final Field src;
+        final Field dst;
+        final boolean copyList;
+
+        FieldPair(Field src, Field dst, boolean copyList) {
+            this.src = src;
+            this.dst = dst;
+            this.copyList = copyList;
+        }
+    }
+
+    private MessengerRecalledMessageKeeper() {}
+
+    /**
+     * Configures structurally resolved host DEX symbols at application startup.
+     * Format: {@code key=value;key2=value2;...}.
+     */
+    public static void configureBridge(String spec) {
+        if (spec == null || spec.isEmpty()) return;
+        String[] parts = spec.split(";");
+        for (String part : parts) {
+            int eq = part.indexOf('=');
+            if (eq > 0 && eq < part.length() - 1) {
+                BRIDGE.put(part.substring(0, eq).trim(), part.substring(eq + 1).trim());
+            }
+        }
+        reflectionReady = false;
+    }
+
+    private static String cfg(String key) {
+        String v = BRIDGE.get(key);
+        return v != null ? v : "";
+    }
+
+    private static void ensureReflection(ClassLoader cl) {
+        if (reflectionReady || BRIDGE.isEmpty()) return;
+        synchronized (MessengerRecalledMessageKeeper.class) {
+            if (reflectionReady) return;
+            ClassLoader loader = cl != null ? cl : MessengerRecalledMessageKeeper.class.getClassLoader();
+            clsTextMsg = loadCls(loader, cfg("textMsg"));
+            clsPhotoMsg = loadCls(loader, cfg("photoMsg"));
+            clsVideoMsg = loadCls(loader, cfg("videoMsg"));
+            clsAudioMsg = loadCls(loader, cfg("audioMsg"));
+            clsStickerMsg = loadCls(loader, cfg("stickerMsg"));
+            clsStickerAssetMsg = loadCls(loader, cfg("stickerAssetMsg"));
+            clsAttachmentMsg = loadCls(loader, cfg("attachmentMsg"));
+            clsXmaMsg = loadCls(loader, cfg("xmaMsg"));
+            clsTombstoneMsg = loadCls(loader, cfg("tombstoneMsg"));
+            clsTextBuilder = loadCls(loader, cfg("textBuilder"));
+            clsAudioBuilder = loadCls(loader, cfg("audioBuilder"));
+            clsPhotoBuilder = loadCls(loader, cfg("photoBuilder"));
+            clsVideoBuilder = loadCls(loader, cfg("videoBuilder"));
+            clsPhotoModel = loadCls(loader, "com.facebook.xapp.messaging.threadview.model.photo.Photo");
+            clsPhotoItemBuilder = loadCls(loader, cfg("photoItemBuilder"));
+            clsVideoAttachment = loadCls(loader, "com.facebook.xapp.messaging.threadview.model.video.VideoAttachment");
+            clsVideoDataSource = loadCls(loader, "com.facebook.video.engine.api.VideoDataSource");
+            clsVdsBuilder = loadCls(loader, cfg("vdsBuilder"));
+            clsImmutableList = loadCls(loader, "com.google.common.collect.ImmutableList");
+            clsT6mBase = loadCls(loader, cfg("t6mBase"));
+            clsT6nBase = loadCls(loader, cfg("t6nBase"));
+            clsSpanKey = loadCls(loader, cfg("spanKey"));
+            clsSpanVal = loadCls(loader, cfg("spanVal"));
+            clsMustacheKey = loadCls(loader, cfg("mustacheKey"));
+            clsMustacheVal = loadCls(loader, cfg("mustacheVal"));
+            clsSnippetBox = loadCls(loader, cfg("snippetBox"));
+
+            if (clsTextBuilder != null) {
+                ctorTextBuilderEmpty = findCtor(clsTextBuilder);
+                if (clsTextMsg != null) {
+                    ctorTextBuilderCopy = findCtor(clsTextBuilder, clsTextMsg);
+                }
+                fTextBuilderCharSeq = findFieldByNameOrType(clsTextBuilder, cfg("textBuilderCharSeq"), CharSequence.class);
+            }
+            if (clsTextMsg != null) {
+                fTextMsgString = findFieldByNameOrType(clsTextMsg, cfg("textMsgStr"), String.class);
+                fTextMsgCharSeq = findFieldByNameOrType(clsTextMsg, cfg("textMsgCharSeq"), CharSequence.class);
+            }
+            if (clsTombstoneMsg != null) {
+                fTombstoneText = findFieldByNameOrType(clsTombstoneMsg, cfg("tombstoneText"), String.class);
+            }
+            if (clsAudioBuilder != null) {
+                ctorAudioBuilderEmpty = findCtor(clsAudioBuilder);
+                fAudioBuilderDur = findFieldByNameOrType(clsAudioBuilder, "", long.class);
+                fAudioBuilderUri = findFieldByNameOrType(clsAudioBuilder, "", Uri.class);
+            }
+            if (clsAudioMsg != null) {
+                fAudioMsgDur = findFieldByNameOrType(clsAudioMsg, "", long.class);
+                fAudioMsgUri = findFieldByNameOrType(clsAudioMsg, "", Uri.class);
+            }
+            if (clsPhotoBuilder != null && clsPhotoModel != null && clsPhotoItemBuilder != null && clsImmutableList != null) {
+                ctorPhotoBuilderEmpty = findCtor(clsPhotoBuilder);
+                ctorPhotoItemBuilderEmpty = findCtor(clsPhotoItemBuilder);
+                ctorPhotoFromBuilder = findCtor(clsPhotoModel, clsPhotoItemBuilder);
+                fPhotoBuilderList = findFieldByNameOrType(clsPhotoBuilder, "", clsImmutableList);
+                try {
+                    mImmutableListOfOne = clsImmutableList.getMethod("of", Object.class);
+                } catch (Throwable ignored) {}
+                fPhotoItemId = findFieldByName(clsPhotoItemBuilder, cfg("pId"));
+                fPhotoItemMsgId = findFieldByName(clsPhotoItemBuilder, cfg("pMsgId"));
+                fPhotoItemMime = findFieldByName(clsPhotoItemBuilder, cfg("pMime"));
+                fPhotoItemUri = findFieldByName(clsPhotoItemBuilder, cfg("pUri"));
+                fPhotoItemThumbUri = findFieldByName(clsPhotoItemBuilder, cfg("pThumbUri"));
+                fPhotoItemW = findFieldByName(clsPhotoItemBuilder, cfg("pW"));
+                fPhotoItemH = findFieldByName(clsPhotoItemBuilder, cfg("pH"));
+                fPhotoItemThumbW = findFieldByName(clsPhotoItemBuilder, cfg("pThumbW"));
+                fPhotoItemThumbH = findFieldByName(clsPhotoItemBuilder, cfg("pThumbH"));
+            }
+            if (clsVideoBuilder != null && clsVideoAttachment != null && clsVideoDataSource != null
+                    && clsVdsBuilder != null && clsImmutableList != null) {
+                ctorVideoBuilderEmpty = findCtor(clsVideoBuilder);
+                fVideoBuilderAttachment = findFieldByNameOrType(clsVideoBuilder, "", clsVideoAttachment);
+                ctorVdsBuilderEmpty = findCtor(clsVdsBuilder);
+                ctorVdsFromBuilder = findCtor(clsVideoDataSource, clsVdsBuilder);
+                fVdsUri = findFieldByNameOrType(clsVdsBuilder, cfg("vdsUriField"), Uri.class);
+                fVdsStreamType = findFieldByName(clsVdsBuilder, cfg("vdsStreamTypeField"));
+                fVideoAttachmentDuration = findFieldByName(clsVideoAttachment, cfg("vaDurField"));
+                if (mImmutableListOfOne == null) {
+                    try {
+                        mImmutableListOfOne = clsImmutableList.getMethod("of", Object.class);
+                    } catch (Throwable ignored) {}
+                }
+                Constructor<?> bestVaCtor = null;
+                for (Constructor<?> c : clsVideoAttachment.getDeclaredConstructors()) {
+                    if (c.getParameterTypes().length >= 15
+                            && (bestVaCtor == null || c.getParameterTypes().length > bestVaCtor.getParameterTypes().length)) {
+                        bestVaCtor = c;
+                    }
+                }
+                if (bestVaCtor != null) {
+                    bestVaCtor.setAccessible(true);
+                    ctorVideoAttachment = bestVaCtor;
+                }
+                vaThumbIdx = parseIntCfg("vaThumbIdx");
+                vaIdIdx = parseIntCfg("vaIdIdx");
+                vaHeightIdx = parseIntCfg("vaHeightIdx");
+                vaWidthIdx = parseIntCfg("vaWidthIdx");
+                vaDurIdx = parseIntCfg("vaDurIdx");
+                vaEndPosIdx = parseIntCfg("vaEndPosIdx");
+                vaStartPosIdx = parseIntCfg("vaStartPosIdx");
+                vaFileSizeIdx = parseIntCfg("vaFileSizeIdx");
+            }
+            if (clsSpanKey != null) {
+                Field skf = findStaticFieldByNameOrType(clsSpanKey, cfg("spanKeyField"), clsSpanKey);
+                if (skf != null) {
+                    try { spanKeySingleton = skf.get(null); } catch (Throwable ignored) {}
+                }
+            }
+            if (clsSpanVal != null) {
+                ctorSpanVal = findCtor(clsSpanVal, Spannable.class);
+            }
+            if (clsMustacheKey != null) {
+                Field mkf = findStaticFieldByNameOrType(clsMustacheKey, cfg("mustacheKeyField"), clsMustacheKey);
+                if (mkf != null) {
+                    try { mustacheKeySingleton = mkf.get(null); } catch (Throwable ignored) {}
+                }
+            }
+            if (clsMustacheVal != null) {
+                ctorMustacheVal = findCtor(clsMustacheVal, String.class, String.class, boolean.class);
+            }
+            if (clsSnippetBox != null) {
+                ctorSnippetBox = findCtor(clsSnippetBox, CharSequence.class);
+                fSnippetCharSeq = findFieldByNameOrType(clsSnippetBox, cfg("snippetField"), CharSequence.class);
+            }
+            if (clsT6mBase != null) {
+                mT6mBuild = findMethodByName(clsT6mBase, cfg("t6mBuild"), 0);
+                mT6mMetaPut = findMethodByName(clsT6mBase, cfg("t6mMetaPut"), 2);
+            }
+            if (clsT6nBase != null) {
+                mT6nGetId = findMethodByName(clsT6nBase, cfg("t6nGetId"), 0);
+                mT6nOfflineId = findMethodByName(clsT6nBase, cfg("t6nOfflineId"), 0);
+                mT6nSender = findMethodByName(clsT6nBase, cfg("t6nSender"), 0);
+                mT6nTimestamp = findMethodByName(clsT6nBase, cfg("t6nTimestamp"), 0);
+                mT6nIsSelf = findMethodByName(clsT6nBase, cfg("t6nIsSelf"), 0);
+                mT6nWithMeta = findMethodByName(clsT6nBase, cfg("t6nWithMeta"), 2);
+            }
+            Class<?> senderCls = mT6nSender != null ? mT6nSender.getReturnType() : null;
+            if (senderCls != null && senderCls != Object.class) {
+                fSenderName = findFieldByName(senderCls, cfg("senderNameField"));
+                fSenderId = findFieldByName(senderCls, cfg("senderIdField"));
+            }
+            if (clsT6nBase != null && clsT6mBase != null) {
+                t6nToT6mCopyPairs = parseCopyPairs(clsT6nBase, clsT6mBase, cfg("copyPairs"));
+            }
+            reflectionReady = true;
+        }
+    }
+
+    // ── Layer 1: Universal ThreadView Message Marshaller ────────────────────
+
+    /** Single-argument hot-path entrypoint invoked at {@code MailboxMessageListAdapter} return. */
+    public static Object onMessageMarshalled(Object vsb) {
+        return onMessageMarshalled(vsb, null, null, 0);
+    }
+
+    /**
+     * Hooked right before {@code MailboxMessageListAdapter} returns each marshalled {@code Vsb}.
+     * Captures live messages and replaces tombstones with their preserved/restored original content.
+     */
+    public static Object onMessageMarshalled(Object vsb, Object c8Me, Object c6kn, int rowIdx) {
+        if (vsb == null) return null;
+        try {
+            ensureReflection(vsb.getClass().getClassLoader());
+            if (Boolean.TRUE.equals(RESTORED_INSTANCES.get(vsb))) {
+                return vsb;
+            }
+            boolean isTombstone = isInstance(clsTombstoneMsg, vsb);
+            if (!isTombstone) {
+                captureLiveVsb(vsb);
+                return vsb;
+            }
+            return handleTombstoneVsb(vsb);
+        } catch (Throwable t) {
+            MessengerLogger.w("onMessageMarshalled skipped: " + t.getMessage());
+            return vsb;
+        }
+    }
+
+    private static void captureLiveVsb(Object vsb) {
+        String msgId = invokeString(mT6nGetId, vsb);
+        String offlineId = invokeString(mT6nOfflineId, vsb);
+        if (msgId.isEmpty() && offlineId.isEmpty()) return;
+
+        // Avoid re-capturing an already-badged recalled bubble if recycled by Messenger
+        if (isInstance(clsTextMsg, vsb)) {
+            String rawText = readStringField(fTextMsgString, vsb);
+            if (containsRecalledBadge(rawText)) return;
+        }
+
+        if (!msgId.isEmpty()) LIVE_VSB_CACHE.put(msgId, vsb);
+        if (!offlineId.isEmpty()) LIVE_VSB_CACHE.put("ot:" + offlineId, vsb);
+
+        MessengerRecalledVaultStore.VaultEntry snap = extractEntryFromVsb(vsb, msgId, offlineId, false);
+        if (snap == null) return;
+        MessengerRecalledVaultStore.recordSnapshot(snap);
+
+        // Opportunistically pre-archive local media files (and short-lived voice/sticker files)
+        // when the feature + media archiving are enabled so deletion of local temp cache never loses them.
+        if (MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                && MessengerSettings.isRecalledMediaArchiveEnabled()
+                && !MessengerRecalledVaultStore.TYPE_TEXT.equals(snap.contentType)
+                && !snap.mediaUrl.isEmpty()) {
+            boolean isLocal = snap.mediaUrl.startsWith("/")
+                    || snap.mediaUrl.startsWith("file://")
+                    || snap.mediaUrl.startsWith("content://");
+            if (isLocal) {
+                MessengerRecalledVaultStore.archiveMediaAsync(snap, false);
+            }
+        }
+    }
+
+    private static Object handleTombstoneVsb(Object tombstoneVsb) {
+        if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)) {
+            return tombstoneVsb;
+        }
+        String msgId = invokeString(mT6nGetId, tombstoneVsb);
+        String offlineId = invokeString(mT6nOfflineId, tombstoneVsb);
+        boolean isSelf = invokeBoolean(mT6nIsSelf, tombstoneVsb);
+        if (isSelf && !MessengerSettings.isRecalledKeepOwnEnabled()) {
+            return tombstoneVsb;
+        }
+
+        Object liveVsb = lookupLiveVsb(msgId, offlineId);
+        MessengerRecalledVaultStore.VaultEntry stored =
+                MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
+
+        if (liveVsb == null && stored == null) {
+            return tombstoneVsb;
+        }
+
+        // Build or enrich permanent Vault record
+        MessengerRecalledVaultStore.VaultEntry recallRecord;
+        if (liveVsb != null) {
+            MessengerRecalledVaultStore.VaultEntry fromLive = extractEntryFromVsb(liveVsb, msgId, offlineId, true);
+            recallRecord = fromLive != null ? fromLive : stored;
+        } else {
+            recallRecord = stored;
+        }
+        if (recallRecord != null) {
+            String fallbackSender = extractSenderNameFromVsbOrTombstone(tombstoneVsb);
+            if (recallRecord.senderName.isEmpty() && !fallbackSender.isEmpty()) {
+                recallRecord = new MessengerRecalledVaultStore.VaultEntry(
+                        !recallRecord.messageId.isEmpty() ? recallRecord.messageId : msgId,
+                        !recallRecord.offlineId.isEmpty() ? recallRecord.offlineId : offlineId,
+                        recallRecord.threadId.isEmpty() ? safeCurrentThreadKey() : recallRecord.threadId,
+                        recallRecord.senderId,
+                        fallbackSender,
+                        isSelf || recallRecord.isSelf,
+                        recallRecord.contentType,
+                        recallRecord.text,
+                        recallRecord.mediaUrl,
+                        recallRecord.thumbUrl,
+                        recallRecord.archivedPath,
+                        recallRecord.durationMs,
+                        recallRecord.sentTimestampMs > 0L ? recallRecord.sentTimestampMs : invokeLong(mT6nTimestamp, tombstoneVsb),
+                        System.currentTimeMillis(),
+                        "threadview");
+            } else if (recallRecord.recalledTimestampMs <= 0L) {
+                recallRecord = recallRecord.withRecalledTimestamp(System.currentTimeMillis(), "threadview");
+            }
+            if (MessengerSettings.isRecalledVaultLogEnabled()) {
+                recallRecord = MessengerRecalledVaultStore.recordRecalled(recallRecord);
+            }
+            if (MessengerSettings.isRecalledMediaArchiveEnabled()
+                    && recallRecord != null
+                    && !MessengerRecalledVaultStore.TYPE_TEXT.equals(recallRecord.contentType)) {
+                MessengerRecalledVaultStore.archiveMediaAsync(recallRecord, true);
+            }
+        }
+
+        // Case A: Live Vsb in memory (same session) -> native restoration!
+        if (liveVsb != null) {
+            if (isInstance(clsTextMsg, liveVsb)) {
+                Object badged = buildBadgedTextFromLive(liveVsb);
+                if (badged != null) {
+                    RESTORED_INSTANCES.put(badged, Boolean.TRUE);
+                    return badged;
+                }
+            }
+            if (isInstance(clsAudioMsg, liveVsb) && recallRecord != null && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltAudio = buildArchivedAudioVsb(tombstoneVsb, recallRecord);
+                if (rebuiltAudio != null) {
+                    RESTORED_INSTANCES.put(rebuiltAudio, Boolean.TRUE);
+                    return rebuiltAudio;
+                }
+            }
+            if (isInstance(clsVideoMsg, liveVsb) && recallRecord != null && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltVideo = buildArchivedVideoVsb(tombstoneVsb, recallRecord);
+                if (rebuiltVideo != null) {
+                    RESTORED_INSTANCES.put(rebuiltVideo, Boolean.TRUE);
+                    return rebuiltVideo;
+                }
+            }
+            if (isInstance(clsPhotoMsg, liveVsb) && recallRecord != null && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltPhoto = buildArchivedPhotoVsb(tombstoneVsb, recallRecord);
+                if (rebuiltPhoto != null) {
+                    RESTORED_INSTANCES.put(rebuiltPhoto, Boolean.TRUE);
+                    return rebuiltPhoto;
+                }
+            }
+            // Photos, Videos, Audio, Stickers, Files, Links: keep live native Vsb intact AND attach crimson [Recalled] mustache badge!
+            Object badgedLive = attachMustacheToLiveVsb(liveVsb, recallRecord);
+            Object resultLive = badgedLive != null ? badgedLive : liveVsb;
+            RESTORED_INSTANCES.put(resultLive, Boolean.TRUE);
+            return resultLive;
+        }
+
+        // Case B: Cold restart / background-captured -> reconstruct native Vsb from persistent Vault!
+        if (recallRecord != null) {
+            if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(recallRecord.contentType)
+                    && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltAudio = buildArchivedAudioVsb(tombstoneVsb, recallRecord);
+                if (rebuiltAudio != null) {
+                    RESTORED_INSTANCES.put(rebuiltAudio, Boolean.TRUE);
+                    return rebuiltAudio;
+                }
+            }
+            if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(recallRecord.contentType)
+                    && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltVideo = buildArchivedVideoVsb(tombstoneVsb, recallRecord);
+                if (rebuiltVideo != null) {
+                    RESTORED_INSTANCES.put(rebuiltVideo, Boolean.TRUE);
+                    return rebuiltVideo;
+                }
+            }
+            if ((MessengerRecalledVaultStore.TYPE_PHOTO.equals(recallRecord.contentType)
+                    || MessengerRecalledVaultStore.TYPE_STICKER.equals(recallRecord.contentType))
+                    && hasSurvivingFile(recallRecord.archivedPath)) {
+                Object rebuiltPhoto = buildArchivedPhotoVsb(tombstoneVsb, recallRecord);
+                if (rebuiltPhoto != null) {
+                    RESTORED_INSTANCES.put(rebuiltPhoto, Boolean.TRUE);
+                    return rebuiltPhoto;
+                }
+            }
+            Object rebuiltText = buildRestoredTextFromEntry(tombstoneVsb, recallRecord);
+            if (rebuiltText != null) {
+                RESTORED_INSTANCES.put(rebuiltText, Boolean.TRUE);
+                return rebuiltText;
+            }
+        }
+        return tombstoneVsb;
+    }
+
+    private static Object buildBadgedTextFromLive(Object liveTextMsg) {
+        if (ctorTextBuilderCopy == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
+        try {
+            String raw = readStringField(fTextMsgString, liveTextMsg);
+            if (raw.isEmpty() && fTextMsgCharSeq != null) {
+                Object cs = fTextMsgCharSeq.get(liveTextMsg);
+                if (cs != null) raw = cs.toString();
+            }
+            if (raw.isEmpty()) return null;
+            CharSequence styled = MessengerSettings.isRecalledBadgeEnabled()
+                    ? buildBadgedText(raw)
+                    : raw;
+            Object builder = ctorTextBuilderCopy.newInstance(liveTextMsg);
+            fTextBuilderCharSeq.set(builder, styled);
+            attachSpannableMetadata(builder, styled);
+            return mT6mBuild.invoke(builder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildBadgedTextFromLive failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    private static Object buildRestoredTextFromEntry(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (ctorTextBuilderEmpty == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
+        try {
+            Object builder = ctorTextBuilderEmpty.newInstance();
+            copyT6nFieldsToBuilder(tombstoneVsb, builder);
+            String body = formatRestoredEntryBody(entry);
+            CharSequence styled = MessengerSettings.isRecalledBadgeEnabled()
+                    ? buildBadgedText(body)
+                    : body;
+            fTextBuilderCharSeq.set(builder, styled);
+            attachSpannableMetadata(builder, styled);
+            return mT6mBuild.invoke(builder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildRestoredTextFromEntry failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    private static Object buildArchivedAudioVsb(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (ctorAudioBuilderEmpty == null || mT6mBuild == null || fAudioBuilderUri == null) return null;
+        try {
+            File f = new File(entry.archivedPath);
+            if (!f.isFile() || f.length() <= 0L) return null;
+            Object builder = ctorAudioBuilderEmpty.newInstance();
+            copyT6nFieldsToBuilder(tombstoneVsb, builder);
+            fAudioBuilderUri.set(builder, Uri.fromFile(f));
+            if (fAudioBuilderDur != null && entry.durationMs > 0L) {
+                fAudioBuilderDur.setLong(builder, entry.durationMs);
+            }
+            attachRecalledMustache(builder, entry);
+            return mT6mBuild.invoke(builder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildArchivedAudioVsb failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    private static Object buildArchivedPhotoVsb(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (ctorPhotoBuilderEmpty == null || ctorPhotoItemBuilderEmpty == null || ctorPhotoFromBuilder == null
+                || mImmutableListOfOne == null || fPhotoBuilderList == null || mT6mBuild == null
+                || fPhotoItemUri == null) {
+            return null;
+        }
+        try {
+            File f = new File(entry.archivedPath);
+            if (!f.isFile() || f.length() <= 0L) return null;
+            int w = 720;
+            int h = 720;
+            try {
+                BitmapFactory.Options opts = new BitmapFactory.Options();
+                opts.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(f.getAbsolutePath(), opts);
+                if (opts.outWidth > 0 && opts.outHeight > 0) {
+                    w = opts.outWidth;
+                    h = opts.outHeight;
+                }
+            } catch (Throwable ignored) {}
+
+            String fileUri = Uri.fromFile(f).toString();
+            String mime = f.getName().endsWith(".png") ? "image/png"
+                    : f.getName().endsWith(".webp") ? "image/webp"
+                    : f.getName().endsWith(".gif") ? "image/gif"
+                    : "image/jpeg";
+            String id = !entry.messageId.isEmpty() ? entry.messageId : entry.primaryKey();
+
+            Object pb = ctorPhotoItemBuilderEmpty.newInstance();
+            if (fPhotoItemId != null && fPhotoItemId.getType() == String.class) fPhotoItemId.set(pb, id);
+            if (fPhotoItemMsgId != null && fPhotoItemMsgId.getType() == String.class) fPhotoItemMsgId.set(pb, id);
+            if (fPhotoItemMime != null && fPhotoItemMime.getType() == String.class) fPhotoItemMime.set(pb, mime);
+            if (fPhotoItemUri.getType() == String.class) fPhotoItemUri.set(pb, fileUri);
+            if (fPhotoItemThumbUri != null && fPhotoItemThumbUri.getType() == String.class) fPhotoItemThumbUri.set(pb, fileUri);
+            if (fPhotoItemW != null && fPhotoItemW.getType() == int.class) fPhotoItemW.setInt(pb, w);
+            if (fPhotoItemH != null && fPhotoItemH.getType() == int.class) fPhotoItemH.setInt(pb, h);
+            if (fPhotoItemThumbW != null && fPhotoItemThumbW.getType() == int.class) fPhotoItemThumbW.setInt(pb, w);
+            if (fPhotoItemThumbH != null && fPhotoItemThumbH.getType() == int.class) fPhotoItemThumbH.setInt(pb, h);
+
+            Object photo = ctorPhotoFromBuilder.newInstance(pb);
+            Object immList = mImmutableListOfOne.invoke(null, photo);
+            Object msgBuilder = ctorPhotoBuilderEmpty.newInstance();
+            copyT6nFieldsToBuilder(tombstoneVsb, msgBuilder);
+            fPhotoBuilderList.set(msgBuilder, immList);
+            attachRecalledMustache(msgBuilder, entry);
+            return mT6mBuild.invoke(msgBuilder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildArchivedPhotoVsb failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    private static Object buildArchivedVideoVsb(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (ctorVideoBuilderEmpty == null || fVideoBuilderAttachment == null || ctorVideoAttachment == null
+                || ctorVdsBuilderEmpty == null || ctorVdsFromBuilder == null || fVdsUri == null
+                || mImmutableListOfOne == null || mT6mBuild == null) {
+            return null;
+        }
+        try {
+            File videoFile = new File(entry.archivedPath);
+            if (!videoFile.isFile() || videoFile.length() <= 0L) return null;
+
+            int width = 720;
+            int height = 1280;
+            long durMs = entry.durationMs;
+            File thumbFile = ensureVideoThumbnailFile(videoFile);
+
+            MediaMetadataRetriever mmr = null;
+            try {
+                mmr = new MediaMetadataRetriever();
+                mmr.setDataSource(videoFile.getAbsolutePath());
+                String ws = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH);
+                String hs = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
+                String rs = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION);
+                String ds = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+                int w = ws != null ? Integer.parseInt(ws.trim()) : 0;
+                int h = hs != null ? Integer.parseInt(hs.trim()) : 0;
+                int rot = rs != null ? Integer.parseInt(rs.trim()) : 0;
+                if (w > 0 && h > 0) {
+                    if (rot == 90 || rot == 270) {
+                        width = h;
+                        height = w;
+                    } else {
+                        width = w;
+                        height = h;
+                    }
+                }
+                if (durMs <= 0L && ds != null) {
+                    long parsed = Long.parseLong(ds.trim());
+                    if (parsed > 0L) durMs = parsed;
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                if (mmr != null) {
+                    try { mmr.release(); } catch (Throwable ignored) {}
+                }
+            }
+            if (durMs <= 0L) durMs = 1000L;
+
+            Uri videoUri = Uri.fromFile(videoFile);
+            Uri thumbUri = (thumbFile != null && thumbFile.isFile() && thumbFile.length() > 0L)
+                    ? Uri.fromFile(thumbFile)
+                    : null;
+
+            Object vdsBuilder = ctorVdsBuilderEmpty.newInstance();
+            fVdsUri.set(vdsBuilder, videoUri);
+            if (fVdsStreamType != null && fVdsStreamType.getType().isEnum()) {
+                Object streamEnum = resolveEnumConstant(
+                        fVdsStreamType.getType(), "FROM_LOCAL_STORAGE", "FROM_SAVED_OFFLINE_LOCAL_FILE", "FROM_STREAM");
+                if (streamEnum != null) {
+                    fVdsStreamType.set(vdsBuilder, streamEnum);
+                }
+            }
+            Object vds = ctorVdsFromBuilder.newInstance(vdsBuilder);
+            Object sourcesList = mImmutableListOfOne.invoke(null, vds);
+
+            Class<?>[] paramTypes = ctorVideoAttachment.getParameterTypes();
+            Object[] args = new Object[paramTypes.length];
+            for (int i = 0; i < paramTypes.length; i++) {
+                Class<?> pt = paramTypes[i];
+                if (pt == int.class) args[i] = 0;
+                else if (pt == long.class) args[i] = 0L;
+                else if (pt == boolean.class) args[i] = Boolean.FALSE;
+                else if (pt.isEnum()) {
+                    args[i] = resolveEnumConstant(pt, "VIDEO_ATTACHMENT", "RECORDED_VIDEO");
+                } else if (pt == clsImmutableList) {
+                    args[i] = sourcesList;
+                } else if (java.util.Set.class.isAssignableFrom(pt)) {
+                    args[i] = Collections.singleton("videoSources");
+                }
+            }
+
+            String id = !entry.messageId.isEmpty() ? entry.messageId : entry.primaryKey();
+            if (vaIdIdx >= 0 && vaIdIdx < args.length && paramTypes[vaIdIdx] == String.class) {
+                args[vaIdIdx] = id;
+            } else {
+                for (int i = 0; i < paramTypes.length; i++) {
+                    if (paramTypes[i] == String.class && args[i] == null) {
+                        args[i] = id;
+                        break;
+                    }
+                }
+            }
+            if (vaThumbIdx >= 0 && vaThumbIdx < args.length && paramTypes[vaThumbIdx] == Uri.class && thumbUri != null) {
+                args[vaThumbIdx] = thumbUri;
+            }
+            if (vaHeightIdx >= 0 && vaHeightIdx < args.length && paramTypes[vaHeightIdx] == int.class) {
+                args[vaHeightIdx] = height;
+            }
+            if (vaWidthIdx >= 0 && vaWidthIdx < args.length && paramTypes[vaWidthIdx] == int.class) {
+                args[vaWidthIdx] = width;
+            }
+            if (vaDurIdx >= 0 && vaDurIdx < args.length && paramTypes[vaDurIdx] == long.class) {
+                args[vaDurIdx] = durMs;
+            }
+            if (vaEndPosIdx >= 0 && vaEndPosIdx < args.length && paramTypes[vaEndPosIdx] == long.class) {
+                args[vaEndPosIdx] = -1L;
+            }
+            if (vaStartPosIdx >= 0 && vaStartPosIdx < args.length && paramTypes[vaStartPosIdx] == long.class) {
+                args[vaStartPosIdx] = 0L;
+            }
+            if (vaFileSizeIdx >= 0 && vaFileSizeIdx < args.length && paramTypes[vaFileSizeIdx] == long.class) {
+                args[vaFileSizeIdx] = videoFile.length();
+            }
+
+            Object videoAttachment = ctorVideoAttachment.newInstance(args);
+            Object msgBuilder = ctorVideoBuilderEmpty.newInstance();
+            copyT6nFieldsToBuilder(tombstoneVsb, msgBuilder);
+            fVideoBuilderAttachment.set(msgBuilder, videoAttachment);
+            attachRecalledMustache(msgBuilder, entry);
+            return mT6mBuild.invoke(msgBuilder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildArchivedVideoVsb failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    static File ensureVideoThumbnailFile(File videoFile) {
+        if (videoFile == null || !videoFile.isFile() || videoFile.length() <= 0L) return null;
+        File thumb = new File(videoFile.getParentFile(), videoFile.getName() + ".thumb.jpg");
+        if (thumb.isFile() && thumb.length() > 0L) return thumb;
+        MediaMetadataRetriever mmr = null;
+        Bitmap frame = null;
+        try {
+            mmr = new MediaMetadataRetriever();
+            mmr.setDataSource(videoFile.getAbsolutePath());
+            frame = mmr.getFrameAtTime(0L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            if (frame == null) frame = mmr.getFrameAtTime(-1L);
+            if (frame == null) return null;
+            File tmp = new File(videoFile.getParentFile(), videoFile.getName() + ".thumb.tmp");
+            try (FileOutputStream fos = new FileOutputStream(tmp)) {
+                frame.compress(Bitmap.CompressFormat.JPEG, 82, fos);
+                fos.flush();
+            }
+            if (tmp.isFile() && tmp.length() > 0L && tmp.renameTo(thumb)) {
+                return thumb;
+            }
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+        } catch (Throwable ignored) {
+        } finally {
+            if (frame != null) {
+                try { frame.recycle(); } catch (Throwable ignored) {}
+            }
+            if (mmr != null) {
+                try { mmr.release(); } catch (Throwable ignored) {}
+            }
+        }
+        return null;
+    }
+
+    private static int parseIntCfg(String key) {
+        String s = cfg(key);
+        if (s.isEmpty()) return -1;
+        try {
+            return Integer.parseInt(s);
+        } catch (Throwable ignored) {
+            return -1;
+        }
+    }
+
+    private static Object resolveEnumConstant(Class<?> enumCls, String... preferredNames) {
+        if (enumCls == null || !enumCls.isEnum()) return null;
+        Object[] constants = enumCls.getEnumConstants();
+        if (constants == null || constants.length == 0) return null;
+        for (String name : preferredNames) {
+            for (Object c : constants) {
+                if (c instanceof Enum && name.equals(((Enum<?>) c).name())) {
+                    return c;
+                }
+            }
+        }
+        return constants[0];
+    }
+
+    private static void copyT6nFieldsToBuilder(Object t6nObj, Object t6mBuilder) {
+        for (FieldPair p : t6nToT6mCopyPairs) {
+            try {
+                Object val = p.src.get(t6nObj);
+                if (p.copyList && val instanceof List) {
+                    val = new ArrayList<>((List<?>) val);
+                }
+                p.dst.set(t6mBuilder, val);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    private static void attachSpannableMetadata(Object builder, CharSequence styled) {
+        if (mT6mMetaPut == null || spanKeySingleton == null || ctorSpanVal == null) return;
+        if (!(styled instanceof Spannable)) return;
+        try {
+            Object spanVal = ctorSpanVal.newInstance((Spannable) styled);
+            mT6mMetaPut.invoke(builder, spanKeySingleton, spanVal);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void attachRecalledMustache(Object builder, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (builder == null || entry == null || !MessengerSettings.isRecalledBadgeEnabled()) return;
+        if (mT6mMetaPut == null || mustacheKeySingleton == null || ctorMustacheVal == null) return;
+        try {
+            String badge = formatMediaMustacheBadge(entry);
+            Object val = ctorMustacheVal.newInstance(badge, null, Boolean.FALSE);
+            mT6mMetaPut.invoke(builder, mustacheKeySingleton, val);
+        } catch (Throwable t) {
+            MessengerLogger.w("attachRecalledMustache skipped: " + t.getMessage());
+        }
+    }
+
+    private static Object attachMustacheToLiveVsb(Object liveVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        if (liveVsb == null || entry == null || !MessengerSettings.isRecalledBadgeEnabled()) return null;
+        if (mT6nWithMeta == null || mustacheKeySingleton == null || ctorMustacheVal == null) return null;
+        try {
+            String badge = formatMediaMustacheBadge(entry);
+            Object val = ctorMustacheVal.newInstance(badge, null, Boolean.FALSE);
+            return mT6nWithMeta.invoke(liveVsb, mustacheKeySingleton, val);
+        } catch (Throwable t) {
+            MessengerLogger.w("attachMustacheToLiveVsb skipped: " + t.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): prevents Meta's
+     * killswitch from suppressing X0R's recalled media badge while preserving stock behavior.
+     */
+    public static boolean shouldSuppressMustache(String text, boolean stockSuppressed) {
+        if (text != null && containsRecalledBadge(text)) {
+            return false;
+        }
+        return stockSuppressed;
+    }
+
+    /**
+     * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): styles X0R's
+     * recalled media badge in bold crimson while leaving all stock mustache labels untouched.
+     */
+    public static CharSequence styleMustacheText(CharSequence raw) {
+        if (raw == null || raw.length() == 0) return raw;
+        if (!containsRecalledBadge(raw.toString())) return raw;
+        SpannableStringBuilder ssb = new SpannableStringBuilder(raw);
+        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return ssb;
+    }
+
+    static boolean isViewOnceEntry(MessengerRecalledVaultStore.VaultEntry entry) {
+        if (entry == null || entry.text.isEmpty()) return false;
+        String f = MessengerI18n.fold(entry.text);
+        return f.contains("tam thoi")
+                || f.contains("xem mot lan")
+                || f.contains("xem 1 lan")
+                || f.contains("view once")
+                || f.contains("ephemeral")
+                || f.contains("disappearing");
+    }
+
+    static String formatMediaMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
+        if (entry == null) return MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+        if (MessengerRecalledVaultStore.TYPE_PHOTO.equals(entry.contentType)) {
+            if (isViewOnceEntry(entry)) {
+                return MessengerI18n.t("[Đã thu hồi · Ảnh xem 1 lần]", "[Recalled · View-once photo]");
+            }
+            return MessengerI18n.t("[Đã thu hồi · Hình ảnh]", "[Recalled · Photo]");
+        }
+        if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType)) {
+            if (isViewOnceEntry(entry)) {
+                return MessengerI18n.t("[Đã thu hồi · Video xem 1 lần]", "[Recalled · View-once video]");
+            }
+            return MessengerI18n.t("[Đã thu hồi · Video]", "[Recalled · Video]");
+        }
+        if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(entry.contentType)) {
+            return MessengerI18n.t("[Đã thu hồi · Tin nhắn thoại]", "[Recalled · Voice]");
+        }
+        if (MessengerRecalledVaultStore.TYPE_STICKER.equals(entry.contentType)) {
+            return MessengerI18n.t("[Đã thu hồi · Nhãn dán]", "[Recalled · Sticker]");
+        }
+        if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType)) {
+            return MessengerI18n.t("[Đã thu hồi · Tệp]", "[Recalled · File]");
+        }
+        if (MessengerRecalledVaultStore.TYPE_LINK.equals(entry.contentType)) {
+            return MessengerI18n.t("[Đã thu hồi · Liên kết]", "[Recalled · Link]");
+        }
+        return MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+    }
+
+    // ── Layer 2: ModularSync Delete Delta Applicator ────────────────────────
+
+    /**
+     * Intercepts {@code FbnDeleteMessageDeltaApplicator.CcT(syncState, currentUserId)}.
+     * Captures the original message before deletion and returns {@code true} to keep it in-chat.
+     */
+    public static boolean shouldBlockModularUnsend(Object applicator, Object syncState, String currentUserId) {
+        if (applicator == null || syncState == null) return false;
+        try {
+            ensureReflection(applicator.getClass().getClassLoader());
+            Object dli = readFieldByName(applicator, cfg("deltaPayloadField"));
+            if (dli == null) return false;
+            // Only intercept unsend-for-everyone (replacement tombstone != null), NEVER local Delete-for-Me!
+            Object replacement = readFieldByName(dli, cfg("deltaReplacementField"));
+            if (replacement == null) return false;
+
+            String threadId = readStringByName(dli, cfg("deltaThreadField"));
+            String msgId = readStringByName(dli, cfg("deltaMsgIdField"));
+            String senderId = readStringByName(dli, cfg("deltaSenderField"));
+            boolean isSelf = currentUserId != null && !currentUserId.isEmpty() && currentUserId.equals(senderId);
+
+            if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)) {
+                return false;
+            }
+            if (isSelf && !MessengerSettings.isRecalledKeepOwnEnabled()) {
+                return false;
+            }
+
+            // Capture original message snapshot from ModularSync state map
+            String origText = extractModularMessageText(syncState, threadId, msgId);
+            MessengerRecalledVaultStore.VaultEntry snap =
+                    MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, "");
+            if ((origText != null && !origText.isEmpty()) || snap != null) {
+                MessengerRecalledVaultStore.VaultEntry entry = new MessengerRecalledVaultStore.VaultEntry(
+                        msgId,
+                        snap != null ? snap.offlineId : "",
+                        !threadId.isEmpty() ? threadId : (snap != null ? snap.threadId : ""),
+                        senderId,
+                        snap != null ? snap.senderName : "",
+                        isSelf,
+                        snap != null ? snap.contentType : MessengerRecalledVaultStore.TYPE_TEXT,
+                        (origText != null && !origText.isEmpty()) ? origText : (snap != null ? snap.text : ""),
+                        snap != null ? snap.mediaUrl : "",
+                        snap != null ? snap.thumbUrl : "",
+                        snap != null ? snap.archivedPath : "",
+                        snap != null ? snap.durationMs : 0L,
+                        snap != null ? snap.sentTimestampMs : System.currentTimeMillis(),
+                        System.currentTimeMillis(),
+                        "modular_delta");
+                if (MessengerSettings.isRecalledVaultLogEnabled()) {
+                    MessengerRecalledVaultStore.recordRecalled(entry);
+                }
+            }
+            return true;
+        } catch (Throwable t) {
+            MessengerLogger.w("shouldBlockModularUnsend skipped: " + t.getMessage());
+            return false;
+        }
+    }
+
+    private static String extractModularMessageText(Object syncState, String threadId, String msgId) {
+        if (threadId.isEmpty() || msgId.isEmpty()) return "";
+        try {
+            Object threadMapObj = readFieldByName(syncState, cfg("deltaThreadMapField"));
+            if (!(threadMapObj instanceof Map)) return "";
+            Object threadRec = ((Map<?, ?>) threadMapObj).get(threadId);
+            if (threadRec == null) return "";
+            Object msgMapObj = readFieldByName(threadRec, cfg("deltaMsgMapField"));
+            if (!(msgMapObj instanceof Map)) return "";
+            Object msgObj = ((Map<?, ?>) msgMapObj).get(msgId);
+            if (msgObj == null) return "";
+            // Scan safe non-ID String fields / toString() fallback
+            String best = "";
+            for (Field f : msgObj.getClass().getDeclaredFields()) {
+                if (Modifier.isStatic(f.getModifiers())) continue;
+                if (f.getType() == String.class) {
+                    f.setAccessible(true);
+                    String val = (String) f.get(msgObj);
+                    if (val != null && !val.isEmpty() && !val.equals(msgId) && !val.equals(threadId)
+                            && !isUnsentSnippetText(val) && val.length() > best.length()) {
+                        best = val;
+                    }
+                }
+            }
+            return best;
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    // ── Layer 3: Inbox Last-Message Snippet Restoration ─────────────────────
+
+    /**
+     * Hooked at return of {@code LastMessageSnippetImpl.A01(ThreadSummary)}.
+     * Passively caches live snippets and rewrites unsent tombstones into crimson-badged previews.
+     */
+    public static Object onInboxSnippetBuilt(Object threadSummary, Object snippetBox) {
+        if (threadSummary == null || snippetBox == null) return snippetBox;
+        try {
+            ensureReflection(snippetBox.getClass().getClassLoader());
+            String threadKey = extractThreadKeyFromSummary(threadSummary);
+            if (threadKey.isEmpty()) return snippetBox;
+
+            CharSequence rawCs = readSnippetCharSeq(snippetBox);
+            if (rawCs == null || rawCs.length() == 0) return snippetBox;
+            String rawStr = rawCs.toString().trim();
+            if (rawStr.isEmpty() || containsRecalledBadge(rawStr)) return snippetBox;
+
+            if (!isUnsentSnippetText(rawStr)) {
+                MessengerRecalledVaultStore.recordLiveThreadSnippet(threadKey, rawStr);
+                return snippetBox;
+            }
+
+            if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                    || !MessengerSettings.isRecalledInboxSnippetEnabled()) {
+                return snippetBox;
+            }
+
+            String restoredPreview = "";
+            MessengerRecalledVaultStore.VaultEntry latest =
+                    MessengerRecalledVaultStore.findLatestRecalledForThread(threadKey);
+            if (latest != null) {
+                restoredPreview = latest.displayPreview();
+            }
+            if (restoredPreview.isEmpty()) {
+                restoredPreview = MessengerRecalledVaultStore.getLastLiveThreadSnippet(threadKey);
+            }
+            if (restoredPreview.isEmpty()) return snippetBox;
+            if (restoredPreview.length() > 96) {
+                restoredPreview = restoredPreview.substring(0, 95) + "…";
+            }
+
+            CharSequence styled = buildInboxRecalledSnippet(restoredPreview);
+            if (ctorSnippetBox != null) {
+                return ctorSnippetBox.newInstance(styled);
+            }
+            if (fSnippetCharSeq != null) {
+                fSnippetCharSeq.set(snippetBox, styled);
+            }
+            return snippetBox;
+        } catch (Throwable t) {
+            MessengerLogger.w("onInboxSnippetBuilt skipped: " + t.getMessage());
+            return snippetBox;
+        }
+    }
+
+    // ── Layer 4: Background Notification Capture & Guard ────────────────────
+
+    /**
+     * Hooked at exit of {@code NewMessageNotification.<init>}. Captures incoming messages even
+     * when Messenger is closed/backgrounded so fast recalls before opening chat are still saved.
+     */
+    public static void onNewMessageNotification(Object notif) {
+        if (notif == null) return;
+        try {
+            Object msgObj = findFieldObjectByTypeSuffix(notif, ".Message");
+            Object summaryObj = findFieldObjectByTypeSuffix(notif, ".ThreadSummary");
+            String threadKey = summaryObj != null ? extractThreadKeyFromSummary(summaryObj) : "";
+            String msgId = "";
+            String offlineId = "";
+            String senderName = "";
+            String text = "";
+            long ts = System.currentTimeMillis();
+
+            if (msgObj != null) {
+                if (threadKey.isEmpty()) {
+                    Object tk = findFieldObjectByTypeSuffix(msgObj, ".ThreadKey");
+                    if (tk != null) threadKey = tk.toString();
+                }
+                for (Field f : msgObj.getClass().getDeclaredFields()) {
+                    if (Modifier.isStatic(f.getModifiers())) continue;
+                    String tn = f.getType().getName();
+                    f.setAccessible(true);
+                    Object v = f.get(msgObj);
+                    if (v == null) continue;
+                    if (tn.endsWith(".SecretString")) {
+                        String s = extractSecretString(v);
+                        if (!s.isEmpty() && s.length() > text.length()) {
+                            text = s;
+                        }
+                    } else if (tn.endsWith(".ParticipantInfo")) {
+                        String sn = extractParticipantDisplayName(v);
+                        if (!sn.isEmpty()) senderName = sn;
+                    } else if (f.getType() == String.class) {
+                        String s = (String) v;
+                        if (s.startsWith("m_") || s.startsWith("mid.$")) {
+                            if (msgId.isEmpty()) msgId = s;
+                        } else if (s.length() >= 14 && s.length() <= 24 && isAllDigits(s)) {
+                            if (offlineId.isEmpty()) offlineId = s;
+                        }
+                    } else if (f.getType() == long.class) {
+                        long lv = (Long) v;
+                        if (lv > 1_600_000_000_000L && lv < 4_000_000_000_000L) {
+                            ts = lv;
+                        }
+                    }
+                }
+            }
+            if (text.isEmpty()) {
+                // Fallback to notification preview string fields
+                for (Field f : notif.getClass().getDeclaredFields()) {
+                    if (Modifier.isStatic(f.getModifiers()) || f.getType() != String.class) continue;
+                    f.setAccessible(true);
+                    String s = (String) f.get(notif);
+                    if (s != null && s.length() > text.length() && !s.startsWith("http")
+                            && !s.contains("com.facebook.") && !isUnsentSnippetText(s)) {
+                        text = s;
+                    }
+                }
+            }
+            if (msgId.isEmpty() && offlineId.isEmpty()) return;
+            if (text.isEmpty() || isUnsentSnippetText(text)) return;
+
+            MessengerRecalledVaultStore.VaultEntry snap = new MessengerRecalledVaultStore.VaultEntry(
+                    msgId, offlineId, threadKey, "", senderName, false,
+                    MessengerRecalledVaultStore.TYPE_TEXT, text, "", "", "",
+                    0L, ts, 0L, "notification");
+            MessengerRecalledVaultStore.recordSnapshot(snap);
+            if (!threadKey.isEmpty()) {
+                MessengerRecalledVaultStore.recordLiveThreadSnippet(threadKey, text);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static boolean shouldKeepRecalledNotification() {
+        return MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT);
+    }
+
+    // ── Content Extraction Helpers ──────────────────────────────────────────
+
+    private static MessengerRecalledVaultStore.VaultEntry extractEntryFromVsb(
+            Object vsb, String msgId, String offlineId, boolean isRecall) {
+        String threadId = safeCurrentThreadKey();
+        Object sender = invokeObject(mT6nSender, vsb);
+        String senderName = sender != null ? readStringField(fSenderName, sender) : "";
+        String senderId = sender != null ? readStringField(fSenderId, sender) : "";
+        boolean isSelf = invokeBoolean(mT6nIsSelf, vsb);
+        long sentTs = invokeLong(mT6nTimestamp, vsb);
+        long recalledTs = isRecall ? System.currentTimeMillis() : 0L;
+
+        String type = MessengerRecalledVaultStore.TYPE_OTHER;
+        String text = "";
+        String mediaUrl = "";
+        String thumbUrl = "";
+        long durationMs = 0L;
+
+        if (isInstance(clsTextMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_TEXT;
+            text = readStringField(fTextMsgString, vsb);
+            if (text.isEmpty() && fTextMsgCharSeq != null) {
+                try {
+                    Object cs = fTextMsgCharSeq.get(vsb);
+                    if (cs != null) text = cs.toString();
+                } catch (Throwable ignored) {}
+            }
+        } else if (isInstance(clsPhotoMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_PHOTO;
+            String[] urls = extractPhotoUrls(vsb);
+            mediaUrl = urls[0];
+            thumbUrl = urls[1];
+            text = urls[2];
+        } else if (isInstance(clsVideoMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_VIDEO;
+            String[] urls = extractVideoInfo(vsb);
+            mediaUrl = urls[0];
+            thumbUrl = urls[1];
+            text = urls[2];
+            if (fVideoAttachmentDuration != null) {
+                try {
+                    Object va = findFieldObjectByTypeSuffix(vsb, ".VideoAttachment");
+                    if (va != null && fVideoAttachmentDuration.getType() == long.class) {
+                        long dv = fVideoAttachmentDuration.getLong(va);
+                        if (dv > 0L) durationMs = dv;
+                    }
+                } catch (Throwable ignored) {}
+            }
+        } else if (isInstance(clsAudioMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_AUDIO;
+            if (fAudioMsgDur != null) {
+                try { durationMs = fAudioMsgDur.getLong(vsb); } catch (Throwable ignored) {}
+            }
+            if (fAudioMsgUri != null) {
+                try {
+                    Object u = fAudioMsgUri.get(vsb);
+                    if (u != null) mediaUrl = u.toString();
+                } catch (Throwable ignored) {}
+            }
+        } else if (isInstance(clsStickerMsg, vsb) || isInstance(clsStickerAssetMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_STICKER;
+            String[] info = extractStickerInfo(vsb);
+            mediaUrl = info[0];
+            thumbUrl = info[1];
+            text = info[2];
+        } else if (isInstance(clsAttachmentMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_FILE;
+            String[] info = extractGenericObjectUrlsAndText(vsb, 2);
+            mediaUrl = info[0];
+            text = info[1];
+        } else if (isInstance(clsXmaMsg, vsb)) {
+            type = MessengerRecalledVaultStore.TYPE_LINK;
+            String[] info = extractGenericObjectUrlsAndText(vsb, 1);
+            mediaUrl = info[0];
+            text = info[1];
+        } else {
+            return null; // Skip AdminMessage / ThreadHeader / Presence / unknown system rows
+        }
+
+        if (text.isEmpty() && mediaUrl.isEmpty() && thumbUrl.isEmpty()
+                && MessengerRecalledVaultStore.TYPE_TEXT.equals(type)) {
+            return null;
+        }
+        return new MessengerRecalledVaultStore.VaultEntry(
+                msgId, offlineId, threadId, senderId, senderName, isSelf,
+                type, text, mediaUrl, thumbUrl, "", durationMs, sentTs, recalledTs, "threadview");
+    }
+
+    private static String[] extractPhotoUrls(Object photoMsg) {
+        String bestUrl = "";
+        String thumb = "";
+        String caption = "";
+        try {
+            for (Field f : photoMsg.getClass().getDeclaredFields()) {
+                if (Modifier.isStatic(f.getModifiers())) continue;
+                f.setAccessible(true);
+                Object v = f.get(photoMsg);
+                if (v instanceof List && !((List<?>) v).isEmpty()) {
+                    Object firstPhoto = ((List<?>) v).get(0);
+                    if (firstPhoto != null) {
+                        List<String> uris = new ArrayList<>();
+                        collectUrisAndStrings(firstPhoto, 1, uris, null);
+                        for (String u : uris) {
+                            if (u.startsWith("file://") || u.startsWith("/") || u.startsWith("content://")) {
+                                bestUrl = u;
+                                break;
+                            }
+                            if (bestUrl.isEmpty()) bestUrl = u;
+                            else if (thumb.isEmpty() && !u.equals(bestUrl)) thumb = u;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return new String[]{bestUrl, thumb, caption};
+    }
+
+    private static String[] extractVideoInfo(Object videoMsg) {
+        String bestUrl = "";
+        String thumb = "";
+        String caption = "";
+        try {
+            Object va = findFieldObjectByTypeSuffix(videoMsg, ".VideoAttachment");
+            if (va != null) {
+                List<String> uris = new ArrayList<>();
+                collectUrisAndStrings(va, 2, uris, null);
+                for (String u : uris) {
+                    if (u.contains(".mp4") || u.startsWith("file://") || u.startsWith("/")) {
+                        if (bestUrl.isEmpty()) bestUrl = u;
+                    } else if (thumb.isEmpty()) {
+                        thumb = u;
+                    }
+                }
+                if (bestUrl.isEmpty() && !uris.isEmpty()) bestUrl = uris.get(0);
+            }
+        } catch (Throwable ignored) {}
+        return new String[]{bestUrl, thumb, caption};
+    }
+
+    private static String[] extractStickerInfo(Object stickerMsg) {
+        String bestUrl = "";
+        String thumb = "";
+        String label = "";
+        try {
+            Object st = findFieldObjectByTypeSuffix(stickerMsg, ".Sticker");
+            if (st != null) {
+                List<String> uris = new ArrayList<>();
+                List<String> labels = new ArrayList<>();
+                collectUrisAndStrings(st, 1, uris, labels);
+                for (String u : uris) {
+                    if (u.startsWith("file://") || u.startsWith("/")) {
+                        bestUrl = u;
+                        break;
+                    }
+                    if (bestUrl.isEmpty()) bestUrl = u;
+                    else if (thumb.isEmpty() && !u.equals(bestUrl)) thumb = u;
+                }
+                for (String l : labels) {
+                    if (l.length() >= 2 && l.length() <= 80 && !isAllDigits(l)) {
+                        label = l;
+                        break;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return new String[]{bestUrl, thumb, label};
+    }
+
+    private static String[] extractGenericObjectUrlsAndText(Object obj, int depth) {
+        List<String> uris = new ArrayList<>();
+        List<String> texts = new ArrayList<>();
+        collectUrisAndStrings(obj, depth, uris, texts);
+        String url = uris.isEmpty() ? "" : uris.get(0);
+        StringBuilder sb = new StringBuilder();
+        for (String t : texts) {
+            if (t.length() < 2 || t.length() > 240 || isAllDigits(t) || t.startsWith("m_") || t.startsWith("mid.$")) {
+                continue;
+            }
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(t);
+            if (sb.length() > 200) break;
+        }
+        return new String[]{url, sb.toString()};
+    }
+
+    private static void collectUrisAndStrings(Object obj, int depth, List<String> uris, List<String> texts) {
+        if (obj == null || depth < 0) return;
+        for (Field f : obj.getClass().getDeclaredFields()) {
+            if (Modifier.isStatic(f.getModifiers())) continue;
+            try {
+                f.setAccessible(true);
+                Object v = f.get(obj);
+                if (v == null) continue;
+                if (v instanceof Uri) {
+                    String s = v.toString().trim();
+                    if (isPlausibleMediaUri(s) && !uris.contains(s)) uris.add(s);
+                } else if (v instanceof String) {
+                    String s = ((String) v).trim();
+                    if (isPlausibleMediaUri(s)) {
+                        if (!uris.contains(s)) uris.add(s);
+                    } else if (texts != null && !s.isEmpty() && !texts.contains(s)) {
+                        texts.add(s);
+                    }
+                } else if (depth > 0 && v instanceof List) {
+                    List<?> list = (List<?>) v;
+                    for (int i = 0; i < Math.min(3, list.size()); i++) {
+                        collectUrisAndStrings(list.get(i), depth - 1, uris, texts);
+                    }
+                } else if (depth > 0 && !v.getClass().isPrimitive()
+                        && !v.getClass().getName().startsWith("java.")
+                        && !v.getClass().getName().startsWith("android.")) {
+                    collectUrisAndStrings(v, depth - 1, uris, texts);
+                }
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    private static boolean isPlausibleMediaUri(String s) {
+        if (s == null || s.length() < 6) return false;
+        return s.startsWith("https://") || s.startsWith("http://")
+                || s.startsWith("file://") || s.startsWith("content://")
+                || (s.startsWith("/") && (s.contains("/cache/") || s.contains("/files/")
+                || s.contains("/storage/") || s.contains("/data/")));
+    }
+
+    // ── Styling & Detection Utilities (Package-Visible for Unit Tests) ──────
+
+    static SpannableStringBuilder buildBadgedText(String originalText) {
+        String badge = MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+        SpannableStringBuilder ssb = new SpannableStringBuilder();
+        ssb.append(originalText != null ? originalText : "");
+        if (ssb.length() > 0) ssb.append('\n');
+        int start = ssb.length();
+        ssb.append(badge);
+        int end = ssb.length();
+        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new RelativeSizeSpan(0.82f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return ssb;
+    }
+
+    static SpannableStringBuilder buildInboxRecalledSnippet(String preview) {
+        String badge = MessengerI18n.t("[Đã thu hồi] ", "[Recalled] ");
+        SpannableStringBuilder ssb = new SpannableStringBuilder();
+        ssb.append(badge);
+        int badgeEnd = ssb.length();
+        ssb.append(preview != null ? preview : "");
+        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return ssb;
+    }
+
+    static String formatRestoredEntryBody(MessengerRecalledVaultStore.VaultEntry entry) {
+        if (MessengerRecalledVaultStore.TYPE_TEXT.equals(entry.contentType) && !entry.text.isEmpty()) {
+            return entry.text;
+        }
+        String label;
+        if (MessengerRecalledVaultStore.TYPE_PHOTO.equals(entry.contentType)) {
+            label = MessengerI18n.t("📷 Ảnh đã thu hồi (Xem trong Kho X0R)", "📷 Recalled photo (View in X0R Vault)");
+        } else if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType)) {
+            label = MessengerI18n.t("🎬 Video đã thu hồi (Xem trong Kho X0R)", "🎬 Recalled video (View in X0R Vault)");
+        } else if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(entry.contentType)) {
+            String dur = MessengerRecalledVaultStore.formatDuration(entry.durationMs);
+            label = dur.isEmpty()
+                    ? MessengerI18n.t("🎤 Tin nhắn thoại đã thu hồi (Nghe trong Kho X0R)", "🎤 Recalled voice note (Play in X0R Vault)")
+                    : MessengerI18n.t("🎤 Tin nhắn thoại (" + dur + ") đã thu hồi (Nghe trong Kho X0R)",
+                            "🎤 Recalled voice note (" + dur + ") (Play in X0R Vault)");
+        } else if (MessengerRecalledVaultStore.TYPE_STICKER.equals(entry.contentType)) {
+            label = MessengerI18n.t("🎨 Nhãn dán đã thu hồi", "🎨 Recalled sticker");
+        } else if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType)) {
+            label = MessengerI18n.t("📎 Tệp đã thu hồi", "📎 Recalled attachment");
+        } else if (MessengerRecalledVaultStore.TYPE_LINK.equals(entry.contentType)) {
+            label = MessengerI18n.t("🔗 Liên kết đã thu hồi", "🔗 Recalled link");
+        } else {
+            label = MessengerI18n.t("💬 Tin nhắn đã thu hồi", "💬 Recalled message");
+        }
+        if (!entry.text.isEmpty()) {
+            return label + "\n" + entry.text;
+        }
+        return label;
+    }
+
+    static boolean containsRecalledBadge(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.contains("[Đã thu hồi") || s.contains("[Recalled") || s.contains("[Geri alındı");
+    }
+
+    public static boolean isUnsentSnippetText(String text) {
+        if (text == null || text.trim().isEmpty()) return false;
+        String low = text.trim().toLowerCase(Locale.ROOT);
+        if (low.contains("unsent a message")
+                || low.contains("removed a message")
+                || low.contains("đã thu hồi một tin nhắn")
+                || low.contains("đã xóa một tin nhắn")
+                || low.contains("đã xoá một tin nhắn")
+                || low.contains("đã gỡ một tin nhắn")
+                || low.contains("bir mesajı geri aldı")
+                || low.contains("mesaj geri alındı")) {
+            return true;
+        }
+        String folded = MessengerI18n.fold(low);
+        return folded.contains("da thu hoi mot tin nhan")
+                || folded.contains("da xoa mot tin nhan")
+                || folded.contains("da go mot tin nhan")
+                || folded.contains("bir mesaji geri aldi");
+    }
+
+    static String parseSenderFromTombstoneText(String tombstoneText) {
+        if (tombstoneText == null || tombstoneText.trim().isEmpty()) return "";
+        String t = tombstoneText.trim();
+        String[] markers = {
+                " đã thu hồi một tin nhắn",
+                " đã xóa một tin nhắn",
+                " đã xoá một tin nhắn",
+                " đã gỡ một tin nhắn",
+                " unsent a message",
+                " removed a message",
+                " bir mesajı geri aldı"
+        };
+        String low = t.toLowerCase(Locale.ROOT);
+        for (String m : markers) {
+            int idx = low.indexOf(m);
+            if (idx > 0) {
+                String name = t.substring(0, idx).trim();
+                if (!"you".equalsIgnoreCase(name) && !"bạn".equalsIgnoreCase(name)) {
+                    return name;
+                }
+            }
+        }
+        return "";
+    }
+
+    // ── Reflection Utilities ────────────────────────────────────────────────
+
+    private static Object lookupLiveVsb(String msgId, String offlineId) {
+        if (!msgId.isEmpty()) {
+            Object hit = LIVE_VSB_CACHE.get(msgId);
+            if (hit != null) return hit;
+        }
+        if (!offlineId.isEmpty()) {
+            Object hit = LIVE_VSB_CACHE.get("ot:" + offlineId);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    private static String extractSenderNameFromVsbOrTombstone(Object tombstoneVsb) {
+        Object sender = invokeObject(mT6nSender, tombstoneVsb);
+        String name = sender != null ? readStringField(fSenderName, sender) : "";
+        if (!name.isEmpty()) return name;
+        String tombStr = readStringField(fTombstoneText, tombstoneVsb);
+        return parseSenderFromTombstoneText(tombStr);
+    }
+
+    private static String safeCurrentThreadKey() {
+        try {
+            String k = MessengerPrivacySafetyHelpers.getLastOpenedChatThreadKey();
+            return k != null ? k : "";
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    private static boolean hasSurvivingFile(String path) {
+        if (path == null || path.isEmpty()) return false;
+        File f = new File(path);
+        return f.isFile() && f.length() > 0L;
+    }
+
+    private static CharSequence readSnippetCharSeq(Object snippetBox) {
+        if (fSnippetCharSeq != null) {
+            try {
+                Object v = fSnippetCharSeq.get(snippetBox);
+                if (v instanceof CharSequence) return (CharSequence) v;
+            } catch (Throwable ignored) {}
+        }
+        try {
+            Method m = snippetBox.getClass().getMethod("getText");
+            Object v = m.invoke(snippetBox);
+            if (v instanceof CharSequence) return (CharSequence) v;
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    private static String extractThreadKeyFromSummary(Object summary) {
+        Object tk = findFieldObjectByTypeSuffix(summary, ".ThreadKey");
+        return tk != null ? tk.toString() : "";
+    }
+
+    private static String extractSecretString(Object secretStr) {
+        if (secretStr == null) return "";
+        for (Field f : secretStr.getClass().getDeclaredFields()) {
+            if (!Modifier.isStatic(f.getModifiers()) && f.getType() == String.class) {
+                try {
+                    f.setAccessible(true);
+                    String s = (String) f.get(secretStr);
+                    if (s != null && !s.isEmpty()) return s;
+                } catch (Throwable ignored) {}
+            }
+        }
+        return "";
+    }
+
+    private static String extractParticipantDisplayName(Object participantInfo) {
+        if (participantInfo == null) return "";
+        for (Field f : participantInfo.getClass().getDeclaredFields()) {
+            if (!Modifier.isStatic(f.getModifiers()) && f.getType().getName().endsWith(".SecretString")) {
+                try {
+                    f.setAccessible(true);
+                    String s = MessengerRecalledVaultStore.sanitizeSenderName(extractSecretString(f.get(participantInfo)));
+                    if (!s.isEmpty() && !s.contains("@") && !isAllDigits(s)) return s;
+                } catch (Throwable ignored) {}
+            }
+        }
+        return "";
+    }
+
+    private static Object findFieldObjectByTypeSuffix(Object owner, String suffix) {
+        if (owner == null) return null;
+        for (Class<?> c = owner.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                if (Modifier.isStatic(f.getModifiers())) continue;
+                if (f.getType().getName().endsWith(suffix)) {
+                    try {
+                        f.setAccessible(true);
+                        Object v = f.get(owner);
+                        if (v != null) return v;
+                    } catch (Throwable ignored) {}
+                }
+            }
+        }
+        return null;
+    }
+
+    private static List<FieldPair> parseCopyPairs(Class<?> srcCls, Class<?> dstCls, String spec) {
+        if (spec == null || spec.isEmpty()) return Collections.emptyList();
+        List<FieldPair> list = new ArrayList<>();
+        for (String token : spec.split(",")) {
+            int arrow = token.indexOf('>');
+            if (arrow <= 0 || arrow >= token.length() - 1) continue;
+            String srcName = token.substring(0, arrow).trim();
+            String dstName = token.substring(arrow + 1).trim();
+            Field sf = findFieldByName(srcCls, srcName);
+            Field df = findFieldByName(dstCls, dstName);
+            if (sf != null && df != null && sf.getType() == df.getType()) {
+                list.add(new FieldPair(sf, df, List.class.isAssignableFrom(sf.getType())));
+            }
+        }
+        return list;
+    }
+
+    private static Class<?> loadCls(ClassLoader cl, String name) {
+        return app.zaxor.aurora.AuroraReflectCache.findClass(cl, name);
+    }
+
+    private static boolean isInstance(Class<?> cls, Object obj) {
+        return cls != null && obj != null && cls.isInstance(obj);
+    }
+
+    private static Constructor<?> findCtor(Class<?> cls, Class<?>... params) {
+        return app.zaxor.aurora.AuroraReflectCache.findConstructor(cls, params);
+    }
+
+    private static Method findMethodByName(Class<?> cls, String name, int paramCount) {
+        if (cls == null || name == null || name.isEmpty()) return null;
+        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
+            for (Method m : c.getDeclaredMethods()) {
+                if (m.getName().equals(name) && m.getParameterTypes().length == paramCount) {
+                    m.setAccessible(true);
+                    return m;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Field findFieldByName(Class<?> cls, String name) {
+        Field f = app.zaxor.aurora.AuroraReflectCache.findField(cls, name);
+        if (f != null && !Modifier.isStatic(f.getModifiers())) {
+            return f;
+        }
+        return null;
+    }
+
+    private static Field findFieldByNameOrType(Class<?> cls, String name, Class<?> type) {
+        Field byName = findFieldByName(cls, name);
+        if (byName != null) return byName;
+        if (cls == null || type == null) return null;
+        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                if (!Modifier.isStatic(f.getModifiers()) && f.getType() == type) {
+                    f.setAccessible(true);
+                    return f;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Field findStaticFieldByNameOrType(Class<?> cls, String name, Class<?> type) {
+        if (cls == null) return null;
+        if (name != null && !name.isEmpty()) {
+            Field f = app.zaxor.aurora.AuroraReflectCache.findField(cls, name);
+            if (f != null && Modifier.isStatic(f.getModifiers())) {
+                return f;
+            }
+        }
+        for (Field f : cls.getDeclaredFields()) {
+            if (Modifier.isStatic(f.getModifiers()) && f.getType() == type) {
+                f.setAccessible(true);
+                return f;
+            }
+        }
+        return null;
+    }
+
+    private static Object readFieldByName(Object obj, String name) {
+        if (obj == null || name == null || name.isEmpty()) return null;
+        Field f = findFieldByName(obj.getClass(), name);
+        if (f == null) return null;
+        try { return f.get(obj); } catch (Throwable ignored) { return null; }
+    }
+
+    private static String readStringByName(Object obj, String name) {
+        Object v = readFieldByName(obj, name);
+        return v instanceof String ? (String) v : "";
+    }
+
+    private static String readStringField(Field f, Object obj) {
+        if (f == null || obj == null) return "";
+        try {
+            Object v = f.get(obj);
+            return v != null ? v.toString() : "";
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    private static Object invokeObject(Method m, Object target) {
+        if (m == null || target == null) return null;
+        try { return m.invoke(target); } catch (Throwable ignored) { return null; }
+    }
+
+    private static String invokeString(Method m, Object target) {
+        Object v = invokeObject(m, target);
+        return v != null ? v.toString().trim() : "";
+    }
+
+    private static long invokeLong(Method m, Object target) {
+        Object v = invokeObject(m, target);
+        return v instanceof Number ? ((Number) v).longValue() : 0L;
+    }
+
+    private static boolean invokeBoolean(Method m, Object target) {
+        Object v = invokeObject(m, target);
+        return Boolean.TRUE.equals(v);
+    }
+
+    private static boolean isAllDigits(String s) {
+        if (s == null || s.isEmpty()) return false;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c < '0' || c > '9') return false;
+        }
+        return true;
+    }
+
+    static void resetForTest() {
+        LIVE_VSB_CACHE.clear();
+        RESTORED_INSTANCES.clear();
+        BRIDGE.clear();
+        reflectionReady = false;
+    }
+}

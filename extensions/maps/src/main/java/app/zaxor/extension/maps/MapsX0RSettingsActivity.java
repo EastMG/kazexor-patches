@@ -663,9 +663,13 @@ public final class MapsX0RSettingsActivity extends Activity {
         }
         if (ZaxorMapsPrefs.navZoomControlsPatched()) {
             addBoolToggle(box, t("Nút phóng to/thu nhỏ (+/-) khi dẫn đường", "Navigation Zoom Controls (+/-)"),
-                    t("Hiện cụm nút +/- dùng cử chỉ chạm đa điểm mượt mà mọi phiên bản Maps", "Floating multi-touch +/- zoom cluster safe across all Maps versions"),
+                    t("Hiện cụm nút +/- có tay kéo lên/xuống dọc cạnh phải, mượt trên mọi phiên bản Maps", "Draggable right-edge multi-touch +/- zoom capsule safe across all Maps versions"),
                     ZaxorMapsPrefs.NAV_ZOOM_CONTROLS,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_NAV_ZOOM_CONTROLS, on));
+            addBoolToggle(box, t("Tự động Zoom & Nghiêng 3D theo tốc độ (50 km/h)", "Speed-Adaptive Auto-Zoom & 3D Tilt (50 km/h)"),
+                    t("Phóng to + nghiêng 3D khi đi nội đô <= 50 km/h (dễ vào vòng xuyến/ngã rẽ) và thu nhỏ khi lên cao tốc >= 80 km/h", "Automatically zooms in & tilts 3D in city traffic <= 50 km/h and zooms out on highways >= 80 km/h"),
+                    ZaxorMapsPrefs.SPEED_AUTO_ZOOM_TILT,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_SPEED_AUTO_ZOOM_TILT, on));
         }
         if (ZaxorMapsPrefs.declutterUiPatched()) {
             addBoolToggle(box, t("Ẩn quảng cáo, Ask Maps & thẻ rác", "Hide Ads, Ask Maps & UI Clutter"),
@@ -711,6 +715,12 @@ public final class MapsX0RSettingsActivity extends Activity {
                     t("Tính điểm vòng né hành lang camera giám sát trên tuyến đường", "Compute corridor detour waypoints around ALPR/Flock cameras"),
                     ZaxorMapsPrefs.AVOID_FLOCK_CAMERAS,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AVOID_FLOCK_CAMERAS, on));
+            addActionRow(box, t("Báo cáo giao thông nhanh (kiểu Waze)", "Quick Road Hazard Report (Waze-style)"),
+                    t("Ghi nhận nhanh Cảnh sát / Camera / Tai nạn / Ùn tắc tại tọa độ GPS hiện tại (lưu cục bộ + GeoJSON)", "1-tap report Police / Speed Camera / Accident / Jam at current GPS fix (local radar + GeoJSON)"),
+                    () -> MapsCommunityAlertsAndOfflineEngine.showQuickHazardReportDialog(this));
+            addActionRow(box, t("Phân tích chi tiết các đoạn thu phí (Toll Breakdown)", "Route Toll Sections Breakdown"),
+                    t("Quét danh sách cao tốc & đoạn có thu phí (CT.01, D1, A1, BOT, Mýtné, Toll) trên lộ trình đang xem", "Lists detected expressways & toll corridors (CT.01, D1, A1, Toll, Mýtné) from active route preview"),
+                    () -> MapsCommunityAlertsAndOfflineEngine.showRouteTollBreakdownDialog(this));
         }
         if (ZaxorMapsPrefs.offlineMapGuardPatched()) {
             addBoolToggle(box, t("Bản đồ Ngoại tuyến Nâng cao (Chống hết hạn +10 năm)", "Better Offline Maps (Anti-Expiry +10y Guard)"),
