@@ -1,3 +1,9 @@
+## [1.133.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.1...v1.133.1-dev.2) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **zalo:** clear opaque ZdsTabBar background and use full capsule radius for Timeline glass pill ([ea77a83](https://github.com/k4z3x0r/kazexor-patches/commit/ea77a83826991115f4faf5d74f26b95c4672f9d7))
+
 ## [1.133.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.0...v1.133.1-dev.1) (2026-12-12)
 
 ### 🐛 Bug Fixes
