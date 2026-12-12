@@ -1,3 +1,9 @@
+## [1.126.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 30 evergreen offline features across 5 Wave engines with unit tests ([c6f8ba0](https://github.com/k4z3x0r/kazexor-patches/commit/c6f8ba0831c14fe5b03e686c16fd6d99ea9f5851))
+
 ## [1.126.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
