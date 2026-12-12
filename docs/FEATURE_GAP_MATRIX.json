@@ -3106,7 +3106,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 60,
+      "our_patch_count": 61,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -5139,7 +5139,7 @@
           "rationale": "Equivalent Zalo Video recommendation hiding already implemented"
         }
       ],
-      "live_patch_count": 60,
+      "live_patch_count": 61,
       "status_breakdown": {
         "ALREADY_IMPLEMENTED": 97,
         "DUPLICATE": 2,

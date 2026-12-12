@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt
-// Kotlin / Morphe Patcher 2.x / Modular 60-Patch Zalo X0R Studio & Feature Catalog (131 internal modules + 7 standalone, zero feature loss)
+// Kotlin / Morphe Patcher 2.x / Modular 61-Patch Zalo X0R Studio & Feature Catalog (132 internal modules + 7 standalone, zero feature loss)
 
 package app.zaxor.patches.zalo
 
@@ -173,7 +173,7 @@ val zaloCustomTtlE2eeEverywherePatch = patch(
 @Suppress("unused")
 val zaloAdFreeInboxFeedZVideoPatch = patch(
     name = "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
-    description = "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, and ZVideo feed advertisements.",
+    description = "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -190,7 +190,7 @@ val zaloAdFreeInboxFeedZVideoPatch = patch(
 @Suppress("unused")
 val zaloZeroTelemetryTrackersBlockerPatch = patch(
     name = "Zero-Telemetry, Background Trackers & QoS Blocker",
-    description = "Strips Advertising ID & Firebase Crashlytics, silences background telemetry beacons, and blocks Zalo QoS tracking endpoints.",
+    description = "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -909,4 +909,22 @@ val zaloMicroGMapsLocationBridgePatch = patch(
             bakeStringStub(MAPS_MICROG, "bakedMapsKeyMode", "custom")
         }
     }
+}
+
+// =========================================================================
+// 14. HIDDEN ZALO CLIENT FEATURES LAB (1)
+// =========================================================================
+
+@Suppress("unused")
+val zaloHiddenFeaturesLabPatch = patch(
+    name = "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
+    description = "Adds 7 opt-in live toggles unlocking 40 verified hidden Zalo client flags: 10s Undo Delete, Floating Date, Realtime Inbox Preview, In-Chat Audio Player, MiniApp PDF, Native View Origin, HTTP/3 (QUIC), Modern CameraX, MediaPipe Face FX, Story Beauty, Friend Cleanup, E2EE Incognito, Clone Group, Account Data Export, Native TTS/STT (incl. E2EE), AI Vision OCR, CallStyle, and JPEG XL/HEIC.",
+    default = true,
+) {
+    compatibleWith(ZALO_COMPATIBILITY)
+    dependsOn(
+        nativeSignaturePatch,
+        hiddenZaloFeaturesPatch,
+    )
+    extendWith(ZALO_EXTENSION_FILE)
 }

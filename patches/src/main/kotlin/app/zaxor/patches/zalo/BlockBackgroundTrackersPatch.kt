@@ -71,11 +71,12 @@ private object SyncDailyLogFingerprint : Fingerprint(
 internal val blockBackgroundTrackersPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
+    dependsOn(nativeSignaturePatch, zaloRemoteConfigPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.BLOCK_BACKGROUND_TRACKERS, selfReportedHook = true)
+        registerRemoteConfigCapability(RemoteConfigCap.TRACKERS)
         check(StartupPassiveLocationFingerprint.matchAll(1..1).size == 1)
         check(MemoryAndGalleryLocationFingerprint.matchAll(1..1).size == 1)
         check(CpuTrackerFingerprint.matchAll(1..1).size == 1)
