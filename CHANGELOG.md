@@ -1,3 +1,9 @@
+## [1.127.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.127.0-dev.1...v1.127.0-dev.2) (2026-12-12)
+
+### ✨ New Features
+
+* 7-app 403-patch 100% clean-room suite (Spotify X0R 40, Messenger X0R 83, Zalo/Maps feedback fixes, 0 name collisions, modified_by=0) ([bfebfe7](https://github.com/k4z3x0r/kazexor-patches/commit/bfebfe70d803a1362f9f314827c75c9645fabf8d))
+
 ## [1.127.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.1...v1.127.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
