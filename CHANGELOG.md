@@ -1,3 +1,9 @@
+## [1.125.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.124.0...v1.125.0) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add 10 verified hidden/ad flags + bulk media saver, keyword radar, slash snippets & call notes CSV export ([0c4275b](https://github.com/k4z3x0r/kazexor-patches/commit/0c4275b7dd89a083d2d32a74f91c858068b0133c))
+
 ## [1.125.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.124.0...v1.125.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
