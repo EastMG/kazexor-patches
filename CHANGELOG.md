@@ -1,3 +1,13 @@
+## [1.133.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.132.0...v1.133.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** extend Crystal Prism Glass v4 scroll specular sheen & dome polish to all Android (API 26-37) ([fc7de47](https://github.com/k4z3x0r/kazexor-patches/commit/fc7de47af873f6bf03cb2f03dc16049455f16020))
+
+### 🐛 Bug Fixes
+
+* **docs:** sync FEATURE_GAP_MATRIX patch names after removing X0R branding ([f18319f](https://github.com/k4z3x0r/kazexor-patches/commit/f18319f7190f34d26ca61ac7781361ee15653c6c))
+
 ## [1.132.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.131.0...v1.132.0) (2026-12-12)
 
 ### ✨ New Features
