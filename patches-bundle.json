@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T21:56:36",
-  "description": "## [1.130.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.129.0...v1.130.0) (2026-12-12)\n\n### ✨ New Features\n\n* **zalo:** add 1080p60, 2K60, 4K60 & Auto Max (hardware-adaptive) video call recording with graceful fallback ([4326cef](https://github.com/k4z3x0r/kazexor-patches/commit/4326cef1a2a9fdc8bd81fb8b6e8509f72a96e893))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.130.0/patches-1.130.0.mpp",
+  "created_at": "2026-12-12T22:19:15",
+  "description": "## [1.131.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.131.0...v1.131.1-dev.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **zalo:** clear Full-Bleed Search + Timeline tab header combo over wall feed (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107)) ([8ed0a37](https://github.com/k4z3x0r/kazexor-patches/commit/8ed0a371444913ea897f4e234b894f5587a29208))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.131.1-dev.1/patches-1.131.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.130.0"
+  "version": "1.131.1-dev.1"
 }

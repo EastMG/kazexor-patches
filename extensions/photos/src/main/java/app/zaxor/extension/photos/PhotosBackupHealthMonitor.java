@@ -281,7 +281,7 @@ public final class PhotosBackupHealthMonitor {
                 + est.totalMediaCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.totalMediaBytes) + ")\n"
                 + (vi ? "• Dự kiến tải lên Cloud: " : "• Projected Cloud upload: ")
                 + est.projectedUploadCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.projectedUploadBytes) + ")\n"
-                + (vi ? "• Tiết kiệm được nhờ bộ lọc X0R: " : "• Quota saved by X0R filters: ")
+                + (vi ? "• Tiết kiệm được nhờ bộ lọc Aurora: " : "• Quota saved by Aurora filters: ")
                 + PhotosStorageHygieneEngine.formatBytes(est.totalSavedBytes()) + "\n\n"
                 + (vi ? "  – Bị chặn bởi bộ lọc thư mục (DCIM / Timeline): " : "  – Filtered by DCIM / Timeline folders: ")
                 + est.blockedFolderCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.blockedFolderBytes) + ")\n"
@@ -292,8 +292,8 @@ public final class PhotosBackupHealthMonitor {
     public static void openBackupDryRunDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         Toast.makeText(activity,
-                PhotosI18n.t("Simulating backup quota with active X0R filters…",
-                        "Đang mô phỏng dung lượng sao lưu theo bộ lọc X0R…"),
+                PhotosI18n.t("Simulating backup quota with active Aurora filters…",
+                        "Đang mô phỏng dung lượng sao lưu theo bộ lọc Aurora…"),
                 Toast.LENGTH_SHORT).show();
         final Context appCtx = activity.getApplicationContext() != null ? activity.getApplicationContext() : activity;
         new Thread(() -> {
@@ -302,7 +302,7 @@ public final class PhotosBackupHealthMonitor {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 PhotosAuroraModal.showMessage(activity,
                         PhotosI18n.t("Backup Quota Dry-Run Estimator", "Dự toán dung lượng sao lưu"),
-                        PhotosI18n.t("Simulated upload based on active X0R filters", "Ước tính dung lượng tải lên theo bộ lọc X0R"),
+                        PhotosI18n.t("Simulated upload based on active Aurora filters", "Ước tính dung lượng tải lên theo bộ lọc Aurora"),
                         formatDryRunReport(est, PhotosI18n.isVietnamese()), false,
                         PhotosI18n.t("Close", "Đóng"), null, null, null, null, null);
             });
@@ -475,6 +475,30 @@ public final class PhotosBackupHealthMonitor {
         }
     }
 
+    public static final class LocalCloudDeltaReport {
+        public final int localTotal;
+        public final int cloudTotal;
+        public final int estimatedUnbacked;
+
+        public LocalCloudDeltaReport(int localTotal, int cloudTotal) {
+            this.localTotal = Math.max(0, localTotal);
+            this.cloudTotal = Math.max(0, cloudTotal);
+            this.estimatedUnbacked = Math.max(0, this.localTotal - this.cloudTotal);
+        }
+
+        public String formatDeltaLine(boolean vi) {
+            return vi
+                    ? "• Đối chiếu Máy vs Cloud: " + localTotal + " trên máy · " + cloudTotal + " trên Cloud · ~" + estimatedUnbacked + " chưa sao lưu"
+                    : "• Local vs Cloud Delta: " + localTotal + " local · " + cloudTotal + " cloud · ~" + estimatedUnbacked + " pending";
+        }
+    }
+
+    public static LocalCloudDeltaReport computeLocalCloudDelta(Context ctx, CloudBackupCount cloud) {
+        BackupDryRunEstimate est = runMediaStoreBackupDryRun(ctx);
+        int cloudTotal = cloud != null ? cloud.totalBackedUp() : 0;
+        return new LocalCloudDeltaReport(est.totalMediaCount, cloudTotal);
+    }
+
     /**
      * Reads Google Photos' own local SQLite database(s) (gphotos*.db) in read-only mode
      * to count total cloud-backed-up photos (type=1) and videos (type=2) without root.
@@ -558,7 +582,8 @@ public final class PhotosBackupHealthMonitor {
         boolean vi = PhotosI18n.isVietnamese();
         HealthSnapshot snap = captureSnapshot(activity);
         CloudBackupCount cloud = queryCloudBackedUpCounts(activity);
-        String msg = cloud.formatLine(vi) + "\n\n" + formatHealthReport(snap, vi);
+        LocalCloudDeltaReport delta = computeLocalCloudDelta(activity, cloud);
+        String msg = cloud.formatLine(vi) + "\n" + delta.formatDeltaLine(vi) + "\n\n" + formatHealthReport(snap, vi);
 
         PhotosAuroraModal.showMessage(activity,
                 PhotosI18n.t("4K Backup & MicroG Health", "Sức khỏe sao lưu 4K & MicroG"),

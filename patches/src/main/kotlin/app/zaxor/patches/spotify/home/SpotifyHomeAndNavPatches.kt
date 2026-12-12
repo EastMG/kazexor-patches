@@ -49,7 +49,7 @@ internal val AUDIOBOOKS_LOCKED_FLAG_KEYS = listOf(
 @Suppress("unused")
 val hideConcertsMerchPatch = patch(
     name = "Hide concerts, merch & live-event clutter",
-    description = "Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in X0R Hub).",
+    description = "Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_HOME)
@@ -73,7 +73,7 @@ val hideConcertsMerchPatch = patch(
 @Suppress("unused")
 val hideCreateTabPatch = patch(
     name = "Hide Create (+) navigation entry",
-    description = "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in X0R Hub).",
+    description = "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_HOME)
@@ -96,7 +96,7 @@ val hideCreateTabPatch = patch(
 @Suppress("unused")
 val disableSmartShufflePatch = patch(
     name = "Disable Smart Shuffle defaults & upsells",
-    description = "Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in X0R Hub).",
+    description = "Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_HOME)
@@ -119,7 +119,7 @@ val disableSmartShufflePatch = patch(
 @Suppress("unused")
 val hideAudiobooksPodcastHeroPatch = patch(
     name = "Hide audiobooks upsell & podcast hero shelves",
-    description = "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in X0R Hub).",
+    description = "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_HOME)
@@ -143,7 +143,7 @@ val hideAudiobooksPodcastHeroPatch = patch(
 @Suppress("unused")
 val localQuickPinsDockPatch = patch(
     name = "Local Quick-Pins launcher dock",
-    description = "Adds an on-device Quick-Pins dock inside X0R Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap.",
+    description = "Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap.",
     default = true,
 ) {
     category(CATEGORY_HOME)

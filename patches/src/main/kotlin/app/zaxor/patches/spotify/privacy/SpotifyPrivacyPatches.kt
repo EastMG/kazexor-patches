@@ -31,7 +31,7 @@ internal const val AD_ID_INFO_CLASS = "Lcom/google/android/gms/ads/identifier/Ad
 @Suppress("unused")
 val zeroAdIdPrivacyPatch = patch(
     name = "Zero Advertising ID & telemetry hygiene",
-    description = "Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient\$Info when toggled on in X0R Hub.",
+    description = "Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient\$Info when toggled on in Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_PRIVACY)

@@ -72,7 +72,7 @@ object MessengerConstants {
     val COMPATIBILITY_MESSENGER = Compatibility(
         name = "Messenger",
         packageName = PACKAGE_NAME,
-        description = "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+        description = "Meta Messenger with Aurora 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora v4.0 control hub.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66FF,
         formFactor = FormFactor.MOBILE,

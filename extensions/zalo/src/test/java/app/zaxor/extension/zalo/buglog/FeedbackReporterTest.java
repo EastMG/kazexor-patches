@@ -78,7 +78,7 @@ public class FeedbackReporterTest {
             "16 (API 36)"
         );
         assertTrue(url.startsWith("https://github.com/k4z3x0r/kazexor-patches/issues/new?title="));
-        assertTrue(url.contains("Zalo+X0R"));
+        assertTrue(url.contains("Zalo+Aurora"));
         assertTrue(url.contains("26.12.01"));
         assertTrue(url.contains("1.96.0"));
         assertTrue(url.length() <= FeedbackReporter.MAX_FALLBACK_URL_CHARS);

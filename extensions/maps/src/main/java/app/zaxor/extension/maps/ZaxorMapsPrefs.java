@@ -913,7 +913,7 @@ public final class ZaxorMapsPrefs {
         sb.append("Master Pause: ").append(MASTER_PAUSED ? "ON (Paused)" : "OFF (Active)").append('\n');
         sb.append("UI Language: ").append(MapsI18n.getLanguageMode(ctx)).append('\n');
         sb.append("\n[Active Clean-Room Patch Modules]\n");
-        appendFlag(sb, "Maps X0R Aurora v5.1 Hub", auroraHubPatched(), true);
+        appendFlag(sb, "Maps Aurora Aurora v5.1 Hub", auroraHubPatched(), true);
         appendFlag(sb, "Floating Hub Pill", floatingPillPatched(), FLOATING_PILL);
         appendFlag(sb, "120Hz High Refresh Rate", highRefreshPatched(), HIGH_REFRESH);
         appendFlag(sb, "Clean-Room Clone Package", clonePackagePatched(), true);

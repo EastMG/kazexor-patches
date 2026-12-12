@@ -44,7 +44,7 @@ private fun Instruction.writesReg(reg: Int): Boolean {
 @Suppress("unused")
 val writeLongerNotesPatch = bytecodePatch(
     name = "Extended character limit for Notes",
-    description = "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger X0R: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
+    description = "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger Aurora: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -56,7 +56,7 @@ val writeLongerNotesPatch = bytecodePatch(
         key = "noteLimit",
         default = 250,
         title = "Default Note character limit",
-        description = "Default character cap for Messenger Notes (60 to 500, adjustable live inside Messenger X0R).",
+        description = "Default character cap for Messenger Notes (60 to 500, adjustable live inside Messenger Aurora).",
         required = true,
     ) { it in 60..500 }
 

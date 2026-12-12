@@ -31,7 +31,7 @@ internal val WIDGET_ACCESS_FLAG_KEYS = listOf(
 
 private val customSpotifyAppNameOption = stringOption(
     key = "appName",
-    default = "Spotify X0R",
+    default = "Spotify Aurora",
     title = "Custom app display name",
     description = "Launcher display name for the patched Spotify app.",
     required = true,
@@ -63,7 +63,7 @@ val enableThirdPartyWidgetsPatch = patch(
 @Suppress("unused")
 val customSpotifyAppNamePatch = patch(
     name = "Custom Spotify app name",
-    description = "Changes Spotify's launcher display label (e.g. Spotify X0R) so patched or cloned installs stand out cleanly.",
+    description = "Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.",
     default = false,
 ) {
     category(CATEGORY_SETUP)

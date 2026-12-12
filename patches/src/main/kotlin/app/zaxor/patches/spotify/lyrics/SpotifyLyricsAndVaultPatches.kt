@@ -32,7 +32,7 @@ internal val ENHANCED_LYRICS_FLAG_KEYS = listOf(
 @Suppress("unused")
 val keepAwakeEnhancedLyricsPatch = patch(
     name = "Keep screen awake on Lyrics & enhanced lyrics flags",
-    description = "Keeps the screen awake while toggled on in X0R Hub and enables multi-language and car-player lyrics entry flags.",
+    description = "Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags.",
     default = true,
 ) {
     category(CATEGORY_LYRICS_VAULT)
@@ -71,7 +71,7 @@ val drivingDeskHudPatch = patch(
 @Suppress("unused")
 val personalTrackNotesVaultPatch = patch(
     name = "Personal track notes & podcast timestamp vault",
-    description = "Adds a 100% offline on-device vault inside X0R Hub for track notes, guitar chords and podcast timestamps with JSON clipboard export.",
+    description = "Adds a 100% offline on-device vault inside Aurora Hub for track notes, guitar chords and podcast timestamps with JSON clipboard export.",
     default = true,
 ) {
     category(CATEGORY_LYRICS_VAULT)

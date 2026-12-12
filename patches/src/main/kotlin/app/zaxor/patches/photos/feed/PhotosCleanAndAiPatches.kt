@@ -72,6 +72,8 @@ private val UDON_HIDDEN_ENABLE_FLAGS = listOf(
     "debug.photos.enable_nanastand_and_remix_on_ai_pro",
     "debug.photos.enable_magic_eraser_v3_models",
     "debug.photos.magic_eraser_on_3gb_devices",
+    "debug.photos.enable_remix_creations_in_mfy_carousel",
+    "debug.photos.enable_memories_content_provider",
 )
 
 private val ASK_EXT_ENABLE_FLAGS = listOf(
