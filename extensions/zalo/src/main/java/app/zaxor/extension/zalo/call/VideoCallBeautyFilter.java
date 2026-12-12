@@ -71,6 +71,7 @@ public final class VideoCallBeautyFilter {
     public static final int PRESET_GOLDEN_STUDIO = 3;
     public static final int PRESET_SOFT_AIRBRUSH = 4;
     public static final int PRESET_SUBTLE_CLEAN = 5;
+    public static final int PRESET_TIKTOK_STUDIO = 6;
 
     /** { smooth, bright, rosy, warmth, clarity } in 0..100 (warmth 50 = neutral). */
     static final int[][] PRESETS = {
@@ -80,6 +81,7 @@ public final class VideoCallBeautyFilter {
         { 58, 30, 26, 68, 40 }, // Golden Studio
         { 88, 38, 22, 52, 28 }, // Soft Airbrush
         { 30, 18, 10, 52, 48 }, // Subtle Clean
+        { 94, 46, 30, 52, 52 }, // TikTok Studio
     };
 
     public static final int DEFAULT_PRESET = PRESET_NATURAL_SILK;
@@ -298,6 +300,7 @@ public final class VideoCallBeautyFilter {
             case PRESET_GOLDEN_STUDIO: return vi ? "Studio \u1ea5m" : "Golden Studio";
             case PRESET_SOFT_AIRBRUSH: return vi ? "M\u1ecbn t\u1ed1i \u0111a" : "Soft Airbrush";
             case PRESET_SUBTLE_CLEAN: return vi ? "S\u00e1ng nh\u1eb9 HD" : "Subtle Clean";
+            case PRESET_TIKTOK_STUDIO: return "TikTok Studio";
             default: return vi ? "T\u00f9y ch\u1ec9nh" : "Custom";
         }
     }
@@ -529,35 +532,37 @@ public final class VideoCallBeautyFilter {
             + "  float warmthAmt = studioOn > 0.5 ? " + UNIFORM_A + ".w : " + UNIFORM_A + ".w * 0.5;\n"
             + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.34);\n"
             + "  float skin = kxSkinMask(central);\n"
-            + "  vec2 s1 = vec2(0.00145, 0.00205) * (0.72 + 0.58 * smoothAmt);\n"
-            + "  vec2 s2 = s1 * 1.92;\n"
-            + "  float invRange = 1.0 / (0.011 + 0.018 * smoothAmt);\n"
-            + "  vec3 sum = central * 1.65;\n"
-            + "  float wSum = 1.65;\n"
+            + "  vec2 s1 = vec2(0.00240, 0.00340) * (0.75 + 1.15 * smoothAmt);\n"
+            + "  vec2 s2 = s1 * 2.35;\n"
+            + "  float invRange = 1.0 / (0.014 + 0.026 * smoothAmt + 0.058 * smoothAmt * smoothAmt);\n"
+            + "  float centerW = mix(1.45, 0.45, smoothAmt);\n"
+            + "  vec3 sum = central * centerW;\n"
+            + "  float wSum = centerW;\n"
             + "  vec3 t; vec3 d; float w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
             + "  vec3 smoothCol = sum / wSum;\n"
-            + "  float skinBlend = clamp(smoothAmt * (0.14 + 0.78 * skin), 0.0, 0.88);\n"
+            + "  float skinBlend = clamp(smoothAmt * (0.18 + 0.80 * skin), 0.0, 0.96);\n"
             + "  vec3 outCol = mix(central, smoothCol, skinBlend);\n"
             + "  float luma = dot(outCol, vec3(0.299, 0.587, 0.114));\n"
             + "  float midtone = clamp(4.0 * luma * (1.0 - luma), 0.0, 1.0);\n"
-            + "  vec3 lift = (outCol * (1.0 - outCol) * 2.2 + 0.06 * (1.0 - outCol));\n"
-            + "  outCol += lift * brightAmt * (0.11 + 0.14 * skin);\n"
-            + "  outCol += vec3(0.068, -0.012, 0.008) * rosyAmt * skin * midtone;\n"
-            + "  outCol += vec3(0.055, 0.010, -0.055) * warmthAmt * (0.45 + 0.55 * midtone);\n"
+            + "  float shadowLift = (1.0 - luma) * (1.0 - luma) * skin * smoothAmt * 0.14;\n"
+            + "  vec3 lift = (outCol * (1.0 - outCol) * 2.35 + 0.075 * (1.0 - outCol));\n"
+            + "  outCol += lift * brightAmt * (0.13 + 0.17 * skin) + vec3(shadowLift);\n"
+            + "  outCol += vec3(0.078, -0.010, 0.012) * rosyAmt * skin * midtone;\n"
+            + "  outCol += vec3(0.058, 0.012, -0.058) * warmthAmt * (0.45 + 0.55 * midtone);\n"
             + "  vec3 detail = central - smoothCol;\n"
-            + "  float sharpMask = (1.0 - skin * 0.72) * clarityAmt * 0.65;\n"
+            + "  float sharpMask = (1.0 - skin * 0.78) * clarityAmt * 0.85;\n"
             + "  outCol += detail * sharpMask;\n"
             + "  return clamp(outCol, 0.0, 1.0);\n"
             + "}\n";
@@ -660,22 +665,30 @@ public final class VideoCallBeautyFilter {
             + "  if (" + UNIFORM_B + ".z < 0.005) return c;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
             + "  float skin = kxYuvSkin(c);\n"
-            + "  vec2 sx = xUnit * (1.8 + 1.4 * sm);\n"
+            + "  vec2 sx = xUnit * (2.6 + 3.2 * sm);\n"
             + "  vec2 sy = vec2(-sx.y, sx.x);\n"
-            + "  float invR = 1.0 / (0.012 + 0.018 * sm);\n"
-            + "  vec3 sum = c * 1.4; float wS = 1.4; vec3 t; vec3 d; float w;\n"
-            + "  t = texture2D(tex, uv + sx).rgb; d = t - c; w = exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - sx).rgb; d = t - c; w = exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv + sy).rgb; d = t - c; w = exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - sy).rgb; d = t - c; w = exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  vec2 d1 = (sx + sy) * 1.45;\n"
+            + "  vec2 d2 = (sx - sy) * 1.45;\n"
+            + "  float invR = 1.0 / (0.014 + 0.026 * sm + 0.058 * sm * sm);\n"
+            + "  float cW = mix(1.40, 0.48, sm);\n"
+            + "  vec3 sum = c * cW; float wS = cW; vec3 t; vec3 d; float w;\n"
+            + "  t = texture2D(tex, uv + sx).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - sx).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + sy).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - sy).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + d1).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - d1).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + d2).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - d2).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
             + "  vec3 smCol = sum / wS;\n"
-            + "  vec3 outC = mix(c, smCol, clamp(sm * (0.14 + 0.78 * skin), 0.0, 0.88));\n"
+            + "  vec3 outC = mix(c, smCol, clamp(sm * (0.18 + 0.80 * skin), 0.0, 0.96));\n"
             + "  float y = dot(outC, vec3(0.299, 0.587, 0.114));\n"
             + "  float mid = clamp(4.0 * y * (1.0 - y), 0.0, 1.0);\n"
-            + "  outC += (outC * (1.0 - outC) * 2.2 + 0.06 * (1.0 - outC)) * " + UNIFORM_A + ".y * (0.11 + 0.14 * skin);\n"
-            + "  outC += vec3(0.068, -0.012, 0.008) * " + UNIFORM_A + ".z * skin * mid;\n"
-            + "  outC += vec3(0.055, 0.010, -0.055) * " + UNIFORM_A + ".w * (0.45 + 0.55 * mid);\n"
-            + "  outC += (c - smCol) * (1.0 - skin * 0.72) * " + UNIFORM_B + ".x * 0.55;\n"
+            + "  float shLift = (1.0 - y) * (1.0 - y) * skin * sm * 0.14;\n"
+            + "  outC += (outC * (1.0 - outC) * 2.35 + 0.075 * (1.0 - outC)) * " + UNIFORM_A + ".y * (0.13 + 0.17 * skin) + vec3(shLift);\n"
+            + "  outC += vec3(0.078, -0.010, 0.012) * " + UNIFORM_A + ".z * skin * mid;\n"
+            + "  outC += vec3(0.058, 0.012, -0.058) * " + UNIFORM_A + ".w * (0.45 + 0.55 * mid);\n"
+            + "  outC += (c - smCol) * (1.0 - skin * 0.78) * " + UNIFORM_B + ".x * 0.75;\n"
             + "  return clamp(outC, 0.0, 1.0);\n"
             + "}\n"
             + "void main() {\n"
