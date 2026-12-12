@@ -104,10 +104,12 @@ public final class RecordingCodecs {
     /** Pref value of H.265 (smaller files at the same resolution and fps). */
     public static final String HEVC = "hevc";
 
-    /** H.264 bitrates of the Low / Standard / High video levels, bit/s. */
-    public static final int[] AVC_BIT_RATES = { 1_500_000, 3_000_000, 5_000_000 };
-    /** H.265 bitrates of the Low / Standard / High video levels, bit/s. */
-    public static final int[] HEVC_BIT_RATES = { 900_000, 1_800_000, 3_000_000 };
+    /** H.264 bitrates of the Low / Standard / High / Full HD (1080p) video levels, bit/s. */
+    public static final int[] AVC_BIT_RATES = { 1_500_000, 3_000_000, 5_000_000, 8_000_000 };
+    /** H.265 bitrates of the Low / Standard / High / Full HD (1080p) video levels, bit/s. */
+    public static final int[] HEVC_BIT_RATES = { 900_000, 1_800_000, 3_000_000, 5_000_000 };
+    /** Highest valid video quality level (3 = Full HD 1080p @ 30 fps). */
+    public static final int MAX_VIDEO_LEVEL = AVC_BIT_RATES.length - 1;
     /** Standard. */
     public static final int DEFAULT_VIDEO_LEVEL = 1;
 

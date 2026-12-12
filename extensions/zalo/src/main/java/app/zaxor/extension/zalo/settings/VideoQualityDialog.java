@@ -40,13 +40,14 @@ final class VideoQualityDialog {
         switch (level) {
             case 0: return vietnamese ? "Thấp" : "Low";
             case 2: return vietnamese ? "Cao" : "High";
+            case 3: return "Full HD (1080p)";
             default: return vietnamese ? "Chuẩn" : "Standard";
         }
     }
 
     /**
      * Resolution, frame rate, bitrate and codec of a level (matches CallVideoCapture.QUALITIES), e.g.
-     * "720p · 20 fps · ~1.8 Mbps · H.265".
+     * "1080p · 30 fps · ~8 Mbps · H.264".
      */
     static String detail(int level, String codec, boolean vietnamese) {
         String rate = "~" + RecordingCodecs.mbps(RecordingCodecs.videoBitRate(level, codec)) + " Mbps · "
@@ -54,6 +55,7 @@ final class VideoQualityDialog {
         switch (level) {
             case 0: return "480p · 15 fps · " + rate;
             case 2: return "720p · 30 fps · " + rate + " · " + (vietnamese ? "có thể gây giật trên máy yếu" : "may lag on weak phones");
+            case 3: return "1080p · 30 fps · " + rate + " · " + (vietnamese ? "nét căng (tự hạ 720p nếu máy không hỗ trợ)" : "crisp Full HD (auto-fallback 720p if unsupported)");
             default: return "720p · 20 fps · " + rate;
         }
     }
@@ -72,7 +74,7 @@ final class VideoQualityDialog {
 
     static int current(Context context) {
         int level = ZaxorPrefs.integer(context, ZaxorPrefs.CALL_RECORDING_VIDEO_QUALITY, DEFAULT);
-        return level >= 0 && level <= 2 ? level : DEFAULT;
+        return level >= 0 && level <= RecordingCodecs.MAX_VIDEO_LEVEL ? level : DEFAULT;
     }
 
     static void show(Context context, boolean dark, boolean vietnamese, Runnable onChanged) {
@@ -98,10 +100,10 @@ final class VideoQualityDialog {
         TextView codecNote = ZaloUi.text(context, "", dark);
         codecNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         codecNote.setPadding(dp(context, 20), dp(context, 4), dp(context, 20), dp(context, 4));
-        TextView[] details = new TextView[3];
+        TextView[] details = new TextView[RecordingCodecs.MAX_VIDEO_LEVEL + 1];
         Runnable refresh = () -> {
             fillNote(codecNote, dark, vietnamese, codec[0], hevcAvailable);
-            for (int level = 0; level <= 2; level++) {
+            for (int level = 0; level <= RecordingCodecs.MAX_VIDEO_LEVEL; level++) {
                 if (details[level] != null) details[level].setText(detail(level, codec[0], vietnamese));
             }
         };
@@ -119,7 +121,7 @@ final class VideoQualityDialog {
         box.addView(codecNote, matchWrap());
 
         int selected = current(context);
-        for (int level = 0; level <= 2; level++) {
+        for (int level = 0; level <= RecordingCodecs.MAX_VIDEO_LEVEL; level++) {
             final int choice = level;
             LinearLayout row = new LinearLayout(context);
             row.setGravity(Gravity.CENTER_VERTICAL);

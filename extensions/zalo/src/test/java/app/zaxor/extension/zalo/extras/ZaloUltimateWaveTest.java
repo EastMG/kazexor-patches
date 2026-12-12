@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.TimeZone;
 
 import app.zaxor.extension.zalo.call.CallRecordingIndex;
+import app.zaxor.extension.zalo.call.RecordingCodecs;
 import app.zaxor.extension.zalo.call.VideoCallBeautyFilter;
 import app.zaxor.extension.zalo.chat.ChatExporter;
 import app.zaxor.extension.zalo.chat.StealthUnreadDigest;
@@ -192,5 +193,14 @@ public class ZaloUltimateWaveTest {
         String stamp = ZaloPrivacyMosaicStudio.formatCccdStamp(presetsVi[1], true, 1797129000000L);
         assertTrue(stamp.contains("NGÂN HÀNG"));
         assertTrue(stamp.contains("13/12/2026"));
+    }
+
+    @Test
+    public void callVideoRecordingSupports1080pFullHdLevel() {
+        assertEquals(3, RecordingCodecs.MAX_VIDEO_LEVEL);
+        assertEquals(8_000_000, RecordingCodecs.videoBitRate(3, RecordingCodecs.AVC));
+        assertEquals(5_000_000, RecordingCodecs.videoBitRate(3, RecordingCodecs.HEVC));
+        assertEquals("8", RecordingCodecs.mbps(RecordingCodecs.videoBitRate(3, RecordingCodecs.AVC)));
+        assertEquals("5", RecordingCodecs.mbps(RecordingCodecs.videoBitRate(3, RecordingCodecs.HEVC)));
     }
 }

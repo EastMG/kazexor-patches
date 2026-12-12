@@ -581,7 +581,7 @@ public final class SettingsBackup extends Fragment {
             return (value == 1 || value == 3 || value == 6 || value == 12) ? value : 0;
         }
         if (ZaxorPrefs.CALL_RECORDING_VIDEO_QUALITY.equals(key)) {
-            return Math.max(0, Math.min(2, value));
+            return Math.max(0, Math.min(app.zaxor.extension.zalo.call.RecordingCodecs.MAX_VIDEO_LEVEL, value));
         }
         if (ZaxorPrefs.CALL_RECORDING_AAC_KBPS.equals(key)) {
             return Math.max(32, Math.min(320, value));

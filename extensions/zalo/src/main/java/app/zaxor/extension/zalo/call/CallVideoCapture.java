@@ -151,11 +151,12 @@ public final class CallVideoCapture {
 
     // ---- quality ----
 
-    /** Thấp / Chuẩn / Cao: width, height, fps. Bitrates per codec in {@link RecordingCodecs#videoBitRate}. */
+    /** Thấp / Chuẩn / Cao / Full HD 1080p: width, height, fps. Bitrates per codec in {@link RecordingCodecs#videoBitRate}. */
     static final int[][] QUALITIES = {
         { 480, 854, 15 },
         { 720, 1280, 20 },
         { 720, 1280, 30 },
+        { 1080, 1920, 30 },
     };
     static final int DEFAULT_QUALITY = RecordingCodecs.DEFAULT_VIDEO_LEVEL;
 
@@ -267,12 +268,18 @@ public final class CallVideoCapture {
         namePaint.setFakeBoldText(true);
     }
 
-    /** Configures the encoder for the quality, trying a 16-aligned size when the exact one is refused. */
+    /** Configures the encoder for the quality, trying a 16-aligned size (and 720p fallback for 1080p) when refused. */
     private static int[] configure(MediaCodec codec, int[] quality, int bitRate, String mime) {
-        int[][] sizes = {
-            { quality[0], quality[1] },
-            { quality[0] / 16 * 16, quality[1] / 16 * 16 },
-        };
+        int[][] sizes = quality[0] > 720
+            ? new int[][] {
+                { quality[0], quality[1] },
+                { quality[0] / 16 * 16, quality[1] / 16 * 16 },
+                { 720, 1280 },
+            }
+            : new int[][] {
+                { quality[0], quality[1] },
+                { quality[0] / 16 * 16, quality[1] / 16 * 16 },
+            };
         for (int[] size : sizes) {
             try {
                 MediaCodecInfo.VideoCapabilities capabilities =
