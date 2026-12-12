@@ -309,7 +309,7 @@ val photosSmartPowerNetworkBackupPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosTimelineFolderFilterPatch = patch(
-    name = "Timeline folder filter",
+    name = "Custom Photos timeline folder filter",
     description = "[3 Features] • Live Device MediaStore Folder Auto-Discovery • Both Blocklist (NOT IN) & Allowlist (IN) Timeline Modes • Clean-Room Finite-State SQLite Lexical Tokenizer Rewriter",
     default = true,
 ) {

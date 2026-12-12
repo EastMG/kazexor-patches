@@ -458,7 +458,7 @@ val photosCustomizeBottomNavPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosRemoveTelemetryPatch = patch(
-    name = "Remove telemetry & analytics",
+    name = "Photos zero-telemetry privacy shield",
     description = "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
     default = true,
 ) {

@@ -106,6 +106,10 @@ public final class ZaxorMapsPrefs {
 
     // KazeXor Clean-Room UI, Theme, Community Alerts, Car Host & Deep Privacy Keys
     public static final String KEY_NAV_ZOOM_CONTROLS = "maps_nav_zoom_controls";
+    public static final String KEY_SPEED_AUTO_ZOOM_TILT = "maps_speed_auto_zoom_tilt";
+    public static final String KEY_SPEED_AUTO_ZOOM_CITY_KMH = "maps_speed_auto_zoom_city_kmh";
+    public static final String KEY_ZOOM_CLUSTER_Y_PCT = "maps_zoom_cluster_y_pct";
+    public static final String KEY_USER_HAZARD_REPORTS_JSON = "maps_user_hazard_reports_json";
     public static final String KEY_HIDE_ADS_CLUTTER = "maps_hide_ads_clutter";
     public static final String KEY_HIDE_SIGNIN_PROMPTS = "maps_hide_signin_prompts";
     public static final String KEY_TRIM_ACCOUNT_MENU = "maps_trim_account_menu";
@@ -259,6 +263,9 @@ public final class ZaxorMapsPrefs {
     public static volatile boolean GNSS_MONITOR_ENABLED = false;
     public static volatile boolean TUNNEL_DEAD_RECKONING = true;
     public static volatile boolean NAV_ZOOM_CONTROLS = false;
+    public static volatile boolean SPEED_AUTO_ZOOM_TILT = false;
+    public static volatile int SPEED_AUTO_ZOOM_CITY_KMH = 50;
+    public static volatile int ZOOM_CLUSTER_Y_PCT = 50;
     public static volatile boolean HIDE_ADS_CLUTTER = false;
     public static volatile boolean HIDE_SIGNIN_PROMPTS = false;
     public static volatile boolean TRIM_ACCOUNT_MENU = false;
@@ -443,6 +450,9 @@ public final class ZaxorMapsPrefs {
         m.put(KEY_GNSS_MONITOR_ENABLED, PrefType.BOOL);
         m.put(KEY_TUNNEL_DEAD_RECKONING, PrefType.BOOL);
         m.put(KEY_NAV_ZOOM_CONTROLS, PrefType.BOOL);
+        m.put(KEY_SPEED_AUTO_ZOOM_TILT, PrefType.BOOL);
+        m.put(KEY_SPEED_AUTO_ZOOM_CITY_KMH, PrefType.INT);
+        m.put(KEY_ZOOM_CLUSTER_Y_PCT, PrefType.INT);
         m.put(KEY_HIDE_ADS_CLUTTER, PrefType.BOOL);
         m.put(KEY_HIDE_SIGNIN_PROMPTS, PrefType.BOOL);
         m.put(KEY_TRIM_ACCOUNT_MENU, PrefType.BOOL);
@@ -597,6 +607,9 @@ public final class ZaxorMapsPrefs {
             GNSS_MONITOR_ENABLED = gnssSkyplotPatched() && safeBool(p, KEY_GNSS_MONITOR_ENABLED, false);
             TUNNEL_DEAD_RECKONING = gnssSkyplotPatched() && safeBool(p, KEY_TUNNEL_DEAD_RECKONING, true);
             NAV_ZOOM_CONTROLS = navZoomControlsPatched() && safeBool(p, KEY_NAV_ZOOM_CONTROLS, false);
+            SPEED_AUTO_ZOOM_TILT = navZoomControlsPatched() && safeBool(p, KEY_SPEED_AUTO_ZOOM_TILT, false);
+            SPEED_AUTO_ZOOM_CITY_KMH = Math.max(20, Math.min(80, safeInt(p, KEY_SPEED_AUTO_ZOOM_CITY_KMH, 50)));
+            ZOOM_CLUSTER_Y_PCT = Math.max(18, Math.min(82, safeInt(p, KEY_ZOOM_CLUSTER_Y_PCT, 50)));
             HIDE_ADS_CLUTTER = declutterUiPatched() && safeBool(p, KEY_HIDE_ADS_CLUTTER, false);
             HIDE_SIGNIN_PROMPTS = declutterUiPatched() && safeBool(p, KEY_HIDE_SIGNIN_PROMPTS, false);
             TRIM_ACCOUNT_MENU = declutterUiPatched() && safeBool(p, KEY_TRIM_ACCOUNT_MENU, false);
