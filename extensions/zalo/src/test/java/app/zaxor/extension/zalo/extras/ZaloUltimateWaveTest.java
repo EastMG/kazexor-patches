@@ -24,7 +24,9 @@ import java.util.TimeZone;
 import app.zaxor.extension.zalo.call.CallRecordingIndex;
 import app.zaxor.extension.zalo.call.VideoCallBeautyFilter;
 import app.zaxor.extension.zalo.chat.ChatExporter;
+import app.zaxor.extension.zalo.chat.StealthUnreadDigest;
 import app.zaxor.extension.zalo.chat.ZaloSlashSnippets;
+import app.zaxor.extension.zalo.media.ZaloPrivacyMosaicStudio;
 import app.zaxor.extension.zalo.messages.InboxFilter;
 import app.zaxor.extension.zalo.messages.NotificationRules;
 import app.zaxor.extension.zalo.settings.SettingsBackup;
@@ -169,5 +171,26 @@ public class ZaloUltimateWaveTest {
         // On last tab (OA): swiping right (-1 -> previous tab) stays inside classifier; swiping left (+1) hands off to dock.
         assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, -1));
         assertTrue(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, 1));
+    }
+
+    @Test
+    public void stealthUnreadDigestAndAntiScamWatermarkPresetsWork() {
+        List<StealthUnreadDigest.UnreadEntry> deduped = StealthUnreadDigest.sanitizeSnapshot(Arrays.asList(
+            new StealthUnreadDigest.UnreadEntry("100", "Sếp", false, false),
+            new StealthUnreadDigest.UnreadEntry("100", "Sếp (dup)", false, false),
+            new StealthUnreadDigest.UnreadEntry("group_9", "Team Dev", true, false),
+            new StealthUnreadDigest.UnreadEntry("", "Ignored", false, false)
+        ));
+        assertEquals(2, deduped.size());
+        String summary = StealthUnreadDigest.formatDigestText(deduped, true);
+        assertTrue(summary.contains("2 hội thoại"));
+        assertTrue(summary.contains("1. Sếp"));
+        assertTrue(summary.contains("2. [Nhóm] Team Dev"));
+
+        String[] presetsVi = ZaloPrivacyMosaicStudio.purposePresets(true);
+        assertEquals(4, presetsVi.length);
+        String stamp = ZaloPrivacyMosaicStudio.formatCccdStamp(presetsVi[1], true, 1797129000000L);
+        assertTrue(stamp.contains("NGÂN HÀNG"));
+        assertTrue(stamp.contains("13/12/2026"));
     }
 }

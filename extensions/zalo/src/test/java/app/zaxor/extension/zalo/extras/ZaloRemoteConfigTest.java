@@ -142,6 +142,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@enable_manage_tag", 0, chatUx));
         assertEquals(0, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@tag_show_beta_badge", 1, chatUx));
         assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("ENABLE_SEARCH_MENTION_WITHOUT_PREFIX", 0, chatUx));
+        assertEquals(200, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@max_conversation_ids", 20, chatUx));
 
         // Toggle 2: Media Reader & View Origin
         int media = ZaloRemoteConfig.FLAG_HIDDEN_MEDIA_READER;
@@ -156,6 +157,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD", 0, media));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("mediastore@show_voice", 0, media));
         assertTrue(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT", false, media));
+        assertEquals(50, ZaloRemoteConfig.evaluateInt("file@max_file_count", 9, media));
 
         // Toggle 3: Network HTTP/3 & CameraX pair
         int netCam = ZaloRemoteConfig.FLAG_HIDDEN_NETWORK_CAMERA;

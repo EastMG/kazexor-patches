@@ -1391,6 +1391,14 @@ public final class ZaxorSettingsPage {
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CHAT_PEEK_PREVIEW, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(peekRow), peekLabel, peekNote, darkMode);
             SettingsSearch.tagKeywords(peekRow, "peek pop preview silent read only xem nhanh khong bao da xem");
+
+            String digestLabel = vietnamese
+                ? "Tóm tắt tin chưa đọc ẩn danh (0 báo Đã xem)"
+                : "Stealth Unread Digest (Zero Seen Receipts)";
+            View digestRow = ZaloUi.row(context, digestLabel, ZaloUi.zdsIcon(context, "unhide", darkMode), true, darkMode, null);
+            digestRow.setOnClickListener(v -> app.zaxor.extension.zalo.chat.StealthUnreadDigest.show(context, darkMode, vietnamese));
+            list.addView(digestRow);
+            SettingsSearch.tagKeywords(digestRow, "stealth unread digest tom tat tin chua doc an danh xem trom khong bao da xem");
         }
         if ((features3 & FEATURE3_PROTECTED_CHAT_FREEDOM) != 0) {
             String freedomLabel = vietnamese ? "Cho phép chụp màn hình & sao chép trong chat bảo vệ" : "Protected chat capture & copy freedom";
