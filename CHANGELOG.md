@@ -1,3 +1,9 @@
+## [1.130.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.129.0...v1.130.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add 1080p60, 2K60, 4K60 & Auto Max (hardware-adaptive) video call recording with graceful fallback ([4326cef](https://github.com/k4z3x0r/kazexor-patches/commit/4326cef1a2a9fdc8bd81fb8b6e8509f72a96e893))
+
 ## [1.129.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.128.0...v1.129.0) (2026-12-12)
 
 ### ✨ New Features
