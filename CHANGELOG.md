@@ -1,3 +1,9 @@
+## [1.133.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.0...v1.133.1-dev.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preserve null JSONObject and fail-safe all RemoteConfig filters to prevent ChatView open crash (Refs [#137](https://github.com/k4z3x0r/kazexor-patches/issues/137), [#141](https://github.com/k4z3x0r/kazexor-patches/issues/141)) ([29a366f](https://github.com/k4z3x0r/kazexor-patches/commit/29a366f34451c8ef10831f7feb0626fcc92c9e38))
+
 ## [1.133.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.132.0...v1.133.0) (2026-12-12)
 
 ### ✨ New Features
