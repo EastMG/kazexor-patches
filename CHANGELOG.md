@@ -1,3 +1,10 @@
+## [1.123.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.122.0...v1.123.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock final 12 Ask Photos, blur, magic enhance lite, and hdrify flags ([7b7e3bb](https://github.com/k4z3x0r/kazexor-patches/commit/7b7e3bb8daa6c0b9f744da54f3eaf1b5fd550b83))
+* **zalo:** add Hidden Zalo Client Features Lab (40 flags) and silence 23 remaining ad/upsell/telemetry flags ([40e1c58](https://github.com/k4z3x0r/kazexor-patches/commit/40e1c581c4891d0503e2af82f35ae6ff3f12493b))
+
 ## [1.122.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.121.0...v1.122.0) (2026-12-12)
 
 ### ✨ New Features
