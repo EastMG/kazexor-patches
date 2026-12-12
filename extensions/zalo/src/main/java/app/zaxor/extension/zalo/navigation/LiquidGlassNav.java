@@ -2111,7 +2111,7 @@ public final class LiquidGlassNav {
          * subtle scroll-linked specular sheen across the floating dock and header glass pills.
          */
         private void attachScrollSpecularSheen(View scroller) {
-            if (scroller == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+            if (scroller == null) return;
             if (scrollSheenHooked.containsKey(scroller)) return;
             scrollSheenHooked.put(scroller, Boolean.TRUE);
             final int[] lastTrackY = new int[] { Integer.MIN_VALUE };

@@ -104,4 +104,19 @@ public class ZaloPrismGlassTest {
         assertTrue("Upward scroll must tilt key light steeper than resting 30 deg", up[1] > rest[1]);
         assertTrue("Downward scroll must tilt key light shallower than resting 30 deg", down[1] < rest[1]);
     }
+
+    @Test
+    public void api26To32FallbackSheenGeometryAndDarkTintDetectionWorkAcrossAllAndroid() {
+        assertTrue(LiquidGlassView.isDarkSurfaceTint(0xEB0A0E16));
+        assertTrue(LiquidGlassView.isDarkSurfaceTint(0x4812161E));
+        assertFalse(LiquidGlassView.isDarkSurfaceTint(0xEBF8FBFF));
+        assertFalse(LiquidGlassView.isDarkSurfaceTint(0x60FFFFFF));
+
+        float[] rest = LiquidGlassView.computeFallbackSheenEndpoints(800f, 120f, 0f);
+        float[] up = LiquidGlassView.computeFallbackSheenEndpoints(800f, 120f, 1f);
+        assertEquals(4, rest.length);
+        assertEquals(800f, rest[0] + rest[2], 0.01f);
+        assertEquals(120f, rest[1] + rest[3], 0.01f);
+        assertTrue("Fallback sheen gradient must rotate on scroll", Math.abs(up[1] - rest[1]) > 10f);
+    }
 }
