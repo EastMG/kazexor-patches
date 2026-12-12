@@ -1,3 +1,9 @@
+## [1.121.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.120.0...v1.121.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos,zalo:** wire 12 Photos BooleanSupplier flags and 4 Zalo VoIP/promo/bubble switches ([9286cd8](https://github.com/k4z3x0r/kazexor-patches/commit/9286cd86163dddb77e39e50f776f4865a640794c))
+
 ## [1.120.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.119.0...v1.120.0) (2026-12-12)
 
 ### ✨ New Features

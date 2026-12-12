@@ -79,6 +79,26 @@ public final class PhotosHooks {
         }
     };
 
+    /** Dynamic BooleanSupplier suppressing server-side storage/G1 promo fetches when HIDE_STORAGE_PROMOS is active. */
+    public static final BooleanSupplier HIDE_PROMOS_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean hide = PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_STORAGE_PROMOS);
+            if (hide) recordHit("hide_storage_promos_flag");
+            return hide;
+        }
+    };
+
+    /** Dynamic BooleanSupplier suppressing memory promo banners when HIDE_MEMORIES_NAGS is active. */
+    public static final BooleanSupplier HIDE_MEMORIES_NAGS_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean hide = PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_MEMORIES_NAGS);
+            if (hide) recordHit("hide_memories_nags_flag");
+            return hide;
+        }
+    };
+
     private static final String[] AI_PROMO_WORDS = {
             "ask_photos", "ellmann", "agent_chat", "gemini", "remix", "bluejay",
             "kefir", "soba", "looks", "mft", "my_fits", "outfit", "magic", "udon",

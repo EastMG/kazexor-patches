@@ -26,6 +26,8 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 private const val VOIP_ROTATION_KEY = "features@voip@enable_rotation"
 private const val VOIP_VIDEO_FILTER_KEY = "features@voip@display_videocall_filter"
 private const val VOIP_RBT_FINISH_KEY = "features@voip@rbt_call_finish_info"
+private const val VOIP_CALL_BG_KEY = "voip@setting_call_background@enable"
+private const val VOIP_NEW_UI_CALLBACK_KEY = "features@voip@enable_new_ui_btn_callback"
 
 private object VoipEnableRotationFingerprint : Fingerprint(
     returnType = "V",
@@ -53,6 +55,19 @@ private object VoipRbtCallFinishFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
     filters = listOf(string(VOIP_RBT_FINISH_KEY)),
+)
+
+private object VoipCallBackgroundFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = emptyList(),
+    filters = listOf(string(VOIP_CALL_BG_KEY)),
+)
+
+private object VoipNewUiCallbackFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = emptyList(),
+    filters = listOf(string(VOIP_NEW_UI_CALLBACK_KEY)),
 )
 
 private object WebRtcGlShaderInitFingerprint : Fingerprint(
@@ -145,6 +160,15 @@ internal val enhanceVideoCallsPatch = patch {
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, uiFilterMethod)
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, engineFilterMethod)
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, rbtMethod)
+
+        VoipCallBackgroundFingerprint.matchAll(0..2).forEach { match ->
+            patchFlag(match.method, VOIP_CALL_BG_KEY, listOf("Ljava/lang/String;", "I"), "enableVideoCallFeature")
+            registerTouched(PatchId.ENHANCE_VIDEO_CALLS, match.method)
+        }
+        VoipNewUiCallbackFingerprint.matchAll(0..2).forEach { match ->
+            patchFlag(match.method, VOIP_NEW_UI_CALLBACK_KEY, listOf("Ljava/lang/String;", "I"), "enableVideoCallFeature")
+            registerTouched(PatchId.ENHANCE_VIDEO_CALLS, match.method)
+        }
 
         // Hook WebRTC GlShader (<init>, useProgram, release) for clean-room GPU Video Call Beauty Studio.
         check(WebRtcGlShaderInitFingerprint.matchAll(1..1).size == 1)

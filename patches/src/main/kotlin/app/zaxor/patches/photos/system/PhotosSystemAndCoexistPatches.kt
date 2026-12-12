@@ -214,7 +214,15 @@ val photosDeviceProfileSpoofPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
-        wirePhotosOptionalBooleanSupplier("debug.photos.avoid_bitmap_recompress", "AVOID_RECOMPRESS_SUPPLIER")
+        listOf(
+            "debug.photos.avoid_bitmap_recompress",
+            "debug.photos.enable_hdrnet_spotlight",
+            "debug.photos.enable_hdr_adjustment_slider",
+            "debug.photos.enable_epi_resolution_for_denoise_deblur_effect",
+            "debug.photos.enable_epi_resolution_for_unblur_effect",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
+        }
 
         // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
         //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).
