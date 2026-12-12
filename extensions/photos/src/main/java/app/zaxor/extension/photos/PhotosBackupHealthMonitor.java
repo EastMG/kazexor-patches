@@ -475,6 +475,30 @@ public final class PhotosBackupHealthMonitor {
         }
     }
 
+    public static final class LocalCloudDeltaReport {
+        public final int localTotal;
+        public final int cloudTotal;
+        public final int estimatedUnbacked;
+
+        public LocalCloudDeltaReport(int localTotal, int cloudTotal) {
+            this.localTotal = Math.max(0, localTotal);
+            this.cloudTotal = Math.max(0, cloudTotal);
+            this.estimatedUnbacked = Math.max(0, this.localTotal - this.cloudTotal);
+        }
+
+        public String formatDeltaLine(boolean vi) {
+            return vi
+                    ? "• Đối chiếu Máy vs Cloud: " + localTotal + " trên máy · " + cloudTotal + " trên Cloud · ~" + estimatedUnbacked + " chưa sao lưu"
+                    : "• Local vs Cloud Delta: " + localTotal + " local · " + cloudTotal + " cloud · ~" + estimatedUnbacked + " pending";
+        }
+    }
+
+    public static LocalCloudDeltaReport computeLocalCloudDelta(Context ctx, CloudBackupCount cloud) {
+        BackupDryRunEstimate est = runMediaStoreBackupDryRun(ctx);
+        int cloudTotal = cloud != null ? cloud.totalBackedUp() : 0;
+        return new LocalCloudDeltaReport(est.totalMediaCount, cloudTotal);
+    }
+
     /**
      * Reads Google Photos' own local SQLite database(s) (gphotos*.db) in read-only mode
      * to count total cloud-backed-up photos (type=1) and videos (type=2) without root.
@@ -558,7 +582,8 @@ public final class PhotosBackupHealthMonitor {
         boolean vi = PhotosI18n.isVietnamese();
         HealthSnapshot snap = captureSnapshot(activity);
         CloudBackupCount cloud = queryCloudBackedUpCounts(activity);
-        String msg = cloud.formatLine(vi) + "\n\n" + formatHealthReport(snap, vi);
+        LocalCloudDeltaReport delta = computeLocalCloudDelta(activity, cloud);
+        String msg = cloud.formatLine(vi) + "\n" + delta.formatDeltaLine(vi) + "\n\n" + formatHealthReport(snap, vi);
 
         PhotosAuroraModal.showMessage(activity,
                 PhotosI18n.t("4K Backup & MicroG Health", "Sức khỏe sao lưu 4K & MicroG"),

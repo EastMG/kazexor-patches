@@ -231,6 +231,9 @@ val photosDeviceProfileSpoofPatch = patch(
             "debug.photos.spotlight_slomo",
             "debug.photos.unblur_2024_trigger",
             "debug.photos.unblur_g6_v2_model",
+            "debug.photos.unblur_embedded",
+            "debug.photos.unblur_litert_gpu",
+            "debug.photos.enable_on_device_mi_prototype_features",
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "LAB_VIDEO_AUDIO_SUPPLIER")
         }
@@ -251,6 +254,8 @@ val photosDeviceProfileSpoofPatch = patch(
             "debug.photos.enchilada_magic_enhance_lite_crop_and_rotate_enabled",
             "debug.photos.hdrify_on_save",
             "debug.photos.enable_eoy_raw_stream_download",
+            "debug.photos.filoli_hdrify_model_download",
+            "debug.photos.enable_extended_processing_api",
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
         }
