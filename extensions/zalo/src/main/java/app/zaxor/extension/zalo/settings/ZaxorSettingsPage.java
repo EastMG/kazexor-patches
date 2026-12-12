@@ -1464,6 +1464,22 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.INLINE_CHAT_CALC, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(calcRow), calcLabel, calcNote, darkMode);
             SettingsSearch.tagKeywords(calcRow, "may tinh tien vietqr inline calc chia tien =150k");
+
+            String snipLabel = vietnamese ? "Mẫu trả lời nhanh (/stk, /dc, /baogia)" : "Quick Reply Slash Snippets (/bank, /addr)";
+            String snipNote = vietnamese
+                ? "Gõ /stk, /dc, /baogia hoặc lệnh tự tạo trong ô chat để chèn nhanh 1 chạm (hỗ trợ biến {ngay}, {gio}, {thu})"
+                : "Type /bank, /addr, /quote or custom shortcuts in chat for 1-tap expansion ({ngay}, {gio}, {thu})";
+            View snipRow = ZaloUi.toggleRow(list, context, snipLabel, "edit_text",
+                prefs.getBoolean(ZaxorPrefs.SLASH_SNIPPETS_ENABLED, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SLASH_SNIPPETS_ENABLED, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(snipRow), snipLabel, snipNote, darkMode);
+            SettingsSearch.tagKeywords(snipRow, "slash snippet quick reply mau tra loi nhanh /stk /dc /baogia /hen");
+
+            String snipMgrLabel = vietnamese ? "Quản lý mẫu trả lời nhanh (/lenh)" : "Manage Quick Reply Slash Snippets";
+            View snipMgrRow = ZaloUi.row(context, snipMgrLabel, ZaloUi.zdsIcon(context, "edit", darkMode), true, darkMode, null);
+            snipMgrRow.setOnClickListener(v -> app.zaxor.extension.zalo.chat.ZaloSlashSnippetBar.showManagerDialog(context, darkMode, vietnamese));
+            list.addView(snipMgrRow);
+            SettingsSearch.tagKeywords(snipMgrRow, "slash snippet manager quan ly mau tra loi nhanh /stk /dc /baogia");
         }
         if ((features & FEATURE_READ_ONLY_CHATS) != 0) {
             String readOnlyLabel = vietnamese ? "Khóa chỉ đọc hội thoại" : "Read-only chats";
@@ -4958,11 +4974,11 @@ public final class ZaxorSettingsPage {
 
         // 3. Network & Camera: HTTP/3 (QUIC), Modern CameraX, Hardware ESC Back & Sync OS Font Size
         String netCamLabel = vietnamese
-            ? "Tăng tốc mạng HTTP/3 (QUIC), CameraX & phím ESC"
-            : "HTTP/3 (QUIC) Network, Modern CameraX & Hardware ESC";
+            ? "Tăng tốc mạng HTTP/3 (QUIC), CameraX, Quét PDF & phím ESC"
+            : "HTTP/3 (QUIC), Modern CameraX, Doc Scanner & Hardware ESC";
         String netCamNote = vietnamese
-            ? "Kích hoạt giao thức mạng HTTP/3 QUIC thế hệ mới, chuyển camera Zalo sang CameraX hiện đại (tự dự phòng an toàn), dùng phím ESC để quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
-            : "Enables HTTP/3 QUIC transport, switches Zalo camera to modern CameraX (auto-fallback safe), maps hardware ESC to Back, and syncs OS font size (restart required)";
+            ? "Kích hoạt HTTP/3 QUIC, chuyển camera sang CameraX hiện đại + mở khóa máy quét tài liệu Camera, dùng phím ESC để quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
+            : "Enables HTTP/3 QUIC transport, switches camera to modern CameraX + unlocks Camera Document Scanner, maps ESC to Back, and syncs OS font size (restart required)";
         View netCamRow = ZaloUi.toggleRow(list, context, netCamLabel, "setting",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false), darkMode,
             (button, checked) -> {
@@ -4994,8 +5010,8 @@ public final class ZaxorSettingsPage {
             ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm & Xuất dữ liệu"
             : "Friend Cleanup, E2EE Incognito, Clone Group & Data Export";
         String toolsNote = vietnamese
-            ? "Mở công cụ lọc & chọn nhanh danh sách bạn bè ít tương tác, chế độ E2EE Ẩn danh, nhân bản nhóm chat, mục Xuất dữ liệu tài khoản và sao lưu PC sang điện thoại"
-            : "Unlocks Friend Relation Cleanup (with select-all), E2EE Incognito mode, Clone Group option, Account Data Export entry, and PC-to-Mobile backup restore";
+            ? "Mở công cụ lọc & chọn nhanh bạn bè ít tương tác, E2EE Ẩn danh, nhân bản nhóm chat, hỗ trợ OCR đăng nhập QR PC/Web, Xuất dữ liệu tài khoản và sao lưu PC sang điện thoại"
+            : "Unlocks Friend Relation Cleanup (with select-all), E2EE Incognito, Clone Group, QR PC-Web OCR helper, Account Data Export, and PC-to-Mobile backup restore";
         View toolsRow = ZaloUi.toggleRow(list, context, toolsLabel, "group",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, false), darkMode,
             (button, checked) -> {
@@ -5010,8 +5026,8 @@ public final class ZaxorSettingsPage {
             ? "Đọc chữ TTS / Thoại STT (E2EE), Dịch Native & CallStyle"
             : "Native TTS/STT (incl. E2EE), AI OCR, Translate & CallStyle";
         String speechNote = vietnamese
-            ? "Mở khóa chuyển văn bản↔giọng nói gốc của Zalo (hỗ trợ cả chat E2EE), quét chữ nhanh AI Vision OCR, dịch tin nhắn/bảng tin gốc và thông báo cuộc gọi CallStyle Android 12+"
-            : "Unlocks Zalo's native Text-to-Speech & Voice-to-Text (including E2EE), AI Vision quick OCR trigger, native chat/feed translation, and Android 12+ Notification.CallStyle";
+            ? "Mở khóa chuyển văn bản↔giọng nói gốc của Zalo (cả chat E2EE), bộ công cụ AI Vision & quét chữ OCR, dịch tin nhắn/bảng tin gốc, CallStyle Android 12+ và cài đặt chặn cuộc gọi người lạ v2"
+            : "Unlocks native TTS/STT (incl. E2EE), AI Vision features & quick OCR, native chat/feed translation, Android 12+ CallStyle, and Stranger Call Settings v2";
         View speechRow = ZaloUi.toggleRow(list, context, speechLabel, "edit",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, false), darkMode,
             (button, checked) -> {

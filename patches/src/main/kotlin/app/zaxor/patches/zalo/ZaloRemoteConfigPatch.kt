@@ -68,16 +68,19 @@ private object CameraXConfigReaderFingerprint : Fingerprint(
         string("platform@camera@enable_camera_x"),
         string("platform@camera@use_legacy_approach"),
     ),
+    custom = { _, classDef -> !classDef.type.startsWith("Lapp/zaxor/") },
 )
 
 /** Structural anchor for legacy XML/DB boolean preference reader (`ENABLE_SUPPORT_HEIC_FORMAT`). */
 private object LegacyHeicPrefReaderFingerprint : Fingerprint(
     filters = listOf(string("ENABLE_SUPPORT_HEIC_FORMAT")),
+    custom = { _, classDef -> !classDef.type.startsWith("Lapp/zaxor/") },
 )
 
 /** Structural anchor for legacy XML/DB int preference reader (`CONFIG_AUTO_DOWNLOAD_HD`). */
 private object LegacyAutoHdPrefReaderFingerprint : Fingerprint(
     filters = listOf(string("CONFIG_AUTO_DOWNLOAD_HD")),
+    custom = { _, classDef -> !classDef.type.startsWith("Lapp/zaxor/") },
 )
 
 private enum class FilterTarget {

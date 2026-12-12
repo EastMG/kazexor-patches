@@ -314,7 +314,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY,
             ZaxorPrefs.HIDDEN_TOOLS_CLEANUP,
             ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL,
-            ZaxorPrefs.HIDDEN_NEXTGEN_CODECS
+            ZaxorPrefs.HIDDEN_NEXTGEN_CODECS,
+            ZaxorPrefs.SLASH_SNIPPETS_ENABLED
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -380,7 +381,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.AUTO_REPLY_MESSAGE,
             ZaxorPrefs.LANGUAGE_OVERRIDE,
             ZaxorPrefs.OA_ALLOWLIST_KEYWORDS,
-            ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON
+            ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON,
+            ZaxorPrefs.SLASH_SNIPPETS_JSON
         };
         for (String key : stringKeys) map.put(key, "s");
 

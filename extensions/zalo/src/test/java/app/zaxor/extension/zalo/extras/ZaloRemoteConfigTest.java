@@ -112,6 +112,15 @@ public class ZaloRemoteConfigTest {
             ZaloRemoteConfig.SAFE_DISABLED_TRACKING_INTERVAL_MS,
             ZaloRemoteConfig.evaluateLong("platform.location.submit_device_tracking_info_interval", 600_000L, trackers)
         );
+        // Goldmine 1 additional 5 verified Package 2 flags (total 28)
+        assertFalse(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_SUGGEST_PROMOTION", true, ads));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_SUGGEST_PROMOTION", true, 0));
+        assertFalse(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL", true, trackers));
+        assertFalse(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER", true, trackers));
+        JSONObject transPromo = new JSONObject("{\"banner\":1}");
+        assertEquals(0, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_banner_promote", transPromo, ads).length());
+        assertEquals(0, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_msg_promote", transPromo,
+            ZaloRemoteConfig.FLAG_TOOLTIPS_SUPPRESSED).length());
     }
 
     @Test
@@ -137,6 +146,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("media_picker@pick_quality@clear_exif", 0, media));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("share_view@show_caption_toggle", 0, media));
         assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_AUTO_DOWNLOAD_HD", 2, media));
+        assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD", 0, media));
 
         // Toggle 3: Network HTTP/3 & CameraX pair
         int netCam = ZaloRemoteConfig.FLAG_HIDDEN_NETWORK_CAMERA;
@@ -145,6 +155,7 @@ public class ZaloRemoteConfigTest {
         assertFalse(ZaloRemoteConfig.evaluateBool("platform@camera@use_legacy_approach", true, netCam));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("platform@enable_esc_as_back", 0, netCam));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@setting@sync_os_font_size@enable", 0, netCam));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_CAMERA_DOCUMENT_SCANNER", false, netCam));
 
         // Toggle 4: MediaPipe, Story Beauty & Feed UI
         int social = ZaloRemoteConfig.FLAG_HIDDEN_SOCIAL_BEAUTY;
@@ -163,6 +174,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@setting@account@export_data@enable", 0, tools));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("backup_pc2mobile@enable", 0, tools));
         assertTrue(ZaloRemoteConfig.evaluateLegacyBool("CONFIG_ENABLE_CLONE_GROUP", false, tools));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("qr_login_pcweb@ocr@enable", 0, tools));
 
         // Toggle 6: Native TTS/STT, OCR, Translate & CallStyle
         int speech = ZaloRemoteConfig.FLAG_HIDDEN_SPEECH_TRANSLATE_CALL;
@@ -171,6 +183,8 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("voice_to_text@enable", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("voice_to_text@enable_e2ee", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("ai_vision@enable_quick_trigger_ocr", 0, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("ai_vision@enable_features", 0, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@voip@stranger_call_setting_v2", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("auto_translate@enable", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("chat_translate@enable", 0, speech));
         assertEquals(0, ZaloRemoteConfig.evaluateInt("chat_translate@show_beta", 1, speech));
