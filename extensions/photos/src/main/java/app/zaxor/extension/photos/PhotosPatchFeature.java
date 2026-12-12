@@ -453,8 +453,8 @@ public enum PhotosPatchFeature {
             "Nút nổi X0R truy cập nhanh",
             "Shows a draggable frosted 'X0R' pill inside Google Photos with persisted position (zero overlay permission).",
             "Hiển thị nút nổi 'X0R' có thể kéo thả lưu vị trí ngay trong Google Photos (không cần quyền vẽ đè).",
-            "Hides the floating 'X0R' pill; you can still reopen Photos X0R Settings via the app's Settings menu.",
-            "Ẩn nút nổi 'X0R' cho màn hình hoàn toàn trống thoáng (vẫn mở lại cài đặt X0R được từ menu Cài đặt).",
+            "Hides the floating 'X0R' pill on the main grid; reopen anytime via Google Photos Settings (X0R pill always shows there) or long-pressing the app icon -> Photos X0R Hub.",
+            "Ẩn nút nổi 'X0R' ngoài lưới ảnh chính. Vẫn mở lại bất kỳ lúc nào qua Cài đặt Photos gốc (nút X0R luôn hiện trong đó) hoặc nhấn giữ icon app -> Photos X0R Hub.",
             true,
             Section.SYSTEM_COEXIST,
             true
