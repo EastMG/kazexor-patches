@@ -1,3 +1,9 @@
+## [1.124.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.123.0...v1.124.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 8.4.0 Hidden Labs studio with 5 granular lab switches and live hit counters ([97476f5](https://github.com/k4z3x0r/kazexor-patches/commit/97476f530879c1424117777fc10e9463b3cf0bca))
+
 ## [1.124.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.123.0...v1.124.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
