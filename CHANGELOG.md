@@ -1,3 +1,9 @@
+## [1.129.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.128.0...v1.129.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add 1080p Full HD (30 fps) quality option for 1:1 and group video call recording ([1fb552c](https://github.com/k4z3x0r/kazexor-patches/commit/1fb552ccf0ee48b5f1ea855e6643f52d7c4eeabb))
+
 ## [1.128.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.127.0...v1.128.0) (2026-12-12)
 
 ### ✨ New Features
