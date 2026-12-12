@@ -17,6 +17,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Environment;
@@ -442,11 +443,122 @@ public final class PhotosBackupHealthMonitor {
         return sb.toString().trim();
     }
 
+    public static final class CloudBackupCount {
+        public final int backedUpPhotos;
+        public final int backedUpVideos;
+        public final boolean dbFound;
+
+        public CloudBackupCount(int backedUpPhotos, int backedUpVideos, boolean dbFound) {
+            this.backedUpPhotos = Math.max(0, backedUpPhotos);
+            this.backedUpVideos = Math.max(0, backedUpVideos);
+            this.dbFound = dbFound;
+        }
+
+        public int totalBackedUp() {
+            return backedUpPhotos + backedUpVideos;
+        }
+
+        public String formatLine(boolean vi) {
+            if (!dbFound && totalBackedUp() == 0) {
+                return vi
+                        ? "• Đã sao lưu trên Cloud: Chưa đồng bộ CSDL Photos (mở lưới ảnh để cập nhật)"
+                        : "• Backed Up on Cloud: Syncing Photos DB (open main grid to refresh)";
+            }
+            return vi
+                    ? "• Đã sao lưu trên Cloud: " + totalBackedUp() + " mục (" + backedUpPhotos + " ảnh · " + backedUpVideos + " video)"
+                    : "• Backed Up on Cloud: " + totalBackedUp() + " items (" + backedUpPhotos + " photos · " + backedUpVideos + " videos)";
+        }
+
+        public String formatShortBadge(boolean vi) {
+            if (!dbFound && totalBackedUp() == 0) return "";
+            return vi ? (totalBackedUp() + " đã sao lưu") : (totalBackedUp() + " backed up");
+        }
+    }
+
+    /**
+     * Reads Google Photos' own local SQLite database(s) (gphotos*.db) in read-only mode
+     * to count total cloud-backed-up photos (type=1) and videos (type=2) without root.
+     */
+    public static CloudBackupCount queryCloudBackedUpCounts(Context ctx) {
+        if (ctx == null) return new CloudBackupCount(0, 0, false);
+        String[] dbs;
+        try {
+            dbs = ctx.databaseList();
+        } catch (Throwable ignored) {
+            return new CloudBackupCount(0, 0, false);
+        }
+        if (dbs == null) return new CloudBackupCount(0, 0, false);
+        int photos = 0;
+        int videos = 0;
+        boolean found = false;
+        for (String name : dbs) {
+            if (name == null || !name.startsWith("gphotos") || !name.endsWith(".db")) continue;
+            java.io.File dbFile = ctx.getDatabasePath(name);
+            if (dbFile == null || !dbFile.isFile() || !dbFile.canRead()) continue;
+            SQLiteDatabase db = null;
+            try {
+                db = SQLiteDatabase.openDatabase(dbFile.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
+                found = true;
+                int[] counts = queryRemoteMediaCounts(db);
+                photos += counts[0];
+                videos += counts[1];
+            } catch (Throwable ignored) {
+            } finally {
+                if (db != null) {
+                    try {
+                        db.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        return new CloudBackupCount(photos, videos, found);
+    }
+
+    private static int[] queryRemoteMediaCounts(SQLiteDatabase db) {
+        int[] out = new int[]{0, 0};
+        String[] queries = {
+                "SELECT type, COUNT(DISTINCT dedup_key) FROM remote_media WHERE state = 0 GROUP BY type",
+                "SELECT type, COUNT(*) FROM remote_media GROUP BY type"
+        };
+        for (String sql : queries) {
+            Cursor c = null;
+            try {
+                c = db.rawQuery(sql, null);
+                if (c != null) {
+                    boolean any = false;
+                    while (c.moveToNext()) {
+                        int type = c.getInt(0);
+                        int cnt = c.getInt(1);
+                        if (type == 1) {
+                            out[0] = cnt;
+                            any = true;
+                        } else if (type == 2) {
+                            out[1] = cnt;
+                            any = true;
+                        }
+                    }
+                    if (any) return out;
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                if (c != null) {
+                    try {
+                        c.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
     public static void openHealthDashboard(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         boolean vi = PhotosI18n.isVietnamese();
         HealthSnapshot snap = captureSnapshot(activity);
-        String msg = formatHealthReport(snap, vi);
+        CloudBackupCount cloud = queryCloudBackedUpCounts(activity);
+        String msg = cloud.formatLine(vi) + "\n\n" + formatHealthReport(snap, vi);
 
         PhotosAuroraModal.showMessage(activity,
                 PhotosI18n.t("4K Backup & MicroG Health", "Sức khỏe sao lưu 4K & MicroG"),

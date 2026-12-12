@@ -523,6 +523,10 @@ public final class PhotosSettingsDialog extends Dialog {
         String speedIso = "\u2066\u200E" + PhotosVideoPlaybackController.formatSpeedLabel(PhotosSettings.getVideoSpeedX100() / 100f) + "\u200E\u2069";
         String brightIso = "\u2066\u200E" + PhotosSettings.getViewerBrightnessPct() + "%\u200E\u2069";
         String scoreIso = "\u2066\u200E" + PhotosBackupHealthMonitor.captureSnapshot(host).computeHealthScore() + "/100\u200E\u2069";
+        String cloudShort = PhotosBackupHealthMonitor.queryCloudBackedUpCounts(host).formatShortBadge(isViUi());
+        String backupSub = cloudShort.isEmpty()
+                ? (scoreIso + " \u2022 " + (PhotosMicroGNotice.isMicroGInstalled(host) ? "MicroG" : "GMS"))
+                : (cloudShort + " \u2022 " + scoreIso);
         String[][] catalog = {
                 {"device_profile", PhotosI18n.hub("studio_device_profile"),
                         PhotosI18n.formatProfileBadgeLocalized(
@@ -541,7 +545,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 {"wave5_pro_photo", PhotosI18n.t("3D LUT & Pro Photo Lab", "Màu 3D LUT & Biểu Đồ"),
                         PhotosI18n.t(".cube \u2022 Histogram \u2022 QR", ".cube \u2022 Histogram \u2022 QR"), "cyan", "MEDIA", "0"},
                 {"backup_health", PhotosI18n.hub("studio_backup_health"),
-                        scoreIso + " \u2022 " + (PhotosMicroGNotice.isMicroGInstalled(host) ? "MicroG" : "GMS"), "blue", "PIXEL_CLOUD", "1"},
+                        backupSub, "blue", "PIXEL_CLOUD", "1"},
                 {"exif", PhotosI18n.hub("studio_exif"),
                         PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE)
                                 ? PhotosI18n.hub("sub_auto_scrub_on")

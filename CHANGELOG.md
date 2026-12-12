@@ -1,3 +1,9 @@
+## [1.126.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.0...v1.126.1-dev.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **photos:** always show X0R pill in stock Photos Settings & add total cloud backed-up photo counter ([ddfabee](https://github.com/k4z3x0r/kazexor-patches/commit/ddfabeea05428b688af2ef429a02597d5feab56a))
+
 ## [1.126.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0) (2026-12-12)
 
 ### ✨ New Features

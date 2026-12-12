@@ -1034,6 +1034,14 @@ public final class PhotosWindowController {
 
     // ---- Draggable Floating X0R Quick-Access Pill (Zero Overlay Permission) ----
 
+    static boolean isStockPhotosSettingsClass(String className) {
+        if (className == null || className.isEmpty()) return false;
+        if (className.endsWith("PhotosSettingsActivity")) return false;
+        return className.contains("SettingsActivity")
+                || className.contains("PreferenceActivity")
+                || className.contains(".settings.");
+    }
+
     private static void applyFloatingPill(Activity activity, boolean isHome) {
         Window w = activity.getWindow();
         if (w == null) return;
@@ -1042,7 +1050,10 @@ public final class PhotosWindowController {
         ViewGroup vg = (ViewGroup) decor;
         View existing = vg.findViewWithTag(PILL_TAG);
 
-        boolean want = isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL);
+        String clsName = activity.getClass().getName();
+        boolean isStockSettings = isStockPhotosSettingsClass(clsName);
+        boolean want = (isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL))
+                || isStockSettings;
         if (!want) {
             if (existing != null) vg.removeView(existing);
             return;

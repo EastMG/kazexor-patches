@@ -145,4 +145,18 @@ public class PhotosWave30ProEnginesTest {
                 PhotosProPhotographyEngine.parseQrPayloadAction("https://github.com/k4z3x0r/kazexor-patches"));
         assertTrue(PhotosSettingsDialog.isQuickStudioVisible("wave5_pro_photo"));
     }
+
+    @Test
+    public void recoveryAndCloudBackupCounter_workCorrectly() {
+        assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivity"));
+        assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivityV2"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("app.zaxor.extension.photos.PhotosSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.home.HomeActivity"));
+
+        PhotosBackupHealthMonitor.CloudBackupCount c = new PhotosBackupHealthMonitor.CloudBackupCount(1240, 85, true);
+        assertEquals(1325, c.totalBackedUp());
+        assertTrue(c.formatLine(true).contains("1325 mục (1240 ảnh · 85 video)"));
+        assertTrue(c.formatLine(false).contains("1325 items (1240 photos · 85 videos)"));
+        assertEquals("1325 đã sao lưu", c.formatShortBadge(true));
+    }
 }
