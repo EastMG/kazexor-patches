@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T22:08:13",
-  "description": "## [1.131.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.130.0...v1.131.0-dev.1) (2026-12-12)\n\n### ✨ New Features\n\n* **photos:** add 9 independent KazeXor X0R/Aurora Photos features with unit tests ([50a8b12](https://github.com/k4z3x0r/kazexor-patches/commit/50a8b12b2e19b403fc046757800a469990cedb9f))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.131.0-dev.1/patches-1.131.0-dev.1.mpp",
+  "created_at": "2026-12-12T22:12:10",
+  "description": "## [1.131.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.130.0...v1.131.0) (2026-12-12)\n\n### ✨ New Features\n\n* **photos:** add 9 independent KazeXor X0R/Aurora Photos features with unit tests ([50a8b12](https://github.com/k4z3x0r/kazexor-patches/commit/50a8b12b2e19b403fc046757800a469990cedb9f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.131.0/patches-1.131.0.mpp",
   "signature_download_url": "",
-  "version": "1.131.0-dev.1"
+  "version": "1.131.0"
 }
