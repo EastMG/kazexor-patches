@@ -220,6 +220,23 @@ val photosDeviceProfileSpoofPatch = patch(
             "debug.photos.enable_hdr_adjustment_slider",
             "debug.photos.enable_epi_resolution_for_denoise_deblur_effect",
             "debug.photos.enable_epi_resolution_for_unblur_effect",
+            "debug.photos.enable_video_unblur",
+            "debug.photos.enable_varenyky_audio_magic_eraser",
+            "debug.photos.fondue",
+            "debug.photos.fondue_triggering",
+            "debug.photos.fondue_skip_face_count_check",
+            "debug.photos.kepler",
+            "debug.photos.kepler_gainmap",
+            "debug.photos.spotlight",
+            "debug.photos.spotlight_zoom",
+            "debug.photos.spotlight_slomo",
+            "debug.photos.unblur_2024_trigger",
+            "debug.photos.unblur_g6_v2_model",
+            "debug.photos.enchilada_hdr_slider",
+            "debug.photos.enchilada_magic_enhance_recipes_enabled",
+            "debug.photos.hdrify_for_sdr_images",
+            "debug.photos.hdrify_for_exported_motion_photo_frames",
+            "debug.photos.enable_pano_detailed_viewer",
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
         }
