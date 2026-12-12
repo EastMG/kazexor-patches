@@ -470,7 +470,7 @@ internal val locketSettingsMenuPatch = patch {
         }
 
         queueBundleMutations(
-            "Aurora X0R settings hub",
+            "Aurora settings hub",
             HermesMutation.RemoteConfigReturnConst(
                 functionName = "betaFeaturesEnabled",
                 getterMethodName = "getBoolean",

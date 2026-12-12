@@ -35,14 +35,14 @@ private val spotifyDefaultLanguageOption = stringOption(
         "English" to "en",
     ),
     title = "Default settings language",
-    description = "Initial language for the Spotify X0R in-app Aurora v5.1 control hub (switchable live anytime).",
+    description = "Initial language for the Spotify Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
     required = true,
 ) { it in setOf("auto", "vi", "en") }
 
 @Suppress("unused")
 val spotifySettingsMenuPatch = patch(
-    name = "Spotify X0R Settings Hub",
-    description = "Installs the in-app Aurora X0R v5.1 Spatial Glass Control Hub, draggable floating X0R pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
+    name = "Spotify Aurora Settings Hub",
+    description = "Installs the in-app Aurora v5.1 Spatial Glass Control Hub, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
     default = true,
 ) {
     category(CATEGORY_SETTINGS)
@@ -77,7 +77,7 @@ val spotifySettingsMenuPatch = patch(
                         "activity",
                         "android:name" to SETTINGS_ACTIVITY_NAME,
                         "android:exported" to "false",
-                        "android:label" to "Spotify X0R",
+                        "android:label" to "Spotify Aurora",
                         "android:theme" to "@android:style/Theme.Translucent.NoTitleBar",
                         "android:configChanges" to "orientation|screenSize|uiMode",
                     ),

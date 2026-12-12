@@ -1343,7 +1343,7 @@ public final class LiquidGlassNav {
             badge.setElevation(dpf(search, 2f));
             badge.setClickable(true);
             badge.setFocusable(true);
-            badge.setContentDescription("Zalo X0R Hub");
+            badge.setContentDescription("Zalo Aurora Hub");
             badge.setOnClickListener(v -> ZaxorSettingsPage.openQuickHub(v.getContext()));
 
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
@@ -1785,11 +1785,11 @@ public final class LiquidGlassNav {
                 if (fullBleed) pill.setTranslationZ(dpf(frame, FULL_BLEED_Z_DP));
                 pill.setClickable(true);
                 pill.setFocusable(true);
-                pill.setContentDescription("Zalo X0R");
+                pill.setContentDescription("Zalo Aurora");
 
                 TextView label = new TextView(context);
                 label.setTag(TAG_DOCK_X0R_BTN);
-                label.setText("X0R");
+                label.setText("Hub");
                 label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
                 label.setTypeface(Typeface.DEFAULT_BOLD);
                 label.setGravity(Gravity.CENTER);
@@ -1806,7 +1806,7 @@ public final class LiquidGlassNav {
                 registerHeader(pill);
                 dockX0rPill = pill;
             } catch (RuntimeException | LinkageError failure) {
-                ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "dock X0R shortcut failed", failure);
+                ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "dock Aurora shortcut failed", failure);
             }
         }
 

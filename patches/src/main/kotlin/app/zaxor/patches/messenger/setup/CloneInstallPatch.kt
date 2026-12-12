@@ -59,7 +59,7 @@ val cloneInstallPatch = patch(
 
     val cloneLabelOption = stringOption(
         key = "cloneAppName",
-        default = "Messenger X0R",
+        default = "Messenger Aurora",
         title = "Cloned app label",
         description = "Optional custom launcher label for the cloned install (leave blank to keep default).",
     )

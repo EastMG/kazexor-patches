@@ -103,7 +103,7 @@ public final class SpotifyRuntime {
             registerLifecycle((Application) context);
         }
         registerDynamicShortcut(context);
-        SpotifyLogger.info("Spotify X0R ready v" + BuildConfig.BUNDLE_VERSION
+        SpotifyLogger.info("Spotify Aurora ready v" + BuildConfig.BUNDLE_VERSION
                 + " applied=" + SpotifySettings.getAppliedCount()
                 + " pkg=" + context.getPackageName());
     }
@@ -115,8 +115,8 @@ public final class SpotifyRuntime {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST));
             intent.setPackage(ctx.getPackageName());
             ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Spotify X0R")
-                    .setLongLabel("Spotify X0R Settings Hub")
+                    .setShortLabel("Spotify Aurora")
+                    .setLongLabel("Spotify Aurora Settings Hub")
                     .setIcon(Icon.createWithResource(ctx, android.R.drawable.ic_menu_preferences))
                     .setIntent(intent)
                     .build();
@@ -373,7 +373,7 @@ public final class SpotifyRuntime {
         hud.setPadding(pad, pad, pad, pad);
 
         TextView header = new TextView(activity);
-        header.setText(SpotifySettings.isVietnameseUi() ? "SPOTIFY X0R • CHẾ ĐỘ LÁI XE" : "SPOTIFY X0R • DRIVING HUD");
+        header.setText(SpotifySettings.isVietnameseUi() ? "SPOTIFY Aurora • CHẾ ĐỘ LÁI XE" : "SPOTIFY Aurora • DRIVING HUD");
         header.setTextColor(Color.parseColor("#1ED760"));
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         header.setTypeface(Typeface.DEFAULT_BOLD);
@@ -485,7 +485,7 @@ public final class SpotifyRuntime {
 
         final TextView pill = new TextView(activity);
         pill.setTag(TAG_PILL);
-        pill.setText("X0R");
+        pill.setText("Hub");
         pill.setTextColor(Color.parseColor("#E8FFF0"));
         pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         pill.setTypeface(Typeface.DEFAULT_BOLD);

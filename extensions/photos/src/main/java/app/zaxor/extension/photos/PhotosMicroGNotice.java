@@ -69,8 +69,8 @@ public final class PhotosMicroGNotice {
                     + "Khắc phục nếu không thấy tài khoản Google (MicroG-RE 7.5+):\n"
                     + "1. Mở ứng dụng MicroG-RE.\n"
                     + "2. Vào Tài khoản → Quyền riêng tư → bật 'Cho phép ứng dụng tìm tài khoản'.\n"
-                    + "3. Tắt tối ưu pin cho MicroG-RE và mở lại Photos X0R.\n\n"
-                    + "Lưu ý minh bạch: Các tính năng tải mô hình theo yêu cầu (như Làm mờ nền chân dung) phụ thuộc đồng bộ Phenotype/MDD từ MicroG-RE 7.5+; Photos X0R chạy hoàn toàn không cần root và không can thiệp xác thực thanh toán Google Play.";
+                    + "3. Tắt tối ưu pin cho MicroG-RE và mở lại Photos Aurora.\n\n"
+                    + "Lưu ý minh bạch: Các tính năng tải mô hình theo yêu cầu (như Làm mờ nền chân dung) phụ thuộc đồng bộ Phenotype/MDD từ MicroG-RE 7.5+; Photos Aurora chạy hoàn toàn không cần root và không can thiệp xác thực thanh toán Google Play.";
         }
         String mismatchNote = variantMismatch
                 ? "\n⚠️ GmsCore package mismatch: This build targets " + targetPkg
@@ -83,8 +83,8 @@ public final class PhotosMicroGNotice {
                 + "If your Google account is hidden (MicroG-RE 7.5+):\n"
                 + "1. Open MicroG-RE.\n"
                 + "2. Go to Accounts → Privacy → enable 'Allow apps to find accounts'.\n"
-                + "3. Disable battery optimization for MicroG-RE and reopen Photos X0R.\n\n"
-                + "Honest boundary: On-demand editor models (such as Portrait blur) depend on Phenotype/MDD sync via MicroG-RE 7.5+; Photos X0R operates strictly non-root without bypassing Google Play Billing.";
+                + "3. Disable battery optimization for MicroG-RE and reopen Photos Aurora.\n\n"
+                + "Honest boundary: On-demand editor models (such as Portrait blur) depend on Phenotype/MDD sync via MicroG-RE 7.5+; Photos Aurora operates strictly non-root without bypassing Google Play Billing.";
     }
 
     public static void openMicroGSettingsOrDownload(Activity activity) {

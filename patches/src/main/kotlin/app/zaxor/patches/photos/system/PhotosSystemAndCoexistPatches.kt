@@ -58,7 +58,7 @@ import org.w3c.dom.Element
 import java.io.File
 
 private const val DEFAULT_CLONE_PKG = "com.google.android.apps.photos.x0r"
-private const val DEFAULT_APP_LABEL = "Photos X0R"
+private const val DEFAULT_APP_LABEL = "Photos Aurora"
 private const val ICON_ALIAS_PREFIX = "com.google.android.apps.photos.zaxor.icon."
 private const val ACTION_MAIN = "android.intent.action.MAIN"
 private const val CATEGORY_LAUNCHER = "android.intent.category.LAUNCHER"
@@ -103,7 +103,7 @@ private val photosDeviceProfileOption = stringOption(
         "Stock (Real Device — Passthrough)" to "stock",
     ),
     title = "Initial Pixel device profile",
-    description = "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos X0R).",
+    description = "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos Aurora).",
     required = true,
 ) { it in setOf("auto", "hybrid_4k_ai", "pixel_xl", "pixel_5", "pixel_9_pro_xl", "pixel_10_pro_xl", "stock") }
 
@@ -1079,7 +1079,7 @@ private val photosIconPresetOption = stringOption(
         "Stealth Gallery" to "stealth",
     ),
     title = "Initial launcher icon preset",
-    description = "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos X0R).",
+    description = "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora).",
     required = true,
 ) { it in setOf("stock", "prism", "amoled", "emerald", "indigo", "stealth") }
 
@@ -1148,7 +1148,7 @@ private fun buildLegacyIconXml(base: String) = """
 @Suppress("unused")
 val photosCustomAppNameAndIconsPatch = patch(
     name = "Custom app name & launcher icons",
-    description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos X0R) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
+    description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -1275,7 +1275,7 @@ val photosCustomAppNameAndIconsPatch = patch(
 @Suppress("unused")
 val photosDisablePlayAutoUpdatesPatch = patch(
     name = "Photos Play Store update shield",
-    description = "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
+    description = "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos Aurora builds",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

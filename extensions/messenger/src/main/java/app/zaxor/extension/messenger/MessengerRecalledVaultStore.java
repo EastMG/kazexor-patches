@@ -753,7 +753,7 @@ public final class MessengerRecalledVaultStore {
             } else {
                 SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US);
                 StringBuilder sb = new StringBuilder();
-                sb.append("=== Messenger X0R Recalled Message Vault (")
+                sb.append("=== Messenger Aurora Recalled Message Vault (")
                         .append(entries.size()).append(") ===\n\n");
                 for (VaultEntry e : entries) {
                     sb.append("[").append(fmt.format(new Date(e.recalledTimestampMs > 0L ? e.recalledTimestampMs : e.sentTimestampMs)))

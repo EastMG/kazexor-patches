@@ -300,7 +300,7 @@ public final class MessengerAppLock {
 
         static void authenticateUnlock(final Activity activity, final CancellationSignal cs) {
             BiometricPrompt.Builder builder = new BiometricPrompt.Builder(activity)
-                    .setTitle(MessengerI18n.t("Mở khóa Messenger X0R", "Unlock Messenger X0R"))
+                    .setTitle(MessengerI18n.t("Mở khóa Messenger Aurora", "Unlock Messenger Aurora"))
                     .setSubtitle(MessengerI18n.t("Xác thực sinh trắc học hoặc mã PIN", "Use biometrics or device PIN"));
             configureAuthenticators(builder);
             builder.build().authenticate(cs, activity.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
@@ -418,7 +418,7 @@ public final class MessengerAppLock {
             shield.addView(badge);
 
             TextView title = new TextView(activity);
-            title.setText(MessengerI18n.t("Messenger X0R đang khóa", "Messenger X0R Locked"));
+            title.setText(MessengerI18n.t("Messenger Aurora đang khóa", "Messenger Aurora Locked"));
             title.setTextColor(0xFFFFFFFF);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21f);
             title.setTypeface(Typeface.DEFAULT_BOLD);

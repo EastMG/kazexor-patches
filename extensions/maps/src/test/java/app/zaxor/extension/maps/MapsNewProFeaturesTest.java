@@ -262,7 +262,7 @@ public class MapsNewProFeaturesTest {
 
             assertEquals("ar", MapsI18n.getLanguageMode(ctx));
             assertFalse("Explicit Arabic in AuroraConfig must not leak Vietnamese", MapsI18n.isVietnamese(ctx));
-            assertEquals("Maps X0R Control Hub", MapsI18n.t(ctx, "Trung tâm điều khiển Maps X0R", "Maps X0R Control Hub"));
+            assertEquals("Maps Aurora Control Hub", MapsI18n.t(ctx, "Trung tâm điều khiển Maps Aurora", "Maps Aurora Control Hub"));
 
             app.zaxor.aurora.AuroraConfig.setLanguageMode(ctx, "ja");
             assertFalse("Explicit Japanese must not leak Vietnamese", MapsI18n.isVietnamese(ctx));

@@ -77,7 +77,7 @@ public final class PhotosSettingsDialog extends Dialog {
 
     static AuroraTokens.BrandSpec brandSpecFor(Activity activity) {
         return new AuroraTokens.BrandSpec(
-                "Photos X0R",
+                "Photos Aurora",
                 "Next-Gen Gallery, EXIF & Privacy Suite",
                 BuildConfig.BUNDLE_VERSION,
                 AuroraHubChrome.resolveHostVersion(activity),
@@ -86,7 +86,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 ACCENT_AMBER,
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v5.0 Spatial Glass UI (14 Themes, API 31+ Backdrop Blur, Kinetic Spring Sheets, Dual ON/OFF Explanations, 222+ Languages, 17 RTL & Adaptive 120Hz)",
+                        "Aurora v5.0 Spatial Glass UI (14 Themes, API 31+ Backdrop Blur, Kinetic Spring Sheets, Dual ON/OFF Explanations, 222+ Languages, 17 RTL & Adaptive 120Hz)",
                         "36 modular non-root Studio & Feature patches for Google Photos 8.4.0 / 8.3.0: Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer isolation), Auto-Scrub EXIF/GPS on Share, Storage Hygiene & System Trash, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore), MX Viewer Gestures + Video Speed/Loop/Autoplay Guard, Live EXIF HUD, Bottom Nav Customizer, Smart Video Backup Cap, 6 Real Adaptive Vector Icons & App Lock",
                         "Built on MorpheApp patcher framework \u2022 Clean-room KazeXor Patches (GPL-3.0)"
                 }
@@ -544,11 +544,11 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosI18n.t("C2PA \u2022 Home GPS \u2022 AES", "C2PA \u2022 GPS nhà \u2022 AES"), "violet", "PRIVACY", "0"},
                 {"wave5_pro_photo", PhotosI18n.t("3D LUT & Pro Photo Lab", "Màu 3D LUT & Biểu Đồ"),
                         PhotosI18n.t(".cube \u2022 Histogram \u2022 QR", ".cube \u2022 Histogram \u2022 QR"), "cyan", "MEDIA", "0"},
-                {"x0r_usb_bridge", PhotosI18n.t("X0R USB & SD Bridge", "Cầu Nối USB OTG & SD"),
+                {"x0r_usb_bridge", PhotosI18n.t("Aurora USB & SD Bridge", "Cầu Nối USB OTG & SD"),
                         PhotosI18n.t("2-Phase SAF Scanner", "Quét ổ ngoài không root"), "blue", "TOOLS", "1"},
-                {"x0r_export_offload", PhotosI18n.t("X0R Queue & Safe Offload", "Hàng Đợi Xuất & Dọn Máy"),
+                {"x0r_export_offload", PhotosI18n.t("Aurora Queue & Safe Offload", "Hàng Đợi Xuất & Dọn Máy"),
                         PhotosI18n.t("Resumable \u2022 Cloud Verified", "Tạm dừng \u2022 Đối chiếu Cloud"), "emerald", "PIXEL_CLOUD", "0"},
-                {"x0r_ai_guardian", PhotosI18n.t("X0R AI Model Guardian", "Giám Sát Model AI / MDD"),
+                {"x0r_ai_guardian", PhotosI18n.t("Aurora AI Model Guardian", "Giám Sát Model AI / MDD"),
                         PhotosI18n.t("On-Device MDD & Exynos", "Mở khóa tải model cục bộ"), "violet", "PIXEL_CLOUD", "0"},
                 {"x0r_dock_typo", PhotosI18n.t("Aurora Dock & Story Font", "Thanh Nổi & Font Stories"),
                         PhotosSettings.getDockStyle() + " \u2022 " + PhotosSettings.getStoryTypography(), "amber", "MEDIA", "0"},
@@ -1203,11 +1203,11 @@ public final class PhotosSettingsDialog extends Dialog {
         } else if ("diag".equals(id)) {
             String dump = PhotosLogger.dumpDiagnostics();
             PhotosAuroraModal.showMessage(host,
-                    PhotosI18n.t("Photos X0R Diagnostics", "Chẩn đoán Photos X0R"),
+                    PhotosI18n.t("Photos Aurora Diagnostics", "Chẩn đoán Photos Aurora"),
                     PhotosI18n.t("Auto-redacted hook counters & runtime log", "Bộ đếm hook & nhật ký đã ẩn dữ liệu nhạy cảm"),
                     dump, true,
                     PhotosI18n.t("Copy Clean Log", "Chép log sạch"), () -> {
-                        PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Diagnostics", dump);
+                        PhotosRuntime.copySensitiveToClipboard(host, "Photos Aurora Diagnostics", dump);
                         Toast.makeText(host, PhotosI18n.t("Copied securely", "Đã chép an toàn"), Toast.LENGTH_SHORT).show();
                     },
                     PhotosI18n.t("Close", "Đóng"), null,
@@ -1586,7 +1586,7 @@ public final class PhotosSettingsDialog extends Dialog {
 
     private void promptSetPin() {
         PhotosAuroraModal.showInput(host,
-                PhotosI18n.t("Set Photos X0R PIN", "Đặt mã PIN Photos X0R"),
+                PhotosI18n.t("Set Photos Aurora PIN", "Đặt mã PIN Photos Aurora"),
                 PhotosI18n.t("Hashed locally with PBKDF2-100k", "Mã hóa cục bộ bằng PBKDF2-100k"),
                 PhotosI18n.t("4-12 digits", "4-12 chữ số"),
                 "", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD, 12,
@@ -1615,14 +1615,14 @@ public final class PhotosSettingsDialog extends Dialog {
         };
         PhotosAuroraModal.showActions(host,
                 PhotosI18n.t("Backup & Restore", "Sao lưu & Khôi phục"),
-                PhotosI18n.t("Export or restore all Photos X0R settings", "Xuất hoặc khôi phục toàn bộ cài đặt Photos X0R"),
+                PhotosI18n.t("Export or restore all Photos Aurora settings", "Xuất hoặc khôi phục toàn bộ cài đặt Photos Aurora"),
                 actions, which -> {
                     if (which == 0 && host instanceof PhotosSettingsActivity) {
                         ((PhotosSettingsActivity) host).launchSafExportJson();
                     } else if (which == 1 && host instanceof PhotosSettingsActivity) {
                         ((PhotosSettingsActivity) host).launchSafImportJson();
                     } else if (which == 2) {
-                        PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Backup", PhotosSettings.exportJson());
+                        PhotosRuntime.copySensitiveToClipboard(host, "Photos Aurora Backup", PhotosSettings.exportJson());
                         Toast.makeText(host, PhotosI18n.t("Backup JSON copied", "Đã sao chép JSON"), Toast.LENGTH_SHORT).show();
                     } else if (which == 3) {
                         PhotosAppLock.confirmSensitiveChange(host, () -> {
@@ -2109,7 +2109,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 PhotosI18n.t("Clean Minimal (Quality ON, Generative AI OFF)", "Clean Minimal (Giữ chất lượng cao, tắt AI tạo sinh)")
         };
         PhotosAuroraModal.showChoices(host,
-                PhotosI18n.t("X0R Flag Preset Profiles", "Bộ Cấu Hình Nhanh X0R Labs"),
+                PhotosI18n.t("Aurora Flag Preset Profiles", "Bộ Cấu Hình Nhanh Aurora Labs"),
                 PhotosI18n.t("1-tap curated flag presets (restart Photos to apply)", "Chọn nhanh cấu hình cờ ẩn (khởi động lại Photos để áp dụng)"),
                 labels, -1, which -> {
                     applyFlagPreset(ids[which]);

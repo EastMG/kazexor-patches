@@ -344,7 +344,7 @@ public final class NotificationRules {
                 if (ch == null) {
                     ch = new NotificationChannel(
                         RADAR_CHANNEL_ID,
-                        vi ? "Radar từ khóa khẩn cấp (Zalo X0R)" : "Urgent Keyword Radar (Zalo X0R)",
+                        vi ? "Radar từ khóa khẩn cấp (Zalo Aurora)" : "Urgent Keyword Radar (Zalo Aurora)",
                         NotificationManager.IMPORTANCE_HIGH);
                     ch.enableVibration(true);
                     ch.setDescription(vi

@@ -25,7 +25,7 @@ import java.util.Locale;
 @SuppressWarnings("unused")
 public final class SpotifyLogger {
 
-    public static final String APP_BRAND = "Spotify X0R";
+    public static final String APP_BRAND = "Spotify Aurora";
     private static final int MAX_LINES = 80;
     private static final String[] RING = new String[MAX_LINES];
     private static int ringCursor = 0;

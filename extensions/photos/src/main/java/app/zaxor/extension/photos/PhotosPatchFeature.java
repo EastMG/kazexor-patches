@@ -403,7 +403,7 @@ public enum PhotosPatchFeature {
             "Khóa ứng dụng Sinh trắc & PIN",
             "Protects Google Photos with fail-closed BiometricPrompt and salted PBKDF2-100k PIN lock (immune to Master Pause).",
             "Bảo vệ Google Photos bằng khóa vân tay/khuôn mặt và mã PIN PBKDF2-100k (bất tử trước Tạm dừng).",
-            "Opens Google Photos directly without requiring fingerprint, face unlock or a custom X0R PIN.",
+            "Opens Google Photos directly without requiring fingerprint, face unlock or a custom Aurora PIN.",
             "Mở thẳng vào Google Photos mà không yêu cầu xác thực vân tay, khuôn mặt hay mã PIN bảo mật.",
             false,
             Section.PRIVACY_SECURITY,
@@ -449,12 +449,12 @@ public enum PhotosPatchFeature {
     // Coexistence, MicroG & System (8)
     FLOATING_SETTINGS_PILL(
             "floating_settings_pill",
-            "Floating X0R quick-access pill",
-            "Nút nổi X0R truy cập nhanh",
-            "Shows a draggable frosted 'X0R' pill inside Google Photos with persisted position (zero overlay permission).",
-            "Hiển thị nút nổi 'X0R' có thể kéo thả lưu vị trí ngay trong Google Photos (không cần quyền vẽ đè).",
-            "Hides the floating 'X0R' pill on the main grid; reopen anytime via Google Photos Settings (X0R pill always shows there) or long-pressing the app icon -> Photos X0R Hub.",
-            "Ẩn nút nổi 'X0R' ngoài lưới ảnh chính. Vẫn mở lại bất kỳ lúc nào qua Cài đặt Photos gốc (nút X0R luôn hiện trong đó) hoặc nhấn giữ icon app -> Photos X0R Hub.",
+            "Floating Aurora quick-access pill",
+            "Nút nổi Aurora truy cập nhanh",
+            "Shows a draggable frosted 'Hub' pill inside Google Photos with persisted position (zero overlay permission).",
+            "Hiển thị nút nổi 'Hub' có thể kéo thả lưu vị trí ngay trong Google Photos (không cần quyền vẽ đè).",
+            "Hides the floating 'Hub' pill on the main grid; reopen anytime via Google Photos Settings (Aurora pill always shows there) or long-pressing the app icon -> Photos Aurora Hub.",
+            "Ẩn nút nổi 'Hub' ngoài lưới ảnh chính. Vẫn mở lại bất kỳ lúc nào qua Cài đặt Photos gốc (nút Aurora luôn hiện trong đó) hoặc nhấn giữ icon app -> Photos Aurora Hub.",
             true,
             Section.SYSTEM_COEXIST,
             true

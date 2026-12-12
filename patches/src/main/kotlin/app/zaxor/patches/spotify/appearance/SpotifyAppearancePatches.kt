@@ -35,7 +35,7 @@ internal val HEART_HAPTIC_FLAG_KEYS = listOf(
 @Suppress("unused")
 val disableCanvasLoopsPatch = patch(
     name = "Disable Canvas video loops",
-    description = "Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in X0R Hub).",
+    description = "Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
@@ -90,7 +90,7 @@ val highRefresh120HzPatch = patch(
 @Suppress("unused")
 val muteUiHapticsPatch = patch(
     name = "Mute heart & UI touch haptics",
-    description = "Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in X0R Hub).",
+    description = "Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)

@@ -203,7 +203,7 @@ private val photosVideoBackupCapOption = stringOption(
         "Photos Only (Skip all videos)" to "0",
     ),
     title = "Default video backup size cap",
-    description = "Initial smart video backup limit (adjustable live in Photos X0R without restarting).",
+    description = "Initial smart video backup limit (adjustable live in Photos Aurora without restarting).",
     required = true,
 ) { it in setOf("-1", "0", "50", "200", "500") }
 

@@ -177,7 +177,7 @@ public final class PhotosExternalVolumeBridge {
                 PhotosI18n.t("View External Volume Indexing Guide", "Xem hướng dẫn đọc ảnh/video từ ổ USB ngoài")
         };
         PhotosAuroraModal.showChoices(host,
-                PhotosI18n.t("X0R USB & External Volume Bridge", "Cầu Nối USB OTG & Thẻ Nhớ Ngoài X0R"),
+                PhotosI18n.t("USB & External Volume Bridge", "Cầu Nối USB OTG & Thẻ Nhớ Ngoài Aurora"),
                 PhotosI18n.t("2-phase zero-root SAF scanner for USB pendrives & SD cards",
                         "Quét 2 pha không cần root qua SAF cho USB OTG & thẻ nhớ SD"),
                 actions, -1, which -> {
@@ -185,11 +185,11 @@ public final class PhotosExternalVolumeBridge {
                         ((PhotosSettingsActivity) host).launchSafPickNoMediaTree();
                     } else {
                         PhotosAuroraModal.showMessage(host,
-                                PhotosI18n.t("X0R USB OTG Guide", "Hướng dẫn Cầu Nối USB OTG"),
+                                PhotosI18n.t("Aurora USB OTG Guide", "Hướng dẫn Cầu Nối USB OTG"),
                                 PhotosI18n.t("Zero invasive permissions", "Không cần quyền bộ nhớ xâm lấn"),
                                 PhotosI18n.t(
-                                        "1. Plug in your USB OTG drive or SD card.\n2. Tap 'Scan USB OTG / External SD' and grant folder access.\n3. X0R indexes photos/videos up to 6 folders deep without root.",
-                                        "1. Cắm USB OTG hoặc thẻ SD vào máy.\n2. Chọn 'Quét USB OTG / Thẻ nhớ SD' và cấp quyền thư mục.\n3. X0R tự quét ảnh/video sâu 6 tầng hoàn toàn không cần root."),
+                                        "1. Plug in your USB OTG drive or SD card.\n2. Tap 'Scan USB OTG / External SD' and grant folder access.\n3. Aurora indexes photos/videos up to 6 folders deep without root.",
+                                        "1. Cắm USB OTG hoặc thẻ SD vào máy.\n2. Chọn 'Quét USB OTG / Thẻ nhớ SD' và cấp quyền thư mục.\n3. Aurora tự quét ảnh/video sâu 6 tầng hoàn toàn không cần root."),
                                 false, PhotosI18n.t("Close", "Đóng"), null, null, null, null, null);
                     }
                 },

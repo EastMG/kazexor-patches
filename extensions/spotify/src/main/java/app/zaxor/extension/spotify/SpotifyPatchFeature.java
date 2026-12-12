@@ -20,10 +20,10 @@ public enum SpotifyPatchFeature {
             true,
             Section.SETTINGS,
             false,
-            "Nút nổi Spotify X0R Hub",
-            "Floating Spotify X0R Pill",
-            "Hiển thị nút X0R mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora X0R v5.1.",
-            "Shows a draggable translucent X0R pill to open the Aurora X0R v5.1 control hub anytime."
+            "Nút nổi Spotify Aurora Hub",
+            "Floating Spotify Aurora Pill",
+            "Hiển thị nút Aurora mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora v5.1.",
+            "Shows a draggable translucent Aurora pill to open the Aurora v5.1 control hub anytime."
     ),
 
     // ---- ADS, UPSELLS & DECLUTTER ----
@@ -465,12 +465,12 @@ public enum SpotifyPatchFeature {
             false,
             "Đổi tên ứng dụng Spotify ngoài màn hình chính",
             "Custom Spotify app name",
-            "Đổi nhãn ứng dụng trong tài nguyên lúc vá (ví dụ Spotify X0R) để dễ phân biệt với bản gốc.",
-            "Rewrites Spotify's launcher display label at patch time (e.g. Spotify X0R)."
+            "Đổi nhãn ứng dụng trong tài nguyên lúc vá (ví dụ Spotify Aurora) để dễ phân biệt với bản gốc.",
+            "Rewrites Spotify's launcher display label at patch time (e.g. Spotify Aurora)."
     );
 
     public enum Section {
-        SETTINGS("Lõi X0R", "X0R Core"),
+        SETTINGS("Lõi Aurora", "Aurora Core"),
         ADS_DECLUTTER("Quảng cáo & Làm sạch", "Ads & Declutter"),
         HOME_NAV("Home & Thư viện", "Home & Library"),
         PLAYBACK_AUDIO("Âm thanh & Điều khiển", "Playback & Audio"),

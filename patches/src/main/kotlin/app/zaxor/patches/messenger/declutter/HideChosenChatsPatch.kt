@@ -23,7 +23,7 @@ import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 @Suppress("unused")
 val hideChosenChatsPatch = bytecodePatch(
     name = "Hide chosen chats from list",
-    description = "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger X0R Vault. [Toggle in Settings: Live]",
+    description = "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger Aurora Vault. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)

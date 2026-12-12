@@ -286,7 +286,7 @@ public final class RecordingLibrary {
                     : (vi ? "Xem danh sách cuộc gọi đã ghi âm của liên hệ này"
                         : "Browse recorded calls for this conversation");
                 rows.add(new ChatInfoRows.Row(CHAT_INFO_ROW_ID, icon, tint,
-                    vi ? "Cuộc gọi ghi âm (X0R)" : "Call recordings (X0R)", sub, null));
+                    vi ? "Cuộc gọi ghi âm (Aurora)" : "Call recordings (Aurora)", sub, null));
             }
 
             @Override
@@ -1097,9 +1097,9 @@ public final class RecordingLibrary {
         msg.setText(perContact
             ? (vietnamese
                 ? ("Chưa có bản ghi cuộc gọi nào với " + displayPeer
-                    + ".\n\nKhi bạn bấm ghi âm trong cuộc gọi (hoặc bật Tự động ghi âm ở Zalo X0R), các cuộc gọi đến & gọi đi sẽ tự hiển thị theo dạng khung chat ngay tại đây.")
+                    + ".\n\nKhi bạn bấm ghi âm trong cuộc gọi (hoặc bật Tự động ghi âm ở Zalo Aurora), các cuộc gọi đến & gọi đi sẽ tự hiển thị theo dạng khung chat ngay tại đây.")
                 : ("No recorded calls yet with " + displayPeer
-                    + ".\n\nTap Record during a call (or enable Auto-record in Zalo X0R Settings) to browse incoming & outgoing calls as a chat timeline here."))
+                    + ".\n\nTap Record during a call (or enable Auto-record in Zalo Aurora Settings) to browse incoming & outgoing calls as a chat timeline here."))
             : (vietnamese
                 ? "Chưa có bản ghi nào trong Music/ZaloRecordings hoặc Movies/ZaloRecordings."
                 : "No recordings found in Music/ZaloRecordings or Movies/ZaloRecordings."));

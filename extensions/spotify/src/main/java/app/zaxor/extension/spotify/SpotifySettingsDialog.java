@@ -76,7 +76,7 @@ public final class SpotifySettingsDialog extends Dialog {
 
     static AuroraTokens.BrandSpec brandSpecFor(Activity activity) {
         return new AuroraTokens.BrandSpec(
-                "Spotify X0R",
+                "Spotify Aurora",
                 "Clean-Room Audio, Declutter & Privacy Suite",
                 BuildConfig.BUNDLE_VERSION,
                 AuroraHubChrome.resolveHostVersion(activity),
@@ -85,7 +85,7 @@ public final class SpotifySettingsDialog extends Dialog {
                 ACCENT_CYAN,
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v5.1 Spatial Glass Hub (Themes, 200+ Languages, Safe Mode, Crash Flight Recorder & .kxprof Backup)",
+                        "Aurora v5.1 Spatial Glass Hub (Themes, 200+ Languages, Safe Mode, Crash Flight Recorder & .kxprof Backup)",
                         "40 clean-room non-root KazeXor patches for Spotify 9.2.8.2987: CMP Popup Discard, Home/Browse Proto Ad & WatchFeed Filter, Smart Sleep Timer Pro (Fade + Shake), Per-Device BT Volume Profiles, Ear Health Ceiling, Audio Clarity EQ, Now Playing Touch Lock & Vol-Key Skip, Driving HUD, Personal Track Notes Vault, Local Quick-Pins, Clean Share Links, Zero Ad-ID & PBKDF2 App Lock",
                         "Built on MorpheApp patcher framework • 100% Independent Clean-Room KazeXor Patches (GPL-3.0)"
                 }
@@ -279,9 +279,9 @@ public final class SpotifySettingsDialog extends Dialog {
 
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(makeText(t("Master Pause (Stock Behavior)", "Tạm dừng toàn bộ X0R (Về bản gốc)"), 14f, aurora.textPrimary, true));
+        col.addView(makeText(t("Master Pause (Stock Behavior)", "Tạm dừng toàn bộ Aurora (Về bản gốc)"), 14f, aurora.textPrimary, true));
         col.addView(makeText(t("Temporarily bypass all runtime switches without losing settings.",
-                "Tạm ngưng mọi công tắc X0R để so sánh bản gốc mà không mất cấu hình."), 11.5f, aurora.textSecondary, false));
+                "Tạm ngưng mọi công tắc Aurora để so sánh bản gốc mà không mất cấu hình."), 11.5f, aurora.textSecondary, false));
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final AuroraComponents.AuroraSwitch sw = new AuroraComponents.AuroraSwitch(host, aurora, paused);
@@ -375,7 +375,7 @@ public final class SpotifySettingsDialog extends Dialog {
 
     private View buildSearchBar() {
         EditText et = new EditText(host);
-        et.setHint(t("Search applied Spotify X0R features...", "Tìm tính năng Spotify X0R đã cài..."));
+        et.setHint(t("Search applied Spotify Aurora features...", "Tìm tính năng Spotify Aurora đã cài..."));
         et.setHintTextColor(aurora.textSecondary);
         et.setTextColor(aurora.textPrimary);
         et.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);

@@ -57,7 +57,7 @@ val hideHomeBrandAdsAndPromosPatch = patch(
 @Suppress("unused")
 val hideWatchFeedStoriesPatch = patch(
     name = "Hide Watch Feed, Stories & video carousels",
-    description = "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in X0R Hub).",
+    description = "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -75,7 +75,7 @@ val hideWatchFeedStoriesPatch = patch(
 @Suppress("unused")
 val suppressPlayerUpsellsPatch = patch(
     name = "Suppress player & context upsell indicators",
-    description = "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in X0R Hub).",
+    description = "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -98,7 +98,7 @@ val suppressPlayerUpsellsPatch = patch(
 @Suppress("unused")
 val blockVideoAdCachingPatch = patch(
     name = "Block video ad pre-caching",
-    description = "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in X0R Hub).",
+    description = "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_ADS)

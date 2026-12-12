@@ -102,7 +102,7 @@ public final class MessengerRuntime {
             MessengerAppearanceWave3Helpers.refreshMonetPalette(app);
             registerLifecycleCallbacks(app);
             installDynamicShortcut(app);
-            MessengerLogger.i("Messenger X0R initialized (applied=" + MessengerSettings.getAppliedCount()
+            MessengerLogger.i("Messenger Aurora initialized (applied=" + MessengerSettings.getAppliedCount()
                     + ", safeMode=" + MessengerLogger.isSafeMode() + ")");
         } catch (Throwable t) {
             MessengerLogger.e("onApplicationCreate error", t);
@@ -207,8 +207,8 @@ public final class MessengerRuntime {
             intent.setPackage(ctx.getPackageName());
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Messenger X0R")
-                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger X0R", "Messenger X0R Settings"))
+                    .setShortLabel("Messenger Aurora")
+                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger Aurora", "Messenger Aurora Settings"))
                     .setIcon(Icon.createWithResource(ctx, android.R.drawable.ic_menu_preferences))
                     .setIntent(intent)
                     .setRank(0)
@@ -336,7 +336,7 @@ public final class MessengerRuntime {
                 if (!(content instanceof ViewGroup)) return;
                 ViewGroup root = (ViewGroup) content;
                 View existing = root.findViewWithTag(TAG_SETTINGS_BANNER);
-                String bannerText = "⚙ Messenger X0R • " + MessengerI18n.t("Cài đặt nâng cao", "Advanced Settings");
+                String bannerText = "⚙ Messenger Aurora • " + MessengerI18n.t("Cài đặt nâng cao", "Advanced Settings");
                 if (existing instanceof LinearLayout && ((LinearLayout) existing).getChildCount() > 0) {
                     View child0 = ((LinearLayout) existing).getChildAt(0);
                     if (child0 instanceof TextView) {
@@ -417,7 +417,7 @@ public final class MessengerRuntime {
                 float d = activity.getResources().getDisplayMetrics().density;
                 TextView pill = new TextView(activity);
                 pill.setTag(TAG_QUICK_PILL);
-                pill.setText("X0R");
+                pill.setText("Hub");
                 pill.setTextColor(Color.WHITE);
                 pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
                 pill.setLetterSpacing(0.06f);

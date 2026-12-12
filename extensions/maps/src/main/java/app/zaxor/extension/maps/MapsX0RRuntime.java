@@ -85,7 +85,7 @@ public final class MapsX0RRuntime {
                     MapsCarHostAndEvBridge.initialize(app);
                     MapsCommunityAlertsAndOfflineEngine.refreshOfflineCacheTimestamps(app);
                     AuroraHubRecovery.registerLauncherShortcut(
-                            app, "zaxor_maps_settings", "Maps X0R", "Cài đặt Maps X0R");
+                            app, "zaxor_maps_settings", "Maps Aurora", "Cài đặt Maps Aurora");
                 } catch (Throwable ignored) {}
             }, "zaxor-maps-bg-init");
             bgInit.setDaemon(true);
@@ -481,12 +481,12 @@ public final class MapsX0RRuntime {
             final float d = activity.getResources().getDisplayMetrics().density;
             TextView pill = new TextView(activity);
             pill.setTag(TAG_PILL);
-            pill.setText("X0R");
+            pill.setText("Hub");
             pill.setTextColor(Color.WHITE);
             pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
             pill.setTypeface(Typeface.DEFAULT_BOLD);
             pill.setGravity(Gravity.CENTER);
-            pill.setContentDescription("Maps X0R Control Hub");
+            pill.setContentDescription("Maps Aurora Control Hub");
             pill.setPadding(Math.round(10 * d), Math.round(6 * d), Math.round(10 * d), Math.round(6 * d));
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(0xD80F172A);
@@ -606,10 +606,10 @@ public final class MapsX0RRuntime {
                 labels.add(vi ? "Thẻ Cấp Cứu SOS Tọa độ GPS" : "Emergency SOS GPS Card");
                 actions.add(() -> MapsSosCard.show(activity, MapsLiveHud.resolveBestKnownLocation(activity)));
             }
-            labels.add(vi ? "Mở Trung tâm Điều khiển Maps X0R" : "Open Full Maps X0R Control Hub");
+            labels.add(vi ? "Mở Trung tâm Điều khiển Maps Aurora" : "Open Full Maps Aurora Control Hub");
             actions.add(() -> openSettingsHub(activity));
             labels.add(ZaxorMapsPrefs.isMasterPaused()
-                    ? (vi ? "Tiếp tục Maps X0R (Bỏ Master Pause)" : "Resume Maps X0R (Exit Master Pause)")
+                    ? (vi ? "Tiếp tục Maps Aurora (Bỏ Master Pause)" : "Resume Maps Aurora (Exit Master Pause)")
                     : (vi ? "Tạm dừng toàn bộ (Master Pause)" : "Master Pause (Stock Behavior)"));
             actions.add(() -> {
                 ZaxorMapsPrefs.setMasterPaused(activity, !ZaxorMapsPrefs.isMasterPaused());
@@ -617,7 +617,7 @@ public final class MapsX0RRuntime {
             });
 
             android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(activity)
-                    .setTitle(vi ? "Bảng Điều Khiển Nhanh Maps X0R" : "Maps X0R Quick Cockpit Sheet")
+                    .setTitle(vi ? "Bảng Điều Khiển Nhanh Maps Aurora" : "Maps Aurora Quick Cockpit Sheet")
                     .setItems(labels.toArray(new String[0]), (d, which) -> {
                         if (which >= 0 && which < actions.size()) actions.get(which).run();
                     })

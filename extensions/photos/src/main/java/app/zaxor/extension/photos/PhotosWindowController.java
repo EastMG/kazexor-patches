@@ -1145,7 +1145,7 @@ public final class PhotosWindowController {
 
         TextView pill = new TextView(activity);
         pill.setTag(PILL_TAG);
-        pill.setText("X0R");
+        pill.setText("Hub");
         pill.setTextColor(Color.WHITE);
         pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         pill.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1157,7 +1157,7 @@ public final class PhotosWindowController {
         pill.setPadding(hPad, vPad, hPad, vPad);
         pill.setClickable(true);
         pill.setFocusable(true);
-        pill.setContentDescription(PhotosI18n.t("Open Photos X0R Settings", "Mở cài đặt Photos X0R"));
+        pill.setContentDescription(PhotosI18n.t("Open Photos Aurora Settings", "Mở cài đặt Photos Aurora"));
         AuroraComponents.setButtonRole(pill);
         pill.setElevation(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10f, dm));
 
