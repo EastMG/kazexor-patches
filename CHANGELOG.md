@@ -1,3 +1,9 @@
+## [1.122.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.121.0...v1.122.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock 24 hidden 8.4.0 BooleanSupplier flags (fondue, kepler, spotlight, unblur, hdrify, promo blocks) ([555a4e1](https://github.com/k4z3x0r/kazexor-patches/commit/555a4e1bf827f916d902002115e17b7d5c42e98f))
+
 ## [1.122.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.121.0...v1.122.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
