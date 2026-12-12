@@ -222,6 +222,35 @@ public final class LiquidGlassNav {
     }
 
     /**
+     * Pure top-padding resolver for Full-Bleed mode across all MainTab pages (including Timeline's
+     * {@code Nhật ký / Zalo Video} header + floating Search pill combo, Issue #107).
+     *
+     * <p>Guarantees that item 0 of a top-aligned or header-overlapped scroller starts strictly below
+     * {@code requiredTop} (both at rest and while scrolling) without double-counting stock top
+     * padding that already cleared an unshifted native tab header.
+     */
+    public static int computeFullBleedScrollerPaddingTop(
+            int originalPadTop,
+            int scrollerTop,
+            int pagerTop,
+            int actionBarOverlap,
+            int pageHeaderBottom,
+            int tolerancePx) {
+        int safeOrig = Math.max(0, originalPadTop);
+        if (actionBarOverlap <= 0) return safeOrig;
+        int tol = Math.max(0, tolerancePx);
+        int requiredTop = Math.max(pagerTop + actionBarOverlap, pageHeaderBottom);
+        if (scrollerTop >= requiredTop - tol) {
+            return safeOrig;
+        }
+        int clearanceFromScrollerTop = Math.max(0, requiredTop - scrollerTop);
+        if (Math.abs(scrollerTop - pagerTop) <= tol) {
+            return Math.max(safeOrig + actionBarOverlap, clearanceFromScrollerTop);
+        }
+        return Math.max(safeOrig, clearanceFromScrollerTop);
+    }
+
+    /**
      * Hooked synchronously into {@code MessagesView}'s native {@code setPadding} paths
      * ({@code J7}/{@code E7}) so the Inbox conversation list never flashes upward behind
      * {@code Tìm kiếm} or stays stuck shifted under {@code Ưu tiên | Khác} (Issue #115).
@@ -1887,7 +1916,19 @@ public final class LiquidGlassNav {
                 int pagerTop = location[1];
                 int pagerBottom = pagerTop + pager.getHeight();
                 int topOverlap = fullBleed ? actionBarHeight() : 0;
-                visit(pager, pagerTop, pagerBottom, overlap(), topOverlap, 0);
+                int bottomOverlap = overlap();
+                if (pager instanceof ViewGroup) {
+                    ViewGroup pagerGroup = (ViewGroup) pager;
+                    for (int index = 0; index < pagerGroup.getChildCount(); index++) {
+                        View page = pagerGroup.getChildAt(index);
+                        int pageHeaderBottom = topOverlap > 0
+                            ? shiftAndMeasureTopHeaders(page, pagerTop, topOverlap, 0)
+                            : pagerTop;
+                        visit(page, pagerTop, pagerBottom, bottomOverlap, topOverlap, pageHeaderBottom, 0);
+                    }
+                } else {
+                    visit(pager, pagerTop, pagerBottom, bottomOverlap, topOverlap, pagerTop + topOverlap, 0);
+                }
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "content padding failed", failure);
             } finally {
@@ -1895,16 +1936,48 @@ public final class LiquidGlassNav {
             }
         }
 
-        private void visit(View view, int pagerTop, int pagerBottom, int overlap, int topOverlap, int depth) {
+        /**
+         * Shifts native top tab strips inside a single MainTab page below {@code zalo_action_bar}
+         * first (even when the strip is a later overlay child in a {@code FrameLayout}), and returns
+         * the screen-Y bottom of the combined top chrome ({@code zalo_action_bar + visible tab strip})
+         * so feed scrollers (such as Timeline's {@code Nhật ký / Zalo Video}) clear the entire header
+         * combo both at rest and when scrolled to top (Issue #107, #109).
+         */
+        private int shiftAndMeasureTopHeaders(View view, int pagerTop, int topOverlap, int depth) {
+            int maxBottom = pagerTop + topOverlap;
+            if (view == null || view instanceof ViewStub || view.getVisibility() == View.GONE) {
+                return maxBottom;
+            }
+            if (view != pager && isNativeTabBarRow(view)
+                    && view.findViewWithTag(TAG_INBOX_FILTER_BAR) == null
+                    && (reachesTopHeader(view, pagerTop) || shiftedTopViews.containsKey(view))) {
+                shiftTopDown(view, topOverlap);
+                if (view.getVisibility() == View.VISIBLE) {
+                    int h = view.getHeight() > 0 ? view.getHeight() : view.getMeasuredHeight();
+                    if (h > 0) {
+                        maxBottom = Math.max(maxBottom, pagerTop + topOverlap + h);
+                    }
+                }
+                return maxBottom;
+            }
+            if (!(view instanceof ViewGroup) || depth > 16 || isScroller(view)) return maxBottom;
+            ViewGroup group = (ViewGroup) view;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                int childBottom = shiftAndMeasureTopHeaders(group.getChildAt(index), pagerTop, topOverlap, depth + 1);
+                if (childBottom > maxBottom) maxBottom = childBottom;
+            }
+            return maxBottom;
+        }
+
+        private void visit(View view, int pagerTop, int pagerBottom, int overlap, int topOverlap,
+                int pageHeaderBottom, int depth) {
             int viewId = view.getId();
             if (viewId != View.NO_ID && isOverlay(viewId)) {
                 lift(view, overlap);
                 return;
             }
             if (view instanceof ViewStub || view.getVisibility() == View.GONE) return;
-            // In Full-Bleed mode, shift native top tab strips (Ưu tiên/Khác, Nhật Ký/Zalo Video,
-            // Contacts chip_tabs_container) down below zalo_action_bar via topMargin so they never
-            // collide with the status bar or float above the Search pill (Issue #109).
+            // Native top tab strips were already shifted in shiftAndMeasureTopHeaders; skip descending into them.
             if (topOverlap > 0 && view != pager && isNativeTabBarRow(view)
                     && view.findViewWithTag(TAG_INBOX_FILTER_BAR) == null
                     && (reachesTopHeader(view, pagerTop) || shiftedTopViews.containsKey(view))) {
@@ -1917,15 +1990,16 @@ public final class LiquidGlassNav {
                 if (reachesBottom(view, pagerBottom)) {
                     pad(target, overlap);
                 }
-                if (topOverlap > 0 && reachesTop(view, pagerTop) && !hasVisibleInboxDock(view)) {
-                    padTop(target, topOverlap);
+                if (topOverlap > 0 && !hasVisibleInboxDock(view) && view.getHeight() >= pager.getHeight() / 3) {
+                    view.getLocationOnScreen(location);
+                    padTopToClear(target, location[1], pagerTop, topOverlap, pageHeaderBottom);
                 }
                 return;
             }
             if (!(view instanceof ViewGroup) || depth > 24) return;
             ViewGroup group = (ViewGroup) view;
             for (int index = 0; index < group.getChildCount(); index++) {
-                visit(group.getChildAt(index), pagerTop, pagerBottom, overlap, topOverlap, depth + 1);
+                visit(group.getChildAt(index), pagerTop, pagerBottom, overlap, topOverlap, pageHeaderBottom, depth + 1);
             }
         }
 
@@ -2006,6 +2080,24 @@ public final class LiquidGlassNav {
                 if (isNativeTabBarRow(sibling) && sibling.findViewWithTag(TAG_INBOX_FILTER_BAR) == null) {
                     shiftTopDown(sibling, topOverlap);
                 }
+            }
+        }
+
+        private void padTopToClear(View view, int scrollerTop, int pagerTop, int topOverlap, int pageHeaderBottom) {
+            int current = view.getPaddingTop();
+            int[] state = topPaddedViews.get(view);
+            int original = state != null && current == state[1] ? state[0] : current;
+            int wanted = computeFullBleedScrollerPaddingTop(
+                original, scrollerTop, pagerTop, topOverlap, pageHeaderBottom, dp(view, 4));
+            if (wanted == original && state == null) return;
+            if (state != null && current == wanted) return;
+            boolean wasAtTop = view instanceof ViewGroup && ((ViewGroup) view).getChildCount() > 0
+                && !view.canScrollVertically(-1);
+            topPaddedViews.put(view, new int[] { original, wanted });
+            view.setPadding(view.getPaddingLeft(), wanted, view.getPaddingRight(), view.getPaddingBottom());
+            if (view instanceof ViewGroup) ((ViewGroup) view).setClipToPadding(false);
+            if (wasAtTop && wanted > current) {
+                preserveTopAnchorIfAtTop(view, wanted);
             }
         }
 
