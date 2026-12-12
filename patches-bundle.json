@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T22:45:12",
-  "description": "## [1.133.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.132.0...v1.133.0) (2026-12-12)\n\n### ✨ New Features\n\n* **zalo:** extend Crystal Prism Glass v4 scroll specular sheen & dome polish to all Android (API 26-37) ([fc7de47](https://github.com/k4z3x0r/kazexor-patches/commit/fc7de47af873f6bf03cb2f03dc16049455f16020))\n\n### 🐛 Bug Fixes\n\n* **docs:** sync FEATURE_GAP_MATRIX patch names after removing X0R branding ([f18319f](https://github.com/k4z3x0r/kazexor-patches/commit/f18319f7190f34d26ca61ac7781361ee15653c6c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.133.0/patches-1.133.0.mpp",
+  "created_at": "2026-12-12T23:21:52",
+  "description": "## [1.133.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.0...v1.133.1-dev.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **zalo:** preserve null JSONObject and fail-safe all RemoteConfig filters to prevent ChatView open crash (Refs [#137](https://github.com/k4z3x0r/kazexor-patches/issues/137), [#141](https://github.com/k4z3x0r/kazexor-patches/issues/141)) ([29a366f](https://github.com/k4z3x0r/kazexor-patches/commit/29a366f34451c8ef10831f7feb0626fcc92c9e38))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.133.1-dev.1/patches-1.133.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.133.0"
+  "version": "1.133.1-dev.1"
 }
