@@ -2053,11 +2053,23 @@ public final class LiquidGlassNav {
                 int marginH = dp(header, 10);
                 int marginV = dp(header, 2);
                 int initialH = Math.max(dp(header, 36), header.getHeight() > 0 ? header.getHeight() : dp(header, 40));
-                pill.setCornerRadius(Math.max(dp(header, 16), (initialH - marginV * 2) / 2f));
+                // Full capsule radius: LiquidGlassView.clampedCornerRadius() clamps to exact half-height on every layout.
+                pill.setCornerRadius(999f);
 
                 header.setBackground(null);
                 header.setElevation(0f);
                 header.setTranslationZ(dpf(header, Math.max(1f, FULL_BLEED_Z_DP - 0.5f)));
+                if (header instanceof ViewGroup) {
+                    ViewGroup hg = (ViewGroup) header;
+                    for (int i = 0; i < hg.getChildCount(); i++) {
+                        View ch = hg.getChildAt(i);
+                        if (ch != null && !(ch instanceof LiquidGlassView)
+                                && ZDS_TAB_BAR_CLASS.equals(ch.getClass().getName())) {
+                            ch.setBackground(null);
+                            ch.setElevation(0f);
+                        }
+                    }
+                }
 
                 if (canEmbedInside) {
                     ViewGroup vg = (ViewGroup) header;
