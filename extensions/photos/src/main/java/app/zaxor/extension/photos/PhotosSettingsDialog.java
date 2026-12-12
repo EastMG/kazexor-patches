@@ -530,6 +530,16 @@ public final class PhotosSettingsDialog extends Dialog {
                                 PhotosDeviceProfileEngine.formatShortBadge(true)), "blue", "PIXEL_CLOUD", "1"},
                 {"hidden_labs", PhotosI18n.t("8.4.0 Hidden Labs", "Cờ Ẩn 8.4.0 Labs"),
                         PhotosI18n.t("45 flags \u2022 Live Hits", "45 cờ ẩn \u2022 Đếm thực"), "violet", "PIXEL_CLOUD", "1"},
+                {"wave1_print_social", PhotosI18n.t("ID Photo & Social Studio", "Ảnh Thẻ 4R & Khung MXH"),
+                        PhotosI18n.t("3x4/4R \u2022 3x3 Grid \u2022 PDF", "3x4/4R \u2022 Lưới 3x3 \u2022 PDF"), "cyan", "MEDIA", "1"},
+                {"wave2_smart_lib", PhotosI18n.t("Smart Library & Sweeper", "Dọn Rác & Sửa Ngày EXIF"),
+                        PhotosI18n.t("App Sweeper \u2022 Best-Shot", "Gom rác app \u2022 Chọn nét"), "emerald", "TOOLS", "1"},
+                {"wave3_lossless_vid", PhotosI18n.t("Lossless Video & Motion", "Cắt Video 4K & Ảnh Động"),
+                        PhotosI18n.t("Trim \u2022 Rotate \u2022 Story Split", "Cắt \u2022 Xoay \u2022 Tách Story"), "amber", "MEDIA", "0"},
+                {"wave4_forensic_priv", PhotosI18n.t("AI Forensic & Geofence", "Soi Ảnh AI & Khóa Vùng"),
+                        PhotosI18n.t("C2PA \u2022 Home GPS \u2022 AES", "C2PA \u2022 GPS nhà \u2022 AES"), "violet", "PRIVACY", "0"},
+                {"wave5_pro_photo", PhotosI18n.t("3D LUT & Pro Photo Lab", "Màu 3D LUT & Biểu Đồ"),
+                        PhotosI18n.t(".cube \u2022 Histogram \u2022 QR", ".cube \u2022 Histogram \u2022 QR"), "cyan", "MEDIA", "0"},
                 {"backup_health", PhotosI18n.hub("studio_backup_health"),
                         scoreIso + " \u2022 " + (PhotosMicroGNotice.isMicroGInstalled(host) ? "MicroG" : "GMS"), "blue", "PIXEL_CLOUD", "1"},
                 {"exif", PhotosI18n.hub("studio_exif"),
@@ -1061,6 +1071,16 @@ public final class PhotosSettingsDialog extends Dialog {
             showCleanShareExifStudioDialog();
         } else if ("hidden_labs".equals(id)) {
             showHiddenLabsModal();
+        } else if ("wave1_print_social".equals(id)) {
+            PhotosPrintAndSocialEngine.openStudioMenu(host);
+        } else if ("wave2_smart_lib".equals(id)) {
+            PhotosSmartLibraryEngine.openStudioMenu(host);
+        } else if ("wave3_lossless_vid".equals(id)) {
+            PhotosLosslessVideoEngine.openStudioMenu(host);
+        } else if ("wave4_forensic_priv".equals(id)) {
+            PhotosForensicPrivacyEngine.openStudioMenu(host);
+        } else if ("wave5_pro_photo".equals(id)) {
+            PhotosProPhotographyEngine.openStudioMenu(host);
         } else if ("privacy_mosaic".equals(id)) {
             PhotosPrivacyStudioEngine.openStudioMenu(host);
         } else if ("raw_sidecar".equals(id)) {
