@@ -304,6 +304,11 @@ public final class SpotifySettingsDialog extends Dialog {
         strip.setOrientation(LinearLayout.HORIZONTAL);
         int count = 0;
 
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.X0R_SETTINGS_HUB)) {
+            strip.addView(makeStudioChip(t("Hidden Lab (18 Flags)", "Cờ ẩn Lab (18 cờ)"),
+                    v -> showHiddenLabDialog()));
+            count++;
+        }
         if (SpotifySettings.isApplied(SpotifyPatchFeature.SMART_SLEEP_TIMER_PRO)) {
             long rem = SpotifyAudioGuard.getSleepRemainingSeconds();
             String lbl = rem > 0
@@ -685,6 +690,42 @@ public final class SpotifySettingsDialog extends Dialog {
                     SpotifySettings.putInt(SpotifySettings.KEY_PIN_LIMIT, Integer.parseInt(opts[which]));
                     rebuildUi();
                 }).show();
+    }
+
+    private void showHiddenLabDialog() {
+        final String[] keys = {
+                SpotifySettings.KEY_LAB_KARAOKE,
+                SpotifySettings.KEY_LAB_TRANSCRIPT_PIP,
+                SpotifySettings.KEY_LAB_PLAYBACK_UX,
+                SpotifySettings.KEY_LAB_DJ_CAR
+        };
+        final String[] labels = {
+                t("Karaoke Vocal Removal (2 flags)", "Tách lời hát Karaoke (2 cờ)"),
+                t("Podcast Transcripts & Video PiP (6 flags)", "Bản chép Podcast & Video PiP (6 cờ)"),
+                t("Speed v2, Sleep Fade, Queue Peek & EQ (7 flags)", "Tốc độ v2, Hẹn giờ mượt, Queue & EQ (7 cờ)"),
+                t("DJ Persona v2 & Car Lossless Badge (3 flags)", "DJ Persona v2 & Nhãn Lossless ô tô (3 cờ)")
+        };
+        final boolean[] checked = new boolean[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            checked[i] = SpotifySettings.isLabEnabled(keys[i]);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(host);
+        b.setTitle(t("Spotify Hidden Features Lab (18 Flags)", "Phòng thí nghiệm Cờ ẩn Spotify (18 cờ)"));
+        b.setMultiChoiceItems(labels, checked, (d, which, isChecked) -> {
+            checked[which] = isChecked;
+            SpotifySettings.setLabEnabled(keys[which], isChecked);
+        });
+        b.setNeutralButton(t("Enable All", "Bật hết"), (d, w) -> {
+            for (String k : keys) {
+                SpotifySettings.setLabEnabled(k, true);
+            }
+            Toast.makeText(host, t("Enabled all 18 Spotify Hidden Lab flags — restart Spotify to apply",
+                    "Đã bật toàn bộ 18 cờ ẩn Spotify — khởi động lại app để áp dụng"), Toast.LENGTH_LONG).show();
+        });
+        b.setPositiveButton(t("Done", "Xong"), (d, w) ->
+                Toast.makeText(host, t("Saved Hidden Lab flags (restart Spotify to refresh cached flags)",
+                        "Đã lưu cờ ẩn (khởi động lại Spotify để làm mới cờ)"), Toast.LENGTH_SHORT).show());
+        b.show();
     }
 
     // ---- Layout helpers ----

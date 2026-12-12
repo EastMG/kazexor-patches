@@ -30,6 +30,10 @@ internal val PLAYER_UPSELL_FLAG_KEYS = listOf(
     "gbb_upsells_enabled",
     "should_show_pigeon_upsell",
     "preview_ended_upsell_enabled",
+    "enable_jam_upsell_in_context_menu_item",
+    "enable_jam_survey",
+    "enable_video_promo_recsplanation_header_in_main_feed",
+    "enable_podcast_creator_sponsorship_npv",
 )
 
 internal val VIDEO_AD_CACHE_FLAG_KEYS = listOf(

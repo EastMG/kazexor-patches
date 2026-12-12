@@ -65,6 +65,18 @@ private val AI_SURFACE_KILLSWITCH_PLUGINS = setOf(
     "com.facebook.messaging.aibot.plugins.tab.tabcontent.MetaAiTabContentImplementation",
     "com.facebook.messaging.aiagent.plugins.tab.tabcontent.MuseTabContentImplementation",
     "com.facebook.messaging.search.aiagent.plugins.implementations.SearchAiagentImplementationsKillSwitch",
+    "com.facebook.messaging.aiagent.groupchat.memberlist.plugins.AiagentGroupchatMemberlistKillSwitch",
+    "com.facebook.messaging.aiagent.groupchat.omnipicker.plugins.AiagentGroupchatOmnipickerKillSwitch",
+    "com.facebook.messaging.aiagent.plugins.core.AiagentCoreKillSwitch",
+    "com.facebook.messaging.aiagent.plugins.tab.AiagentTabKillSwitch",
+    "com.facebook.messaging.aibot.botpicker.ugcbot.creation.plugins.AibotBotpickerUgcbotCreationKillSwitch",
+    "com.facebook.messaging.aibot.notify.plugins.AibotNotifyKillSwitch",
+    "com.facebook.messaging.aibot.plugins.aiprofile.AibotAiprofileKillSwitch",
+    "com.facebook.messaging.aibot.plugins.common.AiBotCommonKillSwitch",
+    "com.facebook.messaging.aibot.plugins.core.AiBotKillSwitch",
+    "com.facebook.messaging.aibot.plugins.inlinenux.AibotInlinenuxKillSwitch",
+    "com.facebook.messaging.aibot.plugins.tab.AibotTabKillSwitch",
+    "com.facebook.messaging.communitymessaging.ai.plugins.CommunitymessagingAiKillSwitch",
 )
 
 private val AI_MENTION_SUPPLIERS = setOf(

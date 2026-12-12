@@ -26,6 +26,8 @@ private val INBOX_PROMO_GATES = setOf(
 private val CHAT_PROMO_GATES = setOf(
     "com.facebook.messaging.quickpromotion.plugins.threadview.QuickpromotionThreadviewKillSwitch",
     "com.facebook.messaging.quickpromotion.plugins.threadviewmsys.QuickpromotionThreadviewmsysKillSwitch",
+    "com.facebook.messaging.business.pagereviewupsell.plugins.BusinessPagereviewupsellKillSwitch",
+    "com.facebook.messaging.business.plugins.quickpromotion.BusinessQuickpromotionKillSwitch",
 )
 
 @Suppress("unused")

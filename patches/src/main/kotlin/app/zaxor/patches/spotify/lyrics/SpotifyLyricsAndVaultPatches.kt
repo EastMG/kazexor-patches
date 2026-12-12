@@ -24,6 +24,9 @@ internal val ENHANCED_LYRICS_FLAG_KEYS = listOf(
     "enable_lyrics_multilanguage",
     "lyrics_on_car_player_enabled",
     "lyrics_entry_point_enabled",
+    "enable_lyrics_fullscreen_from_anywhere",
+    "enable_lyrics_sticker_creation",
+    "enable_translated_lyrics_request_sharing",
 )
 
 @Suppress("unused")

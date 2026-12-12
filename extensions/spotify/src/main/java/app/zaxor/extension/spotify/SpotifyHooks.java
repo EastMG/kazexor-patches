@@ -168,6 +168,30 @@ public final class SpotifyHooks {
         return on;
     }
 
+    public static boolean isLabKaraokeVocalRemovalEnabled() {
+        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_KARAOKE);
+        if (on) hit("lab_karaoke");
+        return on;
+    }
+
+    public static boolean isLabTranscriptAndPipEnabled() {
+        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_TRANSCRIPT_PIP);
+        if (on) hit("lab_tx_pip");
+        return on;
+    }
+
+    public static boolean isLabPlaybackUxEnabled() {
+        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_PLAYBACK_UX);
+        if (on) hit("lab_play_ux");
+        return on;
+    }
+
+    public static boolean isLabDjAndCarSignifiersEnabled() {
+        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_DJ_CAR);
+        if (on) hit("lab_dj_car");
+        return on;
+    }
+
     public static boolean isEnableThirdPartyWidgetsEnabled() {
         boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ENABLE_THIRD_PARTY_WIDGETS);
         if (on) hit("widgets");

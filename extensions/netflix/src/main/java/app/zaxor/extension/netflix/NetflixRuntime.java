@@ -215,7 +215,8 @@ public final class NetflixRuntime {
     }
 
     public static boolean shouldDisablePip(boolean original) {
-        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)) {
+        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)
+                || (NetflixSettings.isActive(NetflixPatchFeature.UNLOCK_CODECS_HDR) && NetflixSettings.isUnlockPip())) {
             return false;
         }
         return original;

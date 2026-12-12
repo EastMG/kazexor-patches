@@ -930,8 +930,10 @@ public final class NetflixSettingsDialog {
             }));
             box.addView(makeChipRow(activity, new String[]{
                     (NetflixSettings.isForceSdr() ? "✓ " : "") + NetflixI18n.t("Ép SDR (Tắt HDR cho màn tối)", "Force SDR (Disable HDR)"),
+                    (NetflixSettings.isUnlockPip() ? "✓ " : "") + NetflixI18n.t("Mở khóa PiP", "Unlock PiP"),
             }, new Runnable[]{
                     new Runnable() { @Override public void run() { NetflixSettings.setForceSdr(!NetflixSettings.isForceSdr()); rebuild.run(); } },
+                    new Runnable() { @Override public void run() { NetflixSettings.setUnlockPip(!NetflixSettings.isUnlockPip()); rebuild.run(); } },
             }));
             return box;
         }

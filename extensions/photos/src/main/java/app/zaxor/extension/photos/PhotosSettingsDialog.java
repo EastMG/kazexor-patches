@@ -2031,17 +2031,24 @@ public final class PhotosSettingsDialog extends Dialog {
                 PhotosSettings.KEY_LAB_FONDUE_KEPLER,
                 PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI,
                 PhotosSettings.KEY_LAB_HDR_PRO_TONE,
-                PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT
+                PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT,
+                PhotosSettings.KEY_LAB_FACE_RETOUCH_CROP,
+                PhotosSettings.KEY_LAB_VIDEO_PRO_BOOST,
+                PhotosSettings.KEY_LAB_TIMELINE_FACE_UI
         };
         final String[] hitKeys = {
-                "lab_udon", "lab_fondue_kepler", "lab_video_audio", "lab_hdr_pro", "lab_ask_ext"
+                "lab_udon", "lab_fondue_kepler", "lab_video_audio", "lab_hdr_pro", "lab_ask_ext",
+                "lab_face_crop", "lab_video_pro", "lab_timeline_face"
         };
         final String[] titles = {
                 PhotosI18n.t("Magic Editor / Udon & Eraser v3 (12)", "Magic Editor / Udon & Tẩy v3 (12)"),
                 PhotosI18n.t("Best Take (fondue) & Zoom Enhance (kepler) (5)", "Best Take & Zoom Enhance (5)"),
                 PhotosI18n.t("Video Unblur, Audio Eraser & Spotlight (7)", "Khử mờ Video, Lọc âm & Spotlight (7)"),
                 PhotosI18n.t("HDRify, Pro Tone, Blur & Quality (16)", "HDRify, Pro Tone, Xóa phông & Chất lượng (16)"),
-                PhotosI18n.t("Ask Photos 1-Up, Stories & Agentic (8)", "Ask Photos 1-Up, Stories & Agentic (8)")
+                PhotosI18n.t("Ask Photos 1-Up, Stories & Agentic (8)", "Ask Photos 1-Up, Stories & Agentic (8)"),
+                PhotosI18n.t("Face Retouch & Smart Auto/Multi Crop (6)", "Làm đẹp khuôn mặt & Cắt ảnh AI (6)"),
+                PhotosI18n.t("Pro Zoom, Video Boost & 1080p Skip Transcode (8)", "Zoom Pro, Video Boost & Bỏ nén 1080p (8)"),
+                PhotosI18n.t("Adaptive Timeline Zoom & Face Grouping UI (5)", "Thu phóng Dòng thời gian & Nhóm mặt mới (5)")
         };
         String[] rows = new String[keys.length];
         for (int i = 0; i < keys.length; i++) {
@@ -2050,7 +2057,7 @@ public final class PhotosSettingsDialog extends Dialog {
             rows[i] = (on ? "[ON] " : "[OFF] ") + titles[i] + "  (hits: " + hits + ")";
         }
         PhotosAuroraModal.showChoices(host,
-                PhotosI18n.t("8.4.0 Hidden Labs (45 Flags)", "Cờ Ẩn 8.4.0 Labs (45 Cờ)"),
+                PhotosI18n.t("8.4.0 Hidden Labs (64 Flags)", "Cờ Ẩn 8.4.0 Labs (64 Cờ)"),
                 PhotosI18n.t("Tap any group to toggle live (restart Photos to refresh cached flags)",
                         "Chạm từng nhóm để bật/tắt trực tiếp (khởi động lại Photos để áp dụng)"),
                 rows, -1, which -> {

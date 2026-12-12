@@ -254,6 +254,37 @@ val photosDeviceProfileSpoofPatch = patch(
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
         }
+        listOf(
+            "debug.photos.enable_face_retouch",
+            "debug.photos.enable_face_retouch_br",
+            "debug.photos.enable_face_detector_for_auto_crop",
+            "debug.photos.enable_auto_crop",
+            "debug.photos.enable_multi_asset_crop",
+            "debug.photos.enable_on_device_saliency_crop",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_FACE_RETOUCH_CROP_SUPPLIER")
+        }
+        listOf(
+            "debug.photos.enable_snapper_ui_for_pro_zoom",
+            "debug.photos.enable_snapper_video_boost",
+            "debug.photos.enable_skip_1080p_transcode_for_1080p_videos",
+            "debug.photos.enable_direct_local_video_uri_resolution",
+            "debug.photos.enable_eager_video_load",
+            "debug.photos.enable_precomputed_audio_waveforms",
+            "debug.photos.enable_editing_shared_album_videos",
+            "debug.photos.enable_separate_image_and_video_editing",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_VIDEO_PRO_BOOST_SUPPLIER")
+        }
+        listOf(
+            "debug.photos.enable_adaptive_initial_timeline_zoom",
+            "debug.photos.enable_double_tap_zoom_reconfiguration",
+            "debug.photos.enable_private_album_face_filtering",
+            "debug.photos.enable_shared_album_face_filtering",
+            "debug.photos.enable_new_face_grouping_ui",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_TIMELINE_FACE_UI_SUPPLIER")
+        }
 
         // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
         //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).
