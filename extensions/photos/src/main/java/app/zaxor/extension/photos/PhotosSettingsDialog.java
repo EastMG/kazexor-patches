@@ -544,6 +544,14 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosI18n.t("C2PA \u2022 Home GPS \u2022 AES", "C2PA \u2022 GPS nhà \u2022 AES"), "violet", "PRIVACY", "0"},
                 {"wave5_pro_photo", PhotosI18n.t("3D LUT & Pro Photo Lab", "Màu 3D LUT & Biểu Đồ"),
                         PhotosI18n.t(".cube \u2022 Histogram \u2022 QR", ".cube \u2022 Histogram \u2022 QR"), "cyan", "MEDIA", "0"},
+                {"x0r_usb_bridge", PhotosI18n.t("X0R USB & SD Bridge", "Cầu Nối USB OTG & SD"),
+                        PhotosI18n.t("2-Phase SAF Scanner", "Quét ổ ngoài không root"), "blue", "TOOLS", "1"},
+                {"x0r_export_offload", PhotosI18n.t("X0R Queue & Safe Offload", "Hàng Đợi Xuất & Dọn Máy"),
+                        PhotosI18n.t("Resumable \u2022 Cloud Verified", "Tạm dừng \u2022 Đối chiếu Cloud"), "emerald", "PIXEL_CLOUD", "0"},
+                {"x0r_ai_guardian", PhotosI18n.t("X0R AI Model Guardian", "Giám Sát Model AI / MDD"),
+                        PhotosI18n.t("On-Device MDD & Exynos", "Mở khóa tải model cục bộ"), "violet", "PIXEL_CLOUD", "0"},
+                {"x0r_dock_typo", PhotosI18n.t("Aurora Dock & Story Font", "Thanh Nổi & Font Stories"),
+                        PhotosSettings.getDockStyle() + " \u2022 " + PhotosSettings.getStoryTypography(), "amber", "MEDIA", "0"},
                 {"backup_health", PhotosI18n.hub("studio_backup_health"),
                         backupSub, "blue", "PIXEL_CLOUD", "1"},
                 {"exif", PhotosI18n.hub("studio_exif"),
@@ -1085,6 +1093,14 @@ public final class PhotosSettingsDialog extends Dialog {
             PhotosForensicPrivacyEngine.openStudioMenu(host);
         } else if ("wave5_pro_photo".equals(id)) {
             PhotosProPhotographyEngine.openStudioMenu(host);
+        } else if ("x0r_usb_bridge".equals(id)) {
+            PhotosExternalVolumeBridge.openVolumeBridgeDialog(host);
+        } else if ("x0r_export_offload".equals(id)) {
+            PhotosCheckpointExportQueue.openExportAndOffloadDialog(host);
+        } else if ("x0r_ai_guardian".equals(id)) {
+            PhotosAiModelGuardian.openGuardianDialog(host);
+        } else if ("x0r_dock_typo".equals(id)) {
+            showDockAndTypographyModal();
         } else if ("privacy_mosaic".equals(id)) {
             PhotosPrivacyStudioEngine.openStudioMenu(host);
         } else if ("raw_sidecar".equals(id)) {
@@ -2058,12 +2074,84 @@ public final class PhotosSettingsDialog extends Dialog {
                     PhotosSettings.setLabEnabled(keys[which], next);
                     showHiddenLabsModal();
                 },
-                PhotosI18n.t("Enable All", "Bật hết"), () -> {
-                    for (String k : keys) {
-                        PhotosSettings.setLabEnabled(k, true);
+                PhotosI18n.t("Presets", "Bộ Preset"), this::showFlagPresetModal);
+    }
+
+    static void applyFlagPreset(String presetId) {
+        if ("clean_minimal".equals(presetId)) {
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_UDON_MAGIC, false);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_FONDUE_KEPLER, false);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI, false);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_HDR_PRO_TONE, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT, false);
+        } else if ("pro_editor".equals(presetId)) {
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_UDON_MAGIC, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_FONDUE_KEPLER, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_HDR_PRO_TONE, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT, false);
+        } else {
+            // ultra_pixel / modern_ui: enable all 5 lab groups
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_UDON_MAGIC, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_FONDUE_KEPLER, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_VIDEO_AUDIO_AI, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_HDR_PRO_TONE, true);
+            PhotosSettings.setLabEnabled(PhotosSettings.KEY_LAB_ASK_PHOTOS_EXT, true);
+        }
+    }
+
+    private void showFlagPresetModal() {
+        final String[] ids = {"ultra_pixel", "pro_editor", "modern_ui", "clean_minimal"};
+        String[] labels = {
+                PhotosI18n.t("Ultra Pixel (All 52 Hidden Flags ON)", "Ultra Pixel (Bật sạch toàn bộ 52 cờ ẩn)"),
+                PhotosI18n.t("Pro Editor (AI Editor/HDR/Video ON, Ask OFF)", "Pro Editor (Bật Editor/HDR/Video, tắt Ask AI)"),
+                PhotosI18n.t("Modern UI (All Labs + Floating Pill Dock)", "Modern UI (Bật đủ Labs + Thanh điều hướng nổi)"),
+                PhotosI18n.t("Clean Minimal (Quality ON, Generative AI OFF)", "Clean Minimal (Giữ chất lượng cao, tắt AI tạo sinh)")
+        };
+        PhotosAuroraModal.showChoices(host,
+                PhotosI18n.t("X0R Flag Preset Profiles", "Bộ Cấu Hình Nhanh X0R Labs"),
+                PhotosI18n.t("1-tap curated flag presets (restart Photos to apply)", "Chọn nhanh cấu hình cờ ẩn (khởi động lại Photos để áp dụng)"),
+                labels, -1, which -> {
+                    applyFlagPreset(ids[which]);
+                    if ("modern_ui".equals(ids[which])) {
+                        PhotosSettings.setDockStyle("pill");
                     }
-                    Toast.makeText(host, PhotosI18n.t("All 8.4.0 Labs enabled", "Đã bật toàn bộ 8.4.0 Labs"), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(host, PhotosI18n.t("Applied preset: " + ids[which], "Đã áp dụng preset: " + ids[which]), Toast.LENGTH_SHORT).show();
                     showHiddenLabsModal();
-                });
+                },
+                PhotosI18n.t("Back", "Quay lại"), this::showHiddenLabsModal);
+    }
+
+    private void showDockAndTypographyModal() {
+        final String[] dockIds = {"stock", "pill", "compact", "icon_only"};
+        String curDock = PhotosSettings.getDockStyle();
+        String curFont = PhotosSettings.getStoryTypography();
+        String[] rows = {
+                PhotosI18n.t("Dock: Stock Default", "Thanh dưới: Mặc định gốc") + ("stock".equals(curDock) ? " [ON]" : ""),
+                PhotosI18n.t("Dock: Aurora Floating Pill", "Thanh dưới: Nổi bo tròn (Floating Pill)") + ("pill".equals(curDock) ? " [ON]" : ""),
+                PhotosI18n.t("Dock: Compact Slim", "Thanh dưới: Thu gọn (Compact)") + ("compact".equals(curDock) ? " [ON]" : ""),
+                PhotosI18n.t("Dock: Minimal Icon-Only", "Thanh dưới: Tối giản chỉ hiện icon") + ("icon_only".equals(curDock) ? " [ON]" : ""),
+                PhotosI18n.t("Story Font: Clean Sans", "Font Stories: Clean Sans") + ("clean_sans".equals(curFont) ? " [ON]" : ""),
+                PhotosI18n.t("Story Font: Editorial Serif", "Font Stories: Editorial Serif") + ("editorial_serif".equals(curFont) ? " [ON]" : ""),
+                PhotosI18n.t("Story Font: Mono Tech", "Font Stories: Mono Tech") + ("mono_tech".equals(curFont) ? " [ON]" : "")
+        };
+        PhotosAuroraModal.showChoices(host,
+                PhotosI18n.t("Aurora Dock & Story Typography", "Thanh Nổi Aurora & Font Stories"),
+                PhotosI18n.t("Customize navigation bar style & Stories typeface live",
+                        "Tùy biến kiểu thanh điều hướng dưới & font chữ Stories"),
+                rows, -1, which -> {
+                    if (which < 4) {
+                        PhotosSettings.setDockStyle(dockIds[which]);
+                        PhotosRuntime.refreshActiveWindow();
+                    } else if (which == 4) {
+                        PhotosSettings.setStoryTypography("clean_sans");
+                    } else if (which == 5) {
+                        PhotosSettings.setStoryTypography("editorial_serif");
+                    } else {
+                        PhotosSettings.setStoryTypography("mono_tech");
+                    }
+                    showDockAndTypographyModal();
+                },
+                PhotosI18n.t("Close", "Đóng"), null);
     }
 }

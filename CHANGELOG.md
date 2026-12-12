@@ -1,3 +1,9 @@
+## [1.131.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.130.0...v1.131.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 9 independent KazeXor X0R/Aurora Photos features with unit tests ([50a8b12](https://github.com/k4z3x0r/kazexor-patches/commit/50a8b12b2e19b403fc046757800a469990cedb9f))
+
 ## [1.130.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.129.0...v1.130.0) (2026-12-12)
 
 ### ✨ New Features
