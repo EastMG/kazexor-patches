@@ -24,22 +24,23 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
  * <p>Intercepts Zalo's central Remote Config facade/store/LevelDB readers and legacy XML/DB flag
  * readers to power:
  * <ul>
- *   <li><b>Package 1 — Hidden Zalo Client Features Lab (40 verified flags across 7 live toggles):</b>
+ *   <li><b>Package 1 — Hidden Zalo Client Features Lab (45 verified flags across 7 live toggles):</b>
  *       Undo Delete (10s), Floating Date View, Realtime Inbox Preview, Reaction Detail/Undo,
  *       In-Chat Audio Player, MiniApp PDF Preview, Native View Origin &amp; EXIF Clear,
- *       HTTP/3 (QUIC), Modern CameraX Engine, Hardware ESC Back, Sync OS Font Size,
- *       MediaPipe Face FX, Story Beauty, Multi-Photo Feed Collage, Emoji Status, Feed Reactions v3,
- *       Unified In-App Browser, Friend Relation Cleanup, E2EE Incognito, Account Data Export,
- *       PC-to-Mobile Backup, Clone Group, Native TTS/STT (incl. E2EE), AI Vision Quick OCR,
- *       Auto/Chat/Feed Translate, Android 12+ CallStyle Notifications, JPEG XL (JXL) &amp; HEIC,
- *       and Auto-Download HD.</li>
- *   <li><b>Package 2 — Remaining Ads, Upsells, Banners &amp; Telemetry/Wakeups (23 verified flags):</b>
+ *       Auto-Open File After Download, HTTP/3 (QUIC), Modern CameraX Engine &amp; Document Scanner,
+ *       Hardware ESC Back, Sync OS Font Size, MediaPipe Face FX, Story Beauty, Multi-Photo Feed
+ *       Collage, Emoji Status, Feed Reactions v3, Unified In-App Browser, Friend Relation Cleanup,
+ *       QR PC-Web OCR, E2EE Incognito, Account Data Export, PC-to-Mobile Backup, Clone Group,
+ *       Native TTS/STT (incl. E2EE), AI Vision &amp; Quick OCR, Auto/Chat/Feed Translate,
+ *       Android 12+ CallStyle &amp; Stranger Call v2, JPEG XL (JXL) &amp; HEIC, and Auto-Download HD.</li>
+ *   <li><b>Package 2 — Remaining Ads, Upsells, Banners &amp; Telemetry/Wakeups (28 verified flags):</b>
  *       Silences rolled-media subscription promos, reaction mini-app promos, promotion stories,
- *       mutual-feed mini surveys, fixed battery-restriction nag banners, zStyle profile visit
- *       promos, zCloud backup-detail IAP/data-loss banners &amp; forced home fetches, message-detail
- *       &amp; MainTab &amp; Timeline &amp; WebView &amp; Unified-Browser &amp; Contact-Sync trackers,
- *       remote-config logging, multi-file QoS logs, passive device-tracking interval timers, and
- *       ZaloSDK preload wakeups.</li>
+ *       suggest promotions, translate promo banners/messages, mutual-feed mini surveys, fixed
+ *       battery-restriction nag banners, zStyle profile visit promos, zCloud backup-detail
+ *       IAP/data-loss banners &amp; forced home fetches, sticker-panel &amp; suggest-sticker
+ *       tracking logs, message-detail &amp; MainTab &amp; Timeline &amp; WebView &amp;
+ *       Unified-Browser &amp; Contact-Sync trackers, remote-config logging, multi-file QoS logs,
+ *       passive device-tracking interval timers, and ZaloSDK preload wakeups.</li>
  * </ul>
  *
  * <p>Fast-path invariant: unrelated keys (&gt;99% of lookups) bounce directly out of the {@code switch}
@@ -229,7 +230,9 @@ public final class ZaloRemoteConfig {
         if (key == null || key.isEmpty()) return original;
         String k = normalizeKey(key);
         if (!"social@story@promotion_story".equals(k)
-                && !"social@mini_survey_mutual_feed".equals(k)) {
+                && !"social@mini_survey_mutual_feed".equals(k)
+                && !"auto_translate@rm_setting@zinstant_data_banner_promote".equals(k)
+                && !"auto_translate@rm_setting@zinstant_data_msg_promote".equals(k)) {
             return original;
         }
         int flags = loadLiveFlags();
@@ -240,20 +243,34 @@ public final class ZaloRemoteConfig {
         if (key == null || key.isEmpty()) return original;
         if (!"ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
                 && !"ENABLE_FEED_TRANSLATE".equals(key)
-                && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)) {
+                && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)
+                && !"ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key)
+                && !"ENABLE_SUGGEST_PROMOTION".equals(key)
+                && !"ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL".equals(key)
+                && !"ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER".equals(key)) {
             return original;
         }
         int flags = loadLiveFlags();
         if (flags == 0) return original;
         boolean out = evaluateLegacyBool(key, original, flags);
-        if (out != original) {
+        if (out != original && isHiddenLegacyBoolKey(key)) {
             markHiddenHit();
         }
         return out;
     }
 
+    private static boolean isHiddenLegacyBoolKey(String key) {
+        return "ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
+            || "ENABLE_FEED_TRANSLATE".equals(key)
+            || "CONFIG_ENABLE_CLONE_GROUP".equals(key)
+            || "ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key);
+    }
+
     public static int filterLegacyInt(String key, int original) {
-        if (!"CONFIG_AUTO_DOWNLOAD_HD".equals(key)) return original;
+        if (!"CONFIG_AUTO_DOWNLOAD_HD".equals(key)
+                && !"CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key)) {
+            return original;
+        }
         int flags = loadLiveFlags();
         if ((flags & FLAG_HIDDEN_MEDIA_READER) == 0) return original;
         markHiddenHit();
@@ -331,21 +348,24 @@ public final class ZaloRemoteConfig {
             case "social@emoji_status@enable":
             case "social@feed_reactions@enable_ui_v3":
             case "inapp_browser_config@unified_ui@enable":
-            // Toggle 5: E2EE Incognito, Account Export & PC-to-Mobile Backup
+            // Toggle 5: E2EE Incognito, Account Export, QR PC-Web OCR & PC-to-Mobile Backup
             case "features@e2ee@incognito":
             case "features@setting@account@export_data@enable":
             case "backup_pc2mobile@enable":
-            // Toggle 6: Native TTS/STT (incl. E2EE), AI Vision OCR, Translate & CallStyle
+            case "qr_login_pcweb@ocr@enable":
+            // Toggle 6: Native TTS/STT (incl. E2EE), AI Vision & Quick OCR, Translate & CallStyle/Stranger v2
             case "text_to_speech@enable":
             case "text_to_speech@enable_e2ee":
             case "voice_to_text@enable":
             case "voice_to_text@enable_e2ee":
+            case "ai_vision@enable_features":
             case "ai_vision@enable_quick_trigger_ocr":
             case "auto_translate@enable":
             case "chat_translate@enable":
             case "chat_translate@show_beta":
             case "voip@enable_notif_call_style":
             case "voip@fullscreen_notification@enable":
+            case "features@voip@stranger_call_setting_v2":
             // Toggle 7: Next-Gen JPEG XL (JXL)
             case "jxl_chat@enable_upload":
             case "jxl_chat@upload_e2ee":
@@ -428,22 +448,25 @@ public final class ZaloRemoteConfig {
             case "inapp_browser_config@unified_ui@enable":
                 return (flags & FLAG_HIDDEN_SOCIAL_BEAUTY) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 5: E2EE Incognito, Account Data Export & PC-to-Mobile Backup ---
+            // --- Package 1 / Toggle 5: E2EE Incognito, Account Export, QR PC-Web OCR & PC-to-Mobile Backup ---
             case "features@e2ee@incognito":
             case "features@setting@account@export_data@enable":
             case "backup_pc2mobile@enable":
+            case "qr_login_pcweb@ocr@enable":
                 return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? 1 : original;
 
-            // --- Package 1 / Toggle 6: Native TTS/STT (incl. E2EE), AI Vision OCR, Translate & CallStyle ---
+            // --- Package 1 / Toggle 6: Native TTS/STT (incl. E2EE), AI Vision & OCR, Translate & CallStyle/Stranger v2 ---
             case "text_to_speech@enable":
             case "text_to_speech@enable_e2ee":
             case "voice_to_text@enable":
             case "voice_to_text@enable_e2ee":
+            case "ai_vision@enable_features":
             case "ai_vision@enable_quick_trigger_ocr":
             case "auto_translate@enable":
             case "chat_translate@enable":
             case "voip@enable_notif_call_style":
             case "voip@fullscreen_notification@enable":
+            case "features@voip@stranger_call_setting_v2":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 1 : original;
             case "chat_translate@show_beta":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 0 : original;
@@ -487,12 +510,16 @@ public final class ZaloRemoteConfig {
     }
 
     public static JSONObject evaluateJson(String rawKey, JSONObject original, int flags) {
-        if (rawKey == null || rawKey.isEmpty() || (flags & FLAG_ADS_SUPPRESSED) == 0) {
+        if (rawKey == null || rawKey.isEmpty() || flags == 0) {
             return original;
         }
         String k = normalizeKey(rawKey);
         if ("social@story@promotion_story".equals(k) || "social@mini_survey_mutual_feed".equals(k)) {
-            return new JSONObject();
+            return (flags & FLAG_ADS_SUPPRESSED) != 0 ? new JSONObject() : original;
+        }
+        if ("auto_translate@rm_setting@zinstant_data_banner_promote".equals(k)
+                || "auto_translate@rm_setting@zinstant_data_msg_promote".equals(k)) {
+            return (flags & (FLAG_ADS_SUPPRESSED | FLAG_TOOLTIPS_SUPPRESSED)) != 0 ? new JSONObject() : original;
         }
         return original;
     }
@@ -506,13 +533,22 @@ public final class ZaloRemoteConfig {
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? true : original;
             case "CONFIG_ENABLE_CLONE_GROUP":
                 return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? true : original;
+            case "ENABLE_CAMERA_DOCUMENT_SCANNER":
+                return (flags & FLAG_HIDDEN_NETWORK_CAMERA) != 0 ? true : original;
+            case "ENABLE_SUGGEST_PROMOTION":
+                return (flags & FLAG_ADS_SUPPRESSED) != 0 ? false : original;
+            case "ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL":
+            case "ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER":
+                return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? false : original;
             default:
                 return original;
         }
     }
 
     public static int evaluateLegacyInt(String key, int original, int flags) {
-        if ("CONFIG_AUTO_DOWNLOAD_HD".equals(key) && (flags & FLAG_HIDDEN_MEDIA_READER) != 0) {
+        if (("CONFIG_AUTO_DOWNLOAD_HD".equals(key)
+                || "CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key))
+                && (flags & FLAG_HIDDEN_MEDIA_READER) != 0) {
             return 1;
         }
         return original;

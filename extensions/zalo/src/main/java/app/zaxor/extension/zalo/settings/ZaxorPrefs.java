@@ -612,6 +612,10 @@ public final class ZaxorPrefs {
     public static final String HIDDEN_SPEECH_TRANSLATE_CALL = "hidden_zalo_speech_translate_call";
     /** Next-Gen JPEG XL (JXL) Photo Upload & HEIC Format Support (restart). */
     public static final String HIDDEN_NEXTGEN_CODECS = "hidden_zalo_nextgen_codecs";
+    /** Quick Reply Slash Snippets (/stk, /dc, /baogia + dynamic variables {ngay}, {gio}, {thu}); default on. */
+    public static final String SLASH_SNIPPETS_ENABLED = "slash_snippets_enabled";
+    /** Serialized JSON array of user Quick Reply Slash Snippets. */
+    public static final String SLASH_SNIPPETS_JSON = "slash_snippets_json";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
