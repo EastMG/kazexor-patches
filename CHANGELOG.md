@@ -1,14 +1,9 @@
-## [1.127.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.127.0-dev.2...v1.127.0-dev.3) (2026-12-12)
-
-### ✨ New Features
-
-* **zalo:** add Stealth Unread Digest (0 Seen), Anti-Scam CCCD Watermark presets/colors & 2 verified client limit unlocks (96 flags total) ([25eb081](https://github.com/k4z3x0r/kazexor-patches/commit/25eb081f89c158e95f4f15212c424af6cfaac9bb))
-
-## [1.127.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.127.0-dev.1...v1.127.0-dev.2) (2026-12-12)
+## [1.127.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.1...v1.127.0) (2026-12-12)
 
 ### ✨ New Features
 
 * 7-app 403-patch 100% clean-room suite (Spotify X0R 40, Messenger X0R 83, Zalo/Maps feedback fixes, 0 name collisions, modified_by=0) ([bfebfe7](https://github.com/k4z3x0r/kazexor-patches/commit/bfebfe70d803a1362f9f314827c75c9645fabf8d))
+* **zalo:** TikTok Studio video call beauty v2, fix bidirectional inbox tab swipe vs dock, +21 verified hidden flags (94 total) ([3e47f6e](https://github.com/k4z3x0r/kazexor-patches/commit/3e47f6e7e761889d8499bbe7a72b23b381ce244c))
 
 ## [1.127.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.1...v1.127.0-dev.1) (2026-12-12)
 
