@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T20:29:35",
-  "description": "## [1.126.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0-dev.1) (2026-12-12)\n\n### ✨ New Features\n\n* **photos:** add 30 evergreen offline features across 5 Wave engines with unit tests ([c6f8ba0](https://github.com/k4z3x0r/kazexor-patches/commit/c6f8ba0831c14fe5b03e686c16fd6d99ea9f5851))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.126.0-dev.1/patches-1.126.0-dev.1.mpp",
+  "created_at": "2026-12-12T20:32:12",
+  "description": "## [1.126.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0) (2026-12-12)\n\n### ✨ New Features\n\n* **photos:** add 30 evergreen offline features across 5 Wave engines with unit tests ([c6f8ba0](https://github.com/k4z3x0r/kazexor-patches/commit/c6f8ba0831c14fe5b03e686c16fd6d99ea9f5851))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.126.0/patches-1.126.0.mpp",
   "signature_download_url": "",
-  "version": "1.126.0-dev.1"
+  "version": "1.126.0"
 }
