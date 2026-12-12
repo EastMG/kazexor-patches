@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.photos.feed.wirePhotosOptionalBooleanSupplier
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_SYSTEM
@@ -213,6 +214,46 @@ val photosDeviceProfileSpoofPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
+        listOf(
+            "debug.photos.fondue",
+            "debug.photos.fondue_triggering",
+            "debug.photos.fondue_skip_face_count_check",
+            "debug.photos.kepler",
+            "debug.photos.kepler_gainmap",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_FONDUE_KEPLER_SUPPLIER")
+        }
+        listOf(
+            "debug.photos.enable_video_unblur",
+            "debug.photos.enable_varenyky_audio_magic_eraser",
+            "debug.photos.spotlight",
+            "debug.photos.spotlight_zoom",
+            "debug.photos.spotlight_slomo",
+            "debug.photos.unblur_2024_trigger",
+            "debug.photos.unblur_g6_v2_model",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "LAB_VIDEO_AUDIO_SUPPLIER")
+        }
+        listOf(
+            "debug.photos.avoid_bitmap_recompress",
+            "debug.photos.enable_hdrnet_spotlight",
+            "debug.photos.enable_hdr_adjustment_slider",
+            "debug.photos.enable_epi_resolution_for_denoise_deblur_effect",
+            "debug.photos.enable_epi_resolution_for_unblur_effect",
+            "debug.photos.enchilada_hdr_slider",
+            "debug.photos.enchilada_magic_enhance_recipes_enabled",
+            "debug.photos.hdrify_for_sdr_images",
+            "debug.photos.hdrify_for_exported_motion_photo_frames",
+            "debug.photos.enable_pano_detailed_viewer",
+            "debug.photos.enable_background_blur",
+            "debug.photos.enable_magic_enhance_pregeneration",
+            "debug.photos.enchilada_magic_enhance_lite_recipes_enabled",
+            "debug.photos.enchilada_magic_enhance_lite_crop_and_rotate_enabled",
+            "debug.photos.hdrify_on_save",
+            "debug.photos.enable_eoy_raw_stream_download",
+        ).forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "AVOID_RECOMPRESS_SUPPLIER")
+        }
 
         // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
         //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).

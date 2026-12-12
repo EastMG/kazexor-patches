@@ -326,6 +326,12 @@ public final class InboxFilter {
         return buildTabOrder(tagsEnabled, tags, getVisibleModes(context));
     }
 
+    /** Pure check: should horizontal swipe hand off to the outer MainTab dock ViewPager? */
+    public static boolean shouldAllowDockHandoff(List<TabSlot> tabs, Mode currentMode, String currentTagId, int swipeDir) {
+        if (tabs == null || tabs.size() <= 1 || swipeDir == 0) return true;
+        return resolveSwipedTab(tabs, currentMode, currentTagId, swipeDir) == null;
+    }
+
     static boolean canStepActiveTab(Context context, int delta) {
         return resolveSwipedTab(currentTabOrder(context), activeMode, activeTagId, delta) != null;
     }
@@ -1736,6 +1742,9 @@ public final class InboxFilter {
         if (!RecyclerTouchBridge.attach(listView, controller)) {
             return false;
         }
+        // Keep RecyclerView clickable so empty/short classifier tabs still receive ACTION_DOWN/MOVE
+        // instead of dropping touches straight through to the outer MainTab dock ViewPager.
+        listView.setClickable(true);
         synchronized (LOCK) {
             SWIPE_INSTALLED.put(listView, Boolean.TRUE);
         }
@@ -1980,12 +1989,9 @@ public final class InboxFilter {
                 tracking = true;
                 velocityTracker = VelocityTracker.obtain();
                 velocityTracker.addMovement(ev);
-                // Block ONLY the ancestor ViewPager (bottom dock pager), leaving intermediate
-                // pull-to-refresh / vertical scrollers inside MessagesView completely unaffected.
-                ViewParent pager = resolveViewPager(rv);
-                if (pager != null) {
-                    pager.requestDisallowInterceptTouchEvent(true);
-                }
+                // Block ALL ancestor ViewPagers (both inner Messages pager AND outer MainTab bottom dock)
+                // on ACTION_DOWN so horizontal classifier swipes work across every tab in both directions.
+                setAllAncestorPagersDisallow(rv, true);
                 return false;
             }
             if (!tracking) return false;
@@ -2014,12 +2020,22 @@ public final class InboxFilter {
                 lockedVertical = true;
                 return false;
             }
-            if (absDx > touchSlop && absDx > absDy * 1.3f) {
+            if (absDx > touchSlop && absDx > absDy * 1.15f) {
+                int dir = dx < 0f ? 1 : -1;
+                boolean canStep = canStepActiveTab(ctx, dir);
+                if (!canStep) {
+                    // User is already at the first or last classifier tab and swiping outward:
+                    // release ancestor ViewPagers cleanly so the outer bottom dock can switch tabs.
+                    setAllAncestorPagersDisallow(rv, false);
+                    tracking = false;
+                    return false;
+                }
                 if (rv instanceof ViewGroup && canChildScrollHorizontally((ViewGroup) rv, dx, downX, downY)) {
                     lockedChild = true;
                     return false;
                 }
                 swiping = true;
+                setAllAncestorPagersDisallow(rv, true);
                 ViewParent parent = rv.getParent();
                 if (parent != null) parent.requestDisallowInterceptTouchEvent(true);
                 return true;
@@ -2105,9 +2121,11 @@ public final class InboxFilter {
                 velocityTracker.recycle();
                 velocityTracker = null;
             }
-            ViewParent pager = pagerRef != null ? pagerRef.get() : null;
-            if (pager != null) {
-                pager.requestDisallowInterceptTouchEvent(false);
+            if (rv != null) {
+                setAllAncestorPagersDisallow(rv, false);
+            } else {
+                ViewParent pager = pagerRef != null ? pagerRef.get() : null;
+                if (pager != null) pager.requestDisallowInterceptTouchEvent(false);
             }
             if (settleTranslation && rv != null && rv.getTranslationX() != 0f) {
                 animateSettle(rv, rv.getTranslationX());
@@ -2133,18 +2151,20 @@ public final class InboxFilter {
                 .start();
         }
 
-        private ViewParent resolveViewPager(View start) {
-            ViewParent cached = pagerRef != null ? pagerRef.get() : null;
-            if (cached != null) return cached;
+        private void setAllAncestorPagersDisallow(View start, boolean disallow) {
+            if (start == null) return;
             Context ctx = start.getContext();
             int pagerId = ctx.getResources().getIdentifier("pager", "id", ctx.getPackageName());
+            ViewParent firstPager = null;
             for (ViewParent p = start.getParent(); p != null; p = p.getParent()) {
                 if (isViewPager(p, pagerId)) {
-                    pagerRef = new WeakReference<>(p);
-                    return p;
+                    if (firstPager == null) firstPager = p;
+                    p.requestDisallowInterceptTouchEvent(disallow);
                 }
             }
-            return null;
+            if (firstPager != null) {
+                pagerRef = new WeakReference<>(firstPager);
+            }
         }
 
         private static boolean isViewPager(ViewParent parent, int pagerId) {

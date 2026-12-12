@@ -597,6 +597,25 @@ public final class ZaxorPrefs {
     public static final String CALL_SHIELD_END_HOUR = "call_shield_end_hour";
     /** Also treat Work Quiet Schedule VIP contacts as Call Shield VIPs; default on. */
     public static final String CALL_SHIELD_SHARE_QUIET_VIPS = "call_shield_share_quiet_vips";
+    /** Hidden Zalo Client Features Lab (opt-in toggles, all default off): */
+    /** Undo Delete Message (10s), Floating Date View, Realtime Inbox Preview & Reaction Detail/Undo. */
+    public static final String HIDDEN_CHAT_UX = "hidden_zalo_chat_ux";
+    /** In-Chat Audio Player, MiniApp PDF Preview, Native View Origin, EXIF Clear & Auto-Download HD. */
+    public static final String HIDDEN_MEDIA_READER = "hidden_zalo_media_reader";
+    /** HTTP/3 (QUIC) Network, Modern CameraX Engine, Hardware ESC Back & Sync OS Font Size (restart). */
+    public static final String HIDDEN_NETWORK_CAMERA = "hidden_zalo_network_camera";
+    /** MediaPipe Face FX, Story Beauty, Multi-Photo Feed Collage, Emoji Status, Reactions v3 & Unified Browser. */
+    public static final String HIDDEN_SOCIAL_BEAUTY = "hidden_zalo_social_beauty";
+    /** Friend Relation Cleanup, E2EE Incognito, Clone Group, Account Data Export & PC-to-Mobile Backup. */
+    public static final String HIDDEN_TOOLS_CLEANUP = "hidden_zalo_tools_cleanup";
+    /** Native TTS/STT (incl. E2EE), AI Vision Quick OCR, Auto/Chat/Feed Translate & Android 12+ CallStyle. */
+    public static final String HIDDEN_SPEECH_TRANSLATE_CALL = "hidden_zalo_speech_translate_call";
+    /** Next-Gen JPEG XL (JXL) Photo Upload & HEIC Format Support (restart). */
+    public static final String HIDDEN_NEXTGEN_CODECS = "hidden_zalo_nextgen_codecs";
+    /** Quick Reply Slash Snippets (/stk, /dc, /baogia + dynamic variables {ngay}, {gio}, {thu}); default on. */
+    public static final String SLASH_SNIPPETS_ENABLED = "slash_snippets_enabled";
+    /** Serialized JSON array of user Quick Reply Slash Snippets. */
+    public static final String SLASH_SNIPPETS_JSON = "slash_snippets_json";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -656,6 +675,9 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.call.SmartCallShield.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.extras.ZaloRemoteConfig.invalidateCache();
         } catch (Throwable ignored) { }
     }
 

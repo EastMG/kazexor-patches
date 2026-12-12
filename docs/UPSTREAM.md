@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Complete, URL-verified upstream attribution directory for the **7 applications** currently distributed in KazeXor Patches (`Messenger`, `Netflix`, `Locket Widget`, `Zalo`, `Google Maps`, `Spotify`, and `Google Photos` — **403 patches**, `100%` Clean-Room with `modified_by=0` across all `1,301` source files), separated cleanly from third-party libraries and historical removed-app attributions.  
+> **Scope:** Complete, URL-verified upstream attribution directory for the **7 applications** currently distributed in KazeXor Patches (`Messenger`, `Netflix`, `Locket Widget`, `Zalo`, `Google Maps`, `Spotify`, and `Google Photos` — **404 patches**, `100%` Clean-Room with `modified_by=0` across all `1,301` source files), separated cleanly from third-party libraries and historical removed-app attributions.  
 > **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub on `2026-12-12`.

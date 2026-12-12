@@ -1,3 +1,119 @@
+## [1.126.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.0...v1.126.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **photos:** always show X0R pill in stock Photos Settings & add total cloud backed-up photo counter ([ddfabee](https://github.com/k4z3x0r/kazexor-patches/commit/ddfabeea05428b688af2ef429a02597d5feab56a))
+
+## [1.126.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.126.0...v1.126.1-dev.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **photos:** always show X0R pill in stock Photos Settings & add total cloud backed-up photo counter ([ddfabee](https://github.com/k4z3x0r/kazexor-patches/commit/ddfabeea05428b688af2ef429a02597d5feab56a))
+
+## [1.126.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 30 evergreen offline features across 5 Wave engines with unit tests ([c6f8ba0](https://github.com/k4z3x0r/kazexor-patches/commit/c6f8ba0831c14fe5b03e686c16fd6d99ea9f5851))
+
+## [1.126.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.125.0...v1.126.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 30 evergreen offline features across 5 Wave engines with unit tests ([c6f8ba0](https://github.com/k4z3x0r/kazexor-patches/commit/c6f8ba0831c14fe5b03e686c16fd6d99ea9f5851))
+
+## [1.125.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.124.0...v1.125.0) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add 10 verified hidden/ad flags + bulk media saver, keyword radar, slash snippets & call notes CSV export ([0c4275b](https://github.com/k4z3x0r/kazexor-patches/commit/0c4275b7dd89a083d2d32a74f91c858068b0133c))
+
+## [1.125.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.124.0...v1.125.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** add 10 verified hidden/ad flags + bulk media saver, keyword radar, slash snippets & call notes CSV export ([0c4275b](https://github.com/k4z3x0r/kazexor-patches/commit/0c4275b7dd89a083d2d32a74f91c858068b0133c))
+
+## [1.124.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.123.0...v1.124.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 8.4.0 Hidden Labs studio with 5 granular lab switches and live hit counters ([97476f5](https://github.com/k4z3x0r/kazexor-patches/commit/97476f530879c1424117777fc10e9463b3cf0bca))
+
+## [1.124.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.123.0...v1.124.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** add 8.4.0 Hidden Labs studio with 5 granular lab switches and live hit counters ([97476f5](https://github.com/k4z3x0r/kazexor-patches/commit/97476f530879c1424117777fc10e9463b3cf0bca))
+
+## [1.123.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.122.0...v1.123.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock final 12 Ask Photos, blur, magic enhance lite, and hdrify flags ([7b7e3bb](https://github.com/k4z3x0r/kazexor-patches/commit/7b7e3bb8daa6c0b9f744da54f3eaf1b5fd550b83))
+* **zalo:** add Hidden Zalo Client Features Lab (40 flags) and silence 23 remaining ad/upsell/telemetry flags ([40e1c58](https://github.com/k4z3x0r/kazexor-patches/commit/40e1c581c4891d0503e2af82f35ae6ff3f12493b))
+
+## [1.123.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.122.0...v1.123.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock final 12 Ask Photos, blur, magic enhance lite, and hdrify flags ([7b7e3bb](https://github.com/k4z3x0r/kazexor-patches/commit/7b7e3bb8daa6c0b9f744da54f3eaf1b5fd550b83))
+* **zalo:** add Hidden Zalo Client Features Lab (40 flags) and silence 23 remaining ad/upsell/telemetry flags ([40e1c58](https://github.com/k4z3x0r/kazexor-patches/commit/40e1c581c4891d0503e2af82f35ae6ff3f12493b))
+
+## [1.122.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.121.0...v1.122.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock 24 hidden 8.4.0 BooleanSupplier flags (fondue, kepler, spotlight, unblur, hdrify, promo blocks) ([555a4e1](https://github.com/k4z3x0r/kazexor-patches/commit/555a4e1bf827f916d902002115e17b7d5c42e98f))
+
+## [1.122.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.121.0...v1.122.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos:** unlock 24 hidden 8.4.0 BooleanSupplier flags (fondue, kepler, spotlight, unblur, hdrify, promo blocks) ([555a4e1](https://github.com/k4z3x0r/kazexor-patches/commit/555a4e1bf827f916d902002115e17b7d5c42e98f))
+
+## [1.121.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.120.0...v1.121.0) (2026-12-12)
+
+### ✨ New Features
+
+* **photos,zalo:** wire 12 Photos BooleanSupplier flags and 4 Zalo VoIP/promo/bubble switches ([9286cd8](https://github.com/k4z3x0r/kazexor-patches/commit/9286cd86163dddb77e39e50f776f4865a640794c))
+
+## [1.121.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.120.0...v1.121.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **photos,zalo:** wire 12 Photos BooleanSupplier flags and 4 Zalo VoIP/promo/bubble switches ([9286cd8](https://github.com/k4z3x0r/kazexor-patches/commit/9286cd86163dddb77e39e50f776f4865a640794c))
+
+## [1.120.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.119.0...v1.120.0) (2026-12-12)
+
+### ✨ New Features
+
+* **all-apps:** unlock verified hidden client flags across Locket, Photos, and Zalo ([9532108](https://github.com/k4z3x0r/kazexor-patches/commit/953210815192277c29c430573491321dce3ae2e7))
+
+### 🐛 Bug Fixes
+
+* **photos,maps:** default Photos GmsCore/MicroG-RE ON with variant routing & Dynamite guard ([#120](https://github.com/k4z3x0r/kazexor-patches/issues/120)), restore Maps Android 10-11 minSdk=29 & base Dynamite/API-30 safety ([#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)) ([030e65a](https://github.com/k4z3x0r/kazexor-patches/commit/030e65aee95b6fd92640345af059e6273da367f8))
+
+## [1.120.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.119.0...v1.120.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **all-apps:** unlock verified hidden client flags across Locket, Photos, and Zalo ([9532108](https://github.com/k4z3x0r/kazexor-patches/commit/953210815192277c29c430573491321dce3ae2e7))
+
+### 🐛 Bug Fixes
+
+* **photos,maps:** default Photos GmsCore/MicroG-RE ON with variant routing & Dynamite guard ([#120](https://github.com/k4z3x0r/kazexor-patches/issues/120)), restore Maps Android 10-11 minSdk=29 & base Dynamite/API-30 safety ([#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)) ([030e65a](https://github.com/k4z3x0r/kazexor-patches/commit/030e65aee95b6fd92640345af059e6273da367f8))
+
+## [1.119.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.1...v1.119.0) (2026-12-12)
+
+### ✨ New Features
+
+* **locket:** exploit android_v2_camera_config (FHD_16_9 photo, QUALITY mode, HD video 6Mbps, native shutter_sound OFF) ([ca327a1](https://github.com/k4z3x0r/kazexor-patches/commit/ca327a130f92735fe99a9f29984901e4d5509b25))
+
+### 🐛 Bug Fixes
+
+* **zalo,locket:** fix ChatTags phantom popup, MessageShield header & Full-Bleed Khac overlap, Locket 2.2.3 Gold badge & native Settings entry ([#115](https://github.com/k4z3x0r/kazexor-patches/issues/115), [#116](https://github.com/k4z3x0r/kazexor-patches/issues/116), [#117](https://github.com/k4z3x0r/kazexor-patches/issues/117)) ([aef7d0a](https://github.com/k4z3x0r/kazexor-patches/commit/aef7d0a05ba4fbd6f8df221cb577ab4deedc7a1f))
+
 ## [1.119.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.1...v1.119.0-dev.1) (2026-12-12)
 
 ### ✨ New Features

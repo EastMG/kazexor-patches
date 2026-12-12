@@ -307,7 +307,15 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.RECALLED_MEDIA_ARCHIVE,
             ZaxorPrefs.CALL_SHIELD_ENABLED,
             ZaxorPrefs.CALL_SHIELD_QUIET_ONLY,
-            ZaxorPrefs.CALL_SHIELD_SHARE_QUIET_VIPS
+            ZaxorPrefs.CALL_SHIELD_SHARE_QUIET_VIPS,
+            ZaxorPrefs.HIDDEN_CHAT_UX,
+            ZaxorPrefs.HIDDEN_MEDIA_READER,
+            ZaxorPrefs.HIDDEN_NETWORK_CAMERA,
+            ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY,
+            ZaxorPrefs.HIDDEN_TOOLS_CLEANUP,
+            ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL,
+            ZaxorPrefs.HIDDEN_NEXTGEN_CODECS,
+            ZaxorPrefs.SLASH_SNIPPETS_ENABLED
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -373,7 +381,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.AUTO_REPLY_MESSAGE,
             ZaxorPrefs.LANGUAGE_OVERRIDE,
             ZaxorPrefs.OA_ALLOWLIST_KEYWORDS,
-            ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON
+            ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON,
+            ZaxorPrefs.SLASH_SNIPPETS_JSON
         };
         for (String key : stringKeys) map.put(key, "s");
 
@@ -707,6 +716,7 @@ public final class SettingsBackup extends Fragment {
             editor.putString(ZaxorPrefs.DEFAULT_PHOTO_QUALITY, orig ? "original" : "default");
         }
         editor.apply();
+        app.zaxor.extension.zalo.extras.ZaloRemoteConfig.invalidateCache();
         return applied;
     }
 
