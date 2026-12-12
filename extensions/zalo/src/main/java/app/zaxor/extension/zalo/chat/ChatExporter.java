@@ -145,7 +145,7 @@ public final class ChatExporter {
     public static String renderPlainText(String title, List<Record> records) {
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US);
         StringBuilder sb = new StringBuilder(Math.max(256, records.size() * 64));
-        sb.append("=== Zalo X0R Offline Chat Export ===\n");
+        sb.append("=== Zalo Aurora Offline Chat Export ===\n");
         sb.append("Conversation: ").append(title == null ? "" : title).append('\n');
         sb.append("Exported: ").append(fmt.format(new Date())).append('\n');
         sb.append("Messages: ").append(records.size()).append("\n\n");
@@ -164,7 +164,7 @@ public final class ChatExporter {
         sb.append("<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"UTF-8\">")
             .append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">")
             .append("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';\">")
-            .append("<title>").append(safeTitle).append(" - Zalo X0R Export</title>")
+            .append("<title>").append(safeTitle).append(" - Zalo Aurora Export</title>")
             .append("<style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0f1115;color:#e8ecf1;}")
             .append(".hdr{position:sticky;top:0;background:#161a22;padding:14px 16px;border-bottom:1px solid #262c38;z-index:2;}")
             .append(".hdr h1{margin:0 0 6px;font-size:16px;}#q{width:100%;box-sizing:border-box;padding:8px 12px;border-radius:10px;border:1px solid #303846;background:#0f1115;color:#fff;}")
@@ -376,7 +376,7 @@ public final class ChatExporter {
                 int icon = MessageMenuRegistry.resolveDrawableId(context, "zds_ic_my_documents_line_24", "zds_ic_download_line_24");
                 int tint = icon == 0 ? 0 : context.getResources().getIdentifier("TextColor2", "attr", pkg);
                 rows.add(new ChatInfoRows.Row(CHAT_INFO_ROW_ID, icon, tint,
-                    vi ? "Xuất lịch sử chat (X0R)" : "Export chat history (X0R)",
+                    vi ? "Xuất lịch sử chat (Aurora)" : "Export chat history (Aurora)",
                     vi ? "Lưu ngoại tuyến ra HTML / TXT trong Downloads/ZaloExports"
                         : "Offline HTML or TXT transcript to Downloads/ZaloExports", null));
             }
@@ -443,8 +443,8 @@ public final class ChatExporter {
             vi ? "Gói ZIP kèm ảnh cục bộ (.zip) — 1000 tin" : "Portable ZIP + Local Photos (.zip) — 1000 msgs",
             () -> { dialog.dismiss(); exportAsync(activity.getApplicationContext(), convId, label, 1000, 2, alreadyAuthorized); });
         addOption(activity, box, darkMode,
-            vi ? "Tải hàng loạt Ảnh / Video / File vào thư mục riêng (Downloads/ZaloX0R)"
-                : "Bulk save Photos / Videos / Files to folder (Downloads/ZaloX0R)",
+            vi ? "Tải hàng loạt Ảnh / Video / File vào thư mục riêng (Downloads/ZaloAurora)"
+                : "Bulk save Photos / Videos / Files to folder (Downloads/ZaloAurora)",
             () -> { dialog.dismiss(); bulkSaveMediaAsync(activity.getApplicationContext(), convId, label, 2000, alreadyAuthorized); });
         addOption(activity, box, darkMode,
             vi ? "Văn bản thuần (.txt) — 1000 tin gần nhất" : "Plain text (.txt) — last 1000 messages",

@@ -959,7 +959,7 @@ public final class MessengerSettings {
                 }
             }
             resetHelperCaches();
-            MessengerLogger.i("Imported " + applied + " Messenger X0R settings from JSON.");
+            MessengerLogger.i("Imported " + applied + " Messenger Aurora settings from JSON.");
             return applied;
         } catch (Throwable t) {
             MessengerLogger.w("importJson rejected invalid payload: " + t.getMessage());
@@ -985,7 +985,7 @@ public final class MessengerSettings {
             ed.commit();
         }
         resetHelperCaches();
-        MessengerLogger.i("Reset all Messenger X0R settings to defaults (App Lock preserved).");
+        MessengerLogger.i("Reset all Messenger Aurora settings to defaults (App Lock preserved).");
     }
 
     private static void resetHelperCaches() {

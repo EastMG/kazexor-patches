@@ -285,7 +285,7 @@ public final class FeedbackReporter {
         if (firstLine.length() > 64) {
             firstLine = firstLine.substring(0, 64) + "...";
         }
-        String title = "[" + safeType + "][Zalo X0R] " + (firstLine.isEmpty() ? "Report" : firstLine);
+        String title = "[" + safeType + "][Zalo Aurora] " + (firstLine.isEmpty() ? "Report" : firstLine);
         StringBuilder body = new StringBuilder();
         body.append("### Summary\n").append(cleanMsg).append("\n\n");
         body.append("### Environment (Non-Sensitive)\n");

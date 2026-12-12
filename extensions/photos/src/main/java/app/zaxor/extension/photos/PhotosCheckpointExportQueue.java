@@ -145,7 +145,7 @@ public final class PhotosCheckpointExportQueue {
                 PhotosI18n.t("Cloud-Verified Safe Offload Check", "Kiểm tra dọn bản máy an toàn (chỉ xóa ảnh đã lên Cloud)")
         };
         PhotosAuroraModal.showChoices(host,
-                PhotosI18n.t("X0R Checkpoint Export & Safe Offload", "Hàng Đợi Xuất & Dọn Máy An Toàn X0R"),
+                PhotosI18n.t("Checkpoint Export & Safe Offload", "Hàng Đợi Xuất & Dọn Máy An Toàn Aurora"),
                 cloud.formatLine(PhotosI18n.isVietnamese()),
                 actions, -1, which -> Toast.makeText(host,
                         PhotosI18n.t(

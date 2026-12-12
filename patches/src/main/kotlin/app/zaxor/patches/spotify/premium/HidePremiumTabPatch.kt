@@ -51,7 +51,7 @@ internal fun isPremiumConfigClass(cd: ClassDef): Boolean = cd.methods.any(::isPr
 @Suppress("unused")
 val hidePremiumTabPatch = patch(
     name = "Strip Premium tab & upgrade banners",
-    description = "Turns off Spotify's Premium bottom-navigation tab and Premium marketing entry flags (live-toggleable in X0R Hub).",
+    description = "Turns off Spotify's Premium bottom-navigation tab and Premium marketing entry flags (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_ADS)

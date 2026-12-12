@@ -58,6 +58,12 @@ public final class SpotifySettings {
     public static final String KEY_PILL_X_FRAC = "sp_pill_x_frac";
     public static final String KEY_PILL_Y_FRAC = "sp_pill_y_frac";
 
+    // Hidden Features Lab (bytecode-verified RemoteConfig boolean groups; opt-in live toggles)
+    public static final String KEY_LAB_KARAOKE = "sp_lab_karaoke_vocal_removal";
+    public static final String KEY_LAB_TRANSCRIPT_PIP = "sp_lab_transcript_video_pip";
+    public static final String KEY_LAB_PLAYBACK_UX = "sp_lab_speed_queue_eq";
+    public static final String KEY_LAB_DJ_CAR = "sp_lab_dj_car_signifiers";
+
     private static volatile SharedPreferences prefs;
     private static volatile Context appContext;
     private static final Set<String> APPLIED_FEATURES =
@@ -131,6 +137,16 @@ public final class SpotifySettings {
 
     public static boolean isMasterPaused() {
         return getBoolean(KEY_PAUSED, false);
+    }
+
+    public static boolean isLabEnabled(String key) {
+        if (key == null || isMasterPaused()) return false;
+        return getBoolean(key, false);
+    }
+
+    public static void setLabEnabled(String key, boolean enabled) {
+        if (key == null || key.isEmpty()) return;
+        putBoolean(key, enabled);
     }
 
     public static void setMasterPaused(boolean paused) {

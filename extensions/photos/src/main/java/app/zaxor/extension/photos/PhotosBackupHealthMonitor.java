@@ -281,7 +281,7 @@ public final class PhotosBackupHealthMonitor {
                 + est.totalMediaCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.totalMediaBytes) + ")\n"
                 + (vi ? "• Dự kiến tải lên Cloud: " : "• Projected Cloud upload: ")
                 + est.projectedUploadCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.projectedUploadBytes) + ")\n"
-                + (vi ? "• Tiết kiệm được nhờ bộ lọc X0R: " : "• Quota saved by X0R filters: ")
+                + (vi ? "• Tiết kiệm được nhờ bộ lọc Aurora: " : "• Quota saved by Aurora filters: ")
                 + PhotosStorageHygieneEngine.formatBytes(est.totalSavedBytes()) + "\n\n"
                 + (vi ? "  – Bị chặn bởi bộ lọc thư mục (DCIM / Timeline): " : "  – Filtered by DCIM / Timeline folders: ")
                 + est.blockedFolderCount + " (" + PhotosStorageHygieneEngine.formatBytes(est.blockedFolderBytes) + ")\n"
@@ -292,8 +292,8 @@ public final class PhotosBackupHealthMonitor {
     public static void openBackupDryRunDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         Toast.makeText(activity,
-                PhotosI18n.t("Simulating backup quota with active X0R filters…",
-                        "Đang mô phỏng dung lượng sao lưu theo bộ lọc X0R…"),
+                PhotosI18n.t("Simulating backup quota with active Aurora filters…",
+                        "Đang mô phỏng dung lượng sao lưu theo bộ lọc Aurora…"),
                 Toast.LENGTH_SHORT).show();
         final Context appCtx = activity.getApplicationContext() != null ? activity.getApplicationContext() : activity;
         new Thread(() -> {
@@ -302,7 +302,7 @@ public final class PhotosBackupHealthMonitor {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 PhotosAuroraModal.showMessage(activity,
                         PhotosI18n.t("Backup Quota Dry-Run Estimator", "Dự toán dung lượng sao lưu"),
-                        PhotosI18n.t("Simulated upload based on active X0R filters", "Ước tính dung lượng tải lên theo bộ lọc X0R"),
+                        PhotosI18n.t("Simulated upload based on active Aurora filters", "Ước tính dung lượng tải lên theo bộ lọc Aurora"),
                         formatDryRunReport(est, PhotosI18n.isVietnamese()), false,
                         PhotosI18n.t("Close", "Đóng"), null, null, null, null, null);
             });

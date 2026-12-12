@@ -250,4 +250,34 @@ public class GlassConfigTest {
         assertEquals(420, LiquidGlassNav.computeMessagesListPaddingTop(0, 260, true, 420));
         assertEquals(150, LiquidGlassNav.computeMessagesListPaddingTop(150, 0, true, 120));
     }
+
+    @Test
+    public void fullBleedScrollerPaddingClearsTimelineHeaderAndSearchComboWithoutDoublePadding() {
+        final int pagerTop = 0;
+        final int actionBarH = 180;
+        final int timelineTabH = 120;
+        final int pageHeaderBottom = pagerTop + actionBarH + timelineTabH; // 300
+        final int tol = 12;
+
+        // 1. Standard mode (actionBarOverlap == 0): untouched.
+        assertEquals(40, LiquidGlassNav.computeFullBleedScrollerPaddingTop(40, 0, pagerTop, 0, pageHeaderBottom, tol));
+
+        // 2. Timeline feed RecyclerView overlaid at y=0 with 0 stock padding:
+        //    must clear BOTH floating Search bar (180) AND shifted Nhật ký / Zalo Video strip (120) = 300 (#107).
+        assertEquals(300, LiquidGlassNav.computeFullBleedScrollerPaddingTop(0, 0, pagerTop, actionBarH, pageHeaderBottom, tol));
+
+        // 3. Timeline feed RecyclerView overlaid at y=0 with stock padding=120 for the native tab bar:
+        //    must stay 300 (no double-counting the 120px tab bar height).
+        assertEquals(300, LiquidGlassNav.computeFullBleedScrollerPaddingTop(120, 0, pagerTop, actionBarH, pageHeaderBottom, tol));
+
+        // 4. Timeline feed RecyclerView inside inner ViewPager starting below unshifted header (y=120):
+        //    old reachesTop() skipped this completely; new resolver pads by 180 so item 0 starts at y=300 (#107).
+        assertEquals(180, LiquidGlassNav.computeFullBleedScrollerPaddingTop(0, 120, pagerTop, actionBarH, pageHeaderBottom, tol));
+
+        // 5. LinearLayout page where scroller already starts at y=300 below shifted header: untouched (0).
+        assertEquals(0, LiquidGlassNav.computeFullBleedScrollerPaddingTop(0, 300, pagerTop, actionBarH, pageHeaderBottom, tol));
+
+        // 6. Messages page without native tab strip (pageHeaderBottom == 180): clears Search bar cleanly.
+        assertEquals(180, LiquidGlassNav.computeFullBleedScrollerPaddingTop(0, 0, pagerTop, actionBarH, actionBarH, tol));
+    }
 }

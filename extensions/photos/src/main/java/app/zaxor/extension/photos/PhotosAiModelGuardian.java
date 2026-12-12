@@ -101,7 +101,7 @@ public final class PhotosAiModelGuardian {
         ModelReadinessReport rep = inspectOnDeviceModels(host);
         boolean vi = PhotosI18n.isVietnamese();
         PhotosAuroraModal.showMessage(host,
-                PhotosI18n.t("X0R AI Model & MDD Guardian", "Giám Sát Model AI & MDD X0R"),
+                PhotosI18n.t("On-Device AI Model Guardian", "Giám Sát Model AI & MDD Aurora"),
                 PhotosI18n.t("On-device Magic Eraser / Unblur / HDRify readiness",
                         "Kiểm tra trạng thái tải model Magic Eraser / Unblur / HDRify"),
                 rep.formatReport(vi), false,

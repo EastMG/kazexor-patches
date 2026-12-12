@@ -1,3 +1,16 @@
+## [1.132.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.131.1-dev.1...v1.132.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **multi-app:** bytecode-verified Hidden Features Labs across Spotify, Photos, Locket, Netflix & Messenger ([9604429](https://github.com/k4z3x0r/kazexor-patches/commit/96044292c6d6612b130a9cb9fad58116bb53bfe2))
+* **zalo:** upgrade Crystal Prism Glass v4 (GPU adaptive luminance, scroll specular sheen, Timeline glass pill) ([be0a2ea](https://github.com/k4z3x0r/kazexor-patches/commit/be0a2ea242811578dd257f143cb7ac1ae6712117))
+
+## [1.131.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.131.0...v1.131.1-dev.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **zalo:** clear Full-Bleed Search + Timeline tab header combo over wall feed (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107)) ([8ed0a37](https://github.com/k4z3x0r/kazexor-patches/commit/8ed0a371444913ea897f4e234b894f5587a29208))
+
 ## [1.131.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.130.0...v1.131.0) (2026-12-12)
 
 ### ✨ New Features

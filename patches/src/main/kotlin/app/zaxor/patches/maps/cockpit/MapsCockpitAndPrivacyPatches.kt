@@ -550,7 +550,7 @@ val mapsOledPowerSaverCockpitPatch = patch(
         val aaTemplateOnly = mapsAaTemplateOnlyOption.value == true
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element
-                ?: throw PatchException("Maps X0R OLED Power-Saver: missing <application> element.")
+                ?: throw PatchException("Maps Aurora OLED Power-Saver: missing <application> element.")
             val activities = application.getElementsByTagName("activity")
             var exists = false
             for (i in 0 until activities.length) {
@@ -566,7 +566,7 @@ val mapsOledPowerSaverCockpitPatch = patch(
                         "activity",
                         "android:name" to OLED_POWER_SAVER_ACTIVITY_NAME,
                         "android:exported" to "false",
-                        "android:label" to "Maps X0R OLED Power-Saver",
+                        "android:label" to "Maps Aurora OLED Power-Saver",
                         "android:theme" to "@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen",
                         "android:configChanges" to "orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density",
                     ),
@@ -636,7 +636,7 @@ val mapsRegionOverrideProxyPatch = patch(
 @Suppress("unused")
 val mapsWindshieldHudQuickSheetSuitePatch = patch(
     name = "Windshield HUD Mirror Projection & Quick Cockpit Sheet",
-    description = "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press X0R Quick Cockpit Sheet.",
+    description = "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press Quick Cockpit Sheet.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)

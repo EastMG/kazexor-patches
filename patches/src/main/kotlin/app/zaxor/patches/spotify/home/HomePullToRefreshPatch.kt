@@ -37,7 +37,7 @@ private fun isFlagCall(op: Opcode) = op == Opcode.INVOKE_INTERFACE || op == Opco
 @Suppress("unused")
 val homePullToRefreshPatch = patch(
     name = "Native Home feed pull-to-refresh",
-    description = "Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in X0R Hub).",
+    description = "Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in Aurora Hub).",
     default = true,
 ) {
     category(CATEGORY_HOME)

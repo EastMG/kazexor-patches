@@ -90,6 +90,7 @@ private val ASK_EXT_ENABLE_FLAGS = listOf(
 private val ASK_PROMO_HIDE_FLAGS = listOf(
     "debug.photos.hide_ask_photos_promos",
     "debug.photos.hide_ask_photos_tab_takeover",
+    "debug.photos.disable_video_prompt_suggestions",
 )
 
 private val STORAGE_PROMO_DISABLE_FLAGS = listOf(
@@ -98,6 +99,7 @@ private val STORAGE_PROMO_DISABLE_FLAGS = listOf(
     "debug.photos.ab_promo_g1_check_disable",
     "debug.photos.hide_audio_eraser_oob_promo",
     "debug.photos.hide_kepler_ftue",
+    "debug.photos.disable_eligibility_precomputation_for_promos",
 )
 
 private val MEMORY_PROMO_DISABLE_FLAGS = listOf(

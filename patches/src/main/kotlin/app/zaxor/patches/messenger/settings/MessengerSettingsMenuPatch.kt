@@ -38,7 +38,7 @@ private val defaultLanguageOption = stringOption(
         "English" to "en",
     ),
     title = "Default settings language",
-    description = "Initial language for the Messenger X0R in-app settings hub (switchable live anytime).",
+    description = "Initial language for the Messenger Aurora in-app settings hub (switchable live anytime).",
     required = true,
 ) { it in setOf("auto", "vi", "tr", "en") }
 
@@ -57,7 +57,7 @@ private val messengerSettingsManifestPatch = resourcePatch {
                         "activity",
                         "android:name" to SETTINGS_ACTIVITY_NAME,
                         "android:exported" to "true",
-                        "android:label" to "Messenger X0R",
+                        "android:label" to "Messenger Aurora",
                         "android:excludeFromRecents" to "true",
                         "android:theme" to "@android:style/Theme.Material.NoActionBar",
                         children = listOf(
@@ -80,7 +80,7 @@ private val messengerSettingsManifestPatch = resourcePatch {
 
 @Suppress("unused")
 val messengerSettingsMenuPatch = bytecodePatch(
-    name = "Messenger X0R Aurora Settings Hub",
+    name = "Messenger Aurora Settings Hub",
     description = "Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.",
     default = true,
 ) {

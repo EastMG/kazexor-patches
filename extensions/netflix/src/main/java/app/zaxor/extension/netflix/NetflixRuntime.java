@@ -215,7 +215,8 @@ public final class NetflixRuntime {
     }
 
     public static boolean shouldDisablePip(boolean original) {
-        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)) {
+        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)
+                || (NetflixSettings.isActive(NetflixPatchFeature.UNLOCK_CODECS_HDR) && NetflixSettings.isUnlockPip())) {
             return false;
         }
         return original;
@@ -1579,7 +1580,7 @@ public final class NetflixRuntime {
             textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             TextView title = new TextView(ctx);
-            title.setText("Netflix X0R  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
+            title.setText("Netflix Aurora  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
             title.setTextColor(Color.WHITE);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1633,7 +1634,7 @@ public final class NetflixRuntime {
                 }
                 group.addView(card, lp);
             }
-            NetflixLogger.info("Attached Netflix X0R banner to App Settings");
+            NetflixLogger.info("Attached Netflix Aurora banner to App Settings");
         } catch (Throwable t) {
             NetflixLogger.error("attachSettingsBanner failed", t);
         }
@@ -1689,7 +1690,7 @@ public final class NetflixRuntime {
                         textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
                         TextView title = new TextView(activity);
-                        title.setText("Netflix X0R  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
+                        title.setText("Netflix Aurora  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
                         title.setTextColor(Color.WHITE);
                         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
                         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1728,7 +1729,7 @@ public final class NetflixRuntime {
                         lp.gravity = Gravity.BOTTOM;
                         lp.setMargins(Math.round(14 * d), 0, Math.round(14 * d), Math.round(32 * d));
                         root.addView(bar, lp);
-                        NetflixLogger.info("Attached Netflix X0R overlay bar to App Settings Activity");
+                        NetflixLogger.info("Attached Netflix Aurora overlay bar to App Settings Activity");
                     } catch (Throwable t) {
                         NetflixLogger.error("attachSettingsActivityOverlay inner failed", t);
                     }
@@ -1772,7 +1773,7 @@ public final class NetflixRuntime {
 
                         TextView pill = new TextView(activity);
                         pill.setTag("zaxor_my_netflix_pill");
-                        pill.setText("⚙ X0R");
+                        pill.setText("⚙ Hub");
                         pill.setTextColor(Color.WHITE);
                         pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
                         pill.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1797,7 +1798,7 @@ public final class NetflixRuntime {
                         lp.gravity = Gravity.BOTTOM | Gravity.END;
                         lp.setMargins(0, 0, Math.round(16 * d), Math.round(92 * d));
                         root.addView(pill, lp);
-                        NetflixLogger.info("Attached Netflix X0R pill to My Netflix");
+                        NetflixLogger.info("Attached Netflix Aurora pill to My Netflix");
                     } catch (Throwable t) {
                         NetflixLogger.error("attachMyNetflixPill inner failed", t);
                     }
@@ -3663,8 +3664,8 @@ public final class NetflixRuntime {
 
             Intent settingsIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("zaxor-netflix://settings"), context, NetflixSettingsActivity.class);
             list.add(new ShortcutInfo.Builder(context, "zaxor_netflix_settings")
-                    .setShortLabel("Netflix X0R")
-                    .setLongLabel(NetflixI18n.t("Cài đặt Netflix X0R", "Netflix X0R Settings"))
+                    .setShortLabel("Netflix Aurora")
+                    .setLongLabel(NetflixI18n.t("Cài đặt Netflix Aurora", "Netflix Aurora Settings"))
                     .setIcon(Icon.createWithResource(context, android.R.drawable.ic_menu_preferences))
                     .setIntent(settingsIntent)
                     .build());

@@ -742,7 +742,7 @@ public final class MessengerSettingsDialog {
         topBar.addView(logoIv, logoLp);
 
         LinearLayout brandCol = ui.column();
-        TextView brandTitle = ui.shimmerTitle("Messenger X0R", 22f);
+        TextView brandTitle = ui.shimmerTitle("Messenger Aurora", 22f);
         brandTitle.setMaxLines(1);
         brandTitle.setAutoSizeTextTypeUniformWithConfiguration(16, 22, 1, TypedValue.COMPLEX_UNIT_SP);
         ui.add(brandCol, brandTitle, 0);
@@ -1878,7 +1878,7 @@ public final class MessengerSettingsDialog {
                 || Locale.getDefault().getLanguage().startsWith("vi"));
         ui.add(appearCard, buildSystemActionRow(
                 activity, ui, MessengerVectorIcons.SPARKLES, ui.accent,
-                MessengerI18n.t("Aurora X0R Theme & Performance Studio", "Aurora X0R Theme & Performance Studio"),
+                MessengerI18n.t("Aurora Theme & Performance Studio", "Aurora Theme & Performance Studio"),
                 AuroraConfig.themePresetName(ui.auroraConfig.themePreset, isViSys) + " • "
                         + AuroraConfig.perfModeLabel(ui.auroraConfig.perfMode, isViSys),
                 false, () -> AuroraThemeStudioDialog.show(
@@ -1919,7 +1919,7 @@ public final class MessengerSettingsDialog {
         ui.insetRule(appearCard, 66);
         ui.add(appearCard, buildSystemSwitchRow(
                 ui, MessengerVectorIcons.SLIDERS, ui.light ? 0xFF059669 : 0xFF34D399,
-                MessengerI18n.t("Hiện nút nổi X0R trên màn hình chính", "Show floating X0R quick pill"),
+                MessengerI18n.t("Hiện nút nổi Aurora trên màn hình chính", "Show floating Aurora quick pill"),
                 MessengerI18n.t("Nút mở nhanh ở góc trên phải màn hình Đoạn chat.", "Compact shortcut pill on the top-right of Chats."),
                 MessengerSettings.isQuickPillEnabled(), true,
                 MessengerSettings::setQuickPillEnabled), 0);
@@ -2006,7 +2006,7 @@ public final class MessengerSettingsDialog {
                 MessengerI18n.t("Sao chép bản sao lưu JSON", "Copy settings JSON"),
                 MessengerI18n.t("Lưu toàn bộ công tắc và tùy chỉnh vào khay nhớ tạm.", "Copies all allowlisted settings to clipboard."),
                 false, () -> {
-                    if (copyText(activity, MessengerI18n.t("Sao lưu Messenger X0R", "Messenger X0R Backup"), MessengerSettings.exportJson(), true)) {
+                    if (copyText(activity, MessengerI18n.t("Sao lưu Messenger Aurora", "Messenger Aurora Backup"), MessengerSettings.exportJson(), true)) {
                         Toast.makeText(activity, MessengerI18n.t("Đã sao chép bản sao lưu JSON!", "Copied settings JSON!"), Toast.LENGTH_SHORT).show();
                     }
                 }), 0);
@@ -2046,7 +2046,7 @@ public final class MessengerSettingsDialog {
         ui.add(parent, ui.sectionLabel(MessengerI18n.t("Thông tin ứng dụng", "About")), 0);
         LinearLayout aboutCard = ui.card();
         aboutCard.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
-        addInfoRow(ui, aboutCard, MessengerI18n.t("Phiên bản Messenger X0R", "Messenger X0R version"), BuildConfig.BUNDLE_VERSION);
+        addInfoRow(ui, aboutCard, MessengerI18n.t("Phiên bản Messenger Aurora", "Messenger Aurora version"), BuildConfig.BUNDLE_VERSION);
         String hostVer = getHostVersionName(activity);
         if (hostVer != null && !hostVer.isEmpty()) {
             ui.fullRule(aboutCard, 8);
@@ -2201,8 +2201,8 @@ public final class MessengerSettingsDialog {
     private static void showResetConfirmDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onReload) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         TextView msg = ui.text(MessengerI18n.t(
-                "Toàn bộ tùy chỉnh Messenger X0R sẽ trở về mặc định ban đầu. Bạn có chắc muốn tiếp tục?",
-                "All Messenger X0R preferences will be restored to defaults. Continue?"), 14f, ui.muted, false);
+                "Toàn bộ tùy chỉnh Messenger Aurora sẽ trở về mặc định ban đầu. Bạn có chắc muốn tiếp tục?",
+                "All Messenger Aurora preferences will be restored to defaults. Continue?"), 14f, ui.muted, false);
 
         final Dialog[] dlgRef = new Dialog[1];
         MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
@@ -2308,7 +2308,7 @@ public final class MessengerSettingsDialog {
         Button copyBtn = ui.tonalButton(MessengerI18n.t("Sao chép", "Copy"));
         copyBtn.setOnClickListener(v -> {
             hapticTick(v);
-            copyText(activity, MessengerI18n.t("Nhật ký chẩn đoán Messenger X0R", "Messenger X0R Diagnostics"), finalLogs);
+            copyText(activity, MessengerI18n.t("Nhật ký chẩn đoán Messenger Aurora", "Messenger Aurora Diagnostics"), finalLogs);
             Toast.makeText(activity, MessengerI18n.t("Đã sao chép nhật ký chẩn đoán!", "Copied diagnostic logs!"), Toast.LENGTH_SHORT).show();
         });
         Button closeBtn = ui.primaryButton(MessengerI18n.t("Đóng", "Close"));
@@ -2319,7 +2319,7 @@ public final class MessengerSettingsDialog {
         actions.addView(closeBtn);
 
         dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Nhật ký chẩn đoán Messenger X0R", "Messenger X0R Diagnostics"), sv, actions);
+                MessengerI18n.t("Nhật ký chẩn đoán Messenger Aurora", "Messenger Aurora Diagnostics"), sv, actions);
         showTrackedChildDialog(dlgRef[0]);
     }
 
@@ -2330,7 +2330,7 @@ public final class MessengerSettingsDialog {
                 "Nhập chữ hiển thị thay cho biểu trưng Messenger (để trống = giữ nguyên gốc):",
                 "Enter custom header text replacing the Messenger wordmark (blank = keep stock):"), 13f, ui.muted, false), 0);
 
-        final EditText txtInput = ui.pillField(MessengerI18n.t("Ví dụ: Messenger X0R", "e.g., Messenger X0R"), 64, true);
+        final EditText txtInput = ui.pillField(MessengerI18n.t("Ví dụ: Messenger Aurora", "e.g., Messenger Aurora"), 64, true);
         txtInput.setText(MessengerSettings.getHomeHeaderText());
         ui.add(body, txtInput, 8);
 

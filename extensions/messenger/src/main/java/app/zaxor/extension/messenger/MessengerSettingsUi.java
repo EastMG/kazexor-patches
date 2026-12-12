@@ -110,20 +110,20 @@ final class MessengerSettingsUi {
         String hostVer = AuroraHubChrome.resolveHostVersion(context);
         String[] changelog = vi
                 ? new String[]{
-                        "Hệ giao diện tương lai Aurora X0R: 14 chủ đề, 0.25× AGSL Aurora, Vòng Bento & 5 chế độ hiệu năng",
+                        "Hệ giao diện tương lai Aurora: 14 chủ đề, 0.25× AGSL Aurora, Vòng Bento & 5 chế độ hiệu năng",
                         "Bộ lọc thông minh Đang tắt / ★ Yêu thích / ◷ Gần đây ngay trong tab Tính năng",
                         "Tối ưu màn hình 120Hz/144Hz, tương phản WCAG 2.1 AA tự động & kính mờ Glassmorphism",
-                        "Hệ sinh thái Messenger X0R toàn diện: Ẩn đã xem, Lưu tin thu hồi, Khóa sinh trắc học & Quicksnap"
+                        "Hệ sinh thái Messenger Aurora toàn diện: Ẩn đã xem, Lưu tin thu hồi, Khóa sinh trắc học & Quicksnap"
                 }
                 : new String[]{
-                        "Aurora X0R futuristic UI: 14 themes, 0.25× AGSL Aurora, Bento Ring Gauge & 5 Adaptive Perf Modes",
+                        "Aurora futuristic UI: 14 themes, 0.25× AGSL Aurora, Bento Ring Gauge & 5 Adaptive Perf Modes",
                         "Smart Filters: Inactive / ★ Favorites / ◷ Recent with 1-tap starring on every feature row",
                         "120Hz/144Hz refresh tuning, automatic WCAG 2.1 AA contrast guard & frosted Glassmorphism",
-                        "Full Messenger X0R suite: Stealth Privacy, Unsent Message Log, Biometric Lock & Quicksnap"
+                        "Full Messenger Aurora suite: Stealth Privacy, Unsent Message Log, Biometric Lock & Quicksnap"
                 };
         return new AuroraTokens.BrandSpec(
-                "Messenger X0R",
-                vi ? "Aurora X0R Studio • 100% không cần Root" : "Aurora X0R Studio • 100% Non-Root",
+                "Messenger Aurora",
+                vi ? "Aurora Studio • 100% không cần Root" : "Aurora Studio • 100% Non-Root",
                 BuildConfig.BUNDLE_VERSION,
                 hostVer,
                 0xFF2563EB,

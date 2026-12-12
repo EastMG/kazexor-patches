@@ -114,6 +114,39 @@ public final class PhotosHooks {
         }
     };
 
+    /** Dynamic BooleanSupplier for Face Retouch & Smart Auto/Multi-Asset/Saliency Crop flags. */
+    public static final BooleanSupplier LAB_FACE_RETOUCH_CROP_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_FACE_RETOUCH_CROP);
+            if (active) recordHit("lab_face_crop");
+            return active;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for Pro Zoom, Video Boost, Skip 1080p Transcode & Audio Waveforms. */
+    public static final BooleanSupplier LAB_VIDEO_PRO_BOOST_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_VIDEO_PRO_BOOST);
+            if (active) recordHit("lab_video_pro");
+            return active;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for Adaptive Timeline Zoom, Double-Tap Zoom & Face Grouping UI. */
+    public static final BooleanSupplier LAB_TIMELINE_FACE_UI_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                    && PhotosSettings.isLabEnabled(PhotosSettings.KEY_LAB_TIMELINE_FACE_UI);
+            if (active) recordHit("lab_timeline_face");
+            return active;
+        }
+    };
+
     /** Dynamic BooleanSupplier suppressing server-side storage/G1 promo fetches when HIDE_STORAGE_PROMOS is active. */
     public static final BooleanSupplier HIDE_PROMOS_SUPPLIER = new BooleanSupplier() {
         @Override
