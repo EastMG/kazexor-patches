@@ -64,6 +64,7 @@ import app.zaxor.extension.zalo.chat.StickerSendGuard;
 import app.zaxor.extension.zalo.chat.ZaloRecalledMessageKeeper;
 import app.zaxor.extension.zalo.chat.ZaloRecalledVaultStore;
 import app.zaxor.extension.zalo.chat.ZaloRecalledVaultStudio;
+import app.zaxor.extension.zalo.extras.ZaloRemoteConfig;
 import app.zaxor.extension.zalo.extras.ZaxorExtras;
 import app.zaxor.extension.zalo.messages.ChatTags;
 import app.zaxor.extension.zalo.messages.CleanChatList;
@@ -373,6 +374,8 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE3_HIDE_QUICK_MEDIA_BUTTONS = 1L << 12;
 
+    static final long FEATURE3_HIDDEN_ZALO_FEATURES = 1L << 13;
+
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
     private static final String PREF_MASK_3 = "_x0r_cached_mask_3";
@@ -631,6 +634,12 @@ public final class ZaxorSettingsPage {
         if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
             RestartPrompt.track(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
                 prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true));
+        }
+        if ((features3 & FEATURE3_HIDDEN_ZALO_FEATURES) != 0) {
+            RestartPrompt.track(ZaxorPrefs.HIDDEN_NETWORK_CAMERA,
+                prefs.getBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false));
+            RestartPrompt.track(ZaxorPrefs.HIDDEN_NEXTGEN_CODECS,
+                prefs.getBoolean(ZaxorPrefs.HIDDEN_NEXTGEN_CODECS, false));
         }
         Map<String, Object> restartSnapshot = carriedSnapshot != null ? carriedSnapshot : RestartPrompt.snapshot();
         Dialog page = ZaloUi.page(context, SettingsLabel.current(context), darkMode);
@@ -1648,7 +1657,10 @@ public final class ZaxorSettingsPage {
                 : "Suppresses trending sticker tips, zCloud/HD nags, remove-friend prompts, and missed-call popups";
             View tipsRow = ZaloUi.toggleRow(list, context, tipsLabel, "hide",
                 prefs.getBoolean(ZaxorPrefs.HIDE_CHAT_TOOLTIPS, false), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.HIDE_CHAT_TOOLTIPS, checked).apply());
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.HIDE_CHAT_TOOLTIPS, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
+                });
             ZaloUi.setRowNote(ZaloUi.rowTitle(tipsRow), tipsLabel, tipsNote, darkMode);
             SettingsSearch.tagKeywords(tipsRow, "tooltip tip popup promo nag meo goi y thong bao");
         }
@@ -2325,6 +2337,7 @@ public final class ZaxorSettingsPage {
             ZaloUi.toggleRow(list, context, messageAdsLabel, "chat_block", prefs.getBoolean(ZaxorPrefs.HIDE_MESSAGE_ADS, true),
                 darkMode, (button, checked) -> {
                 prefs.edit().putBoolean(ZaxorPrefs.HIDE_MESSAGE_ADS, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
                 MessagesTab.refreshList(Patch.HIDE_ADS_IN_MESSAGES);
             });
         }
@@ -2457,13 +2470,16 @@ public final class ZaxorSettingsPage {
         if ((features2 & FEATURE2_HIDE_ZCLOUD_PROMPTS) != 0) {
             String zcLabel = vietnamese ? "Ẩn banner gạ nâng cấp zCloud & chấm đỏ" : "Hide zCloud upgrade banners & red dots";
             String zcNote = vietnamese
-                ? "Chặn bảng nhắc bật/nâng cấp zCloud và chấm đỏ chuyển dữ liệu ở tab Cá nhân"
-                : "Suppresses zCloud migration reminder sheets and Personal-tab red dots";
+                ? "Chặn bảng nhắc bật/nâng cấp zCloud, banner IAP trong chi tiết sao lưu, cảnh báo mất dữ liệu & nạp zCloud ép buộc ở trang chủ"
+                : "Suppresses zCloud migration sheets, backup-detail IAP banners, data-loss setup nags, forced home fetches, and Personal-tab red dots";
             View zcRow = ZaloUi.toggleRow(list, context, zcLabel, "hide",
                 prefs.getBoolean(ZaxorPrefs.HIDE_ZCLOUD_PROMPTS, false), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.HIDE_ZCLOUD_PROMPTS, checked).apply());
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.HIDE_ZCLOUD_PROMPTS, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
+                });
             ZaloUi.setRowNote(ZaloUi.rowTitle(zcRow), zcLabel, zcNote, darkMode);
-            SettingsSearch.tagKeywords(zcRow, "zcloud cloud banner red dot upsell remind cham do");
+            SettingsSearch.tagKeywords(zcRow, "zcloud cloud banner red dot upsell remind cham do iap backup");
         }
         if ((features2 & FEATURE2_BLOCK_RATING_PROMPTS) != 0) {
             String rateLabel = vietnamese ? "Chặn popup đánh giá cuộc gọi & đánh giá app" : "Block call rating & app review prompts";
@@ -2504,41 +2520,44 @@ public final class ZaxorSettingsPage {
         if ((features2 & FEATURE2_BLOCK_BACKGROUND_TRACKERS) != 0) {
             String trackLabel = vietnamese ? "Chặn theo dõi vị trí ngầm, CPU/RAM & chia sẻ dữ liệu" : "Block background location & telemetry trackers";
             String trackNote = vietnamese
-                ? "Tắt lấy vị trí GPS ngầm khi mở app/thư viện ảnh, tắt đo CPU/RAM và chia sẻ dữ liệu xã hội (cần khởi động lại Zalo)"
-                : "Disables startup/gallery passive GPS, CPU/RAM trackers, and social data sharing (restart required)";
+                ? "Tắt lấy vị trí GPS ngầm, WebView/MainTab/Timeline tracking, QoS log, đồng bộ nhật ký danh bạ và tự đánh thức ZaloSDK (cần khởi động lại Zalo)"
+                : "Disables passive GPS, CPU/RAM, WebView/MainTab/Timeline/contact trackers, remote-config logs, and ZaloSDK preload wakeups (restart required)";
             View trackRow = ZaloUi.toggleRow(list, context, trackLabel, "shield",
                 prefs.getBoolean(ZaxorPrefs.BLOCK_BACKGROUND_TRACKERS, false), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.BLOCK_BACKGROUND_TRACKERS, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
                     RestartPrompt.changed(ZaxorPrefs.BLOCK_BACKGROUND_TRACKERS, checked);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(trackRow), trackLabel, trackNote, darkMode);
-            SettingsSearch.tagKeywords(trackRow, "tracker telemetry privacy location gps cpu ram memory data sharing theo doi vi tri rieng tu");
+            SettingsSearch.tagKeywords(trackRow, "tracker telemetry privacy location gps cpu ram memory webview wakeup sdk qos theo doi vi tri rieng tu");
         }
         if ((features2 & FEATURE2_BLOCK_ZALO_TRACKING_ENDPOINTS) != 0) {
             String netTrackLabel = vietnamese ? "Chặn máy chủ theo dõi, QoS & nhật ký ngầm Zalo" : "Block Zalo tracking & QoS endpoints";
             String netTrackNote = vietnamese
-                ? "Ngắt các cổng thu thập QoS, ADS_PLATFORM, tải nhật ký theo dõi Zalo và Google CCT telemetry mà không ảnh hưởng nhắn tin/gọi điện (cần khởi động lại Zalo)"
-                : "Blocks Zalo QoS, ad-platform, tracking log upload, and CCT transport telemetry endpoints without affecting chats or calls (restart required)";
+                ? "Ngắt các cổng thu thập QoS, ADS_PLATFORM, tải nhật ký theo dõi Zalo, WebView tracing và Google CCT telemetry mà không ảnh hưởng nhắn tin/gọi điện (cần khởi động lại Zalo)"
+                : "Blocks Zalo QoS, ad-platform, tracking log upload, WebView tracing, and CCT transport telemetry endpoints without affecting chats or calls (restart required)";
             View netTrackRow = ZaloUi.toggleRow(list, context, netTrackLabel, "shield",
                 prefs.getBoolean(ZaxorPrefs.BLOCK_ZALO_TRACKING_ENDPOINTS, false), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.BLOCK_ZALO_TRACKING_ENDPOINTS, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
                     RestartPrompt.changed(ZaxorPrefs.BLOCK_ZALO_TRACKING_ENDPOINTS, checked);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(netTrackRow), netTrackLabel, netTrackNote, darkMode);
-            SettingsSearch.tagKeywords(netTrackRow, "tracking qos telemetry firebase cct ads endpoint firewall chan may chu theo doi");
+            SettingsSearch.tagKeywords(netTrackRow, "tracking qos telemetry firebase cct ads endpoint firewall webview wakeup chan may chu theo doi");
         }
         if ((features & FEATURE_ZSTYLE_BUSINESS) != 0) {
             LinearLayout meCleanGroup = ZaloUi.linkedRows(list, context, darkMode);
             String zStyleLabel = vietnamese ? "Ẩn mục zStyle và quảng bá zBusiness" : "Hide zStyle & zBusiness promotions";
             String zStyleNote = vietnamese
-                ? "Ẩn hội thoại zStyle trong Tin nhắn và biểu ngữ zBusiness/zStyle ở mục Cá nhân"
-                : "Hide zStyle conversation and zBusiness/zStyle promos in Personal tab";
+                ? "Ẩn hội thoại zStyle trong Tin nhắn, biểu ngữ zBusiness/zStyle ở mục Cá nhân và quảng bá zStyle khi xem trang cá nhân"
+                : "Hide zStyle conversation, zBusiness/zStyle promos in Personal tab, and profile-visit zStyle promos";
             View zStyleRow = ZaloUi.toggleRow(meCleanGroup, context, zStyleLabel, "hide",
                 prefs.getBoolean(ZaxorPrefs.HIDE_ZSTYLE_BUSINESS, true), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.HIDE_ZSTYLE_BUSINESS, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
                     MessagesTab.refreshList(Patch.HIDE_ZSTYLE_AND_ZBUSINESS);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(zStyleRow), zStyleLabel, zStyleNote, darkMode);
@@ -2553,7 +2572,10 @@ public final class ZaxorSettingsPage {
             String zCloudLabel = vietnamese ? "Ẩn mục zCloud ở mục Cá nhân" : "Hide zCloud in Me tab";
             ZaloUi.toggleRow(meCleanGroup, context, zCloudLabel, "hide",
                 prefs.getBoolean(ZaxorPrefs.HIDE_ME_ZCLOUD, false), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.HIDE_ME_ZCLOUD, checked).apply());
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.HIDE_ME_ZCLOUD, checked).apply();
+                    ZaloRemoteConfig.invalidateCache();
+                });
 
             String bizToolsLabel = vietnamese ? "Ẩn Công cụ kinh doanh ở mục Cá nhân" : "Hide Business Tools in Me tab";
             ZaloUi.toggleRow(meCleanGroup, context, bizToolsLabel, "business_suite",
@@ -2826,6 +2848,9 @@ public final class ZaxorSettingsPage {
                 refreshMapsNote.run();
                 SettingsSearch.tagKeywords(mapsRowRef[0], "google maps microg api key location mapbox 16kb crash vi tri ban do gui vi tri");
             }
+        }
+        if ((features3 & FEATURE3_HIDDEN_ZALO_FEATURES) != 0) {
+            addHiddenZaloFeaturesRows(list, context, prefs, darkMode, vietnamese);
         }
         // Experimental S3 ZVault removed; replaced by offline Local AES-256 (.kxv) Vault Studio in Command Studios Deck.
         // Always present with the page, not gated by a feature bit.
@@ -4892,5 +4917,125 @@ public final class ZaxorSettingsPage {
                 app.zaxor.extension.zalo.messages.SmartAutoReply.setReplyText(context, text);
                 if (onSaved != null) onSaved.run();
             });
+    }
+
+    private static void addHiddenZaloFeaturesRows(LinearLayout list, Context context, SharedPreferences prefs,
+            boolean darkMode, boolean vietnamese) {
+        ZaloUi.addGroup(list, context,
+            vietnamese ? "Phòng thí nghiệm tính năng ẩn Zalo" : "Hidden Zalo Client Features Lab", darkMode);
+
+        // 1. Chat UX: 10s Undo Delete, Floating Date, Realtime Inbox Preview & Reaction Detail/Undo
+        String chatUxLabel = vietnamese
+            ? "Hoàn tác xóa tin (10s), Ngày nổi & Xem trước tức thì"
+            : "10s Undo Delete, Floating Date & Realtime Inbox Preview";
+        String chatUxNote = vietnamese
+            ? "Mở rộng thời gian hoàn tác xóa tin nhắn lên 10 giây, hiện thanh ngày nổi khi cuộn chat, xem trước hộp thư tức thì và xem/gỡ chi tiết cảm xúc"
+            : "Extends undo-delete snackbar to 10s, enables floating chat date header, realtime inbox preview, and detailed reaction undo/removal";
+        View chatUxRow = ZaloUi.toggleRow(list, context, chatUxLabel, "chat",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_UX, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_CHAT_UX, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(chatUxRow), chatUxLabel, chatUxNote, darkMode);
+        SettingsSearch.tagKeywords(chatUxRow, "undo delete floating date realtime inbox preview reaction detail hidden flag hoan tac xoa ngay noi");
+
+        // 2. Media Reader: In-Chat Audio Player, MiniApp PDF, Native View Origin, EXIF Clear & Auto-HD
+        String mediaLabel = vietnamese
+            ? "Trình phát Audio chat, Xem PDF MiniApp & Ảnh Gốc Native"
+            : "In-Chat Audio Player, MiniApp PDF & Native View Origin";
+        String mediaNote = vietnamese
+            ? "Bật trình phát file âm thanh trực tiếp trong chat, xem PDF trong MiniApp, nút xem ảnh gốc, xóa EXIF/tải ảnh gốc native, tự tải HD và bật/tắt chú thích khi chia sẻ"
+            : "Enables built-in chat audio file player, MiniApp PDF preview, native View Original, picker original/EXIF clear, auto-download HD, and share caption toggle";
+        View mediaRow = ZaloUi.toggleRow(list, context, mediaLabel, "my_documents",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_MEDIA_READER, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_MEDIA_READER, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(mediaRow), mediaLabel, mediaNote, darkMode);
+        SettingsSearch.tagKeywords(mediaRow, "audio player pdf miniapp view origin original photo exif auto download hd caption share am thanh");
+
+        // 3. Network & Camera: HTTP/3 (QUIC), Modern CameraX, Hardware ESC Back & Sync OS Font Size
+        String netCamLabel = vietnamese
+            ? "Tăng tốc mạng HTTP/3 (QUIC), CameraX & phím ESC"
+            : "HTTP/3 (QUIC) Network, Modern CameraX & Hardware ESC";
+        String netCamNote = vietnamese
+            ? "Kích hoạt giao thức mạng HTTP/3 QUIC thế hệ mới, chuyển camera Zalo sang CameraX hiện đại (tự dự phòng an toàn), dùng phím ESC để quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
+            : "Enables HTTP/3 QUIC transport, switches Zalo camera to modern CameraX (auto-fallback safe), maps hardware ESC to Back, and syncs OS font size (restart required)";
+        View netCamRow = ZaloUi.toggleRow(list, context, netCamLabel, "setting",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+                RestartPrompt.changed(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, checked);
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(netCamRow), netCamLabel, netCamNote, darkMode);
+        SettingsSearch.tagKeywords(netCamRow, "http3 quic network camerax camera legacy esc back keyboard os font size tang toc mang");
+
+        // 4. Social & Visual: MediaPipe Face FX, Story Beauty, Multi-Photo Feed, Emoji Status, Reactions v3 & Unified Browser
+        String socialLabel = vietnamese
+            ? "Hiệu ứng MediaPipe, Làm đẹp Story & Bảng tin nâng cao"
+            : "MediaPipe Face FX, Story Beauty & Enhanced Feed UI v3";
+        String socialNote = vietnamese
+            ? "Mở hiệu ứng khuôn mặt MediaPipe, làm đẹp Story, bố cục ghép nhiều ảnh trên Bảng tin, trạng thái Emoji, giao diện cảm xúc v3 và trình duyệt nội bộ hợp nhất"
+            : "Unlocks MediaPipe face effects, Story beauty mode, multi-photo feed collage layout, emoji status, feed reactions UI v3, and unified in-app browser";
+        View socialRow = ZaloUi.toggleRow(list, context, socialLabel, "search",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(socialRow), socialLabel, socialNote, darkMode);
+        SettingsSearch.tagKeywords(socialRow, "mediapipe face effect story beauty multi photo feed emoji status reactions v3 unified browser hieu ung lam dep");
+
+        // 5. Account & Group Tools: Friend Cleanup, E2EE Incognito, Clone Group, Account Data Export & PC-to-Mobile Backup
+        String toolsLabel = vietnamese
+            ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm & Xuất dữ liệu"
+            : "Friend Cleanup, E2EE Incognito, Clone Group & Data Export";
+        String toolsNote = vietnamese
+            ? "Mở công cụ lọc & chọn nhanh danh sách bạn bè ít tương tác, chế độ E2EE Ẩn danh, nhân bản nhóm chat, mục Xuất dữ liệu tài khoản và sao lưu PC sang điện thoại"
+            : "Unlocks Friend Relation Cleanup (with select-all), E2EE Incognito mode, Clone Group option, Account Data Export entry, and PC-to-Mobile backup restore";
+        View toolsRow = ZaloUi.toggleRow(list, context, toolsLabel, "group",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(toolsRow), toolsLabel, toolsNote, darkMode);
+        SettingsSearch.tagKeywords(toolsRow, "friend relation cleanup e2ee incognito clone group export data pc2mobile backup don ban be nhan ban nhom");
+
+        // 6. Native Speech, AI Vision, Translate & CallStyle
+        String speechLabel = vietnamese
+            ? "Đọc chữ TTS / Thoại STT (E2EE), Dịch Native & CallStyle"
+            : "Native TTS/STT (incl. E2EE), AI OCR, Translate & CallStyle";
+        String speechNote = vietnamese
+            ? "Mở khóa chuyển văn bản↔giọng nói gốc của Zalo (hỗ trợ cả chat E2EE), quét chữ nhanh AI Vision OCR, dịch tin nhắn/bảng tin gốc và thông báo cuộc gọi CallStyle Android 12+"
+            : "Unlocks Zalo's native Text-to-Speech & Voice-to-Text (including E2EE), AI Vision quick OCR trigger, native chat/feed translation, and Android 12+ Notification.CallStyle";
+        View speechRow = ZaloUi.toggleRow(list, context, speechLabel, "edit",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(speechRow), speechLabel, speechNote, darkMode);
+        SettingsSearch.tagKeywords(speechRow, "tts stt text to speech voice e2ee ai vision ocr auto translate feed callstyle voip notification doc chu dich");
+
+        // 7. Next-Gen Image Codecs: JPEG XL (JXL) & HEIC
+        String codecsLabel = vietnamese
+            ? "Gửi ảnh JPEG XL (JXL) thế hệ mới & hỗ trợ HEIC"
+            : "Next-Gen JPEG XL (JXL) Upload & HEIC Format Support";
+        String codecsNote = vietnamese
+            ? "Mở khóa tải ảnh định dạng JPEG XL nén siêu nét (chat thường, E2EE, Bảng tin, Story) và hỗ trợ đọc/gửi định dạng HEIC (cần khởi động lại)"
+            : "Unlocks next-generation JPEG XL photo uploads (chat, E2EE, feed, story) and native HEIC image format support (restart required)";
+        View codecsRow = ZaloUi.toggleRow(list, context, codecsLabel, "auto_clockwise",
+            prefs.getBoolean(ZaxorPrefs.HIDDEN_NEXTGEN_CODECS, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_NEXTGEN_CODECS, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+                RestartPrompt.changed(ZaxorPrefs.HIDDEN_NEXTGEN_CODECS, checked);
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(codecsRow), codecsLabel, codecsNote, darkMode);
+        SettingsSearch.tagKeywords(codecsRow, "jxl jpeg xl heic heif codec photo upload e2ee feed story nen anh");
     }
 }

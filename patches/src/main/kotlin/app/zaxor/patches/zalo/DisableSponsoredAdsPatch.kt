@@ -60,11 +60,12 @@ private object ProfilePromoteAvatarFrameFingerprint : Fingerprint(
 internal val disableSponsoredAdsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
+    dependsOn(nativeSignaturePatch, zaloRemoteConfigPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.DISABLE_SPONSORED_AND_OFFLINE_ADS)
+        registerRemoteConfigCapability(RemoteConfigCap.ADS)
         val patched = mutableListOf<MutableMethod>()
 
         // 1. Story sponsored ads config reads (StoryDetailsView + story loader): zero out the config result.

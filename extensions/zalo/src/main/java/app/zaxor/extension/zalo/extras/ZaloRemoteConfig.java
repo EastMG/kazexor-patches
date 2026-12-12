@@ -1,0 +1,520 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+package app.zaxor.extension.zalo.extras;
+
+import android.content.Context;
+import android.os.SystemClock;
+
+import org.json.JSONObject;
+
+import app.zaxor.extension.zalo.buglog.Hits;
+import app.zaxor.extension.zalo.buglog.Patch;
+import app.zaxor.extension.zalo.settings.ZaxorPrefs;
+import app.zaxor.extension.zalo.shared.ZaloEnv;
+
+/**
+ * Central, zero-allocation-fast-path Remote Config &amp; Legacy Prefs policy engine for Zalo X0R.
+ *
+ * <p>Intercepts Zalo's central Remote Config facade/store/LevelDB readers and legacy XML/DB flag
+ * readers to power:
+ * <ul>
+ *   <li><b>Package 1 — Hidden Zalo Client Features Lab (40 verified flags across 7 live toggles):</b>
+ *       Undo Delete (10s), Floating Date View, Realtime Inbox Preview, Reaction Detail/Undo,
+ *       In-Chat Audio Player, MiniApp PDF Preview, Native View Origin &amp; EXIF Clear,
+ *       HTTP/3 (QUIC), Modern CameraX Engine, Hardware ESC Back, Sync OS Font Size,
+ *       MediaPipe Face FX, Story Beauty, Multi-Photo Feed Collage, Emoji Status, Feed Reactions v3,
+ *       Unified In-App Browser, Friend Relation Cleanup, E2EE Incognito, Account Data Export,
+ *       PC-to-Mobile Backup, Clone Group, Native TTS/STT (incl. E2EE), AI Vision Quick OCR,
+ *       Auto/Chat/Feed Translate, Android 12+ CallStyle Notifications, JPEG XL (JXL) &amp; HEIC,
+ *       and Auto-Download HD.</li>
+ *   <li><b>Package 2 — Remaining Ads, Upsells, Banners &amp; Telemetry/Wakeups (23 verified flags):</b>
+ *       Silences rolled-media subscription promos, reaction mini-app promos, promotion stories,
+ *       mutual-feed mini surveys, fixed battery-restriction nag banners, zStyle profile visit
+ *       promos, zCloud backup-detail IAP/data-loss banners &amp; forced home fetches, message-detail
+ *       &amp; MainTab &amp; Timeline &amp; WebView &amp; Unified-Browser &amp; Contact-Sync trackers,
+ *       remote-config logging, multi-file QoS logs, passive device-tracking interval timers, and
+ *       ZaloSDK preload wakeups.</li>
+ * </ul>
+ *
+ * <p>Fast-path invariant: unrelated keys (&gt;99% of lookups) bounce directly out of the {@code switch}
+ * without touching {@link Context} or {@link android.content.SharedPreferences}. Every active rule
+ * respects Global Master Pause ({@link ZaxorPrefs#isMasterPaused(Context)}) and the patch-time
+ * baked capability mask ({@link #bakedCapabilities()}).
+ */
+public final class ZaloRemoteConfig {
+    private ZaloRemoteConfig() { }
+
+    // Capability bits baked by ZaloRemoteConfigPatch.finalize() based on which Morphe patches were applied.
+    public static final int CAP_ADS = 1 << 0;
+    public static final int CAP_ZSTYLE = 1 << 1;
+    public static final int CAP_ZCLOUD = 1 << 2;
+    public static final int CAP_TOOLTIPS = 1 << 3;
+    public static final int CAP_TRACKERS = 1 << 4;
+    public static final int CAP_HIDDEN_LAB = 1 << 5;
+
+    // Runtime snapshot bitmask flags (cached in a single volatile int with 2s TTL + explicit invalidation).
+    public static final int FLAG_ADS_SUPPRESSED = 1 << 0;
+    public static final int FLAG_ZSTYLE_SUPPRESSED = 1 << 1;
+    public static final int FLAG_ZCLOUD_SUPPRESSED = 1 << 2;
+    public static final int FLAG_TOOLTIPS_SUPPRESSED = 1 << 3;
+    public static final int FLAG_TRACKERS_SUPPRESSED = 1 << 4;
+    public static final int FLAG_HIDDEN_CHAT_UX = 1 << 5;
+    public static final int FLAG_HIDDEN_MEDIA_READER = 1 << 6;
+    public static final int FLAG_HIDDEN_NETWORK_CAMERA = 1 << 7;
+    public static final int FLAG_HIDDEN_SOCIAL_BEAUTY = 1 << 8;
+    public static final int FLAG_HIDDEN_TOOLS_CLEANUP = 1 << 9;
+    public static final int FLAG_HIDDEN_SPEECH_TRANSLATE_CALL = 1 << 10;
+    public static final int FLAG_HIDDEN_NEXTGEN_CODECS = 1 << 11;
+
+    /** 365 days in milliseconds — safely neutralizes passive device-tracking interval without tight-loop risk. */
+    public static final long SAFE_DISABLED_TRACKING_INTERVAL_MS = 31_536_000_000L;
+
+    /** Expanded undo-delete snackbar window in milliseconds (clamped inside Zalo's 3000..15000 ms range). */
+    public static final int UNDO_DELETE_TIMEOUT_MS = 10_000;
+
+    private static final long CACHE_TTL_MS = 2_000L;
+    private static volatile int cachedFlags = -1;
+    private static volatile long cachedAtUptimeMs = 0L;
+
+    /**
+     * Baked by {@code ZaloRemoteConfigPatch.finalize()} with the bitwise OR of applied {@code CAP_*} bits.
+     * In unit tests (unpatched bytecode), returns {@code 0}.
+     */
+    public static int bakedCapabilities() {
+        return 0;
+    }
+
+    /** Clears the in-memory preference snapshot so toggle edits take effect immediately. */
+    public static void invalidateCache() {
+        cachedFlags = -1;
+        cachedAtUptimeMs = 0L;
+    }
+
+    /** Normalizes dotted keys ({@code platform.qos_log.*}) to {@code @}-delimited form with zero allocation on {@code @} keys. */
+    public static String normalizeKey(String key) {
+        if (key == null || key.isEmpty()) return "";
+        return key.indexOf('.') >= 0 ? key.replace('.', '@') : key;
+    }
+
+    private static int loadLiveFlags() {
+        int caps = bakedCapabilities();
+        if (caps == 0) return 0;
+
+        long now = SystemClock.uptimeMillis();
+        int snap = cachedFlags;
+        if (snap >= 0 && (now - cachedAtUptimeMs) < CACHE_TTL_MS) {
+            return snap;
+        }
+
+        Context ctx = ZaloEnv.appContext(Patch.HIDDEN_ZALO_FEATURES);
+        if (ctx == null) {
+            return 0;
+        }
+        if (ZaxorPrefs.isMasterPaused(ctx)) {
+            cachedFlags = 0;
+            cachedAtUptimeMs = now;
+            return 0;
+        }
+
+        int mask = 0;
+        if ((caps & CAP_ADS) != 0 && ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDE_MESSAGE_ADS, true)) {
+            mask |= FLAG_ADS_SUPPRESSED;
+        }
+        if ((caps & CAP_ZSTYLE) != 0 && ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDE_ZSTYLE_BUSINESS, true)) {
+            mask |= FLAG_ZSTYLE_SUPPRESSED;
+        }
+        if ((caps & CAP_ZCLOUD) != 0
+                && (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDE_ZCLOUD_PROMPTS, false)
+                    || ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDE_ME_ZCLOUD, false))) {
+            mask |= FLAG_ZCLOUD_SUPPRESSED;
+        }
+        if ((caps & CAP_TOOLTIPS) != 0 && ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDE_CHAT_TOOLTIPS, false)) {
+            mask |= FLAG_TOOLTIPS_SUPPRESSED;
+        }
+        if ((caps & CAP_TRACKERS) != 0
+                && (ZaxorPrefs.bool(ctx, ZaxorPrefs.BLOCK_BACKGROUND_TRACKERS, false)
+                    || ZaxorPrefs.bool(ctx, ZaxorPrefs.BLOCK_ZALO_TRACKING_ENDPOINTS, false))) {
+            mask |= FLAG_TRACKERS_SUPPRESSED;
+        }
+        if ((caps & CAP_HIDDEN_LAB) != 0) {
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_CHAT_UX, false)) mask |= FLAG_HIDDEN_CHAT_UX;
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_MEDIA_READER, false)) mask |= FLAG_HIDDEN_MEDIA_READER;
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false)) mask |= FLAG_HIDDEN_NETWORK_CAMERA;
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY, false)) mask |= FLAG_HIDDEN_SOCIAL_BEAUTY;
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, false)) mask |= FLAG_HIDDEN_TOOLS_CLEANUP;
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, false)) {
+                mask |= FLAG_HIDDEN_SPEECH_TRANSLATE_CALL;
+            }
+            if (ZaxorPrefs.bool(ctx, ZaxorPrefs.HIDDEN_NEXTGEN_CODECS, false)) mask |= FLAG_HIDDEN_NEXTGEN_CODECS;
+        }
+
+        cachedFlags = mask;
+        cachedAtUptimeMs = now;
+        return mask;
+    }
+
+    private static void markHiddenHit() {
+        try {
+            Hits.hiddenZaloFeatures();
+        } catch (Throwable ignored) { }
+    }
+
+    // -------------------------------------------------------------------------
+    // Live DEX Bridge Entry Points (called from ZaloRemoteConfigPatch wrappers)
+    // -------------------------------------------------------------------------
+
+    public static int filterInt(String key, int original) {
+        if (key == null || key.isEmpty()) return original;
+        String k = normalizeKey(key);
+        if (!isManagedIntKey(k)) return original;
+        int flags = loadLiveFlags();
+        if (flags == 0) return original;
+        int out = evaluateInt(k, original, flags);
+        if (out != original && (flags & ALL_HIDDEN_MASK) != 0 && isHiddenIntKey(k)) {
+            markHiddenHit();
+        }
+        return out;
+    }
+
+    /**
+     * Direct LevelDB reader filter (for keys like {@code platform@remote_config_log@enable} read
+     * directly from {@code mql.g} without passing through {@code lrl.p}). Narrowly scoped so
+     * {@code lrl}'s in-memory cache is never polluted with overridden values.
+     */
+    public static int filterMqlInt(String key, int original) {
+        if (key == null || key.isEmpty()) return original;
+        String k = normalizeKey(key);
+        if (!"platform@remote_config_log@enable".equals(k)) return original;
+        int flags = loadLiveFlags();
+        return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? 0 : original;
+    }
+
+    public static boolean filterBool(String key, boolean original) {
+        if (key == null || key.isEmpty()) return original;
+        String k = normalizeKey(key);
+        if (!"platform@camera@enable_camera_x".equals(k)
+                && !"platform@camera@use_legacy_approach".equals(k)) {
+            return original;
+        }
+        int flags = loadLiveFlags();
+        if ((flags & FLAG_HIDDEN_NETWORK_CAMERA) == 0) return original;
+        markHiddenHit();
+        return evaluateBool(k, original, flags);
+    }
+
+    public static long filterLong(String key, long original) {
+        if (key == null || key.isEmpty()) return original;
+        String k = normalizeKey(key);
+        if (!"friend@relation_cleanup@enable".equals(k)
+                && !"friend@relation_cleanup@select_all_candidates".equals(k)
+                && !"platform@location@submit_device_tracking_info_interval".equals(k)) {
+            return original;
+        }
+        int flags = loadLiveFlags();
+        if (flags == 0) return original;
+        long out = evaluateLong(k, original, flags);
+        if (out != original && k.startsWith("friend@relation_cleanup@")) {
+            markHiddenHit();
+        }
+        return out;
+    }
+
+    public static JSONObject filterJson(String key, JSONObject original) {
+        if (key == null || key.isEmpty()) return original;
+        String k = normalizeKey(key);
+        if (!"social@story@promotion_story".equals(k)
+                && !"social@mini_survey_mutual_feed".equals(k)) {
+            return original;
+        }
+        int flags = loadLiveFlags();
+        return evaluateJson(k, original, flags);
+    }
+
+    public static boolean filterLegacyBool(String key, boolean original) {
+        if (key == null || key.isEmpty()) return original;
+        if (!"ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
+                && !"ENABLE_FEED_TRANSLATE".equals(key)
+                && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)) {
+            return original;
+        }
+        int flags = loadLiveFlags();
+        if (flags == 0) return original;
+        boolean out = evaluateLegacyBool(key, original, flags);
+        if (out != original) {
+            markHiddenHit();
+        }
+        return out;
+    }
+
+    public static int filterLegacyInt(String key, int original) {
+        if (!"CONFIG_AUTO_DOWNLOAD_HD".equals(key)) return original;
+        int flags = loadLiveFlags();
+        if ((flags & FLAG_HIDDEN_MEDIA_READER) == 0) return original;
+        markHiddenHit();
+        return evaluateLegacyInt(key, original, flags);
+    }
+
+    // -------------------------------------------------------------------------
+    // Pure Deterministic Evaluators (100% unit-testable with zero Android deps)
+    // -------------------------------------------------------------------------
+
+    private static final int ALL_HIDDEN_MASK =
+        FLAG_HIDDEN_CHAT_UX
+            | FLAG_HIDDEN_MEDIA_READER
+            | FLAG_HIDDEN_NETWORK_CAMERA
+            | FLAG_HIDDEN_SOCIAL_BEAUTY
+            | FLAG_HIDDEN_TOOLS_CLEANUP
+            | FLAG_HIDDEN_SPEECH_TRANSLATE_CALL
+            | FLAG_HIDDEN_NEXTGEN_CODECS;
+
+    private static boolean isManagedIntKey(String k) {
+        if (k.endsWith("promote@subscription@rolled_media_view")) return true;
+        switch (k) {
+            // Package 2 — Ads, promos, banners, zStyle, zCloud, telemetry & wakeups
+            case "reaction_ui@enable_promotion":
+            case "tab_msg_fixed_banner@notification_restrict@enable_type":
+            case "social@profile@visit_profile_zstyle@enable":
+            case "zalo_cloud@z_cloud@ui_indicator@iap@backup_detail":
+            case "zalo_cloud@z_cloud@ui_indicator@data_loss_warning@setup_banner":
+            case "zalo_cloud@z_cloud@force_cloud_info_on_home":
+            case "features@parse_message_detail@enable_tracking":
+            case "features@reaction_config@enable_qos_log":
+            case "maintab@tracking":
+            case "platform@remote_config_log@enable":
+            case "platform@webview@track_feature":
+            case "platform@webview@cookie@enable_tracing":
+            case "platform_governance@unified_browser_tracking@enable":
+            case "social@timeline@enable_performance_tracking":
+            case "contacttab@submit_log_sync_contact_enable":
+            case "zalosdk@preload@wakeup@wakeup_on_enter_background":
+            case "zalosdk@preload@wakeup@wakeup_on_show_activity":
+            case "zalosdk@preload@wakeup@wakeup_on_startup":
+            case "platform@qos_log@enable_native_multi_files":
+                return true;
+            default:
+                return isHiddenIntKey(k);
+        }
+    }
+
+    private static boolean isHiddenIntKey(String k) {
+        switch (k) {
+            // Toggle 1: Chat UX & Reactions
+            case "undo_delete_message@enable":
+            case "undo_delete_message@timeout":
+            case "chat@enable_floating_date_view":
+            case "chat@message@preview_inbox@create_realtime@enable":
+            case "reaction_ui@enable_undo_reaction_message_type":
+            case "reaction_ui@show_reaction_on_detail":
+            case "reaction_ui@show_remove_in_detail":
+            // Toggle 2: Media, Audio Player, PDF & View Origin
+            case "chat_file@audio_file_player":
+            case "android@miniapp@pdf_preview@enable":
+            case "media_viewer@enable_view_origin":
+            case "media_picker@pick_quality@allow_send_original_photo":
+            case "media_picker@pick_quality@free_user_can_reupload_original":
+            case "media_picker@pick_quality@clear_exif":
+            case "share_view@show_caption_toggle":
+            // Toggle 3: Network HTTP/3, ESC & OS Font Sync
+            case "network@enable_http3":
+            case "platform@enable_esc_as_back":
+            case "features@setting@sync_os_font_size@enable":
+            // Toggle 4: MediaPipe Face FX, Story Beauty & Enhanced Feed/Browser
+            case "mediapipe@faceeffect@enable":
+            case "social@story@enable_beauty_mode":
+            case "social@feed_multi_photo@enable_layout_multi_photo":
+            case "social@emoji_status@enable":
+            case "social@feed_reactions@enable_ui_v3":
+            case "inapp_browser_config@unified_ui@enable":
+            // Toggle 5: E2EE Incognito, Account Export & PC-to-Mobile Backup
+            case "features@e2ee@incognito":
+            case "features@setting@account@export_data@enable":
+            case "backup_pc2mobile@enable":
+            // Toggle 6: Native TTS/STT (incl. E2EE), AI Vision OCR, Translate & CallStyle
+            case "text_to_speech@enable":
+            case "text_to_speech@enable_e2ee":
+            case "voice_to_text@enable":
+            case "voice_to_text@enable_e2ee":
+            case "ai_vision@enable_quick_trigger_ocr":
+            case "auto_translate@enable":
+            case "chat_translate@enable":
+            case "chat_translate@show_beta":
+            case "voip@enable_notif_call_style":
+            case "voip@fullscreen_notification@enable":
+            // Toggle 7: Next-Gen JPEG XL (JXL)
+            case "jxl_chat@enable_upload":
+            case "jxl_chat@upload_e2ee":
+            case "jxl_social@feed@uploadjxl":
+            case "jxl_social@story@uploadjxl":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static int evaluateInt(String rawKey, int original, int flags) {
+        if (rawKey == null || rawKey.isEmpty() || flags == 0) return original;
+        String k = normalizeKey(rawKey);
+        if (k.endsWith("promote@subscription@rolled_media_view")) {
+            return (flags & FLAG_ADS_SUPPRESSED) != 0 ? 0 : original;
+        }
+        switch (k) {
+            // --- Package 2: Remaining Ads, Upsells, Nag Banners ---
+            case "reaction_ui@enable_promotion":
+                return (flags & FLAG_ADS_SUPPRESSED) != 0 ? 0 : original;
+            case "tab_msg_fixed_banner@notification_restrict@enable_type":
+                return (flags & (FLAG_ADS_SUPPRESSED | FLAG_TOOLTIPS_SUPPRESSED)) != 0 ? 0 : original;
+            case "social@profile@visit_profile_zstyle@enable":
+                return (flags & FLAG_ZSTYLE_SUPPRESSED) != 0 ? 0 : original;
+            case "zalo_cloud@z_cloud@ui_indicator@iap@backup_detail":
+            case "zalo_cloud@z_cloud@ui_indicator@data_loss_warning@setup_banner":
+            case "zalo_cloud@z_cloud@force_cloud_info_on_home":
+                return (flags & FLAG_ZCLOUD_SUPPRESSED) != 0 ? 0 : original;
+
+            // --- Package 2: Remaining Telemetry, WebView Tracing, QoS & SDK Wakeups ---
+            case "features@parse_message_detail@enable_tracking":
+            case "features@reaction_config@enable_qos_log":
+            case "maintab@tracking":
+            case "platform@remote_config_log@enable":
+            case "platform@webview@track_feature":
+            case "platform@webview@cookie@enable_tracing":
+            case "platform_governance@unified_browser_tracking@enable":
+            case "social@timeline@enable_performance_tracking":
+            case "contacttab@submit_log_sync_contact_enable":
+            case "zalosdk@preload@wakeup@wakeup_on_enter_background":
+            case "zalosdk@preload@wakeup@wakeup_on_show_activity":
+            case "zalosdk@preload@wakeup@wakeup_on_startup":
+            case "platform@qos_log@enable_native_multi_files":
+                return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? 0 : original;
+
+            // --- Package 1 / Toggle 1: Undo Delete (10s), Floating Date, Realtime Preview & Reactions ---
+            case "undo_delete_message@enable":
+            case "chat@enable_floating_date_view":
+            case "chat@message@preview_inbox@create_realtime@enable":
+            case "reaction_ui@enable_undo_reaction_message_type":
+            case "reaction_ui@show_reaction_on_detail":
+            case "reaction_ui@show_remove_in_detail":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 1 : original;
+            case "undo_delete_message@timeout":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, UNDO_DELETE_TIMEOUT_MS) : original;
+
+            // --- Package 1 / Toggle 2: In-Chat Audio Player, MiniApp PDF & Native View Origin ---
+            case "chat_file@audio_file_player":
+            case "android@miniapp@pdf_preview@enable":
+            case "media_viewer@enable_view_origin":
+            case "media_picker@pick_quality@allow_send_original_photo":
+            case "media_picker@pick_quality@free_user_can_reupload_original":
+            case "media_picker@pick_quality@clear_exif":
+            case "share_view@show_caption_toggle":
+                return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? 1 : original;
+
+            // --- Package 1 / Toggle 3: HTTP/3 (QUIC), ESC Back & OS Font Sync ---
+            case "network@enable_http3":
+            case "platform@enable_esc_as_back":
+            case "features@setting@sync_os_font_size@enable":
+                return (flags & FLAG_HIDDEN_NETWORK_CAMERA) != 0 ? 1 : original;
+
+            // --- Package 1 / Toggle 4: MediaPipe Face FX, Story Beauty, Multi-Photo Feed & Unified Browser ---
+            case "mediapipe@faceeffect@enable":
+            case "social@story@enable_beauty_mode":
+            case "social@feed_multi_photo@enable_layout_multi_photo":
+            case "social@emoji_status@enable":
+            case "social@feed_reactions@enable_ui_v3":
+            case "inapp_browser_config@unified_ui@enable":
+                return (flags & FLAG_HIDDEN_SOCIAL_BEAUTY) != 0 ? 1 : original;
+
+            // --- Package 1 / Toggle 5: E2EE Incognito, Account Data Export & PC-to-Mobile Backup ---
+            case "features@e2ee@incognito":
+            case "features@setting@account@export_data@enable":
+            case "backup_pc2mobile@enable":
+                return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? 1 : original;
+
+            // --- Package 1 / Toggle 6: Native TTS/STT (incl. E2EE), AI Vision OCR, Translate & CallStyle ---
+            case "text_to_speech@enable":
+            case "text_to_speech@enable_e2ee":
+            case "voice_to_text@enable":
+            case "voice_to_text@enable_e2ee":
+            case "ai_vision@enable_quick_trigger_ocr":
+            case "auto_translate@enable":
+            case "chat_translate@enable":
+            case "voip@enable_notif_call_style":
+            case "voip@fullscreen_notification@enable":
+                return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 1 : original;
+            case "chat_translate@show_beta":
+                return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 0 : original;
+
+            // --- Package 1 / Toggle 7: Next-Gen JPEG XL (JXL) ---
+            case "jxl_chat@enable_upload":
+            case "jxl_chat@upload_e2ee":
+            case "jxl_social@feed@uploadjxl":
+            case "jxl_social@story@uploadjxl":
+                return (flags & FLAG_HIDDEN_NEXTGEN_CODECS) != 0 ? 1 : original;
+
+            default:
+                return original;
+        }
+    }
+
+    public static boolean evaluateBool(String rawKey, boolean original, int flags) {
+        if (rawKey == null || rawKey.isEmpty() || (flags & FLAG_HIDDEN_NETWORK_CAMERA) == 0) {
+            return original;
+        }
+        String k = normalizeKey(rawKey);
+        if ("platform@camera@enable_camera_x".equals(k)) return true;
+        if ("platform@camera@use_legacy_approach".equals(k)) return false;
+        return original;
+    }
+
+    public static long evaluateLong(String rawKey, long original, int flags) {
+        if (rawKey == null || rawKey.isEmpty() || flags == 0) return original;
+        String k = normalizeKey(rawKey);
+        switch (k) {
+            case "friend@relation_cleanup@enable":
+            case "friend@relation_cleanup@select_all_candidates":
+                return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? 1L : original;
+            case "platform@location@submit_device_tracking_info_interval":
+                return (flags & FLAG_TRACKERS_SUPPRESSED) != 0
+                    ? Math.max(original, SAFE_DISABLED_TRACKING_INTERVAL_MS)
+                    : original;
+            default:
+                return original;
+        }
+    }
+
+    public static JSONObject evaluateJson(String rawKey, JSONObject original, int flags) {
+        if (rawKey == null || rawKey.isEmpty() || (flags & FLAG_ADS_SUPPRESSED) == 0) {
+            return original;
+        }
+        String k = normalizeKey(rawKey);
+        if ("social@story@promotion_story".equals(k) || "social@mini_survey_mutual_feed".equals(k)) {
+            return new JSONObject();
+        }
+        return original;
+    }
+
+    public static boolean evaluateLegacyBool(String key, boolean original, int flags) {
+        if (key == null || key.isEmpty() || flags == 0) return original;
+        switch (key) {
+            case "ENABLE_SUPPORT_HEIC_FORMAT":
+                return (flags & FLAG_HIDDEN_NEXTGEN_CODECS) != 0 ? true : original;
+            case "ENABLE_FEED_TRANSLATE":
+                return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? true : original;
+            case "CONFIG_ENABLE_CLONE_GROUP":
+                return (flags & FLAG_HIDDEN_TOOLS_CLEANUP) != 0 ? true : original;
+            default:
+                return original;
+        }
+    }
+
+    public static int evaluateLegacyInt(String key, int original, int flags) {
+        if ("CONFIG_AUTO_DOWNLOAD_HD".equals(key) && (flags & FLAG_HIDDEN_MEDIA_READER) != 0) {
+            return 1;
+        }
+        return original;
+    }
+}

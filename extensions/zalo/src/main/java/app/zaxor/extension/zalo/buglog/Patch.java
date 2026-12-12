@@ -315,7 +315,8 @@ public enum Patch {
     SHARE_SHEET_PINNED_CHATS("share-sheet-pinned-chats", "chat.ShareSheetPinnedChats"),
     DUAL_PANE_FOLDABLE_LAYOUT("dual-pane-foldable-layout", "ui.DualPaneFoldableLayout"),
     COMPACT_INBOX_LAYOUT("compact-inbox-layout", "messages.CompactInboxLayout"),
-    HIDE_QUICK_MEDIA_BUTTONS("hide-quick-media-buttons", "chat.MinimalMediaButtons");
+    HIDE_QUICK_MEDIA_BUTTONS("hide-quick-media-buttons", "chat.MinimalMediaButtons"),
+    HIDDEN_ZALO_FEATURES("hidden-zalo-features", "extras.ZaloRemoteConfig");
 
     static final String EXTENSION_PACKAGE = "app.zaxor.extension.zalo.";
 

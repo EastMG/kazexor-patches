@@ -74,6 +74,12 @@ private val UDON_HIDDEN_ENABLE_FLAGS = listOf(
     "debug.photos.enable_agentic_automations",
     "debug.photos.enable_agentic_album",
     "debug.photos.magic_eraser_on_3gb_devices",
+    "debug.photos.enable_ask_in_1up",
+    "debug.photos.enable_ask_in_stories",
+    "debug.photos.enable_ask_album_creation_flows",
+    "debug.photos.enable_ask_photos_search_album_creation",
+    "debug.photos.enable_ask_photos_tts_output",
+    "debug.photos.enable_ask_experimental_client_tools",
 )
 
 private val ASK_PROMO_HIDE_FLAGS = listOf(
