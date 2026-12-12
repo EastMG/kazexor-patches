@@ -68,6 +68,20 @@ private val UDON_HIDDEN_ENABLE_FLAGS = listOf(
     "debug.photos.udon_enable_reimagine_all_languages",
     "debug.photos.udon_expansion_unlimited",
     "debug.photos.udon_prompt_based_features",
+    "debug.photos.bluejay_enable_all_photos_in_picker",
+    "debug.photos.enable_nanastand_and_remix_on_ai_pro",
+    "debug.photos.enable_magic_eraser_v3_models",
+)
+
+private val STORAGE_PROMO_DISABLE_FLAGS = listOf(
+    "debug.photos.disable_server_promo_fetch",
+    "debug.photos.disable_server_promo_read",
+    "debug.photos.ab_promo_g1_check_disable",
+)
+
+private val MEMORY_PROMO_DISABLE_FLAGS = listOf(
+    "debug.photos.disable_memory_promos",
+    "debug.photos.disable_non_native_memory_promos",
 )
 
 internal fun wirePhotosOptionalBooleanSupplier(flagKey: String, supplierField: String): Boolean {
@@ -385,6 +399,9 @@ val photosHideStoragePromosPatch = patch(
         ) {
             throw PatchException("Photos: Account storage card builder lacks local register.")
         }
+        STORAGE_PROMO_DISABLE_FLAGS.forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "HIDE_PROMOS_SUPPLIER")
+        }
     }
 }
 
@@ -406,6 +423,9 @@ val photosHideMemoriesCarouselPatch = patch(
         markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_NAGS)
         markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_CAROUSEL)
         ensurePhotosPromoRenderHooked()
+        MEMORY_PROMO_DISABLE_FLAGS.forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "HIDE_MEMORIES_NAGS_SUPPLIER")
+        }
     }
 }
 

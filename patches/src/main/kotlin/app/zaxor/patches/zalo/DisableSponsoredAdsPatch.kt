@@ -49,6 +49,14 @@ private object QrPromoteTransferFingerprint : Fingerprint(
     ),
 )
 
+private object ProfilePromoteAvatarFrameFingerprint : Fingerprint(
+    filters = listOf(
+        string("social@profile@promote_avatar_frame@enable"),
+        methodCall(parameters = listOf("Ljava/lang/String;", "I"), returnType = "I"),
+        opcode(Opcode.MOVE_RESULT),
+    ),
+)
+
 internal val disableSponsoredAdsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
@@ -116,6 +124,15 @@ internal val disableSponsoredAdsPatch = patch {
         }
 
         QrPromoteTransferFingerprint.matchAll(0..2).forEach { match ->
+            val method = match.method
+            val moveIndex = match.instructionMatches[2].index
+            val moveIns = method.implementation!!.instructions.toList()[moveIndex] as OneRegisterInstruction
+            val reg = moveIns.registerA
+            method.addInstructions(moveIndex + 1, ZaloPolicyKernel.emitZeroIntRegister(reg))
+            patched += method
+        }
+
+        ProfilePromoteAvatarFrameFingerprint.matchAll(0..2).forEach { match ->
             val method = match.method
             val moveIndex = match.instructionMatches[2].index
             val moveIns = method.implementation!!.instructions.toList()[moveIndex] as OneRegisterInstruction
