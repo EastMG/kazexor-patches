@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T08:32:06",
-  "description": "## [1.135.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1-dev.1) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** accept listTopInWindow == 0 in InboxFilter so Full-Bleed chat list never overlaps search bar ([#160](https://github.com/k4z3x0r/kazexor-patches/issues/160)) ([bc2626a](https://github.com/k4z3x0r/kazexor-patches/commit/bc2626a25eaf89ab91a66da05646d8f8b15d6f30))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.135.1-dev.1/patches-1.135.1-dev.1.mpp",
+  "created_at": "2026-12-13T08:32:17",
+  "description": "## [1.135.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** accept listTopInWindow == 0 in InboxFilter so Full-Bleed chat list never overlaps search bar ([#160](https://github.com/k4z3x0r/kazexor-patches/issues/160)) ([bc2626a](https://github.com/k4z3x0r/kazexor-patches/commit/bc2626a25eaf89ab91a66da05646d8f8b15d6f30))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.135.1/patches-1.135.1.mpp",
   "signature_download_url": "",
-  "version": "1.135.1-dev.1"
+  "version": "1.135.1"
 }

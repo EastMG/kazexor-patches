@@ -1,4 +1,4 @@
-## [1.135.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1-dev.1) (2026-12-13)
+## [1.135.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1) (2026-12-13)
 
 ### 🐛 Bug Fixes
 
