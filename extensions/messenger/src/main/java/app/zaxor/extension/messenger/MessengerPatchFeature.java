@@ -158,7 +158,7 @@ public enum MessengerPatchFeature {
             "Losslessly removes GPS coordinates, camera model, serial, IPTC, and XMP metadata from JPEG uploads while preserving image pixels and orientation."
     ),
     RECALLED_MESSAGE_VAULT(
-            "recalled_message_vault", "msg_recalled_message_vault", false, Section.PRIVACY, false,
+            "recalled_message_vault", "msg_recalled_message_vault", true, Section.PRIVACY, false,
             "Chống thu hồi tin nhắn & Kho lưu trữ (Mọi loại tin)", "Recalled Message Vault (All message types)",
             "Giữ hiển thị tin nhắn văn bản, ảnh, video, ghi âm, nhãn dán, tệp và liên kết bị thu hồi ngay trong đoạn chat kèm nhãn đỏ [Đã thu hồi], lưu lịch sử sửa tin nhắn, khôi phục dòng xem trước hộp thư và lưu vào Kho cục bộ có tìm kiếm.",
             "Keeps recalled text, photos, videos, voice notes, stickers, files, and links visible in-chat with a crimson [Recalled] badge, captures edit history, restores inbox previews, and archives items into a searchable local Vault."

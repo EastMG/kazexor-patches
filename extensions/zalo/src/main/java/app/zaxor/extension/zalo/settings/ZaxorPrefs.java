@@ -485,6 +485,8 @@ public final class ZaxorPrefs {
     public static final String WAVE_V_MINICHAT_BOUNDS_GUARD = "wave_v_minichat_bounds_guard";
     /** Restore Zalo's legacy floating Mini Chat heads instead of native Android 11+ Bubbles; default on (restart to switch). */
     public static final String USE_LEGACY_MINI_CHAT = "use_legacy_mini_chat";
+    /** Automatically expand incoming message notifications into Android Chat Bubbles (API 30+, opt-in); default off. */
+    public static final String AUTO_EXPAND_INCOMING_BUBBLES = "auto_expand_incoming_bubbles";
     /** Phishing & Punycode link guard master toggle; default on. */
     public static final String PHISHING_LINK_GUARD = "phishing_link_guard";
     /** Child of {@link #PHISHING_LINK_GUARD}: resolve shortened URLs via SSRF-hardened HEAD-only check; default on. */

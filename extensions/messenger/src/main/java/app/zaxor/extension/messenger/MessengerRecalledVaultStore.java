@@ -1258,6 +1258,13 @@ public final class MessengerRecalledVaultStore {
         if (!id.isEmpty()) {
             VaultEntry hit = map.get(id);
             if (hit != null) return hit;
+            String mappedById = offlineIdx.get(id);
+            if (mappedById != null) {
+                hit = map.get(mappedById);
+                if (hit != null) return hit;
+            }
+            hit = map.get("ot:" + id);
+            if (hit != null) return hit;
         }
         if (!oid.isEmpty()) {
             String mapped = offlineIdx.get(oid);
@@ -1267,6 +1274,8 @@ public final class MessengerRecalledVaultStore {
             }
             VaultEntry direct = map.get("ot:" + oid);
             if (direct != null) return direct;
+            VaultEntry byOidKey = map.get(oid);
+            if (byOidKey != null) return byOidKey;
         }
         return null;
     }
