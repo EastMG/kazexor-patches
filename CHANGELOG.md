@@ -1,3 +1,9 @@
+## [1.137.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.5...v1.137.0-dev.6) (2026-12-13)
+
+### ✨ New Features
+
+* **spotify,instagram:** add Spotify Hidden Labs (4 patches), Instagram Tigon/Clipboard hooks & Wave 2 (5 patches) ([f55c46e](https://github.com/k4z3x0r/kazexor-patches/commit/f55c46e92e6fa44f15b8c61702562afd3cbba746))
+
 ## [1.137.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.4...v1.137.0-dev.5) (2026-12-13)
 
 ### ✨ New Features
