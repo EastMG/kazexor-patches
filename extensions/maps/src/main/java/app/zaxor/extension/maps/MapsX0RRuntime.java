@@ -53,6 +53,9 @@ public final class MapsX0RRuntime {
     private static final String DEEP_LINK_HOST = "settings";
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
+    private static final AtomicBoolean CRASH_RECORDER_INSTALLED = new AtomicBoolean(false);
+    static final String LAST_CRASH_FILE_NAME = "maps-last-crash.txt";
+    private static final int MAX_CRASH_TRACE_CHARS = 6144;
     private static final Map<Window, Boolean> OWNED_HIGH_REFRESH_WINDOWS =
             Collections.synchronizedMap(new WeakHashMap<Window, Boolean>());
     private static final Map<Window, Runnable> PENDING_REFRESH_REASSERTS =
@@ -71,6 +74,7 @@ public final class MapsX0RRuntime {
     public static void onApplicationCreate(Application app) {
         if (app == null || !INITIALIZED.compareAndSet(false, true)) return;
         appRef = app;
+        installColdStartCrashRecorder(app);
         try {
             MapsApiIdentityBridge.initialize(app);
             ZaxorMapsPrefs.refresh(app);
@@ -90,6 +94,68 @@ public final class MapsX0RRuntime {
             }, "zaxor-maps-bg-init");
             bgInit.setDaemon(true);
             bgInit.start();
+        } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Installs a chained cold-start UncaughtExceptionHandler so even early 2–3s startup crashes
+     * (e.g. Android 11 Issue #118) are recorded into AuroraCrashFlightRecorder and persisted as a
+     * PII-redacted trace at {@code Android/data/<pkg>/files/maps-last-crash.txt}.
+     */
+    public static void installColdStartCrashRecorder(final Context ctx) {
+        if (ctx == null || !CRASH_RECORDER_INSTALLED.compareAndSet(false, true)) return;
+        try {
+            final Context appCtx = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
+            final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+                try {
+                    recordUncaughtCrash(appCtx, thread != null ? thread.getName() : "unknown", throwable);
+                } catch (Throwable ignored) {}
+                if (previous != null) {
+                    previous.uncaughtException(thread, throwable);
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    static String formatRedactedCrashTrace(String threadName, Throwable throwable) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Maps Aurora Cold-Start Crash Trace\n");
+        sb.append("Android API: ").append(Build.VERSION.SDK_INT).append('\n');
+        sb.append("Thread: ").append(threadName != null ? threadName : "unknown").append('\n');
+        if (throwable != null) {
+            java.io.StringWriter sw = new java.io.StringWriter();
+            java.io.PrintWriter pw = new java.io.PrintWriter(sw);
+            throwable.printStackTrace(pw);
+            pw.flush();
+            sb.append(sw.toString());
+        } else {
+            sb.append("(null throwable)\n");
+        }
+        String redacted = app.zaxor.aurora.AuroraRedactor.redact(sb.toString());
+        if (redacted.length() > MAX_CRASH_TRACE_CHARS) {
+            return redacted.substring(0, MAX_CRASH_TRACE_CHARS) + "\n...[truncated]";
+        }
+        return redacted;
+    }
+
+    static void recordUncaughtCrash(Context ctx, String threadName, Throwable throwable) {
+        String safeThread = threadName != null && !threadName.isEmpty() ? threadName : "unknown";
+        try {
+            app.zaxor.aurora.AuroraCrashFlightRecorder.recordFaultEvent(ctx, "Maps Aurora", safeThread, throwable);
+        } catch (Throwable ignored) {}
+        if (ctx == null) return;
+        try {
+            String payload = formatRedactedCrashTrace(safeThread, throwable);
+            java.io.File dir = ctx.getExternalFilesDir(null);
+            if (dir == null) dir = ctx.getFilesDir();
+            if (dir != null) {
+                java.io.File out = new java.io.File(dir, LAST_CRASH_FILE_NAME);
+                try (java.io.FileOutputStream fos = new java.io.FileOutputStream(out, false)) {
+                    fos.write(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    fos.flush();
+                }
+            }
         } catch (Throwable ignored) {}
     }
 
