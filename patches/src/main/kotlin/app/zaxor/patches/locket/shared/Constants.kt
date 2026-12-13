@@ -31,8 +31,8 @@ object Constants {
         appIconColor = 0xFFB000,
         formFactor = FormFactor.MOBILE,
         targets = listOf(
-            AppTarget(version = "2.2.3", minSdk = 27),
-            AppTarget(version = null, isExperimental = true, minSdk = 27),
+            AppTarget(version = "2.2.3", minSdk = 29),
+            AppTarget(version = null, isExperimental = true, minSdk = 29),
         ),
     )
 }

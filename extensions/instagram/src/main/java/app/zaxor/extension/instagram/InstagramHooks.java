@@ -74,10 +74,43 @@ public final class InstagramHooks {
             return true;
         }
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.SPONSORED_FEED_REELS)
-                && (path.contains("ads/inject") || path.contains("sponsored_feed") || path.contains("clips/ad_"))) {
+                && (path.contains("ads/inject")
+                || path.contains("sponsored_feed")
+                || path.contains("clips/ad_")
+                || path.contains("meta_verified/upsell")
+                || path.contains("nme_upsell")
+                || path.contains("subscriptions/upsell")
+                || path.contains("fan_club/upsell"))) {
+            return true;
+        }
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.EXPLORE_SEARCH_PURGE)
+                && (path.contains("fbsearch/recent_searches")
+                || path.contains("fbsearch/register_recent_search_click"))) {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Tigon network-layer URL filter invoked from {@code TigonRequestBuilder.<init>(String, String)}.
+     * Redirects blocked privacy/ad endpoints to an instant closed loopback port without returning null.
+     */
+    public static String filterTigonUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.isEmpty()) return rawUrl;
+        if (shouldBlockRequestPath(rawUrl)) {
+            return "https://127.0.0.1:9/x0r-blocked";
+        }
+        return rawUrl;
+    }
+
+    /** Sanitizes copied Instagram URLs when Clipboard Auto-Sanitizer or Clean Share URLs is active. */
+    public static String sanitizeClipboardText(String input) {
+        if (input == null || input.isEmpty()) return input;
+        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.CLIPBOARD_LINK_SANITIZER)
+                && !InstagramSettings.isFeatureActive(InstagramPatchFeature.CLEAN_SHARE_URLS)) {
+            return input;
+        }
+        return stripTrackingParams(input);
     }
 
     /** Strips tracking query parameters (igsh, igshid, utm_*, fbclid, etc.) from shared Instagram links. */

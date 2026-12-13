@@ -1112,6 +1112,10 @@ public final class PhotosWindowController {
 
     private static void attachExclusiveSettingsEntry(final Activity activity) {
         try {
+            if (PhotosSettings.isHideInAppSettingsEntry()) {
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+                return;
+            }
             boolean vi = PhotosI18n.isVietnamese();
             int active = 0;
             for (PhotosPatchFeature f : PhotosPatchFeature.values()) {

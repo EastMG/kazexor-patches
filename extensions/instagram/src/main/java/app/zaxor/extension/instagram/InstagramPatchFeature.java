@@ -48,7 +48,12 @@ public enum InstagramPatchFeature {
     REELS_SPEED_STORY_FREEZE("ig_reels_speed_story_freeze", "Playback", "Reels Speed (0.5x–2.5x) & Story Freeze", "Tốc độ Reels & Đóng băng Story", false),
     ACCIDENTAL_ACTION_GUARD("ig_accidental_action_guard", "Privacy", "Accidental Like, Follow & Call Guard", "Khiên chống bấm nhầm Tim/Follow/Gọi", false),
     COPY_TRANSLATE_STUDIO("ig_copy_translate_studio", "Studios", "Bio, Comment Copy & Inline Translator", "Sao chép Bio/Comment & Dịch nhanh", false),
-    RECALLED_DM_VIEWONCE_VAULT("ig_recalled_dm_viewonce_vault", "Privacy", "Recalled DM Vault & View-Once Archive", "Kho DM Thu hồi & Lưu View-Once", false);
+    RECALLED_DM_VIEWONCE_VAULT("ig_recalled_dm_viewonce_vault", "Privacy", "Recalled DM Vault & View-Once Archive", "Kho DM Thu hồi & Lưu View-Once", false),
+    REELS_AUTO_MUTE("ig_reels_auto_mute", "Playback", "Reels Auto-Mute & Volume Guard", "Tự tắt tiếng Reels khi mới mở", false),
+    HIGH_RES_UPLOAD_BOOST("ig_high_res_upload_boost", "Studios", "High-Res Media Upload Enabler", "Bật tải lên Reels/Story độ nét cao", false),
+    CLIPBOARD_LINK_SANITIZER("ig_clipboard_link_sanitizer", "Privacy", "Clipboard Link Auto-Sanitizer", "Tự tẩy tracking khi copy link IG", false),
+    EXPLORE_SEARCH_PURGE("ig_explore_search_purge", "Ads & Feed", "Explore & Search History Purge", "Dọn rác Explore & chặn lịch sử tìm kiếm", false),
+    HARDWARE_AV1_DECODE("ig_hardware_av1_decode", "Playback", "Hardware AV1/HEVC Reels Decode", "Ưu tiên giải mã phần cứng AV1/HEVC", false);
 
     public final String id;
     public final String category;

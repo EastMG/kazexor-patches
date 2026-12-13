@@ -245,6 +245,9 @@ public final class LiquidGlassNav {
         }
         int clearanceFromScrollerTop = Math.max(0, requiredTop - scrollerTop);
         if (Math.abs(scrollerTop - pagerTop) <= tol) {
+            if (pageHeaderBottom > pagerTop + actionBarOverlap) {
+                return Math.max(safeOrig, clearanceFromScrollerTop);
+            }
             return Math.max(safeOrig + actionBarOverlap, clearanceFromScrollerTop);
         }
         return Math.max(safeOrig, clearanceFromScrollerTop);
@@ -2277,7 +2280,8 @@ public final class LiquidGlassNav {
         private void padTopToClear(View view, int scrollerTop, int pagerTop, int topOverlap, int pageHeaderBottom) {
             int current = view.getPaddingTop();
             int[] state = topPaddedViews.get(view);
-            int original = state != null && current == state[1] ? state[0] : current;
+            int original = state != null && (current == state[1] || current >= state[0] + topOverlap)
+                ? state[0] : current;
             int wanted = computeFullBleedScrollerPaddingTop(
                 original, scrollerTop, pagerTop, topOverlap, pageHeaderBottom, dp(view, 4));
             if (wanted == original && state == null) return;

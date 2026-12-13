@@ -299,20 +299,33 @@ public final class AuroraExclusiveSettingsEntry {
         host.addView(card, lp);
 
         // Push down any direct scrollable list underneath so the first native Settings row is never occluded
-        View scrollable = findFirstScrollableList(host);
-        if (scrollable != null && !Boolean.TRUE.equals(scrollable.getTag(0x58305201))) {
-            int extraTop = dp(dm, 72f);
-            scrollable.setPadding(
-                    scrollable.getPaddingLeft(),
-                    scrollable.getPaddingTop() + extraTop,
-                    scrollable.getPaddingRight(),
-                    scrollable.getPaddingBottom()
-            );
+        Runnable applyListClearance = () -> {
+            View scrollable = findFirstScrollableList(host);
+            if (scrollable == null) return;
+            int cardH = card.getHeight() > 0 ? card.getHeight() : card.getMeasuredHeight();
+            int extraTop = cardH > 0 ? (cardH + dp(dm, 12f)) : dp(dm, 88f);
+            Object savedOrig = scrollable.getTag(0x58305202);
+            int origTop = savedOrig instanceof Integer ? (Integer) savedOrig : scrollable.getPaddingTop();
+            if (!(savedOrig instanceof Integer)) {
+                scrollable.setTag(0x58305202, origTop);
+            }
+            int targetTop = origTop + extraTop;
+            if (scrollable.getPaddingTop() != targetTop) {
+                scrollable.setPadding(
+                        scrollable.getPaddingLeft(),
+                        targetTop,
+                        scrollable.getPaddingRight(),
+                        scrollable.getPaddingBottom()
+                );
+            }
             if (scrollable instanceof ViewGroup) {
                 ((ViewGroup) scrollable).setClipToPadding(false);
             }
             scrollable.setTag(0x58305201, Boolean.TRUE);
-        }
+        };
+        applyListClearance.run();
+        card.post(applyListClearance);
+        host.postDelayed(applyListClearance, 220L);
         return true;
     }
 
@@ -325,9 +338,24 @@ public final class AuroraExclusiveSettingsEntry {
         if (w == null || !(w.getDecorView() instanceof ViewGroup)) {
             return;
         }
-        View existing = w.getDecorView().findViewWithTag(ENTRY_TAG);
+        ViewGroup decor = (ViewGroup) w.getDecorView();
+        View existing = decor.findViewWithTag(ENTRY_TAG);
         if (existing != null && existing.getParent() instanceof ViewGroup) {
             ((ViewGroup) existing.getParent()).removeView(existing);
+        }
+        View scrollable = findFirstScrollableList(decor);
+        if (scrollable != null && Boolean.TRUE.equals(scrollable.getTag(0x58305201))) {
+            Object savedOrig = scrollable.getTag(0x58305202);
+            if (savedOrig instanceof Integer) {
+                scrollable.setPadding(
+                        scrollable.getPaddingLeft(),
+                        (Integer) savedOrig,
+                        scrollable.getPaddingRight(),
+                        scrollable.getPaddingBottom()
+                );
+            }
+            scrollable.setTag(0x58305201, null);
+            scrollable.setTag(0x58305202, null);
         }
     }
 

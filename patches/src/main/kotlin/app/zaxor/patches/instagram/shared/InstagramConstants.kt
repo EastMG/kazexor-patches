@@ -38,7 +38,7 @@ internal object InstagramConstants {
         packageName = PACKAGE_INSTAGRAM,
         appIconColor = 0xE1306C,
         targets = listOf(
-            AppTarget(version = "458.0.0.58.163"),
+            AppTarget(version = "458.0.0.58.163", minSdk = 28),
         ),
     )
 }
@@ -81,6 +81,11 @@ internal object InstagramFeatureId {
     const val ACCIDENTAL_ACTION_GUARD = "ig_accidental_action_guard"
     const val COPY_TRANSLATE_STUDIO = "ig_copy_translate_studio"
     const val RECALLED_DM_VIEWONCE_VAULT = "ig_recalled_dm_viewonce_vault"
+    const val REELS_AUTO_MUTE = "ig_reels_auto_mute"
+    const val HIGH_RES_UPLOAD_BOOST = "ig_high_res_upload_boost"
+    const val CLIPBOARD_LINK_SANITIZER = "ig_clipboard_link_sanitizer"
+    const val EXPLORE_SEARCH_PURGE = "ig_explore_search_purge"
+    const val HARDWARE_AV1_DECODE = "ig_hardware_av1_decode"
 
     val ALL: List<String> = listOf(
         SETTINGS_HUB,
@@ -120,5 +125,10 @@ internal object InstagramFeatureId {
         ACCIDENTAL_ACTION_GUARD,
         COPY_TRANSLATE_STUDIO,
         RECALLED_DM_VIEWONCE_VAULT,
+        REELS_AUTO_MUTE,
+        HIGH_RES_UPLOAD_BOOST,
+        CLIPBOARD_LINK_SANITIZER,
+        EXPLORE_SEARCH_PURGE,
+        HARDWARE_AV1_DECODE,
     )
 }

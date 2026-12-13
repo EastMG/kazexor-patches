@@ -28,12 +28,12 @@ class InstagramPatchLogicTest {
     }
 
     @Test
-    fun `Kotlin InstagramFeatureId and Java InstagramPatchFeature enum are 1-to-1 synced (37 features)`() {
+    fun `Kotlin InstagramFeatureId and Java InstagramPatchFeature enum are 1-to-1 synced (42 features)`() {
         val root = locateRepoRoot()
         val javaEnum = File(root, "extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramPatchFeature.java")
             .readText(Charsets.UTF_8)
         val javaIds = Regex(""""(ig_[a-z0-9_]+)"""").findAll(javaEnum).map { it.groupValues[1] }.toList()
-        assertEquals(37, InstagramFeatureId.ALL.size, "Expected 37 Kotlin InstagramFeatureId constants")
+        assertEquals(42, InstagramFeatureId.ALL.size, "Expected 42 Kotlin InstagramFeatureId constants")
         assertEquals(InstagramFeatureId.ALL, javaIds, "Kotlin InstagramFeatureId and Java InstagramPatchFeature must match 1:1")
     }
 
@@ -51,7 +51,7 @@ class InstagramPatchLogicTest {
     }
 
     @Test
-    fun `Instagram patches directory defines exactly 37 uniquely named patches`() {
+    fun `Instagram patches directory defines exactly 42 uniquely named patches`() {
         val root = locateRepoRoot()
         val dir = File(root, "patches/src/main/kotlin/app/zaxor/patches/instagram")
         val patchRegex = Regex("""val\s+[a-zA-Z0-9_]+\s*=\s*(?:bytecodePatch|resourcePatch|patch)\s*\(\s*name\s*=\s*"([^"]+)"""", RegexOption.DOT_MATCHES_ALL)
@@ -59,7 +59,7 @@ class InstagramPatchLogicTest {
             .filter { it.isFile && it.extension == "kt" }
             .flatMap { patchRegex.findAll(it.readText(Charsets.UTF_8)).map { m -> m.groupValues[1].trim() } }
             .toList()
-        assertEquals(37, names.size, "Expected 37 Instagram patches, found ${names.size}")
+        assertEquals(42, names.size, "Expected 42 Instagram patches, found ${names.size}")
         assertEquals(names.size, names.map { it.lowercase() }.toSet().size, "Duplicate Instagram patch names detected")
         assertTrue(names.all { it.startsWith("Instagram ") }, "All Instagram X0R patch names should be distinctively scoped")
     }

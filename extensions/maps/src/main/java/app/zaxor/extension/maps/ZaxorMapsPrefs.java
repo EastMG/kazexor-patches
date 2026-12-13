@@ -198,7 +198,7 @@ public final class ZaxorMapsPrefs {
 
     // Fast volatile mirrors refreshed on process start / activity attach / toggle write
     public static volatile boolean MASTER_PAUSED = false;
-    public static volatile boolean FLOATING_PILL = true;
+    public static volatile boolean FLOATING_PILL = false;
     public static volatile boolean HIGH_REFRESH = true;
     public static volatile boolean PIP_ENABLED = true;
     public static volatile boolean NO_LIVE_UPDATE = false;

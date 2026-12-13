@@ -42,7 +42,9 @@ import app.zaxor.aurora.AuroraChipFlowLayout;
 import app.zaxor.aurora.AuroraComponents;
 import app.zaxor.aurora.AuroraConfig;
 import app.zaxor.aurora.AuroraGeometry;
+import app.zaxor.aurora.AuroraHubChrome;
 import app.zaxor.aurora.AuroraMotion;
+import app.zaxor.aurora.AuroraSupportCenterDialog;
 import app.zaxor.aurora.AuroraTextSafety;
 import app.zaxor.aurora.AuroraTokens;
 
@@ -191,6 +193,51 @@ public final class InstagramSettingsDialog {
             Toast.makeText(activity, vi ? "Đã sao chép hồ sơ .kxprof" : "Copied .kxprof profile", Toast.LENGTH_SHORT).show();
         });
         heroFlow.addView(backupPill);
+
+        final AuroraTokens.BrandSpec igBrand = new AuroraTokens.BrandSpec(
+                "Instagram Aurora",
+                "Privacy, Media Studio & Clean Feed Suite",
+                BuildConfig.BUNDLE_VERSION,
+                AuroraHubChrome.resolveHostVersion(activity),
+                IG_ACCENT_PRIMARY,
+                IG_ACCENT_SECONDARY,
+                IG_ACCENT_TERTIARY,
+                "https://github.com/k4z3x0r/kazexor-patches",
+                new String[]{
+                        "Aurora X0R v6.0 Spatial Glass Hub (100% Clean-Room, Non-Root)",
+                        "42 modular patches for Instagram 458.0.0.58.163: Tigon Ad/Tracker Filter, HD Downloader, Ghost Mode, Action Guard, DM Vault & Clipboard Cleaner"
+                }
+        );
+        AuroraSupportCenterDialog.registerDiagnosticsProvider(
+                igBrand.appName,
+                new AuroraSupportCenterDialog.SupportDiagnosticsProvider() {
+                    @Override
+                    public String getNonSensitiveFlagsSummary() {
+                        return "active=" + InstagramSettings.activeCount()
+                                + "/" + InstagramSettings.appliedCount()
+                                + " paused=" + InstagramSettings.isMasterPaused()
+                                + " floatingPill=" + InstagramSettings.isFloatingPillEnabled();
+                    }
+
+                    @Override
+                    public String getLastErrorExcerpt() {
+                        return "";
+                    }
+                });
+        TextView supportPill = makePill(
+                activity,
+                vi ? "Hỗ trợ & Báo lỗi (GitHub ★)" : "Support & Bug Report (GitHub ★)",
+                0xFF065F46,
+                Color.WHITE,
+                dp);
+        supportPill.setMinimumHeight(Math.round(44 * dp));
+        supportPill.setOnClickListener(v -> AuroraSupportCenterDialog.show(
+                activity,
+                igBrand,
+                InstagramSettings.activeCount(),
+                InstagramSettings.appliedCount(),
+                vi ? "vi" : "en"));
+        heroFlow.addView(supportPill);
         heroCard.addView(heroFlow);
 
         // 3) Live Glass Search Bar

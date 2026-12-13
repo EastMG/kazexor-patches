@@ -13,7 +13,10 @@ package app.zaxor.extension.instagram;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.media.AudioManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -45,6 +48,8 @@ public final class InstagramRuntime {
     private static volatile boolean installed;
     private static volatile long lastBackPressMs = 0L;
     private static volatile int resumedActivities = 0;
+    private static volatile String lastSanitizedClip = null;
+    private static volatile boolean sessionMutedApplied = false;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private InstagramRuntime() {}
@@ -54,6 +59,7 @@ public final class InstagramRuntime {
         Context appCtx = ctx.getApplicationContext();
         if (!(appCtx instanceof Application)) return;
         installed = true;
+        installClipboardSanitizer(appCtx);
         ((Application) appCtx).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
@@ -69,6 +75,7 @@ public final class InstagramRuntime {
                 InstagramLogger.markStable(activity);
                 InstagramAppLock.onActivityResumed(activity);
                 InstagramAudioStudio.enforceEarHealthCeiling(activity);
+                applyReelsAutoMuteIfNeeded(activity);
                 applyWindowPreferences(activity);
                 if (!(activity instanceof InstagramSettingsActivity)) {
                     syncFloatingPill(activity);
@@ -97,6 +104,7 @@ public final class InstagramRuntime {
             @Override
             public void onActivityStopped(Activity activity) {
                 if (resumedActivities == 0) {
+                    sessionMutedApplied = false;
                     InstagramAppLock.lockSession();
                 }
             }
@@ -107,6 +115,44 @@ public final class InstagramRuntime {
             @Override
             public void onActivityDestroyed(Activity activity) {}
         });
+    }
+
+    private static void installClipboardSanitizer(final Context appCtx) {
+        try {
+            final ClipboardManager cm = (ClipboardManager) appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return;
+            cm.addPrimaryClipChangedListener(() -> {
+                try {
+                    if (!cm.hasPrimaryClip()) return;
+                    ClipData clip = cm.getPrimaryClip();
+                    if (clip == null || clip.getItemCount() == 0) return;
+                    CharSequence cs = clip.getItemAt(0).getText();
+                    if (cs == null) return;
+                    String raw = cs.toString();
+                    if (raw.equals(lastSanitizedClip)) return;
+                    String cleaned = InstagramHooks.sanitizeClipboardText(raw);
+                    if (cleaned != null && !cleaned.equals(raw)) {
+                        lastSanitizedClip = cleaned;
+                        cm.setPrimaryClip(ClipData.newPlainText("Instagram Clean Link", cleaned));
+                    }
+                } catch (Throwable ignored) {
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void applyReelsAutoMuteIfNeeded(Activity activity) {
+        if (sessionMutedApplied || activity == null) return;
+        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.REELS_AUTO_MUTE)) return;
+        sessionMutedApplied = true;
+        try {
+            AudioManager am = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) {
+                am.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void applyWindowPreferences(Activity activity) {
@@ -181,27 +227,90 @@ public final class InstagramRuntime {
         if (activity == null || activity instanceof InstagramSettingsActivity) return;
         if (!InstagramSettings.isApplied(InstagramPatchFeature.SETTINGS_HUB)) return;
         try {
-            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(
-                    activity, "settings", "modalactivity", "account")) {
-                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
-                        InstagramSettings.isVietnamese(),
-                        InstagramSettings.activeCount(),
-                        InstagramSettings.isMasterPaused());
-                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
-                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
-                                "Instagram X0R",
-                                sub,
-                                "STUDIO",
-                                0xFFE1306C,
-                                0xFF833AB4,
-                                InstagramSettings.isMasterPaused(),
-                                () -> InstagramSettingsDialog.show(activity)
-                        );
-                app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+            boolean explicitSettings = app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(
+                    activity, "settings", "preferences");
+            boolean isModal = activity.getClass().getName().toLowerCase(Locale.US).contains("modalactivity");
+            if (explicitSettings || (isModal && hasVisibleInstagramSettingsHeader(activity))) {
+                attachInstagramExclusiveEntry(activity);
             } else {
                 app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+                if (isModal) {
+                    Window w = activity.getWindow();
+                    View decor = w != null ? w.getDecorView() : null;
+                    if (decor != null) {
+                        decor.postDelayed(() -> {
+                            try {
+                                if (!activity.isFinishing() && hasVisibleInstagramSettingsHeader(activity)) {
+                                    attachInstagramExclusiveEntry(activity);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }, 600L);
+                    }
+                }
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    private static void attachInstagramExclusiveEntry(final Activity activity) {
+        String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                InstagramSettings.isVietnamese(),
+                InstagramSettings.activeCount(),
+                InstagramSettings.isMasterPaused());
+        app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                        "Instagram X0R",
+                        sub,
+                        "STUDIO",
+                        0xFFE1306C,
+                        0xFF833AB4,
+                        InstagramSettings.isMasterPaused(),
+                        () -> InstagramSettingsDialog.show(activity)
+                );
+        app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+    }
+
+    private static boolean hasVisibleInstagramSettingsHeader(Activity activity) {
+        try {
+            Window w = activity.getWindow();
+            View decor = w != null ? w.getDecorView() : null;
+            if (!(decor instanceof ViewGroup)) return false;
+            boolean[] foundSettings = new boolean[] { false };
+            boolean[] foundLogin = new boolean[] { false };
+            scanInstagramHeaders((ViewGroup) decor, 0, foundSettings, foundLogin);
+            return foundSettings[0] && !foundLogin[0];
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static void scanInstagramHeaders(ViewGroup group, int depth, boolean[] foundSettings, boolean[] foundLogin) {
+        if (group == null || depth > 10 || foundLogin[0]) return;
+        int n = Math.min(group.getChildCount(), 40);
+        for (int i = 0; i < n; i++) {
+            View child = group.getChildAt(i);
+            if (child == null || child.getVisibility() != View.VISIBLE) continue;
+            if (child instanceof TextView) {
+                CharSequence cs = ((TextView) child).getText();
+                if (cs != null) {
+                    String t = cs.toString().trim().toLowerCase(Locale.US);
+                    if (t.equals("log in") || t.equals("đăng nhập")
+                            || t.equals("create new account") || t.equals("tạo tài khoản mới")) {
+                        foundLogin[0] = true;
+                        return;
+                    }
+                    if (t.equals("settings") || t.equals("settings and privacy")
+                            || t.equals("settings and activity")
+                            || t.equals("cài đặt") || t.equals("cài đặt và quyền riêng tư")
+                            || t.equals("cài đặt và hoạt động")
+                            || t.equals("preferences")) {
+                        foundSettings[0] = true;
+                    }
+                }
+            } else if (child instanceof ViewGroup) {
+                scanInstagramHeaders((ViewGroup) child, depth + 1, foundSettings, foundLogin);
+            }
         }
     }
 

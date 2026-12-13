@@ -222,6 +222,48 @@ public final class LocketNative223ConfigBridge {
                 return MAX_FRIENDS_PATTERN.matcher(stockValue).replaceAll("$1999");
             }
         }
+        if ("overlay_items".equals(key) || "android_overlay_items".equals(key)) {
+            boolean unlockAll = gate.isActive(LocketPatchFeature.UNLOCK_OVERLAYS);
+            boolean vnActive = gate.isActive(LocketPatchFeature.VIETNAMESE_CAPTION_PRESETS);
+            boolean extraActive = gate.isActive(LocketPatchFeature.EXTRA_CAPTION_PRESETS);
+            boolean pollActive = gate.isActive(LocketPatchFeature.POLL_STREAK_ZODIAC_CAPTIONS);
+            boolean filterActive = gate.isActive(LocketPatchFeature.GRANULAR_CAPTION_FILTERS);
+            boolean holidayActive = gate.isActive(LocketPatchFeature.KEEP_HOLIDAY_CAPTIONS);
+            if (unlockAll || vnActive || extraActive || pollActive || filterActive || holidayActive) {
+                String mergedCustom = vnActive
+                        ? LocketCaptionPresets.resolveEffectiveCustomPresets(
+                                LocketPatchesSettings.getCustomCaptionsSpec())
+                        : "";
+                boolean incPoll = (pollActive && LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_INCLUDE_POLL))
+                        || (unlockAll && !pollActive);
+                boolean incStreak = (pollActive && LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_INCLUDE_STREAK))
+                        || (unlockAll && !pollActive);
+                boolean incStar = (pollActive && LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_INCLUDE_STAR_SIGN))
+                        || (unlockAll && !pollActive);
+                boolean showMusic = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_MUSIC);
+                boolean showWeather = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_WEATHER);
+                boolean showLocation = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_LOCATION);
+                boolean showReview = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_REVIEW);
+                boolean showTime = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_TIME);
+                boolean showDeco = !filterActive || LocketPatchesSettings.getOptionBoolean(LocketPatchOption.CAPTION_SHOW_DECORATIVE);
+                return LocketCaptionPresets.buildOverlayItemsJson(
+                        extraActive || unlockAll,
+                        vnActive,
+                        mergedCustom,
+                        LocketI18n.isVietnamese(),
+                        incPoll,
+                        incStreak,
+                        incStar,
+                        showMusic,
+                        showWeather,
+                        showLocation,
+                        showReview,
+                        showTime,
+                        showDeco,
+                        holidayActive || unlockAll
+                );
+            }
+        }
         if ("android_v2_camera_config".equals(key)) {
             boolean hq = gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA);
             boolean silent = gate.isActive(LocketPatchFeature.FORCE_SILENT_SHUTTER);
