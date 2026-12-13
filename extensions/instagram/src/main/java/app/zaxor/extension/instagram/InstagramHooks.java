@@ -74,7 +74,13 @@ public final class InstagramHooks {
             return true;
         }
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.SPONSORED_FEED_REELS)
-                && (path.contains("ads/inject") || path.contains("sponsored_feed") || path.contains("clips/ad_"))) {
+                && (path.contains("ads/inject")
+                || path.contains("sponsored_feed")
+                || path.contains("clips/ad_")
+                || path.contains("meta_verified/upsell")
+                || path.contains("nme_upsell")
+                || path.contains("subscriptions/upsell")
+                || path.contains("fan_club/upsell"))) {
             return true;
         }
         return false;
