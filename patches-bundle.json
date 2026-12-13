@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T02:31:12",
-  "description": "## [1.134.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.4...v1.134.0-dev.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** hook MediaCodecVideoEncoder.encodeTexture & YuvConverter.convert for outgoing selfie mirror ([d32a0c0](https://github.com/k4z3x0r/kazexor-patches/commit/d32a0c0bf4d1d4ac3b2ba6c1e499cbfe760c5c49))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.134.0-dev.5/patches-1.134.0-dev.5.mpp",
+  "created_at": "2026-12-13T02:40:54",
+  "description": "## [1.134.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.5...v1.134.0-dev.6) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **maps:** install cold-start AuroraCrashFlightRecorder to capture early startup crashes (Refs [#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)) ([c44827b](https://github.com/k4z3x0r/kazexor-patches/commit/c44827bc2df814d831710ea86c46ddb33420335c))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.134.0-dev.6/patches-1.134.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.134.0-dev.5"
+  "version": "1.134.0-dev.6"
 }
