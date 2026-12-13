@@ -380,7 +380,7 @@ public final class MessengerRecalledMessageKeeper {
             if (Boolean.TRUE.equals(RESTORED_INSTANCES.get(vsb))) {
                 return vsb;
             }
-            boolean isTombstone = isInstance(clsTombstoneMsg, vsb);
+            boolean isTombstone = isTombstoneLikeVsb(vsb);
             if (!isTombstone) {
                 return captureLiveVsb(vsb);
             }
@@ -396,18 +396,14 @@ public final class MessengerRecalledMessageKeeper {
         String offlineId = invokeString(mT6nOfflineId, vsb);
         if (msgId.isEmpty() && offlineId.isEmpty()) return vsb;
 
-        // Avoid re-capturing an already-badged recalled bubble if recycled by Messenger
+        // Avoid re-capturing an already-badged recalled/edited bubble or unsent placeholder if recycled by Messenger
         boolean isText = isInstance(clsTextMsg, vsb);
         String rawText = "";
         if (isText) {
-            rawText = readStringField(fTextMsgString, vsb);
-            if (rawText.isEmpty() && fTextMsgCharSeq != null) {
-                try {
-                    Object cs = fTextMsgCharSeq.get(vsb);
-                    if (cs != null) rawText = cs.toString();
-                } catch (Throwable ignored) {}
+            rawText = readTextMsgContent(vsb);
+            if (containsRecalledBadge(rawText) || containsEditedBadge(rawText) || isUnsentSnippetText(rawText)) {
+                return vsb;
             }
-            if (containsRecalledBadge(rawText) || containsEditedBadge(rawText)) return vsb;
         }
 
         // Edit History Vault detection: compare against prior snapshot before overwriting
@@ -1477,7 +1473,7 @@ public final class MessengerRecalledMessageKeeper {
                         if (!sn.isEmpty()) senderName = sn;
                     } else if (f.getType() == String.class) {
                         String s = (String) v;
-                        if (s.startsWith("m_") || s.startsWith("mid.$")) {
+                        if (s.startsWith("m_") || s.startsWith("mid.")) {
                             if (msgId.isEmpty()) msgId = s;
                         } else if (s.length() >= 14 && s.length() <= 24 && isAllDigits(s)) {
                             if (offlineId.isEmpty()) offlineId = s;
@@ -1875,13 +1871,41 @@ public final class MessengerRecalledMessageKeeper {
 
     // ── Reflection Utilities ────────────────────────────────────────────────
 
+    static boolean isTombstoneTextPayload(String rawText) {
+        if (rawText == null || rawText.trim().isEmpty()) return false;
+        return !containsRecalledBadge(rawText) && isUnsentSnippetText(rawText);
+    }
+
+    private static String readTextMsgContent(Object textVsb) {
+        String raw = readStringField(fTextMsgString, textVsb);
+        if (raw.isEmpty() && fTextMsgCharSeq != null) {
+            try {
+                Object cs = fTextMsgCharSeq.get(textVsb);
+                if (cs != null) raw = cs.toString();
+            } catch (Throwable ignored) {}
+        }
+        return raw;
+    }
+
+    private static boolean isTombstoneLikeVsb(Object vsb) {
+        if (isInstance(clsTombstoneMsg, vsb)) return true;
+        if (isInstance(clsTextMsg, vsb)) {
+            return isTombstoneTextPayload(readTextMsgContent(vsb));
+        }
+        return false;
+    }
+
     private static Object lookupLiveVsb(String msgId, String offlineId) {
         if (!msgId.isEmpty()) {
             Object hit = LIVE_VSB_CACHE.get(msgId);
             if (hit != null) return hit;
+            hit = LIVE_VSB_CACHE.get("ot:" + msgId);
+            if (hit != null) return hit;
         }
         if (!offlineId.isEmpty()) {
             Object hit = LIVE_VSB_CACHE.get("ot:" + offlineId);
+            if (hit != null) return hit;
+            hit = LIVE_VSB_CACHE.get(offlineId);
             if (hit != null) return hit;
         }
         return null;
