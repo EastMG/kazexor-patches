@@ -273,6 +273,12 @@ public class InboxFilterTest {
         assertEquals(0, InboxFilter.computeRequiredListTopPadding(0, 0, 280, 280, 132, true, 12, true));
         // Overlay mode before initial layout measurement (0, 0) uses max(baseTop, fallbackHeight + gap)
         assertEquals(144, InboxFilter.computeRequiredListTopPadding(0, 0, 0, 0, 132, true, 12, true));
+        // Full-Bleed regression (#160): when listView starts at window y=0 (listTopInWindow == 0)
+        // and dockBottomInWindow == 480 (below StatusBar + SearchBar + FilterDock), top padding MUST
+        // be 480 + 12 = 492 in both overlay and in-place modes — never falling back to 144px or 0px!
+        assertEquals(492, InboxFilter.computeRequiredListTopPadding(0, 0, 480, 0, 132, true, 12, true));
+        assertEquals(492, InboxFilter.computeRequiredListTopPadding(0, 0, 480, 0, 132, false, 12, true));
+        assertEquals(492, InboxFilter.computeRequiredListTopPadding(492, 492, 480, 0, 132, true, 12, true));
 
         // In-place mode with real physical overlap (dockBottom=390 > listTop=280 -> overlap 110 + 12 gap = 122)
         assertEquals(122, InboxFilter.computeRequiredListTopPadding(0, 0, 390, 280, 108, false, 12, true));
