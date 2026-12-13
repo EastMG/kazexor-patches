@@ -1,3 +1,9 @@
+## [1.135.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.5...v1.135.0-dev.6) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** use absolute max(baseTop, overlap + gap) in InboxFilter to eliminate 52dp gap below filter dock ([24af20b](https://github.com/k4z3x0r/kazexor-patches/commit/24af20b1d1e16ec4b430cbd2c5be287bb787068b))
+
 ## [1.135.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.4...v1.135.0-dev.5) (2026-12-13)
 
 ### 🐛 Bug Fixes
