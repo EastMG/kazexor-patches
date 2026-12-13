@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T02:20:46",
-  "description": "## [1.134.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.3...v1.134.0-dev.4) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** remove unreliable static-UV V-Line warp from VideoCallBeautyFilter (keep TikTok v3 & Mirror Selfie) ([0dc47ca](https://github.com/k4z3x0r/kazexor-patches/commit/0dc47cade3bc72227ff6dccce7551488c4e43cad))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.134.0-dev.4/patches-1.134.0-dev.4.mpp",
+  "created_at": "2026-12-13T02:31:12",
+  "description": "## [1.134.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.4...v1.134.0-dev.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** hook MediaCodecVideoEncoder.encodeTexture & YuvConverter.convert for outgoing selfie mirror ([d32a0c0](https://github.com/k4z3x0r/kazexor-patches/commit/d32a0c0bf4d1d4ac3b2ba6c1e499cbfe760c5c49))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.134.0-dev.5/patches-1.134.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.134.0-dev.4"
+  "version": "1.134.0-dev.5"
 }
