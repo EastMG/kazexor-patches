@@ -624,6 +624,7 @@ public final class ChatScreenGlass {
 
                 View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn, attachBtn, actionBtnLoc);
                 if (rightAction != null && rightAction.isShown() && rightAction.getWidth() > 0) {
+                    alignRightActionSymmetrically(composerStrip, emojiBtn, rightAction, density, actionBtnLoc);
                     composerStrip.composer(emojiBtn, inputView, rightAction);
                     clearBackground(composerHost);
                     clearComposerSeparator(composerHost);
@@ -687,6 +688,33 @@ public final class ChatScreenGlass {
             if (view != null && view.getTranslationX() != 0f) {
                 view.setTranslationX(0f);
             }
+        }
+    }
+
+    /** Pure symmetric shift calculation for the trailing composer icon (unit-tested). */
+    public static int computeSymmetricRightShift(
+            int containerWidth, int leftCenterX, int rawRightCenterX, int maxShiftPx) {
+        if (containerWidth <= 0 || leftCenterX <= 0 || rawRightCenterX <= 0 || maxShiftPx <= 0) return 0;
+        int targetRightCenterX = containerWidth - leftCenterX;
+        int shift = targetRightCenterX - rawRightCenterX;
+        if (shift <= 1) return 0;
+        return Math.min(shift, maxShiftPx);
+    }
+
+    private static void alignRightActionSymmetrically(
+            View container, View leftBtn, View rightBtn, float density, int[] loc) {
+        int containerWidth = container.getWidth();
+        if (containerWidth <= 0) return;
+        container.getLocationInWindow(loc);
+        int originX = loc[0];
+        leftBtn.getLocationInWindow(loc);
+        int leftCenterX = (loc[0] - originX) + leftBtn.getWidth() / 2;
+        rightBtn.getLocationInWindow(loc);
+        int rawRightCenterX = (loc[0] - originX) + rightBtn.getWidth() / 2;
+        int shift = computeSymmetricRightShift(
+                containerWidth, leftCenterX, rawRightCenterX, Math.round(36f * density));
+        if (shift > 0) {
+            rightBtn.setTranslationX(shift);
         }
     }
 
