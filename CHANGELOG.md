@@ -1,3 +1,9 @@
+## [1.133.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.3...v1.133.1-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** recursively clear nested opaque backgrounds and clamp glass pill bounds on tab header ([#143](https://github.com/k4z3x0r/kazexor-patches/issues/143)) ([1836697](https://github.com/k4z3x0r/kazexor-patches/commit/183669716a6cb396bd3865f397f4c63069030063))
+
 ## [1.133.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.2...v1.133.1-dev.3) (2026-12-13)
 
 ### 🐛 Bug Fixes
