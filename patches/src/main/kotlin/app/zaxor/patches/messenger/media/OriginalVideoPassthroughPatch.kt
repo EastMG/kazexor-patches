@@ -42,7 +42,7 @@ internal val VIDEO_WORKER_PARAMS = listOf(
 @Suppress("unused")
 val originalVideoPassthroughPatch = bytecodePatch(
     name = "Lossless zero-reencode video passthrough",
-    description = "Keeps original video quality by bypassing bitrate-triggered re-encoding on uploads up to 25 MB in DefaultMediaTranscoder. [Toggle in Settings: Live]",
+    description = "Keeps original video quality via zero-reencode passthrough (safe 24.5 MB anti-drop ceiling) and forces IS_HD high-bitrate encoding for larger videos so uploads stay crisp without dropping. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -96,6 +96,12 @@ val originalVideoPassthroughPatch = bytecodePatch(
                 invoke-static {v$resReg, v$sizeReg, v${sizeReg + 1}}, $MEDIA_CLASS->videoPassthrough(IJ)I
                 move-result v$resReg
             """.trimIndent(),
+        )
+
+        // Force IS_HD=true & clear unnecessary forceTranscode at worker entry (p5=Map, p2=VideoEdits, p3=sourceUrl)
+        worker.addInstructions(
+            0,
+            "invoke-static {p5, p2, p3}, $MEDIA_CLASS->boostVideoTranscodeExtras(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/String;)V",
         )
     }
 }

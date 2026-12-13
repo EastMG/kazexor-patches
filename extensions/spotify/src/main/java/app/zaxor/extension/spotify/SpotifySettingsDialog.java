@@ -363,6 +363,22 @@ public final class SpotifySettingsDialog extends Dialog {
                     "Trần ghim: " + SpotifySettings.getPinLimitValue()), v -> showPinLimitPicker()));
             count++;
         }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.REMOTE_CONFIG_FLAG_LAB)) {
+            strip.addView(makeStudioChip(t("Flag Lab", "Cờ Ẩn Lab"),
+                    v -> SpotifyRemoteConfigLab.open(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.LYRICS_LRC_EXPORTER)) {
+            strip.addView(makeStudioChip(t("Lyrics .LRC", "Xuất .LRC"),
+                    v -> SpotifyLyricsAndSpeedLab.openLyricsDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.CUSTOM_SPEED_STUDIO)) {
+            strip.addView(makeStudioChip(
+                    String.format(java.util.Locale.US, "Speed %.2fx", SpotifyLyricsAndSpeedLab.getPlaybackSpeed()),
+                    v -> SpotifyLyricsAndSpeedLab.openSpeedDialog(host, isVi())));
+            count++;
+        }
 
         if (count == 0) return null;
         hsv.addView(strip);

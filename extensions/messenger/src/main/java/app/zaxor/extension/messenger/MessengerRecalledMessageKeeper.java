@@ -8,11 +8,19 @@
  */
 package app.zaxor.extension.messenger;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
+import android.os.Build;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -59,6 +67,12 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class MessengerRecalledMessageKeeper {
     private static final int MAX_LIVE_VSB_CACHE = 300;
     private static final int BADGE_CRIMSON = 0xFFE11D48;
+    private static final int BADGE_AMBER = 0xFFD97706;
+    private static final int BADGE_TEAL = 0xFF0EA5E9;
+    private static final int BADGE_SLATE = 0xFF64748B;
+    private static final String RECALL_ALERT_CHANNEL_ID = "zaxor_recalled_alerts";
+    private static final java.util.Set<String> NOTIFIED_RECALL_KEYS =
+            java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private static final Map<String, String> BRIDGE = new ConcurrentHashMap<>();
 
@@ -368,8 +382,7 @@ public final class MessengerRecalledMessageKeeper {
             }
             boolean isTombstone = isInstance(clsTombstoneMsg, vsb);
             if (!isTombstone) {
-                captureLiveVsb(vsb);
-                return vsb;
+                return captureLiveVsb(vsb);
             }
             return handleTombstoneVsb(vsb);
         } catch (Throwable t) {
@@ -378,37 +391,186 @@ public final class MessengerRecalledMessageKeeper {
         }
     }
 
-    private static void captureLiveVsb(Object vsb) {
+    private static Object captureLiveVsb(Object vsb) {
         String msgId = invokeString(mT6nGetId, vsb);
         String offlineId = invokeString(mT6nOfflineId, vsb);
-        if (msgId.isEmpty() && offlineId.isEmpty()) return;
+        if (msgId.isEmpty() && offlineId.isEmpty()) return vsb;
 
         // Avoid re-capturing an already-badged recalled bubble if recycled by Messenger
-        if (isInstance(clsTextMsg, vsb)) {
-            String rawText = readStringField(fTextMsgString, vsb);
-            if (containsRecalledBadge(rawText)) return;
+        boolean isText = isInstance(clsTextMsg, vsb);
+        String rawText = "";
+        if (isText) {
+            rawText = readStringField(fTextMsgString, vsb);
+            if (rawText.isEmpty() && fTextMsgCharSeq != null) {
+                try {
+                    Object cs = fTextMsgCharSeq.get(vsb);
+                    if (cs != null) rawText = cs.toString();
+                } catch (Throwable ignored) {}
+            }
+            if (containsRecalledBadge(rawText) || containsEditedBadge(rawText)) return vsb;
+        }
+
+        // Edit History Vault detection: compare against prior snapshot before overwriting
+        MessengerRecalledVaultStore.VaultEntry editedEntry = null;
+        if (isText && !rawText.isEmpty()
+                && MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                && MessengerSettings.isRecalledEditHistoryEnabled()) {
+            MessengerRecalledVaultStore.VaultEntry prior =
+                    MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
+            boolean isSelf = invokeBoolean(mT6nIsSelf, vsb);
+            if (prior != null
+                    && (MessengerRecalledVaultStore.TYPE_TEXT.equals(prior.contentType)
+                    || MessengerRecalledVaultStore.TYPE_EDITED.equals(prior.contentType))
+                    && !prior.text.isEmpty()
+                    && !prior.text.equals(rawText)
+                    && (!isSelf || MessengerSettings.isRecalledKeepOwnEnabled())) {
+                editedEntry = MessengerRecalledVaultStore.recordEdited(prior, rawText, System.currentTimeMillis());
+            } else {
+                editedEntry = MessengerRecalledVaultStore.findEdited(msgId, offlineId);
+            }
         }
 
         if (!msgId.isEmpty()) LIVE_VSB_CACHE.put(msgId, vsb);
         if (!offlineId.isEmpty()) LIVE_VSB_CACHE.put("ot:" + offlineId, vsb);
 
         MessengerRecalledVaultStore.VaultEntry snap = extractEntryFromVsb(vsb, msgId, offlineId, false);
-        if (snap == null) return;
-        MessengerRecalledVaultStore.recordSnapshot(snap);
-
-        // Opportunistically pre-archive local media files (and short-lived voice/sticker files)
-        // when the feature + media archiving are enabled so deletion of local temp cache never loses them.
-        if (MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
-                && MessengerSettings.isRecalledMediaArchiveEnabled()
-                && !MessengerRecalledVaultStore.TYPE_TEXT.equals(snap.contentType)
-                && !snap.mediaUrl.isEmpty()) {
-            boolean isLocal = snap.mediaUrl.startsWith("/")
-                    || snap.mediaUrl.startsWith("file://")
-                    || snap.mediaUrl.startsWith("content://");
-            if (isLocal) {
-                MessengerRecalledVaultStore.archiveMediaAsync(snap, false);
+        if (snap != null) {
+            if (editedEntry == null) {
+                MessengerRecalledVaultStore.recordSnapshot(snap);
+            }
+            if (!snap.isSelf) {
+                long nowMs = System.currentTimeMillis();
+                if (!snap.threadId.isEmpty()) {
+                    MessengerWave9Helpers.recordVipActivity(snap.threadId, nowMs);
+                }
+                if (!snap.senderName.isEmpty()) {
+                    MessengerWave9Helpers.recordVipActivity(snap.senderName, nowMs);
+                }
+                if (snap.sentTimestampMs > 0L && (nowMs - snap.sentTimestampMs) <= 15_000L
+                        && MessengerWave9Helpers.shouldPlaySoundInOpenChat()
+                        && MessengerWave9Helpers.markFreshIncomingMessageId(msgId)) {
+                    MessengerWave9Helpers.playCustomChatChime(MessengerSettings.getAppContext());
+                }
+            }
+            // Opportunistically pre-archive local media files (and short-lived voice/sticker files)
+            // when the feature + media archiving are enabled so deletion of local temp cache never loses them.
+            if (MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                    && MessengerSettings.isRecalledMediaArchiveEnabled()
+                    && !MessengerRecalledVaultStore.TYPE_TEXT.equals(snap.contentType)
+                    && !snap.mediaUrl.isEmpty()) {
+                boolean isLocal = snap.mediaUrl.startsWith("/")
+                        || snap.mediaUrl.startsWith("file://")
+                        || snap.mediaUrl.startsWith("content://");
+                if (isLocal) {
+                    MessengerRecalledVaultStore.archiveMediaAsync(snap, false);
+                }
             }
         }
+
+        // Keyword Message Shield: mask live text messages matching user's shielded keyword list
+        if (isText && !rawText.isEmpty() && MessengerWave9Helpers.shouldMaskMessageText(rawText)) {
+            Object masked = buildKeywordShieldedTextFromLive(vsb);
+            if (masked != null) {
+                RESTORED_INSTANCES.put(masked, Boolean.TRUE);
+                return masked;
+            }
+        }
+
+        boolean exactTsActive = MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS);
+        String sentBadge = (exactTsActive && snap != null && snap.sentTimestampMs > 0L)
+                ? MessengerTimestampHelper.formatSentBadge(snap.sentTimestampMs, snap.threadId)
+                : "";
+
+        // Render inline amber [Đã sửa · Gốc: "..."] directly in TextMessage Spannable body
+        // (guaranteed visible even when Messenger's native "Đã chỉnh sửa" header occupies the mustache slot!)
+        if (editedEntry != null && editedEntry.isEdited() && MessengerSettings.isRecalledBadgeEnabled()) {
+            Object withEditBadge = buildBadgedEditedTextFromLive(vsb, rawText, editedEntry);
+            if (withEditBadge != null) {
+                Object finalEdited = withEditBadge;
+                if (!sentBadge.isEmpty()) {
+                    Object withTs = attachCustomMustacheToLiveVsb(withEditBadge, sentBadge);
+                    if (withTs != null) finalEdited = withTs;
+                }
+                RESTORED_INSTANCES.put(finalEdited, Boolean.TRUE);
+                return finalEdited;
+            }
+        }
+
+        // Render inline teal [Dịch: "..."] mustache badge if user pinned a translation for this message
+        if (isText && MessengerSettings.isActive(MessengerPatchFeature.INLINE_TRANSLATE)
+                && MessengerSettings.isTranslatePinBadgeEnabled()) {
+            String pinnedTr = MessengerTranslatorEngine.getPinnedTranslation(msgId);
+            if (pinnedTr != null && !pinnedTr.isEmpty()) {
+                String trBadge = formatTranslatedMustacheBadge(pinnedTr);
+                String combined = sentBadge.isEmpty() ? trBadge : (trBadge + " · " + sentBadge);
+                Object withTrBadge = attachCustomMustacheToLiveVsb(vsb, combined);
+                if (withTrBadge != null) {
+                    RESTORED_INSTANCES.put(withTrBadge, Boolean.TRUE);
+                    return withTrBadge;
+                }
+            }
+        }
+
+        // Render exact sent timestamp (HH:mm:ss & optional contact timezone) under live messages
+        if (!sentBadge.isEmpty()) {
+            Object withTsBadge = attachCustomMustacheToLiveVsb(vsb, sentBadge);
+            if (withTsBadge != null) {
+                RESTORED_INSTANCES.put(withTsBadge, Boolean.TRUE);
+                return withTsBadge;
+            }
+        }
+        return vsb;
+    }
+
+    /**
+     * Extracts {@code [msgId, text]} from any host {@code Vsb} instance for cross-helper features
+     * (such as Inline Message Translator) using the already structurally resolved TextMessage bridge.
+     */
+    public static String[] extractTextAndIdFromVsb(Object vsb) {
+        if (vsb == null) return null;
+        try {
+            ensureReflection(vsb.getClass().getClassLoader());
+            String msgId = invokeString(mT6nGetId, vsb);
+            String text = "";
+            if (isInstance(clsTextMsg, vsb)) {
+                text = readStringField(fTextMsgString, vsb);
+                if (text.isEmpty() && fTextMsgCharSeq != null) {
+                    Object cs = fTextMsgCharSeq.get(vsb);
+                    if (cs != null) text = cs.toString();
+                }
+            } else {
+                // Fallback scan for any non-ID String field if called on caption/XMA/custom text Vsb
+                for (Field f : vsb.getClass().getDeclaredFields()) {
+                    if (Modifier.isStatic(f.getModifiers())) continue;
+                    if (f.getType() == String.class || f.getType() == CharSequence.class) {
+                        f.setAccessible(true);
+                        Object v = f.get(vsb);
+                        if (v != null) {
+                            String s = v.toString().trim();
+                            if (!s.isEmpty() && !s.equals(msgId) && !s.startsWith("m_")
+                                    && !s.startsWith("mid.$") && !isAllDigits(s)
+                                    && !s.startsWith("http") && s.length() > text.length()) {
+                                text = s;
+                            }
+                        }
+                    }
+                }
+            }
+            text = stripRecalledSuffix(text);
+            if (text.isEmpty()) return null;
+            return new String[]{msgId, text};
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static String stripRecalledSuffix(String s) {
+        if (s == null) return "";
+        String t = s.trim();
+        int idx = t.indexOf("\n[Đã thu hồi");
+        if (idx < 0) idx = t.indexOf("\n[Recalled");
+        if (idx > 0) t = t.substring(0, idx).trim();
+        return t;
     }
 
     private static Object handleTombstoneVsb(Object tombstoneVsb) {
@@ -460,8 +622,12 @@ public final class MessengerRecalledMessageKeeper {
             } else if (recallRecord.recalledTimestampMs <= 0L) {
                 recallRecord = recallRecord.withRecalledTimestamp(System.currentTimeMillis(), "threadview");
             }
+            boolean alreadyRecalled = MessengerRecalledVaultStore.findRecalled(msgId, offlineId) != null;
             if (MessengerSettings.isRecalledVaultLogEnabled()) {
                 recallRecord = MessengerRecalledVaultStore.recordRecalled(recallRecord);
+            }
+            if (!alreadyRecalled && recallRecord != null && !recallRecord.isSelf) {
+                fireInstantRecallNotification(recallRecord);
             }
             if (MessengerSettings.isRecalledMediaArchiveEnabled()
                     && recallRecord != null
@@ -473,7 +639,7 @@ public final class MessengerRecalledMessageKeeper {
         // Case A: Live Vsb in memory (same session) -> native restoration!
         if (liveVsb != null) {
             if (isInstance(clsTextMsg, liveVsb)) {
-                Object badged = buildBadgedTextFromLive(liveVsb);
+                Object badged = buildBadgedTextFromLive(liveVsb, recallRecord);
                 if (badged != null) {
                     RESTORED_INSTANCES.put(badged, Boolean.TRUE);
                     return badged;
@@ -493,7 +659,9 @@ public final class MessengerRecalledMessageKeeper {
                     return rebuiltVideo;
                 }
             }
-            if (isInstance(clsPhotoMsg, liveVsb) && recallRecord != null && hasSurvivingFile(recallRecord.archivedPath)) {
+            if ((isInstance(clsPhotoMsg, liveVsb) || isInstance(clsStickerMsg, liveVsb)
+                    || isInstance(clsStickerAssetMsg, liveVsb))
+                    && recallRecord != null && hasSurvivingFile(recallRecord.archivedPath)) {
                 Object rebuiltPhoto = buildArchivedPhotoVsb(tombstoneVsb, recallRecord);
                 if (rebuiltPhoto != null) {
                     RESTORED_INSTANCES.put(rebuiltPhoto, Boolean.TRUE);
@@ -543,7 +711,24 @@ public final class MessengerRecalledMessageKeeper {
         return tombstoneVsb;
     }
 
-    private static Object buildBadgedTextFromLive(Object liveTextMsg) {
+    private static Object buildKeywordShieldedTextFromLive(Object liveTextMsg) {
+        if (ctorTextBuilderCopy == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
+        try {
+            String placeholder = MessengerWave9Helpers.formatShieldedPlaceholder();
+            SpannableStringBuilder ssb = new SpannableStringBuilder(placeholder);
+            ssb.setSpan(new ForegroundColorSpan(BADGE_SLATE), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new StyleSpan(Typeface.ITALIC), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            Object builder = ctorTextBuilderCopy.newInstance(liveTextMsg);
+            fTextBuilderCharSeq.set(builder, ssb);
+            attachSpannableMetadata(builder, ssb);
+            return mT6mBuild.invoke(builder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildKeywordShieldedTextFromLive failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    private static Object buildBadgedTextFromLive(Object liveTextMsg, MessengerRecalledVaultStore.VaultEntry entry) {
         if (ctorTextBuilderCopy == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
         try {
             String raw = readStringField(fTextMsgString, liveTextMsg);
@@ -553,7 +738,7 @@ public final class MessengerRecalledMessageKeeper {
             }
             if (raw.isEmpty()) return null;
             CharSequence styled = MessengerSettings.isRecalledBadgeEnabled()
-                    ? buildBadgedText(raw)
+                    ? buildBadgedText(raw, entry)
                     : raw;
             Object builder = ctorTextBuilderCopy.newInstance(liveTextMsg);
             fTextBuilderCharSeq.set(builder, styled);
@@ -565,6 +750,37 @@ public final class MessengerRecalledMessageKeeper {
         }
     }
 
+    private static Object buildBadgedEditedTextFromLive(
+            Object liveTextMsg, String currentText, MessengerRecalledVaultStore.VaultEntry editedEntry) {
+        if (ctorTextBuilderCopy == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
+        if (currentText == null || currentText.isEmpty() || editedEntry == null) return null;
+        try {
+            CharSequence styled = buildEditedBadgedText(currentText, editedEntry);
+            Object builder = ctorTextBuilderCopy.newInstance(liveTextMsg);
+            fTextBuilderCharSeq.set(builder, styled);
+            attachSpannableMetadata(builder, styled);
+            return mT6mBuild.invoke(builder);
+        } catch (Throwable t) {
+            MessengerLogger.w("buildBadgedEditedTextFromLive failed: " + t.getMessage());
+            return null;
+        }
+    }
+
+    static SpannableStringBuilder buildEditedBadgedText(
+            String currentText, MessengerRecalledVaultStore.VaultEntry editedEntry) {
+        String badge = formatEditedMustacheBadge(editedEntry);
+        SpannableStringBuilder ssb = new SpannableStringBuilder();
+        ssb.append(currentText != null ? currentText : "");
+        if (ssb.length() > 0) ssb.append('\n');
+        int start = ssb.length();
+        ssb.append(badge);
+        int end = ssb.length();
+        ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new RelativeSizeSpan(0.82f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return ssb;
+    }
+
     private static Object buildRestoredTextFromEntry(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
         if (ctorTextBuilderEmpty == null || mT6mBuild == null || fTextBuilderCharSeq == null) return null;
         try {
@@ -572,7 +788,7 @@ public final class MessengerRecalledMessageKeeper {
             copyT6nFieldsToBuilder(tombstoneVsb, builder);
             String body = formatRestoredEntryBody(entry);
             CharSequence styled = MessengerSettings.isRecalledBadgeEnabled()
-                    ? buildBadgedText(body)
+                    ? buildBadgedText(body, entry)
                     : body;
             fTextBuilderCharSeq.set(builder, styled);
             attachSpannableMetadata(builder, styled);
@@ -872,23 +1088,30 @@ public final class MessengerRecalledMessageKeeper {
 
     private static Object attachMustacheToLiveVsb(Object liveVsb, MessengerRecalledVaultStore.VaultEntry entry) {
         if (liveVsb == null || entry == null || !MessengerSettings.isRecalledBadgeEnabled()) return null;
+        return attachCustomMustacheToLiveVsb(liveVsb, formatMediaMustacheBadge(entry));
+    }
+
+    private static Object attachCustomMustacheToLiveVsb(Object liveVsb, String badgeText) {
+        if (liveVsb == null || badgeText == null || badgeText.isEmpty()) return null;
         if (mT6nWithMeta == null || mustacheKeySingleton == null || ctorMustacheVal == null) return null;
         try {
-            String badge = formatMediaMustacheBadge(entry);
-            Object val = ctorMustacheVal.newInstance(badge, null, Boolean.FALSE);
+            Object val = ctorMustacheVal.newInstance(badgeText, null, Boolean.FALSE);
             return mT6nWithMeta.invoke(liveVsb, mustacheKeySingleton, val);
         } catch (Throwable t) {
-            MessengerLogger.w("attachMustacheToLiveVsb skipped: " + t.getMessage());
+            MessengerLogger.w("attachCustomMustacheToLiveVsb skipped: " + t.getMessage());
             return null;
         }
     }
 
     /**
      * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): prevents Meta's
-     * killswitch from suppressing X0R's recalled media badge while preserving stock behavior.
+     * killswitch from suppressing X0R's recalled/edited/translated badges while preserving stock behavior.
      */
     public static boolean shouldSuppressMustache(String text, boolean stockSuppressed) {
-        if (text != null && containsRecalledBadge(text)) {
+        if (text != null && (containsRecalledBadge(text)
+                || containsEditedBadge(text)
+                || containsTranslatedBadge(text)
+                || MessengerTimestampHelper.containsTimestampBadge(text))) {
             return false;
         }
         return stockSuppressed;
@@ -896,15 +1119,130 @@ public final class MessengerRecalledMessageKeeper {
 
     /**
      * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): styles X0R's
-     * recalled media badge in bold crimson while leaving all stock mustache labels untouched.
+     * recalled (crimson), edited (amber), translated (teal), and exact timestamp (slate) badges
+     * while leaving stock labels untouched.
      */
     public static CharSequence styleMustacheText(CharSequence raw) {
         if (raw == null || raw.length() == 0) return raw;
-        if (!containsRecalledBadge(raw.toString())) return raw;
+        String s = raw.toString();
+        int color = 0;
+        boolean bold = true;
+        if (containsRecalledBadge(s)) {
+            color = BADGE_CRIMSON;
+        } else if (containsEditedBadge(s)) {
+            color = BADGE_AMBER;
+        } else if (containsTranslatedBadge(s)) {
+            color = BADGE_TEAL;
+        } else if (MessengerTimestampHelper.containsTimestampBadge(s)) {
+            color = BADGE_SLATE;
+            bold = false;
+        } else {
+            return raw;
+        }
         SpannableStringBuilder ssb = new SpannableStringBuilder(raw);
-        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new ForegroundColorSpan(color), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (bold) {
+            ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return ssb;
+    }
+
+    static String formatEditedMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
+        String orig = entry != null ? entry.originalTextBeforeEdit() : "";
+        if (orig.length() > 72) orig = orig.substring(0, 71) + "…";
+        orig = orig.replace('\n', ' ');
+        return MessengerI18n.t(
+                "[Đã sửa · Gốc: \"" + orig + "\"]",
+                "[Edited · Orig: \"" + orig + "\"]");
+    }
+
+    static String formatTranslatedMustacheBadge(String translated) {
+        String clean = translated != null ? translated.trim().replace('\n', ' ') : "";
+        if (clean.length() > 140) clean = clean.substring(0, 139) + "…";
+        return MessengerI18n.t("[Dịch: " + clean + "]", "[Translated: " + clean + "]");
+    }
+
+    static boolean containsEditedBadge(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.contains("[Đã sửa") || s.contains("[Edited");
+    }
+
+    static boolean containsTranslatedBadge(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.contains("[Dịch:") || s.contains("[Translated:");
+    }
+
+    /**
+     * Fires a local non-root Android notification when another user recalls a message,
+     * deep-linking directly to {@code zaxor-messenger://recalled-vault?thread=...}.
+     */
+    static void fireInstantRecallNotification(MessengerRecalledVaultStore.VaultEntry entry) {
+        if (entry == null || entry.isSelf) return;
+        if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                || !MessengerSettings.isRecalledInstantAlertEnabled()) {
+            return;
+        }
+        String key = entry.primaryKey();
+        if (key.isEmpty() || !NOTIFIED_RECALL_KEYS.add(key)) return;
+        if (NOTIFIED_RECALL_KEYS.size() > 500) {
+            NOTIFIED_RECALL_KEYS.clear();
+            NOTIFIED_RECALL_KEYS.add(key);
+        }
+        try {
+            Context ctx = MessengerSettings.getAppContext();
+            if (ctx == null) return;
+            if (Build.VERSION.SDK_INT >= 33
+                    && ctx.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(
+                        RECALL_ALERT_CHANNEL_ID,
+                        MessengerI18n.t("Cảnh báo thu hồi tin nhắn (X0R)", "Recalled Message Alerts (X0R)"),
+                        NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription(MessengerI18n.t(
+                        "Thông báo ngay khi ai đó thu hồi tin nhắn trong Messenger",
+                        "Notifies immediately when someone unsends a message in Messenger"));
+                nm.createNotificationChannel(ch);
+            }
+            String sender = !entry.senderName.isEmpty()
+                    ? entry.senderName
+                    : MessengerI18n.t("Ai đó", "Someone");
+            String title = MessengerI18n.t(
+                    sender + " vừa thu hồi tin nhắn",
+                    sender + " just unsent a message");
+            String body = entry.displayPreview();
+            if (body.length() > 140) body = body.substring(0, 139) + "…";
+
+            Intent openVault = new Intent(ctx, MessengerSettingsActivity.class);
+            openVault.setAction(Intent.ACTION_VIEW);
+            openVault.setData(Uri.parse("zaxor-messenger://recalled-vault?thread="
+                    + Uri.encode(entry.threadFilterKey())));
+            openVault.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 23) {
+                piFlags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getActivity(ctx, Math.abs(key.hashCode()) & 0x7FFF, openVault, piFlags);
+
+            Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(ctx, RECALL_ALERT_CHANNEL_ID)
+                    : new Notification.Builder(ctx);
+            int smallIcon = ctx.getApplicationInfo().icon != 0
+                    ? ctx.getApplicationInfo().icon
+                    : android.R.drawable.ic_dialog_info;
+            nb.setSmallIcon(smallIcon)
+                    .setContentTitle(title)
+                    .setContentText(body)
+                    .setStyle(new Notification.BigTextStyle().bigText(body))
+                    .setAutoCancel(true)
+                    .setContentIntent(pi);
+            nm.notify(0x5A090000 | (Math.abs(key.hashCode()) & 0xFFFF), nb.build());
+        } catch (Throwable t) {
+            MessengerLogger.w("fireInstantRecallNotification skipped: " + t.getMessage());
+        }
     }
 
     static boolean isViewOnceEntry(MessengerRecalledVaultStore.VaultEntry entry) {
@@ -920,31 +1258,34 @@ public final class MessengerRecalledMessageKeeper {
 
     static String formatMediaMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
         if (entry == null) return MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+        String base;
         if (MessengerRecalledVaultStore.TYPE_PHOTO.equals(entry.contentType)) {
-            if (isViewOnceEntry(entry)) {
-                return MessengerI18n.t("[Đã thu hồi · Ảnh xem 1 lần]", "[Recalled · View-once photo]");
+            base = isViewOnceEntry(entry)
+                    ? MessengerI18n.t("Đã thu hồi · Ảnh xem 1 lần", "Recalled · View-once photo")
+                    : MessengerI18n.t("Đã thu hồi · Hình ảnh", "Recalled · Photo");
+        } else if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType)) {
+            base = isViewOnceEntry(entry)
+                    ? MessengerI18n.t("Đã thu hồi · Video xem 1 lần", "Recalled · View-once video")
+                    : MessengerI18n.t("Đã thu hồi · Video", "Recalled · Video");
+        } else if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(entry.contentType)) {
+            base = MessengerI18n.t("Đã thu hồi · Tin nhắn thoại", "Recalled · Voice");
+        } else if (MessengerRecalledVaultStore.TYPE_STICKER.equals(entry.contentType)) {
+            base = MessengerI18n.t("Đã thu hồi · Nhãn dán", "Recalled · Sticker");
+        } else if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType)) {
+            base = MessengerI18n.t("Đã thu hồi · Tệp", "Recalled · File");
+        } else if (MessengerRecalledVaultStore.TYPE_LINK.equals(entry.contentType)) {
+            base = MessengerI18n.t("Đã thu hồi · Liên kết", "Recalled · Link");
+        } else {
+            base = MessengerI18n.t("Đã thu hồi", "Recalled");
+        }
+        if (MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
+            String tsInfo = MessengerTimestampHelper.formatRecalledInlineTime(
+                    entry.recalledTimestampMs, entry.sentTimestampMs, entry.threadId);
+            if (!tsInfo.isEmpty()) {
+                return "[" + base + " · " + tsInfo + "]";
             }
-            return MessengerI18n.t("[Đã thu hồi · Hình ảnh]", "[Recalled · Photo]");
         }
-        if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType)) {
-            if (isViewOnceEntry(entry)) {
-                return MessengerI18n.t("[Đã thu hồi · Video xem 1 lần]", "[Recalled · View-once video]");
-            }
-            return MessengerI18n.t("[Đã thu hồi · Video]", "[Recalled · Video]");
-        }
-        if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(entry.contentType)) {
-            return MessengerI18n.t("[Đã thu hồi · Tin nhắn thoại]", "[Recalled · Voice]");
-        }
-        if (MessengerRecalledVaultStore.TYPE_STICKER.equals(entry.contentType)) {
-            return MessengerI18n.t("[Đã thu hồi · Nhãn dán]", "[Recalled · Sticker]");
-        }
-        if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType)) {
-            return MessengerI18n.t("[Đã thu hồi · Tệp]", "[Recalled · File]");
-        }
-        if (MessengerRecalledVaultStore.TYPE_LINK.equals(entry.contentType)) {
-            return MessengerI18n.t("[Đã thu hồi · Liên kết]", "[Recalled · Link]");
-        }
-        return MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+        return "[" + base + "]";
     }
 
     // ── Layer 2: ModularSync Delete Delta Applicator ────────────────────────
@@ -996,8 +1337,12 @@ public final class MessengerRecalledMessageKeeper {
                         snap != null ? snap.sentTimestampMs : System.currentTimeMillis(),
                         System.currentTimeMillis(),
                         "modular_delta");
+                boolean alreadyInVault = MessengerRecalledVaultStore.findRecalled(msgId, "") != null;
                 if (MessengerSettings.isRecalledVaultLogEnabled()) {
                     MessengerRecalledVaultStore.recordRecalled(entry);
+                }
+                if (!alreadyInVault && !isSelf) {
+                    fireInstantRecallNotification(entry);
                 }
             }
             return true;
@@ -1319,24 +1664,33 @@ public final class MessengerRecalledMessageKeeper {
         String thumb = "";
         String label = "";
         try {
+            List<String> uris = new ArrayList<>();
+            List<String> labels = new ArrayList<>();
+            // Support BOTH MSYS 590 StickerAssetMessage (holds Photo field!) and legacy StickerMessage (holds Sticker field!)
+            Object photoObj = findFieldObjectByTypeSuffix(stickerMsg, ".Photo");
+            if (photoObj != null) {
+                collectUrisAndStrings(photoObj, 1, uris, labels);
+            }
             Object st = findFieldObjectByTypeSuffix(stickerMsg, ".Sticker");
             if (st != null) {
-                List<String> uris = new ArrayList<>();
-                List<String> labels = new ArrayList<>();
                 collectUrisAndStrings(st, 1, uris, labels);
-                for (String u : uris) {
-                    if (u.startsWith("file://") || u.startsWith("/")) {
-                        bestUrl = u;
-                        break;
-                    }
-                    if (bestUrl.isEmpty()) bestUrl = u;
-                    else if (thumb.isEmpty() && !u.equals(bestUrl)) thumb = u;
+            }
+            if (uris.isEmpty()) {
+                collectUrisAndStrings(stickerMsg, 1, uris, labels);
+            }
+            for (String u : uris) {
+                if (u.startsWith("file://") || u.startsWith("/") || u.startsWith("content://")) {
+                    bestUrl = u;
+                    break;
                 }
-                for (String l : labels) {
-                    if (l.length() >= 2 && l.length() <= 80 && !isAllDigits(l)) {
-                        label = l;
-                        break;
-                    }
+                if (bestUrl.isEmpty()) bestUrl = u;
+                else if (thumb.isEmpty() && !u.equals(bestUrl)) thumb = u;
+            }
+            for (String l : labels) {
+                if (l.length() >= 2 && l.length() <= 80 && !isAllDigits(l)
+                        && !l.startsWith("m_") && !l.startsWith("mid.$")) {
+                    label = l;
+                    break;
                 }
             }
         } catch (Throwable ignored) {}
@@ -1403,7 +1757,19 @@ public final class MessengerRecalledMessageKeeper {
     // ── Styling & Detection Utilities (Package-Visible for Unit Tests) ──────
 
     static SpannableStringBuilder buildBadgedText(String originalText) {
-        String badge = MessengerI18n.t("[Đã thu hồi]", "[Recalled]");
+        return buildBadgedText(originalText, null);
+    }
+
+    static SpannableStringBuilder buildBadgedText(String originalText, MessengerRecalledVaultStore.VaultEntry entry) {
+        String base = MessengerI18n.t("Đã thu hồi", "Recalled");
+        String badge;
+        if (entry != null && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
+            String tsInfo = MessengerTimestampHelper.formatRecalledInlineTime(
+                    entry.recalledTimestampMs, entry.sentTimestampMs, entry.threadId);
+            badge = tsInfo.isEmpty() ? ("[" + base + "]") : ("[" + base + " · " + tsInfo + "]");
+        } else {
+            badge = "[" + base + "]";
+        }
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(originalText != null ? originalText : "");
         if (ssb.length() > 0) ssb.append('\n');

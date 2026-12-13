@@ -209,6 +209,7 @@ val amoledThemePatch = patch(
     default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
+    category("Appearance")
     dependsOn(nativeSignaturePatch, amoledThemeResourcePatch)
     extendWith(ZALO_EXTENSION_FILE)
 

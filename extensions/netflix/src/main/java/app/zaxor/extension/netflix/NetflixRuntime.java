@@ -215,8 +215,7 @@ public final class NetflixRuntime {
     }
 
     public static boolean shouldDisablePip(boolean original) {
-        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)
-                || (NetflixSettings.isActive(NetflixPatchFeature.UNLOCK_CODECS_HDR) && NetflixSettings.isUnlockPip())) {
+        if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)) {
             return false;
         }
         return original;
@@ -1561,80 +1560,50 @@ public final class NetflixRuntime {
             }
             NetflixSettings.init(ctx);
             float d = ctx.getResources().getDisplayMetrics().density;
-            int pad = Math.round(14 * d);
-            int margin = Math.round(12 * d);
-
-            LinearLayout card = new LinearLayout(ctx);
+            boolean vi = NetflixI18n.isVietnamese();
+            int active = 0;
+            for (NetflixPatchFeature f : NetflixPatchFeature.values()) {
+                if (NetflixSettings.isActive(f)) active++;
+            }
+            String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                    vi, active, NetflixSettings.isPaused());
+            app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                    new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                            "Netflix X0R",
+                            sub,
+                            "CINEMA",
+                            0xFFE50914,
+                            0xFFB91C1C,
+                            NetflixSettings.isPaused(),
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    openSettings(ctx);
+                                }
+                            }
+                    );
+            View card = app.zaxor.aurora.AuroraExclusiveSettingsEntry.buildCard(ctx, spec);
             card.setTag("zaxor_netflix_settings_banner");
-            card.setOrientation(LinearLayout.HORIZONTAL);
-            card.setGravity(Gravity.CENTER_VERTICAL);
-            card.setPadding(pad, Math.round(12 * d), pad, Math.round(12 * d));
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(0xFF1A1A1A);
-            bg.setCornerRadius(12 * d);
-            bg.setStroke(Math.round(1.5f * d), 0xFFE50914);
-            card.setBackground(bg);
-
-            LinearLayout textCol = new LinearLayout(ctx);
-            textCol.setOrientation(LinearLayout.VERTICAL);
-            textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            TextView title = new TextView(ctx);
-            title.setText("Netflix Aurora  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
-            title.setTextColor(Color.WHITE);
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-            title.setTypeface(Typeface.DEFAULT_BOLD);
-            textCol.addView(title);
-
-            TextView sub = new TextView(ctx);
-            sub.setText(NetflixI18n.t(
-                    "Mở cài đặt nâng cao • Thể loại ẩn (4799) • Hẹn giờ ngủ",
-                    "Open advanced settings • Hidden Categories (4799) • Sleep Timer"));
-            sub.setTextColor(0xFFB3B3B3);
-            sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            textCol.addView(sub);
-            card.addView(textCol);
-
-            TextView pill = new TextView(ctx);
-            pill.setText(NetflixI18n.t("MỞ", "OPEN"));
-            pill.setTextColor(Color.WHITE);
-            pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            pill.setTypeface(Typeface.DEFAULT_BOLD);
-            pill.setPadding(Math.round(12 * d), Math.round(6 * d), Math.round(12 * d), Math.round(6 * d));
-            GradientDrawable pillBg = new GradientDrawable();
-            pillBg.setColor(0xFFE50914);
-            pillBg.setCornerRadius(16 * d);
-            pill.setBackground(pillBg);
-            card.addView(pill);
-
-            card.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openSettings(ctx);
-                }
-            });
 
             if (group instanceof LinearLayout) {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.setMargins(margin, margin, margin, Math.round(6 * d));
                 group.addView(card, 0, lp);
             } else {
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 lp.gravity = Gravity.TOP;
-                lp.setMargins(margin, margin, margin, 0);
                 if (group.getChildCount() > 0) {
                     View child0 = group.getChildAt(0);
                     child0.setPadding(
                             child0.getPaddingLeft(),
-                            child0.getPaddingTop() + Math.round(76 * d),
+                            child0.getPaddingTop() + Math.round(74 * d),
                             child0.getPaddingRight(),
                             child0.getPaddingBottom());
                 }
                 group.addView(card, lp);
             }
-            NetflixLogger.info("Attached Netflix Aurora banner to App Settings");
+            NetflixLogger.info("Attached Netflix X0R banner to App Settings");
         } catch (Throwable t) {
             NetflixLogger.error("attachSettingsBanner failed", t);
         }
@@ -1690,7 +1659,7 @@ public final class NetflixRuntime {
                         textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
                         TextView title = new TextView(activity);
-                        title.setText("Netflix Aurora  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
+                        title.setText("Netflix X0R  •  " + NetflixSettings.getAppliedCount() + NetflixI18n.t(" bản vá", " patches"));
                         title.setTextColor(Color.WHITE);
                         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
                         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1729,7 +1698,7 @@ public final class NetflixRuntime {
                         lp.gravity = Gravity.BOTTOM;
                         lp.setMargins(Math.round(14 * d), 0, Math.round(14 * d), Math.round(32 * d));
                         root.addView(bar, lp);
-                        NetflixLogger.info("Attached Netflix Aurora overlay bar to App Settings Activity");
+                        NetflixLogger.info("Attached Netflix X0R overlay bar to App Settings Activity");
                     } catch (Throwable t) {
                         NetflixLogger.error("attachSettingsActivityOverlay inner failed", t);
                     }
@@ -1773,7 +1742,7 @@ public final class NetflixRuntime {
 
                         TextView pill = new TextView(activity);
                         pill.setTag("zaxor_my_netflix_pill");
-                        pill.setText("⚙ Hub");
+                        pill.setText("⚙ X0R");
                         pill.setTextColor(Color.WHITE);
                         pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
                         pill.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1798,7 +1767,7 @@ public final class NetflixRuntime {
                         lp.gravity = Gravity.BOTTOM | Gravity.END;
                         lp.setMargins(0, 0, Math.round(16 * d), Math.round(92 * d));
                         root.addView(pill, lp);
-                        NetflixLogger.info("Attached Netflix Aurora pill to My Netflix");
+                        NetflixLogger.info("Attached Netflix X0R pill to My Netflix");
                     } catch (Throwable t) {
                         NetflixLogger.error("attachMyNetflixPill inner failed", t);
                     }
@@ -3664,8 +3633,8 @@ public final class NetflixRuntime {
 
             Intent settingsIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("zaxor-netflix://settings"), context, NetflixSettingsActivity.class);
             list.add(new ShortcutInfo.Builder(context, "zaxor_netflix_settings")
-                    .setShortLabel("Netflix Aurora")
-                    .setLongLabel(NetflixI18n.t("Cài đặt Netflix Aurora", "Netflix Aurora Settings"))
+                    .setShortLabel("Netflix X0R")
+                    .setLongLabel(NetflixI18n.t("Cài đặt Netflix X0R", "Netflix X0R Settings"))
                     .setIcon(Icon.createWithResource(context, android.R.drawable.ic_menu_preferences))
                     .setIntent(settingsIntent)
                     .build());

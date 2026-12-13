@@ -393,11 +393,18 @@ public final class ZaxorSettingsPage {
         attach(root, anchor, 0L, 0L, feature3);
     }
 
+    private static volatile long cachedApkUpdateTime = -1L;
+    private static volatile boolean masksPersisted;
+
     private static long currentApkUpdateTime(Context context) {
         if (context == null) return 0L;
+        long cached = cachedApkUpdateTime;
+        if (cached >= 0L) return cached;
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            return info != null ? info.lastUpdateTime : 0L;
+            long t = info != null ? info.lastUpdateTime : 0L;
+            cachedApkUpdateTime = t;
+            return t;
         } catch (Throwable ignored) {
             return 0L;
         }
@@ -405,9 +412,15 @@ public final class ZaxorSettingsPage {
 
     private static void persistAppliedMasks(Context context, long f1, long f2, long f3) {
         if (context == null || (f1 == 0L && f2 == 0L && f3 == 0L)) return;
-        lastFeatures |= f1;
-        lastFeatures2 |= f2;
-        lastFeatures3 |= f3;
+        long next1 = lastFeatures | f1;
+        long next2 = lastFeatures2 | f2;
+        long next3 = lastFeatures3 | f3;
+        if (masksPersisted && next1 == lastFeatures && next2 == lastFeatures2 && next3 == lastFeatures3) {
+            return;
+        }
+        lastFeatures = next1;
+        lastFeatures2 = next2;
+        lastFeatures3 = next3;
         try {
             long buildTime = currentApkUpdateTime(context);
             SharedPreferences sp = ZaxorPrefs.of(context);
@@ -415,6 +428,7 @@ public final class ZaxorSettingsPage {
                     && sp.getLong(PREF_MASK_1, 0L) == lastFeatures
                     && sp.getLong(PREF_MASK_2, 0L) == lastFeatures2
                     && sp.getLong(PREF_MASK_3, 0L) == lastFeatures3) {
+                masksPersisted = true;
                 return;
             }
             sp.edit()
@@ -423,6 +437,7 @@ public final class ZaxorSettingsPage {
                 .putLong(PREF_MASK_2, lastFeatures2)
                 .putLong(PREF_MASK_3, lastFeatures3)
                 .apply();
+            masksPersisted = true;
         } catch (Throwable ignored) { }
     }
 
@@ -525,7 +540,7 @@ public final class ZaxorSettingsPage {
             String globalLang = AuroraConfig.getLanguageMode(context);
             String desired = app.zaxor.aurora.AuroraI18n.LANG_AUTO.equals(globalLang) ? "" : globalLang;
             if (!desired.equals(ZaxorPrefs.languageOverride(context))) {
-                ZaxorPrefs.of(context).edit().putString(ZaxorPrefs.LANGUAGE_OVERRIDE, desired).commit();
+                ZaxorPrefs.of(context).edit().putString(ZaxorPrefs.LANGUAGE_OVERRIDE, desired).apply();
             }
         } else {
             String legacyLang = ZaxorPrefs.languageOverride(context);
@@ -658,8 +673,19 @@ public final class ZaxorSettingsPage {
             else rebuildTabs.run();
         });
         LinearLayout list = page.findViewById(android.R.id.content).findViewWithTag("zaxor-list");
+        list.setLayoutTransition(null);
         app.zaxor.aurora.AuroraI18n.applyLayoutDirection(list,
             app.zaxor.aurora.AuroraI18n.resolveForAurora(context, vietnamese));
+        // Show the full-screen canvas immediately (< 8ms) so tapping Zalo Settings never freezes,
+        // then populate all rows & Hero/Studios on the next frame with zero-IPC caches warm.
+        page.show();
+        Window pageWindow = page.getWindow();
+        if (pageWindow != null) {
+            pageWindow.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        }
+        list.post(() -> {
+            if (!page.isShowing()) return;
+            ZaloUi.invalidatePaletteCache();
         if (RestartPrompt.anyPending()) {
             list.addView(ZaloUi.banner(context,
                 vietnamese ? "Một số thay đổi cần khởi động lại Zalo để áp dụng." : "Some changes need a Zalo restart to apply.",
@@ -2991,8 +3017,21 @@ public final class ZaxorSettingsPage {
                         public String getLastErrorExcerpt() {
                             return ZaxorLog.recentRedactedExcerpt(3000);
                         }
+
+                        @Override
+                        public boolean isLoggingDisabled() {
+                            return ZaxorLog.isAvailable() && ZaxorLog.isOff();
+                        }
+
+                        @Override
+                        public boolean enableLoggingNow(android.app.Activity activity) {
+                            if (!ZaxorLog.isAvailable()) return false;
+                            ZaxorLog.setOff(activity != null ? activity : appCtx, false);
+                            return !ZaxorLog.isOff();
+                        }
                     });
                 Runnable reopenHub = () -> {
+                    ZaloUi.invalidatePaletteCache();
                     reopeningForTheme[0] = true;
                     page.dismiss();
                     show(context, darkMode, state, restartSnapshot, navigationTabsChanged, liquidGlassChanged, restartPrompted);
@@ -3021,8 +3060,7 @@ public final class ZaxorSettingsPage {
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "settings search attach failed", failure);
         }
-        page.show();
-        page.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        });
     }
 
     static int countActiveSwitches(View root) {
@@ -3361,15 +3399,16 @@ public final class ZaxorSettingsPage {
         line.setPadding(0, ZaloUi.px(context, 8), 0, ZaloUi.px(context, 8));
         TextView name = ZaloUi.text(context, label, darkMode);
         name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        name.setSingleLine(true);
+        app.zaxor.aurora.AuroraTextSafety.configureTitle(name, 2);
         line.addView(name, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f));
         TextView shown = ZaloUi.text(context, value, darkMode);
         shown.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         shown.setTextColor(ZaloUi.secondaryText(darkMode));
+        app.zaxor.aurora.AuroraTextSafety.configureSubtitle(shown, 2);
         shown.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams shownParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        shownParams.leftMargin = ZaloUi.px(context, 12);
+        LinearLayout.LayoutParams shownParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.1f);
+        shownParams.setMarginStart(ZaloUi.px(context, 12));
         line.addView(shown, shownParams);
         panel.addView(line);
     }
@@ -5061,5 +5100,18 @@ public final class ZaxorSettingsPage {
             });
         ZaloUi.setRowNote(ZaloUi.rowTitle(codecsRow), codecsLabel, codecsNote, darkMode);
         SettingsSearch.tagKeywords(codecsRow, "jxl jpeg xl heic heif codec photo upload e2ee feed story nen anh");
+
+        // 8. Dynamic FeatureConfig Flag Inspector & Dev Activity Lab
+        String dynLabel = vietnamese
+            ? "Trình Quét Cờ Động & Dev Lab (Dynamic Flag Inspector)"
+            : "Dynamic Flag Inspector & Dev Activity Lab";
+        String dynNote = vietnamese
+            ? "Tự động quét & ghi đè các cờ cấu hình mới phát sinh trên mọi bản Zalo tương lai (ẩn hoàn toàn token/PII)"
+            : "Dynamically scans & overrides newly added Zalo client config flags across future updates (PII/token redacted)";
+        View dynRow = ZaloUi.row(context, dynLabel, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
+        ZaloUi.setRowNote(ZaloUi.rowTitle(dynRow), dynLabel, dynNote, darkMode);
+        dynRow.setOnClickListener(v -> app.zaxor.extension.zalo.extras.ZaloDynamicFlagLab.open(context, vietnamese));
+        SettingsSearch.tagKeywords(dynRow, "dynamic flag inspector remote config feature flag dev activity lab quet co an");
+        list.addView(dynRow);
     }
 }

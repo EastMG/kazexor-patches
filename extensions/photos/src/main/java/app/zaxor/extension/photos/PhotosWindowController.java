@@ -1110,6 +1110,30 @@ public final class PhotosWindowController {
                 || className.contains(".settings.");
     }
 
+    private static void attachExclusiveSettingsEntry(final Activity activity) {
+        try {
+            boolean vi = PhotosI18n.isVietnamese();
+            int active = 0;
+            for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
+                if (PhotosSettings.isFeatureActive(f)) active++;
+            }
+            String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                    vi, active, PhotosSettings.isMasterPaused());
+            app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                    new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                            "Photos X0R",
+                            sub,
+                            "STUDIO",
+                            Color.parseColor("#4285F4"),
+                            Color.parseColor("#34A853"),
+                            PhotosSettings.isMasterPaused(),
+                            () -> PhotosAppLock.runWhenUnlocked(activity, () -> PhotosRuntime.openSettingsHub(activity))
+                    );
+            app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void applyFloatingPill(Activity activity, boolean isHome) {
         Window w = activity.getWindow();
         if (w == null) return;
@@ -1120,8 +1144,12 @@ public final class PhotosWindowController {
 
         String clsName = activity.getClass().getName();
         boolean isStockSettings = isStockPhotosSettingsClass(clsName);
-        boolean want = (isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL))
-                || isStockSettings;
+        if (isStockSettings) {
+            if (existing != null) vg.removeView(existing);
+            attachExclusiveSettingsEntry(activity);
+            return;
+        }
+        boolean want = isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL);
         if (!want) {
             if (existing != null) vg.removeView(existing);
             return;

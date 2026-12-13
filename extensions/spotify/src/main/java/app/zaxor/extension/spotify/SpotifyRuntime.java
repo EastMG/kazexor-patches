@@ -148,6 +148,7 @@ public final class SpotifyRuntime {
                     public void run() {
                         attachWindowCallback(activity);
                         applyWindowEnhancements(activity);
+                        syncExclusiveSettingsEntry(activity);
                     }
                 });
             }
@@ -467,6 +468,38 @@ public final class SpotifyRuntime {
         try {
             AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
             if (am != null) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir, AudioManager.FLAG_SHOW_UI);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void syncExclusiveSettingsEntry(final Activity activity) {
+        if (activity == null || activity instanceof SpotifySettingsActivity) return;
+        try {
+            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(activity, "settings")) {
+                String lang = SpotifySettings.getLanguage();
+                boolean vi = "vi".equalsIgnoreCase(lang)
+                        || ("auto".equalsIgnoreCase(lang)
+                        && "vi".equalsIgnoreCase(java.util.Locale.getDefault().getLanguage()));
+                int active = 0;
+                for (SpotifyPatchFeature f : SpotifyPatchFeature.values()) {
+                    if (SpotifySettings.isFeatureActive(f)) active++;
+                }
+                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                        vi, active, SpotifySettings.isMasterPaused());
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                                "Spotify X0R",
+                                sub,
+                                "STUDIO",
+                                Color.parseColor("#1DB954"),
+                                Color.parseColor("#0EA5E9"),
+                                SpotifySettings.isMasterPaused(),
+                                () -> openSettingsHub(activity)
+                        );
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+            } else {
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+            }
         } catch (Throwable ignored) {
         }
     }

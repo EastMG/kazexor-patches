@@ -100,7 +100,7 @@ class PatchNameOriginalityTest {
         val crossAppDups = globalNames.filterValues { it.size > 1 }
         assertEquals(emptyMap(), crossAppDups, "Duplicate cross-app patch names across KazeXor portfolio: $crossAppDups")
         val totalPatches = perAppNames.values.sumOf { it.size }
-        assertEquals(404, totalPatches, "Expected 404 unique modular patches across the 7-app KazeXor portfolio (Locket 65, Zalo 61, Google Maps 48, Google Photos 36, Netflix 71, Spotify 40, Messenger 83)")
+        assertEquals(493, totalPatches, "Expected 493 unique modular patches across the 8-app KazeXor portfolio")
     }
 
     @Test
@@ -111,7 +111,7 @@ class PatchNameOriginalityTest {
             """"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|/\*[\s\S]*?\*/|//[^\n]*""",
         )
         val violations = mutableListOf<String>()
-        for (app in listOf("locket", "maps", "messenger", "netflix", "photos", "spotify")) {
+        for (app in listOf("instagram", "locket", "maps", "messenger", "netflix", "photos", "spotify")) {
             val extMain = File(root, "extensions/$app/src/main/java")
             extMain.walkTopDown()
                 .filter { it.isFile && it.extension == "java" }

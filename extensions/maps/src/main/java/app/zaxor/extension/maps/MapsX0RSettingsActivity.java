@@ -775,6 +775,11 @@ public final class MapsX0RSettingsActivity extends Activity {
                     t("Lưu báo cáo runtime ra tệp .txt sạch sẽ", "Save runtime diagnostic snapshot to app files"),
                     () -> MapsViewDeclutterAndZoomEngine.exportDebugSnapshot(this));
         }
+        if (ZaxorMapsPrefs.phenotypeLabPatched()) {
+            addActionRow(box, t("Phòng Lab Cờ Ẩn Phenotype & Dev (Live)", "Phenotype & Hidden Features Lab (Live)"),
+                    t("Quét & ghi đè cờ 3D/Immersive/Lane/EV ẩn và mở Dev Activities", "Scan & override hidden 3D/Immersive/Lane/EV Phenotype flags"),
+                    () -> MapsPhenotypeLab.open(this, isViUi()));
+        }
 
         // 4. Language, Backup, Support & Diagnostics
         addSectionTitle(box, t("Ngôn ngữ, Sao lưu, Hỗ trợ & Chẩn đoán", "Language, Backup, Support & Diagnostics"));

@@ -9,6 +9,7 @@
 package app.zaxor.extension.messenger;
 
 import android.app.Activity;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -33,6 +34,7 @@ import java.util.concurrent.Executors;
  */
 public final class MessengerSettingsActivity extends Activity {
     private static final int REQ_SAF_IMPORT = 0x5A77;
+    private static final int REQ_VAULT_KEYGUARD = 0x5A78;
     private static final String STATE_PENDING_SAF_DEST = "zaxor_state_saf_dest";
 
     private static final long MAX_FONT_BYTES = 20L * 1024 * 1024;
@@ -78,6 +80,8 @@ public final class MessengerSettingsActivity extends Activity {
     }
 
     private boolean mounted;
+    private String pendingVaultDeepLinkThread;
+    private Runnable pendingVaultKeyguardCallback;
     private String pendingDestFile;
     private long pendingMaxBytes;
     private volatile Uri deferredSafUri;
@@ -100,6 +104,62 @@ public final class MessengerSettingsActivity extends Activity {
                 pendingDestFile = restored;
                 pendingMaxBytes = maxBytesForFile(restored);
             }
+        }
+        captureDeepLinkIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        captureDeepLinkIntent(intent);
+        if (mounted && pendingVaultDeepLinkThread != null && !MessengerAppLock.isLockedOrTimedOut()) {
+            openPendingVaultDeepLink();
+        }
+    }
+
+    private void captureDeepLinkIntent(Intent intent) {
+        if (intent == null) return;
+        Uri data = intent.getData();
+        if (data != null && "zaxor-messenger".equalsIgnoreCase(data.getScheme())
+                && "recalled-vault".equalsIgnoreCase(data.getHost())) {
+            String t = data.getQueryParameter("thread");
+            pendingVaultDeepLinkThread = t != null ? t.trim() : "";
+        }
+    }
+
+    private void openPendingVaultDeepLink() {
+        String threadFilter = pendingVaultDeepLinkThread;
+        if (threadFilter == null) return;
+        pendingVaultDeepLinkThread = null;
+        final MessengerSettingsUi ui = new MessengerSettingsUi(this, MessengerSettings.resolveUiLight(this));
+        MAIN.post(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                MessengerRecalledVaultStudio.show(this, ui, null, threadFilter);
+            }
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    void requestLegacyVaultKeyguard(Runnable onUnlocked) {
+        try {
+            KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+            if (km == null || !km.isDeviceSecure()) {
+                if (onUnlocked != null) onUnlocked.run();
+                return;
+            }
+            Intent confirm = km.createConfirmDeviceCredentialIntent(
+                    MessengerI18n.t("Mở khóa Kho tin nhắn thu hồi", "Unlock Recalled Message Vault"),
+                    MessengerI18n.t("Nhập mã PIN hoặc mẫu hình của thiết bị", "Enter your device PIN or pattern"));
+            if (confirm == null) {
+                if (onUnlocked != null) onUnlocked.run();
+                return;
+            }
+            pendingVaultKeyguardCallback = onUnlocked;
+            startActivityForResult(confirm, REQ_VAULT_KEYGUARD);
+        } catch (Throwable t) {
+            pendingVaultKeyguardCallback = null;
+            MessengerLogger.w("requestLegacyVaultKeyguard failed: " + t.getMessage());
         }
     }
 
@@ -128,6 +188,9 @@ public final class MessengerSettingsActivity extends Activity {
         if (req != null && !MessengerAppLock.isLockedOrTimedOut() && isSafeDestFileName(req.destFileName)) {
             pendingCallback = req.onImported;
             launchDocumentPicker(req.mimeType, req.destFileName, req.maxBytes);
+        }
+        if (pendingVaultDeepLinkThread != null && !MessengerAppLock.isLockedOrTimedOut()) {
+            openPendingVaultDeepLink();
         }
     }
 
@@ -244,6 +307,14 @@ public final class MessengerSettingsActivity extends Activity {
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_VAULT_KEYGUARD) {
+            Runnable cb = pendingVaultKeyguardCallback;
+            pendingVaultKeyguardCallback = null;
+            if (resultCode == RESULT_OK && cb != null && !isFinishing() && !isDestroyed()) {
+                cb.run();
+            }
+            return;
+        }
         if (requestCode != REQ_SAF_IMPORT) return;
         final String dest = pendingDestFile;
         final long max = pendingMaxBytes > 0L ? Math.min(pendingMaxBytes, maxBytesForFile(dest)) : maxBytesForFile(dest);

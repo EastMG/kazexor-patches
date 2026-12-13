@@ -41,7 +41,7 @@ private const val TYPEFACE = "Landroid/graphics/Typeface;"
 val useOwnFontPatch = bytecodePatch(
     name = "Use system or custom font",
     description = "Replaces Meta's bundled Optimistic and Roboto typefaces across Messenger's layout, repository, Roboto loader, and composer EditText with your system or custom .ttf/.otf font. [Toggle in Settings: Restart]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

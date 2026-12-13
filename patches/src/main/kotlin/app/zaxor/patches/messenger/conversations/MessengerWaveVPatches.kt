@@ -54,7 +54,7 @@ val miniChatBoundsRotationGuardPatch = bytecodePatch(
 val preSendExifScrubberPatch = bytecodePatch(
     name = "Strip photo GPS & EXIF before send",
     description = "Losslessly strips GPS coordinates, camera make/model, serial number, timestamps, IPTC, and XMP metadata from JPEG photos before sending while preserving image pixels and orientation. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_PRIVACY)

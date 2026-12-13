@@ -48,6 +48,18 @@ object MessengerConstants {
     const val APP_LOCK_CLASS = "${EXTENSION_PREFIX}MessengerAppLock;"
     const val WAVE_V_CLASS = "${EXTENSION_PREFIX}MessengerWaveVHelpers;"
     const val RECALLED_KEEPER_CLASS = "${EXTENSION_PREFIX}MessengerRecalledMessageKeeper;"
+    const val PHISHING_GUARD_CLASS = "${EXTENSION_PREFIX}MessengerPhishingGuard;"
+    const val TRANSLATOR_CLASS = "${EXTENSION_PREFIX}MessengerTranslatorEngine;"
+    const val MEDIA_HD_SAVER_CLASS = "${EXTENSION_PREFIX}MessengerMediaHdSaver;"
+    const val AUTO_REPLY_CLASS = "${EXTENSION_PREFIX}MessengerAutoReplyEngine;"
+    const val WAVE6_CLASS = "${EXTENSION_PREFIX}MessengerWave6Helpers;"
+    const val WAVE7_CLASS = "${EXTENSION_PREFIX}MessengerWave7Helpers;"
+    const val WAVE8_CLASS = "${EXTENSION_PREFIX}MessengerWave8Helpers;"
+    const val WAVE9_CLASS = "${EXTENSION_PREFIX}MessengerWave9Helpers;"
+    const val WAVE10_CLASS = "${EXTENSION_PREFIX}MessengerWave10Helpers;"
+    const val WAVE11_CLASS = "${EXTENSION_PREFIX}MessengerWave11Helpers;"
+    const val WAVE13_CLASS = "${EXTENSION_PREFIX}MessengerWave13Helpers;"
+    const val QUICKSNAP_VAULT_CLASS = "${EXTENSION_PREFIX}MessengerQuicksnapVault;"
 
     const val SETTINGS_ACTIVITY_NAME = "app.zaxor.extension.messenger.MessengerSettingsActivity"
 
@@ -72,15 +84,15 @@ object MessengerConstants {
     val COMPATIBILITY_MESSENGER = Compatibility(
         name = "Messenger",
         packageName = PACKAGE_NAME,
-        description = "Meta Messenger with Aurora 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora v4.0 control hub.",
+        description = "Meta Messenger 590.0.0.61.199 with Zaxor X0R 111-patch curated flagship suite: Recalled & Edit History Vault, Exact Message Timestamps (HH:mm:ss & timezone), Ephemeral Capture & Stealth Screenshot, Per-Chat Biometric Lock, Scheduled Dispatch, Time-Machine Jump, E2EE Pinned Banner, Floating Video Player, Keyword Shield, VIP Radar, Clean Inbox Anti-Spinner, Inline Translator, Phishing Guard, MediaView HD Saver, Smart Auto-Reply, GPU AGSL iOS 27.3 RC Liquid Glass, and Aurora X0R Control Hub.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66FF,
         formFactor = FormFactor.MOBILE,
         signatures = setOf(META_CERT_SHA256_API33, META_CERT_SHA256_LEGACY),
         targets = listOf(
-            AppTarget(version = "590.0.0.61.199", minSdk = 28),
-            AppTarget(version = "589.0.0.118.98", minSdk = 28),
-            AppTarget(version = null, isExperimental = true, minSdk = 28),
+            // Supports ALL 590.0.0.61.199 builds across Android 8.0+ (armeabi-v7a, minSdk 26)
+            // and Android 9.0+ (arm64-v8a, minSdk 28) on every OEM (Samsung, Xiaomi, Pixel, Oppo, Vivo, etc.)
+            AppTarget(version = "590.0.0.61.199", minSdk = 26),
         ),
     )
 }
@@ -118,6 +130,7 @@ internal object MessengerFeatureId {
     const val SHOW_RECOVERY_CODE = "show_recovery_code"
     const val PRE_SEND_EXIF_SCRUBBER = "pre_send_exif_scrubber"
     const val RECALLED_MESSAGE_VAULT = "recalled_message_vault"
+    const val PHISHING_LINK_GUARD = "phishing_link_guard"
 
     // 3. Ads, Meta AI & Telemetry (11)
     const val HIDE_INBOX_ADS = "hide_inbox_ads"
@@ -176,8 +189,74 @@ internal object MessengerFeatureId {
     const val OPEN_LINKS_EXTERNALLY = "open_links_externally"
     const val DISABLE_DISAPPEARING_SWIPE = "disable_disappearing_swipe"
     const val BOLD_ITALIC_TEXT = "bold_italic_text"
+    const val CONFIRM_BEFORE_LIKE = "confirm_before_like"
+    const val INLINE_TRANSLATE = "inline_translate"
+    const val SMART_AUTO_REPLY = "smart_auto_reply"
+    const val EXACT_MESSAGE_TIMESTAMPS = "exact_message_timestamps"
+    const val X0R_EPHEMERAL_CAPTURE = "x0r_ephemeral_capture"
+    const val X0R_BLOCK_UPDATE_NAGS = "x0r_block_update_nags"
+    const val X0R_FREE_LANDSCAPE = "x0r_free_landscape"
+    const val X0R_STORY_FREEZE_END = "x0r_story_freeze_end"
+    const val X0R_SILENT_INCOMING_CALLS = "x0r_silent_incoming_calls"
+    const val X0R_DEEP_PRIVACY_FIREWALL = "x0r_deep_privacy_firewall"
+    const val X0R_PER_CHAT_LOCK = "x0r_per_chat_lock"
+    const val X0R_SCHEDULED_DISPATCH = "x0r_scheduled_dispatch"
+    const val X0R_THREAD_TIME_JUMP = "x0r_thread_time_jump"
+    const val X0R_E2EE_PINNED_BANNER = "x0r_e2ee_pinned_banner"
+    const val X0R_UNIVERSAL_VIEW_ONCE = "x0r_universal_view_once"
+    const val X0R_INLINE_VIDEO_PIP = "x0r_inline_video_pip"
+    const val X0R_CLIPBOARD_IMAGE_PASTE = "x0r_clipboard_image_paste"
+    const val X0R_NATIVE_CAMERA_STORY = "x0r_native_camera_story"
+    const val X0R_CLEAN_INBOX_SUBTABS = "x0r_clean_inbox_subtabs"
+    const val X0R_KEYWORD_SHIELD = "x0r_keyword_shield"
+    const val X0R_STRANGER_SEND_GUARD = "x0r_stranger_send_guard"
+    const val X0R_VIP_PRESENCE_RADAR = "x0r_vip_presence_radar"
+    const val X0R_CUSTOM_CHAT_AUDIO = "x0r_custom_chat_audio"
+    const val X0R_ACTION_MENU_EDITOR = "x0r_action_menu_editor"
+    const val X0R_BATCH_SELECT_RESTRICTED = "x0r_batch_select_restricted"
+    const val X0R_CALL_CAPTIONS_BRIDGE = "x0r_call_captions_bridge"
+    const val X0R_SEND_ANY_FILE = "x0r_send_any_file"
+    const val X0R_QUICK_MACROS = "x0r_quick_macros"
+    const val X0R_VOICE_SPEED_STUDIO = "x0r_voice_speed_studio"
+    const val X0R_PRIVACY_BLUR_MODE = "x0r_privacy_blur_mode"
+    const val X0R_CUSTOM_WALLPAPER = "x0r_custom_wallpaper"
+    const val X0R_AVATAR_HD_VIEWER = "x0r_avatar_hd_viewer"
+    const val X0R_DOUBLE_TAP_ACTION = "x0r_double_tap_action"
+    const val X0R_SMART_CACHE_CLEANER = "x0r_smart_cache_cleaner"
+    const val X0R_CONTACT_NOTES = "x0r_contact_notes"
+    const val X0R_MESSAGE_REMINDER = "x0r_message_reminder"
+    const val X0R_VAULT_ENCRYPTED_BACKUP = "x0r_vault_encrypted_backup"
+    const val X0R_CHAT_FONT_SCALE = "x0r_chat_font_scale"
+    const val X0R_AUTO_MUTE_VIDEOS = "x0r_auto_mute_videos"
+    const val X0R_CHAT_QUICK_DOCK = "x0r_chat_quick_dock"
+    const val X0R_PHOTO_WATERMARK = "x0r_photo_watermark"
+    const val X0R_SENSITIVE_LEAK_GUARD = "x0r_sensitive_leak_guard"
+    const val X0R_VAULT_HTML_EXPORTER = "x0r_vault_html_exporter"
+    // Wave G (10) & Wave H (12) -> 151 total curated patches
+    const val X0R_CUSTOM_APP_ICON = "x0r_custom_app_icon"
+    const val X0R_META_ONE_APP_ICONS = "x0r_meta_one_app_icons"
+    const val X0R_UNLOCK_HIDDEN_FEATURES = "x0r_unlock_hidden_features"
+    const val X0R_QUICKSNAP_DAILY_VAULT = "x0r_quicksnap_daily_vault"
+    const val X0R_CUSTOM_APP_NAME = "x0r_custom_app_name"
+    const val X0R_CUSTOM_ACCENT_COLOR = "x0r_custom_accent_color"
+    const val X0R_HIDE_REELS_TAB_BADGE = "x0r_hide_reels_tab_badge"
+    const val X0R_COMPACT_INBOX_DENSITY = "x0r_compact_inbox_density"
+    const val X0R_HIDE_CHAT_AVATARS_PRIVACY = "x0r_hide_chat_avatars_privacy"
+    const val X0R_OLED_STATUS_NAV_BARS = "x0r_oled_status_nav_bars"
+    const val X0R_HIDE_ACTIVE_NOW_BAR = "x0r_hide_active_now_bar"
+    const val X0R_HIDE_CHANNEL_SUGGESTIONS = "x0r_hide_channel_suggestions"
+    const val X0R_HIDE_MARKETPLACE_THREADS = "x0r_hide_marketplace_threads"
+    const val X0R_DISABLE_LINK_PREVIEWS = "x0r_disable_link_previews"
+    const val X0R_DISABLE_AUTO_PLAY_GIFS = "x0r_disable_auto_play_gifs"
+    const val X0R_COPY_WITHOUT_FORMATTING = "x0r_copy_without_formatting"
+    const val X0R_INCOGNITO_KEYBOARD = "x0r_incognito_keyboard"
+    const val X0R_PREVENT_ACCIDENTAL_VOICE_RECORD = "x0r_prevent_accidental_voice_record"
+    const val X0R_KEEP_SCREEN_ON_IN_CHAT = "x0r_keep_screen_on_in_chat"
+    const val X0R_BLOCK_AD_ATTRIBUTION_LINKS = "x0r_block_ad_attribution_links"
+    const val X0R_VAULT_AUTO_PRUNE_POLICY = "x0r_vault_auto_prune_policy"
+    const val X0R_SESSION_DIAGNOSTICS_DASHBOARD = "x0r_session_diagnostics_dashboard"
 
-    // 7. Media & Voice (8)
+    // 7. Media & Voice (9)
     const val ORIGINAL_PHOTO_QUALITY = "original_photo_quality"
     const val ORIGINAL_VIDEO_PASSTHROUGH = "original_video_passthrough"
     const val FIX_XHE_AUDIO_VIDEO = "fix_xhe_audio_video"
@@ -186,4 +265,6 @@ internal object MessengerFeatureId {
     const val SAVE_ANY_STORY = "save_any_story"
     const val SAVE_VOICE_BUTTON = "save_voice_button"
     const val SAVE_VOICE_MESSAGES = "save_voice_messages"
+    const val MEDIA_VIEW_HD_SAVER = "media_view_hd_saver"
+    const val MOBILECONFIG_DEV_LAB = "mobileconfig_dev_lab"
 }

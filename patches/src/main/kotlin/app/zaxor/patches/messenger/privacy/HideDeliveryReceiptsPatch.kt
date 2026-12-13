@@ -177,7 +177,7 @@ private fun Method.findMonitorSafeDeliverySite(): DeliveryHookSite? {
 val hideDeliveryReceiptsPatch = bytecodePatch(
     name = "Silent delivery receipt blocker",
     description = "Prevents Messenger from publishing /t_dr_batch delivery receipts after draining the batch safely (no queue pile-up). [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_PRIVACY)

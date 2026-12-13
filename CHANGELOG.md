@@ -1,3 +1,39 @@
+## [1.135.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.5...v1.135.0-dev.6) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** use absolute max(baseTop, overlap + gap) in InboxFilter to eliminate 52dp gap below filter dock ([24af20b](https://github.com/k4z3x0r/kazexor-patches/commit/24af20b1d1e16ec4b430cbd2c5be287bb787068b))
+
+## [1.135.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.4...v1.135.0-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** stop InboxFilter swipe fallback from hijacking ZdsTabBar ('Khác') or adding black gap ([#158](https://github.com/k4z3x0r/kazexor-patches/issues/158)), and remove background-warping V-Line slimming ([aafdf00](https://github.com/k4z3x0r/kazexor-patches/commit/aafdf00cb9faa6d43c6d555c49d2caa467795bcd))
+
+## [1.135.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.3...v1.135.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **maps,zalo:** contain Maps DroidGuard SecurityException ([#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)), Zalo MicroG VTM GLThread NPE ([#156](https://github.com/k4z3x0r/kazexor-patches/issues/156)), and clear ZdsTabBar in InboxFilter overlay ([#158](https://github.com/k4z3x0r/kazexor-patches/issues/158)) ([1d07a6b](https://github.com/k4z3x0r/kazexor-patches/commit/1d07a6bc0a9d352bcc7e577aa636dda5e00d7d1c))
+
+## [1.135.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.2...v1.135.0-dev.3) (2026-12-13)
+
+### ✨ New Features
+
+* **ui:** overhaul Feedback & Diagnostic Log UX with live readiness, 1-tap enable, Downloads/KazeXorLogs export, and guided GitHub flow ([8dc30f0](https://github.com/k4z3x0r/kazexor-patches/commit/8dc30f0ff897c173a9c31d2ab5d053807ccc576b))
+
+## [1.135.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.1...v1.135.0-dev.2) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **locket:** scope KeepDeletedLockets Room hooks to SQL branches in R8-merged lambdas and preserve crash logs ([#155](https://github.com/k4z3x0r/kazexor-patches/issues/155)) ([0999ee0](https://github.com/k4z3x0r/kazexor-patches/commit/0999ee0216d859ebab1f6d5384fffe5534b3cca6))
+
+## [1.135.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.1...v1.135.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **zalo:** add hardware ISP face-tracked V-Line slimming and TikTok Beauty v4 ([30fceed](https://github.com/k4z3x0r/kazexor-patches/commit/30fceedba72a2773b8ef2b0c1c0e955d4cc54044))
+
 ## [1.134.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0...v1.134.1) (2026-12-13)
 
 ### 🐛 Bug Fixes

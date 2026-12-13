@@ -36,11 +36,12 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 private const val DECODE_FILE_REF = "Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;"
+private const val PHOTO_QUALITY_CLASS = "Lcom/facebook/messaging/media/photoquality/PhotoQuality;"
 
 @Suppress("unused")
 val originalPhotoQualityPatch = bytecodePatch(
     name = "Lossless original-quality photo uploader",
-    description = "Preserves full-resolution JPEG photo uploads (up to 20 MB) by disabling native UIT downscaling and passing original JPEG bytes through DefaultMediaTranscoder. [Toggle in Settings: Live]",
+    description = "Sends photos at maximum Ultra-HD quality (lossless JPEG passthrough + 98% anti-drop encoding for PNG/WebP/HEIC/4K, disabling UIT v1/v2 & Jarvis quality throttling and raising PhotoQuality floor to 4096px). [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -147,7 +148,66 @@ val originalPhotoQualityPatch = bytecodePatch(
                 )
                 hooked++
             }
+
+            // 5) getImageTranscodeQuality(Bitmap, Map)I -> lift fallback Java JPEG quality to 98
+            if (method.name == "getImageTranscodeQuality" &&
+                params == listOf("Landroid/graphics/Bitmap;", "Ljava/util/Map;") &&
+                method.returnType == "I"
+            ) {
+                val code = method.implementation!!.instructions.toList()
+                val retIndices = code.indices.filter { code[it].opcode == Opcode.RETURN }.sortedDescending()
+                for (retIdx in retIndices) {
+                    val reg = (code[retIdx] as OneRegisterInstruction).registerA
+                    method.replaceInstruction(
+                        retIdx,
+                        "invoke-static/range {v$reg .. v$reg}, $MEDIA_CLASS->imageTranscodeQuality(I)I",
+                    )
+                    method.addInstructions(
+                        retIdx + 1,
+                        """
+                            move-result v$reg
+                            return v$reg
+                        """.trimIndent(),
+                    )
+                    hooked++
+                }
+            }
         }
+
+        // 5b) processImageTranscodeExtraConfig (static or instance Map parser with TARGET_IMAGE_SIZE_LIMIT + IS_HD):
+        //     lift TARGET_IMAGE_SIZE_LIMIT to 8192 and force IS_HD=true for non-preview images.
+        for (method in transcoder.methods) {
+            if (method.implementation == null) continue
+            val params = method.parameterTypes.map { it.toString() }
+            if (params == listOf("Ljava/util/Map;")) {
+                val strings = method.stringConstants()
+                if ("TARGET_IMAGE_SIZE_LIMIT" in strings && "IS_HD" in strings) {
+                    val mapParam = if (AccessFlags.STATIC.isSet(method.accessFlags)) "p0" else "p1"
+                    method.addInstructions(
+                        0,
+                        "invoke-static {$mapParam}, $MEDIA_CLASS->boostPhotoTranscodeExtras(Ljava/util/Map;)V",
+                    )
+                    hooked++
+                }
+            }
+        }
+
+        // 6) PhotoQuality.<init>(I)V -> raise Messenger's resolution cap floor to 4096px (4K HD)
+        mutableClassDefByOrNull(PHOTO_QUALITY_CLASS)?.methods
+            ?.firstOrNull {
+                AccessFlags.CONSTRUCTOR.isSet(it.accessFlags) &&
+                    it.parameterTypes.map { p -> p.toString() } == listOf("I") &&
+                    it.implementation != null
+            }?.let { ctor ->
+                ctor.addInstructions(
+                    0,
+                    """
+                        invoke-static {p1}, $MEDIA_CLASS->photoQualityFloor(I)I
+                        move-result p1
+                    """.trimIndent(),
+                )
+                hooked++
+            }
 
         if (hooked == 0) {
             throw PatchException("Messenger originalPhotoQuality: No DefaultMediaTranscoder photo methods matched")

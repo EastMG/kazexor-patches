@@ -34,7 +34,7 @@ internal object FriendsInboxTrayFingerprint : Fingerprint(
 val hideStoriesTrayPatch = bytecodePatch(
     name = "Hide stories and notes tray",
     description = "Hides the horizontal Stories and Notes tray at the top of the Chats inbox. [Toggle in Settings: Restart]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_DECLUTTER)

@@ -164,6 +164,7 @@ val customAppIconPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
+    category("Appearance")
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
     customForegroundOption()

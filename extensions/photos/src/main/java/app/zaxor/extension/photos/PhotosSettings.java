@@ -11,6 +11,8 @@
 
 package app.zaxor.extension.photos;
 
+import app.zaxor.aurora.AuroraFlagLabStore;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -205,6 +207,7 @@ public final class PhotosSettings {
         if (context == null) return;
         Context app = context.getApplicationContext();
         appContext = app != null ? app : context;
+        AuroraFlagLabStore.registerContext(appContext);
         if (prefs != null) return;
         try {
             prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);

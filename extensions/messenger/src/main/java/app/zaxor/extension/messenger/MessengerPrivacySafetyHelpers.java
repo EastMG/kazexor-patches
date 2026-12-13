@@ -580,6 +580,12 @@ public final class MessengerPrivacySafetyHelpers {
         String key = normalizeThreadKey(threadKey);
         if (!key.isEmpty()) {
             lastOpenedChatThreadKey = key;
+            MessengerWave7Helpers.onChatThreadOpened(key);
+        android.app.Activity curAct = MessengerRuntime.getCurrentActivity();
+        if (curAct != null) {
+            MessengerWave10Helpers.applyWallpaperForThread(curAct, key);
+        }
+            MessengerWave8Helpers.maybeShowPinnedBannerForThread(key);
         }
     }
 
@@ -587,6 +593,12 @@ public final class MessengerPrivacySafetyHelpers {
         String key = normalizeThreadKey(threadKey);
         if (key.isEmpty()) return;
         lastOpenedChatThreadKey = key;
+        MessengerWave7Helpers.onChatThreadOpened(key);
+        android.app.Activity curAct = MessengerRuntime.getCurrentActivity();
+        if (curAct != null) {
+            MessengerWave10Helpers.applyWallpaperForThread(curAct, key);
+        }
+        MessengerWave8Helpers.maybeShowPinnedBannerForThread(key);
         if (MessengerSettings.isActive(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY)) {
             markThreadLocallyRead(key, System.currentTimeMillis());
         }

@@ -8,6 +8,8 @@
  */
 package app.zaxor.extension.maps;
 
+import app.zaxor.aurora.AuroraFlagLabStore;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -192,6 +194,7 @@ public final class ZaxorMapsPrefs {
     public static boolean thirdPartyAlertPatched() { return false; }
     public static boolean deepTelemetryPatched() { return false; }
     public static boolean locationProviderPatched() { return false; }
+    public static boolean phenotypeLabPatched() { return false; }
 
     // Fast volatile mirrors refreshed on process start / activity attach / toggle write
     public static volatile boolean MASTER_PAUSED = false;
@@ -511,9 +514,10 @@ public final class ZaxorMapsPrefs {
             Context app = ctx.getApplicationContext();
             if (app != null) appContext = app;
             else if (appContext == null) appContext = ctx;
+            AuroraFlagLabStore.registerContext(appContext);
             SharedPreferences p = prefs(ctx);
             MASTER_PAUSED = safeBool(p, KEY_MASTER_PAUSE, false);
-            FLOATING_PILL = floatingPillPatched() && safeBool(p, KEY_FLOATING_PILL, true);
+            FLOATING_PILL = floatingPillPatched() && safeBool(p, KEY_FLOATING_PILL, false);
             HIGH_REFRESH = highRefreshPatched() && safeBool(p, KEY_HIGH_REFRESH, true);
             PIP_ENABLED = !pipPatched() || safeBool(p, KEY_PIP_ENABLED, true);
             NO_LIVE_UPDATE = noLiveUpdatePatched() && safeBool(p, KEY_NO_LIVE_UPDATE, false);
@@ -667,7 +671,7 @@ public final class ZaxorMapsPrefs {
 
     public static void setMasterPaused(Context ctx, boolean paused) {
         if (ctx == null) return;
-        prefs(ctx).edit().putBoolean(KEY_MASTER_PAUSE, paused).commit();
+        prefs(ctx).edit().putBoolean(KEY_MASTER_PAUSE, paused).apply();
         MASTER_PAUSED = paused;
         refresh(ctx);
     }
@@ -679,7 +683,7 @@ public final class ZaxorMapsPrefs {
 
     public static void setBool(Context ctx, String key, boolean value) {
         if (ctx == null) return;
-        prefs(ctx).edit().putBoolean(key, value).commit();
+        prefs(ctx).edit().putBoolean(key, value).apply();
         refresh(ctx);
     }
 
@@ -690,7 +694,7 @@ public final class ZaxorMapsPrefs {
 
     public static void setInt(Context ctx, String key, int value) {
         if (ctx == null) return;
-        prefs(ctx).edit().putInt(key, value).commit();
+        prefs(ctx).edit().putInt(key, value).apply();
         refresh(ctx);
     }
 
@@ -701,7 +705,7 @@ public final class ZaxorMapsPrefs {
 
     public static void setString(Context ctx, String key, String value) {
         if (ctx == null) return;
-        prefs(ctx).edit().putString(key, value != null ? value : "").commit();
+        prefs(ctx).edit().putString(key, value != null ? value : "").apply();
         refresh(ctx);
     }
 

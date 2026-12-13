@@ -960,13 +960,19 @@ public final class InboxFilter {
             return baseTop;
         }
         int overlap = dockBottomInWindow - listTopInWindow;
-        int extra;
-        if (overlayMode) {
-            extra = Math.max(Math.max(0, fallbackHeightPx), Math.max(0, overlap)) + Math.max(0, gapPx);
-        } else {
-            extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
+        int safeGap = Math.max(0, gapPx);
+        boolean measured = dockBottomInWindow > 0 && listTopInWindow > 0;
+        if (measured) {
+            // `overlap` is already measured from listView's top edge (listTopInWindow) down to
+            // dockBottomInWindow, so the required absolute top padding is max(baseTop, overlap + gap)
+            // — never `baseTop + overlap + gap`, which double-counts Zalo/Full-Bleed's existing top
+            // padding and creates a ~52dp empty gap below the filter dock.
+            return overlap > 0 ? Math.max(baseTop, overlap + safeGap) : baseTop;
         }
-        return baseTop + extra;
+        if (overlayMode) {
+            return Math.max(baseTop, Math.max(0, fallbackHeightPx) + safeGap);
+        }
+        return baseTop;
     }
 
     /** Hooked at the end of MessagesView.o5(...) to attach the floating Liquid Glass tab dock. */
@@ -1033,35 +1039,55 @@ public final class InboxFilter {
         int count = 0;
         for (int i = 0; i < container.getChildCount(); i++) {
             View child = container.getChildAt(i);
-            if (child == null || child == listView || BAR_TAG.equals(child.getTag())) continue;
-            if (child instanceof android.view.ViewStub) continue;
+            if (!isEligibleEmptySwipeSibling(child, listView)) continue;
             bindEmptyViewSwipeFallback(child, controller);
             count++;
         }
         return count;
     }
 
+    /**
+     * Guards against hijacking interactive siblings of {@code recycler_view_msgList} such as
+     * {@code ZdsTabBar} (Ưu tiên / Khác), filter buttons, or clickable banners (Issue #158).
+     */
+    static boolean isEligibleEmptySwipeSibling(View child, View listView) {
+        if (child == null || child == listView || BAR_TAG.equals(child.getTag())) return false;
+        if (child instanceof android.view.ViewStub) return false;
+        if (isInteractiveOrTabView(child)) return false;
+        if (findViewByClassName(child, ZDS_TAB_BAR_CLASS) != null) return false;
+        return true;
+    }
+
+    private static boolean isInteractiveOrTabView(View view) {
+        if (view == null) return false;
+        String cls = view.getClass().getName();
+        if (ZDS_TAB_BAR_CLASS.equals(cls) || cls.contains("TabBar") || cls.contains("TabLayout")
+                || cls.contains("ActionBar") || cls.contains("Toolbar")) {
+            return true;
+        }
+        if (view instanceof android.widget.Button
+                || view instanceof android.widget.ImageButton
+                || view instanceof android.widget.EditText
+                || view instanceof android.widget.CompoundButton) {
+            return true;
+        }
+        if (view.hasOnClickListeners()) return true;
+        return false;
+    }
+
     private static void bindEmptyViewSwipeFallback(View emptyView, InboxSwipeTouchController controller) {
         if (emptyView == null || controller == null) return;
+        if (isInteractiveOrTabView(emptyView)) return;
         View.OnTouchListener fallback = (v, ev) -> controller.onRecyclerTouchFallback(v, ev);
-        emptyView.setClickable(true);
         emptyView.setOnTouchListener(fallback);
         if (emptyView instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) emptyView;
             for (int i = 0; i < vg.getChildCount(); i++) {
                 View child = vg.getChildAt(i);
-                if (child != null) {
+                if (child != null && !isInteractiveOrTabView(child)) {
                     bindEmptyViewSwipeFallback(child, controller);
                 }
             }
-            vg.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
-                @Override public void onChildViewAdded(View parent, View child) {
-                    if (child != null) {
-                        bindEmptyViewSwipeFallback(child, controller);
-                    }
-                }
-                @Override public void onChildViewRemoved(View parent, View child) { }
-            });
         }
     }
 
@@ -1198,8 +1224,9 @@ public final class InboxFilter {
             }
         }
         int topOverlap = visible ? fullBleedTop : 0;
-        int nativeTabOffset = visible && topOverlap > 0 ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
-        int targetMargin = topOverlap > 0 ? topOverlap + nativeTabOffset + ZaloUi.px(ctx, 4) : 0;
+        int nativeTabOffset = visible ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
+        int targetMargin = resolveOverlayDockTopMargin(
+            visible, topOverlap, nativeTabOffset, ZaloUi.px(ctx, 4), ZaloUi.px(ctx, 2));
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1211,6 +1238,20 @@ public final class InboxFilter {
         if (topOverlap > 0) {
             handle.dock.setConversationBackdrop(handle.listView, true);
         }
+    }
+
+    /**
+     * Computes top margin for fallback overlay mode so the floating glass dock ALWAYS clears
+     * Zalo's native {@code ZdsTabBar} (Ưu tiên / Khác) even when Full-Bleed mode is OFF (#158).
+     */
+    static int resolveOverlayDockTopMargin(
+            boolean visible, int fullBleedTop, int nativeTabOffset, int fullBleedGapPx, int nativeTabGapPx) {
+        if (!visible) return 0;
+        int tabH = Math.max(0, nativeTabOffset);
+        if (fullBleedTop > 0) {
+            return fullBleedTop + tabH + Math.max(0, fullBleedGapPx);
+        }
+        return tabH > 0 ? tabH + Math.max(0, nativeTabGapPx) : 0;
     }
 
     /**
@@ -1387,6 +1428,9 @@ public final class InboxFilter {
                 lp = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
             }
             parent.addView(wrapper, lp);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                wrapper.setElevation(ZaloUi.px(context, 4));
+            }
             if (listView instanceof ViewGroup) {
                 ((ViewGroup) listView).setClipToPadding(false);
             }
@@ -2220,6 +2264,7 @@ public final class InboxFilter {
          */
         boolean onRecyclerTouchFallback(View rv, MotionEvent ev) {
             if (rv == null || ev == null) return false;
+            if (!isEnabled(rv.getContext())) return false;
             int action = ev.getActionMasked();
             if (action == MotionEvent.ACTION_DOWN) {
                 if (!tracking) {

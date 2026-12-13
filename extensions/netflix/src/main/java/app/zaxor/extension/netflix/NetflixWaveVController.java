@@ -515,7 +515,7 @@ public final class NetflixWaveVController {
         try {
             SharedPreferences sp = resolveWatchNotesPrefs();
             if (sp != null) {
-                sp.edit().remove(KEY_WATCH_NOTES_JSON).commit();
+                sp.edit().remove(KEY_WATCH_NOTES_JSON).apply();
             }
         } catch (Throwable ignored) {
         }

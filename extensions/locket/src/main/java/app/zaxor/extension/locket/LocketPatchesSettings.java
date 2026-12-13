@@ -226,8 +226,8 @@ public final class LocketPatchesSettings {
         LocketPatchesLogger.LogMode target = mode != null ? mode : LocketPatchesLogger.LogMode.STANDARD;
         init(context);
         SharedPreferences prefs = preferences();
-        if (prefs != null && !prefs.edit().putString(KEY_LOG_MODE, target.id).commit()) {
-            LocketPatchesLogger.warn("Settings", "Failed to persist " + KEY_LOG_MODE + " = " + target.id);
+        if (prefs != null) {
+            prefs.edit().putString(KEY_LOG_MODE, target.id).apply();
         }
         LocketPatchesLogger.applyMode(target);
     }
@@ -245,8 +245,8 @@ public final class LocketPatchesSettings {
         app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(target.id);
         init(context);
         SharedPreferences prefs = preferences();
-        if (prefs != null && !prefs.edit().putString(KEY_LANGUAGE, target.id).commit()) {
-            LocketPatchesLogger.warn("Settings", "Failed to persist " + KEY_LANGUAGE + " = " + target.id);
+        if (prefs != null) {
+            prefs.edit().putString(KEY_LANGUAGE, target.id).apply();
         }
         LocketPatchesLogger.info("Settings", "Language = " + target.id);
     }
@@ -265,8 +265,8 @@ public final class LocketPatchesSettings {
         init(context);
         String clean = spec == null ? "" : spec.trim();
         SharedPreferences prefs = preferences();
-        if (prefs != null && !prefs.edit().putString(KEY_CUSTOM_CAPTIONS_SPEC, clean).commit()) {
-            LocketPatchesLogger.warn("Settings", "Failed to persist " + KEY_CUSTOM_CAPTIONS_SPEC);
+        if (prefs != null) {
+            prefs.edit().putString(KEY_CUSTOM_CAPTIONS_SPEC, clean).apply();
         }
         LocketPatchesLogger.info("Settings", "Saved custom captions spec (len=" + clean.length() + ")");
     }
@@ -400,9 +400,7 @@ public final class LocketPatchesSettings {
         SharedPreferences prefs = preferences();
         if (prefs != null) {
             String clean = value == null ? "" : value;
-            if (!prefs.edit().putString(key, clean).commit()) {
-                LocketPatchesLogger.warn("Settings", "Failed to persist extra pref " + key);
-            }
+            prefs.edit().putString(key, clean).apply();
         }
     }
 
@@ -761,9 +759,7 @@ public final class LocketPatchesSettings {
                     && clamped > 0 && clamped != 3 && clamped != 5 && clamped != 10) {
                 editor.putInt(KEY_LAST_CUSTOM_TIMER_SEC, clamped);
             }
-            if (!editor.commit()) {
-                LocketPatchesLogger.warn("Settings", "Failed to persist " + option.prefKey + " = " + clamped);
-            }
+            editor.apply();
         }
         LocketPatchesLogger.info("Settings", "Option " + option.id + " = " + clamped);
         notifyLiveOptionChanged(option);
@@ -810,8 +806,8 @@ public final class LocketPatchesSettings {
         }
         init(context);
         SharedPreferences prefs = preferences();
-        if (prefs != null && !prefs.edit().putString(option.prefKey, normalized).commit()) {
-            LocketPatchesLogger.warn("Settings", "Failed to persist " + option.prefKey);
+        if (prefs != null) {
+            prefs.edit().putString(option.prefKey, normalized).apply();
         }
         LocketPatchesLogger.info("Settings", "Option " + option.id + " = " + normalized);
         notifyLiveOptionChanged(option);
@@ -974,9 +970,7 @@ public final class LocketPatchesSettings {
             if (option == LocketPatchOption.CAMERA_SELF_TIMER_SEC) {
                 editor.remove(KEY_LAST_CUSTOM_TIMER_SEC);
             }
-            if (!editor.commit()) {
-                LocketPatchesLogger.warn("Settings", "Failed to reset " + option.prefKey);
-            }
+            editor.apply();
         }
         LocketPatchesLogger.info("Settings", "Reset option " + option.id + " to default");
         notifyLiveOptionChanged(option);
@@ -1353,8 +1347,8 @@ public final class LocketPatchesSettings {
     private static void setBoolean(Context context, String key, boolean value) {
         init(context);
         SharedPreferences prefs = preferences();
-        if (prefs != null && !prefs.edit().putBoolean(key, value).commit()) {
-            LocketPatchesLogger.warn("Settings", "Failed to persist " + key + " = " + value);
+        if (prefs != null) {
+            prefs.edit().putBoolean(key, value).apply();
         }
         LocketPatchesLogger.info("Settings", "Toggle " + key + " = " + value);
     }

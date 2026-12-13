@@ -102,7 +102,7 @@ public final class MessengerRuntime {
             MessengerAppearanceWave3Helpers.refreshMonetPalette(app);
             registerLifecycleCallbacks(app);
             installDynamicShortcut(app);
-            MessengerLogger.i("Messenger Aurora initialized (applied=" + MessengerSettings.getAppliedCount()
+            MessengerLogger.i("Messenger X0R initialized (applied=" + MessengerSettings.getAppliedCount()
                     + ", safeMode=" + MessengerLogger.isSafeMode() + ")");
         } catch (Throwable t) {
             MessengerLogger.e("onApplicationCreate error", t);
@@ -170,12 +170,18 @@ public final class MessengerRuntime {
                 applyActivityPolicies(activity);
                 MessengerAppLock.onActivityResumed(activity);
                 MessengerSystemAndCallsHelpers.onActivityResumedForCalls(activity);
+                MessengerWave7Helpers.clearEphemeralSecureFlagForActivity(activity);
+                MessengerWave7Helpers.applyFreeLandscape(activity);
                 String name = activity.getClass().getName();
                 if (name.contains("MessengerMePreferenceActivity")) {
                     attachSettingsBanner(activity);
                 } else if (name.endsWith(".MainActivity")) {
                     attachQuickPill(activity);
                     MessengerGlassTabBar.applyOrRestore(activity);
+                    MessengerWave8Helpers.attachInboxAntiSpinner(activity);
+                    MessengerWave8Helpers.armPendingScheduledItems();
+                } else if (name.contains("InCallActivity")) {
+                    MessengerWave9Helpers.attachCallSubtitleButton(activity);
                 }
             }
 
@@ -207,8 +213,8 @@ public final class MessengerRuntime {
             intent.setPackage(ctx.getPackageName());
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Messenger Aurora")
-                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger Aurora", "Messenger Aurora Settings"))
+                    .setShortLabel("Messenger X0R")
+                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger X0R", "Messenger X0R Settings"))
                     .setIcon(Icon.createWithResource(ctx, android.R.drawable.ic_menu_preferences))
                     .setIntent(intent)
                     .setRank(0)
@@ -332,63 +338,24 @@ public final class MessengerRuntime {
         decor.post(() -> {
             try {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                View content = activity.findViewById(android.R.id.content);
-                if (!(content instanceof ViewGroup)) return;
-                ViewGroup root = (ViewGroup) content;
-                View existing = root.findViewWithTag(TAG_SETTINGS_BANNER);
-                String bannerText = "⚙ Messenger Aurora • " + MessengerI18n.t("Cài đặt nâng cao", "Advanced Settings");
-                if (existing instanceof LinearLayout && ((LinearLayout) existing).getChildCount() > 0) {
-                    View child0 = ((LinearLayout) existing).getChildAt(0);
-                    if (child0 instanceof TextView) {
-                        ((TextView) child0).setText(bannerText);
-                    }
-                    return;
+                boolean vi = MessengerI18n.isVietnamese();
+                int active = 0;
+                for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
+                    if (MessengerSettings.isActive(f)) active++;
                 }
-                if (existing != null) return;
-
-                float d = activity.getResources().getDisplayMetrics().density;
-                LinearLayout bar = new LinearLayout(activity);
-                bar.setTag(TAG_SETTINGS_BANNER);
-                bar.setOrientation(LinearLayout.HORIZONTAL);
-                bar.setGravity(Gravity.CENTER_VERTICAL);
-                int padH = (int) (14 * d);
-                int padV = (int) (10 * d);
-                bar.setPadding(padH, padV, padH, padV);
-
-                GradientDrawable bg = new GradientDrawable();
-                bg.setColor(0xFF0866FF);
-                bg.setCornerRadius(12 * d);
-                bar.setBackground(bg);
-                bar.setElevation(6 * d);
-
-                TextView label = new TextView(activity);
-                label.setText(bannerText);
-                label.setTextColor(Color.WHITE);
-                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-                bar.addView(label);
-
-                bar.setOnClickListener(v -> MessengerSettingsDialog.show(activity));
-
-                final int baseEnd = (int) (16 * d);
-                final int baseBot = (int) (24 * d);
-                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        Gravity.BOTTOM | Gravity.END
-                );
-                lp.setMargins(baseEnd, baseEnd, baseEnd, baseBot);
-                bar.setOnApplyWindowInsetsListener((v, insets) -> {
-                    int botInset = getSystemBarBottomInset(insets);
-                    ViewGroup.LayoutParams curLp = v.getLayoutParams();
-                    if (curLp instanceof FrameLayout.LayoutParams) {
-                        ((FrameLayout.LayoutParams) curLp).bottomMargin = baseBot + botInset;
-                        v.setLayoutParams(curLp);
-                    }
-                    return insets;
-                });
-                root.addView(bar, lp);
-                bar.requestApplyInsets();
+                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                        vi, active, MessengerSettings.isPaused());
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                                "Messenger X0R",
+                                sub,
+                                "STUDIO",
+                                0xFF0866FF,
+                                0xFF6366F1,
+                                MessengerSettings.isPaused(),
+                                () -> MessengerSettingsDialog.show(activity)
+                        );
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
             } catch (Throwable t) {
                 MessengerLogger.w("attachSettingsBanner error: " + t.getMessage());
             }
@@ -417,7 +384,7 @@ public final class MessengerRuntime {
                 float d = activity.getResources().getDisplayMetrics().density;
                 TextView pill = new TextView(activity);
                 pill.setTag(TAG_QUICK_PILL);
-                pill.setText("Hub");
+                pill.setText("X0R");
                 pill.setTextColor(Color.WHITE);
                 pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
                 pill.setLetterSpacing(0.06f);

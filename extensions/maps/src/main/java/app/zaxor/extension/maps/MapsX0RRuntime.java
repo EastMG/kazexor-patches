@@ -108,14 +108,56 @@ public final class MapsX0RRuntime {
             final Context appCtx = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
             final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
             Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+                String tName = thread != null ? thread.getName() : "unknown";
+                boolean isMain = "main".equals(tName);
                 try {
-                    recordUncaughtCrash(appCtx, thread != null ? thread.getName() : "unknown", throwable);
+                    android.os.Looper mainLooper = android.os.Looper.getMainLooper();
+                    if (mainLooper != null && thread != null) {
+                        isMain = (thread == mainLooper.getThread());
+                    }
+                } catch (Throwable ignored) {}
+                if (shouldContainGmsBackgroundSecurityException(tName, isMain, throwable)) {
+                    // Issue #118 (Android 11 Non-Clone): stock GMS DroidGuard ("DG" HandlerThread)
+                    // throws uncaught SecurityException("PackageVerificationRslt: not allowed")
+                    // 2-3s after launch on re-signed APKs. Contain it on the background thread so
+                    // Google Maps UI/navigation never crashes.
+                    try {
+                        app.zaxor.aurora.AuroraCrashFlightRecorder.recordFaultEvent(
+                                appCtx, "Maps Aurora", tName + " [contained-gms]", throwable);
+                    } catch (Throwable ignored) {}
+                    return;
+                }
+                try {
+                    recordUncaughtCrash(appCtx, tName, throwable);
                 } catch (Throwable ignored) {}
                 if (previous != null) {
                     previous.uncaughtException(thread, throwable);
                 }
             });
         } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Returns true when a background GMS / DroidGuard thread throws a signature-verification
+     * {@link SecurityException} (e.g. {@code PackageVerificationRslt: not allowed} on Non-Clone
+     * re-signed Maps, Issue #118) that can be safely contained without killing the app process.
+     */
+    static boolean shouldContainGmsBackgroundSecurityException(
+            String threadName, boolean isMainThread, Throwable throwable) {
+        if (isMainThread || throwable == null) return false;
+        Throwable cur = throwable;
+        for (int depth = 0; cur != null && depth < 6; depth++) {
+            if (cur instanceof SecurityException) {
+                String msg = cur.getMessage();
+                if (msg != null && (msg.contains("PackageVerificationRslt")
+                        || msg.contains("Unknown calling package name")
+                        || msg.contains("not allowed: pkg="))) {
+                    return true;
+                }
+            }
+            cur = cur.getCause();
+        }
+        return false;
     }
 
     static String formatRedactedCrashTrace(String threadName, Throwable throwable) {
@@ -527,6 +569,36 @@ public final class MapsX0RRuntime {
         } catch (Throwable ignored) {}
     }
 
+    private static void syncExclusiveSettingsEntry(final Activity activity) {
+        if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+        if (!ZaxorMapsPrefs.auroraHubPatched()) return;
+        try {
+            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(activity, "settings", "preference")) {
+                String lang = MapsI18n.getLanguageMode(activity);
+                boolean vi = "vi".equalsIgnoreCase(lang)
+                        || ("auto".equalsIgnoreCase(lang)
+                        && "vi".equalsIgnoreCase(java.util.Locale.getDefault().getLanguage()));
+                int[] counts = ZaxorMapsPrefs.countActiveAndPatched();
+                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                        vi, counts[0], ZaxorMapsPrefs.MASTER_PAUSED);
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                                "Maps X0R",
+                                sub,
+                                "APEX",
+                                Color.parseColor("#14B8A6"),
+                                Color.parseColor("#2563EB"),
+                                ZaxorMapsPrefs.MASTER_PAUSED,
+                                () -> openSettingsHub(activity)
+                        );
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+            } else {
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void attachFloatingPill(final Activity activity) {
         if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
         if (!MapsWindowSecurity.isMainMapsActivity(activity)) return;
@@ -775,6 +847,14 @@ public final class MapsX0RRuntime {
                 MapsDoubleBackExit.syncPredictiveBack(activity);
                 MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
+                syncExclusiveSettingsEntry(activity);
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.ensureLauncherShortcut(
+                        activity,
+                        "kazexor_maps_settings",
+                        "Maps X0R",
+                        "Maps X0R Settings Hub",
+                        DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST
+                );
             } catch (Throwable ignored) {}
         }
 

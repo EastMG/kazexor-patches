@@ -91,4 +91,23 @@ public class FeedbackReporterTest {
         assertTrue(capped.length() <= FeedbackReporter.MAX_FALLBACK_URL_CHARS);
         assertFalse(capped.endsWith("%"));
     }
+
+    @Test
+    public void buildFallbackIssueUrlEmbedsRedactedLogSnippetAndAttachGuide() {
+        String url = FeedbackReporter.buildFallbackIssueUrl(
+            "bug",
+            "Zalo force close on chat open",
+            null,
+            "26.12.01",
+            "1.135.0",
+            "OPPO PLE110",
+            "16 (API 36)",
+            "E/core/Crash java.lang.NullPointerException: test"
+        );
+        assertTrue(url.contains("Redacted+Log+Snippet"));
+        assertTrue(url.contains("NullPointerException"));
+        assertTrue(url.contains("zaxor-log-"));
+        assertTrue(url.length() <= FeedbackReporter.MAX_FALLBACK_URL_CHARS);
+        assertFalse(url.endsWith("%"));
+    }
 }

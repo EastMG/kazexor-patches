@@ -11,6 +11,8 @@
 
 package app.zaxor.extension.spotify;
 
+import app.zaxor.aurora.AuroraFlagLabStore;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -78,6 +80,7 @@ public final class SpotifySettings {
         if (context == null) return;
         Context app = context.getApplicationContext();
         appContext = app != null ? app : context;
+        AuroraFlagLabStore.registerContext(appContext);
         if (prefs == null) {
             try {
                 prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
