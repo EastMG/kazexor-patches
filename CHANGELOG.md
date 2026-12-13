@@ -1,3 +1,9 @@
+## [1.135.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1-dev.1) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** accept listTopInWindow == 0 in InboxFilter so Full-Bleed chat list never overlaps search bar ([#160](https://github.com/k4z3x0r/kazexor-patches/issues/160)) ([bc2626a](https://github.com/k4z3x0r/kazexor-patches/commit/bc2626a25eaf89ab91a66da05646d8f8b15d6f30))
+
 ## [1.135.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.8...v1.135.0-dev.9) (2026-12-13)
 
 ### ✨ New Features
