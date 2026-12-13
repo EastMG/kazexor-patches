@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T14:22:08",
-  "description": "## [1.137.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.5...v1.137.0-dev.6) (2026-12-13)\n\n### ✨ New Features\n\n* **spotify,instagram:** add Spotify Hidden Labs (4 patches), Instagram Tigon/Clipboard hooks & Wave 2 (5 patches) ([f55c46e](https://github.com/k4z3x0r/kazexor-patches/commit/f55c46e92e6fa44f15b8c61702562afd3cbba746))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.6/patches-1.137.0-dev.6.mpp",
+  "created_at": "2026-12-13T14:30:47",
+  "description": "## [1.137.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.6...v1.137.0-dev.7) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **spotify:** route zaxor-spotify://settings directly to exported SpotifySettingsActivity ([e0f226e](https://github.com/k4z3x0r/kazexor-patches/commit/e0f226eb6dc96abd6e46f4f1ca7391024ef65381))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.7/patches-1.137.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.6"
+  "version": "1.137.0-dev.7"
 }
