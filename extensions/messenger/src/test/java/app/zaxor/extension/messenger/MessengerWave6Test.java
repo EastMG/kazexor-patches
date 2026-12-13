@@ -699,5 +699,17 @@ public class MessengerWave6Test {
         // 7. Quicksnap Daily Vault URL filter
         assertTrue(MessengerQuicksnapVault.isImageCandidateUri("https://scontent.xx.fbcdn.net/v/t1.15752-9/snap.jpg"));
         assertFalse(MessengerQuicksnapVault.isImageCandidateUri("https://video.xx.fbcdn.net/v/clip.mp4"));
+
+        // 8. Recalled custom colors & animated text effects
+        MessengerSettings.setRecalledBadgeHex("#38BDF8");
+        MessengerSettings.setRecalledBodyHex("#A855F7");
+        assertEquals(android.graphics.Color.parseColor("#38BDF8"), MessengerRecalledMessageKeeper.getRecalledBadgeColorInt());
+        assertEquals(android.graphics.Color.parseColor("#A855F7"), MessengerRecalledMessageKeeper.getRecalledBodyColorInt());
+        for (String eff : new String[]{"none", "gradient", "rainbow", "glow", "shimmer", "pulse", "pill"}) {
+            MessengerSettings.setRecalledTextEffect(eff);
+            assertEquals(eff, MessengerSettings.getRecalledTextEffect());
+            assertNotNull(MessengerRecalledMessageKeeper.buildBadgedText("Test tin nhắn thu hồi"));
+            assertNotNull(MessengerRecalledMessageKeeper.buildInboxRecalledSnippet("Test"));
+        }
     }
 }

@@ -685,6 +685,215 @@ public final class MessengerWave13Helpers {
                 accent, scroller);
     }
 
+    // ── 9. Recalled Message Custom Colors & Animated Text Effects Studio ────
+
+    private static final String[][] RECALLED_EFFECT_OPTIONS = new String[][]{
+            {"none", "Tĩnh (Đơn sắc)", "Static (Solid)"},
+            {"shimmer", "✨ Quét sáng Shimmer (Động)", "✨ Shimmer Wave (Animated)"},
+            {"rainbow", "🌈 Cầu vồng 7 sắc (Động)", "🌈 Rainbow Flow (Animated)"},
+            {"pulse", "💓 Nhịp thở Neon (Động)", "💓 Neon Pulse (Animated)"},
+            {"glow", "💡 Phát sáng Neon Glow", "💡 Neon Glow"},
+            {"gradient", "🎨 Dải màu Gradient", "🎨 Dual Gradient"},
+            {"pill", "💊 Khung Pill bo tròn", "💊 Glowing Pill"}
+    };
+
+    private static final String[][] RECALLED_COLOR_PRESETS = new String[][]{
+            {"Crimson", "#E11D48"},
+            {"Neon Pink", "#EC4899"},
+            {"Aurora Cyan", "#38BDF8"},
+            {"Emerald", "#10B981"},
+            {"Amber Gold", "#F59E0B"},
+            {"Violet", "#A855F7"},
+            {"Pure White", "#F8FAFC"},
+            {"Coral Red", "#FB7185"}
+    };
+
+    public static void showRecalledStyleStudioSheet(final Activity act) {
+        if (act == null || act.isFinishing()) return;
+        final int accent = getCustomAccentColorInt();
+
+        ScrollView scroller = new ScrollView(act);
+        final LinearLayout root = new LinearLayout(act);
+        root.setOrientation(LinearLayout.VERTICAL);
+
+        // Live preview card
+        final TextView previewTv = new TextView(act);
+        previewTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        previewTv.setPadding(dp(act, 14), dp(act, 14), dp(act, 14), dp(act, 14));
+        previewTv.setTextColor(0xFFF8FAFC);
+        GradientDrawable prevBg = new GradientDrawable();
+        prevBg.setColor(0x881E293B);
+        prevBg.setCornerRadius(dp(act, 16));
+        prevBg.setStroke(dp(act, 1), (accent & 0x00FFFFFF) | 0x66000000);
+        previewTv.setBackground(prevBg);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        plp.bottomMargin = dp(act, 12);
+        root.addView(previewTv, plp);
+
+        final EditText badgeHexEt = new EditText(act);
+        badgeHexEt.setText(MessengerSettings.getRecalledBadgeHex());
+        badgeHexEt.setHint("#E11D48");
+        badgeHexEt.setTextColor(0xFFF8FAFC);
+        badgeHexEt.setHintTextColor(0xFF64748B);
+        badgeHexEt.setSingleLine(true);
+        badgeHexEt.setPadding(dp(act, 12), dp(act, 9), dp(act, 12), dp(act, 9));
+        GradientDrawable etBg = new GradientDrawable();
+        etBg.setColor(0x700F172A);
+        etBg.setCornerRadius(dp(act, 12));
+        badgeHexEt.setBackground(etBg);
+
+        final EditText bodyHexEt = new EditText(act);
+        bodyHexEt.setText(MessengerSettings.getRecalledBodyHex());
+        bodyHexEt.setHint(MessengerI18n.t("Để trống = giữ màu gốc (#RRGGBB)", "Blank = keep chat color (#RRGGBB)"));
+        bodyHexEt.setTextColor(0xFFF8FAFC);
+        bodyHexEt.setHintTextColor(0xFF64748B);
+        bodyHexEt.setSingleLine(true);
+        bodyHexEt.setPadding(dp(act, 12), dp(act, 9), dp(act, 12), dp(act, 9));
+        bodyHexEt.setBackground(etBg);
+
+        final Runnable updatePreview = () -> previewTv.setText(
+                MessengerRecalledMessageKeeper.buildBadgedText(
+                        MessengerI18n.t("Tin nhắn mẫu đã được giữ lại từ Kho thu hồi ✨",
+                                "Sample recalled message preserved in Aurora Vault ✨")));
+
+        TextView lblBadge = new TextView(act);
+        lblBadge.setText(MessengerI18n.t("1. Màu nhãn [Đã thu hồi] (Hex #RRGGBB):", "1. [Recalled] badge color (Hex #RRGGBB):"));
+        lblBadge.setTextColor(0xFFCBD5E1);
+        lblBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblBadge.setTypeface(Typeface.DEFAULT_BOLD);
+        root.addView(lblBadge);
+        LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        etLp.topMargin = dp(act, 4);
+        etLp.bottomMargin = dp(act, 8);
+        root.addView(badgeHexEt, etLp);
+
+        for (int i = 0; i < RECALLED_COLOR_PRESETS.length; i += 4) {
+            LinearLayout row = new LinearLayout(act);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int j = 0; j < 4 && (i + j) < RECALLED_COLOR_PRESETS.length; j++) {
+                final String[] p = RECALLED_COLOR_PRESETS[i + j];
+                final int c = parseHexColorOrDefault(p[1], accent);
+                TextView chip = new TextView(act);
+                chip.setText(p[0]);
+                chip.setTextColor(0xFFF8FAFC);
+                chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+                chip.setGravity(Gravity.CENTER);
+                chip.setPadding(dp(act, 6), dp(act, 7), dp(act, 6), dp(act, 7));
+                GradientDrawable cbg = new GradientDrawable();
+                cbg.setColor((c & 0x00FFFFFF) | 0x33000000);
+                cbg.setCornerRadius(dp(act, 10));
+                cbg.setStroke(dp(act, 1), c);
+                chip.setBackground(cbg);
+                chip.setOnClickListener(v -> {
+                    haptic(v);
+                    badgeHexEt.setText(p[1]);
+                    MessengerSettings.setRecalledBadgeHex(p[1]);
+                    updatePreview.run();
+                });
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                clp.rightMargin = dp(act, 5);
+                clp.bottomMargin = dp(act, 6);
+                row.addView(chip, clp);
+            }
+            root.addView(row);
+        }
+
+        TextView lblBody = new TextView(act);
+        lblBody.setText(MessengerI18n.t("2. Màu chữ nội dung tin nhắn thu hồi:", "2. Recalled message text color:"));
+        lblBody.setTextColor(0xFFCBD5E1);
+        lblBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblBody.setTypeface(Typeface.DEFAULT_BOLD);
+        root.addView(lblBody);
+        root.addView(bodyHexEt, etLp);
+
+        TextView lblEff = new TextView(act);
+        lblEff.setText(MessengerI18n.t("3. Hiệu ứng chữ thu hồi:", "3. Recalled text effect:"));
+        lblEff.setTextColor(0xFFCBD5E1);
+        lblEff.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblEff.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout.LayoutParams lelp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lelp.topMargin = dp(act, 4);
+        lelp.bottomMargin = dp(act, 6);
+        root.addView(lblEff, lelp);
+
+        final Dialog[] dlgRef = new Dialog[1];
+        final Runnable[] refreshEffectsRef = new Runnable[1];
+        final LinearLayout effBox = new LinearLayout(act);
+        effBox.setOrientation(LinearLayout.VERTICAL);
+        root.addView(effBox);
+
+        refreshEffectsRef[0] = () -> {
+            effBox.removeAllViews();
+            String curEff = MessengerSettings.getRecalledTextEffect();
+            for (final String[] opt : RECALLED_EFFECT_OPTIONS) {
+                final boolean active = opt[0].equals(curEff);
+                effBox.addView(buildGlassActionCard(
+                        act,
+                        (active ? "✅ " : "") + MessengerI18n.t(opt[1], opt[2]),
+                        opt[0],
+                        active ? MessengerI18n.t("Đang dùng", "Active") : MessengerI18n.t("Chọn", "Select"),
+                        active,
+                        accent,
+                        v -> {
+                            MessengerSettings.setRecalledBadgeHex(badgeHexEt.getText().toString().trim());
+                            MessengerSettings.setRecalledBodyHex(bodyHexEt.getText().toString().trim());
+                            MessengerSettings.setRecalledTextEffect(opt[0]);
+                            updatePreview.run();
+                            refreshEffectsRef[0].run();
+                        }));
+            }
+        };
+
+        root.addView(buildGlassActionCard(
+                act,
+                MessengerI18n.t("💾 Lưu màu Hex đã nhập & Áp dụng", "💾 Save Custom Hex Colors & Apply"),
+                MessengerI18n.t("Áp dụng cho cả đoạn chat & danh sách hộp thư", "Applies to chat bubbles & inbox snippets"),
+                MessengerI18n.t("Áp dụng", "Apply"),
+                true,
+                accent,
+                v -> {
+                    MessengerSettings.setRecalledBadgeHex(badgeHexEt.getText().toString().trim());
+                    MessengerSettings.setRecalledBodyHex(bodyHexEt.getText().toString().trim());
+                    updatePreview.run();
+                    Toast.makeText(act,
+                            MessengerI18n.t("Đã lưu kiểu chữ & màu chống thu hồi!", "Saved recalled text color & animation!"),
+                            Toast.LENGTH_SHORT).show();
+                    if (dlgRef[0] != null) dlgRef[0].dismiss();
+                }));
+
+        updatePreview.run();
+        refreshEffectsRef[0].run();
+
+        scroller.addView(root);
+        scroller.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(act, 440)));
+
+        dlgRef[0] = showGlassSheet(act,
+                MessengerI18n.t("🎨 Studio Chống Thu Hồi (Màu & Hiệu Ứng)", "🎨 Anti-Recall Style & Animation Studio"),
+                MessengerI18n.t("Tùy chỉnh màu sắc và hiệu ứng chữ động cho tin nhắn thu hồi",
+                        "Customize colors and animated text effects for recalled messages"),
+                accent, scroller);
+
+        // Drive 30fps live preview inside the sheet while dialog is showing
+        final android.os.Handler animHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable ticker = new Runnable() {
+            @Override
+            public void run() {
+                if (dlgRef[0] != null && dlgRef[0].isShowing()) {
+                    String eff = MessengerSettings.getRecalledTextEffect();
+                    if ("shimmer".equals(eff) || "rainbow".equals(eff) || "pulse".equals(eff)) {
+                        previewTv.invalidate();
+                    }
+                    animHandler.postDelayed(this, 33L);
+                }
+            }
+        };
+        animHandler.postDelayed(ticker, 33L);
+    }
+
     public static String getCurrentLauncherIconId(Context ctx) {
         if (ctx != null) {
             try {

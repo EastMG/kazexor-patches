@@ -85,6 +85,9 @@ public final class MessengerSettings {
     public static final String KEY_RECALLED_EDIT_HISTORY = "msg_recalled_edit_history";
     public static final String KEY_RECALLED_INSTANT_ALERT = "msg_recalled_instant_alert";
     public static final String KEY_RECALLED_VAULT_LOCK = "msg_recalled_vault_lock";
+    public static final String KEY_RECALLED_BADGE_HEX = "msg_recalled_badge_hex";
+    public static final String KEY_RECALLED_BODY_HEX = "msg_recalled_body_hex";
+    public static final String KEY_RECALLED_TEXT_EFFECT = "msg_recalled_text_effect";
     public static final String KEY_TRANSLATE_TARGET_LANG = "msg_translate_target_lang";
     public static final String KEY_TRANSLATE_PIN_BADGE = "msg_translate_pin_badge";
     public static final String KEY_TIMESTAMP_TIMEZONE_ID = "msg_timestamp_timezone_id";
@@ -808,6 +811,8 @@ public final class MessengerSettings {
                 || KEY_RECALLED_MEDIA_ARCHIVE.equals(key) || KEY_RECALLED_KEEP_OWN.equals(key)
                 || KEY_RECALLED_INBOX_SNIPPET.equals(key)
                 || KEY_RECALLED_EDIT_HISTORY.equals(key) || KEY_RECALLED_INSTANT_ALERT.equals(key)
+                || KEY_RECALLED_BADGE_HEX.equals(key) || KEY_RECALLED_BODY_HEX.equals(key)
+                || KEY_RECALLED_TEXT_EFFECT.equals(key)
                 || KEY_TRANSLATE_TARGET_LANG.equals(key) || KEY_TRANSLATE_PIN_BADGE.equals(key)
                 || KEY_TIMESTAMP_TIMEZONE_ID.equals(key)) {
             return true;
@@ -867,6 +872,9 @@ public final class MessengerSettings {
             settings.put(KEY_RECALLED_INBOX_SNIPPET, isRecalledInboxSnippetEnabled());
             settings.put(KEY_RECALLED_EDIT_HISTORY, isRecalledEditHistoryEnabled());
             settings.put(KEY_RECALLED_INSTANT_ALERT, isRecalledInstantAlertEnabled());
+            settings.put(KEY_RECALLED_BADGE_HEX, getRecalledBadgeHex());
+            settings.put(KEY_RECALLED_BODY_HEX, getRecalledBodyHex());
+            settings.put(KEY_RECALLED_TEXT_EFFECT, getRecalledTextEffect());
             settings.put(KEY_TRANSLATE_TARGET_LANG, getTranslateTargetLang());
             settings.put(KEY_TRANSLATE_PIN_BADGE, isTranslatePinBadgeEnabled());
             settings.put(KEY_TIMESTAMP_TIMEZONE_ID, getTimestampDefaultTimezone());
@@ -1325,6 +1333,30 @@ public final class MessengerSettings {
 
     public static void setQuicksnapAutoSaveGallery(boolean enabled) {
         putBoolean("msg_x0r_quicksnap_auto_gallery", enabled);
+    }
+
+    public static String getRecalledBadgeHex() {
+        return getString(KEY_RECALLED_BADGE_HEX, "#E11D48");
+    }
+
+    public static void setRecalledBadgeHex(String hex) {
+        putString(KEY_RECALLED_BADGE_HEX, hex != null && !hex.trim().isEmpty() ? hex.trim() : "#E11D48");
+    }
+
+    public static String getRecalledBodyHex() {
+        return getString(KEY_RECALLED_BODY_HEX, "");
+    }
+
+    public static void setRecalledBodyHex(String hex) {
+        putString(KEY_RECALLED_BODY_HEX, hex != null ? hex.trim() : "");
+    }
+
+    public static String getRecalledTextEffect() {
+        return getString(KEY_RECALLED_TEXT_EFFECT, "none");
+    }
+
+    public static void setRecalledTextEffect(String effect) {
+        putString(KEY_RECALLED_TEXT_EFFECT, effect != null && !effect.trim().isEmpty() ? effect.trim() : "none");
     }
 
     private static void notifyLocalReadSettingsChanged() {
