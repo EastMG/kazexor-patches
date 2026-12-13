@@ -1,3 +1,9 @@
+## [1.135.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.6...v1.135.0-dev.7) (2026-12-13)
+
+### ✨ New Features
+
+* **all:** add 8-app Hidden Features & Dynamic Flag Labs, in-memory structural hooks, Instagram 5-patch power suite, and Spotify LRC/Speed studio ([6b8a766](https://github.com/k4z3x0r/kazexor-patches/commit/6b8a766db4181642a1878ae3314c95001fde093c))
+
 ## [1.135.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.5...v1.135.0-dev.6) (2026-12-13)
 
 ### 🐛 Bug Fixes
