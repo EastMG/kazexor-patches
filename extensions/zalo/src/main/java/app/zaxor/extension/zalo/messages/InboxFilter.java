@@ -962,7 +962,12 @@ public final class InboxFilter {
         int overlap = dockBottomInWindow - listTopInWindow;
         int extra;
         if (overlayMode) {
-            extra = Math.max(Math.max(0, fallbackHeightPx), Math.max(0, overlap)) + Math.max(0, gapPx);
+            boolean measured = dockBottomInWindow > 0 && listTopInWindow > 0;
+            if (measured) {
+                extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
+            } else {
+                extra = Math.max(0, fallbackHeightPx) + Math.max(0, gapPx);
+            }
         } else {
             extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
         }
@@ -1033,35 +1038,55 @@ public final class InboxFilter {
         int count = 0;
         for (int i = 0; i < container.getChildCount(); i++) {
             View child = container.getChildAt(i);
-            if (child == null || child == listView || BAR_TAG.equals(child.getTag())) continue;
-            if (child instanceof android.view.ViewStub) continue;
+            if (!isEligibleEmptySwipeSibling(child, listView)) continue;
             bindEmptyViewSwipeFallback(child, controller);
             count++;
         }
         return count;
     }
 
+    /**
+     * Guards against hijacking interactive siblings of {@code recycler_view_msgList} such as
+     * {@code ZdsTabBar} (Ưu tiên / Khác), filter buttons, or clickable banners (Issue #158).
+     */
+    static boolean isEligibleEmptySwipeSibling(View child, View listView) {
+        if (child == null || child == listView || BAR_TAG.equals(child.getTag())) return false;
+        if (child instanceof android.view.ViewStub) return false;
+        if (isInteractiveOrTabView(child)) return false;
+        if (findViewByClassName(child, ZDS_TAB_BAR_CLASS) != null) return false;
+        return true;
+    }
+
+    private static boolean isInteractiveOrTabView(View view) {
+        if (view == null) return false;
+        String cls = view.getClass().getName();
+        if (ZDS_TAB_BAR_CLASS.equals(cls) || cls.contains("TabBar") || cls.contains("TabLayout")
+                || cls.contains("ActionBar") || cls.contains("Toolbar")) {
+            return true;
+        }
+        if (view instanceof android.widget.Button
+                || view instanceof android.widget.ImageButton
+                || view instanceof android.widget.EditText
+                || view instanceof android.widget.CompoundButton) {
+            return true;
+        }
+        if (view.hasOnClickListeners()) return true;
+        return false;
+    }
+
     private static void bindEmptyViewSwipeFallback(View emptyView, InboxSwipeTouchController controller) {
         if (emptyView == null || controller == null) return;
+        if (isInteractiveOrTabView(emptyView)) return;
         View.OnTouchListener fallback = (v, ev) -> controller.onRecyclerTouchFallback(v, ev);
-        emptyView.setClickable(true);
         emptyView.setOnTouchListener(fallback);
         if (emptyView instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) emptyView;
             for (int i = 0; i < vg.getChildCount(); i++) {
                 View child = vg.getChildAt(i);
-                if (child != null) {
+                if (child != null && !isInteractiveOrTabView(child)) {
                     bindEmptyViewSwipeFallback(child, controller);
                 }
             }
-            vg.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
-                @Override public void onChildViewAdded(View parent, View child) {
-                    if (child != null) {
-                        bindEmptyViewSwipeFallback(child, controller);
-                    }
-                }
-                @Override public void onChildViewRemoved(View parent, View child) { }
-            });
         }
     }
 
@@ -1402,6 +1427,9 @@ public final class InboxFilter {
                 lp = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
             }
             parent.addView(wrapper, lp);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                wrapper.setElevation(ZaloUi.px(context, 4));
+            }
             if (listView instanceof ViewGroup) {
                 ((ViewGroup) listView).setClipToPadding(false);
             }
@@ -2235,6 +2263,7 @@ public final class InboxFilter {
          */
         boolean onRecyclerTouchFallback(View rv, MotionEvent ev) {
             if (rv == null || ev == null) return false;
+            if (!isEnabled(rv.getContext())) return false;
             int action = ev.getActionMasked();
             if (action == MotionEvent.ACTION_DOWN) {
                 if (!tracking) {

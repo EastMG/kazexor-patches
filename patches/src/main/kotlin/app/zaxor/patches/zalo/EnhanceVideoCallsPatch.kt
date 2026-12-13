@@ -119,26 +119,6 @@ private object WebRtcCamera1StartCapturingFingerprint : Fingerprint(
     name = "startCapturing",
     returnType = "V",
     parameters = emptyList(),
-    filters = listOf(
-        methodCall(definingClass = "Landroid/hardware/Camera;", name = "startPreview"),
-    ),
-)
-
-private object WebRtcCamera1StopInternalFingerprint : Fingerprint(
-    definingClass = "Lorg/webrtc/Camera1Session;",
-    name = "stopInternal",
-    returnType = "V",
-    parameters = emptyList(),
-    filters = listOf(
-        methodCall(definingClass = "Landroid/hardware/Camera;", name = "stopPreview"),
-    ),
-)
-
-private object WebRtcCamera1FrameOrientationFingerprint : Fingerprint(
-    definingClass = "Lorg/webrtc/Camera1Session;",
-    name = "getFrameOrientation",
-    returnType = "I",
-    parameters = emptyList(),
 )
 
 internal val enhanceVideoCallsPatch = patch {
@@ -302,20 +282,6 @@ internal val enhanceVideoCallsPatch = patch {
             check(camImpl.registerCount <= 16) {
                 "org.webrtc.Camera1Session.startCapturing registerCount out of 4-bit range: ${camImpl.registerCount}"
             }
-            val startIdx = match.instructionMatches.single().index
-            val startInsn = camImpl.instructions[startIdx]
-            val camReg = (startInsn as? FiveRegisterInstruction)?.registerC
-                ?: (startInsn as? RegisterRangeInstruction)?.startRegister
-                ?: error("Unexpected startPreview instruction format")
-            val infoReg = if (camReg == 0) 1 else 0
-            // Bottom-up: attach hardware ISP face detection right after startPreview(), and capture camera facing at entry.
-            camStart.addInstructions(
-                startIdx + 1,
-                """
-                    iget-object v$infoReg, p0, Lorg/webrtc/Camera1Session;->info:Landroid/hardware/Camera${'$'}CameraInfo;
-                    invoke-static {v$camReg, v$infoReg}, $VIDEO_CALL_BEAUTY->onCameraPreviewStarted(Landroid/hardware/Camera;Landroid/hardware/Camera${'$'}CameraInfo;)V
-                """.trimIndent(),
-            )
             camStart.addInstructions(
                 0,
                 """
@@ -324,41 +290,6 @@ internal val enhanceVideoCallsPatch = patch {
                 """.trimIndent(),
             )
             registerTouched(PatchId.ENHANCE_VIDEO_CALLS, camStart)
-        }
-
-        WebRtcCamera1StopInternalFingerprint.matchAll(0..1).forEach { match ->
-            val camStop = match.method
-            val camImpl = checkNotNull(camStop.implementation)
-            check(camImpl.registerCount <= 16) {
-                "org.webrtc.Camera1Session.stopInternal registerCount out of 4-bit range: ${camImpl.registerCount}"
-            }
-            val stopIdx = match.instructionMatches.single().index
-            val stopInsn = camImpl.instructions[stopIdx]
-            val camReg = (stopInsn as? FiveRegisterInstruction)?.registerC
-                ?: (stopInsn as? RegisterRangeInstruction)?.startRegister
-                ?: error("Unexpected stopPreview instruction format")
-            camStop.addInstruction(
-                stopIdx,
-                "invoke-static {v$camReg}, $VIDEO_CALL_BEAUTY->onCameraPreviewStopping(Landroid/hardware/Camera;)V",
-            )
-            registerTouched(PatchId.ENHANCE_VIDEO_CALLS, camStop)
-        }
-
-        WebRtcCamera1FrameOrientationFingerprint.matchAll(0..1).forEach { match ->
-            val oriMethod = match.method
-            val oriImpl = checkNotNull(oriMethod.implementation)
-            check(oriImpl.registerCount <= 16) {
-                "org.webrtc.Camera1Session.getFrameOrientation registerCount out of 4-bit range: ${oriImpl.registerCount}"
-            }
-            val oriInsns = oriImpl.instructions.toList()
-            val retIdx = oriInsns.indexOfLast { it.opcode == Opcode.RETURN }
-            check(retIdx >= 0) { "return not found in Camera1Session.getFrameOrientation" }
-            val retReg = (oriInsns[retIdx] as OneRegisterInstruction).registerA
-            oriMethod.addInstruction(
-                retIdx,
-                "invoke-static {v$retReg}, $VIDEO_CALL_BEAUTY->onCameraFrameOrientation(I)V",
-            )
-            registerTouched(PatchId.ENHANCE_VIDEO_CALLS, oriMethod)
         }
 
         attachZaxorSettings("attachEnhanceVideoCalls")

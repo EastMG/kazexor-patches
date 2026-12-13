@@ -255,7 +255,7 @@ public class InboxFilterTest {
 
     @Test
     public void listClearancePreventsDockOverlapRecoversFromResetsAndRestoresWhenHidden() {
-        // Overlay mode (dock height 132px, gap 12px): adds 144px cleanly on first pass
+        // Overlay mode (dock height 132px, gap 12px): physical overlap = 412 - 280 = 132 + 12 = 144px
         int first = InboxFilter.computeRequiredListTopPadding(0, 0, 412, 280, 132, true, 12, true);
         assertEquals(144, first);
         // Second layout pass with appliedExtra=144 stays idempotent (no double-stacking)
@@ -267,6 +267,10 @@ public class InboxFilterTest {
         assertEquals(164, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, true));
         // Disabling the bar restores native top padding (20px)
         assertEquals(20, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, false));
+        // Overlay mode with ZERO physical overlap (dock sits above listView: dockBottom=280 <= listTop=280) -> 0 extra padding (no black gap!)
+        assertEquals(0, InboxFilter.computeRequiredListTopPadding(0, 0, 280, 280, 132, true, 12, true));
+        // Overlay mode before initial layout measurement (0, 0) uses fallbackHeight + gap
+        assertEquals(144, InboxFilter.computeRequiredListTopPadding(0, 0, 0, 0, 132, true, 12, true));
 
         // In-place mode with real physical overlap (dockBottom=390 > listTop=280 -> overlap 110 + 12 gap = 122)
         assertEquals(122, InboxFilter.computeRequiredListTopPadding(0, 0, 390, 280, 108, false, 12, true));
