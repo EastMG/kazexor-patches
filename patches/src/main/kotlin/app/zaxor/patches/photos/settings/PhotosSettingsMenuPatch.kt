@@ -26,6 +26,7 @@ import app.zaxor.patches.photos.shared.applyPhotosDefault
 import app.zaxor.patches.photos.shared.ensurePhotosLifecycleHooked
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
 import app.zaxor.patches.photos.shared.photosEl
+import app.zaxor.patches.photos.system.PhotosLockedFolderFix
 import org.w3c.dom.Element
 
 private val photosDefaultLanguageOption = stringOption(
@@ -55,6 +56,7 @@ val photosSettingsMenuPatch = patch(
 
     execute {
         ensurePhotosLifecycleHooked()
+        PhotosLockedFolderFix.ensureLockedFolderEligible()
         applyPhotosDefault("photos_language", photosDefaultLanguageOption.value ?: "auto")
 
         // Built-in core utilities owned directly by Photos X0R Hub

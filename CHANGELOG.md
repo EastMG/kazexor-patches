@@ -1,3 +1,9 @@
+## [1.134.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0...v1.134.1-dev.1) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **photos:** unlock native Locked Folder (Mars) immediately for signed-in accounts ([7bf1b46](https://github.com/k4z3x0r/kazexor-patches/commit/7bf1b46ae08005a6bae1675ccf321b3e18c1119f))
+
 ## [1.134.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.0...v1.134.0) (2026-12-13)
 
 ### ✨ New Features
