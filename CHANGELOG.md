@@ -1,3 +1,9 @@
+## [1.134.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.3...v1.134.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** remove unreliable static-UV V-Line warp from VideoCallBeautyFilter (keep TikTok v3 & Mirror Selfie) ([0dc47ca](https://github.com/k4z3x0r/kazexor-patches/commit/0dc47cade3bc72227ff6dccce7551488c4e43cad))
+
 ## [1.134.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.2...v1.134.0-dev.3) (2026-12-13)
 
 ### 🐛 Bug Fixes
