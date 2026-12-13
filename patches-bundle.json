@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T11:14:52",
-  "description": "## [1.137.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.2...v1.137.0-dev.3) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **locket:** bridge full overlay_items caption catalog on Native 2.2.3+ ([30c6f6a](https://github.com/k4z3x0r/kazexor-patches/commit/30c6f6abdad22b28e5647868ed0cd9d1e8ae9744))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.3/patches-1.137.0-dev.3.mpp",
+  "created_at": "2026-12-13T11:21:27",
+  "description": "## [1.137.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.3...v1.137.0-dev.4) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo:** claim ACTION_DOWN on non-interactive empty-tab views so InboxFilter tab swipe never drops ([ec0089d](https://github.com/k4z3x0r/kazexor-patches/commit/ec0089dbee2df4f146d5d7477bea69911002996f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.4/patches-1.137.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.3"
+  "version": "1.137.0-dev.4"
 }
