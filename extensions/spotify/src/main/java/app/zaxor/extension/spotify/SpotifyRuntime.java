@@ -149,6 +149,11 @@ public final class SpotifyRuntime {
                         attachWindowCallback(activity);
                         applyWindowEnhancements(activity);
                         syncExclusiveSettingsEntry(activity);
+                        maybeShowFirstHubDiscoveryHint(activity);
+                        if (activity.getWindow() != null) {
+                            activity.getWindow().getDecorView().postDelayed(
+                                    () -> syncExclusiveSettingsEntry(activity), 650L);
+                        }
                     }
                 });
             }
@@ -510,10 +515,58 @@ public final class SpotifyRuntime {
         }
     }
 
+    private static void maybeShowFirstHubDiscoveryHint(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        if (!SpotifySettings.isApplied(SpotifyPatchFeature.X0R_SETTINGS_HUB)) return;
+        if (SpotifySettings.isFeatureActive(SpotifyPatchFeature.X0R_SETTINGS_HUB)) return;
+        try {
+            android.content.SharedPreferences prefs = activity.getApplicationContext()
+                    .getSharedPreferences("zaxor_spotify_runtime_hints", Context.MODE_PRIVATE);
+            if (prefs.getBoolean("sp_first_hub_hint_v1", false)) return;
+            prefs.edit().putBoolean("sp_first_hub_hint_v1", true).apply();
+            String lang = SpotifySettings.getLanguage();
+            boolean vi = "vi".equalsIgnoreCase(lang)
+                    || ("auto".equalsIgnoreCase(lang)
+                    && "vi".equalsIgnoreCase(java.util.Locale.getDefault().getLanguage()));
+            String msg = vi
+                    ? "Spotify Aurora đã bật! Nhấn giữ icon app → 'Spotify X0R Settings' để mở cài đặt."
+                    : "Spotify Aurora active! Long-press app icon → 'Spotify X0R Settings' to open Hub.";
+            Toast.makeText(activity, msg, Toast.LENGTH_LONG).show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean hasVisibleSettingsHeader(View root, int depth, int maxY) {
+        if (root == null || depth > 14 || root.getVisibility() != View.VISIBLE) return false;
+        if (root instanceof android.widget.TextView) {
+            CharSequence cs = ((android.widget.TextView) root).getText();
+            if (cs != null) {
+                String t = cs.toString().trim();
+                if ("Settings".equalsIgnoreCase(t) || "Cài đặt".equalsIgnoreCase(t) || "Preferences".equalsIgnoreCase(t)) {
+                    int[] loc = new int[2];
+                    root.getLocationInWindow(loc);
+                    if (loc[1] >= 0 && loc[1] <= maxY) return true;
+                }
+            }
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) root;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                if (hasVisibleSettingsHeader(vg.getChildAt(i), depth + 1, maxY)) return true;
+            }
+        }
+        return false;
+    }
+
     private static void syncExclusiveSettingsEntry(final Activity activity) {
         if (activity == null || activity instanceof SpotifySettingsActivity) return;
         try {
-            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(activity, "settings")) {
+            boolean isSettings = app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(activity, "settings");
+            if (!isSettings && activity.getWindow() != null) {
+                int maxY = Math.round(200f * activity.getResources().getDisplayMetrics().density);
+                isSettings = hasVisibleSettingsHeader(activity.getWindow().getDecorView(), 0, maxY);
+            }
+            if (isSettings) {
                 String lang = SpotifySettings.getLanguage();
                 boolean vi = "vi".equalsIgnoreCase(lang)
                         || ("auto".equalsIgnoreCase(lang)
