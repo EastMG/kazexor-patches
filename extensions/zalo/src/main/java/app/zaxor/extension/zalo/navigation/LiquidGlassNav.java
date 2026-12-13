@@ -1956,13 +1956,11 @@ public final class LiquidGlassNav {
                     && view.findViewWithTag(TAG_INBOX_FILTER_BAR) == null
                     && (reachesTopHeader(view, pagerTop) || shiftedTopViews.containsKey(view))) {
                 shiftTopDown(view, topOverlap);
-                if (fullBleed && isTimelineTabHeader(view)) {
-                    ensureTimelineTabGlassCapsule(view);
-                }
                 if (view.getVisibility() == View.VISIBLE) {
                     int h = view.getHeight() > 0 ? view.getHeight() : view.getMeasuredHeight();
                     if (h > 0) {
-                        maxBottom = Math.max(maxBottom, pagerTop + topOverlap + h);
+                        view.getLocationOnScreen(location);
+                        maxBottom = Math.max(maxBottom, Math.max(pagerTop + topOverlap + h, location[1] + h));
                     }
                 }
                 return maxBottom;
