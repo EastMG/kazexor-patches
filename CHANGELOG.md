@@ -1,3 +1,9 @@
+## [1.134.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.6...v1.134.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **zalo:** TikTok frequency-separation skin smoothing v3 & real-time GPU V-Line face slimming ([21614a9](https://github.com/k4z3x0r/kazexor-patches/commit/21614a908c527e2e5084feb5a0393da51d51c594))
+
 ## [1.133.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.5...v1.133.1-dev.6) (2026-12-13)
 
 ### 🐛 Bug Fixes
