@@ -37,7 +37,9 @@ import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.ReplacementSpan;
+import android.text.style.StrikethroughSpan;
 import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import android.text.style.UpdateAppearance;
 
 import java.io.File;
@@ -1769,7 +1771,8 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     static SpannableStringBuilder buildBadgedText(String originalText, MessengerRecalledVaultStore.VaultEntry entry) {
-        String base = MessengerI18n.t("Đã thu hồi", "Recalled");
+        String custom = MessengerSettings.getRecalledCustomLabel();
+        String base = (custom != null && !custom.isEmpty()) ? custom : MessengerI18n.t("Đã thu hồi", "Recalled");
         String badge;
         if (entry != null && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
             String tsInfo = MessengerTimestampHelper.formatRecalledInlineTime(
@@ -1783,21 +1786,35 @@ public final class MessengerRecalledMessageKeeper {
         int bodyEnd = ssb.length();
         int bodyColor = getRecalledBodyColorInt();
         String effect = MessengerSettings.getRecalledTextEffect();
-        if (bodyEnd > 0 && bodyColor != 0) {
-            applyRecalledStyleSpans(ssb, 0, bodyEnd, bodyColor, effect, false);
+        if (bodyEnd > 0) {
+            if (bodyColor != 0) {
+                applyRecalledStyleSpans(ssb, 0, bodyEnd, bodyColor, effect, false);
+            }
+            if (MessengerSettings.isRecalledStrikeBodyEnabled()) {
+                ssb.setSpan(new StrikethroughSpan(), 0, bodyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
         }
         if (ssb.length() > 0) ssb.append('\n');
         int start = ssb.length();
         ssb.append(badge);
         int end = ssb.length();
         applyRecalledStyleSpans(ssb, start, end, getRecalledBadgeColorInt(), effect, true);
-        ssb.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new RelativeSizeSpan(0.82f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int tfStyle = resolveFontTypefaceStyle(MessengerSettings.getRecalledFontStyle());
+        if (tfStyle != Typeface.NORMAL) {
+            ssb.setSpan(new StyleSpan(tfStyle), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if (MessengerSettings.isRecalledUnderlineBadgeEnabled()) {
+            ssb.setSpan(new UnderlineSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        float scale = MessengerSettings.getRecalledBadgeScalePercent() / 100f;
+        ssb.setSpan(new RelativeSizeSpan(scale), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return ssb;
     }
 
     static SpannableStringBuilder buildInboxRecalledSnippet(String preview) {
-        String badge = MessengerI18n.t("[Đã thu hồi] ", "[Recalled] ");
+        String custom = MessengerSettings.getRecalledCustomLabel();
+        String base = (custom != null && !custom.isEmpty()) ? custom : MessengerI18n.t("Đã thu hồi", "Recalled");
+        String badge = "[" + base + "] ";
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(badge);
         int badgeEnd = ssb.length();
@@ -1805,12 +1822,25 @@ public final class MessengerRecalledMessageKeeper {
         String effect = MessengerSettings.getRecalledTextEffect();
         int badgeColor = getRecalledBadgeColorInt();
         applyRecalledStyleSpans(ssb, 0, badgeEnd, badgeColor, effect, true);
-        ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int tfStyle = resolveFontTypefaceStyle(MessengerSettings.getRecalledFontStyle());
+        if (tfStyle != Typeface.NORMAL) {
+            ssb.setSpan(new StyleSpan(tfStyle), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         int bodyColor = getRecalledBodyColorInt();
         if (bodyColor != 0 && ssb.length() > badgeEnd) {
             applyRecalledStyleSpans(ssb, badgeEnd, ssb.length(), bodyColor, effect, false);
         }
+        if (MessengerSettings.isRecalledStrikeBodyEnabled() && ssb.length() > badgeEnd) {
+            ssb.setSpan(new StrikethroughSpan(), badgeEnd, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return ssb;
+    }
+
+    private static int resolveFontTypefaceStyle(String fontStyle) {
+        if ("italic".equals(fontStyle)) return Typeface.ITALIC;
+        if ("bold_italic".equals(fontStyle)) return Typeface.BOLD_ITALIC;
+        if ("normal".equals(fontStyle)) return Typeface.NORMAL;
+        return Typeface.BOLD;
     }
 
     public static int getRecalledBadgeColorInt() {
@@ -1839,7 +1869,9 @@ public final class MessengerRecalledMessageKeeper {
             return;
         }
         if ("gradient".equals(eff) || "rainbow".equals(eff) || "glow".equals(eff)
-                || "shimmer".equals(eff) || "pulse".equals(eff)) {
+                || "shimmer".equals(eff) || "pulse".equals(eff)
+                || "fire".equals(eff) || "ice".equals(eff)
+                || "matrix".equals(eff) || "glitch_shadow".equals(eff)) {
             ssb.setSpan(new RecalledEffectSpan(primaryColor, eff), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             return;
         }
@@ -1862,6 +1894,41 @@ public final class MessengerRecalledMessageKeeper {
             if ("glow".equals(effect)) {
                 tp.setColor(baseColor);
                 tp.setShadowLayer(10f, 0f, 0f, baseColor);
+                return;
+            }
+            if ("glitch_shadow".equals(effect)) {
+                tp.setColor(baseColor);
+                tp.setShadowLayer(2f, 4f, 4f, 0xFF06B6D4);
+                return;
+            }
+            if ("matrix".equals(effect)) {
+                int[] colors = new int[]{0xFF16A34A, 0xFF22C55E, 0xFF86EFAC, 0xFF22C55E, 0xFF16A34A};
+                LinearGradient lg = new LinearGradient(0f, 0f, 220f, 0f, colors, null, Shader.TileMode.REPEAT);
+                Matrix m = new Matrix();
+                m.setTranslate((now * 0.18f) % 220f, 0f);
+                lg.setLocalMatrix(m);
+                tp.setShader(lg);
+                tp.setShadowLayer(6f, 0f, 0f, 0xFF22C55E);
+                return;
+            }
+            if ("fire".equals(effect)) {
+                int[] colors = new int[]{0xFFDC2626, 0xFFF97316, 0xFFFACC15, 0xFFF97316, 0xFFDC2626};
+                LinearGradient lg = new LinearGradient(0f, 0f, 240f, 0f, colors, null, Shader.TileMode.REPEAT);
+                Matrix m = new Matrix();
+                m.setTranslate((now * 0.20f) % 240f, 0f);
+                lg.setLocalMatrix(m);
+                tp.setShader(lg);
+                tp.setShadowLayer(6f, 0f, 0f, 0xFFEF4444);
+                return;
+            }
+            if ("ice".equals(effect)) {
+                int[] colors = new int[]{0xFF0284C7, 0xFF38BDF8, 0xFFE0F2FE, 0xFF38BDF8, 0xFF0284C7};
+                LinearGradient lg = new LinearGradient(0f, 0f, 240f, 0f, colors, null, Shader.TileMode.REPEAT);
+                Matrix m = new Matrix();
+                m.setTranslate((now * 0.16f) % 240f, 0f);
+                lg.setLocalMatrix(m);
+                tp.setShader(lg);
+                tp.setShadowLayer(6f, 0f, 0f, 0xFF38BDF8);
                 return;
             }
             if ("pulse".equals(effect)) {

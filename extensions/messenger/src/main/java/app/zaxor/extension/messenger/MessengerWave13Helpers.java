@@ -691,10 +691,23 @@ public final class MessengerWave13Helpers {
             {"none", "Tĩnh (Đơn sắc)", "Static (Solid)"},
             {"shimmer", "✨ Quét sáng Shimmer (Động)", "✨ Shimmer Wave (Animated)"},
             {"rainbow", "🌈 Cầu vồng 7 sắc (Động)", "🌈 Rainbow Flow (Animated)"},
+            {"fire", "🔥 Lửa rực cháy (Động)", "🔥 Inferno Fire (Animated)"},
+            {"ice", "❄️ Băng giá Neon (Động)", "❄️ Frost Ice (Animated)"},
+            {"matrix", "💻 Matrix Cyber (Động)", "💻 Matrix Cyber (Animated)"},
             {"pulse", "💓 Nhịp thở Neon (Động)", "💓 Neon Pulse (Animated)"},
             {"glow", "💡 Phát sáng Neon Glow", "💡 Neon Glow"},
+            {"glitch_shadow", "⚡ Bóng đổ Cyber 3D", "⚡ Cyber 3D Shadow"},
             {"gradient", "🎨 Dải màu Gradient", "🎨 Dual Gradient"},
             {"pill", "💊 Khung Pill bo tròn", "💊 Glowing Pill"}
+    };
+
+    private static final String[][] RECALLED_QUICK_PRESETS = new String[][]{
+            {"Đỏ Cổ Điển", "#E11D48", "", "none", "bold"},
+            {"Cyberpunk", "#EC4899", "#38BDF8", "glitch_shadow", "bold_italic"},
+            {"Cầu Vồng", "#A855F7", "", "rainbow", "bold"},
+            {"Lửa Rực", "#EF4444", "#FDE047", "fire", "bold"},
+            {"Băng Giá", "#38BDF8", "#E0F2FE", "ice", "italic"},
+            {"Matrix", "#22C55E", "#86EFAC", "matrix", "bold"}
     };
 
     private static final String[][] RECALLED_COLOR_PRESETS = new String[][]{
@@ -752,10 +765,75 @@ public final class MessengerWave13Helpers {
         bodyHexEt.setPadding(dp(act, 12), dp(act, 9), dp(act, 12), dp(act, 9));
         bodyHexEt.setBackground(etBg);
 
+        final EditText customLabelEt = new EditText(act);
+        customLabelEt.setText(MessengerSettings.getRecalledCustomLabel());
+        customLabelEt.setHint(MessengerI18n.t("Chữ nhãn tùy ý (VD: Bị xóa rồi nha 👀)", "Custom badge text (e.g. Unsent 👀)"));
+        customLabelEt.setTextColor(0xFFF8FAFC);
+        customLabelEt.setHintTextColor(0xFF64748B);
+        customLabelEt.setSingleLine(true);
+        customLabelEt.setPadding(dp(act, 12), dp(act, 9), dp(act, 12), dp(act, 9));
+        customLabelEt.setBackground(etBg);
+
         final Runnable updatePreview = () -> previewTv.setText(
                 MessengerRecalledMessageKeeper.buildBadgedText(
                         MessengerI18n.t("Tin nhắn mẫu đã được giữ lại từ Kho thu hồi ✨",
                                 "Sample recalled message preserved in Aurora Vault ✨")));
+
+        TextView lblPreset = new TextView(act);
+        lblPreset.setText(MessengerI18n.t("⚡ Bộ Preset nhanh 1 chạm:", "⚡ 1-Tap Quick Presets:"));
+        lblPreset.setTextColor(0xFFCBD5E1);
+        lblPreset.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblPreset.setTypeface(Typeface.DEFAULT_BOLD);
+        root.addView(lblPreset);
+
+        for (int i = 0; i < RECALLED_QUICK_PRESETS.length; i += 3) {
+            LinearLayout prow = new LinearLayout(act);
+            prow.setOrientation(LinearLayout.HORIZONTAL);
+            for (int j = 0; j < 3 && (i + j) < RECALLED_QUICK_PRESETS.length; j++) {
+                final String[] pr = RECALLED_QUICK_PRESETS[i + j];
+                final int pc = parseHexColorOrDefault(pr[1], accent);
+                TextView pchip = new TextView(act);
+                pchip.setText(pr[0]);
+                pchip.setTextColor(0xFFF8FAFC);
+                pchip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+                pchip.setTypeface(Typeface.DEFAULT_BOLD);
+                pchip.setGravity(Gravity.CENTER);
+                pchip.setPadding(dp(act, 6), dp(act, 8), dp(act, 6), dp(act, 8));
+                GradientDrawable pbg = new GradientDrawable();
+                pbg.setColor((pc & 0x00FFFFFF) | 0x44000000);
+                pbg.setCornerRadius(dp(act, 12));
+                pbg.setStroke(dp(act, 1), pc);
+                pchip.setBackground(pbg);
+                pchip.setOnClickListener(v -> {
+                    haptic(v);
+                    badgeHexEt.setText(pr[1]);
+                    bodyHexEt.setText(pr[2]);
+                    MessengerSettings.setRecalledBadgeHex(pr[1]);
+                    MessengerSettings.setRecalledBodyHex(pr[2]);
+                    MessengerSettings.setRecalledTextEffect(pr[3]);
+                    MessengerSettings.setRecalledFontStyle(pr[4]);
+                    updatePreview.run();
+                });
+                LinearLayout.LayoutParams pclp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                pclp.rightMargin = dp(act, 5);
+                pclp.topMargin = dp(act, 4);
+                pclp.bottomMargin = dp(act, 6);
+                prow.addView(pchip, pclp);
+            }
+            root.addView(prow);
+        }
+
+        TextView lblCustomTxt = new TextView(act);
+        lblCustomTxt.setText(MessengerI18n.t("0. Chữ nhãn tùy ý (để trống = Đã thu hồi):", "0. Custom badge text (blank = Recalled):"));
+        lblCustomTxt.setTextColor(0xFFCBD5E1);
+        lblCustomTxt.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblCustomTxt.setTypeface(Typeface.DEFAULT_BOLD);
+        root.addView(lblCustomTxt);
+        LinearLayout.LayoutParams etLp0 = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        etLp0.topMargin = dp(act, 4);
+        etLp0.bottomMargin = dp(act, 8);
+        root.addView(customLabelEt, etLp0);
 
         TextView lblBadge = new TextView(act);
         lblBadge.setText(MessengerI18n.t("1. Màu nhãn [Đã thu hồi] (Hex #RRGGBB):", "1. [Recalled] badge color (Hex #RRGGBB):"));
@@ -808,8 +886,120 @@ public final class MessengerWave13Helpers {
         root.addView(lblBody);
         root.addView(bodyHexEt, etLp);
 
+        TextView lblStyle = new TextView(act);
+        lblStyle.setText(MessengerI18n.t("3. Kiểu chữ, Cỡ nhãn & Gạch ngang:", "3. Font style, Scale & Decorations:"));
+        lblStyle.setTextColor(0xFFCBD5E1);
+        lblStyle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        lblStyle.setTypeface(Typeface.DEFAULT_BOLD);
+        root.addView(lblStyle);
+
+        LinearLayout fontRow = new LinearLayout(act);
+        fontRow.setOrientation(LinearLayout.HORIZONTAL);
+        final String[][] fontOpts = new String[][]{
+                {"bold", "Đậm"}, {"italic", "Nghiêng"}, {"bold_italic", "Đậm+Ng"}, {"normal", "Thường"}
+        };
+        for (final String[] fo : fontOpts) {
+            boolean actF = fo[0].equals(MessengerSettings.getRecalledFontStyle());
+            TextView fc = new TextView(act);
+            fc.setText(fo[1]);
+            fc.setTextColor(actF ? 0xFF06101D : 0xFFE2E8F0);
+            fc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+            fc.setTypeface(Typeface.DEFAULT_BOLD);
+            fc.setGravity(Gravity.CENTER);
+            fc.setPadding(dp(act, 6), dp(act, 7), dp(act, 6), dp(act, 7));
+            GradientDrawable fbg = new GradientDrawable();
+            fbg.setColor(actF ? accent : 0x44334155);
+            fbg.setCornerRadius(dp(act, 10));
+            fc.setBackground(fbg);
+            fc.setOnClickListener(v -> {
+                haptic(v);
+                MessengerSettings.setRecalledFontStyle(fo[0]);
+                updatePreview.run();
+            });
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            flp.rightMargin = dp(act, 5);
+            flp.topMargin = dp(act, 4);
+            flp.bottomMargin = dp(act, 6);
+            fontRow.addView(fc, flp);
+        }
+        root.addView(fontRow);
+
+        LinearLayout scaleRow = new LinearLayout(act);
+        scaleRow.setOrientation(LinearLayout.HORIZONTAL);
+        for (final int pct : new int[]{72, 82, 95, 108}) {
+            boolean actS = pct == MessengerSettings.getRecalledBadgeScalePercent();
+            TextView sc = new TextView(act);
+            sc.setText(pct + "%");
+            sc.setTextColor(actS ? 0xFF06101D : 0xFFE2E8F0);
+            sc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+            sc.setTypeface(Typeface.DEFAULT_BOLD);
+            sc.setGravity(Gravity.CENTER);
+            sc.setPadding(dp(act, 6), dp(act, 7), dp(act, 6), dp(act, 7));
+            GradientDrawable sbg = new GradientDrawable();
+            sbg.setColor(actS ? accent : 0x44334155);
+            sbg.setCornerRadius(dp(act, 10));
+            sc.setBackground(sbg);
+            sc.setOnClickListener(v -> {
+                haptic(v);
+                MessengerSettings.setRecalledBadgeScalePercent(pct);
+                updatePreview.run();
+            });
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            slp.rightMargin = dp(act, 5);
+            slp.bottomMargin = dp(act, 8);
+            scaleRow.addView(sc, slp);
+        }
+        root.addView(scaleRow);
+
+        LinearLayout decoRow = new LinearLayout(act);
+        decoRow.setOrientation(LinearLayout.HORIZONTAL);
+        final TextView strikeBtn = new TextView(act);
+        strikeBtn.setText(MessengerI18n.t(
+                (MessengerSettings.isRecalledStrikeBodyEnabled() ? "✅ " : "") + "Gạch ngang tin",
+                (MessengerSettings.isRecalledStrikeBodyEnabled() ? "✅ " : "") + "Strikethrough"));
+        strikeBtn.setTextColor(0xFFF8FAFC);
+        strikeBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        strikeBtn.setGravity(Gravity.CENTER);
+        strikeBtn.setPadding(dp(act, 8), dp(act, 8), dp(act, 8), dp(act, 8));
+        GradientDrawable stBg = new GradientDrawable();
+        stBg.setColor(0x551E293B);
+        stBg.setCornerRadius(dp(act, 10));
+        strikeBtn.setBackground(stBg);
+        strikeBtn.setOnClickListener(v -> {
+            haptic(v);
+            boolean next = !MessengerSettings.isRecalledStrikeBodyEnabled();
+            MessengerSettings.setRecalledStrikeBodyEnabled(next);
+            strikeBtn.setText((next ? "✅ " : "") + MessengerI18n.t("Gạch ngang tin", "Strikethrough"));
+            updatePreview.run();
+        });
+        LinearLayout.LayoutParams dlp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        dlp1.rightMargin = dp(act, 6);
+        dlp1.bottomMargin = dp(act, 8);
+        decoRow.addView(strikeBtn, dlp1);
+
+        final TextView underBtn = new TextView(act);
+        underBtn.setText(MessengerI18n.t(
+                (MessengerSettings.isRecalledUnderlineBadgeEnabled() ? "✅ " : "") + "Gạch chân nhãn",
+                (MessengerSettings.isRecalledUnderlineBadgeEnabled() ? "✅ " : "") + "Underline badge"));
+        underBtn.setTextColor(0xFFF8FAFC);
+        underBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        underBtn.setGravity(Gravity.CENTER);
+        underBtn.setPadding(dp(act, 8), dp(act, 8), dp(act, 8), dp(act, 8));
+        underBtn.setBackground(stBg);
+        underBtn.setOnClickListener(v -> {
+            haptic(v);
+            boolean next = !MessengerSettings.isRecalledUnderlineBadgeEnabled();
+            MessengerSettings.setRecalledUnderlineBadgeEnabled(next);
+            underBtn.setText((next ? "✅ " : "") + MessengerI18n.t("Gạch chân nhãn", "Underline badge"));
+            updatePreview.run();
+        });
+        LinearLayout.LayoutParams dlp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        dlp2.bottomMargin = dp(act, 8);
+        decoRow.addView(underBtn, dlp2);
+        root.addView(decoRow);
+
         TextView lblEff = new TextView(act);
-        lblEff.setText(MessengerI18n.t("3. Hiệu ứng chữ thu hồi:", "3. Recalled text effect:"));
+        lblEff.setText(MessengerI18n.t("4. Hiệu ứng chữ thu hồi (11 kiểu):", "4. Recalled text effect (11 styles):"));
         lblEff.setTextColor(0xFFCBD5E1);
         lblEff.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         lblEff.setTypeface(Typeface.DEFAULT_BOLD);
@@ -838,6 +1028,7 @@ public final class MessengerWave13Helpers {
                         active,
                         accent,
                         v -> {
+                            MessengerSettings.setRecalledCustomLabel(customLabelEt.getText().toString().trim());
                             MessengerSettings.setRecalledBadgeHex(badgeHexEt.getText().toString().trim());
                             MessengerSettings.setRecalledBodyHex(bodyHexEt.getText().toString().trim());
                             MessengerSettings.setRecalledTextEffect(opt[0]);
@@ -849,12 +1040,13 @@ public final class MessengerWave13Helpers {
 
         root.addView(buildGlassActionCard(
                 act,
-                MessengerI18n.t("💾 Lưu màu Hex đã nhập & Áp dụng", "💾 Save Custom Hex Colors & Apply"),
+                MessengerI18n.t("💾 Lưu toàn bộ Tùy Chỉnh & Áp Dụng", "💾 Save All Customizations & Apply"),
                 MessengerI18n.t("Áp dụng cho cả đoạn chat & danh sách hộp thư", "Applies to chat bubbles & inbox snippets"),
                 MessengerI18n.t("Áp dụng", "Apply"),
                 true,
                 accent,
                 v -> {
+                    MessengerSettings.setRecalledCustomLabel(customLabelEt.getText().toString().trim());
                     MessengerSettings.setRecalledBadgeHex(badgeHexEt.getText().toString().trim());
                     MessengerSettings.setRecalledBodyHex(bodyHexEt.getText().toString().trim());
                     updatePreview.run();
@@ -884,7 +1076,8 @@ public final class MessengerWave13Helpers {
             public void run() {
                 if (dlgRef[0] != null && dlgRef[0].isShowing()) {
                     String eff = MessengerSettings.getRecalledTextEffect();
-                    if ("shimmer".equals(eff) || "rainbow".equals(eff) || "pulse".equals(eff)) {
+                    if ("shimmer".equals(eff) || "rainbow".equals(eff) || "pulse".equals(eff)
+                            || "fire".equals(eff) || "ice".equals(eff) || "matrix".equals(eff)) {
                         previewTv.invalidate();
                     }
                     animHandler.postDelayed(this, 33L);
