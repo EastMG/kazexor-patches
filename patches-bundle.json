@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T19:38:45",
-  "description": "## [1.137.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.12...v1.137.0-dev.13) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **shared-ui,zalo:** prevent Settings card overlap on narrow screens ([#174](https://github.com/k4z3x0r/kazexor-patches/issues/174)) and add Contacts tab call confirmation (ZALO-NEW-08) ([ec62673](https://github.com/k4z3x0r/kazexor-patches/commit/ec62673406e4c45f44ad4a445b2ee64935e27674))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.13/patches-1.137.0-dev.13.mpp",
+  "created_at": "2026-12-13T20:07:34",
+  "description": "## [1.137.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.13...v1.137.0-dev.14) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **maps,instagram:** enforce default-OFF pill init and Settings-only ModalActivity entry ([2ab405e](https://github.com/k4z3x0r/kazexor-patches/commit/2ab405e1dadfebe95878cc281a235031f8c1dc0c))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.14/patches-1.137.0-dev.14.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.13"
+  "version": "1.137.0-dev.14"
 }
