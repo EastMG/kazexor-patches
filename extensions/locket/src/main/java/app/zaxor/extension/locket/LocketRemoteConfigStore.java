@@ -48,7 +48,11 @@ public final class LocketRemoteConfigStore {
             {"allow_skip_email_existing_user", "true", "Bỏ qua Email (Cũ)", "Skip Email (Existing)"},
             {"allow_skip_username_sign_in", "true", "Bỏ qua Username", "Skip Username"},
             {"enable_auto_performance_tracking", "false", "Tắt đo hiệu năng", "No Perf Tracking"},
-            {"enable_auto_session_tracking", "false", "Tắt theo dõi phiên", "No Session Tracking"}
+            {"enable_auto_session_tracking", "false", "Tắt theo dõi phiên", "No Session Tracking"},
+            {"android_home_trip_top_refresh", "true", "Làm mới nhanh đầu Home", "Home Top Refresh"},
+            {"android_foreground_service_enabled", "true", "Đồng bộ nền ổn định", "Foreground Sync"},
+            {"daily_reminder_config", "null", "Tắt nhắc chụp hàng ngày", "Mute Daily Reminder"},
+            {"signup_survey", "", "Ẩn khảo sát đăng ký", "Hide Signup Survey"}
     };
 
     public enum ValueKind {
