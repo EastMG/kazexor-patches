@@ -262,14 +262,16 @@ public class InboxFilterTest {
         assertEquals(144, InboxFilter.computeRequiredListTopPadding(144, 144, 412, 280, 132, true, 12, true));
         // If Zalo resets paddingTop back to 0 while appliedExtra=144, clearance immediately recovers to 144
         assertEquals(144, InboxFilter.computeRequiredListTopPadding(0, 144, 412, 280, 132, true, 12, true));
-        // Preserves existing native top padding (20px) + 144px = 164px
-        assertEquals(164, InboxFilter.computeRequiredListTopPadding(20, 0, 412, 280, 132, true, 12, true));
-        assertEquals(164, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, true));
+        // When native/Full-Bleed baseTop (145px) is already present, absolute clearance = max(baseTop, overlap + gap)
+        // — NEVER baseTop + overlap + gap (which double-counted 145px and left a ~52dp gap below the dock!)
+        assertEquals(144, InboxFilter.computeRequiredListTopPadding(20, 0, 412, 280, 132, true, 12, true));
+        assertEquals(144, InboxFilter.computeRequiredListTopPadding(144, 124, 412, 280, 132, true, 12, true));
+        assertEquals(276, InboxFilter.computeRequiredListTopPadding(145, 0, 493, 229, 132, true, 12, true));
         // Disabling the bar restores native top padding (20px)
-        assertEquals(20, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, false));
-        // Overlay mode with ZERO physical overlap (dock sits above listView: dockBottom=280 <= listTop=280) -> 0 extra padding (no black gap!)
+        assertEquals(20, InboxFilter.computeRequiredListTopPadding(144, 124, 412, 280, 132, true, 12, false));
+        // Overlay mode with ZERO physical overlap (dock sits above listView: dockBottom=280 <= listTop=280) -> baseTop (no gap!)
         assertEquals(0, InboxFilter.computeRequiredListTopPadding(0, 0, 280, 280, 132, true, 12, true));
-        // Overlay mode before initial layout measurement (0, 0) uses fallbackHeight + gap
+        // Overlay mode before initial layout measurement (0, 0) uses max(baseTop, fallbackHeight + gap)
         assertEquals(144, InboxFilter.computeRequiredListTopPadding(0, 0, 0, 0, 132, true, 12, true));
 
         // In-place mode with real physical overlap (dockBottom=390 > listTop=280 -> overlap 110 + 12 gap = 122)

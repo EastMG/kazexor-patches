@@ -960,18 +960,19 @@ public final class InboxFilter {
             return baseTop;
         }
         int overlap = dockBottomInWindow - listTopInWindow;
-        int extra;
-        if (overlayMode) {
-            boolean measured = dockBottomInWindow > 0 && listTopInWindow > 0;
-            if (measured) {
-                extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
-            } else {
-                extra = Math.max(0, fallbackHeightPx) + Math.max(0, gapPx);
-            }
-        } else {
-            extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
+        int safeGap = Math.max(0, gapPx);
+        boolean measured = dockBottomInWindow > 0 && listTopInWindow > 0;
+        if (measured) {
+            // `overlap` is already measured from listView's top edge (listTopInWindow) down to
+            // dockBottomInWindow, so the required absolute top padding is max(baseTop, overlap + gap)
+            // — never `baseTop + overlap + gap`, which double-counts Zalo/Full-Bleed's existing top
+            // padding and creates a ~52dp empty gap below the filter dock.
+            return overlap > 0 ? Math.max(baseTop, overlap + safeGap) : baseTop;
         }
-        return baseTop + extra;
+        if (overlayMode) {
+            return Math.max(baseTop, Math.max(0, fallbackHeightPx) + safeGap);
+        }
+        return baseTop;
     }
 
     /** Hooked at the end of MessagesView.o5(...) to attach the floating Liquid Glass tab dock. */
