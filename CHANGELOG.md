@@ -1,3 +1,9 @@
+## [1.137.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.15...v1.137.0-dev.16) (2026-12-13)
+
+### ✨ New Features
+
+* **aurora-ui,instagram:** redesign 3-channel step-by-step Support & Bug Report UX across all 8 apps ([efec673](https://github.com/k4z3x0r/kazexor-patches/commit/efec673d05a695fdfe67cdf1843d6215f825bd14))
+
 ## [1.137.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.14...v1.137.0-dev.15) (2026-12-13)
 
 ### 🐛 Bug Fixes
