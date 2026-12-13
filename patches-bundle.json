@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T03:06:54",
-  "description": "## [1.135.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.1...v1.135.0-dev.1) (2026-12-13)\n\n### ✨ New Features\n\n* **zalo:** add hardware ISP face-tracked V-Line slimming and TikTok Beauty v4 ([30fceed](https://github.com/k4z3x0r/kazexor-patches/commit/30fceedba72a2773b8ef2b0c1c0e955d4cc54044))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.135.0-dev.1/patches-1.135.0-dev.1.mpp",
+  "created_at": "2026-12-13T03:18:11",
+  "description": "## [1.135.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.1...v1.135.0-dev.2) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **locket:** scope KeepDeletedLockets Room hooks to SQL branches in R8-merged lambdas and preserve crash logs ([#155](https://github.com/k4z3x0r/kazexor-patches/issues/155)) ([0999ee0](https://github.com/k4z3x0r/kazexor-patches/commit/0999ee0216d859ebab1f6d5384fffe5534b3cca6))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.135.0-dev.2/patches-1.135.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.135.0-dev.1"
+  "version": "1.135.0-dev.2"
 }
