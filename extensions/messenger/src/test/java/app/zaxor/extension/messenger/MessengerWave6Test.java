@@ -703,9 +703,17 @@ public class MessengerWave6Test {
         // 8. Recalled custom colors & animated text effects
         MessengerSettings.setRecalledBadgeHex("#38BDF8");
         MessengerSettings.setRecalledBodyHex("#A855F7");
+        MessengerSettings.setRecalledCustomLabel("Bị xóa rồi");
+        MessengerSettings.setRecalledFontStyle("bold_italic");
+        MessengerSettings.setRecalledBadgeScalePercent(95);
+        MessengerSettings.setRecalledStrikeBodyEnabled(true);
+        MessengerSettings.setRecalledUnderlineBadgeEnabled(true);
+        assertEquals("Bị xóa rồi", MessengerSettings.getRecalledCustomLabel());
+        assertEquals("bold_italic", MessengerSettings.getRecalledFontStyle());
+        assertEquals(95, MessengerSettings.getRecalledBadgeScalePercent());
         assertEquals(android.graphics.Color.parseColor("#38BDF8"), MessengerRecalledMessageKeeper.getRecalledBadgeColorInt());
         assertEquals(android.graphics.Color.parseColor("#A855F7"), MessengerRecalledMessageKeeper.getRecalledBodyColorInt());
-        for (String eff : new String[]{"none", "gradient", "rainbow", "glow", "shimmer", "pulse", "pill"}) {
+        for (String eff : new String[]{"none", "gradient", "rainbow", "glow", "shimmer", "pulse", "pill", "fire", "ice", "matrix", "glitch_shadow"}) {
             MessengerSettings.setRecalledTextEffect(eff);
             assertEquals(eff, MessengerSettings.getRecalledTextEffect());
             assertNotNull(MessengerRecalledMessageKeeper.buildBadgedText("Test tin nhắn thu hồi"));

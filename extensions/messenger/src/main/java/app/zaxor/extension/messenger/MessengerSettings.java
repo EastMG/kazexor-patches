@@ -88,6 +88,11 @@ public final class MessengerSettings {
     public static final String KEY_RECALLED_BADGE_HEX = "msg_recalled_badge_hex";
     public static final String KEY_RECALLED_BODY_HEX = "msg_recalled_body_hex";
     public static final String KEY_RECALLED_TEXT_EFFECT = "msg_recalled_text_effect";
+    public static final String KEY_RECALLED_CUSTOM_LABEL = "msg_recalled_custom_label";
+    public static final String KEY_RECALLED_FONT_STYLE = "msg_recalled_font_style";
+    public static final String KEY_RECALLED_BADGE_SCALE = "msg_recalled_badge_scale";
+    public static final String KEY_RECALLED_STRIKE_BODY = "msg_recalled_strike_body";
+    public static final String KEY_RECALLED_UNDERLINE_BADGE = "msg_recalled_underline_badge";
     public static final String KEY_TRANSLATE_TARGET_LANG = "msg_translate_target_lang";
     public static final String KEY_TRANSLATE_PIN_BADGE = "msg_translate_pin_badge";
     public static final String KEY_TIMESTAMP_TIMEZONE_ID = "msg_timestamp_timezone_id";
@@ -812,7 +817,9 @@ public final class MessengerSettings {
                 || KEY_RECALLED_INBOX_SNIPPET.equals(key)
                 || KEY_RECALLED_EDIT_HISTORY.equals(key) || KEY_RECALLED_INSTANT_ALERT.equals(key)
                 || KEY_RECALLED_BADGE_HEX.equals(key) || KEY_RECALLED_BODY_HEX.equals(key)
-                || KEY_RECALLED_TEXT_EFFECT.equals(key)
+                || KEY_RECALLED_TEXT_EFFECT.equals(key) || KEY_RECALLED_CUSTOM_LABEL.equals(key)
+                || KEY_RECALLED_FONT_STYLE.equals(key) || KEY_RECALLED_BADGE_SCALE.equals(key)
+                || KEY_RECALLED_STRIKE_BODY.equals(key) || KEY_RECALLED_UNDERLINE_BADGE.equals(key)
                 || KEY_TRANSLATE_TARGET_LANG.equals(key) || KEY_TRANSLATE_PIN_BADGE.equals(key)
                 || KEY_TIMESTAMP_TIMEZONE_ID.equals(key)) {
             return true;
@@ -875,6 +882,11 @@ public final class MessengerSettings {
             settings.put(KEY_RECALLED_BADGE_HEX, getRecalledBadgeHex());
             settings.put(KEY_RECALLED_BODY_HEX, getRecalledBodyHex());
             settings.put(KEY_RECALLED_TEXT_EFFECT, getRecalledTextEffect());
+            settings.put(KEY_RECALLED_CUSTOM_LABEL, getRecalledCustomLabel());
+            settings.put(KEY_RECALLED_FONT_STYLE, getRecalledFontStyle());
+            settings.put(KEY_RECALLED_BADGE_SCALE, getRecalledBadgeScalePercent());
+            settings.put(KEY_RECALLED_STRIKE_BODY, isRecalledStrikeBodyEnabled());
+            settings.put(KEY_RECALLED_UNDERLINE_BADGE, isRecalledUnderlineBadgeEnabled());
             settings.put(KEY_TRANSLATE_TARGET_LANG, getTranslateTargetLang());
             settings.put(KEY_TRANSLATE_PIN_BADGE, isTranslatePinBadgeEnabled());
             settings.put(KEY_TIMESTAMP_TIMEZONE_ID, getTimestampDefaultTimezone());
@@ -1357,6 +1369,47 @@ public final class MessengerSettings {
 
     public static void setRecalledTextEffect(String effect) {
         putString(KEY_RECALLED_TEXT_EFFECT, effect != null && !effect.trim().isEmpty() ? effect.trim() : "none");
+    }
+
+    public static String getRecalledCustomLabel() {
+        return getString(KEY_RECALLED_CUSTOM_LABEL, "");
+    }
+
+    public static void setRecalledCustomLabel(String label) {
+        putString(KEY_RECALLED_CUSTOM_LABEL, label != null ? label.trim() : "");
+    }
+
+    public static String getRecalledFontStyle() {
+        return getString(KEY_RECALLED_FONT_STYLE, "bold");
+    }
+
+    public static void setRecalledFontStyle(String style) {
+        putString(KEY_RECALLED_FONT_STYLE, style != null && !style.trim().isEmpty() ? style.trim() : "bold");
+    }
+
+    public static int getRecalledBadgeScalePercent() {
+        int val = getInt(KEY_RECALLED_BADGE_SCALE, 82);
+        return Math.max(65, Math.min(125, val));
+    }
+
+    public static void setRecalledBadgeScalePercent(int percent) {
+        putInt(KEY_RECALLED_BADGE_SCALE, Math.max(65, Math.min(125, percent)));
+    }
+
+    public static boolean isRecalledStrikeBodyEnabled() {
+        return getBooleanRaw(KEY_RECALLED_STRIKE_BODY, false);
+    }
+
+    public static void setRecalledStrikeBodyEnabled(boolean enabled) {
+        putBoolean(KEY_RECALLED_STRIKE_BODY, enabled);
+    }
+
+    public static boolean isRecalledUnderlineBadgeEnabled() {
+        return getBooleanRaw(KEY_RECALLED_UNDERLINE_BADGE, false);
+    }
+
+    public static void setRecalledUnderlineBadgeEnabled(boolean enabled) {
+        putBoolean(KEY_RECALLED_UNDERLINE_BADGE, enabled);
     }
 
     private static void notifyLocalReadSettingsChanged() {
