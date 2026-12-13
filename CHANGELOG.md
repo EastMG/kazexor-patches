@@ -1,3 +1,9 @@
+## [1.137.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.136.0...v1.137.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **all:** upgrade StructuralFlagHookEngine for R8/Redex interface & URI anchors + int/long flags across all 6 Lab apps ([9240c16](https://github.com/k4z3x0r/kazexor-patches/commit/9240c16ffd9ef70ca1dea6a7dc2a2918364bc9bd))
+
 ## [1.136.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.1...v1.136.0) (2026-12-13)
 
 ### ✨ New Features
