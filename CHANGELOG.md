@@ -1,3 +1,9 @@
+## [1.134.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.2...v1.134.0-dev.3) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **locket:** default 2-finger Hub hold gesture OFF, cancel on pinch-to-zoom, and add live toggle ([#153](https://github.com/k4z3x0r/kazexor-patches/issues/153)) ([5696579](https://github.com/k4z3x0r/kazexor-patches/commit/5696579213cebfe180109eca019b06e38a9e85c4))
+
 ## [1.134.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.1...v1.134.0-dev.2) (2026-12-13)
 
 ### ✨ New Features
