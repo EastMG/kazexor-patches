@@ -1293,6 +1293,40 @@ public final class MessengerSettings {
         putInt("msg_x0r_watermark_ts", enabled ? 1 : 0);
     }
 
+    // ── Wave G & H (Wave 13) Settings ───────────────────────────────────────
+
+    public static String getWave13AccentHex() {
+        return getString("msg_x0r_accent_hex", MessengerWave13Helpers.DEFAULT_ACCENT_HEX);
+    }
+
+    public static void setWave13AccentHex(String hex) {
+        putString("msg_x0r_accent_hex", hex != null ? hex.trim() : MessengerWave13Helpers.DEFAULT_ACCENT_HEX);
+    }
+
+    public static int getWave13VaultRetentionDays() {
+        return getInt("msg_x0r_vault_retention_days", 0);
+    }
+
+    public static void setWave13VaultRetentionDays(int days) {
+        putInt("msg_x0r_vault_retention_days", days);
+    }
+
+    public static String getMetaOneSelectedIconId() {
+        return getString("msg_x0r_meta_one_icon_id", "default");
+    }
+
+    public static void setMetaOneSelectedIconId(String iconId) {
+        putString("msg_x0r_meta_one_icon_id", iconId != null && !iconId.trim().isEmpty() ? iconId.trim() : "default");
+    }
+
+    public static boolean isQuicksnapAutoSaveGallery() {
+        return getBooleanRaw("msg_x0r_quicksnap_auto_gallery", true);
+    }
+
+    public static void setQuicksnapAutoSaveGallery(boolean enabled) {
+        putBoolean("msg_x0r_quicksnap_auto_gallery", enabled);
+    }
+
     private static void notifyLocalReadSettingsChanged() {
         try { MessengerPrivacySafetyHelpers.onLocalReadSettingsChanged(); } catch (Throwable ignored) {}
     }

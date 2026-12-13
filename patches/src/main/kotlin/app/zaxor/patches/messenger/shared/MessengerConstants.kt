@@ -58,6 +58,8 @@ object MessengerConstants {
     const val WAVE9_CLASS = "${EXTENSION_PREFIX}MessengerWave9Helpers;"
     const val WAVE10_CLASS = "${EXTENSION_PREFIX}MessengerWave10Helpers;"
     const val WAVE11_CLASS = "${EXTENSION_PREFIX}MessengerWave11Helpers;"
+    const val WAVE13_CLASS = "${EXTENSION_PREFIX}MessengerWave13Helpers;"
+    const val QUICKSNAP_VAULT_CLASS = "${EXTENSION_PREFIX}MessengerQuicksnapVault;"
 
     const val SETTINGS_ACTIVITY_NAME = "app.zaxor.extension.messenger.MessengerSettingsActivity"
 
@@ -230,6 +232,29 @@ internal object MessengerFeatureId {
     const val X0R_PHOTO_WATERMARK = "x0r_photo_watermark"
     const val X0R_SENSITIVE_LEAK_GUARD = "x0r_sensitive_leak_guard"
     const val X0R_VAULT_HTML_EXPORTER = "x0r_vault_html_exporter"
+    // Wave G (10) & Wave H (12) -> 151 total curated patches
+    const val X0R_CUSTOM_APP_ICON = "x0r_custom_app_icon"
+    const val X0R_META_ONE_APP_ICONS = "x0r_meta_one_app_icons"
+    const val X0R_UNLOCK_HIDDEN_FEATURES = "x0r_unlock_hidden_features"
+    const val X0R_QUICKSNAP_DAILY_VAULT = "x0r_quicksnap_daily_vault"
+    const val X0R_CUSTOM_APP_NAME = "x0r_custom_app_name"
+    const val X0R_CUSTOM_ACCENT_COLOR = "x0r_custom_accent_color"
+    const val X0R_HIDE_REELS_TAB_BADGE = "x0r_hide_reels_tab_badge"
+    const val X0R_COMPACT_INBOX_DENSITY = "x0r_compact_inbox_density"
+    const val X0R_HIDE_CHAT_AVATARS_PRIVACY = "x0r_hide_chat_avatars_privacy"
+    const val X0R_OLED_STATUS_NAV_BARS = "x0r_oled_status_nav_bars"
+    const val X0R_HIDE_ACTIVE_NOW_BAR = "x0r_hide_active_now_bar"
+    const val X0R_HIDE_CHANNEL_SUGGESTIONS = "x0r_hide_channel_suggestions"
+    const val X0R_HIDE_MARKETPLACE_THREADS = "x0r_hide_marketplace_threads"
+    const val X0R_DISABLE_LINK_PREVIEWS = "x0r_disable_link_previews"
+    const val X0R_DISABLE_AUTO_PLAY_GIFS = "x0r_disable_auto_play_gifs"
+    const val X0R_COPY_WITHOUT_FORMATTING = "x0r_copy_without_formatting"
+    const val X0R_INCOGNITO_KEYBOARD = "x0r_incognito_keyboard"
+    const val X0R_PREVENT_ACCIDENTAL_VOICE_RECORD = "x0r_prevent_accidental_voice_record"
+    const val X0R_KEEP_SCREEN_ON_IN_CHAT = "x0r_keep_screen_on_in_chat"
+    const val X0R_BLOCK_AD_ATTRIBUTION_LINKS = "x0r_block_ad_attribution_links"
+    const val X0R_VAULT_AUTO_PRUNE_POLICY = "x0r_vault_auto_prune_policy"
+    const val X0R_SESSION_DIAGNOSTICS_DASHBOARD = "x0r_session_diagnostics_dashboard"
 
     // 7. Media & Voice (9)
     const val ORIGINAL_PHOTO_QUALITY = "original_photo_quality"

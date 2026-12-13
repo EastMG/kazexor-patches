@@ -595,6 +595,18 @@ public final class MessengerWave11Helpers {
                     MessengerI18n.t("Xuất file .html đẹp chuẩn in A4 PDF", "Print-ready A4 HTML evidence report"),
                     "HTML", false, v -> { if (dlgRef[0] != null) dlgRef[0].dismiss(); MessengerWave12Helpers.showVaultHtmlExportGlassSheet(act); }));
         }
+        if (MessengerSettings.isApplied(MessengerPatchFeature.X0R_CUSTOM_ACCENT_COLOR.id)) {
+            content.addView(buildGlassActionCard(act,
+                    MessengerI18n.t("🎨 Studio màu chủ đạo Kính Lỏng", "🎨 Liquid Glass Accent Studio"),
+                    MessengerI18n.t("8 bảng màu sang trọng + mã Hex tùy ý", "8 luxury palettes + custom Hex"),
+                    "Màu", false, v -> { if (dlgRef[0] != null) dlgRef[0].dismiss(); MessengerWave13Helpers.showAccentColorGlassSheet(act); }));
+        }
+        if (MessengerSettings.isApplied(MessengerPatchFeature.X0R_SESSION_DIAGNOSTICS_DASHBOARD.id)) {
+            content.addView(buildGlassActionCard(act,
+                    MessengerI18n.t("📊 Chẩn đoán hệ thống X0R", "📊 X0R Live Diagnostics"),
+                    MessengerI18n.t("Xem bộ nhớ Heap, số bản vá & báo cáo sạch PII", "Live heap, patch health & zero-PII copy"),
+                    "Xem", false, v -> { if (dlgRef[0] != null) dlgRef[0].dismiss(); MessengerWave13Helpers.showDiagnosticsCockpitGlassSheet(act); }));
+        }
 
         dlgRef[0] = showGlassSheet(act,
                 MessengerI18n.t("✦ Bảng Công Cụ Nhanh X0R", "✦ X0R Liquid Glass Quick-Dock"),

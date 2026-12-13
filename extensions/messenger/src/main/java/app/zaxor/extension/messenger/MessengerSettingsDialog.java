@@ -2257,6 +2257,79 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
+        if (f == MessengerPatchFeature.X0R_CUSTOM_ACCENT_COLOR) {
+            LinearLayout box = ui.column();
+            Button colBtn = ui.tonalButton(MessengerI18n.t("🎨 Mở Studio Màu Chủ Đạo (" + MessengerSettings.getWave13AccentHex() + ")",
+                    "🎨 Open Accent Color Studio (" + MessengerSettings.getWave13AccentHex() + ")"));
+            colBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showAccentColorGlassSheet(activity);
+            });
+            ui.add(box, colBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_META_ONE_APP_ICONS) {
+            LinearLayout box = ui.column();
+            Button iconBtn = ui.tonalButton(MessengerI18n.t(
+                    "✨ Chọn Biểu Tượng Meta One (8 mẫu • Đang dùng: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")",
+                    "✨ Choose Meta One App Icon (8 styles • Active: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")"));
+            iconBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showMetaOneAppIconSheet(activity);
+            });
+            ui.add(box, iconBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_UNLOCK_HIDDEN_FEATURES) {
+            LinearLayout box = ui.column();
+            Button hidBtn = ui.tonalButton(MessengerI18n.t(
+                    "🔓 Mở Studio Tính Năng Ẩn & Công Cụ Nội Bộ Meta",
+                    "🔓 Open Hidden Features & Meta Internal Tools"));
+            hidBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showHiddenFeaturesStudioSheet(activity);
+            });
+            ui.add(box, hidBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_QUICKSNAP_DAILY_VAULT) {
+            LinearLayout box = ui.column();
+            Button qsBtn = ui.tonalButton(MessengerI18n.t(
+                    "📸 Mở Kho Quicksnap Theo Ngày (Xem lại cả ngày)",
+                    "📸 Open Quicksnap Daily Replay Vault"));
+            qsBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerQuicksnapVault.showQuicksnapDailyVaultSheet(activity);
+            });
+            ui.add(box, qsBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_VAULT_AUTO_PRUNE_POLICY) {
+            LinearLayout box = ui.column();
+            Button retBtn = ui.tonalButton(MessengerI18n.t("🗂️ Chọn thời gian lưu Kho thu hồi", "🗂️ Configure Vault retention policy"));
+            retBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showVaultRetentionGlassSheet(activity);
+            });
+            ui.add(box, retBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SESSION_DIAGNOSTICS_DASHBOARD) {
+            LinearLayout box = ui.column();
+            Button diagBtn = ui.tonalButton(MessengerI18n.t("📊 Mở Bảng Chẩn Đoán Hệ Thống X0R", "📊 Open X0R Live Diagnostics Cockpit"));
+            diagBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showDiagnosticsCockpitGlassSheet(activity);
+            });
+            ui.add(box, diagBtn, 4);
+            return box;
+        }
+
         return null;
     }
 

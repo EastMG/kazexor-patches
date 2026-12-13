@@ -652,4 +652,52 @@ public class MessengerWave6Test {
         assertTrue(html.contains("Chuyen khoan 5.000.000d &amp; xac nhan"));
         assertFalse("Raw script tag must be HTML-escaped", html.contains("<script>alert(1)</script>"));
     }
+
+    @Test
+    public void waveGAndWaveHBrandingPrivacyAndDiagnosticsWorkCleanly() {
+        // 1. Extended Meta ad-attribution URL stripper
+        String dirty = "https://example.com/post?id=42&mibextid=abc&sfnsn=mo&fbclid=xyz&__cft__[0]=tok&ref=share#top";
+        assertEquals("https://example.com/post?id=42#top", MessengerWave13Helpers.stripAdAttributionParams(dirty));
+
+        // 2. Clean copy sanitizer (strips ZWSP/BOM & tracking URLs)
+        assertEquals("Hello World", MessengerWave13Helpers.sanitizeCopiedText("\uFEFFHello\u200B World\u200C "));
+        assertEquals("https://example.com/p", MessengerWave13Helpers.sanitizeCopiedText("\u200Bhttps://example.com/p?fbclid=123&utm_source=fb"));
+
+        // 3. Vault retention policy validation & static packaging opt-in invariants
+        MessengerSettings.setWave13VaultRetentionDays(30);
+        assertEquals(30, MessengerWave13Helpers.getVaultRetentionDays());
+        MessengerSettings.setWave13VaultRetentionDays(999);
+        assertEquals(0, MessengerWave13Helpers.getVaultRetentionDays());
+        assertFalse(MessengerPatchFeature.X0R_CUSTOM_APP_ICON.defaultEnabled);
+        assertFalse(MessengerPatchFeature.X0R_CUSTOM_APP_NAME.defaultEnabled);
+
+        // 4. Redacted zero-PII diagnostics report
+        String diag = MessengerWave13Helpers.buildRedactedDiagnosticsReport();
+        assertTrue(diag.contains("151"));
+        assertTrue(diag.contains("Zero PII"));
+
+        // 5. Meta One App Icons metadata & benefit bypass guard
+        assertEquals(8, MessengerWave13Helpers.META_ONE_ICON_OPTIONS.length);
+        assertFalse(MessengerWave13Helpers.shouldBypassCustomAppIconBenefit("CUSTOM_APP_ICON"));
+        MessengerSettings.markApplied(MessengerPatchFeature.X0R_META_ONE_APP_ICONS.id);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.X0R_META_ONE_APP_ICONS, true);
+        assertTrue(MessengerWave13Helpers.shouldBypassCustomAppIconBenefit("CUSTOM_APP_ICON"));
+        assertFalse(MessengerWave13Helpers.shouldBypassCustomAppIconBenefit("OTHER_BENEFIT"));
+        assertTrue(MessengerWave13Helpers.shouldForceEnableAppIconKillSwitch("com.facebook.messaging.appicon.plugins.AppiconKillSwitch"));
+        assertFalse(MessengerWave13Helpers.shouldForceEnableAppIconKillSwitch("com.facebook.messaging.other.KillSwitch"));
+
+        // 6. All Hidden & Meta One Features Unlocker
+        assertFalse(MessengerWave13Helpers.shouldForceEnableHiddenKillSwitch("com.facebook.messaging.quicksnap.plugins.QuicksnapKillSwitch"));
+        MessengerSettings.markApplied(MessengerPatchFeature.X0R_UNLOCK_HIDDEN_FEATURES.id);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.X0R_UNLOCK_HIDDEN_FEATURES, true);
+        assertTrue(MessengerWave13Helpers.shouldForceEnableHiddenKillSwitch("com.facebook.messaging.quicksnap.plugins.QuicksnapKillSwitch"));
+        assertTrue(MessengerWave13Helpers.shouldForceEnableHiddenKillSwitch("com.facebook.messaging.accounttheme.plugins.settings.AccountthemeSettingsKillSwitch"));
+        assertTrue(MessengerWave13Helpers.shouldForceEnableHiddenKillSwitch("com.facebook.messaging.cuckoo.thirdpartychats.plugins.ThirdPartyChatsKillSwitch"));
+        assertTrue(MessengerWave13Helpers.shouldBypassHiddenBenefit("META_SUBS_BENEFIT_STORY_VIEWER_LIST_UPSELL"));
+        assertFalse(MessengerWave13Helpers.shouldBypassHiddenBenefit("UNRELATED_BENEFIT"));
+
+        // 7. Quicksnap Daily Vault URL filter
+        assertTrue(MessengerQuicksnapVault.isImageCandidateUri("https://scontent.xx.fbcdn.net/v/t1.15752-9/snap.jpg"));
+        assertFalse(MessengerQuicksnapVault.isImageCandidateUri("https://video.xx.fbcdn.net/v/clip.mp4"));
+    }
 }

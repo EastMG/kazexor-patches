@@ -77,6 +77,28 @@ import app.zaxor.patches.messenger.conversations.x0rChatQuickDockPatch
 import app.zaxor.patches.messenger.conversations.x0rPhotoWatermarkPatch
 import app.zaxor.patches.messenger.conversations.x0rSensitiveLeakGuardPatch
 import app.zaxor.patches.messenger.conversations.x0rVaultHtmlExporterPatch
+import app.zaxor.patches.messenger.appearance.x0rCustomAppIconPatch
+import app.zaxor.patches.messenger.appearance.x0rMetaOneAppIconsPatch
+import app.zaxor.patches.messenger.appearance.x0rUnlockHiddenFeaturesPatch
+import app.zaxor.patches.messenger.appearance.x0rQuicksnapDailyVaultPatch
+import app.zaxor.patches.messenger.appearance.x0rCustomAppNamePatch
+import app.zaxor.patches.messenger.appearance.x0rCustomAccentColorPatch
+import app.zaxor.patches.messenger.appearance.x0rHideReelsTabBadgePatch
+import app.zaxor.patches.messenger.appearance.x0rCompactInboxDensityPatch
+import app.zaxor.patches.messenger.appearance.x0rHideChatAvatarsPrivacyPatch
+import app.zaxor.patches.messenger.appearance.x0rOledStatusNavBarsPatch
+import app.zaxor.patches.messenger.privacy.x0rHideActiveNowBarPatch
+import app.zaxor.patches.messenger.privacy.x0rHideChannelSuggestionsPatch
+import app.zaxor.patches.messenger.privacy.x0rHideMarketplaceThreadsPatch
+import app.zaxor.patches.messenger.privacy.x0rDisableLinkPreviewsPatch
+import app.zaxor.patches.messenger.privacy.x0rDisableAutoPlayGifsPatch
+import app.zaxor.patches.messenger.privacy.x0rCopyWithoutFormattingPatch
+import app.zaxor.patches.messenger.privacy.x0rIncognitoKeyboardPatch
+import app.zaxor.patches.messenger.privacy.x0rPreventAccidentalVoiceRecordPatch
+import app.zaxor.patches.messenger.privacy.x0rKeepScreenOnInChatPatch
+import app.zaxor.patches.messenger.privacy.x0rBlockAdAttributionLinksPatch
+import app.zaxor.patches.messenger.privacy.x0rVaultAutoPrunePolicyPatch
+import app.zaxor.patches.messenger.privacy.x0rSessionDiagnosticsDashboardPatch
 import app.zaxor.patches.messenger.conversations.x0rThreadTimeJumpPatch
 import app.zaxor.patches.messenger.declutter.hideChosenChatsPatch
 import app.zaxor.patches.messenger.declutter.hideCreateStoryTilePatch
@@ -288,6 +310,29 @@ class MessengerExtensionSyncTest {
         x0rPhotoWatermarkPatch,
         x0rSensitiveLeakGuardPatch,
         x0rVaultHtmlExporterPatch,
+        // Wave G (10) & Wave H (12) -> 151 total
+        x0rCustomAppIconPatch,
+        x0rMetaOneAppIconsPatch,
+        x0rUnlockHiddenFeaturesPatch,
+        x0rQuicksnapDailyVaultPatch,
+        x0rCustomAppNamePatch,
+        x0rCustomAccentColorPatch,
+        x0rHideReelsTabBadgePatch,
+        x0rCompactInboxDensityPatch,
+        x0rHideChatAvatarsPrivacyPatch,
+        x0rOledStatusNavBarsPatch,
+        x0rHideActiveNowBarPatch,
+        x0rHideChannelSuggestionsPatch,
+        x0rHideMarketplaceThreadsPatch,
+        x0rDisableLinkPreviewsPatch,
+        x0rDisableAutoPlayGifsPatch,
+        x0rCopyWithoutFormattingPatch,
+        x0rIncognitoKeyboardPatch,
+        x0rPreventAccidentalVoiceRecordPatch,
+        x0rKeepScreenOnInChatPatch,
+        x0rBlockAdAttributionLinksPatch,
+        x0rVaultAutoPrunePolicyPatch,
+        x0rSessionDiagnosticsDashboardPatch,
     )
 
     private fun resolveRepoRoot(): File {
@@ -300,8 +345,8 @@ class MessengerExtensionSyncTest {
     }
 
     @Test
-    fun `all 129 curated Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(129, allPatches.size)
+    fun `all 151 curated Messenger patches have unique names and target com_facebook_orca`() {
+        assertEquals(151, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -469,8 +514,31 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.X0R_PHOTO_WATERMARK,
             MessengerFeatureId.X0R_SENSITIVE_LEAK_GUARD,
             MessengerFeatureId.X0R_VAULT_HTML_EXPORTER,
+            // Wave G (10) & Wave H (12)
+            MessengerFeatureId.X0R_CUSTOM_APP_ICON,
+            MessengerFeatureId.X0R_META_ONE_APP_ICONS,
+            MessengerFeatureId.X0R_UNLOCK_HIDDEN_FEATURES,
+            MessengerFeatureId.X0R_QUICKSNAP_DAILY_VAULT,
+            MessengerFeatureId.X0R_CUSTOM_APP_NAME,
+            MessengerFeatureId.X0R_CUSTOM_ACCENT_COLOR,
+            MessengerFeatureId.X0R_HIDE_REELS_TAB_BADGE,
+            MessengerFeatureId.X0R_COMPACT_INBOX_DENSITY,
+            MessengerFeatureId.X0R_HIDE_CHAT_AVATARS_PRIVACY,
+            MessengerFeatureId.X0R_OLED_STATUS_NAV_BARS,
+            MessengerFeatureId.X0R_HIDE_ACTIVE_NOW_BAR,
+            MessengerFeatureId.X0R_HIDE_CHANNEL_SUGGESTIONS,
+            MessengerFeatureId.X0R_HIDE_MARKETPLACE_THREADS,
+            MessengerFeatureId.X0R_DISABLE_LINK_PREVIEWS,
+            MessengerFeatureId.X0R_DISABLE_AUTO_PLAY_GIFS,
+            MessengerFeatureId.X0R_COPY_WITHOUT_FORMATTING,
+            MessengerFeatureId.X0R_INCOGNITO_KEYBOARD,
+            MessengerFeatureId.X0R_PREVENT_ACCIDENTAL_VOICE_RECORD,
+            MessengerFeatureId.X0R_KEEP_SCREEN_ON_IN_CHAT,
+            MessengerFeatureId.X0R_BLOCK_AD_ATTRIBUTION_LINKS,
+            MessengerFeatureId.X0R_VAULT_AUTO_PRUNE_POLICY,
+            MessengerFeatureId.X0R_SESSION_DIAGNOSTICS_DASHBOARD,
         )
-        assertEquals(129, kotlinIds.size)
+        assertEquals(151, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerPatchFeature.java")

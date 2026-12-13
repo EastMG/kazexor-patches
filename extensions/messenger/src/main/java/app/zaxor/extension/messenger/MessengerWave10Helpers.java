@@ -225,6 +225,7 @@ public final class MessengerWave10Helpers {
     /** Attaches a lightweight slash-command TextWatcher to composer EditTexts when active. */
     public static void attachMacroWatcherToComposer(final EditText editText) {
         if (editText == null) return;
+        MessengerWave13Helpers.applyIncognitoKeyboardIfEnabled(editText);
         boolean needWatcher = MessengerSettings.isActive(MessengerPatchFeature.X0R_QUICK_MACROS)
                 || MessengerSettings.isActive(MessengerPatchFeature.X0R_SENSITIVE_LEAK_GUARD);
         if (!needWatcher) return;

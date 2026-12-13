@@ -657,6 +657,138 @@ public enum MessengerPatchFeature {
             "Xuất toàn bộ Kho tin nhắn thu hồi (đủ người gửi, giờ gửi & giờ thu hồi HH:mm:ss) ra file .html đẹp chuẩn in A4 PDF trong Download/Zaxor/Messenger/Exports/.",
             "Exports your Recalled Message Vault into a styled, XSS-safe, print-ready A4 .html evidence dossier in Downloads."
     ),
+    X0R_CUSTOM_APP_ICON(
+            "x0r_custom_app_icon", null, false, Section.SETUP, true,
+            "Đổi biểu tượng Messenger ngoài màn hình chính (X0R)", "X0R Custom launcher app icon",
+            "Thay thế biểu tượng Messenger bằng tệp PNG riêng của bạn để cá nhân hóa hoặc ngụy trang màn hình chính.",
+            "Replaces Messenger's launcher icon with your own PNG image for personalization or home-screen disguise."
+    ),
+    X0R_META_ONE_APP_ICONS(
+            "x0r_meta_one_app_icons", "msg_x0r_meta_one_app_icons", false, Section.APPEARANCE, true,
+            "Mở khóa 7 biểu tượng Meta One (Đổi trực tiếp) (X0R)", "X0R Unlock Meta One app icons (Live Switcher)",
+            "Mở khóa toàn bộ 7 biểu tượng Meta One ẩn sẵn trong APK (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy), chặn tự thu hồi khi thoát app và đổi trực tiếp.",
+            "Unlocks all 7 built-in Meta One launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy), blocks background auto-revert, and switches live."
+    ),
+    X0R_UNLOCK_HIDDEN_FEATURES(
+            "x0r_unlock_hidden_features", "msg_x0r_unlock_hidden_features", false, Section.APPEARANCE, true,
+            "Mở khóa toàn bộ tính năng ẩn & Meta One (X0R)", "X0R Unlock all hidden & Meta One features",
+            "Mở khóa Branded Chat Themes, Accent Color gốc, Font từng chat, Early Access, Quicksnap, Third-Party Chats (EU), Custom Reactions & công cụ nội bộ Meta.",
+            "Unlocks Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats (EU), Custom Reactions & Meta internal tools."
+    ),
+    X0R_QUICKSNAP_DAILY_VAULT(
+            "x0r_quicksnap_daily_vault", "msg_x0r_quicksnap_daily_vault", false, Section.MEDIA, true,
+            "Lưu ảnh Quicksnap & Kho xem lại cả ngày (X0R)", "X0R Quicksnap photo saver & Daily Replay Vault",
+            "Tự động lưu lại toàn bộ ảnh Quicksnap theo từng ngày (YYYY-MM-DD) để xem lại hết cả ngày hôm đó bất cứ lúc nào và lưu ra Thư viện.",
+            "Automatically archives received/viewed Quicksnap photos by day (YYYY-MM-DD) for full-day replay and one-tap Gallery export."
+    ),
+    X0R_CUSTOM_APP_NAME(
+            "x0r_custom_app_name", null, false, Section.SETUP, true,
+            "Đổi tên ứng dụng độc lập (X0R)", "X0R Custom app name",
+            "Đổi tên hiển thị của Messenger ngoài màn hình chính (VD: Ghi chú, Công việc, Messenger X0R) kể cả không nhân bản.",
+            "Renames Messenger's home-screen launcher label independently even without cloning the package."
+    ),
+    X0R_CUSTOM_ACCENT_COLOR(
+            "x0r_custom_accent_color", "msg_x0r_custom_accent_color", false, Section.APPEARANCE, false,
+            "Studio màu chủ đạo Kính Lỏng tùy chỉnh (X0R)", "X0R Custom Liquid Glass accent color",
+            "Chọn 8 bảng màu sang trọng hoặc tự nhập mã Hex #RRGGBB để đổi màu viền Kính Lỏng và điểm nhấn tức thì.",
+            "Choose from 8 curated luxury palettes or any custom #RRGGBB hex code to tint Liquid Glass surfaces live."
+    ),
+    X0R_HIDE_REELS_TAB_BADGE(
+            "x0r_hide_reels_tab_badge", "msg_x0r_hide_reels_tab_badge", false, Section.DECLUTTER, false,
+            "Ẩn chấm đỏ & quảng bá Reels / Watch (X0R)", "X0R Hide Reels & Watch badges",
+            "Loại bỏ chấm đỏ và nhãn gợi ý Reels / Watch gây mất tập trung trên thanh điều hướng.",
+            "Suppresses distracting Reels and Watch badges and promotional indicators."
+    ),
+    X0R_COMPACT_INBOX_DENSITY(
+            "x0r_compact_inbox_density", "msg_x0r_compact_inbox_density", false, Section.APPEARANCE, false,
+            "Hộp thư siêu gọn (Hiển thị nhiều chat hơn) (X0R)", "X0R Compact inbox density",
+            "Thu gọn khoảng đệm dọc giữa các dòng hộp thư để hiển thị nhiều cuộc trò chuyện hơn trên một màn hình.",
+            "Reduces vertical padding between inbox rows so more conversations fit on screen at once."
+    ),
+    X0R_HIDE_CHAT_AVATARS_PRIVACY(
+            "x0r_hide_chat_avatars_privacy", "msg_x0r_hide_chat_avatars_privacy", false, Section.PRIVACY, false,
+            "Ẩn ảnh đại diện khi ngồi chỗ đông người (X0R)", "X0R Stealth hide contact avatars",
+            "Che ảnh đại diện liên hệ ngoài hộp thư và tiêu đề đoạn chat để chống nhìn trộm hoặc quay màn hình.",
+            "Hides contact profile photos in inbox and chat headers for public privacy or clean recordings."
+    ),
+    X0R_OLED_STATUS_NAV_BARS(
+            "x0r_oled_status_nav_bars", "msg_x0r_oled_status_nav_bars", false, Section.APPEARANCE, false,
+            "Thanh trạng thái & điều hướng đen tuyền OLED (X0R)", "X0R True OLED black system bars",
+            "Ép thanh trạng thái và thanh điều hướng hệ thống về đen tuyệt đối #000000 đồng bộ hoàn hảo với nền AMOLED.",
+            "Forces pure #000000 status and navigation bars on Messenger windows for seamless OLED immersion."
+    ),
+    X0R_HIDE_ACTIVE_NOW_BAR(
+            "x0r_hide_active_now_bar", "msg_x0r_hide_active_now_bar", false, Section.DECLUTTER, false,
+            "Ẩn riêng hàng Đang hoạt động (Giữ Story) (X0R)", "X0R Hide Active Now carousel",
+            "Ẩn thanh chấm xanh Đang hoạt động ở đầu hộp thư mà vẫn giữ nguyên hàng Tin (Story) nếu muốn.",
+            "Hides the Active Now online friends carousel while letting you keep Stories visible."
+    ),
+    X0R_HIDE_CHANNEL_SUGGESTIONS(
+            "x0r_hide_channel_suggestions", "msg_x0r_hide_channel_suggestions", false, Section.DECLUTTER, false,
+            "Ẩn gợi ý Kênh thông báo & Cộng đồng (X0R)", "X0R Hide Channel & Community suggestions",
+            "Gỡ bỏ các thẻ gợi ý tham gia Kênh thông báo (Broadcast Channels) và Cộng đồng thừa thãi trong hộp thư.",
+            "Removes unsolicited Broadcast Channel and Community recommendation cards from inbox and search."
+    ),
+    X0R_HIDE_MARKETPLACE_THREADS(
+            "x0r_hide_marketplace_threads", "msg_x0r_hide_marketplace_threads", false, Section.DECLUTTER, false,
+            "Ẩn biểu ngữ Marketplace trong hộp thư (X0R)", "X0R Hide Marketplace inbox banners",
+            "Dọn sạch các biểu ngữ và thư mục quảng bá Marketplace chen ngang trong danh sách tin nhắn chính.",
+            "Hides Marketplace folder banners and commerce promos cluttering your main chat list."
+    ),
+    X0R_DISABLE_LINK_PREVIEWS(
+            "x0r_disable_link_previews", "msg_x0r_disable_link_previews", false, Section.PRIVACY, false,
+            "Tắt thẻ xem trước liên kết (Tiết kiệm 4G/Bảo mật) (X0R)", "X0R Disable rich URL previews",
+            "Chặn tải thẻ xem trước liên kết cồng kềnh để tiết kiệm dữ liệu di động và hạn chế lộ siêu dữ liệu trình lấy preview.",
+            "Disables rich URL preview cards to save mobile data and prevent preview-fetcher metadata leaks."
+    ),
+    X0R_DISABLE_AUTO_PLAY_GIFS(
+            "x0r_disable_auto_play_gifs", "msg_x0r_disable_auto_play_gifs", false, Section.MEDIA, false,
+            "Tắt tự động phát GIF & Nhãn dán động (X0R)", "X0R Disable auto-playing GIFs",
+            "Dừng phát lặp vô tận ảnh động GIF và nhãn dán động trong khung chat giúp đỡ rối mắt và tiết kiệm pin.",
+            "Stops GIFs and animated stickers from auto-looping endlessly in conversations."
+    ),
+    X0R_COPY_WITHOUT_FORMATTING(
+            "x0r_copy_without_formatting", "msg_x0r_copy_without_formatting", true, Section.PRIVACY, false,
+            "Sao chép sạch (Xóa ký tự ẩn & mã theo dõi) (X0R)", "X0R Clean copy sanitizer",
+            "Tự động gột sạch ký tự tàng hình (ZWSP/BOM) và tham số theo dõi khi sao chép văn bản hoặc liên kết từ Messenger.",
+            "Strips invisible zero-width tracking characters and tracking query params when copying text."
+    ),
+    X0R_INCOGNITO_KEYBOARD(
+            "x0r_incognito_keyboard", "msg_x0r_incognito_keyboard", false, Section.PRIVACY, false,
+            "Bàn phím ẩn danh (Chặn Gboard/Samsung học từ) (X0R)", "X0R Incognito keyboard mode",
+            "Gắn cờ IME_FLAG_NO_PERSONALIZED_LEARNING lên ô soạn tin để bàn phím không lưu lại từ ngữ riêng tư của bạn vào từ điển gợi ý.",
+            "Sets IME_FLAG_NO_PERSONALIZED_LEARNING on Messenger's composer so keyboards never learn your private messages."
+    ),
+    X0R_PREVENT_ACCIDENTAL_VOICE_RECORD(
+            "x0r_prevent_accidental_voice_record", "msg_x0r_prevent_accidental_voice_record", false, Section.CONVERSATIONS, false,
+            "Chống chạm nhầm nút ghi âm thoại (X0R)", "X0R Prevent accidental voice clips",
+            "Bảo vệ nút Micro trên thanh soạn tin khỏi những cú chạm lướt vô tình gây gửi đoạn ghi âm 1 giây.",
+            "Guards the composer microphone button against stray taps that send accidental 1-second audio clips."
+    ),
+    X0R_KEEP_SCREEN_ON_IN_CHAT(
+            "x0r_keep_screen_on_in_chat", "msg_x0r_keep_screen_on_in_chat", false, Section.CONVERSATIONS, false,
+            "Giữ sáng màn hình khi đọc đoạn chat dài (X0R)", "X0R Keep screen awake in chats",
+            "Tự giữ màn hình luôn sáng khi đang đọc tin nhắn hoặc tài liệu dài trong Messenger và tự tắt khi rời ứng dụng.",
+            "Keeps the screen awake while reading long chats or documents inside Messenger."
+    ),
+    X0R_BLOCK_AD_ATTRIBUTION_LINKS(
+            "x0r_block_ad_attribution_links", "msg_x0r_block_ad_attribution_links", true, Section.TRACKING, false,
+            "Gột sạch mã quy đổi quảng cáo Meta mở rộng (X0R)", "X0R Strip extended Meta ad attribution",
+            "Xóa sạch các tham số theo dõi sâu của Meta (mibextid, sfnsn, fb_source, fb_action_ids, __cft__, __tn__, ref) khỏi mọi liên kết.",
+            "Strips extended Meta ad-attribution query parameters (mibextid, sfnsn, fb_source, __cft__, __tn__) from outbound URLs."
+    ),
+    X0R_VAULT_AUTO_PRUNE_POLICY(
+            "x0r_vault_auto_prune_policy", "msg_x0r_vault_auto_prune_policy", true, Section.PRIVACY, false,
+            "Chính sách tự dọn & giới hạn Kho thu hồi (X0R)", "X0R Vault retention policy",
+            "Tùy chọn thời gian lưu trữ Kho thu hồi (Vĩnh viễn / 30 ngày / 90 ngày) trong bảng Kính Lỏng giúp máy luôn nhẹ.",
+            "Configures Recalled Vault retention hygiene (Forever / 30 days / 90 days) via a Liquid Glass sheet."
+    ),
+    X0R_SESSION_DIAGNOSTICS_DASHBOARD(
+            "x0r_session_diagnostics_dashboard", "msg_x0r_session_diagnostics_dashboard", true, Section.TRACKING, false,
+            "Bảng chẩn đoán hệ thống X0R trực tiếp (Ẩn PII) (X0R)", "X0R Live system diagnostics cockpit",
+            "Hiển thị số bản vá đang chạy, bộ nhớ Heap, số bản ghi Kho thu hồi và sao chép báo cáo chẩn đoán sạch 0% dữ liệu cá nhân.",
+            "Displays live applied patch count, heap usage, Vault stats, and 1-tap zero-PII redacted diagnostics copy."
+    ),
 
     // ── 7. Appearance, iOS 27.3 RC Liquid Glass & Chat Heads (19) ───────────
     LIQUID_GLASS_TAB_BAR(
