@@ -1,3 +1,15 @@
+## [1.135.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.8...v1.135.0-dev.9) (2026-12-13)
+
+### ✨ New Features
+
+* **messenger:** add custom colors and animated text effects for recalled messages ([c3afeff](https://github.com/k4z3x0r/kazexor-patches/commit/c3afefff6338723ae1cddea71c93e0cb2e1cf0e0))
+* **messenger:** add Wave G/H, Meta One app icons, hidden features unlocker & Quicksnap Daily Vault ([8f3acc3](https://github.com/k4z3x0r/kazexor-patches/commit/8f3acc3d4ebd1344817999263163db98661edd69))
+* **messenger:** expand anti-recall customization studio with presets, custom label, font styles, and 11 effects ([293dc30](https://github.com/k4z3x0r/kazexor-patches/commit/293dc30f7342b3e060d15434fc3e461fbc305c4a))
+
+### 🐛 Bug Fixes
+
+* **zalo:** accept listTopInWindow == 0 in InboxFilter so Full-Bleed chat list never overlaps search bar ([#160](https://github.com/k4z3x0r/kazexor-patches/issues/160)) ([bc2626a](https://github.com/k4z3x0r/kazexor-patches/commit/bc2626a25eaf89ab91a66da05646d8f8b15d6f30))
+
 ## [1.135.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.7...v1.135.0-dev.8) (2026-12-13)
 
 ### 🐛 Bug Fixes
