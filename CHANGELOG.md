@@ -1,3 +1,9 @@
+## [1.137.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.7...v1.137.0-dev.8) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **locket:** align Locket 2.2.3 AppTarget minSdk to 29 per stock APK ([0947081](https://github.com/k4z3x0r/kazexor-patches/commit/094708155be20db34f8b94b005a77dd0d467d623))
+
 ## [1.137.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.6...v1.137.0-dev.7) (2026-12-13)
 
 ### 🐛 Bug Fixes
