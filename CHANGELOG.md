@@ -1,3 +1,9 @@
+## [1.134.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.5...v1.134.0-dev.6) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **maps:** install cold-start AuroraCrashFlightRecorder to capture early startup crashes (Refs [#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)) ([c44827b](https://github.com/k4z3x0r/kazexor-patches/commit/c44827bc2df814d831710ea86c46ddb33420335c))
+
 ## [1.134.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.4...v1.134.0-dev.5) (2026-12-13)
 
 ### 🐛 Bug Fixes
