@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T11:33:19",
-  "description": "## [1.137.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.4...v1.137.0-dev.5) (2026-12-13)\n\n### ✨ New Features\n\n* **ui:** add 1-tap Enable All curated hidden flags button to AuroraFlagLabDialog across all 6 apps ([3708ef0](https://github.com/k4z3x0r/kazexor-patches/commit/3708ef05564f52afce5b282bacdbcde592254c02))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.5/patches-1.137.0-dev.5.mpp",
+  "created_at": "2026-12-13T14:22:08",
+  "description": "## [1.137.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.5...v1.137.0-dev.6) (2026-12-13)\n\n### ✨ New Features\n\n* **spotify,instagram:** add Spotify Hidden Labs (4 patches), Instagram Tigon/Clipboard hooks & Wave 2 (5 patches) ([f55c46e](https://github.com/k4z3x0r/kazexor-patches/commit/f55c46e92e6fa44f15b8c61702562afd3cbba746))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.6/patches-1.137.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.5"
+  "version": "1.137.0-dev.6"
 }
