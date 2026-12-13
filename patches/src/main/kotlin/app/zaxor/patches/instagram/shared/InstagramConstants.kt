@@ -38,7 +38,7 @@ internal object InstagramConstants {
         packageName = PACKAGE_INSTAGRAM,
         appIconColor = 0xE1306C,
         targets = listOf(
-            AppTarget(version = "458.0.0.58.163"),
+            AppTarget(version = "458.0.0.58.163", minSdk = 28),
         ),
     )
 }
