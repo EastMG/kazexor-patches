@@ -439,6 +439,8 @@ public final class PhotosSettingsDialog extends Dialog {
             case "hidden_labs":
                 return PhotosSettings.isApplied(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
                         || PhotosSettings.isApplied(PhotosPatchFeature.HIDE_AI_TOOLS);
+            case "phenotype_lab":
+                return PhotosSettings.isApplied(PhotosPatchFeature.PHENOTYPE_FLAG_LAB);
             case "timeline":
                 return PhotosSettings.isApplied(PhotosPatchFeature.TIMELINE_FOLDER_FILTER);
             case "viewer":
@@ -534,6 +536,8 @@ public final class PhotosSettingsDialog extends Dialog {
                                 PhotosDeviceProfileEngine.formatShortBadge(true)), "blue", "PIXEL_CLOUD", "1"},
                 {"hidden_labs", PhotosI18n.t("8.4.0 Hidden Labs", "Cờ Ẩn 8.4.0 Labs"),
                         PhotosI18n.t("45 flags \u2022 Live Hits", "45 cờ ẩn \u2022 Đếm thực"), "violet", "PIXEL_CLOUD", "1"},
+                {"phenotype_lab", PhotosI18n.t("Phenotype Flag Explorer", "Quét Cờ Động Phenotype"),
+                        PhotosI18n.t("Live Scan \u2022 Override", "Quét động \u2022 Ghi đè"), "indigo", "PIXEL_CLOUD", "1"},
                 {"wave1_print_social", PhotosI18n.t("ID Photo & Social Studio", "Ảnh Thẻ 4R & Khung MXH"),
                         PhotosI18n.t("3x4/4R \u2022 3x3 Grid \u2022 PDF", "3x4/4R \u2022 Lưới 3x3 \u2022 PDF"), "cyan", "MEDIA", "1"},
                 {"wave2_smart_lib", PhotosI18n.t("Smart Library & Sweeper", "Dọn Rác & Sửa Ngày EXIF"),
@@ -1075,6 +1079,8 @@ public final class PhotosSettingsDialog extends Dialog {
             showCleanShareExifStudioDialog();
         } else if ("hidden_labs".equals(id)) {
             showHiddenLabsModal();
+        } else if ("phenotype_lab".equals(id)) {
+            PhotosPhenotypeLab.open(host, isViUi());
         } else if ("wave1_print_social".equals(id)) {
             PhotosPrintAndSocialEngine.openStudioMenu(host);
         } else if ("wave2_smart_lib".equals(id)) {

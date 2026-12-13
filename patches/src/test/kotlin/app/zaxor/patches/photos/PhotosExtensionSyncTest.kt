@@ -160,7 +160,7 @@ class PhotosExtensionSyncTest {
     }
 
     @Test
-    fun `Kotlin PhotosFeatureId stays 1-to-1 with Java PhotosPatchFeature across all 43 features`() {
+    fun `Kotlin PhotosFeatureId stays 1-to-1 with Java PhotosPatchFeature across all 44 features`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val patchesRoot = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/photos")
         val extRoot = File(repoRoot, "extensions/photos/src/main/java/app/zaxor/extension/photos")
@@ -171,7 +171,7 @@ class PhotosExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(43, javaFeatureIds.size, "Expected 43 enum entries in PhotosPatchFeature.java.")
+        assertEquals(44, javaFeatureIds.size, "Expected 44 enum entries in PhotosPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
             // Clean, AI, Promos & Navigation (7)
@@ -222,6 +222,7 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.CHANGE_PACKAGE_NAME,
             PhotosFeatureId.CUSTOM_APP_NAME,
             PhotosFeatureId.DISABLE_PLAY_AUTO_UPDATES,
+            PhotosFeatureId.PHENOTYPE_FLAG_LAB,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin PhotosFeatureId must match Java PhotosPatchFeature 1:1.")
 
@@ -230,7 +231,7 @@ class PhotosExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markPhotosFeatureApplied\(PhotosFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(43, markedConsts.size, "All 43 feature IDs must be marked via markPhotosFeatureApplied(...).")
+        assertEquals(44, markedConsts.size, "All 44 feature IDs must be marked via markPhotosFeatureApplied(...).")
     }
 
     @Test

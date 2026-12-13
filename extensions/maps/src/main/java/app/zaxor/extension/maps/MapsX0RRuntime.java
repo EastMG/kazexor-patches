@@ -461,6 +461,36 @@ public final class MapsX0RRuntime {
         } catch (Throwable ignored) {}
     }
 
+    private static void syncExclusiveSettingsEntry(final Activity activity) {
+        if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+        if (!ZaxorMapsPrefs.auroraHubPatched()) return;
+        try {
+            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(activity, "settings", "preference")) {
+                String lang = MapsI18n.getLanguageMode(activity);
+                boolean vi = "vi".equalsIgnoreCase(lang)
+                        || ("auto".equalsIgnoreCase(lang)
+                        && "vi".equalsIgnoreCase(java.util.Locale.getDefault().getLanguage()));
+                int[] counts = ZaxorMapsPrefs.countActiveAndPatched();
+                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                        vi, counts[0], ZaxorMapsPrefs.MASTER_PAUSED);
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                                "Maps X0R",
+                                sub,
+                                "APEX",
+                                Color.parseColor("#14B8A6"),
+                                Color.parseColor("#2563EB"),
+                                ZaxorMapsPrefs.MASTER_PAUSED,
+                                () -> openSettingsHub(activity)
+                        );
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
+            } else {
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void attachFloatingPill(final Activity activity) {
         if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
         if (!MapsWindowSecurity.isMainMapsActivity(activity)) return;
@@ -709,6 +739,14 @@ public final class MapsX0RRuntime {
                 MapsDoubleBackExit.syncPredictiveBack(activity);
                 MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
+                syncExclusiveSettingsEntry(activity);
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.ensureLauncherShortcut(
+                        activity,
+                        "kazexor_maps_settings",
+                        "Maps X0R",
+                        "Maps X0R Settings Hub",
+                        DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST
+                );
             } catch (Throwable ignored) {}
         }
 

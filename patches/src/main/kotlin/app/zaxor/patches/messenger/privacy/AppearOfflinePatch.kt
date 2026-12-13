@@ -49,7 +49,7 @@ private const val JSON_PUT_BOOLEAN = "Lorg/json/JSONObject;->put(Ljava/lang/Stri
 val appearOfflinePatch = bytecodePatch(
     name = "Invisible online presence mode",
     description = "Hides your online presence across MSYS, DGW PresenceWriteRequest, and MQTT /set_client_settings while keeping other people's green active dots visible. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_PRIVACY)

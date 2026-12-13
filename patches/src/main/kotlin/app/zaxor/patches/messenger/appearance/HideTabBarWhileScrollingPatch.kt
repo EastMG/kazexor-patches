@@ -38,7 +38,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 val hideTabBarWhileScrollingPatch = bytecodePatch(
     name = "Auto-collapse bottom bar on scroll",
     description = "Enables Messenger's native scroll-away behavior so the bottom navigation bar smoothly hides as you scroll down your chat list (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

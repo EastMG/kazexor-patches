@@ -989,6 +989,17 @@ public final class NetflixSettingsDialog {
                     },
             });
         }
+        if (f == NetflixPatchFeature.EXPERIMENTS_FLAG_LAB) {
+            return makeChipRow(activity, new String[]{
+                    NetflixI18n.t("Mở Phòng Lab Cờ A/B & Dev", "Open A/B Experiments & Flag Lab"),
+            }, new Runnable[]{
+                    new Runnable() {
+                        @Override public void run() {
+                            NetflixExperimentsLab.open(activity);
+                        }
+                    },
+            });
+        }
         if (f == NetflixPatchFeature.OFFLINE_DOWNLOAD_TWEAKS) {
             return makeChipRow(activity, new String[]{
                     (NetflixSettings.isOfflineMultiChannel() ? "✓ " : "") + NetflixI18n.t("Âm thanh đa kênh", "Multi-channel audio"),
@@ -1213,11 +1224,16 @@ public final class NetflixSettingsDialog {
                         }
                     },
             }));
+            int capCount = NetflixSubtitleTranscript.getCapturedCount();
             box.addView(makeChipRow(activity, new String[]{
                     NetflixI18n.t("📂 Phụ đề ngoài (.srt/.vtt) & Song ngữ", "📂 External SRT/VTT & Dual Subtitles")
                             + (NetflixExternalSubtitles.hasLoadedSubtitles() ? " (" + NetflixExternalSubtitles.getLoadedCueCount() + ")" : ""),
+                    (NetflixSettings.isCaptureSubtitleTranscript() ? "● " : "")
+                            + NetflixI18n.t("📝 Ghi & Xuất Phụ Đề (.srt/.vtt)", "📝 Capture & Export Subs (.srt/.vtt)")
+                            + (capCount > 0 ? " (" + capCount + ")" : ""),
             }, new Runnable[]{
                     new Runnable() { @Override public void run() { NetflixExternalSubtitles.openSubtitleStudioDialog(activity, rebuild); } },
+                    new Runnable() { @Override public void run() { NetflixSubtitleTranscript.openExporterDialog(activity, rebuild); } },
             }));
             return box;
         }

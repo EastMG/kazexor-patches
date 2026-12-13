@@ -95,4 +95,7 @@ object SpotifyFeatureId {
     const val ENABLE_THIRD_PARTY_WIDGETS = "enable_third_party_widgets"
     const val CLONE_PACKAGE = "clone_package"
     const val CUSTOM_APP_NAME = "custom_app_name"
+    const val REMOTE_CONFIG_FLAG_LAB = "remote_config_flag_lab"
+    const val LYRICS_LRC_EXPORTER = "lyrics_lrc_exporter"
+    const val CUSTOM_SPEED_STUDIO = "custom_speed_studio"
 }

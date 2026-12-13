@@ -36,18 +36,48 @@ import app.zaxor.patches.messenger.appearance.swipeBetweenTabsPatch
 import app.zaxor.patches.messenger.appearance.translucentChatBarsPatch
 import app.zaxor.patches.messenger.appearance.useOwnFontPatch
 import app.zaxor.patches.messenger.appearance.useSystemEmojiPatch
+import app.zaxor.patches.messenger.appearance.x0rCustomChatAudioPatch
+import app.zaxor.patches.messenger.appearance.x0rFreeLandscapePatch
 import app.zaxor.patches.messenger.conversations.biggerChatPreviewPatch
 import app.zaxor.patches.messenger.conversations.boldItalicTextPatch
 import app.zaxor.patches.messenger.conversations.chatPreviewLongPressPatch
+import app.zaxor.patches.messenger.conversations.confirmBeforeLikePatch
 import app.zaxor.patches.messenger.conversations.disableDisappearingSwipePatch
+import app.zaxor.patches.messenger.conversations.exactMessageTimestampPatch
+import app.zaxor.patches.messenger.conversations.inlineTranslatePatch
 import app.zaxor.patches.messenger.conversations.keepTapsInChatPreviewPatch
 import app.zaxor.patches.messenger.conversations.miniChatBoundsRotationGuardPatch
 import app.zaxor.patches.messenger.conversations.openLinksExternallyPatch
 import app.zaxor.patches.messenger.conversations.pinMoreChatsPatch
 import app.zaxor.patches.messenger.conversations.preSendExifScrubberPatch
+import app.zaxor.patches.messenger.conversations.smartAutoReplyPatch
 import app.zaxor.patches.messenger.conversations.typingInChatListPatch
 import app.zaxor.patches.messenger.conversations.unsendSeveralMessagesPatch
 import app.zaxor.patches.messenger.conversations.writeLongerNotesPatch
+import app.zaxor.patches.messenger.conversations.x0rActionMenuEditorPatch
+import app.zaxor.patches.messenger.conversations.x0rBatchSelectRestrictedPatch
+import app.zaxor.patches.messenger.conversations.x0rE2eePinnedBannerPatch
+import app.zaxor.patches.messenger.conversations.x0rInlineVideoPipPatch
+import app.zaxor.patches.messenger.conversations.x0rKeywordShieldPatch
+import app.zaxor.patches.messenger.conversations.x0rScheduledDispatchPatch
+import app.zaxor.patches.messenger.conversations.x0rSendAnyFilePatch
+import app.zaxor.patches.messenger.conversations.x0rQuickMacrosPatch
+import app.zaxor.patches.messenger.conversations.x0rVoiceSpeedStudioPatch
+import app.zaxor.patches.messenger.conversations.x0rPrivacyBlurModePatch
+import app.zaxor.patches.messenger.conversations.x0rCustomWallpaperPatch
+import app.zaxor.patches.messenger.conversations.x0rAvatarHdViewerPatch
+import app.zaxor.patches.messenger.conversations.x0rDoubleTapActionPatch
+import app.zaxor.patches.messenger.conversations.x0rSmartCacheCleanerPatch
+import app.zaxor.patches.messenger.conversations.x0rContactNotesPatch
+import app.zaxor.patches.messenger.conversations.x0rMessageReminderPatch
+import app.zaxor.patches.messenger.conversations.x0rVaultEncryptedBackupPatch
+import app.zaxor.patches.messenger.conversations.x0rChatFontScalePatch
+import app.zaxor.patches.messenger.conversations.x0rAutoMuteVideosPatch
+import app.zaxor.patches.messenger.conversations.x0rChatQuickDockPatch
+import app.zaxor.patches.messenger.conversations.x0rPhotoWatermarkPatch
+import app.zaxor.patches.messenger.conversations.x0rSensitiveLeakGuardPatch
+import app.zaxor.patches.messenger.conversations.x0rVaultHtmlExporterPatch
+import app.zaxor.patches.messenger.conversations.x0rThreadTimeJumpPatch
 import app.zaxor.patches.messenger.declutter.hideChosenChatsPatch
 import app.zaxor.patches.messenger.declutter.hideCreateStoryTilePatch
 import app.zaxor.patches.messenger.declutter.hideFacebookButtonsPatch
@@ -58,14 +88,20 @@ import app.zaxor.patches.messenger.declutter.hideSearchStrangersPatch
 import app.zaxor.patches.messenger.declutter.hideSearchSuggestedPatch
 import app.zaxor.patches.messenger.declutter.hideStoriesTrayPatch
 import app.zaxor.patches.messenger.declutter.keepSearchBarPatch
+import app.zaxor.patches.messenger.declutter.x0rCleanInboxSubtabsPatch
 import app.zaxor.patches.messenger.media.fixChatHeadVideoPatch
 import app.zaxor.patches.messenger.media.fixPhotosPickerPatch
 import app.zaxor.patches.messenger.media.fixXheAudioVideoPatch
+import app.zaxor.patches.messenger.media.mediaViewHdSaverPatch
 import app.zaxor.patches.messenger.media.originalPhotoQualityPatch
 import app.zaxor.patches.messenger.media.originalVideoPassthroughPatch
 import app.zaxor.patches.messenger.media.saveAnyStoryPatch
 import app.zaxor.patches.messenger.media.saveVoiceButtonPatch
 import app.zaxor.patches.messenger.media.saveVoiceMessagesPatch
+import app.zaxor.patches.messenger.media.x0rClipboardImagePastePatch
+import app.zaxor.patches.messenger.media.x0rNativeCameraStoryPatch
+import app.zaxor.patches.messenger.media.x0rStoryFreezeEndPatch
+import app.zaxor.patches.messenger.media.x0rUniversalViewOncePatch
 import app.zaxor.patches.messenger.privacy.anonymousStoriesPatch
 import app.zaxor.patches.messenger.privacy.appearOfflinePatch
 import app.zaxor.patches.messenger.privacy.blockMetaAiChatsPatch
@@ -78,10 +114,17 @@ import app.zaxor.patches.messenger.privacy.localReadStatePatch
 import app.zaxor.patches.messenger.privacy.markChatsReadLocallyPatch
 import app.zaxor.patches.messenger.privacy.markReadButtonPatch
 import app.zaxor.patches.messenger.privacy.messengerAppLockPatch
+import app.zaxor.patches.messenger.privacy.phishingLinkGuardPatch
 import app.zaxor.patches.messenger.privacy.recalledMessageVaultPatch
 import app.zaxor.patches.messenger.privacy.recordCallsPatch
 import app.zaxor.patches.messenger.privacy.secureChatPatch
 import app.zaxor.patches.messenger.privacy.showRecoveryCodePatch
+import app.zaxor.patches.messenger.privacy.x0rEphemeralCapturePatch
+import app.zaxor.patches.messenger.privacy.x0rPerChatLockPatch
+import app.zaxor.patches.messenger.privacy.x0rSilentIncomingCallsPatch
+import app.zaxor.patches.messenger.privacy.x0rStrangerSendGuardPatch
+import app.zaxor.patches.messenger.privacy.x0rVipPresenceRadarPatch
+import app.zaxor.patches.messenger.settings.messengerMobileConfigLabPatch
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.setup.cloneCompatPatch
 import app.zaxor.patches.messenger.setup.cloneInstallPatch
@@ -90,12 +133,15 @@ import app.zaxor.patches.messenger.setup.keepChatPopupsPatch
 import app.zaxor.patches.messenger.setup.openSettingsFromMenuPatch
 import app.zaxor.patches.messenger.setup.restoreTrustPatch
 import app.zaxor.patches.messenger.setup.skipPasskeyLoginPatch
+import app.zaxor.patches.messenger.setup.x0rBlockUpdateNagsPatch
+import app.zaxor.patches.messenger.setup.x0rCallCaptionsBridgePatch
 import app.zaxor.patches.messenger.shared.MessengerConstants
 import app.zaxor.patches.messenger.shared.MessengerFeatureId
 import app.zaxor.patches.messenger.tracking.blockAnalyticsUploadsPatch
 import app.zaxor.patches.messenger.tracking.spoofPackageVersionPatch
 import app.zaxor.patches.messenger.tracking.stopMqttTelemetryPatch
 import app.zaxor.patches.messenger.tracking.stopPhoneIdSyncPatch
+import app.zaxor.patches.messenger.tracking.x0rDeepPrivacyFirewallPatch
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -114,6 +160,23 @@ class MessengerExtensionSyncTest {
         cloneInstallPatch,
         openSettingsFromMenuPatch,
         messengerSettingsMenuPatch,
+        x0rBlockUpdateNagsPatch,
+        x0rCallCaptionsBridgePatch,
+        x0rSendAnyFilePatch,
+        x0rQuickMacrosPatch,
+        x0rVoiceSpeedStudioPatch,
+        x0rPrivacyBlurModePatch,
+        x0rCustomWallpaperPatch,
+        x0rAvatarHdViewerPatch,
+        x0rDoubleTapActionPatch,
+        x0rSmartCacheCleanerPatch,
+        x0rContactNotesPatch,
+        x0rMessageReminderPatch,
+        x0rVaultEncryptedBackupPatch,
+        x0rChatFontScalePatch,
+        x0rAutoMuteVideosPatch,
+        x0rChatQuickDockPatch,
+        messengerMobileConfigLabPatch,
         // 2. Privacy, Ghost Mode & Security (16)
         hideReadReceiptsPatch,
         localReadStatePatch,
@@ -132,6 +195,12 @@ class MessengerExtensionSyncTest {
         showRecoveryCodePatch,
         preSendExifScrubberPatch,
         recalledMessageVaultPatch,
+        phishingLinkGuardPatch,
+        x0rEphemeralCapturePatch,
+        x0rSilentIncomingCallsPatch,
+        x0rPerChatLockPatch,
+        x0rStrangerSendGuardPatch,
+        x0rVipPresenceRadarPatch,
         // 3. Ads & Meta AI (8)
         hideInboxAdsPatch,
         removeMetaAiPatch,
@@ -152,6 +221,7 @@ class MessengerExtensionSyncTest {
         hideSearchSuggestedPatch,
         hideSearchStrangersPatch,
         keepSearchBarPatch,
+        x0rCleanInboxSubtabsPatch,
         // 5. Media, Quality & Voice (8)
         originalPhotoQualityPatch,
         originalVideoPassthroughPatch,
@@ -161,7 +231,12 @@ class MessengerExtensionSyncTest {
         saveAnyStoryPatch,
         saveVoiceButtonPatch,
         saveVoiceMessagesPatch,
-        // 6. Conversations & UX (10)
+        mediaViewHdSaverPatch,
+        x0rStoryFreezeEndPatch,
+        x0rUniversalViewOncePatch,
+        x0rClipboardImagePastePatch,
+        x0rNativeCameraStoryPatch,
+        // 6. Conversations & UX (13)
         chatPreviewLongPressPatch,
         biggerChatPreviewPatch,
         keepTapsInChatPreviewPatch,
@@ -172,6 +247,17 @@ class MessengerExtensionSyncTest {
         openLinksExternallyPatch,
         disableDisappearingSwipePatch,
         boldItalicTextPatch,
+        confirmBeforeLikePatch,
+        inlineTranslatePatch,
+        smartAutoReplyPatch,
+        exactMessageTimestampPatch,
+        x0rScheduledDispatchPatch,
+        x0rThreadTimeJumpPatch,
+        x0rE2eePinnedBannerPatch,
+        x0rInlineVideoPipPatch,
+        x0rKeywordShieldPatch,
+        x0rActionMenuEditorPatch,
+        x0rBatchSelectRestrictedPatch,
         // 7. Appearance, iOS 27.3 RC Liquid Glass & Chat Heads (18 + Settings liquid_glass_tab_bar = 19)
         translucentChatBarsPatch,
         floatingTabBarPatch,
@@ -191,11 +277,17 @@ class MessengerExtensionSyncTest {
         customHomeHeaderPatch,
         useSystemEmojiPatch,
         useOwnFontPatch,
+        x0rFreeLandscapePatch,
+        x0rCustomChatAudioPatch,
         // 8. Tracking & System (4)
         blockAnalyticsUploadsPatch,
         stopMqttTelemetryPatch,
         stopPhoneIdSyncPatch,
         spoofPackageVersionPatch,
+        x0rDeepPrivacyFirewallPatch,
+        x0rPhotoWatermarkPatch,
+        x0rSensitiveLeakGuardPatch,
+        x0rVaultHtmlExporterPatch,
     )
 
     private fun resolveRepoRoot(): File {
@@ -208,8 +300,8 @@ class MessengerExtensionSyncTest {
     }
 
     @Test
-    fun `all 83 curated Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(83, allPatches.size)
+    fun `all 129 curated Messenger patches have unique names and target com_facebook_orca`() {
+        assertEquals(129, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -220,6 +312,11 @@ class MessengerExtensionSyncTest {
             assertTrue(!p.description.isNullOrBlank(), "Missing description for ${p.name}")
             val compat = p.compatibility?.singleOrNull()
             assertEquals(MessengerConstants.PACKAGE_NAME, compat?.packageName, "${p.name} missing Messenger compatibility")
+            assertEquals(
+                listOf("590.0.0.61.199"),
+                compat?.targets?.map { it.version },
+                "${p.name} must target only latest Messenger 590.0.0.61.199",
+            )
             val sigs = compat?.signatures.orEmpty()
             assertTrue(
                 MessengerConstants.META_CERT_SHA256_API33 in sigs &&
@@ -258,6 +355,7 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.SHOW_RECOVERY_CODE,
             MessengerFeatureId.PRE_SEND_EXIF_SCRUBBER,
             MessengerFeatureId.RECALLED_MESSAGE_VAULT,
+            MessengerFeatureId.PHISHING_LINK_GUARD,
             // Ads & AI (8)
             MessengerFeatureId.HIDE_INBOX_ADS,
             MessengerFeatureId.REMOVE_META_AI,
@@ -287,7 +385,8 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.SAVE_ANY_STORY,
             MessengerFeatureId.SAVE_VOICE_BUTTON,
             MessengerFeatureId.SAVE_VOICE_MESSAGES,
-            // Conversations (10)
+            MessengerFeatureId.MEDIA_VIEW_HD_SAVER,
+            // Conversations (13)
             MessengerFeatureId.CHAT_PREVIEW_LONG_PRESS,
             MessengerFeatureId.BIGGER_CHAT_PREVIEW,
             MessengerFeatureId.KEEP_TAPS_IN_CHAT_PREVIEW,
@@ -298,6 +397,32 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.OPEN_LINKS_EXTERNALLY,
             MessengerFeatureId.DISABLE_DISAPPEARING_SWIPE,
             MessengerFeatureId.BOLD_ITALIC_TEXT,
+            MessengerFeatureId.CONFIRM_BEFORE_LIKE,
+            MessengerFeatureId.INLINE_TRANSLATE,
+            MessengerFeatureId.SMART_AUTO_REPLY,
+            MessengerFeatureId.EXACT_MESSAGE_TIMESTAMPS,
+            MessengerFeatureId.X0R_EPHEMERAL_CAPTURE,
+            MessengerFeatureId.X0R_BLOCK_UPDATE_NAGS,
+            MessengerFeatureId.X0R_FREE_LANDSCAPE,
+            MessengerFeatureId.X0R_STORY_FREEZE_END,
+            MessengerFeatureId.X0R_SILENT_INCOMING_CALLS,
+            MessengerFeatureId.X0R_DEEP_PRIVACY_FIREWALL,
+            MessengerFeatureId.X0R_PER_CHAT_LOCK,
+            MessengerFeatureId.X0R_SCHEDULED_DISPATCH,
+            MessengerFeatureId.X0R_THREAD_TIME_JUMP,
+            MessengerFeatureId.X0R_E2EE_PINNED_BANNER,
+            MessengerFeatureId.X0R_UNIVERSAL_VIEW_ONCE,
+            MessengerFeatureId.X0R_INLINE_VIDEO_PIP,
+            MessengerFeatureId.X0R_CLIPBOARD_IMAGE_PASTE,
+            MessengerFeatureId.X0R_NATIVE_CAMERA_STORY,
+            MessengerFeatureId.X0R_CLEAN_INBOX_SUBTABS,
+            MessengerFeatureId.X0R_KEYWORD_SHIELD,
+            MessengerFeatureId.X0R_STRANGER_SEND_GUARD,
+            MessengerFeatureId.X0R_VIP_PRESENCE_RADAR,
+            MessengerFeatureId.X0R_CUSTOM_CHAT_AUDIO,
+            MessengerFeatureId.X0R_ACTION_MENU_EDITOR,
+            MessengerFeatureId.X0R_BATCH_SELECT_RESTRICTED,
+            MessengerFeatureId.X0R_CALL_CAPTIONS_BRIDGE,
             // Appearance (19)
             MessengerFeatureId.LIQUID_GLASS_TAB_BAR,
             MessengerFeatureId.TRANSLUCENT_CHAT_BARS,
@@ -323,8 +448,29 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.STOP_MQTT_TELEMETRY,
             MessengerFeatureId.STOP_PHONEID_SYNC,
             MessengerFeatureId.SPOOF_PACKAGE_VERSION,
+            // Wave D (8)
+            MessengerFeatureId.X0R_SEND_ANY_FILE,
+            MessengerFeatureId.X0R_QUICK_MACROS,
+            MessengerFeatureId.X0R_VOICE_SPEED_STUDIO,
+            MessengerFeatureId.X0R_PRIVACY_BLUR_MODE,
+            MessengerFeatureId.X0R_CUSTOM_WALLPAPER,
+            MessengerFeatureId.X0R_AVATAR_HD_VIEWER,
+            MessengerFeatureId.X0R_DOUBLE_TAP_ACTION,
+            MessengerFeatureId.X0R_SMART_CACHE_CLEANER,
+            // Wave E (6)
+            MessengerFeatureId.X0R_CONTACT_NOTES,
+            MessengerFeatureId.X0R_MESSAGE_REMINDER,
+            MessengerFeatureId.X0R_VAULT_ENCRYPTED_BACKUP,
+            MessengerFeatureId.X0R_CHAT_FONT_SCALE,
+            MessengerFeatureId.X0R_AUTO_MUTE_VIDEOS,
+            MessengerFeatureId.X0R_CHAT_QUICK_DOCK,
+            MessengerFeatureId.MOBILECONFIG_DEV_LAB,
+            // Wave F (3)
+            MessengerFeatureId.X0R_PHOTO_WATERMARK,
+            MessengerFeatureId.X0R_SENSITIVE_LEAK_GUARD,
+            MessengerFeatureId.X0R_VAULT_HTML_EXPORTER,
         )
-        assertEquals(83, kotlinIds.size)
+        assertEquals(129, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerPatchFeature.java")
@@ -365,6 +511,15 @@ class MessengerExtensionSyncTest {
             "MessengerRecalledVaultStore.java",
             "MessengerRecalledMessageKeeper.java",
             "MessengerRecalledVaultStudio.java",
+            "MessengerPhishingGuard.java",
+            "MessengerTranslatorEngine.java",
+            "MessengerMediaHdSaver.java",
+            "MessengerAutoReplyEngine.java",
+            "MessengerTimestampHelper.java",
+            "MessengerWave6Helpers.java",
+            "MessengerWave7Helpers.java",
+            "MessengerWave8Helpers.java",
+            "MessengerWave9Helpers.java",
             "MessengerSettingsDialog.java",
             "MessengerSettingsActivity.java",
             "liquidglass/MessengerGlassStyle.java",
@@ -455,7 +610,16 @@ class MessengerExtensionSyncTest {
             "onInboxSnippetBuilt",
             "onNewMessageNotification",
             "shouldKeepRecalledNotification",
+            "extractTextAndIdFromVsb",
+            "shouldSuppressMustache",
+            "styleMustacheText",
         ).forEach { assertTrue(recalledKeeper.contains(it), "MessengerRecalledMessageKeeper missing $it") }
+
+        assertTrue(File(javaDir, "MessengerPhishingGuard.java").readText().contains("interceptUnsafeUrl"))
+        assertTrue(File(javaDir, "MessengerTranslatorEngine.java").readText().contains("onMessageLongPressed"))
+        assertTrue(File(javaDir, "MessengerMediaHdSaver.java").readText().contains("onMediaViewCreated"))
+        assertTrue(File(javaDir, "MessengerAutoReplyEngine.java").readText().contains("onNotificationPosted"))
+        assertTrue(File(javaDir, "MessengerWave6Helpers.java").readText().contains("shouldInterceptHotLikeBus"))
 
         // Strict static non-root, policy, and broken-590 regression hygiene check
         val forbiddenTokens = listOf(

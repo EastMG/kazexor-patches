@@ -47,7 +47,7 @@ private val DARK_SURFACE_FIELDS = mapOf(
 val materialYouThemePatch = bytecodePatch(
     name = "Material You dynamic theme",
     description = "Re-tints Messenger's dark surfaces and Mig DarkColorScheme with your Android 12+ Material You Monet wallpaper palette (graceful tinted palette on API 26-30) with zero hot-path overhead. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

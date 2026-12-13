@@ -108,7 +108,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(40, ktIds.size, "Expected 40 Spotify feature IDs")
+        assertEquals(43, ktIds.size, "Expected 43 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -126,8 +126,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(40, names.size, "Expected 40 Spotify patches")
-        assertEquals(40, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(43, names.size, "Expected 43 Spotify patches")
+        assertEquals(43, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify

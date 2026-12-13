@@ -17,13 +17,13 @@ public enum SpotifyPatchFeature {
     X0R_SETTINGS_HUB(
             "x0r_settings_hub",
             "sp_floating_pill",
-            true,
+            false,
             Section.SETTINGS,
             false,
             "Nút nổi Spotify X0R Hub",
             "Floating Spotify X0R Pill",
-            "Hiển thị nút X0R mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora X0R v5.1.",
-            "Shows a draggable translucent X0R pill to open the Aurora X0R v5.1 control hub anytime."
+            "Hiển thị nút X0R mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora X0R v5.1 (mặc định TẮT — luôn mở được từ thẻ Spotify X0R trong Cài đặt Spotify).",
+            "Shows a draggable translucent X0R pill to open the Aurora X0R v5.1 control hub anytime (default OFF — always reachable from the exclusive Spotify X0R card inside Spotify Settings)."
     ),
 
     // ---- ADS, UPSELLS & DECLUTTER ----
@@ -467,6 +467,39 @@ public enum SpotifyPatchFeature {
             "Custom Spotify app name",
             "Đổi nhãn ứng dụng trong tài nguyên lúc vá (ví dụ Spotify X0R) để dễ phân biệt với bản gốc.",
             "Rewrites Spotify's launcher display label at patch time (e.g. Spotify X0R)."
+    ),
+    REMOTE_CONFIG_FLAG_LAB(
+            "remote_config_flag_lab",
+            "sp_remote_config_flag_lab",
+            false,
+            Section.SETTINGS,
+            false,
+            "Quét & ghi đè cờ Remote Config (Flag Lab)",
+            "Remote Config & Hidden Flag Explorer",
+            "Quét động toàn bộ cờ thí nghiệm Remote Config trong Spotify, bật cờ ẩn đề xuất và mở Dev Activities nếu có.",
+            "Live privacy-guarded Remote Config flag scanner, override studio, and internal Activity launcher."
+    ),
+    LYRICS_LRC_EXPORTER(
+            "lyrics_lrc_exporter",
+            "sp_lyrics_lrc_exporter",
+            false,
+            Section.LYRICS_VAULT,
+            false,
+            "Sao chép & Xuất lời bài hát (.LRC)",
+            "Lyrics Copy & Timed .LRC Exporter",
+            "Sao chép toàn bộ lời bài hát 1 chạm và xuất tệp .lrc có mốc thời gian vào Documents/SpotifyX0R.",
+            "1-tap full lyrics copy and timed .lrc file export into Documents/SpotifyX0R."
+    ),
+    CUSTOM_SPEED_STUDIO(
+            "custom_speed_studio",
+            "sp_custom_speed_studio",
+            false,
+            Section.PLAYBACK_AUDIO,
+            false,
+            "Tốc độ phát Nhạc & Podcast (0.5x–3.0x)",
+            "Custom Music & Podcast Speed Studio",
+            "Tùy chỉnh nhanh tốc độ phát từ 0.5x đến 3.0x kèm tùy chọn giữ nguyên tông giọng (Pitch Lock).",
+            "Live playback speed presets from 0.5x to 3.0x with vocal Pitch Lock option."
     );
 
     public enum Section {

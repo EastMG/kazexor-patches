@@ -784,6 +784,17 @@ public enum NetflixPatchFeature {
             "Thermal-aware UI refresh governor during playback",
             "Tự động hạ tần số quét giao diện về 60Hz khi máy nóng mức trung bình trở lên để giữ mát máy và ổn định giải mã Widevine L1.",
             "Steps UI refresh rate down to 60Hz under moderate+ thermal pressure during playback and restores automatically when cool or OFF."
+    ),
+    EXPERIMENTS_FLAG_LAB(
+            "experiments_flag_lab",
+            "nf_experiments_flag_lab",
+            false,
+            Section.SETUP,
+            false,
+            "Phòng Lab Cờ Thí Nghiệm A/B (Widevine-Safe)",
+            "A/B Experiments & Hidden Flag Lab",
+            "Quét động & ghi đè cờ giao diện/trình phát ẩn của Netflix an toàn tuyệt đối với Widevine L1.",
+            "Widevine-L1-safe dynamic A/B test & client config flag scanner, override studio, and internal Activity launcher."
     );
 
     public enum Section {

@@ -118,6 +118,64 @@ apksigner verify --print-certs orca590-clone-signed.apk
   - `[234,702][624,751] : [Đã thu hồi · Hình ảnh]` rendered natively directly under recalled normal photo bubble.
   - `:extensions:messenger:test` -> **PASS (`34/34`)**, `provenance_attribution_gate.py --strict` -> **PASS (`errors=0, warnings=0`)**.
 
+### Update 5 (`v5`): God-Mode Recalled/Edit History Vault + 5 New Clean-Room Wave 6 Patches (`83 -> 88` Patches, `2026-12-13`)
+- **Mâm 1 — Recalled & Edit History Vault Upgrades:**
+  - **Edit History Vault (`msg_recalled_edit_history`):** Detects live `TextMessage` edits in `MailboxMessageListAdapter` (`captureLiveVsb`), persists chronological version chains (`v1 -> v2 -> v3`) under `TYPE_EDITED` in `MessengerRecalledVaultStore`, renders bold warm amber `[Đã sửa · Gốc: "..."]` directly inside the edited `TextMessage` `Spannable` body (surviving Messenger's native `"Đã chỉnh sửa"` header), and adds a dedicated **`Đã sửa`** filter chip & chronological diff card (`Gốc: ...` -> `Hiện tại: ...`) in `MessengerRecalledVaultStudio`.
+  - **Full Sticker (`X.6cW` `Photo` + `X.6cV` `Sticker`) & File Reconstruction:** Extended `extractStickerInfo` to read `Photo` on MSYS 590 `StickerAssetMessage` (`X.6cW.A00`) alongside `Sticker` (`X.6cV.A00`), kept live recalled stickers visually in-chat with crimson `[Đã thu hồi · Nhãn dán]`, and added `Mở tệp`/`Lưu về máy` actions for `TYPE_FILE` in Vault Studio.
+  - **Instant Recall Alert Notification & Deep Link (`msg_recalled_instant_alert`):** Fires deduplicated non-root Android local notifications (`zaxor_recalled_alerts`, API 26+, Android 13+ `POST_NOTIFICATIONS` guarded) deep-linking straight to `zaxor-messenger://recalled-vault?thread=<key>` handled by `MessengerSettingsActivity`.
+  - **Per-Thread Vault Filter + Dedicated Vault Biometric/PIN Lock (`msg_recalled_vault_lock`):** Added horizontal per-thread/sender filter chips in Vault Studio + fail-closed `BiometricPrompt` (API 29+) / `KeyguardManager` (API 26–28) authentication gate excluded from JSON backups and preserved across settings resets.
+- **Mâm 2 — 5 New Standalone Clean-Room Patches (`83 -> 88`, All Smart Recommended `default=true` + Live `isApplied()` Gating):**
+  1. `ConfirmBeforeLikePatch.kt` + `MessengerWave6Helpers.java`: Structural dual hook on composer event bus (`DEFAULT_HOT_LIKE_EMOJI_STRING`) + HotLike sender plugin (`emojiSizeConverter` + `HotLikeSendEvent`) with reference-equality re-entry guard.
+  2. `InlineTranslatePatch.kt` + `MessengerTranslatorEngine.java`: Structural hooks on message long-press action builder `(ThreadKey, VsY) -> ImmutableList` and More drawer (`MORE_ACTION_DRAWER_MENU_DIALOG_TAG`), surfacing a floating `🌐 Dịch (X0R)` pill with VI/EN/JA/KO/ZH live HTTPS translation on explicit user tap, 200-entry LRU cache, and optional pinned teal `[Dịch: ...]` Mustache badge.
+  3. `PhishingLinkGuardPatch.kt` + `MessengerPhishingGuard.java`: Offline URL risk engine detecting Punycode (`xn--`), Cyrillic/Greek homographs, `@` authority spoofing, raw IP hosts, plain-HTTP credential baits, shorteners, and VN bank/Meta impersonation after shim unwrapping; hooks `MessengerBrowserLauncher` (`V` + suspend `Object` overloads), `InstagramLinkLauncher`, and `SecureContextHelper` (`"Start launchSystemBrowser"`).
+  4. `MediaViewHdSaverPatch.kt` + `MessengerMediaHdSaver.java`: Hooks `MediaViewFragment.onViewCreated`, `onDestroyView`, and static `(MediaViewFragment, MediaMessageItem)V` updaters to attach a floating `⬇ HD` button saving full-resolution photos/videos via non-root `MediaStore` to `Download/Zaxor/Messenger/`.
+  5. `SmartAutoReplyPatch.kt` + `MessengerAutoReplyEngine.java`: Structurally hooks `NotificationManagerCompat.notify(String, int, Notification)` (`"android.support.useSideChannel"` & `"NotificationManagerCompat"`), evaluates diacritic-insensitive CSV keywords (`*` wildcard), timed/daily midnight-wrapping Quiet Mode, per-thread cooldown, and self/echo anti-loop checks, dispatching direct replies via public Android `RemoteInput` + `PendingIntent`, configured via Settings Hub dialog.
+- **Autonomous Debugging Fixes Resolved During Live Device Validation (`D-007` & `D-008`):**
+  - **D-007 (`PhishingLinkGuard` bypassed on XMA link preview cards):** Live device test revealed XMA link cards route through `MessengerBrowserLauncher.A0I -> A05 -> SecureContextHelper(Context, Intent)Z` rather than the void overloads. Extended `PhishingLinkGuardPatch.kt` structurally to hook Kotlin suspend `Object` overloads (`Lkotlin/Unit;->INSTANCE`) and `SecureContextHelper` (`Start launchSystemBrowser`) -> re-verified live on `xn--vitcombank-l4a.xyz` XMA card, blocking Chrome launch cleanly with 3 explicit risk indicators!
+  - **D-008 (`Edit History` inline badge hidden behind Messenger's native `"Đã chỉnh sửa"` header):** Live device test confirmed Vault captured `["Hello world edit v1", "Hello world edit v2"]`, but native edited header occluded the `MustacheMetadata` slot. Switched edited `TextMessage` rendering to `buildBadgedEditedTextFromLive` (`Spannable` body append in bold warm amber `#D97706`) -> re-verified live across cold restart (`Hello world edit v2\n[Đã sửa · Gốc: "Hello world edit v1"]`)!
+- **Final `v5` Reproducible Artifacts (`%TEMP%\mres\`):**
+  - Compiled Patch Bundle (`v5`): `patches-messenger-v5.mpp` (`18,065,517` bytes) — SHA-256 `15C7814BEE73114ACCBB2C2D72B82EECFD13602296DFBCF4330F4C9BC678BE95`
+  - Clone Test APK (`com.facebook.orca.x0r`, **78/78 applied, 0 failed**, `apksigner verify` PASS `CN=x0r-test`): `orca590-clone-v5.apk` (`113,888,484` bytes) — SHA-256 `9A9DD93DEBB72F9811EF559B6A7475CB8A2DE6069A58C6C48E71FD66E0A56CC0`
+  - Standard Test APK (`com.facebook.orca`, **77/77 applied, 0 failed**, `apksigner verify` PASS `CN=x0r-test`): `orca590-std-v5.apk` (`113,884,388` bytes) — SHA-256 `CC51D6BD6C1CE9F95FC4EFC0940162214C106FDA9928999DA9B1715308077058`
+- **Live Device Verification (`Xiaomi 12T Pro`, Android 15 / API 35, `com.facebook.orca.x0r`, `applied=78, safeMode=false`, `FATAL_OR_ANR_COUNT=0`):**
+  - Deep link `zaxor-messenger://recalled-vault` opened Vault Studio directly (`21 tin đã lưu`, `Đã sửa` chip showing `Gốc: Hello world edit v1` -> `Hiện tại: Hello world edit v2`).
+  - Edited chat bubble persisted across cold start with inline `[Đã sửa · Gốc: "Hello world edit v1"]`.
+  - Recalled sticker (`Coffee`) stayed visible in-chat with `[Đã thu hồi · Nhãn dán]` and survived cold start.
+  - `Confirm before Like 👍`: intercepted tap on 👍 with `Gửi biểu tượng 👍?` (`HỦY`/`GỬI`).
+  - `Inline Message Translator`: `🌐 Dịch (X0R)` pill -> live HTTPS translated `"Hello world edit v1"` to `"Xin chào thế giới chỉnh sửa v1"` -> pinned `[Dịch: Xin chào thế giới chỉnh sửa v1]` below chat bubble.
+  - `Phishing & Punycode Link Guard`: intercepted XMA card `xn--vitcombank-l4a.xyz` before Chrome with `⚠ Cảnh báo liên kết đáng ngờ (X0R)` + 3 risk bullets.
+  - `MediaView One-Tap HD Saver`: `⬇ HD` button at `[853,276][1016,369]` saved 4.39 MB `X0R_HD_Video_20261213_040910.mp4` to `/sdcard/Download/Zaxor/Messenger/` and detached cleanly on `onDestroyView`.
+  - `Smart Auto-Reply & Quiet Mode`: Settings Hub editor verified (`Keywords`, `Reply`, `Cooldown 300s`, `+1h/+2h/+8h`, `Daily 23:00–07:00`); live remote push reply remains `PARTIALLY VERIFIED` in single-device harness.
+  - Cold start + landscape<->portrait rotation regression: `PID=19973`, `applied=78, safeMode=false`, `FATAL_OR_ANR_COUNT=0`.
+  - Gates: `:extensions:messenger:test` **PASS (40 tests)**, `:patches:test --tests '*Messenger*'` **PASS (88-patch contract)**, `:patches:checkAndroidApi` **PASS**, `provenance_attribution_gate.py --strict` **PASS (`errors=0, warnings=0`)**.
+
+### `v6` — Exact Message Timestamps (`HH:mm:ss` & Per-Contact Timezone) (`89` Patches, `590.0.0.61.199`-Only)
+- **New Clean-Room Patch #89 (`ExactMessageTimestampPatch.kt` + `MessengerTimestampHelper.java`):**
+  - Live chat messages display exact `🕒 HH:mm:ss` (plus `dd/MM` on previous days) in muted slate Mustache slot, with dual-timezone rendering (`🕒 04:05:24 · UTC+9: 06:05:24`) whenever a per-contact or global display timezone differs from the device timezone.
+  - Recalled text & media bubbles display both exact recall time and sent time to the second (`[Đã thu hồi · Video · 03:56:38 · Gửi 03:45:30]`, `[Đã thu hồi · 04:12:17 · Gửi 04:11:22]`, with `(UTC±H: HH:mm:ss)` in dual-TZ mode).
+  - `MessengerRecalledVaultStudio` cards now display both `Gửi lúc HH:mm:ss · dd/MM/yyyy` and `Đã thu hồi lúc / Đã sửa lúc HH:mm:ss · dd/MM/yyyy`.
+  - `MessengerSettingsDialog` adds global timezone presets + `Múi giờ riêng theo từng đoạn chat` dialog for 1-tap timezone assignment on the currently open chat.
+- **v6 Artifacts (`590.0.0.61.199`):**
+  - Clone `v6` (`79/79`, `0` failed): `orca590-clone-v6.apk` (`113,896,676` bytes, SHA-256 `38852C75DB34F53A56FB7EC0605F9ED3C36F3F6060A96E5DE7DBF4F0B071A07C`).
+  - Standard `v6` (`78/78`, `0` failed): `orca590-std-v6.apk` (`113,892,580` bytes, SHA-256 `4ACCE1B1255B5C91916F68F67579CE2326B7F0E3F5919B470BF7E58F035F7523`).
+- **Live Device Verification (`49d8c506`, Xiaomi 12T Pro, Android 15, `com.facebook.orca.x0r`, `applied=79, safeMode=false`, `FATAL_OR_ANR=0`):**
+  - Live chat verified: `🕒 04:05:24`, `🕒 04:08:51`, `🕒 04:09:33`, `[Đã thu hồi · Video · 03:56:38 · Gửi 03:45:30]`, `[Đã thu hồi · 04:12:17 · Gửi 04:11:22]`.
+  - Dual-timezone (`Asia/Tokyo · UTC+9`) verified live: `🕒 04:05:24 · UTC+9: 06:05:24`, `[Đã thu hồi · Video · 03:56:38 (UTC+9: 05:56:38) · Gửi 03:45:30]`, `[Đã thu hồi · 04:12:17 (UTC+9: 06:12:17) · Gửi 04:11:22]` (restored back to `device` default after verification).
+  - Vault Studio verified live: `Gửi lúc 04:11:22 · 13/12/2026` + `Đã thu hồi lúc 04:12:17 · 13/12/2026`.
+  - Gates: `:extensions:messenger:test` **PASS (41 tests)**, `:patches:test --tests '*Messenger*'` **PASS (89-patch contract)**, `:patches:checkAndroidApi` **PASS**, `provenance_attribution_gate.py --strict` **PASS (`errors=0, warnings=0`)**.
+
+### `v8` — Full 22-Feature Clean-Room X0R Expansion (`111` Patches Total, `590.0.0.61.199`-Only)
+- **100% Clean-Room Independent Implementation (`modified_by=0`, KazeXor-only branding & architecture):**
+  - **Wave A (7 S-Tier Patches, #90–#96 — `MessengerWave7Helpers.java`):** `X0R Ephemeral capture & stealth screenshot`, `X0R Block in-app update nags`, `X0R Free landscape rotation`, `X0R Story freeze at end`, `X0R Silent incoming call shield`, `X0R Deep telemetry & Wi-Fi scan firewall`, `X0R Per-chat biometric vault lock`.
+  - **Wave B (8 A-Tier Patches, #97–#104 — `MessengerWave8Helpers.java`):** `X0R Scheduled message dispatch queue`, `X0R Thread time-machine jump`, `X0R E2EE pinned message banner`, `X0R Universal view-once composer`, `X0R Inline floating video player`, `X0R Clipboard image paste bridge`, `X0R Native camera & longer Story bridge`, `X0R Clean inbox subtabs & anti-spinner`.
+  - **Wave C (7 B-Tier Patches, #105–#111 — `MessengerWave9Helpers.java`):** `X0R Keyword message shield`, `X0R Stranger first-send guard`, `X0R VIP contact presence radar`, `X0R Custom chat audio studio`, `X0R Message action menu editor`, `X0R Batch chat select & restricted alerts`, `X0R Live call subtitles & car bridge`.
+- **v8 Artifacts (`590.0.0.61.199`):**
+  - Clone `v8` (`101/101`, `0` failed): `orca590-clone-v8.apk` (`113,962,212` bytes, SHA-256 `67B801D13B14663EE43153104D29C3975FB7BD70035E461CA13C7ADB52D336C7`).
+  - Standard `v8` (`100/100`, `0` failed): `orca590-std-v8.apk` (`113,962,212` bytes, SHA-256 `F3521A5D1F916D201FA724B88AA879935B18AA2C050FD0AECBDBA2250CB20D4B`).
+- **Live Device Verification (`49d8c506`, Xiaomi 12T Pro, Android 15, `com.facebook.orca.x0r`, `applied=101, safeMode=false`, `FATAL_OR_ANR=0`):**
+  - `V8_PID=1723`, `V8_STUCK_SPINNER_COUNT=0 []` (inbox `"Đang tải thêm đoạn chat"` spinner cleanly eliminated).
+  - Gates: `:extensions:messenger:test` **PASS (43 tests)**, `:patches:test --tests '*Messenger*'` **PASS (111-patch contract)**, `:patches:checkAndroidApi` **PASS**, `provenance_attribution_gate.py --strict` **PASS (`sources=1193, modified_by=0, patches=463, errors=0, warnings=0`)**.
+
 ---
 
 ## 5. Provenance, Dependencies & License Inventory

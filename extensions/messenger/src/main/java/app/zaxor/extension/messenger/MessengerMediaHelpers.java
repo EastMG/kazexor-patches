@@ -42,9 +42,17 @@ import java.util.concurrent.Executors;
  */
 @SuppressWarnings("unused")
 public final class MessengerMediaHelpers {
-    private static final long PHOTO_MAX_BYTES = 20_000_000L;
-    private static final long VIDEO_MAX_BYTES = 25_000_000L;
-    private static final double MIN_PHOTO_TARGET = 1024.0;
+    /** Safe ceiling below Meta's 20 MB photo attachment limit (leaves room for E2EE framing). */
+    static final long PHOTO_MAX_BYTES = 19_500_000L;
+    /** Maximum source photo file read before smart anti-drop re-encode (64 MB for 48MP/RAW/PNG). */
+    private static final long PHOTO_SOURCE_READ_CAP_BYTES = 64_000_000L;
+    /** Safe ceiling below Meta's 25 MiB video limit so E2EE encryption overhead never triggers drop. */
+    static final long VIDEO_MAX_BYTES = 24_500_000L;
+    private static final double MIN_PHOTO_TARGET = 512.0;
+    private static final int ULTRA_HD_MIN_RESOLUTION = 4096;
+    private static final int ULTRA_HD_MAX_RESOLUTION = 8192;
+    private static final int ULTRA_HD_JPEG_QUALITY = 98;
+    private static final int[] ANTI_DROP_JPEG_QUALITIES = new int[]{98, 95, 92, 88, 82};
     private static final String NATIVE_UIT_TRANSCODER = "ENABLE_UIT_TRANSCODING";
 
     private static final ExecutorService PHOTO_EXEC = Executors.newSingleThreadExecutor(r -> {
@@ -55,16 +63,63 @@ public final class MessengerMediaHelpers {
 
     private MessengerMediaHelpers() {}
 
-    // ── Original Photo Quality ──────────────────────────────────────────────
+    // ── Original Photo Quality & Ultra-HD Anti-Drop Engine ──────────────────
 
     @SuppressWarnings("unchecked")
     public static void transcodeConfig(Map<?, ?> config) {
         if (config == null) return;
         try {
             if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) return;
-            ((Map<Object, Object>) config).put(NATIVE_UIT_TRANSCODER, Boolean.FALSE);
+            Map<Object, Object> m = (Map<Object, Object>) config;
+            m.put(NATIVE_UIT_TRANSCODER, Boolean.FALSE);
+            m.put("ENABLE_UIT_V2", Boolean.FALSE);
+            m.put("UIT_TRANSCODE_ENABLE_JARVIS", Boolean.FALSE);
+            m.put("ENABLE_RANDOMIZED_COMPRESSION_QUALITY", Boolean.FALSE);
+            m.put("ENABLE_FALLBACK_TO_JAVA_TRANSCODER", Boolean.TRUE);
+            m.put("MAX_COMPRESSION_QUALITY", Integer.valueOf(100));
+            m.put("MAX_HD_COMPRESSION_QUALITY", Integer.valueOf(100));
+            m.put("MIN_COMPRESSION_QUALITY", Integer.valueOf(96));
+            m.put("MAX_HIGH_RES_IMAGE_SIZE", Integer.valueOf(ULTRA_HD_MAX_RESOLUTION));
+            m.put("PASSTHROUGH_THRESHOLD_KB", Integer.valueOf(19_500));
         } catch (Throwable t) {
             MessengerLogger.w("transcodeConfig override skipped: " + t.getMessage());
+        }
+    }
+
+    /** Raises Meta's PhotoQuality resolution floor to at least 4K (4096px) when Ultra-HD is enabled. */
+    public static int photoQualityFloor(int stockResolution) {
+        if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) {
+            return stockResolution;
+        }
+        return Math.max(stockResolution, ULTRA_HD_MIN_RESOLUTION);
+    }
+
+    /** Raises Java transcoder JPEG quality to 98 when Ultra-HD photo upload is enabled. */
+    public static int imageTranscodeQuality(int stockQuality) {
+        if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) {
+            return stockQuality;
+        }
+        return Math.max(stockQuality, ULTRA_HD_JPEG_QUALITY);
+    }
+
+    /**
+     * Lifts Meta's per-image {@code TARGET_IMAGE_SIZE_LIMIT} (which otherwise caps non-HD uploads
+     * at 2048px/2400px -> e.g. 1220x2712 downscaled to 1080x2401) and forces {@code IS_HD = true}
+     * inside {@code DefaultMediaTranscoder}'s image extra-config parser, while keeping small
+     * preview thumbnails untouched.
+     */
+    @SuppressWarnings("unchecked")
+    public static void boostPhotoTranscodeExtras(Map<?, ?> extras) {
+        if (extras == null || !MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) {
+            return;
+        }
+        try {
+            if (Boolean.TRUE.equals(extras.get("IS_PREVIEW"))) return;
+            Map<Object, Object> m = (Map<Object, Object>) extras;
+            m.put("IS_HD", Boolean.TRUE);
+            m.put("TARGET_IMAGE_SIZE_LIMIT", String.valueOf(ULTRA_HD_MAX_RESOLUTION));
+        } catch (Throwable t) {
+            MessengerLogger.w("boostPhotoTranscodeExtras skipped: " + t.getMessage());
         }
     }
 
@@ -104,14 +159,41 @@ public final class MessengerMediaHelpers {
 
     public static byte[] syncPhoto(String url, double maxW, double maxH, String options, Map<?, ?> extras) {
         if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) return null;
+        if (extras != null && Boolean.TRUE.equals(extras.get("IS_PREVIEW"))) return null;
         if (maxW < MIN_PHOTO_TARGET && maxH < MIN_PHOTO_TARGET) return null;
+        boostPhotoTranscodeExtras(extras);
+        File tempContent = null;
         try {
             File src = resolveLocalFile(url);
-            if (src == null || !isPassableJpeg(src)) return null;
-            return MessengerWaveVHelpers.scrubJpegBytesIfEnabled(readBoundedBytes(src, PHOTO_MAX_BYTES));
+            if (src == null && url != null && url.startsWith("content://")) {
+                tempContent = copyContentUriToTempPhoto(url);
+                src = tempContent;
+            }
+            if (src == null) return null;
+            if (isPassableJpeg(src)) {
+                byte[] bytes = MessengerWaveVHelpers.scrubJpegBytesIfEnabled(readBoundedBytes(src, PHOTO_MAX_BYTES));
+                bytes = MessengerWave12Helpers.applyWatermarkBytesIfEnabled(bytes);
+                MessengerLogger.i("UltraHD syncPhoto lossless JPEG bytes=" + (bytes != null ? bytes.length : 0));
+                return bytes;
+            }
+            // Non-JPEG (PNG screenshot, WebP, HEIC/HEIF) or oversized >19.5MB JPEG:
+            // Preserve full resolution (up to 8K) and smart-encode with anti-drop quality ladder.
+            byte[] ultraHd = encodeUltraHdAntiDropJpeg(src);
+            if (ultraHd != null && ultraHd.length > 0) {
+                byte[] out = MessengerWaveVHelpers.scrubJpegBytesIfEnabled(ultraHd);
+                out = MessengerWave12Helpers.applyWatermarkBytesIfEnabled(out);
+                MessengerLogger.i("UltraHD syncPhoto encoded bytes=" + (out != null ? out.length : 0));
+                return out;
+            }
+            return null;
         } catch (Throwable t) {
             MessengerLogger.w("Original photo sync fallback: " + t.getMessage());
             return null;
+        } finally {
+            if (tempContent != null) {
+                //noinspection ResultOfMethodCallIgnored
+                tempContent.delete();
+            }
         }
     }
 
@@ -126,10 +208,17 @@ public final class MessengerMediaHelpers {
         if (callback == null || !MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_PHOTO_QUALITY)) {
             return false;
         }
+        if (extras != null && Boolean.TRUE.equals(extras.get("IS_PREVIEW"))) return false;
         if (maxW < MIN_PHOTO_TARGET && maxH < MIN_PHOTO_TARGET) return false;
+        boostPhotoTranscodeExtras(extras);
+        File tempContent = null;
         try {
             File src = resolveLocalFile(url);
-            if (src == null || !isPassableJpeg(src)) return false;
+            if (src == null && url != null && url.startsWith("content://")) {
+                tempContent = copyContentUriToTempPhoto(url);
+                src = tempContent;
+            }
+            if (src == null) return false;
             int[] dims = probeJpegDimensions(src.getAbsolutePath());
             if (dims == null) return false;
             Method success = findSuccessCallback(callback.getClass());
@@ -141,8 +230,24 @@ public final class MessengerMediaHelpers {
             if (cacheDir == null) return false;
             final File copy = File.createTempFile("zaxor_photo_", ".jpg", cacheDir);
             try {
-                copyBoundedFile(src, copy, PHOTO_MAX_BYTES);
-                MessengerWaveVHelpers.scrubJpegFileIfEnabled(copy);
+                if (isPassableJpeg(src)) {
+                    copyBoundedFile(src, copy, PHOTO_MAX_BYTES);
+                    MessengerWaveVHelpers.scrubJpegFileIfEnabled(copy);
+                    MessengerWave12Helpers.applyWatermarkFileIfEnabled(copy);
+                } else {
+                    byte[] ultraHd = encodeUltraHdAntiDropJpeg(src);
+                    if (ultraHd == null || ultraHd.length == 0) {
+                        //noinspection ResultOfMethodCallIgnored
+                        copy.delete();
+                        return false;
+                    }
+                    ultraHd = MessengerWave12Helpers.applyWatermarkBytesIfEnabled(
+                            MessengerWaveVHelpers.scrubJpegBytesIfEnabled(ultraHd));
+                    try (FileOutputStream fos = new FileOutputStream(copy)) {
+                        fos.write(ultraHd);
+                        fos.flush();
+                    }
+                }
             } catch (Throwable copyErr) {
                 //noinspection ResultOfMethodCallIgnored
                 copy.delete();
@@ -152,6 +257,7 @@ public final class MessengerMediaHelpers {
             final int w = dims[0];
             final int h = dims[1];
             final long len = copy.length();
+            MessengerLogger.i("UltraHD asyncPhoto ready " + w + "x" + h + " bytes=" + len);
             PHOTO_EXEC.execute(() -> {
                 try {
                     invokePhotoSuccess(callback, success, Uri.fromFile(copy).toString(), w, h, len);
@@ -165,6 +271,101 @@ public final class MessengerMediaHelpers {
         } catch (Throwable t) {
             MessengerLogger.w("Original photo async fallback: " + t.getMessage());
             return false;
+        } finally {
+            if (tempContent != null) {
+                //noinspection ResultOfMethodCallIgnored
+                tempContent.delete();
+            }
+        }
+    }
+
+    private static File copyContentUriToTempPhoto(String contentUri) {
+        Context ctx = MessengerSettings.getAppContext();
+        if (ctx == null || contentUri == null) return null;
+        File out = null;
+        try (InputStream is = ctx.getContentResolver().openInputStream(Uri.parse(contentUri))) {
+            if (is == null) return null;
+            out = File.createTempFile("zaxor_src_photo_", ".bin", ctx.getCacheDir());
+            try (FileOutputStream fos = new FileOutputStream(out)) {
+                byte[] buf = new byte[16384];
+                long total = 0L;
+                int n;
+                while ((n = is.read(buf)) != -1) {
+                    total += n;
+                    if (total > PHOTO_SOURCE_READ_CAP_BYTES) {
+                        throw new IOException("Source photo exceeds 64 MB safety cap");
+                    }
+                    fos.write(buf, 0, n);
+                }
+            }
+            return out;
+        } catch (Throwable ignored) {
+            if (out != null) {
+                //noinspection ResultOfMethodCallIgnored
+                out.delete();
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Decodes any supported photo (PNG, WebP, HEIC/HEIF, or oversized JPEG >19.5 MB) at full
+     * native resolution (capped safely at 8K / 128 MB RAM) and encodes to Ultra-HD JPEG using
+     * an anti-drop quality ladder (98 -> 95 -> 92 -> 88 -> 82) so uploads stay crisp AND never
+     * exceed Meta's attachment ceiling.
+     */
+    private static byte[] encodeUltraHdAntiDropJpeg(File src) {
+        if (src == null || !src.isFile() || src.length() < 64L || src.length() > PHOTO_SOURCE_READ_CAP_BYTES) {
+            return null;
+        }
+        Bitmap bmp = null;
+        Bitmap oriented = null;
+        try {
+            bmp = decodeFile(src.getAbsolutePath());
+            if (bmp == null || bmp.getWidth() <= 0 || bmp.getHeight() <= 0) return null;
+            oriented = applyExifOrientationIfNeeded(bmp, src.getAbsolutePath());
+            Bitmap target = oriented != null ? oriented : bmp;
+            for (int q : ANTI_DROP_JPEG_QUALITIES) {
+                ByteArrayOutputStream baos = new ByteArrayOutputStream(Math.min((int) src.length(), 2 * 1024 * 1024));
+                if (target.compress(Bitmap.CompressFormat.JPEG, q, baos)) {
+                    byte[] out = baos.toByteArray();
+                    if (out.length > 0 && out.length <= PHOTO_MAX_BYTES) {
+                        return out;
+                    }
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            MessengerLogger.w("encodeUltraHdAntiDropJpeg fallback: " + t.getMessage());
+            return null;
+        } finally {
+            if (oriented != null && oriented != bmp) {
+                try { oriented.recycle(); } catch (Throwable ignored) {}
+            }
+            if (bmp != null) {
+                try { bmp.recycle(); } catch (Throwable ignored) {}
+            }
+        }
+    }
+
+    private static Bitmap applyExifOrientationIfNeeded(Bitmap bmp, String path) {
+        try {
+            ExifInterface exif = new ExifInterface(path);
+            int orient = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            android.graphics.Matrix m = new android.graphics.Matrix();
+            switch (orient) {
+                case ExifInterface.ORIENTATION_ROTATE_90: m.postRotate(90f); break;
+                case ExifInterface.ORIENTATION_ROTATE_180: m.postRotate(180f); break;
+                case ExifInterface.ORIENTATION_ROTATE_270: m.postRotate(270f); break;
+                case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: m.postScale(-1f, 1f); break;
+                case ExifInterface.ORIENTATION_FLIP_VERTICAL: m.postScale(1f, -1f); break;
+                case ExifInterface.ORIENTATION_TRANSPOSE: m.postRotate(90f); m.postScale(-1f, 1f); break;
+                case ExifInterface.ORIENTATION_TRANSVERSE: m.postRotate(270f); m.postScale(-1f, 1f); break;
+                default: return bmp;
+            }
+            return Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
+        } catch (Throwable ignored) {
+            return bmp;
         }
     }
 
@@ -278,12 +479,41 @@ public final class MessengerMediaHelpers {
         m.invoke(cb, args);
     }
 
-    // ── Original Video Passthrough ──────────────────────────────────────────
+    // ── Original Video Passthrough & Anti-Drop HD Booster ───────────────────
+
+    /**
+     * Enhances {@code DefaultMediaTranscoder}'s video extras map before transcoding begins:
+     * <ol>
+     *   <li>Always forces {@code IS_HD = true} so even oversized videos (&gt;24.5 MB) that must
+     *       be re-encoded to stay under Meta's upload limit use the highest HD profile instead of
+     *       dropping to blurry 480p/720p SD.</li>
+     *   <li>Clears {@code forceTranscode} when no {@code VideoEdits} (trim/overlay) are present
+     *       and the source MP4 is safely within the 24.5 MB zero-reencode passthrough ceiling.</li>
+     * </ol>
+     */
+    @SuppressWarnings("unchecked")
+    public static void boostVideoTranscodeExtras(Map<?, ?> extras, Object videoEdits, String sourceUrl) {
+        if (extras == null || !MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_VIDEO_PASSTHROUGH)) {
+            return;
+        }
+        try {
+            Map<Object, Object> m = (Map<Object, Object>) extras;
+            m.put("IS_HD", Boolean.TRUE);
+            if (videoEdits == null && sourceUrl != null) {
+                File src = resolveLocalFile(sourceUrl);
+                if (src != null && src.length() > 0L && src.length() <= VIDEO_MAX_BYTES) {
+                    m.put("forceTranscode", Boolean.FALSE);
+                }
+            }
+        } catch (Throwable t) {
+            MessengerLogger.w("boostVideoTranscodeExtras skipped: " + t.getMessage());
+        }
+    }
 
     /**
      * Adjusts DefaultMediaTranscoder's video size vs bitrate-limit comparison.
      * Returning -1 tells Messenger to pass through the original video without re-encoding,
-     * strictly honoring Messenger's 25 MB upload limit.
+     * strictly honoring a 24.5 MB anti-drop ceiling (leaving headroom for E2EE framing).
      */
     public static int videoPassthrough(int stockCompareResult, long videoBytes) {
         if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_VIDEO_PASSTHROUGH)) {

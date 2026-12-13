@@ -8,6 +8,8 @@
  */
 package app.zaxor.extension.messenger;
 
+import app.zaxor.aurora.AuroraFlagLabStore;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -80,6 +82,20 @@ public final class MessengerSettings {
     public static final String KEY_RECALLED_MEDIA_ARCHIVE = "msg_recalled_media_archive";
     public static final String KEY_RECALLED_KEEP_OWN = "msg_recalled_keep_own";
     public static final String KEY_RECALLED_INBOX_SNIPPET = "msg_recalled_inbox_snippet";
+    public static final String KEY_RECALLED_EDIT_HISTORY = "msg_recalled_edit_history";
+    public static final String KEY_RECALLED_INSTANT_ALERT = "msg_recalled_instant_alert";
+    public static final String KEY_RECALLED_VAULT_LOCK = "msg_recalled_vault_lock";
+    public static final String KEY_TRANSLATE_TARGET_LANG = "msg_translate_target_lang";
+    public static final String KEY_TRANSLATE_PIN_BADGE = "msg_translate_pin_badge";
+    public static final String KEY_TIMESTAMP_TIMEZONE_ID = "msg_timestamp_timezone_id";
+    public static final String KEY_THREAD_TIMEZONES_JSON = "msg_thread_timezones_json";
+    public static final String KEY_LOCKED_THREADS_JSON = "msg_locked_threads_json";
+    public static final String KEY_SCHEDULED_QUEUE_JSON = "msg_scheduled_queue_json";
+    public static final String KEY_E2EE_PINS_JSON = "msg_e2ee_pins_json";
+    public static final String KEY_KEYWORD_SHIELD_CSV = "msg_keyword_shield_csv";
+    public static final String KEY_VIP_RADAR_JSON = "msg_vip_radar_json";
+    public static final String KEY_CUSTOM_SOUND_URI = "msg_custom_sound_uri";
+    public static final String KEY_HIDDEN_MSG_ACTIONS_CSV = "msg_hidden_msg_actions_csv";
     private static final String KEY_PROFILE_PRE_SNAPSHOT = "msg_profile_pre_snapshot";
 
     private static final Set<String> APPLIED_FEATURES = ConcurrentHashMap.newKeySet();
@@ -97,6 +113,7 @@ public final class MessengerSettings {
         if (context != null) {
             Context app = context.getApplicationContext();
             appContext = app != null ? app : context;
+            AuroraFlagLabStore.registerContext(appContext);
         }
         if (appContext == null) {
             appContext = tryActivityThreadApplication();
@@ -201,7 +218,7 @@ public final class MessengerSettings {
     }
 
     public static boolean isQuickPillEnabled() {
-        return getBooleanRaw(KEY_QUICK_PILL, patchDefaultBoolean(KEY_QUICK_PILL, true));
+        return getBooleanRaw(KEY_QUICK_PILL, patchDefaultBoolean(KEY_QUICK_PILL, false));
     }
 
     public static void setQuickPillEnabled(boolean enabled) {
@@ -763,6 +780,7 @@ public final class MessengerSettings {
                 || KEY_LOCAL_READ_MAP.equals(key)
                 || KEY_LOCAL_READ_HELD.equals(key)
                 || KEY_SPECIAL_CONTACT_IDS.equals(key)
+                || KEY_RECALLED_VAULT_LOCK.equals(key)
                 || MessengerPatchFeature.MESSENGER_APP_LOCK.prefKey.equals(key)) {
             return false;
         }
@@ -788,7 +806,10 @@ public final class MessengerSettings {
                 || KEY_LIQUID_GLASS_DOCK_STRETCH.equals(key)
                 || KEY_RECALLED_BADGE.equals(key) || KEY_RECALLED_VAULT_LOG.equals(key)
                 || KEY_RECALLED_MEDIA_ARCHIVE.equals(key) || KEY_RECALLED_KEEP_OWN.equals(key)
-                || KEY_RECALLED_INBOX_SNIPPET.equals(key)) {
+                || KEY_RECALLED_INBOX_SNIPPET.equals(key)
+                || KEY_RECALLED_EDIT_HISTORY.equals(key) || KEY_RECALLED_INSTANT_ALERT.equals(key)
+                || KEY_TRANSLATE_TARGET_LANG.equals(key) || KEY_TRANSLATE_PIN_BADGE.equals(key)
+                || KEY_TIMESTAMP_TIMEZONE_ID.equals(key)) {
             return true;
         }
         for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
@@ -844,6 +865,11 @@ public final class MessengerSettings {
             settings.put(KEY_RECALLED_MEDIA_ARCHIVE, isRecalledMediaArchiveEnabled());
             settings.put(KEY_RECALLED_KEEP_OWN, isRecalledKeepOwnEnabled());
             settings.put(KEY_RECALLED_INBOX_SNIPPET, isRecalledInboxSnippetEnabled());
+            settings.put(KEY_RECALLED_EDIT_HISTORY, isRecalledEditHistoryEnabled());
+            settings.put(KEY_RECALLED_INSTANT_ALERT, isRecalledInstantAlertEnabled());
+            settings.put(KEY_TRANSLATE_TARGET_LANG, getTranslateTargetLang());
+            settings.put(KEY_TRANSLATE_PIN_BADGE, isTranslatePinBadgeEnabled());
+            settings.put(KEY_TIMESTAMP_TIMEZONE_ID, getTimestampDefaultTimezone());
             for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
                 if (f.isToggleable() && f != MessengerPatchFeature.MESSENGER_APP_LOCK) {
                     settings.put(f.prefKey, getFeatureEnabled(f));
@@ -889,7 +915,8 @@ public final class MessengerSettings {
                         || KEY_MATERIAL_YOU_STYLE.equals(k)
                         || KEY_LIQUID_GLASS_STYLE.equals(k)
                         || KEY_CHAT_MENU_HIDDEN.equals(k) || KEY_PROFILE_MENU_HIDDEN.equals(k)
-                        || KEY_MSG_ACTIONS_HIDDEN.equals(k)) {
+                        || KEY_MSG_ACTIONS_HIDDEN.equals(k) || KEY_TRANSLATE_TARGET_LANG.equals(k)
+                        || KEY_TIMESTAMP_TIMEZONE_ID.equals(k)) {
                     if (v instanceof String && ((String) v).length() <= 16_384) {
                         staged.put(k, v);
                         applied++;
@@ -951,6 +978,10 @@ public final class MessengerSettings {
                     setFocusLimitMin((Integer) v);
                 } else if (KEY_VOICE_SPEED_X100.equals(k)) {
                     setVoiceSpeedX100((Integer) v);
+                } else if (KEY_TRANSLATE_TARGET_LANG.equals(k)) {
+                    setTranslateTargetLang((String) v);
+                } else if (KEY_TIMESTAMP_TIMEZONE_ID.equals(k)) {
+                    setTimestampDefaultTimezone((String) v);
                 } else if (KEY_CHAT_MENU_HIDDEN.equals(k) || KEY_PROFILE_MENU_HIDDEN.equals(k)
                         || KEY_MSG_ACTIONS_HIDDEN.equals(k)) {
                     putString(k, (String) v);
@@ -972,9 +1003,15 @@ public final class MessengerSettings {
         String lockKey = MessengerPatchFeature.MESSENGER_APP_LOCK.prefKey;
         boolean hadLock = CACHE.containsKey(lockKey) || (sp != null && sp.contains(lockKey));
         boolean keepLock = getFeatureEnabled(MessengerPatchFeature.MESSENGER_APP_LOCK);
+        boolean hadVaultLock = CACHE.containsKey(KEY_RECALLED_VAULT_LOCK)
+                || (sp != null && sp.contains(KEY_RECALLED_VAULT_LOCK));
+        boolean keepVaultLock = isRecalledVaultLockEnabled();
         CACHE.clear();
         if (hadLock) {
             CACHE.put(lockKey, keepLock);
+        }
+        if (hadVaultLock) {
+            CACHE.put(KEY_RECALLED_VAULT_LOCK, keepVaultLock);
         }
         cachedPaused = false;
         if (sp != null) {
@@ -982,10 +1019,13 @@ public final class MessengerSettings {
             if (hadLock) {
                 ed.putBoolean(lockKey, keepLock);
             }
+            if (hadVaultLock) {
+                ed.putBoolean(KEY_RECALLED_VAULT_LOCK, keepVaultLock);
+            }
             ed.commit();
         }
         resetHelperCaches();
-        MessengerLogger.i("Reset all Messenger X0R settings to defaults (App Lock preserved).");
+        MessengerLogger.i("Reset all Messenger X0R settings to defaults (App Lock & Vault Lock preserved).");
     }
 
     private static void resetHelperCaches() {
@@ -995,6 +1035,10 @@ public final class MessengerSettings {
         try { MessengerMediaAndMenusHelpers.resetCaches(); } catch (Throwable ignored) {}
         try { MessengerAppearanceWave3Helpers.resetCaches(); } catch (Throwable ignored) {}
         try { MessengerWaveVHelpers.resetCaches(); } catch (Throwable ignored) {}
+        try { MessengerTimestampHelper.resetCaches(); } catch (Throwable ignored) {}
+        try { MessengerWave7Helpers.resetCaches(); } catch (Throwable ignored) {}
+        try { MessengerWave8Helpers.resetCaches(); } catch (Throwable ignored) {}
+        try { MessengerWave9Helpers.resetCaches(); } catch (Throwable ignored) {}
     }
 
     public static int getVoiceSpeedX100() {
@@ -1044,6 +1088,209 @@ public final class MessengerSettings {
 
     public static void setRecalledInboxSnippetEnabled(boolean enabled) {
         putBoolean(KEY_RECALLED_INBOX_SNIPPET, enabled);
+    }
+
+    public static boolean isRecalledEditHistoryEnabled() {
+        return getBooleanRaw(KEY_RECALLED_EDIT_HISTORY, true);
+    }
+
+    public static void setRecalledEditHistoryEnabled(boolean enabled) {
+        putBoolean(KEY_RECALLED_EDIT_HISTORY, enabled);
+    }
+
+    public static boolean isRecalledInstantAlertEnabled() {
+        return getBooleanRaw(KEY_RECALLED_INSTANT_ALERT, true);
+    }
+
+    public static void setRecalledInstantAlertEnabled(boolean enabled) {
+        putBoolean(KEY_RECALLED_INSTANT_ALERT, enabled);
+    }
+
+    public static boolean isRecalledVaultLockEnabled() {
+        return getBooleanRaw(KEY_RECALLED_VAULT_LOCK, false);
+    }
+
+    public static void setRecalledVaultLockEnabled(boolean enabled) {
+        putBoolean(KEY_RECALLED_VAULT_LOCK, enabled);
+    }
+
+    public static String getTranslateTargetLang() {
+        String raw = getString(KEY_TRANSLATE_TARGET_LANG, "vi");
+        return normalizeTranslateLang(raw);
+    }
+
+    public static void setTranslateTargetLang(String lang) {
+        putString(KEY_TRANSLATE_TARGET_LANG, normalizeTranslateLang(lang));
+    }
+
+    public static String normalizeTranslateLang(String raw) {
+        if (raw == null) return "vi";
+        String s = raw.trim();
+        if ("en".equalsIgnoreCase(s)) return "en";
+        if ("ja".equalsIgnoreCase(s)) return "ja";
+        if ("ko".equalsIgnoreCase(s)) return "ko";
+        if ("zh".equalsIgnoreCase(s) || "zh-cn".equalsIgnoreCase(s)) return "zh-CN";
+        if ("fr".equalsIgnoreCase(s)) return "fr";
+        if ("es".equalsIgnoreCase(s)) return "es";
+        if ("de".equalsIgnoreCase(s)) return "de";
+        if ("th".equalsIgnoreCase(s)) return "th";
+        if ("id".equalsIgnoreCase(s)) return "id";
+        return "vi";
+    }
+
+    public static boolean isTranslatePinBadgeEnabled() {
+        return getBooleanRaw(KEY_TRANSLATE_PIN_BADGE, true);
+    }
+
+    public static void setTranslatePinBadgeEnabled(boolean enabled) {
+        putBoolean(KEY_TRANSLATE_PIN_BADGE, enabled);
+    }
+
+    public static String getTimestampDefaultTimezone() {
+        return getString(KEY_TIMESTAMP_TIMEZONE_ID, MessengerTimestampHelper.TZ_DEVICE);
+    }
+
+    public static void setTimestampDefaultTimezone(String tzId) {
+        String clean = (tzId == null || tzId.trim().isEmpty()) ? MessengerTimestampHelper.TZ_DEVICE : tzId.trim();
+        putString(KEY_TIMESTAMP_TIMEZONE_ID, clean);
+    }
+
+    public static String getThreadTimezonesJson() {
+        return getString(KEY_THREAD_TIMEZONES_JSON, "");
+    }
+
+    public static void setThreadTimezonesJson(String json) {
+        putString(KEY_THREAD_TIMEZONES_JSON, json != null ? json : "");
+    }
+
+    public static String getLockedThreadsJson() {
+        return getString(KEY_LOCKED_THREADS_JSON, "");
+    }
+
+    public static void setLockedThreadsJson(String json) {
+        putString(KEY_LOCKED_THREADS_JSON, json != null ? json : "");
+        MessengerWave7Helpers.resetCaches();
+    }
+
+    public static String getScheduledQueueJson() {
+        return getString(KEY_SCHEDULED_QUEUE_JSON, "");
+    }
+
+    public static void setScheduledQueueJson(String json) {
+        putString(KEY_SCHEDULED_QUEUE_JSON, json != null ? json : "");
+    }
+
+    public static String getE2eePinsJson() {
+        return getString(KEY_E2EE_PINS_JSON, "");
+    }
+
+    public static void setE2eePinsJson(String json) {
+        putString(KEY_E2EE_PINS_JSON, json != null ? json : "");
+        MessengerWave8Helpers.resetCaches();
+    }
+
+    public static String getKeywordShieldCsv() {
+        return getString(KEY_KEYWORD_SHIELD_CSV, "");
+    }
+
+    public static void setKeywordShieldCsv(String csv) {
+        putString(KEY_KEYWORD_SHIELD_CSV, csv != null ? csv.trim() : "");
+    }
+
+    public static String getVipRadarJson() {
+        return getString(KEY_VIP_RADAR_JSON, "");
+    }
+
+    public static void setVipRadarJson(String json) {
+        putString(KEY_VIP_RADAR_JSON, json != null ? json : "");
+        MessengerWave9Helpers.resetCaches();
+    }
+
+    public static String getCustomSoundUri() {
+        return getString(KEY_CUSTOM_SOUND_URI, "");
+    }
+
+    public static void setCustomSoundUri(String uri) {
+        putString(KEY_CUSTOM_SOUND_URI, uri != null ? uri.trim() : "");
+    }
+
+    public static String getHiddenMsgActionsCsv() {
+        return getString(KEY_HIDDEN_MSG_ACTIONS_CSV, "");
+    }
+
+    public static void setHiddenMsgActionsCsv(String csv) {
+        putString(KEY_HIDDEN_MSG_ACTIONS_CSV, csv != null ? csv.trim() : "");
+    }
+
+    // ── Wave D (Wave 10) Settings ───────────────────────────────────────────
+
+    public static String getWave10MacrosJson() {
+        return getString("msg_x0r_macros_json", "");
+    }
+
+    public static void setWave10MacrosJson(String json) {
+        putString("msg_x0r_macros_json", json != null ? json : "");
+    }
+
+    public static String getWave10WallpapersJson() {
+        return getString("msg_x0r_wallpapers_json", "");
+    }
+
+    public static void setWave10WallpapersJson(String json) {
+        putString("msg_x0r_wallpapers_json", json != null ? json : "");
+    }
+
+    public static float getWave10VoiceSpeed() {
+        int x100 = getInt("msg_x0r_voice_speed_x100", 100);
+        return x100 / 100f;
+    }
+
+    public static void setWave10VoiceSpeed(float speed) {
+        putInt("msg_x0r_voice_speed_x100", Math.round(speed * 100f));
+    }
+
+    public static String getWave10DoubleTapMode() {
+        return getString("msg_x0r_double_tap_mode", "stock");
+    }
+
+    public static void setWave10DoubleTapMode(String mode) {
+        putString("msg_x0r_double_tap_mode", mode != null ? mode : "stock");
+    }
+
+    // ── Wave E (Wave 11) Settings ───────────────────────────────────────────
+
+    public static String getWave11ContactNotesJson() {
+        return getString("msg_x0r_contact_notes_json", "");
+    }
+
+    public static void setWave11ContactNotesJson(String json) {
+        putString("msg_x0r_contact_notes_json", json != null ? json : "");
+    }
+
+    public static int getWave11FontScalePct() {
+        return getInt("msg_x0r_font_scale_pct", 100);
+    }
+
+    public static void setWave11FontScalePct(int pct) {
+        putInt("msg_x0r_font_scale_pct", pct);
+    }
+
+    // ── Wave F (Wave 12) Settings ───────────────────────────────────────────
+
+    public static String getWave12WatermarkText() {
+        return getString("msg_x0r_watermark_text", MessengerWave12Helpers.DEFAULT_WATERMARK_TEXT);
+    }
+
+    public static void setWave12WatermarkText(String text) {
+        putString("msg_x0r_watermark_text", text != null ? text : MessengerWave12Helpers.DEFAULT_WATERMARK_TEXT);
+    }
+
+    public static boolean isWave12WatermarkTimestamp() {
+        return getInt("msg_x0r_watermark_ts", 1) != 0;
+    }
+
+    public static void setWave12WatermarkTimestamp(boolean enabled) {
+        putInt("msg_x0r_watermark_ts", enabled ? 1 : 0);
     }
 
     private static void notifyLocalReadSettingsChanged() {

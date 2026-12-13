@@ -648,7 +648,7 @@ public final class ZaxorPrefs {
 
     public static void setMasterPaused(Context context, boolean paused) {
         if (context == null) return;
-        of(context).edit().putBoolean(MASTER_PAUSE, paused).commit();
+        of(context).edit().putBoolean(MASTER_PAUSE, paused).apply();
         try {
             app.zaxor.extension.zalo.messages.FastNotifications.invalidateCache();
         } catch (Throwable ignored) { }

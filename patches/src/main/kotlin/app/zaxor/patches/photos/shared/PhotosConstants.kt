@@ -135,4 +135,5 @@ internal object PhotosFeatureId {
     const val CHANGE_PACKAGE_NAME = "change_package_name"
     const val CUSTOM_APP_NAME = "custom_app_name"
     const val DISABLE_PLAY_AUTO_UPDATES = "disable_play_auto_updates"
+    const val PHENOTYPE_FLAG_LAB = "phenotype_flag_lab"
 }

@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_MEDIA
@@ -42,7 +43,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 @Suppress("unused")
 val saveAnyStoryPatch = bytecodePatch(
     name = "Direct Story media saver",
-    description = "Adds Messenger's native Save option to the More options menu on other people's photo and video stories (589 Redex-merged click dispatcher aware). [Toggle in Settings: Live]",
+    description = "Adds Messenger's native Save option to the More options menu AND a floating ↓ HD multi-quality Story downloader with live file-size estimation (Original / High / Compact SD / Cover) on photo and video stories. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -233,6 +234,15 @@ val saveAnyStoryPatch = bytecodePatch(
                     othersIdx,
                     "invoke-static {v$fragReg, v$menuReg}, $clsType->$helperName($fragType$menuType)V",
                 )
+                // Also attach the floating "↓ HD" multi-quality Story downloader with live file-size picker
+                // onto the dynamically discovered Story viewer fragment's onResume() (zero hardcoded LX/*!).
+                val storyDlClass = "${EXTENSION_PREFIX}MessengerStoryQualityDownloader;"
+                mutableClassDefByOrNull(fragType)?.methods
+                    ?.firstOrNull { it.name == "onResume" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null }
+                    ?.addInstructions(
+                        0,
+                        "invoke-static {p0}, $storyDlClass->onStoryFragmentActive(Ljava/lang/Object;)V",
+                    )
                 hooked = true
                 break
             }

@@ -23,7 +23,7 @@ import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 val secureChatPatch = bytecodePatch(
     name = "Secure chat & hide in Recents",
     description = "Applies FLAG_SECURE to Messenger activities to blank chat previews in Android Recents and block unauthorized screen capture. Conflict-aware with Allow screenshots. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_PRIVACY)

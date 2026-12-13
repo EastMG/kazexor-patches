@@ -40,8 +40,6 @@ public final class MarkAsRead {
     private static final String TAG = "MarkAsRead";
     private static final String VIEW_TAG = "zaxor_mark_as_read";
     private static final String QUICK_SEEN_TAG = "zaxor_quick_seen_toggle";
-    private static final int ICON_FALLBACK = 0x7f081632;
-    private static final int TITLE_FALLBACK = 0x7f1018eb;
     private static final int MAX_PENDING_ATTACH_DEPTH = 8;
     private static final ThreadLocal<Boolean> SEEN_BYPASS = new ThreadLocal<>();
     private static final ThreadLocal<Deque<WeakReference<Object>>> PENDING_CHAT_VIEW = new ThreadLocal<>();
@@ -222,7 +220,8 @@ public final class MarkAsRead {
             String iconName = hiding ? "zds_ic_hide_line_24" : "zds_ic_unhide_line_24";
             int icon = resources.getIdentifier(iconName, "drawable", pkg);
             if (icon == 0) icon = resources.getIdentifier(iconName, "drawable", "com.zing.zalo");
-            if (icon == 0) icon = ICON_FALLBACK;
+            if (icon == 0) icon = resources.getIdentifier("zds_ic_read_message_line_24", "drawable", pkg);
+            if (icon == 0) icon = android.R.drawable.ic_menu_view;
             Drawable drawable = context.getDrawable(icon);
             if (drawable != null) {
                 Drawable mutated = drawable.mutate();
@@ -274,15 +273,18 @@ public final class MarkAsRead {
             Resources resources = context.getResources();
             String pkg = context.getPackageName();
             int icon = resources.getIdentifier("zds_ic_read_message_line_24", "drawable", pkg);
-            if (icon == 0) icon = ICON_FALLBACK;
+            if (icon == 0) icon = resources.getIdentifier("zds_ic_read_message_line_24", "drawable", "com.zing.zalo");
+            if (icon == 0) icon = android.R.drawable.ic_menu_view;
             int title = resources.getIdentifier("str_mark_as_read_title", "string", pkg);
-            if (title == 0) title = TITLE_FALLBACK;
+            if (title == 0) title = resources.getIdentifier("str_mark_as_read_title", "string", "com.zing.zalo");
             Drawable drawable = context.getDrawable(icon);
             if (drawable != null) {
                 Method setIcon = ZaloReflectCache.findPublicMethod(button.getClass(), "setIconDrawable", Drawable.class);
                 if (setIcon != null) setIcon.invoke(button, drawable.mutate());
             }
-            CharSequence label = context.getText(title);
+            CharSequence label = title != 0
+                ? context.getText(title)
+                : (ZaloEnv.isVietnamese(Patch.HIDE_READ_RECEIPTS, context) ? "Đánh dấu đã xem" : "Mark as read");
             button.setContentDescription(label);
             button.setTooltipText(label);
             button.setTag(VIEW_TAG);

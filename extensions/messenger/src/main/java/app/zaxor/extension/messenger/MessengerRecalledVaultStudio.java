@@ -8,19 +8,27 @@
  */
 package app.zaxor.extension.messenger;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.app.KeyguardManager;
 import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.ColorDrawable;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
 import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Build;
+import android.os.CancellationSignal;
 import android.os.PersistableBundle;
+import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.TypedValue;
@@ -32,6 +40,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.MediaController;
@@ -47,16 +56,116 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Native Aurora X0R fullscreen Studio dialog for browsing, searching, previewing, playing,
- * saving, and exporting recalled Messenger messages (text, photos, videos, voice notes, stickers,
- * files, and links). 100% Non-Root, Android API 26 compile-clean.
+ * Native Aurora X0R fullscreen Studio dialog for browsing, searching, filtering per-thread,
+ * previewing, playing, saving, and exporting recalled and edited Messenger messages (text, edit
+ * history chains, photos, videos, voice notes, stickers, files, and links) with optional dedicated
+ * Biometric/PIN vault lock. 100% Non-Root, Android API 26 compile-clean.
  */
 final class MessengerRecalledVaultStudio {
     private static final int CRIMSON_BADGE = 0xFFE11D48;
+    private static final int AMBER_BADGE = 0xFFD97706;
+    private static final long VAULT_UNLOCK_GRACE_MS = 30_000L;
+    private static volatile long lastVaultUnlockElapsedMs = 0L;
 
     private MessengerRecalledVaultStudio() {}
 
     static void show(final Activity activity, final MessengerSettingsUi ui, final Runnable onFeatureToggled) {
+        show(activity, ui, onFeatureToggled, "");
+    }
+
+    static void show(
+            final Activity activity,
+            final MessengerSettingsUi ui,
+            final Runnable onFeatureToggled,
+            final String initialThreadFilter) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (MessengerSettings.isRecalledVaultLockEnabled() && !isVaultRecentlyUnlocked()) {
+            authenticateVaultAccess(activity, () -> {
+                lastVaultUnlockElapsedMs = SystemClock.elapsedRealtime();
+                showUnlocked(activity, ui, onFeatureToggled, initialThreadFilter);
+            });
+            return;
+        }
+        showUnlocked(activity, ui, onFeatureToggled, initialThreadFilter);
+    }
+
+    private static boolean isVaultRecentlyUnlocked() {
+        long ts = lastVaultUnlockElapsedMs;
+        return ts > 0L && (SystemClock.elapsedRealtime() - ts) < VAULT_UNLOCK_GRACE_MS;
+    }
+
+    private static void authenticateVaultAccess(final Activity activity, final Runnable onUnlocked) {
+        try {
+            KeyguardManager km = (KeyguardManager) activity.getSystemService(Context.KEYGUARD_SERVICE);
+            if (km != null && !km.isDeviceSecure()) {
+                Toast.makeText(activity, MessengerI18n.t(
+                        "Thiết bị chưa cài mã PIN/vân tay nên Kho sẽ mở trực tiếp.",
+                        "No screen lock configured on device; opening Vault directly."), Toast.LENGTH_SHORT).show();
+                onUnlocked.run();
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                Api29VaultAuth.prompt(activity, onUnlocked);
+                return;
+            }
+            if (activity instanceof MessengerSettingsActivity) {
+                ((MessengerSettingsActivity) activity).requestLegacyVaultKeyguard(onUnlocked);
+                return;
+            }
+            Toast.makeText(activity, MessengerI18n.t(
+                    "Vui lòng mở Kho từ Cài đặt Messenger X0R để xác thực PIN.",
+                    "Please open Vault from Messenger X0R Settings for PIN verification."), Toast.LENGTH_SHORT).show();
+        } catch (Throwable t) {
+            MessengerLogger.w("Vault lock auth fallback failed: " + t.getMessage());
+            Toast.makeText(activity, MessengerI18n.t(
+                    "Không thể xác thực sinh trắc học/PIN để mở Kho.",
+                    "Biometric/PIN verification failed to unlock Vault."), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @TargetApi(29)
+    private static final class Api29VaultAuth {
+        @SuppressWarnings("deprecation")
+        static void prompt(final Activity activity, final Runnable onUnlocked) {
+            BiometricPrompt.Builder b = new BiometricPrompt.Builder(activity)
+                    .setTitle(MessengerI18n.t("Mở khóa Kho tin nhắn thu hồi", "Unlock Recalled Message Vault"))
+                    .setSubtitle(MessengerI18n.t(
+                            "Xác thực vân tay, khuôn mặt hoặc mã PIN thiết bị",
+                            "Verify with biometrics or device PIN"));
+            if (Build.VERSION.SDK_INT >= 30) {
+                b.setAllowedAuthenticators(
+                        BiometricManager.Authenticators.BIOMETRIC_STRONG
+                                | BiometricManager.Authenticators.BIOMETRIC_WEAK
+                                | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+            } else {
+                b.setDeviceCredentialAllowed(true);
+            }
+            b.build().authenticate(
+                    new CancellationSignal(),
+                    activity.getMainExecutor(),
+                    new BiometricPrompt.AuthenticationCallback() {
+                        @Override
+                        public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                            if (!activity.isFinishing() && !activity.isDestroyed()) {
+                                onUnlocked.run();
+                            }
+                        }
+
+                        @Override
+                        public void onAuthenticationError(int errorCode, CharSequence errString) {
+                            if (errString != null && errString.length() > 0 && !activity.isFinishing()) {
+                                Toast.makeText(activity, errString, Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+        }
+    }
+
+    private static void showUnlocked(
+            final Activity activity,
+            final MessengerSettingsUi ui,
+            final Runnable onFeatureToggled,
+            final String initialThreadFilter) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
         final Dialog dialog = new Dialog(
@@ -68,6 +177,7 @@ final class MessengerRecalledVaultStudio {
         final String[] playingKey = new String[]{""};
         final String[] queryHolder = new String[]{""};
         final String[] categoryHolder = new String[]{MessengerRecalledVaultStore.CAT_ALL};
+        final String[] threadFilterHolder = new String[]{initialThreadFilter != null ? initialThreadFilter.trim() : ""};
 
         final Runnable stopPlayer = () -> {
             if (activePlayer[0] != null) {
@@ -126,6 +236,14 @@ final class MessengerRecalledVaultStudio {
                 new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
         ui.add(root, chipFlow, 10);
 
+        // 4b. Per-Thread / Per-Sender horizontal filter chips
+        HorizontalScrollView threadScroll = new HorizontalScrollView(activity);
+        threadScroll.setHorizontalScrollBarEnabled(false);
+        final LinearLayout threadChipRow = ui.row();
+        threadScroll.addView(threadChipRow, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ui.add(root, threadScroll, 8);
+
         // 5. Action toolbar (Export TXT / Export JSON / Clear all)
         MessengerSettingsUi.WrapFlowLayout toolFlow =
                 new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
@@ -183,6 +301,7 @@ final class MessengerRecalledVaultStudio {
             String[][] cats = {
                     {MessengerRecalledVaultStore.CAT_ALL, MessengerI18n.t("Tất cả", "All")},
                     {MessengerRecalledVaultStore.CAT_TEXT, MessengerI18n.t("Văn bản", "Text")},
+                    {MessengerRecalledVaultStore.CAT_EDITED, MessengerI18n.t("Đã sửa", "Edited")},
                     {MessengerRecalledVaultStore.CAT_PHOTO_VIDEO, MessengerI18n.t("Ảnh & Video", "Photo & Video")},
                     {MessengerRecalledVaultStore.CAT_VOICE, MessengerI18n.t("Ghi âm", "Voice")},
                     {MessengerRecalledVaultStore.CAT_STICKER_FILE, MessengerI18n.t("Sticker & Tệp", "Sticker & File")}
@@ -196,10 +315,42 @@ final class MessengerRecalledVaultStudio {
                 chipFlow.addView(chip);
             }
 
+            // Per-thread / sender filter chips
+            threadChipRow.removeAllViews();
+            List<MessengerRecalledVaultStore.ThreadFilterItem> threads = MessengerRecalledVaultStore.listThreadFilters();
+            if (threads.size() > 1 || !threadFilterHolder[0].isEmpty()) {
+                threadScroll.setVisibility(View.VISIBLE);
+                Button allThreadsChip = ui.pillChip(
+                        MessengerI18n.t("Mọi đoạn chat", "All threads"),
+                        threadFilterHolder[0].isEmpty());
+                allThreadsChip.setOnClickListener(v -> {
+                    threadFilterHolder[0] = "";
+                    renderRef[0].run();
+                });
+                LinearLayout.LayoutParams firstLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                firstLp.rightMargin = ui.dp(6);
+                threadChipRow.addView(allThreadsChip, firstLp);
+                for (final MessengerRecalledVaultStore.ThreadFilterItem tf : threads) {
+                    boolean active = tf.key.equals(threadFilterHolder[0]);
+                    Button tChip = ui.pillChip(tf.label + " (" + tf.count + ")", active);
+                    tChip.setOnClickListener(v -> {
+                        threadFilterHolder[0] = active ? "" : tf.key;
+                        renderRef[0].run();
+                    });
+                    LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    tLp.rightMargin = ui.dp(6);
+                    threadChipRow.addView(tChip, tLp);
+                }
+            } else {
+                threadScroll.setVisibility(View.GONE);
+            }
+
             // Entries
             listContainer.removeAllViews();
             List<MessengerRecalledVaultStore.VaultEntry> entries =
-                    MessengerRecalledVaultStore.listEntries(queryHolder[0], categoryHolder[0]);
+                    MessengerRecalledVaultStore.listEntries(queryHolder[0], categoryHolder[0], threadFilterHolder[0]);
             if (entries.isEmpty()) {
                 LinearLayout emptyCard = ui.card();
                 emptyCard.setPadding(ui.dp(18), ui.dp(24), ui.dp(18), ui.dp(24));
@@ -222,7 +373,7 @@ final class MessengerRecalledVaultStudio {
                 return;
             }
 
-            SimpleDateFormat fmt = new SimpleDateFormat("HH:mm · dd/MM/yyyy", Locale.getDefault());
+            SimpleDateFormat fmt = new SimpleDateFormat("HH:mm:ss · dd/MM/yyyy", Locale.getDefault());
             for (final MessengerRecalledVaultStore.VaultEntry entry : entries) {
                 LinearLayout card = buildEntryCard(activity, ui, entry, fmt, activePlayer, playingKey, stopPlayer, renderRef[0]);
                 ui.add(listContainer, card, 10);
@@ -309,24 +460,56 @@ final class MessengerRecalledVaultStudio {
         TextView whoTv = ui.text(who, 14.5f, ui.text, true);
         metaRow.addView(whoTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView typePill = ui.text(localizedTypeLabel(entry.contentType), 11f, CRIMSON_BADGE, true);
+        boolean isEditedOnly = MessengerRecalledVaultStore.TYPE_EDITED.equals(entry.contentType);
+        int pillColor = isEditedOnly ? AMBER_BADGE : CRIMSON_BADGE;
+        TextView typePill = ui.text(localizedTypeLabel(entry.contentType), 11f, pillColor, true);
         typePill.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
-        typePill.setBackground(ui.shape(MessengerSettingsUi.withAlpha(CRIMSON_BADGE, ui.light ? 0x18 : 0x28), 0, 10));
+        typePill.setBackground(ui.shape(MessengerSettingsUi.withAlpha(pillColor, ui.light ? 0x18 : 0x28), 0, 10));
         metaRow.addView(typePill);
         ui.add(card, metaRow, 0);
 
-        long ts = entry.recalledTimestampMs > 0L ? entry.recalledTimestampMs : entry.sentTimestampMs;
-        if (ts > 0L) {
+        if (entry.sentTimestampMs > 0L) {
+            String sentFormatted = MessengerTimestampHelper.formatVaultFullDateTime(
+                    entry.sentTimestampMs, entry.threadId);
             ui.add(card, ui.text(
-                    MessengerI18n.t("Đã thu hồi lúc ", "Recalled at ") + fmt.format(new Date(ts)),
+                    MessengerI18n.t("Gửi lúc ", "Sent at ")
+                            + (sentFormatted.isEmpty() ? fmt.format(new Date(entry.sentTimestampMs)) : sentFormatted),
                     11.5f, ui.muted, false), 3);
         }
+        if (entry.recalledTimestampMs > 0L) {
+            String recFormatted = MessengerTimestampHelper.formatVaultFullDateTime(
+                    entry.recalledTimestampMs, entry.threadId);
+            ui.add(card, ui.text(
+                    (isEditedOnly
+                            ? MessengerI18n.t("Đã sửa lúc ", "Edited at ")
+                            : MessengerI18n.t("Đã thu hồi lúc ", "Recalled at "))
+                            + (recFormatted.isEmpty() ? fmt.format(new Date(entry.recalledTimestampMs)) : recFormatted),
+                    11.5f, isEditedOnly ? AMBER_BADGE : CRIMSON_BADGE, false), 2);
+        }
 
-        // Body text / caption
+        // Body text / caption (plus full chronological edit history if present)
         String bodyText = entry.displayPreview();
-        TextView bodyTv = ui.text(bodyText, 14f, ui.text, false);
-        bodyTv.setPadding(0, ui.dp(6), 0, ui.dp(4));
-        ui.add(card, bodyTv, 2);
+        if (entry.editHistory.size() >= 2) {
+            LinearLayout histBox = ui.column();
+            histBox.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(8));
+            histBox.setBackground(ui.shape(MessengerSettingsUi.withAlpha(AMBER_BADGE, ui.light ? 0x10 : 0x1A),
+                    MessengerSettingsUi.withAlpha(AMBER_BADGE, 0x44), 10));
+            for (int i = 0; i < entry.editHistory.size(); i++) {
+                String tag = i == 0
+                        ? MessengerI18n.t("Gốc: ", "Original: ")
+                        : (i == entry.editHistory.size() - 1
+                        ? MessengerI18n.t("Hiện tại: ", "Latest: ")
+                        : MessengerI18n.t("Sửa #" + i + ": ", "Edit #" + i + ": "));
+                TextView rowTv = ui.text(tag + entry.editHistory.get(i), 13f,
+                        i == 0 ? AMBER_BADGE : ui.text, i == 0);
+                ui.add(histBox, rowTv, i == 0 ? 0 : 4);
+            }
+            ui.add(card, histBox, 6);
+        } else {
+            TextView bodyTv = ui.text(bodyText, 14f, ui.text, false);
+            bodyTv.setPadding(0, ui.dp(6), 0, ui.dp(4));
+            ui.add(card, bodyTv, 2);
+        }
 
         // Archived media preview or audio playback
         final File archivedFile = !entry.archivedPath.isEmpty() ? new File(entry.archivedPath) : null;
@@ -448,6 +631,17 @@ final class MessengerRecalledVaultStudio {
             actions.addView(saveBtn);
         }
 
+        if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType) && hasFile) {
+            Button openFileBtn = ui.pillChip(MessengerI18n.t("Mở tệp", "Open file"), false);
+            openFileBtn.setOnClickListener(v -> {
+                String saved = MessengerRecalledVaultStore.saveArchivedMediaToDownloads(activity, entry);
+                Toast.makeText(activity, saved != null
+                        ? MessengerI18n.t("Đã lưu tệp ra " + saved, "Saved attachment to " + saved)
+                        : MessengerI18n.t("Không thể xuất tệp đính kèm.", "Failed to export attachment."), Toast.LENGTH_LONG).show();
+            });
+            actions.addView(openFileBtn);
+        }
+
         Button delBtn = ui.pillChip(MessengerI18n.t("Xóa", "Delete"), false);
         delBtn.setOnClickListener(v -> {
             if (entry.primaryKey().equals(playingKey[0])) stopPlayer.run();
@@ -564,6 +758,7 @@ final class MessengerRecalledVaultStudio {
     }
 
     private static String localizedTypeLabel(String type) {
+        if (MessengerRecalledVaultStore.TYPE_EDITED.equals(type)) return MessengerI18n.t("Đã sửa", "Edited");
         if (MessengerRecalledVaultStore.TYPE_TEXT.equals(type)) return MessengerI18n.t("Văn bản", "Text");
         if (MessengerRecalledVaultStore.TYPE_PHOTO.equals(type)) return MessengerI18n.t("Hình ảnh", "Photo");
         if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(type)) return MessengerI18n.t("Video", "Video");
