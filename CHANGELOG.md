@@ -1,3 +1,9 @@
+## [1.137.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.14...v1.137.0-dev.15) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **instagram:** declare minSdk = 28 on 458.0.0.58.163 AppTarget ([0ea2425](https://github.com/k4z3x0r/kazexor-patches/commit/0ea2425151ad0b41ad56ff628fb89eceac5ed288))
+
 ## [1.137.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.13...v1.137.0-dev.14) (2026-12-13)
 
 ### 🐛 Bug Fixes

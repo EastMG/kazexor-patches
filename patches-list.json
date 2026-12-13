@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.137.0-dev.14",
+  "version": "1.137.0-dev.15",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -7888,7 +7888,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -7915,7 +7915,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -7942,7 +7942,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -7969,7 +7969,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -7996,7 +7996,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8023,7 +8023,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8050,7 +8050,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8077,7 +8077,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8104,7 +8104,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8131,7 +8131,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8158,7 +8158,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8185,7 +8185,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8212,7 +8212,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8239,7 +8239,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8266,7 +8266,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8293,7 +8293,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8320,7 +8320,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8347,7 +8347,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8374,7 +8374,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8401,7 +8401,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8428,7 +8428,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8455,7 +8455,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8482,7 +8482,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8509,7 +8509,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8536,7 +8536,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8563,7 +8563,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8590,7 +8590,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8617,7 +8617,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8644,7 +8644,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8671,7 +8671,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8698,7 +8698,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8725,7 +8725,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8752,7 +8752,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8779,7 +8779,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8806,7 +8806,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8833,7 +8833,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8860,7 +8860,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8887,7 +8887,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8914,7 +8914,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8941,7 +8941,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8968,7 +8968,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -8995,7 +8995,7 @@
               "version": "458.0.0.58.163",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
