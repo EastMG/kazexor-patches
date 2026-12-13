@@ -1,3 +1,9 @@
+## [1.135.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.1...v1.135.0-dev.2) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **locket:** scope KeepDeletedLockets Room hooks to SQL branches in R8-merged lambdas and preserve crash logs ([#155](https://github.com/k4z3x0r/kazexor-patches/issues/155)) ([0999ee0](https://github.com/k4z3x0r/kazexor-patches/commit/0999ee0216d859ebab1f6d5384fffe5534b3cca6))
+
 ## [1.135.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.1...v1.135.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
