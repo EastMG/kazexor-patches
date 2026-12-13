@@ -409,6 +409,22 @@ final class LocketPatchesDialog extends Dialog {
                 null
         );
         registerSearchEntry(pillRow, null, "master chung nut noi x0r floating button pill screenshot chup man hinh settings cai dat live", "");
+        View twoFingerRow = ui.addToggleRow(
+                masterCard,
+                "ic_settings",
+                theme.aurora.textPrimary,
+                AuroraTokens.withAlpha(theme.aurora.textPrimary, theme.aurora.dark ? 22 : 16),
+                LocketI18n.tr("Gi\u1eef 2 ng\u00f3n m\u1edf C\u00e0i \u0111\u1eb7t X0R", "2-finger hold to open X0R"),
+                LocketI18n.tr(
+                        "T\u1eaft m\u1eb7c \u0111\u1ecbnh \u0111\u1ec3 kh\u00f4ng b\u1ecb m\u1edf nh\u1ea7m khi ch\u1ee5m 2 ng\u00f3n ph\u00f3ng to/thu nh\u1ecf camera",
+                        "Off by default so pinching to zoom the camera never opens Settings accidentally"
+                ),
+                LocketPatchFeature.ToggleMode.LIVE,
+                LocketPatchesSettings.isTwoFingerHubGestureEnabled(),
+                checked -> LocketPatchesSettings.setTwoFingerHubGestureEnabled(hostActivity, checked),
+                null
+        );
+        registerSearchEntry(twoFingerRow, null, "master chung 2 ngon two finger hold gesture zoom pinch camera cai dat settings x0r live", "");
         registerSearchSection(ui.addSection(content, LocketI18n.tr("CHUNG", "MASTER"), masterCard), masterCard);
 
         // 2. Data-driven feature sections from LocketPatchFeature registry
