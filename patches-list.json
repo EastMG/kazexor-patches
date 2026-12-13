@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.135.0-dev.8",
+  "version": "1.135.0",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -954,7 +954,7 @@
       "name": "Accidental call confirmation prompt",
       "description": "Shows a localized confirmation dialog before starting an audio or video call so accidental taps never ring anyone. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1325,7 +1325,7 @@
       "name": "Anti-expiry version code guard",
       "description": "Raises android:versionCode in AndroidManifest.xml (default 2147483647) to stop Play Store auto-updates while preserving Messenger's real versionCode for its own internal self-reads (AppComponentManager/JobScheduler/ACRA).",
       "default": false,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1645,7 +1645,7 @@
       "name": "Auto-archive played voice notes",
       "description": "Automatically saves each voice message you play to Recordings/Messenger via non-root MediaStore (SHA-256 deduplicated). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1675,7 +1675,7 @@
       "name": "Auto-collapse bottom bar on scroll",
       "description": "Enables Messenger's native scroll-away behavior so the bottom navigation bar smoothly hides as you scroll down your chat list (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -1904,7 +1904,7 @@
       "name": "Biometric & PIN app lock",
       "description": "Adds an opt-in non-root BiometricPrompt & device-PIN lock with a fail-closed FLAG_SECURE shield that automatically re-locks after backgrounding (immune to Master Pause). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2044,7 +2044,7 @@
       "name": "Block Meta AI thread initiation",
       "description": "Stops direct conversations with Meta AI and AI bots from opening via search, links, or the chat list. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2074,7 +2074,7 @@
       "name": "Block Meta Audience Network SDK",
       "description": "Disables Meta Audience Network ad SDK activities in Messenger's manifest so third-party ad activities cannot launch.",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2104,7 +2104,7 @@
       "name": "Block Meta client analytics telemetry",
       "description": "Stops Analytics2 upload services/receivers (releasing starter wakelocks cleanly), in-process upload starters, and native XAnalytics flush timers. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2296,7 +2296,7 @@
       "name": "Blur behind menus (Android 12+)",
       "description": "Adds native GPU backdrop blur behind long-press message/chat menus, popup sheets, and dialogs on Android 12+. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2431,7 +2431,7 @@
       "name": "Bypass forced passkey login nag",
       "description": "Skips passkey prompts during sign-in so re-signed builds avoid attestation loops and fall back to password or device approval. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2868,7 +2868,7 @@
       "name": "Clean tracking URLs",
       "description": "Unwraps l.facebook.com / l.messenger.com link shims and strips fbclid, utm_*, igsh, si, and referral tracking parameters before opening clicked links. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2898,7 +2898,7 @@
       "name": "Clear unread tab badge counters",
       "description": "Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -2928,7 +2928,7 @@
       "name": "Clone package authority & IPC shim",
       "description": "Fixes encrypted backup prefs, TAM attachment authority checks, and push dedup provider URIs so renamed/cloned Messenger copies run cleanly. [Always active when applied]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -3000,7 +3000,7 @@
       "name": "Coexist beside official Meta suite",
       "description": "Namespaces shared Meta signature permissions in AndroidManifest and DEX so patched Messenger installs cleanly beside Facebook and other Meta apps without breaking component security.",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -3166,7 +3166,7 @@
       "name": "Confirm before quick reaction (Like 👍)",
       "description": "Shows a confirmation dialog before sending accidental Hot Like / thumbs-up quick reactions in chats. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4001,7 +4001,7 @@
       "name": "Custom home header",
       "description": "Replaces the Messenger wordmark at the top of the chat list with your own custom title and optional centering. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4109,7 +4109,7 @@
       "name": "Declutter Friend Request prompts",
       "description": "Hides inline Friend Request cards inside the main chat list. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4222,7 +4222,7 @@
       "name": "Declutter People You May Know cards",
       "description": "Hides People You May Know suggestion sections at the top and bottom of your inbox. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4252,7 +4252,7 @@
       "name": "Declutter Search suggestion rows",
       "description": "Removes null-state Suggested sections and People You May Know rows inside Messenger Search. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4361,7 +4361,7 @@
       "name": "Direct Story media saver",
       "description": "Adds Messenger's native Save option to the More options menu AND a floating ↓ HD multi-quality Story downloader with live file-size estimation (Original / High / Compact SD / Cover) on photo and video stories. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4391,7 +4391,7 @@
       "name": "Direct external Gallery picker bridge",
       "description": "Routes external Gallery/Photos picker intents directly through Fragment.startActivityForResult so tapping Photos/Gallery always launches cleanly on re-signed builds.",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -4660,7 +4660,7 @@
       "name": "Disable disappearing messages swipe-up",
       "description": "Prevents accidental upward overscroll gestures inside a chat from toggling disappearing messages mode. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5116,7 +5116,7 @@
       "name": "Enable chat heads & split screen",
       "description": "Unlocks Chat Heads and Android 11+ Native Bubbles (with Bubble keyboard inset fix) and enables full Android multi-window split-screen support in AndroidManifest. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5216,7 +5216,7 @@
       "name": "Exact message timestamps (HH:mm:ss & timezone)",
       "description": "Displays exact sent hour:minute:second (HH:mm:ss) and configurable contact timezone under chat messages, plus exact recall time (HH:mm:ss) on recalled messages and Vault entries. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5246,7 +5246,7 @@
       "name": "Expanded full-height peek preview",
       "description": "Expands the long-press chat preview sheet to 65% of screen height with drag-to-scroll support. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5276,7 +5276,7 @@
       "name": "Extended character limit for Notes",
       "description": "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger Aurora: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5402,7 +5402,7 @@
       "name": "Fix videos that won't send (xHE-AAC)",
       "description": "Transparently re-encodes xHE-AAC audio tracks to AAC-LC using Android MediaCodec so shared and picked videos always send cleanly. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5466,7 +5466,7 @@
       "name": "Fluid horizontal chat slide transitions",
       "description": "Applies smooth iOS-style horizontal slide animations when opening and closing conversations without breaking chat heads or bubbles. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -5862,7 +5862,7 @@
       "name": "Ghost read-receipt shield",
       "description": "Prevents Messenger from sending 'Seen' read receipts in both standard and E2EE MSYS chats while preserving manual Mark as read and local unread clearing. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -6402,7 +6402,7 @@
       "name": "Hide AI unread summaries",
       "description": "Hides Meta AI 'Summarize N unread messages' floating pills, unread divider summary links, and inbox summary pills. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -6579,7 +6579,7 @@
       "name": "Hide Create story tile",
       "description": "Removes the Create story tile at the start of the stories and notes row (588/589 dynamic parameter discovery). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -6609,7 +6609,7 @@
       "name": "Hide Facebook buttons & shortcuts",
       "description": "Hides cross-app Facebook toolbar buttons, Marketplace/FB drawer shortcuts, profile links, and share-to-Facebook buttons. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -6725,7 +6725,7 @@
       "name": "Hide Instants + button",
       "description": "Hides the floating Instants/Quicksnap + button on the right edge of your chat list and under chat heads. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7022,7 +7022,7 @@
       "name": "Hide chosen chats from list",
       "description": "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger Aurora Vault. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7088,7 +7088,7 @@
       "name": "Hide growth & notes upsell prompts",
       "description": "Hides growth promotion cards and repetitive Notes NUX upsell bottom sheets. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7218,7 +7218,7 @@
       "name": "Hide stories and notes tray",
       "description": "Hides the horizontal Stories and Notes tray at the top of the Chats inbox. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7248,7 +7248,7 @@
       "name": "Hide strangers in Search",
       "description": "Removes non-contact strangers and More People suggestions from Messenger Search results. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7629,7 +7629,7 @@
       "name": "Icon-only bottom navigation bar",
       "description": "Removes text labels beneath bottom navigation icons while keeping accessibility descriptions intact. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7693,7 +7693,7 @@
       "name": "Incognito Story viewer mode",
       "description": "Prevents Messenger from reporting Story views back to Meta servers. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -7807,7 +7807,7 @@
       "name": "Inline message translator",
       "description": "Surfaces a quick Translate (X0R) action when long-pressing text messages with VI/EN/JA/KO/ZH target selection, local caching, and optional pinned [Translated] badges below bubbles. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9014,7 +9014,7 @@
       "name": "Invisible online presence mode",
       "description": "Hides your online presence across MSYS, DGW PresenceWriteRequest, and MQTT /set_client_settings while keeping other people's green active dots visible. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9188,7 +9188,7 @@
       "name": "Keep taps in chat preview",
       "description": "Prevents accidental taps on the long-press chat preview from opening the chat and sending Seen so you can safely scroll and interact inside the preview. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9289,7 +9289,7 @@
       "name": "Launch chat URLs in external browser",
       "description": "Opens clicked web links in your default external browser instead of Messenger's built-in in-app browser. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9785,7 +9785,7 @@
       "name": "Local consent-based call audio recorder",
       "description": "Records both sides of voice and video calls via WebRTC Java audio threads into WAV files saved under Recordings/Messenger Calls with a floating Record/Stop pill. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9927,7 +9927,7 @@
       "name": "Long-press peek thread preview",
       "description": "Enables Messenger's long-press chat preview so you can peek at messages without marking them read (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -9991,7 +9991,7 @@
       "name": "Lossless original-quality photo uploader",
       "description": "Sends photos at maximum Ultra-HD quality (lossless JPEG passthrough + 98% anti-drop encoding for PNG/WebP/HEIC/4K, disabling UIT v1/v2 & Jarvis quality throttling and raising PhotoQuality floor to 4096px). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10021,7 +10021,7 @@
       "name": "Lossless zero-reencode video passthrough",
       "description": "Keeps original video quality via zero-reencode passthrough (safe 24.5 MB anti-drop ceiling) and forces IS_HD high-bitrate encoding for larger videos so uploads stay crisp without dropping. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10570,7 +10570,7 @@
       "name": "Mark as read button in chat",
       "description": "Adds a floating blue checkmark button in chat: tap to mark the conversation read locally without sending Seen, or long-press to confirm sending a remote Seen receipt while Hide read receipts is active. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10600,7 +10600,7 @@
       "name": "Mark chats read locally when opened",
       "description": "Marks conversations read locally on your phone (clearing bold text and badge counts) whenever Hide read receipts holds back Seen on chat open. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10630,7 +10630,7 @@
       "name": "Markdown bold & italic chat composer",
       "description": "Adds Bold and Italic Unicode formatting actions to the text selection menu inside Messenger's composer. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10779,7 +10779,7 @@
       "name": "Material You dynamic theme",
       "description": "Re-tints Messenger's dark surfaces and Mig DarkColorScheme with your Android 12+ Material You Monet wallpaper palette (graceful tinted palette on API 26-30) with zero hot-path overhead. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10809,7 +10809,7 @@
       "name": "MediaView one-tap HD saver",
       "description": "Adds a floating HD download button inside Messenger's fullscreen media viewer to save original photos and videos directly to Download/Zaxor/Messenger/ without root. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10873,7 +10873,7 @@
       "name": "Messenger 120Hz display refresh lock",
       "description": "Requests your chosen display refresh rate (60Hz, 90Hz, 120Hz, or Max) for Messenger windows with zero extra DEX hooks. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10903,7 +10903,7 @@
       "name": "Messenger Aurora Settings Hub",
       "description": "Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.",
       "default": true,
-      "category": "Settings",
+      "category": "00 · Core Settings Hub",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10948,7 +10948,7 @@
       "name": "Messenger MobileConfig & Internal Developer Lab",
       "description": "Adds a live privacy-guarded MobileConfig / Quick Experiments (QE) in-memory hook bridge, flag scanner, override studio, curated hidden Messenger presets, and structural Internal Developer Activity launcher inside Messenger X0R Hub. [Off by default, toggle live in Aurora X0R]",
       "default": true,
-      "category": "Settings",
+      "category": "00 · Core Settings Hub",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -10978,7 +10978,7 @@
       "name": "Messenger True Black OLED Surface",
       "description": "Applies pure #000000 AMOLED backgrounds, status bar, and navigation bar in Dark Mode at the Activity window layer with zero hot-path Context.getColor CPU overhead. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -11008,7 +11008,7 @@
       "name": "Messenger side-by-side clone package",
       "description": "Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]",
       "default": false,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -11135,7 +11135,7 @@
       "name": "Mini Chat rotation & detach guard",
       "description": "Clamps floating Chat Head / Mini Chat coordinates inside current screen bounds after portrait-landscape rotation or foldable resize, and automatically clears saved overlay state on window detach. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -11207,7 +11207,7 @@
       "name": "Multi-select batch message unsend",
       "description": "Populates the neutral 'Pick more' action in Messenger's Unsend dialog so you can select and unsend multiple own messages in one batch. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -11386,7 +11386,7 @@
       "name": "Native Android system emoji renderer",
       "description": "Renders emoji using your phone's native system emoji font instead of Meta's bundled emoji while keeping Messenger's Like thumb intact. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -11486,7 +11486,7 @@
       "name": "Native floating tab bar",
       "description": "Enables Messenger's built-in floating pill navigation bar and overlay container using structural M4TabNavigationFragment discovery (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -12473,7 +12473,7 @@
       "name": "On-device local read-state sync",
       "description": "Clears bold unread indicators and unread badge counts locally on your phone when tapping Mark as read without notifying the sender, persisting across restarts and resetting on new messages or Mark as unread. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -12553,7 +12553,7 @@
       "name": "Open settings from logo & menu",
       "description": "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger Aurora Control Hub directly. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13045,7 +13045,7 @@
       "name": "Phishing & punycode link guard",
       "description": "Inspects clicked URLs offline after unwrapping link shims and warns before opening Punycode (xn--), Cyrillic homographs, raw IP links, shorteners, or bank/Meta lookalike domains. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13332,7 +13332,7 @@
       "name": "Pin inbox search bar permanently",
       "description": "Keeps the full search bar at the top of your chat list instead of collapsing it into a toolbar icon (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13362,7 +13362,7 @@
       "name": "Pin more chats locally",
       "description": "Raises Messenger's pinned-conversation cap up to 20 chats locally and keeps overflow pinned chats ordered right below server pins (0 hardcoded MobileConfig IDs). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13582,7 +13582,7 @@
       "name": "Preserve classic floating chat heads",
       "description": "Prevents Messenger from demoting the chat notification channel importance to silent and automatically restores pop-ups unless lowered manually. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13748,7 +13748,7 @@
       "name": "Purge Meta AI surfaces & KillSwitches",
       "description": "Suppresses Meta AI floating FAB, AI/MUSE tabs, toolbar entry, drawer shortcuts, @mention/slash AI suppliers, search hint promos, and dynamic Meta AI MobileConfig flags. [Toggle in Settings: Live / Restart for tabs]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13778,7 +13778,7 @@
       "name": "Re-signed Meta trust & family link bridge",
       "description": "Restores self-certificate identity and push verification on re-signed Messenger builds and enables standard Android fallback launching for Threads and Instagram links.",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -13917,7 +13917,7 @@
       "name": "Recalled message vault (keep all unsent messages)",
       "description": "Keeps recalled text, photos, videos, voice notes, stickers, files, and links visible in-chat with a crimson [Recalled] badge, restores inbox previews, and archives recalled items into a searchable on-device Vault Studio. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14184,7 +14184,7 @@
       "name": "Repair chat-head inline video playback",
       "description": "Uses TextureView over SurfaceView for videos in chat heads and Groot players to prevent black or stuck video frames (null-safe). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14573,7 +14573,7 @@
       "name": "Secure chat & hide in Recents",
       "description": "Applies FLAG_SECURE to Messenger activities to blank chat previews in Android Recents and block unauthorized screen capture. Conflict-aware with Allow screenshots. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14603,7 +14603,7 @@
       "name": "See-through floating tab bar",
       "description": "Applies configurable frosted translucency (30%-85%) to Messenger's floating tab bar fill, hairline border, and shadows while keeping active icons crisp. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14667,7 +14667,7 @@
       "name": "Show 40-character recovery code",
       "description": "Restores the 40-character recovery code row inside end-to-end encrypted Message Storage settings (resolved dynamically from FRSC strings). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14784,7 +14784,7 @@
       "name": "Silent delivery receipt blocker",
       "description": "Prevents Messenger from publishing /t_dr_batch delivery receipts after draining the batch safely (no queue pile-up). [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -14989,7 +14989,7 @@
       "name": "Smart auto-reply & quiet mode",
       "description": "Automatically replies to incoming messages matching your keyword rules or active Quiet Mode schedule via standard Android RemoteInput direct-reply with per-thread cooldown and anti-loop protection. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15419,7 +15419,7 @@
       "name": "Stealth typing status blocker",
       "description": "Prevents others from seeing 'Typing...' in both regular and E2EE MSYS conversations. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15536,7 +15536,7 @@
       "name": "Stop MQTT telemetry",
       "description": "Drops MQTT telemetry topics (/mqtt_health_stats, /fbns_exp_logging, /t_rtc_log) and switches health keepalives to plain pings. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15566,7 +15566,7 @@
       "name": "Stop Meta PhoneID sync",
       "description": "Stops cross-app Meta PhoneID package enumeration and ordered broadcasts between Meta apps. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15696,7 +15696,7 @@
       "name": "Strip AI sticker creation tools",
       "description": "Hides AI-generated sticker tabs and GenAI sticker suggestion rows in the sticker tray. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15726,7 +15726,7 @@
       "name": "Strip Messenger inbox sponsor units",
       "description": "Filters sponsored ad threads (AdContextData) directly out of the Messenger inbox list on Messenger 588/589+. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15792,7 +15792,7 @@
       "name": "Strip Stories bottom navigation tab",
       "description": "Removes the Stories tab from Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15822,7 +15822,7 @@
       "name": "Strip in-thread sponsor promos",
       "description": "Hides QuickPromotion banners inside open conversations. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15852,7 +15852,7 @@
       "name": "Strip inbox promo banners",
       "description": "Hides QuickPromotion banners in your Messenger thread list. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Ads & Meta AI",
+      "category": "05 · Ads & Meta AI",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15882,7 +15882,7 @@
       "name": "Strip photo GPS & EXIF before send",
       "description": "Losslessly strips GPS coordinates, camera make/model, serial number, timestamps, IPTC, and XMP metadata from JPEG photos before sending while preserving image pixels and orientation. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -15984,7 +15984,7 @@
       "name": "Swipe between bottom tabs",
       "description": "Wraps Messenger's main tab host so you can swipe left and right cleanly across bottom navigation tabs while respecting horizontal Stories carousels. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -16169,7 +16169,7 @@
       "name": "Translucent blurred chat bars",
       "description": "Upgrades the in-chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with multi-layer specular frosted glass fallback on Android 8-11. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -16368,7 +16368,7 @@
       "name": "Typing indicator in chat list",
       "description": "Shows 'typing...' directly over a conversation's last message in your inbox list without opening the chat (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -16616,7 +16616,7 @@
       "name": "Use system or custom font",
       "description": "Replaces Meta's bundled Optimistic and Roboto typefaces across Messenger's layout, repository, Roboto loader, and composer EditText with your system or custom .ttf/.otf font. [Toggle in Settings: Restart]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17035,7 +17035,7 @@
       "name": "Voice message quick-save button",
       "description": "Hooks Messenger's message More/context menu params so voice messages expose a direct non-root Save audio action into Music/Messenger. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17422,7 +17422,7 @@
       "name": "X0R 1-tap smart cache cleaner",
       "description": "Measures Messenger's bloated image/video cache directories and reclaims storage in one tap via a Liquid Glass sheet while 100% preserving login and X0R Recalled Vault. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17452,7 +17452,7 @@
       "name": "X0R Auto-mute inline chat videos",
       "description": "Automatically mutes MediaPlayer volume on inline chat videos so accidental taps never blast audio in public or offices. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17482,7 +17482,7 @@
       "name": "X0R Avatar HD zoom & saver",
       "description": "Lets you view and download full-resolution profile avatars through the Liquid Glass quality downloader with real file-size probing. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17512,7 +17512,7 @@
       "name": "X0R Batch chat select & restricted alerts",
       "description": "Enables bulk chat selection workflows and restores local alerts for conversations in your Restricted list. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17542,7 +17542,7 @@
       "name": "X0R Block in-app update nags",
       "description": "Suppresses Messenger's in-app Play Core update prompts so your patched installation runs without update nags. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17572,7 +17572,7 @@
       "name": "X0R Clean copy (Strip invisible trackers & formatting)",
       "description": "Automatically strips invisible zero-width tracking characters (ZWSP/BOM) and tracking URL parameters when copying text from Messenger. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17602,7 +17602,7 @@
       "name": "X0R Clean inbox subtabs & anti-spinner",
       "description": "Hides cluttered All/Unread/Groups/Channels inbox subtabs and automatically removes Messenger's stuck 'Loading more chats' pagination spinner. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17632,7 +17632,7 @@
       "name": "X0R Clipboard image paste bridge",
       "description": "Adds a one-tap bridge to paste copied images directly from the Android clipboard into your Messenger chat. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17662,7 +17662,7 @@
       "name": "X0R Compact inbox row density",
       "description": "Reduces excess vertical row padding in the chat list so more conversations fit comfortably on screen at once. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17692,7 +17692,7 @@
       "name": "X0R Custom app name (Standard or Clone)",
       "description": "Renames Messenger's home-screen launcher label independently (e.g., Notes, Work Chat, Messenger X0R) even without cloning the package. [Packaging option: static]",
       "default": false,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17732,7 +17732,7 @@
       "name": "X0R Custom chat audio studio",
       "description": "Plays your custom notification chime or open-chat sound whenever a new message arrives in the active conversation. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17762,7 +17762,7 @@
       "name": "X0R Custom double-tap gesture",
       "description": "Prevents accidental double-tap heart reactions while scrolling chat history or switches double-tap priority to copy/translate. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17792,7 +17792,7 @@
       "name": "X0R Custom launcher app icon",
       "description": "Replaces Messenger's launcher icon with a custom PNG icon path on your device for personalization or home-screen disguise. [Packaging option: static]",
       "default": false,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17832,7 +17832,7 @@
       "name": "X0R Deep telemetry & Wi-Fi scan firewall",
       "description": "Blocks Messenger from reading nearby Wi-Fi scan results and returns a zeroed, limit-ad-tracking advertising ID. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17862,7 +17862,7 @@
       "name": "X0R Disable auto-playing GIFs & animated stickers",
       "description": "Stops GIFs and animated sticker loops from playing automatically in chats to save battery and reduce distraction. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17892,7 +17892,7 @@
       "name": "X0R Disable rich URL link previews",
       "description": "Prevents generating or fetching rich link preview cards in chats to save mobile data and prevent preview-fetcher IP/metadata leaks. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17922,7 +17922,7 @@
       "name": "X0R E2EE pinned message banner",
       "description": "Displays a compact floating pinned-message bar at the top of end-to-end encrypted conversations with one-tap view, copy, and unpin. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17952,7 +17952,7 @@
       "name": "X0R Encrypted Vault backup (AES-256)",
       "description": "Exports your Recalled Message Vault into a password-protected PBKDF2 + AES-256-GCM .x0r backup file under Download/Zaxor/Messenger/Backups/. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -17982,7 +17982,7 @@
       "name": "X0R Ephemeral capture & stealth screenshot",
       "description": "Unlocks screen capture, unlimited View-Once replay, and automatic X0R Vault archiving on View Once / ephemeral media while suppressing Android 14+ and legacy screenshot detection alerts. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18012,7 +18012,7 @@
       "name": "X0R Free landscape rotation",
       "description": "Unlocks full-sensor landscape rotation on Messenger activities via manifest orientation unlock and safe ActivityLifecycleCallbacks. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18042,7 +18042,7 @@
       "name": "X0R Free voice playback speed (0.75x-3.0x)",
       "description": "Unlocks custom voice note playback speeds from 0.75x up to 3.0x via Android MediaPlayer PlaybackParams with a Liquid Glass speed picker. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18072,7 +18072,7 @@
       "name": "X0R Hide Active Now green-dot carousel",
       "description": "Hides the horizontal Active Now online friends bar while optionally keeping Stories intact. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18102,7 +18102,7 @@
       "name": "X0R Hide Broadcast Channel & Community suggestions",
       "description": "Removes unsolicited Broadcast Channel and Community recommendation cards from inbox and search. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18132,7 +18132,7 @@
       "name": "X0R Hide Marketplace inbox banners",
       "description": "Hides Marketplace commerce folder banners and promotional cards cluttering the main inbox. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18162,7 +18162,7 @@
       "name": "X0R Hide Reels & Watch tab badges",
       "description": "Suppresses Reels and Watch promotional badges and notification dots across navigation tabs and inbox surfaces. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Inbox & Tab Declutter",
+      "category": "06 · Inbox & Tab Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18192,7 +18192,7 @@
       "name": "X0R Incognito keyboard (No keyboard learning)",
       "description": "Sets Android's IME_FLAG_NO_PERSONALIZED_LEARNING on Messenger's chat composer so Gboard and Samsung Keyboard never learn or cache your private chat words. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18222,7 +18222,7 @@
       "name": "X0R Independent Messenger font scale",
       "description": "Customizes text size (85%-130%) exclusively inside Messenger without changing your phone's global font scale. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18252,7 +18252,7 @@
       "name": "X0R Inline floating video player",
       "description": "Plays shared YouTube, TikTok, Instagram Reel, and Facebook Watch links in a floating window over your chat after phishing safety checks pass. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18282,7 +18282,7 @@
       "name": "X0R Keep screen awake while reading chats",
       "description": "Applies FLAG_KEEP_SCREEN_ON while reading long conversations or documents inside Messenger and releases it automatically on exit. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18312,7 +18312,7 @@
       "name": "X0R Keyword message shield",
       "description": "Masks live chat messages matching your custom diacritic-insensitive keyword list to block spoilers or unwanted spam. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18342,7 +18342,7 @@
       "name": "X0R Liquid Glass chat quick-dock",
       "description": "Adds an optional (default OFF) compact floating ✦ X0R Liquid Glass pill for 1-tap access to Notes, Reminders, Quick Macros, Any File Picker, Cache Cleaner, and AES-256 Vault Backup. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18372,7 +18372,7 @@
       "name": "X0R Liquid Glass custom accent color studio",
       "description": "Customizes X0R Liquid Glass borders, glow badges, and controls live using 8 luxury palettes or any custom #RRGGBB hex code. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18402,7 +18402,7 @@
       "name": "X0R Live call subtitles & car bridge",
       "description": "Provides an on-device live subtitle overlay for calls plus Android Auto and MicroG/GmsCore compatibility flags. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Setup & Coexistence",
+      "category": "08 · Setup, Clone & Disguise",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18432,7 +18432,7 @@
       "name": "X0R Live system diagnostics cockpit (Zero PII)",
       "description": "Adds a Liquid Glass diagnostics dashboard displaying live applied patch count, heap memory, Vault stats, and 1-tap redacted report copy. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18462,7 +18462,7 @@
       "name": "X0R Message action menu editor",
       "description": "Filters unused long-press message actions by label right out of Messenger's action builder list to keep your menu clean and thumb-friendly. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18492,7 +18492,7 @@
       "name": "X0R Message follow-up reminder",
       "description": "Schedules local follow-up reminder notifications (15m / 1h / 3h / Tomorrow 08:00) via a Liquid Glass sheet so you never forget important messages. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18522,7 +18522,7 @@
       "name": "X0R Native camera & longer Story bridge",
       "description": "Adds a quick native system camera launcher for sharper photos/videos and raises client-side Story video duration ceilings. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18552,7 +18552,7 @@
       "name": "X0R Per-chat biometric vault lock",
       "description": "Locks individual private conversations behind an opaque privacy curtain requiring biometric or device PIN verification before displaying messages. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18582,7 +18582,7 @@
       "name": "X0R Per-chat custom wallpaper",
       "description": "Applies a custom local gallery image as a per-conversation chat wallpaper with an automatic dark readability scrim. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18612,7 +18612,7 @@
       "name": "X0R Per-contact private notes",
       "description": "Saves encrypted-private on-device notes per conversation (phone numbers, addresses, birthdays, orders) via a Liquid Glass notepad sheet. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18642,7 +18642,7 @@
       "name": "X0R Pre-send photo anti-fraud watermark",
       "description": "Stamps a customizable diagonal anti-theft / ID-verification watermark directly onto outgoing photos before send via a Liquid Glass Studio. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18672,7 +18672,7 @@
       "name": "X0R Prevent accidental pocket voice recordings",
       "description": "Guards the composer microphone trigger against brief accidental brushes so you never send 1-second pocket audio clips. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18702,7 +18702,7 @@
       "name": "X0R Privacy anti-peep blur mode",
       "description": "Applies a 1-tap Liquid Glass privacy blur shield over Messenger in public places or screen recordings with a 5-second tap-to-peek toggle. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18732,7 +18732,7 @@
       "name": "X0R Quick macros & slash commands",
       "description": "Expands custom slash triggers (/stk, /dc, /calc 250000*4) inline in the chat composer and adds a Liquid Glass quick-reply snippet sheet. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18762,7 +18762,7 @@
       "name": "X0R Quicksnap photo saver & Daily Replay Vault",
       "description": "Automatically archives every received/viewed Quicksnap photo into a per-day vault (YYYY-MM-DD) so you can replay all photos from today or any past day and export them to Gallery. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18792,7 +18792,7 @@
       "name": "X0R Scheduled message dispatch queue",
       "description": "Queues timed local message dispatches with automatic clipboard staging and high-priority send reminders at your chosen time. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18822,7 +18822,7 @@
       "name": "X0R Send any file attachment",
       "description": "Unlocks Android's system document picker to attach and send arbitrary file formats (.zip, .pdf, .apk, .mp3, .docx) into Messenger chats. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18852,7 +18852,7 @@
       "name": "X0R Sensitive data leak guard (CCCD / Card / OTP)",
       "description": "Detects payment card numbers (Luhn verified), 12-digit Vietnam CCCD IDs, and bank OTP codes offline in the chat composer before sending, with 1-tap redaction. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18882,7 +18882,7 @@
       "name": "X0R Silent incoming call shield",
       "description": "Silences incoming call ringing, vibration, and full-screen interruptions while preserving a quiet call notification. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18912,7 +18912,7 @@
       "name": "X0R Stealth hide contact avatars",
       "description": "Hides contact profile pictures in the inbox and chat headers for public-space privacy or clean screen recordings. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18942,7 +18942,7 @@
       "name": "X0R Story freeze at end",
       "description": "Holds the current Story on screen when its timer completes instead of auto-advancing to the next person, while preserving manual taps and swipes. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -18972,7 +18972,7 @@
       "name": "X0R Stranger first-send guard",
       "description": "Guards the first outgoing message to non-friend contacts behind an explicit confirmation step to prevent accidental sends. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19002,7 +19002,7 @@
       "name": "X0R Strip Meta ad-attribution parameters",
       "description": "Removes extended Meta ad-attribution query parameters (mibextid, sfnsn, fb_source, fb_action_ids, __cft__, __tn__, ref) from outbound links. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Tracking & System",
+      "category": "07 · Firewall, Cache & Diagnostics",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19032,7 +19032,7 @@
       "name": "X0R Thread time-machine jump",
       "description": "Adds a one-tap jump to the oldest loaded message in the active conversation without endless manual scrolling. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Conversations & UX",
+      "category": "03 · Conversations & Smart Tools",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19062,7 +19062,7 @@
       "name": "X0R True OLED black system bars",
       "description": "Applies pure #000000 status and navigation bars on Messenger windows for seamless AMOLED and Liquid Glass immersion. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19092,7 +19092,7 @@
       "name": "X0R Universal view-once composer",
       "description": "Enables the View-Once ephemeral photo capability across all chats where Messenger normally hides the option. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Media & Picker",
+      "category": "02 · Media, 4K & Stories",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19122,7 +19122,7 @@
       "name": "X0R Unlock Meta One app icons",
       "description": "Unlocks all 7 built-in Meta One custom launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy) plus Default, blocks background auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19152,7 +19152,7 @@
       "name": "X0R Unlock all hidden & Meta One features",
       "description": "Unlocks hidden Messenger features and Meta One paywall surfaces (Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats, Custom Reactions, Status Pog) with quick-launchers in X0R Hub. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Appearance & UX",
+      "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19182,7 +19182,7 @@
       "name": "X0R VIP contact presence radar",
       "description": "Tracks locally chosen VIP contacts and logs their latest observed activity with cooldown-protected alerts. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19212,7 +19212,7 @@
       "name": "X0R Vault HTML evidence exporter (Print PDF)",
       "description": "Exports your Recalled Message Vault into a styled, XSS-safe, print-ready A4 .html evidence dossier under Download/Zaxor/Messenger/Exports/. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
@@ -19242,7 +19242,7 @@
       "name": "X0R Vault retention & auto-prune policy",
       "description": "Configures automatic retention hygiene (Forever / 30 days / 90 days) for your local Recalled Message Vault via a Liquid Glass sheet. [Toggle in Settings: Live]",
       "default": true,
-      "category": "Privacy & Ghost Mode",
+      "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
