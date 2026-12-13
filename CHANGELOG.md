@@ -1,3 +1,9 @@
+## [1.133.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.5...v1.133.1-dev.6) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** fix bidirectional inbox filter tab swipe on empty tabs, empty space & chat rows ([e6d5f49](https://github.com/k4z3x0r/kazexor-patches/commit/e6d5f49ad4e6e6f057de2e091c28202bf0e5cb66))
+
 ## [1.133.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.4...v1.133.1-dev.5) (2026-12-13)
 
 ### 🐛 Bug Fixes
