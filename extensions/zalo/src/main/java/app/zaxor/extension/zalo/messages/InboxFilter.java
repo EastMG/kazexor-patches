@@ -1192,8 +1192,14 @@ public final class InboxFilter {
             }
             return;
         }
+        if (!visible) {
+            if (handle.rootView.getVisibility() != View.GONE) {
+                handle.rootView.setVisibility(View.GONE);
+            }
+        }
         int topOverlap = visible ? fullBleedTop : 0;
-        int targetMargin = topOverlap > 0 ? topOverlap + ZaloUi.px(ctx, 4) : 0;
+        int nativeTabOffset = visible && topOverlap > 0 ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
+        int targetMargin = topOverlap > 0 ? topOverlap + nativeTabOffset + ZaloUi.px(ctx, 4) : 0;
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1205,6 +1211,25 @@ public final class InboxFilter {
         if (topOverlap > 0) {
             handle.dock.setConversationBackdrop(handle.listView, true);
         }
+    }
+
+    /**
+     * Measures the height of any visible native {@code ZdsTabBar} (Ưu tiên / Khác) sharing the
+     * Messages page when {@link InboxFilter} is mounted in fallback overlay mode so the floating
+     * glass dock sits cleanly below it instead of hiding behind it with a 4px rim peeking out (#143).
+     */
+    private static int findVisibleNativeTabBarHeight(View anchor) {
+        if (anchor == null) return 0;
+        View cur = anchor;
+        for (int up = 0; up < 4 && cur.getParent() instanceof View; up++) {
+            cur = (View) cur.getParent();
+            View zds = findViewByClassName(cur, ZDS_TAB_BAR_CLASS);
+            if (zds != null && zds.getVisibility() == View.VISIBLE) {
+                int h = zds.getHeight() > 0 ? zds.getHeight() : zds.getMeasuredHeight();
+                if (h > 0) return h;
+            }
+        }
+        return 0;
     }
 
     static void ensureListClearsDock(BarHandle handle, boolean visible) {
