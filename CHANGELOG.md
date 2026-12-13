@@ -1,3 +1,9 @@
+## [1.135.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.7...v1.135.0-dev.8) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **messenger,zalo:** fix Messenger anti-recall defaults & matching, redirect Zalo '+' reaction button, and add auto-expand incoming chat bubbles ([09824d4](https://github.com/k4z3x0r/kazexor-patches/commit/09824d4da9757b889d6b81d2c940dbc7e89f6e0e))
+
 ## [1.135.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.6...v1.135.0-dev.7) (2026-12-13)
 
 ### ✨ New Features
