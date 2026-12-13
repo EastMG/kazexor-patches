@@ -1,3 +1,9 @@
+## [1.135.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.4...v1.135.0-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** stop InboxFilter swipe fallback from hijacking ZdsTabBar ('Khác') or adding black gap ([#158](https://github.com/k4z3x0r/kazexor-patches/issues/158)), and remove background-warping V-Line slimming ([aafdf00](https://github.com/k4z3x0r/kazexor-patches/commit/aafdf00cb9faa6d43c6d555c49d2caa467795bcd))
+
 ## [1.135.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.3...v1.135.0-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes
