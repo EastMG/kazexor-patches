@@ -1,3 +1,9 @@
+## [1.137.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.2...v1.137.0-dev.3) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **locket:** bridge full overlay_items caption catalog on Native 2.2.3+ ([30c6f6a](https://github.com/k4z3x0r/kazexor-patches/commit/30c6f6abdad22b28e5647868ed0cd9d1e8ae9744))
+
 ## [1.137.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.1...v1.137.0-dev.2) (2026-12-13)
 
 ### ✨ New Features
