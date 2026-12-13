@@ -2887,6 +2887,28 @@ public final class ZaxorSettingsPage {
                 ZaloUi.setRowNote(ZaloUi.rowTitle(driveRow), driveLabel, driveNote, darkMode);
                 SettingsSearch.tagKeywords(driveRow, "google drive backup restore hidden sao luu khoi phuc");
             }
+            {
+                String photosSyncTitle = vietnamese
+                    ? "Sao lưu Ảnh & Video 0 MB (Google Photos Mod)"
+                    : "0 MB Photo & Video Sync (Google Photos Mod)";
+                View photosSyncRow = ZaloUi.row(context, photosSyncTitle,
+                    ZaloUi.zdsIcon(context, "photo", darkMode), true, darkMode, null);
+                TextView photosSyncLabel = ZaloUi.rowTitle(photosSyncRow);
+                Runnable refreshPhotosSync = () -> {
+                    String sub = app.zaxor.extension.zalo.media.ZaloPhotosZeroMbSync.summaryLine(context, vietnamese)
+                        + "\n" + (vietnamese
+                            ? "Xuất ảnh & video Zalo ra Pictures/Zalo & Movies/Zalo (chống trùng SHA-256) để Google Photos Mod (Pixel XL) sao lưu 0 MB"
+                            : "Exports Zalo photos & videos to Pictures/Zalo & Movies/Zalo (SHA-256 deduplicated) for 0 MB Pixel XL Google Photos backup");
+                    ZaloUi.setRowNote(photosSyncLabel, photosSyncTitle, sub, darkMode);
+                };
+                refreshPhotosSync.run();
+                photosSyncRow.setOnClickListener(v ->
+                    app.zaxor.extension.zalo.media.ZaloPhotosZeroMbSync.showSyncDialog(
+                        context, darkMode, vietnamese, refreshPhotosSync));
+                SettingsSearch.tagKeywords(photosSyncRow,
+                    "google photos mod pixel xl unlimited zero mb 0mb sao luu anh video khong ton dung luong");
+                list.addView(photosSyncRow);
+            }
             if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
                 String mapsLabel = vietnamese
                     ? "Bản đồ vị trí qua MicroG (chống văng 16KB)"

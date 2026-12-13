@@ -54,6 +54,7 @@ import java.util.regex.Pattern;
 import app.zaxor.extension.zalo.buglog.Hits;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
+import app.zaxor.extension.zalo.media.ZaloPhotosZeroMbSync;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
@@ -190,6 +191,7 @@ public final class WaveVZaloSuite {
             installed = true;
         }
         AutoCacheJanitor.runStartupSweepIfDue(app);
+        ZaloPhotosZeroMbSync.runStartupSyncIfDue(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity activity, Bundle savedInstanceState) { }
             @Override public void onActivityStarted(Activity activity) { }
