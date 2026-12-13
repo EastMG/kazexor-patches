@@ -1,3 +1,9 @@
+## [1.137.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.8...v1.137.0-dev.9) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo,messenger:** align Zalo composer right icon symmetrically and harden Messenger Liquid Glass ([be4ea88](https://github.com/k4z3x0r/kazexor-patches/commit/be4ea88727c96a7cb4224645ad3ea27baaa59c58))
+
 ## [1.137.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.7...v1.137.0-dev.8) (2026-12-13)
 
 ### 🐛 Bug Fixes
