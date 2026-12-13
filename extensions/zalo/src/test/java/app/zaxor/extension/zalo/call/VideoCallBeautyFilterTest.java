@@ -92,7 +92,6 @@ public class VideoCallBeautyFilterTest {
         assertTrue(rect.contains("uniform vec4 uKxBeautyB;"));
         assertTrue(rect.contains("kxApplyStudioBeauty(interp_tc, src.rgb, 0.0)"));
         assertTrue(rect.contains("kxHardLight("));
-        assertTrue(rect.contains("kxSlimFaceUv("));
         assertFalse("GLSL ES 1.00 forbids passing samplerExternalOES as a function parameter (#104/#105)",
             rect.contains("kxApplyStudioBeauty(samplerExternalOES"));
         assertFalse("Regular OES shader must not add unused exposureValue", rect.contains("exposureValue"));
@@ -133,7 +132,6 @@ public class VideoCallBeautyFilterTest {
         assertTrue(yuvConv.contains("kxSampleBeauty("));
         assertTrue(yuvConv.contains("kxMirrorYuvUv("));
         assertTrue(yuvConv.contains("kxYuvHardLight("));
-        assertTrue(yuvConv.contains("kxYuvSlimUv("));
     }
 
     @Test
@@ -221,7 +219,6 @@ public class VideoCallBeautyFilterTest {
             assertTrue(p.rosyNorm() >= 0f && p.rosyNorm() <= 1f);
             assertTrue(p.warmthSigned() >= -1f && p.warmthSigned() <= 1f);
             assertTrue(p.clarityNorm() >= 0f && p.clarityNorm() <= 1f);
-            assertTrue(p.slimNorm() >= 0f && p.slimNorm() <= 1f);
             assertFalse(VideoCallBeautyFilter.presetName(i, true).isEmpty());
             assertFalse(VideoCallBeautyFilter.presetName(i, false).isEmpty());
         }
@@ -237,7 +234,6 @@ public class VideoCallBeautyFilterTest {
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_ROSY));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_WARMTH));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_CLARITY));
-        assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_SLIM));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING));
     }
 }

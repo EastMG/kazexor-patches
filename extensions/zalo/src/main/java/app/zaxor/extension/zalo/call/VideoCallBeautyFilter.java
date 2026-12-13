@@ -73,15 +73,15 @@ public final class VideoCallBeautyFilter {
     public static final int PRESET_SUBTLE_CLEAN = 5;
     public static final int PRESET_TIKTOK_STUDIO = 6;
 
-    /** { smooth, bright, rosy, warmth, clarity, slim } in 0..100 (warmth 50 = neutral). */
+    /** { smooth, bright, rosy, warmth, clarity } in 0..100 (warmth 50 = neutral). */
     static final int[][] PRESETS = {
-        { 56, 24, 18, 54, 38,  0 }, // Natural Silk
-        { 68, 32, 40, 56, 40, 15 }, // Rosé Glow
-        { 80, 48, 24, 46, 46, 22 }, // K-Beauty Porcelain
-        { 62, 30, 26, 68, 42, 10 }, // Golden Studio
-        { 90, 40, 24, 52, 34, 20 }, // Soft Airbrush
-        { 32, 18, 10, 52, 50,  0 }, // Subtle Clean
-        { 96, 48, 30, 52, 56, 35 }, // TikTok Studio
+        { 56, 24, 18, 54, 38 }, // Natural Silk
+        { 68, 32, 40, 56, 40 }, // Rosé Glow
+        { 80, 48, 24, 46, 46 }, // K-Beauty Porcelain
+        { 62, 30, 26, 68, 42 }, // Golden Studio
+        { 90, 40, 24, 52, 34 }, // Soft Airbrush
+        { 32, 18, 10, 52, 50 }, // Subtle Clean
+        { 96, 48, 30, 52, 56 }, // TikTok Studio
     };
 
     public static final int DEFAULT_PRESET = PRESET_NATURAL_SILK;
@@ -90,7 +90,6 @@ public final class VideoCallBeautyFilter {
     public static final int DEFAULT_ROSY = PRESETS[DEFAULT_PRESET][2];
     public static final int DEFAULT_WARMTH = PRESETS[DEFAULT_PRESET][3];
     public static final int DEFAULT_CLARITY = PRESETS[DEFAULT_PRESET][4];
-    public static final int DEFAULT_SLIM = PRESETS[DEFAULT_PRESET][5];
 
     private static final long CACHE_TTL_MS = 250L;
 
@@ -113,21 +112,15 @@ public final class VideoCallBeautyFilter {
         public final int rosyPct;
         public final int warmthPct;
         public final int clarityPct;
-        public final int slimPct;
         public final boolean mirrorOutgoing;
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct) {
-            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, DEFAULT_SLIM, false);
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, false);
         }
 
         public Config(boolean enabled, boolean upgradeNative,
-                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct, int slimPct) {
-            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, slimPct, false);
-        }
-
-        public Config(boolean enabled, boolean upgradeNative,
-                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct, int slimPct,
+                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct,
                 boolean mirrorOutgoing) {
             this.enabled = enabled;
             this.upgradeNative = upgradeNative;
@@ -136,7 +129,6 @@ public final class VideoCallBeautyFilter {
             this.rosyPct = clampPct(rosyPct);
             this.warmthPct = clampPct(warmthPct);
             this.clarityPct = clampPct(clarityPct);
-            this.slimPct = clampPct(slimPct);
             this.mirrorOutgoing = mirrorOutgoing;
         }
 
@@ -161,15 +153,11 @@ public final class VideoCallBeautyFilter {
             return clarityPct / 100f;
         }
 
-        public float slimNorm() {
-            return slimPct / 100f;
-        }
-
         public int matchingPreset() {
             for (int i = 0; i < PRESETS.length; i++) {
                 int[] p = PRESETS[i];
                 if (smoothPct == p[0] && brightPct == p[1] && rosyPct == p[2]
-                        && warmthPct == p[3] && clarityPct == p[4] && slimPct == p[5]) {
+                        && warmthPct == p[3] && clarityPct == p[4]) {
                     return i;
                 }
             }
@@ -178,13 +166,13 @@ public final class VideoCallBeautyFilter {
 
         public static Config defaults() {
             return new Config(false, true,
-                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, DEFAULT_SLIM, false);
+                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, false);
         }
 
         public static Config forPreset(boolean enabled, boolean upgradeNative, int presetIndex) {
             int idx = presetIndex >= 0 && presetIndex < PRESETS.length ? presetIndex : DEFAULT_PRESET;
             int[] p = PRESETS[idx];
-            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], p[5], false);
+            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], false);
         }
 
         public static Config fromPrefs(Context context) {
@@ -196,9 +184,8 @@ public final class VideoCallBeautyFilter {
             int rosy = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_ROSY, DEFAULT_ROSY);
             int warmth = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_WARMTH, DEFAULT_WARMTH);
             int clarity = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_CLARITY, DEFAULT_CLARITY);
-            int slim = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_SLIM, DEFAULT_SLIM);
             boolean mirrorOut = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, false);
-            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, slim, mirrorOut);
+            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, mirrorOut);
         }
 
         public void save(Context context) {
@@ -212,7 +199,6 @@ public final class VideoCallBeautyFilter {
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_ROSY, rosyPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_WARMTH, warmthPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_CLARITY, clarityPct)
-                .putInt(ZaxorPrefs.VIDEO_BEAUTY_SLIM, slimPct)
                 .putBoolean(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, mirrorOutgoing)
                 .apply();
             invalidateCache();
@@ -346,9 +332,6 @@ public final class VideoCallBeautyFilter {
         String name = presetName(cfg.matchingPreset(), vi);
         String summary = name + " \u00b7 " + (vi ? "M\u1ecbn " : "Smooth ") + cfg.smoothPct + "%"
             + " \u00b7 " + (vi ? "S\u00e1ng " : "Glow ") + cfg.brightPct + "%";
-        if (cfg.slimPct > 0) {
-            summary += " \u00b7 " + (vi ? "Thon " : "Slim ") + cfg.slimPct + "%";
-        }
         if (cfg.mirrorOutgoing) {
             summary += vi ? " \u00b7 L\u1eadt g\u01b0\u01a1ng" : " \u00b7 Mirror";
         }
@@ -492,7 +475,7 @@ public final class VideoCallBeautyFilter {
                     cfg.clarityNorm(),
                     cfg.upgradeNative ? 1.0f : 0.0f,
                     packedFlags,
-                    cfg.slimNorm());
+                    0.0f);
             }
             drainGlErrors(gl);
         } catch (RuntimeException | LinkageError failure) {
@@ -558,27 +541,6 @@ public final class VideoCallBeautyFilter {
             + "float kxHardLight(float x) {\n"
             + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
-            + "vec2 kxSlimFaceUv(vec2 uv, float slimAmt) {\n"
-            + "  if (slimAmt < 0.005) return uv;\n"
-            + "  vec2 target = vec2(0.50, 0.62);\n"
-            + "  vec2 leftJaw = vec2(0.31, 0.54);\n"
-            + "  vec2 rightJaw = vec2(0.69, 0.54);\n"
-            + "  vec2 chin = vec2(0.50, 0.70);\n"
-            + "  float r = 0.28;\n"
-            + "  float r2 = r * r;\n"
-            + "  vec2 shift = vec2(0.0, 0.0);\n"
-            + "  vec2 dl = uv - leftJaw;\n"
-            + "  float d2l = dot(dl, dl);\n"
-            + "  if (d2l < r2) { float wl = 1.0 - d2l / r2; shift += (target - leftJaw) * (wl * wl * wl) * (slimAmt * 0.095); }\n"
-            + "  vec2 dr = uv - rightJaw;\n"
-            + "  float d2r = dot(dr, dr);\n"
-            + "  if (d2r < r2) { float wr = 1.0 - d2r / r2; shift += (target - rightJaw) * (wr * wr * wr) * (slimAmt * 0.095); }\n"
-            + "  vec2 dc = uv - chin;\n"
-            + "  float d2c = dot(dc, dc);\n"
-            + "  float rc2 = 0.22 * 0.22;\n"
-            + "  if (d2c < rc2) { float wc = 1.0 - d2c / rc2; shift += vec2(0.0, -0.022) * (wc * wc) * slimAmt; }\n"
-            + "  return clamp(uv - shift, vec2(0.001, 0.001), vec2(0.999, 0.999));\n"
-            + "}\n"
             + "vec3 kxApplyStudioBeauty(vec2 uv, vec3 central, float nativeMode) {\n"
             + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
             + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
@@ -586,11 +548,6 @@ public final class VideoCallBeautyFilter {
             + "  float active = max(studioOn, nativeMode * nativeUp);\n"
             + "  if (active < 0.005) {\n"
             + "    return central;\n"
-            + "  }\n"
-            + "  float slimAmt = studioOn > 0.5 ? " + UNIFORM_B + ".w : " + UNIFORM_B + ".w * 0.6;\n"
-            + "  if (slimAmt >= 0.005) {\n"
-            + "    uv = kxSlimFaceUv(uv, slimAmt);\n"
-            + "    central = texture2D(" + samplerName + ", uv).rgb;\n"
             + "  }\n"
             + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.58);\n"
             + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.22);\n"
@@ -742,20 +699,6 @@ public final class VideoCallBeautyFilter {
             + "float kxYuvHardLight(float x) {\n"
             + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
-            + "vec2 kxYuvSlimUv(vec2 uv, float slimAmt) {\n"
-            + "  if (slimAmt < 0.005) return uv;\n"
-            + "  vec2 target = vec2(0.50, 0.62);\n"
-            + "  vec2 lj = vec2(0.31, 0.54); vec2 rj = vec2(0.69, 0.54); vec2 ch = vec2(0.50, 0.70);\n"
-            + "  float r2 = 0.28 * 0.28;\n"
-            + "  vec2 sh = vec2(0.0, 0.0);\n"
-            + "  vec2 dl = uv - lj; float d2l = dot(dl, dl);\n"
-            + "  if (d2l < r2) { float wl = 1.0 - d2l / r2; sh += (target - lj) * (wl * wl * wl) * (slimAmt * 0.095); }\n"
-            + "  vec2 dr = uv - rj; float d2r = dot(dr, dr);\n"
-            + "  if (d2r < r2) { float wr = 1.0 - d2r / r2; sh += (target - rj) * (wr * wr * wr) * (slimAmt * 0.095); }\n"
-            + "  vec2 dc = uv - ch; float d2c = dot(dc, dc);\n"
-            + "  if (d2c < 0.0484) { float wc = 1.0 - d2c / 0.0484; sh += vec2(0.0, -0.022) * (wc * wc) * slimAmt; }\n"
-            + "  return clamp(uv - sh, vec2(0.001, 0.001), vec2(0.999, 0.999));\n"
-            + "}\n"
             + "vec2 kxMirrorYuvUv(vec2 uv, float mirrorOut) {\n"
             + "  if (mirrorOut < 0.5) return uv;\n"
             + "  if (abs(xUnit.x) >= abs(xUnit.y)) {\n"
@@ -768,7 +711,6 @@ public final class VideoCallBeautyFilter {
             + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
             + "  uv = kxMirrorYuvUv(uv, mirrorOut);\n"
             + "  if (studioOn < 0.5) return texture2D(tex, uv).rgb;\n"
-            + "  uv = kxYuvSlimUv(uv, " + UNIFORM_B + ".w);\n"
             + "  vec3 c = texture2D(tex, uv).rgb;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
             + "  float skin = kxYuvSkin(c);\n"
@@ -829,7 +771,7 @@ public final class VideoCallBeautyFilter {
         final boolean[] draftUpgradeNative = { initial.upgradeNative };
         final boolean[] draftMirrorOutgoing = { initial.mirrorOutgoing };
         final int[] draftVals = {
-            initial.smoothPct, initial.brightPct, initial.rosyPct, initial.warmthPct, initial.clarityPct, initial.slimPct
+            initial.smoothPct, initial.brightPct, initial.rosyPct, initial.warmthPct, initial.clarityPct
         };
         final boolean[] binding = { false };
 
@@ -868,13 +810,13 @@ public final class VideoCallBeautyFilter {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final TextView[] presetChips = new TextView[PRESETS.length];
-        final SeekBar[] seekBars = new SeekBar[6];
-        final TextView[] valueLabels = new TextView[6];
+        final SeekBar[] seekBars = new SeekBar[5];
+        final TextView[] valueLabels = new TextView[5];
         final CompoundButton[] masterSwitchRef = { null };
 
         Runnable persistLive = () -> {
             Config next = new Config(draftEnabled[0], draftUpgradeNative[0],
-                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
+                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
                 draftMirrorOutgoing[0]);
             next.save(activity);
             if (onChanged != null) onChanged.run();
@@ -887,7 +829,7 @@ public final class VideoCallBeautyFilter {
                     masterSwitchRef[0].setChecked(draftEnabled[0]);
                 }
                 Config cur = new Config(draftEnabled[0], draftUpgradeNative[0],
-                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
+                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
                     draftMirrorOutgoing[0]);
                 int matched = cur.matchingPreset();
                 for (int i = 0; i < presetChips.length; i++) {
@@ -900,7 +842,7 @@ public final class VideoCallBeautyFilter {
                     presetChips[i].setTextColor(active ? accent : textColor);
                     presetChips[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
                 }
-                for (int i = 0; i < 6; i++) {
+                for (int i = 0; i < 5; i++) {
                     seekBars[i].setProgress(draftVals[i]);
                     if (i == 3) {
                         int delta = draftVals[i] - 50;
@@ -974,7 +916,7 @@ public final class VideoCallBeautyFilter {
                 ZaloUi.px(activity, 12), ZaloUi.px(activity, 6));
             chip.setOnClickListener(v -> {
                 try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
-                System.arraycopy(PRESETS[idx], 0, draftVals, 0, 6);
+                System.arraycopy(PRESETS[idx], 0, draftVals, 0, 5);
                 if (!draftEnabled[0]) draftEnabled[0] = true;
                 syncUi.run();
                 persistLive.run();
@@ -988,26 +930,24 @@ public final class VideoCallBeautyFilter {
         presetScroll.addView(presetRow);
         body.addView(presetScroll);
 
-        // 6 fine-tuning sliders
+        // 5 fine-tuning sliders
         String[] sliderLabels = vi
             ? new String[] {
                 "M\u1ecbn da t\u00e1ch t\u1ea7n s\u1ed1 (TikTok v3)",
                 "S\u00e1ng da t\u1ef1 nhi\u00ean",
                 "H\u1ed3ng h\u00e0o r\u1ea1ng r\u1ee1",
                 "T\u00f4ng m\u00e0u (L\u1ea1nh \u2194 \u1ea4m)",
-                "\u0110\u1ed9 n\u00e9t m\u1eaft & chi ti\u1ebft",
-                "Thon g\u1ecdn m\u1eb7t (V-Line GPU)"
+                "\u0110\u1ed9 n\u00e9t m\u1eaft & chi ti\u1ebft"
             }
             : new String[] {
                 "Skin smoothing (TikTok Freq-Sep v3)",
                 "Adaptive radiance",
                 "Ros\u00e9 undertone",
                 "Studio tone (Cool \u2194 Warm)",
-                "Eye & detail clarity",
-                "Face slimming (V-Line GPU)"
+                "Eye & detail clarity"
             };
 
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 5; i++) {
             final int slot = i;
             LinearLayout hdr = new LinearLayout(activity);
             hdr.setOrientation(LinearLayout.HORIZONTAL);
@@ -1063,7 +1003,7 @@ public final class VideoCallBeautyFilter {
         resetBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 10), ZaloUi.px(activity, 8));
         resetBtn.setOnClickListener(v -> {
-            System.arraycopy(PRESETS[DEFAULT_PRESET], 0, draftVals, 0, 6);
+            System.arraycopy(PRESETS[DEFAULT_PRESET], 0, draftVals, 0, 5);
             syncUi.run();
             persistLive.run();
             Toast.makeText(activity,
