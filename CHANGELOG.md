@@ -1,3 +1,9 @@
+## [1.137.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.1...v1.137.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* **locket,instagram,zalo:** add 5 CCD digicam filters ([#148](https://github.com/k4z3x0r/kazexor-patches/issues/148)), block Instagram Meta Verified/Subscriptions upsells, and add instant pause sync for Zalo 0MB Google Photos ([2e38def](https://github.com/k4z3x0r/kazexor-patches/commit/2e38def3837978963765695f61f2afb59a20a42c))
+
 ## [1.137.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.136.0...v1.137.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
