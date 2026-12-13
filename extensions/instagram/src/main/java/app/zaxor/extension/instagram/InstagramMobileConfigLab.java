@@ -86,7 +86,21 @@ public final class InstagramMobileConfigLab {
                             "Prefer Hardware AV1/HEVC Video Decode",
                             "Giảm nóng máy và tiết kiệm pin khi lướt Reels dài",
                             "Prefers hardware AV1/HEVC video decoding for cooler Reels playback",
-                            AuroraFlagLabStore.ValueKind.BOOL, "true", "playback")
+                            AuroraFlagLabStore.ValueKind.BOOL, "true", "playback"),
+                    new AuroraFlagLabStore.FlagPreset(
+                            "ig_hide_meta_verified_upsells",
+                            "Ẩn lời mời mua tích xanh Meta Verified",
+                            "Suppress Meta Verified Subscription Upsells",
+                            "Ẩn các biểu ngữ & lời nhắc đăng ký gói trả phí Meta Verified phía client",
+                            "Suppresses client-side Meta Verified subscription banners and prompts",
+                            AuroraFlagLabStore.ValueKind.BOOL, "true", "clean"),
+                    new AuroraFlagLabStore.FlagPreset(
+                            "ig_hide_creator_subscriptions_upsells",
+                            "Ẩn bảng mời đăng ký Hội viên trả phí",
+                            "Suppress Creator Subscription Upsells",
+                            "Ẩn các thẻ mời mua gói hội viên trả phí xuất hiện trong trang cá nhân & bảng tin",
+                            "Hides client-side paid creator subscription upsell cards in profile and feed",
+                            AuroraFlagLabStore.ValueKind.BOOL, "true", "clean")
             ));
 
     private InstagramMobileConfigLab() {
@@ -125,6 +139,14 @@ public final class InstagramMobileConfigLab {
         return AuroraFlagLabStore.resolveBoolean(null, APP_ID, "mc:0x" + Long.toHexString(paramId), original, "mobileconfig");
     }
 
+    /** Bytecode hook bridge for Meta MobileConfig `(J)J` / `(JJ)J` getters. */
+    public static long onLongIdLongFlag(long paramId, long original) {
+        if (!isLabActive()) {
+            return original;
+        }
+        return AuroraFlagLabStore.resolveLong(null, APP_ID, "mc:0x" + Long.toHexString(paramId), original, "mobileconfig");
+    }
+
     /** Bytecode hook bridge for Meta MobileConfig `(J)Ljava/lang/String;` getters. */
     public static String onLongIdStringFlag(long paramId, String original) {
         if (!isLabActive()) {
@@ -139,6 +161,22 @@ public final class InstagramMobileConfigLab {
             return original;
         }
         return AuroraFlagLabStore.resolveBoolean(null, APP_ID, key, original, "mobileconfig");
+    }
+
+    /** Bytecode hook bridge for named `(Ljava/lang/String;I)I` config/QE getters. */
+    public static int onNamedIntFlag(String key, int original) {
+        if (!isLabActive() || key == null) {
+            return original;
+        }
+        return (int) AuroraFlagLabStore.resolveLong(null, APP_ID, key, original, "mobileconfig");
+    }
+
+    /** Bytecode hook bridge for named `(Ljava/lang/String;J)J` config/QE getters. */
+    public static long onNamedLongFlag(String key, long original) {
+        if (!isLabActive() || key == null) {
+            return original;
+        }
+        return AuroraFlagLabStore.resolveLong(null, APP_ID, key, original, "mobileconfig");
     }
 
     /** Bytecode hook bridge for named `(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;` config/QE getters. */
