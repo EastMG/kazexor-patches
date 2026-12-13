@@ -404,6 +404,47 @@ public final class PhotosSettingsDialog extends Dialog {
         bindSingleStopSwitch(topRow, sw);
         topRow.addView(sw);
         card.addView(topRow);
+
+        // Issue #171: Optional toggle to hide the in-app Photos X0R entry inside stock Settings
+        View sep = new View(host);
+        sep.setBackgroundColor(aurora.dark ? 0x22FFFFFF : 0x1A000000);
+        LinearLayout.LayoutParams sepLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+        sepLp.topMargin = dp(10);
+        sepLp.bottomMargin = dp(10);
+        card.addView(sep, sepLp);
+
+        LinearLayout hideRow = new LinearLayout(host);
+        hideRow.setOrientation(LinearLayout.HORIZONTAL);
+        hideRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout hideTexts = new LinearLayout(host);
+        hideTexts.setOrientation(LinearLayout.VERTICAL);
+
+        TextView hideTitle = new TextView(host);
+        hideTitle.setText(PhotosI18n.t("Hide in-app Aurora Settings entry", "Ẩn mục Photos X0R trong Cài đặt gốc"));
+        hideTitle.setTextColor(aurora.textPrimary);
+        hideTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        hideTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        hideTexts.addView(hideTitle);
+
+        TextView hideDesc = new TextView(host);
+        hideDesc.setText(PhotosI18n.t(
+                "Hides the Photos X0R row inside Google Photos Settings. Reopen anytime via app-icon long-press -> Photos X0R Settings.",
+                "Ẩn thẻ Photos X0R trong Cài đặt Google Photos. Mở lại bất kỳ lúc nào bằng cách nhấn giữ icon app -> Photos X0R Settings."));
+        hideDesc.setTextColor(aurora.textSecondary);
+        hideDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
+        hideDesc.setPaddingRelative(0, dp(2), dp(8), 0);
+        hideTexts.addView(hideDesc);
+
+        hideRow.addView(hideTexts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final AuroraComponents.AuroraSwitch hideSw = new AuroraComponents.AuroraSwitch(
+                host, aurora, PhotosSettings.isHideInAppSettingsEntry());
+        hideSw.setOnCheckedChangeListener((btn, checked) -> {
+            PhotosSettings.setHideInAppSettingsEntry(checked);
+            PhotosRuntime.refreshActiveWindow();
+        });
+        bindSingleStopSwitch(hideRow, hideSw);
+        hideRow.addView(hideSw);
+        card.addView(hideRow);
         return card;
     }
 

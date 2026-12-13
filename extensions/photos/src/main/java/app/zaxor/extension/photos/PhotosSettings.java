@@ -34,6 +34,7 @@ public final class PhotosSettings {
     public static final String PREFS_NAME = "zaxor_photos_x0r_prefs";
     public static final String KEY_LANGUAGE = "photos_language";
     public static final String KEY_MASTER_PAUSE = "photos_master_pause";
+    public static final String KEY_HIDE_INAPP_SETTINGS_ENTRY = "photos_hide_inapp_settings_entry";
     public static final String KEY_VIEWER_BRIGHTNESS_PCT = "photos_viewer_brightness_pct";
     public static final String KEY_DIMMER_INTENSITY_PCT = "photos_dimmer_intensity_pct";
     public static final String KEY_DIMMER_WARM = "photos_dimmer_warm";
@@ -265,6 +266,18 @@ public final class PhotosSettings {
             sp.edit().putBoolean(KEY_MASTER_PAUSE, paused).apply();
         }
         PhotosDeviceProfileEngine.invalidateCache();
+    }
+
+    public static boolean isHideInAppSettingsEntry() {
+        SharedPreferences sp = prefs;
+        return sp != null && sp.getBoolean(KEY_HIDE_INAPP_SETTINGS_ENTRY, false);
+    }
+
+    public static void setHideInAppSettingsEntry(boolean hide) {
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putBoolean(KEY_HIDE_INAPP_SETTINGS_ENTRY, hide).apply();
+        }
     }
 
     public static boolean isFeatureToggledOn(PhotosPatchFeature feature) {
