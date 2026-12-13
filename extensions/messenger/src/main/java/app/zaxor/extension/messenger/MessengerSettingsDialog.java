@@ -1820,6 +1820,14 @@ public final class MessengerSettingsDialog {
                 MessengerRecalledVaultStudio.show(activity, ui, onFullRebuild);
             });
             ui.add(box, openVault, 2);
+            Button styleBtn = ui.tonalButton(MessengerI18n.t(
+                    "🎨 Tùy chỉnh màu & hiệu ứng chữ thu hồi (" + MessengerSettings.getRecalledTextEffect() + ")",
+                    "🎨 Customize recalled color & text animation (" + MessengerSettings.getRecalledTextEffect() + ")"));
+            styleBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave13Helpers.showRecalledStyleStudioSheet(activity);
+            });
+            ui.add(box, styleBtn, 2);
             ui.add(box, buildNestedSubSwitch(ui,
                     MessengerI18n.t("Gắn nhãn đỏ [Đã thu hồi] trong đoạn chat", "Show crimson [Recalled] badge in chat"),
                     MessengerI18n.t("Đánh dấu rõ ràng tin nhắn văn bản đã bị thu hồi ngay dưới nội dung gốc.",

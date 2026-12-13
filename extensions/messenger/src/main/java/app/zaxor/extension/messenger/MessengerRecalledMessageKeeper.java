@@ -17,16 +17,28 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Build;
+import android.os.SystemClock;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
+import android.text.style.ReplacementSpan;
 import android.text.style.StyleSpan;
+import android.text.style.UpdateAppearance;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -1768,11 +1780,17 @@ public final class MessengerRecalledMessageKeeper {
         }
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(originalText != null ? originalText : "");
+        int bodyEnd = ssb.length();
+        int bodyColor = getRecalledBodyColorInt();
+        String effect = MessengerSettings.getRecalledTextEffect();
+        if (bodyEnd > 0 && bodyColor != 0) {
+            applyRecalledStyleSpans(ssb, 0, bodyEnd, bodyColor, effect, false);
+        }
         if (ssb.length() > 0) ssb.append('\n');
         int start = ssb.length();
         ssb.append(badge);
         int end = ssb.length();
-        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        applyRecalledStyleSpans(ssb, start, end, getRecalledBadgeColorInt(), effect, true);
         ssb.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         ssb.setSpan(new RelativeSizeSpan(0.82f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return ssb;
@@ -1784,9 +1802,154 @@ public final class MessengerRecalledMessageKeeper {
         ssb.append(badge);
         int badgeEnd = ssb.length();
         ssb.append(preview != null ? preview : "");
-        ssb.setSpan(new ForegroundColorSpan(BADGE_CRIMSON), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        String effect = MessengerSettings.getRecalledTextEffect();
+        int badgeColor = getRecalledBadgeColorInt();
+        applyRecalledStyleSpans(ssb, 0, badgeEnd, badgeColor, effect, true);
         ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, badgeEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int bodyColor = getRecalledBodyColorInt();
+        if (bodyColor != 0 && ssb.length() > badgeEnd) {
+            applyRecalledStyleSpans(ssb, badgeEnd, ssb.length(), bodyColor, effect, false);
+        }
         return ssb;
+    }
+
+    public static int getRecalledBadgeColorInt() {
+        return MessengerWave13Helpers.parseHexColorOrDefault(
+                MessengerSettings.getRecalledBadgeHex(), BADGE_CRIMSON);
+    }
+
+    public static int getRecalledBodyColorInt() {
+        String hex = MessengerSettings.getRecalledBodyHex();
+        if (hex == null || hex.trim().isEmpty()) return 0;
+        return MessengerWave13Helpers.parseHexColorOrDefault(hex, 0);
+    }
+
+    public static void applyRecalledStyleSpans(
+            SpannableStringBuilder ssb,
+            int start,
+            int end,
+            int primaryColor,
+            String effect,
+            boolean isBadge
+    ) {
+        if (ssb == null || start < 0 || end <= start || end > ssb.length()) return;
+        String eff = effect != null ? effect : "none";
+        if ("pill".equals(eff) && isBadge) {
+            ssb.setSpan(new RecalledPillSpan(primaryColor), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return;
+        }
+        if ("gradient".equals(eff) || "rainbow".equals(eff) || "glow".equals(eff)
+                || "shimmer".equals(eff) || "pulse".equals(eff)) {
+            ssb.setSpan(new RecalledEffectSpan(primaryColor, eff), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return;
+        }
+        ssb.setSpan(new ForegroundColorSpan(primaryColor), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+
+    private static final class RecalledEffectSpan extends CharacterStyle implements UpdateAppearance {
+        private final int baseColor;
+        private final String effect;
+
+        RecalledEffectSpan(int baseColor, String effect) {
+            this.baseColor = baseColor;
+            this.effect = effect;
+        }
+
+        @Override
+        public void updateDrawState(TextPaint tp) {
+            if (tp == null) return;
+            long now = SystemClock.uptimeMillis();
+            if ("glow".equals(effect)) {
+                tp.setColor(baseColor);
+                tp.setShadowLayer(10f, 0f, 0f, baseColor);
+                return;
+            }
+            if ("pulse".equals(effect)) {
+                double phase = (Math.sin(now / 260.0) + 1.0) * 0.5;
+                int alpha = (int) (135 + 120 * phase);
+                tp.setColor((baseColor & 0x00FFFFFF) | (alpha << 24));
+                tp.setShadowLayer((float) (4.0 + 6.0 * phase), 0f, 0f, baseColor);
+                return;
+            }
+            if ("rainbow".equals(effect)) {
+                int[] colors = new int[]{0xFFFF4D6D, 0xFFF59E0B, 0xFF10B981, 0xFF38BDF8, 0xFFA855F7, 0xFFFF4D6D};
+                LinearGradient lg = new LinearGradient(0f, 0f, 280f, 0f, colors, null, Shader.TileMode.REPEAT);
+                Matrix m = new Matrix();
+                m.setTranslate((now * 0.14f) % 280f, 0f);
+                lg.setLocalMatrix(m);
+                tp.setShader(lg);
+                return;
+            }
+            if ("shimmer".equals(effect)) {
+                int bright = lightenColor(baseColor, 0.72f);
+                int[] colors = new int[]{baseColor, bright, 0xFFFFFFFF, bright, baseColor};
+                LinearGradient lg = new LinearGradient(0f, 0f, 240f, 0f, colors, null, Shader.TileMode.REPEAT);
+                Matrix m = new Matrix();
+                m.setTranslate((now * 0.22f) % 240f, 0f);
+                lg.setLocalMatrix(m);
+                tp.setShader(lg);
+                return;
+            }
+            // "gradient"
+            int accent = MessengerWave13Helpers.getCustomAccentColorInt();
+            int endColor = (accent != baseColor) ? accent : lightenColor(baseColor, 0.45f);
+            LinearGradient lg = new LinearGradient(0f, 0f, 220f, 0f, baseColor, endColor, Shader.TileMode.MIRROR);
+            tp.setShader(lg);
+        }
+
+        private static int lightenColor(int color, float factor) {
+            int a = Color.alpha(color);
+            int r = Math.min(255, (int) (Color.red(color) + (255 - Color.red(color)) * factor));
+            int g = Math.min(255, (int) (Color.green(color) + (255 - Color.green(color)) * factor));
+            int b = Math.min(255, (int) (Color.blue(color) + (255 - Color.blue(color)) * factor));
+            return Color.argb(a, r, g, b);
+        }
+    }
+
+    private static final class RecalledPillSpan extends ReplacementSpan {
+        private final int color;
+        private static final float PAD_X = 14f;
+        private static final float PAD_Y = 4f;
+
+        RecalledPillSpan(int color) {
+            this.color = color;
+        }
+
+        @Override
+        public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
+            return Math.round(paint.measureText(text, start, end) + PAD_X * 2f);
+        }
+
+        @Override
+        public void draw(Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, Paint paint) {
+            float width = paint.measureText(text, start, end) + PAD_X * 2f;
+            Paint.FontMetrics fm = paint.getFontMetrics();
+            float rectTop = y + fm.ascent - PAD_Y;
+            float rectBottom = y + fm.descent + PAD_Y;
+            RectF rect = new RectF(x, rectTop, x + width, rectBottom);
+            float radius = (rectBottom - rectTop) * 0.5f;
+
+            int savedColor = paint.getColor();
+            Paint.Style savedStyle = paint.getStyle();
+            float savedStroke = paint.getStrokeWidth();
+
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor((color & 0x00FFFFFF) | 0x33000000);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(2f);
+            paint.setColor((color & 0x00FFFFFF) | 0xCC000000);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(color);
+            canvas.drawText(text, start, end, x + PAD_X, y, paint);
+
+            paint.setColor(savedColor);
+            paint.setStyle(savedStyle);
+            paint.setStrokeWidth(savedStroke);
+        }
     }
 
     static String formatRestoredEntryBody(MessengerRecalledVaultStore.VaultEntry entry) {
