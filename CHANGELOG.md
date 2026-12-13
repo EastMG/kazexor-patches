@@ -1,3 +1,9 @@
+## [1.137.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.12...v1.137.0-dev.13) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **shared-ui,zalo:** prevent Settings card overlap on narrow screens ([#174](https://github.com/k4z3x0r/kazexor-patches/issues/174)) and add Contacts tab call confirmation (ZALO-NEW-08) ([ec62673](https://github.com/k4z3x0r/kazexor-patches/commit/ec62673406e4c45f44ad4a445b2ee64935e27674))
+
 ## [1.137.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.11...v1.137.0-dev.12) (2026-12-13)
 
 ### 🐛 Bug Fixes
