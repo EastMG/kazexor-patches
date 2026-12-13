@@ -1,3 +1,9 @@
+## [1.137.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.4...v1.137.0-dev.5) (2026-12-13)
+
+### ✨ New Features
+
+* **ui:** add 1-tap Enable All curated hidden flags button to AuroraFlagLabDialog across all 6 apps ([3708ef0](https://github.com/k4z3x0r/kazexor-patches/commit/3708ef05564f52afce5b282bacdbcde592254c02))
+
 ## [1.137.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.3...v1.137.0-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes
