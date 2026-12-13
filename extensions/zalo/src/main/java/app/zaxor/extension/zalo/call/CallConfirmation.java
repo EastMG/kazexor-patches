@@ -8,8 +8,12 @@
  */
 package app.zaxor.extension.zalo.call;
 
+import android.app.Dialog;
 import android.content.Context;
 import android.os.SystemClock;
+import android.widget.Toast;
+
+import java.lang.ref.WeakReference;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -33,6 +37,7 @@ public final class CallConfirmation {
     private static volatile Object bypassChatView;
     private static volatile String bypassActionName;
     private static volatile long bypassAtMs;
+    private static volatile WeakReference<Dialog> activeDialogRef;
 
     public enum CallKind {
         NONE,
@@ -116,12 +121,20 @@ public final class CallConfirmation {
             Context context = extractContext(chatView);
             if (context == null || !isEnabled(context)) return false;
 
+            Dialog existing = activeDialogRef != null ? activeDialogRef.get() : null;
+            if (existing != null && existing.isShowing()) {
+                return true;
+            }
+
             boolean dark = ZaloUi.isDarkMode(context);
             boolean vietnamese = ZaloEnv.isVietnamese(Patch.CONFIRM_BEFORE_CALL, context);
             String peerName = extractPeerName(chatView);
             String[] texts = buildDialogTexts(kind, peerName, vietnamese);
 
-            ZaloUi.confirm(context, dark, texts[0], texts[1], texts[2], texts[3], null, () -> {
+            Dialog shown = ZaloUi.confirm(context, dark, texts[0], texts[1], texts[2], texts[3], () -> {
+                activeDialogRef = null;
+            }, () -> {
+                activeDialogRef = null;
                 bypassChatView = chatView;
                 bypassActionName = actionName;
                 bypassAtMs = SystemClock.uptimeMillis();
@@ -135,11 +148,20 @@ public final class CallConfirmation {
                     ZaxorLog.e(Patch.CONFIRM_BEFORE_CALL, TAG, "confirmed call dispatch failed", failure);
                 }
             });
+            if (shown == null) {
+                String msg = vietnamese
+                        ? "Mở cửa sổ chat đầy đủ để xác nhận cuộc gọi"
+                        : "Open full chat window to confirm call";
+                Toast.makeText(context.getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
+                ZaxorLog.i(Patch.CONFIRM_BEFORE_CALL, TAG, "blocked call without valid activity token kind=" + kind);
+                return true;
+            }
+            activeDialogRef = new WeakReference<>(shown);
             ZaxorLog.i(Patch.CONFIRM_BEFORE_CALL, TAG, "confirm shown kind=" + kind);
             return true;
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CONFIRM_BEFORE_CALL, TAG, "interceptChatAction failed", failure);
-            return false;
+            return true;
         }
     }
 
