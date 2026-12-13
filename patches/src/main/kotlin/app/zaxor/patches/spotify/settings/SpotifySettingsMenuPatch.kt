@@ -76,39 +76,27 @@ val spotifySettingsMenuPatch = patch(
                     manifest.spotifyEl(
                         "activity",
                         "android:name" to SETTINGS_ACTIVITY_NAME,
-                        "android:exported" to "false",
+                        "android:exported" to "true",
                         "android:label" to "Spotify Aurora",
                         "android:theme" to "@android:style/Theme.Translucent.NoTitleBar",
                         "android:configChanges" to "orientation|screenSize|uiMode",
-                    ),
-                )
-            }
-
-            if (mainActivityEl != null) {
-                val hasFilter = (0 until mainActivityEl.childNodes.length).any { idx ->
-                    val n = mainActivityEl.childNodes.item(idx) as? Element ?: return@any false
-                    if (n.tagName != "intent-filter") return@any false
-                    val dataNodes = n.getElementsByTagName("data")
-                    (0 until dataNodes.length).any { dIdx ->
-                        (dataNodes.item(dIdx) as? Element)?.getAttribute("android:scheme") == "zaxor-spotify"
-                    }
-                }
-                if (!hasFilter) {
-                    mainActivityEl.appendChild(
-                        manifest.spotifyEl(
-                            "intent-filter",
-                            children = listOf(
-                                manifest.spotifyEl("action", "android:name" to "android.intent.action.VIEW"),
-                                manifest.spotifyEl("category", "android:name" to "android.intent.category.DEFAULT"),
-                                manifest.spotifyEl(
-                                    "data",
-                                    "android:scheme" to "zaxor-spotify",
-                                    "android:host" to "settings",
+                        children = listOf(
+                            manifest.spotifyEl(
+                                "intent-filter",
+                                children = listOf(
+                                    manifest.spotifyEl("action", "android:name" to "android.intent.action.VIEW"),
+                                    manifest.spotifyEl("category", "android:name" to "android.intent.category.DEFAULT"),
+                                    manifest.spotifyEl("category", "android:name" to "android.intent.category.BROWSABLE"),
+                                    manifest.spotifyEl(
+                                        "data",
+                                        "android:scheme" to "zaxor-spotify",
+                                        "android:host" to "settings",
+                                    ),
                                 ),
                             ),
                         ),
-                    )
-                }
+                    ),
+                )
             }
         }
     }
