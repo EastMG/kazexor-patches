@@ -831,7 +831,7 @@ public final class MessengerSettings {
     }
 
     /**
-     * Exports strictly allowlisted non-sensitive settings to JSON (fixes HushMessenger #318).
+     * Exports strictly allowlisted non-sensitive settings to a portable JSON v1 snapshot.
      */
     public static String exportJson() {
         try {

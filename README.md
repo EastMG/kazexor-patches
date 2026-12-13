@@ -6,7 +6,7 @@
 
 [![Thêm vào Morphe](https://img.shields.io/badge/%E2%9E%95_TH%C3%8AM_V%C3%80O_MORPHE_(1_CH%E1%BA%A0M)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![463 Patches · 8 Apps](https://img.shields.io/badge/463_B%E1%BA%A3n_V%C3%A1-8_%E1%BB%A8ng_D%E1%BB%A5ng-10B981?style=for-the-badge)
+![524 Patches · 8 Apps](https://img.shields.io/badge/524_B%E1%BA%A3n_V%C3%A1-8_%E1%BB%A8ng_D%E1%BB%A5ng-10B981?style=for-the-badge)
 ![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
 ![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Ng%C3%B4n_Ng%E1%BB%AF-0EA5E9?style=for-the-badge)
 
@@ -22,7 +22,7 @@
 > https://github.com/k4z3x0r/kazexor-patches
 > ```
 
-**KazeXor Patches** là kho **nghiên cứu kỹ thuật dịch ngược & bản vá Android không cần root 100% Clean-Room** do **k4z3x0r** phát triển độc lập, tập trung chuyên sâu vào **8 ứng dụng chủ lực** (**`463` bản vá độc quyền không trùng tên · `0` file nguồn ngoài · `550+` công tắc bật/tắt sống**). Mọi công tắc đều bật/tắt trực tiếp trong ứng dụng, tự ẩn phần chưa chọn lúc patch (`Zero Dead Hub Controls`) và không hardcode ký hiệu làm rối mã (`Zero Hardcoded R8`).
+**KazeXor Patches** là kho **nghiên cứu kỹ thuật dịch ngược & bản vá Android không cần root 100% Clean-Room** do **k4z3x0r** phát triển độc lập, tập trung chuyên sâu vào **8 ứng dụng chủ lực** (**`524` bản vá độc quyền không trùng tên · `0` file nguồn ngoài · `550+` công tắc bật/tắt sống**). Mọi công tắc đều bật/tắt trực tiếp trong ứng dụng, tự ẩn phần chưa chọn lúc patch (`Zero Dead Hub Controls`) và không hardcode ký hiệu làm rối mã (`Zero Hardcoded R8`).
 
 ---
 
@@ -34,13 +34,13 @@
 | :--- | :--- |
 | **🧊 Nền tảng `shared-ui`** | **Aurora X0R v5.1 Spatial Glass** (`120Hz` + Blur API 31+), **Thẻ Settings độc quyền** (nút nổi `X0R` mặc định TẮT), **222 ngôn ngữ (17 RTL)**, **Safe Mode 1 chạm & Backup `.kxprof`** *...và còn nữa!* |
 | **💬 Zalo (`61` bản vá)** | **VietQR 45+ ngân hàng + Chia tiền & Máy tính trong chat**, **Ghi âm cuộc gọi 100% thuần Java**, **Kính lỏng PrismGlass AGSL**, **Chống lừa đảo Punycode + Đóng dấu CCCD**, **Két AES-256 `.kxv` & Anti-Recall Vault** *...và còn nữa!* |
-| **💙 Messenger (`111` bản vá)** | **Aurora Glass Engine** (`RenderNode` API 31+), **Chế độ Bóng Ma** (ẩn Đã xem / Đang nhập / Story), **Tẩy sạch Meta AI**, **Két tin nhắn thu hồi**, **Gửi ảnh/video gốc không nén** *...và còn nữa!* |
-| **🎬 Netflix (`71` bản vá)** | Thư viện native AArch64 **`libkxguard.so`** tự viết (giữ nguyên **Widevine L1 / Dolby Vision**), **Phụ đề ngoài `.srt/.vtt` & Song ngữ**, **Chống spoil tập phim**, **382 mã thể loại ẩn & 5-Band Cinema EQ** *...và còn nữa!* |
+| **💙 Messenger (`151` bản vá)** | **Aurora Glass Engine** (`RenderNode` API 31+), **Chế độ Bóng Ma** (ẩn Đã xem / Đang nhập / Story), **Tẩy sạch Meta AI**, **Két tin nhắn thu hồi**, **Gửi ảnh/video gốc không nén** *...và còn nữa!* |
+| **🎬 Netflix (`72` bản vá)** | Thư viện native AArch64 **`libkxguard.so`** tự viết (giữ nguyên **Widevine L1 / Dolby Vision**), **Phụ đề ngoài `.srt/.vtt` & Song ngữ**, **Chống spoil tập phim**, **382 mã thể loại ẩn & 5-Band Cinema EQ** *...và còn nữa!* |
 | **📸 Locket Widget (`65` bản vá)** | **Pure Native Kotlin `2.2.3` (`O(1)` Remote Config)**, **Đăng ảnh Thư viện 1 chạm + chuyển mã HEVC → AVC**, **22 Studio sáng tạo** (*Custom `.cube` 3D LUT · Dual-Cam PiP · 4-Shot Photobooth*) *...và còn nữa!* |
-| **🗺️ Google Maps (`48` bản vá)** | **5 Phòng Lab Apex** (*Chiếu gương kính lái OLED HUD · G-Force & Auto-SOS · Tối ưu lộ trình 25 điểm · Radar vệ tinh GNSS L5*), **AMOLED `#000000`**, **Offline Maps `+10` năm**, **VIETMAP LIVE & MicroG-RE** *...và còn nữa!* |
-| **🎵 Spotify (`40` bản vá)** | **Chặn kệ promo & quảng cáo Esperanto**, **Smart Sleep Timer Pro** (lắc để gia hạn), **Profile âm lượng riêng từng tai nghe Bluetooth**, **5-Band EQ & True Black OLED** *...và còn nữa!* |
-| **🖼️ Google Photos (`36` bản vá)** | **`PhotosMicroGMddBridge`** sửa triệt để lỗi **`0 MB` tải model AI** trên MicroG-RE, **`Auto 4K XL`**, **Tẩy EXIF/GPS không suy hao**, **Dọn ảnh trùng SHA-256 / ảnh mờ & 26 Quick Studios** *...và còn nữa!* |
-| **📷 Instagram (`31` bản vá)** | **Ghost Story / Ghost DM / Stealth Typing**, **Lọc sạch quảng cáo & gợi ý Feed/Reels**, **Tẩy link tracking (`igsh`/`utm_*`)**, **AMOLED Dark & Khóa PIN PBKDF2** *...và còn nữa!* |
+| **🗺️ Google Maps (`49` bản vá)** | **5 Phòng Lab Apex** (*Chiếu gương kính lái OLED HUD · G-Force & Auto-SOS · Tối ưu lộ trình 25 điểm · Radar vệ tinh GNSS L5*), **AMOLED `#000000`**, **Offline Maps `+10` năm**, **VIETMAP LIVE & MicroG-RE** *...và còn nữa!* |
+| **🎵 Spotify (`47` bản vá)** | **Chặn kệ promo & quảng cáo Esperanto**, **Smart Sleep Timer Pro** (lắc để gia hạn), **Profile âm lượng riêng từng tai nghe Bluetooth**, **5-Band EQ & True Black OLED** *...và còn nữa!* |
+| **🖼️ Google Photos (`37` bản vá)** | **`PhotosMicroGMddBridge`** sửa triệt để lỗi **`0 MB` tải model AI** trên MicroG-RE, **`Auto 4K XL`**, **Tẩy EXIF/GPS không suy hao**, **Dọn ảnh trùng SHA-256 / ảnh mờ & 26 Quick Studios** *...và còn nữa!* |
+| **📷 Instagram (`42` bản vá)** | **Ghost Story / Ghost DM / Stealth Typing**, **Lọc sạch quảng cáo & gợi ý Feed/Reels**, **Tẩy link tracking (`igsh`/`utm_*`)**, **AMOLED Dark & Khóa PIN PBKDF2** *...và còn nữa!* |
 
 ---
 
@@ -120,7 +120,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/%E2%9E%95_ADD_TO_MORPHE_(1--TAP)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![463 Patches · 8 Apps](https://img.shields.io/badge/463_Patches-8_Apps-10B981?style=for-the-badge)
+![524 Patches · 8 Apps](https://img.shields.io/badge/524_Patches-8_Apps-10B981?style=for-the-badge)
 ![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
 ![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Languages-0EA5E9?style=for-the-badge)
 
@@ -136,7 +136,7 @@
 > https://github.com/k4z3x0r/kazexor-patches
 > ```
 
-**KazeXor Patches** is an independent **100% Clean-Room non-root Android reverse-engineering & patching suite** authored by **k4z3x0r**, laser-focused on **8 flagship apps** (**`463` Unique Modular Patches · `0` third-party source files · `550+` live switches**). Every feature toggles live inside the app, hides unselected controls cleanly (`Zero Dead Hub Controls`), and avoids hardcoded obfuscation (`Zero Hardcoded R8`).
+**KazeXor Patches** is an independent **100% Clean-Room non-root Android reverse-engineering & patching suite** authored by **k4z3x0r**, laser-focused on **8 flagship apps** (**`524` Unique Modular Patches · `0` third-party source files · `550+` live switches**). Every feature toggles live inside the app, hides unselected controls cleanly (`Zero Dead Hub Controls`), and avoids hardcoded obfuscation (`Zero Hardcoded R8`).
 
 ---
 
@@ -148,13 +148,13 @@
 | :--- | :--- |
 | **🧊 Shared `shared-ui`** | **Aurora X0R v5.1 Spatial Glass** (`120Hz` + API 31+ Blur), **Exclusive In-App Settings Entry** (Floating `X0R` Pill default OFF), **222 Languages (17 RTL)**, **1-Tap Safe Mode & `.kxprof` Backup** *...and more!* |
 | **💬 Zalo (`61` patches)** | **45-Bank NAPAS VietQR + Bill Splitter & Inline Chat Calc**, **100% Pure-Java Call Recorder**, **PrismGlass AGSL**, **Punycode Anti-Phishing & ID Watermark**, **AES-256 `.kxv` Vault & Anti-Recall Vault** *...and more!* |
-| **💙 Messenger (`111` patches)** | **Aurora Glass Engine** (`RenderNode` API 31+), **Full Ghost Suite** (Read/Delivery/Typing/Story), **Purge Meta AI**, **Recalled Message Vault**, **Lossless Original Photo & Zero-Reencode Video** *...and more!* |
-| **🎬 Netflix (`71` patches)** | Clean-room AArch64 **`libkxguard.so`** (**Widevine L1 / Dolby Vision** intact), **External `.srt/.vtt` & Dual Subtitles**, **Anti-Spoiler Blur**, **382 Hidden Genre Codes & 5-Band Cinema EQ** *...and more!* |
+| **💙 Messenger (`151` patches)** | **Aurora Glass Engine** (`RenderNode` API 31+), **Full Ghost Suite** (Read/Delivery/Typing/Story), **Purge Meta AI**, **Recalled Message Vault**, **Lossless Original Photo & Zero-Reencode Video** *...and more!* |
+| **🎬 Netflix (`72` patches)** | Clean-room AArch64 **`libkxguard.so`** (**Widevine L1 / Dolby Vision** intact), **External `.srt/.vtt` & Dual Subtitles**, **Anti-Spoiler Blur**, **382 Hidden Genre Codes & 5-Band Cinema EQ** *...and more!* |
 | **📸 Locket Widget (`65` patches)** | **Pure Native Kotlin `2.2.3` (`O(1)` Remote Config)**, **1-Tap Gallery Upload + HEVC → AVC Transcode**, **22 Creative Studios** (*Custom `.cube` 3D LUT · Dual-Cam PiP · 4-Shot Photobooth*) *...and more!* |
-| **🗺️ Google Maps (`48` patches)** | **5 Apex Labs** (*OLED Windshield HUD · G-Force & Auto-SOS · 25-Stop TSP Route Optimizer · GNSS L5 Radar*), **True `#000000` AMOLED**, **`+10y` Offline Maps**, **VIETMAP LIVE & MicroG-RE** *...and more!* |
-| **🎵 Spotify (`40` patches)** | **Esperanto & Home/Browse Promo Blocker**, **Smart Sleep Timer Pro** (shake-to-extend), **Per-Device Bluetooth Volume Profiles**, **5-Band EQ & True Black OLED** *...and more!* |
-| **🖼️ Google Photos (`36` patches)** | **`PhotosMicroGMddBridge`** fixing **`0 MB` AI downloads** on MicroG-RE, **`Auto 4K XL`**, **Lossless EXIF/GPS Scrubber**, **SHA-256 Duplicate / Blur Cleaner & 26 Quick Studios** *...and more!* |
-| **📷 Instagram (`31` patches)** | **Ghost Story / Ghost DM / Stealth Typing**, **Feed/Reels Ad & Declutter Filters**, **Clean Share Tracking URLs (`igsh`/`utm_*`)**, **AMOLED Dark & PBKDF2 PIN Lock** *...and more!* |
+| **🗺️ Google Maps (`49` patches)** | **5 Apex Labs** (*OLED Windshield HUD · G-Force & Auto-SOS · 25-Stop TSP Route Optimizer · GNSS L5 Radar*), **True `#000000` AMOLED**, **`+10y` Offline Maps**, **VIETMAP LIVE & MicroG-RE** *...and more!* |
+| **🎵 Spotify (`47` patches)** | **Esperanto & Home/Browse Promo Blocker**, **Smart Sleep Timer Pro** (shake-to-extend), **Per-Device Bluetooth Volume Profiles**, **5-Band EQ & True Black OLED** *...and more!* |
+| **🖼️ Google Photos (`37` patches)** | **`PhotosMicroGMddBridge`** fixing **`0 MB` AI downloads** on MicroG-RE, **`Auto 4K XL`**, **Lossless EXIF/GPS Scrubber**, **SHA-256 Duplicate / Blur Cleaner & 26 Quick Studios** *...and more!* |
+| **📷 Instagram (`42` patches)** | **Ghost Story / Ghost DM / Stealth Typing**, **Feed/Reels Ad & Declutter Filters**, **Clean Share Tracking URLs (`igsh`/`utm_*`)**, **AMOLED Dark & PBKDF2 PIN Lock** *...and more!* |
 
 ---
 

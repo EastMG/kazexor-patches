@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Complete, URL-verified upstream attribution directory for the **8 applications** currently distributed in KazeXor Patches (`Messenger`, `Netflix`, `Locket Widget`, `Zalo`, `Google Maps`, `Spotify`, `Google Photos`, and `Instagram` — **463 patches**, `100%` Clean-Room with `modified_by=0` across all source files), separated cleanly from third-party libraries and historical removed-app attributions.  
+> **Scope:** Complete, URL-verified upstream attribution directory for the **8 applications** currently distributed in KazeXor Patches (`Messenger`, `Netflix`, `Locket Widget`, `Zalo`, `Google Maps`, `Spotify`, `Google Photos`, and `Instagram` — **524 patches**, `100%` Clean-Room with `modified_by=0` across all source files), separated cleanly from third-party libraries and historical removed-app attributions.  
 > **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub on `2026-12-12`.
@@ -19,21 +19,21 @@ All active upstream links below were verified live against GitHub on `2026-12-12
 
 ## 2. Current 8-Application Clean-Room Portfolio (`modified_by = 0`)
 
-### Instagram (`com.instagram.android` — 31 patches · 100% Clean-Room KazeXor)
+### Instagram (`com.instagram.android` — 42 patches · 100% Clean-Room KazeXor)
 
-- **Origin:** Independently reverse-engineered and authored from scratch for stock `com.instagram.android` `458.0.0.58.163` / `457.0.0.55.73`. Zero copied upstream Kotlin/Java/XML sources (`modified_by=0`).
+- **Origin:** Independently reverse-engineered and authored from scratch for stock `com.instagram.android` `458.0.0.58.163`. Zero copied upstream Kotlin/Java/XML sources (`modified_by=0`).
 - **Original KazeXor Innovations:** Aurora X0R v5.1 Hub, Ghost Story / Ghost DM Read-Receipt / Stealth Typing, Feed/Reels/Explore declutter & ad filters, Reels playback & audio controls, Clean Share Tracking URLs (`igsh`/`utm_*`), Zero Advertising ID guard, PBKDF2 PIN lock, HTTP/SOCKS5 proxy router, and side-by-side clone support.
 
-### Spotify (`com.spotify.music` — 40 patches · 100% Clean-Room KazeXor)
+### Spotify (`com.spotify.music` — 47 patches · 100% Clean-Room KazeXor)
 
 - **Origin:** Independently reverse-engineered and authored from scratch on stock `com.spotify.music` `9.2.8.2987` (`149442989`). Zero copied upstream Kotlin/Java/XML sources (`modified_by=0`, `0` name collisions across 16+ Spotify Morphe repos).
 - **Original KazeXor Innovations:** Register-isolated `zaxorBootstrap`, zero-reflection `ProtobufList` Home/Browse section filter, Smart Sleep Timer Pro, per-device BT/wired volume profiles, Ear Health ceiling, 5-Band EQ Studio, offline track notes & timestamp vault, Local Quick-Pins, True Black OLED Audio Surface, PBKDF2 PIN lock, and Aurora X0R v5.1 Hub.
 
-### Messenger (`com.facebook.orca` — 111 patches · 100% Clean-Room KazeXor)
+### Messenger (`com.facebook.orca` — 151 patches · 100% Clean-Room KazeXor)
 
-- **Origin:** Independently engineered and clean-room re-architected for stock `com.facebook.orca` `590.x` (`modified_by=0`, `0` third-party copyrights, `0` name collisions across 44 live Morphe repos). Legacy third-party glass helpers were replaced by KazeXor's Android `RenderNode`/`RenderEffect` Aurora Glass Engine, and all reflection paths were migrated to `AuroraReflectCache`.
+- **Origin:** Independently engineered and clean-room re-architected for stock `com.facebook.orca` `590.0.0.61.199` (`modified_by=0`, `0` third-party copyrights, `0` name collisions across 44 live Morphe repos). Legacy third-party glass helpers were replaced by KazeXor's Android `RenderNode`/`RenderEffect` Aurora Glass Engine, and all reflection paths were migrated to `AuroraReflectCache`.
 
-### Google Maps (`com.google.android.apps.maps` — 48 patches · 100% Clean-Room KazeXor)
+### Google Maps (`com.google.android.apps.maps` — 49 patches · 100% Clean-Room KazeXor)
 
 - **Origin:** Re-architected from scratch after removing the legacy overlapping Maps bundle in `v1.96.0`. Zero copied upstream Kotlin/Java/XML sources (`modified_by=0`, verified by `MapsExtensionSyncTest` and `provenance_attribution_gate.py --strict`).
 - **Original KazeXor Innovations:** 5 Apex Labs (OLED Windshield HUD, G-Force/Lean/Sprint/Auto-SOS, Offline TSP 2-Opt Route Optimizer, Offline Geo-Fence Arrival Alarm, GNSS L5 Skyplot + Tunnel DR), Smart GMS Location Service Router (`#84`), Live Material 3 AMOLED Dynamic Surface Engine & Better Offline Maps (`#85`), 3-layer Play Protect Uncertified guard, and Aurora X0R v5.1 Hub.
