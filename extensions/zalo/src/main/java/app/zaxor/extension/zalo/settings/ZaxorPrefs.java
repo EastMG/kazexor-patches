@@ -540,6 +540,8 @@ public final class ZaxorPrefs {
     public static final String VIDEO_BEAUTY_WARMTH = "video_beauty_warmth";
     /** Studio Beauty selective eye & detail clarity sharpening (0..100). */
     public static final String VIDEO_BEAUTY_CLARITY = "video_beauty_clarity";
+    /** Studio Beauty real-time GPU V-Line face slimming intensity (0..100); default 0. */
+    public static final String VIDEO_BEAUTY_SLIM = "video_beauty_slim";
     /** Clean-room 20-feature wave preferences: */
     /** Long-press Peek & Pop read-only chat preview (zero read receipts); default on. */
     public static final String CHAT_PEEK_PREVIEW = "chat_peek_preview";
