@@ -75,13 +75,13 @@ public final class VideoCallBeautyFilter {
 
     /** { smooth, bright, rosy, warmth, clarity } in 0..100 (warmth 50 = neutral). */
     static final int[][] PRESETS = {
-        { 52, 24, 18, 54, 35 }, // Natural Silk
-        { 64, 32, 40, 56, 38 }, // Rosé Glow
-        { 76, 48, 24, 46, 44 }, // K-Beauty Porcelain
-        { 58, 30, 26, 68, 40 }, // Golden Studio
-        { 88, 38, 22, 52, 28 }, // Soft Airbrush
-        { 30, 18, 10, 52, 48 }, // Subtle Clean
-        { 94, 46, 30, 52, 52 }, // TikTok Studio
+        { 56, 24, 18, 54, 38 }, // Natural Silk
+        { 68, 32, 40, 56, 40 }, // Rosé Glow
+        { 80, 48, 24, 46, 46 }, // K-Beauty Porcelain
+        { 62, 30, 26, 68, 42 }, // Golden Studio
+        { 90, 40, 24, 52, 34 }, // Soft Airbrush
+        { 32, 18, 10, 52, 50 }, // Subtle Clean
+        { 96, 48, 30, 52, 56 }, // TikTok Studio
     };
 
     public static final int DEFAULT_PRESET = PRESET_NATURAL_SILK;
@@ -112,9 +112,16 @@ public final class VideoCallBeautyFilter {
         public final int rosyPct;
         public final int warmthPct;
         public final int clarityPct;
+        public final boolean mirrorOutgoing;
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct) {
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, false);
+        }
+
+        public Config(boolean enabled, boolean upgradeNative,
+                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct,
+                boolean mirrorOutgoing) {
             this.enabled = enabled;
             this.upgradeNative = upgradeNative;
             this.smoothPct = clampPct(smoothPct);
@@ -122,6 +129,7 @@ public final class VideoCallBeautyFilter {
             this.rosyPct = clampPct(rosyPct);
             this.warmthPct = clampPct(warmthPct);
             this.clarityPct = clampPct(clarityPct);
+            this.mirrorOutgoing = mirrorOutgoing;
         }
 
         public float smoothNorm() {
@@ -158,13 +166,13 @@ public final class VideoCallBeautyFilter {
 
         public static Config defaults() {
             return new Config(false, true,
-                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY);
+                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, false);
         }
 
         public static Config forPreset(boolean enabled, boolean upgradeNative, int presetIndex) {
             int idx = presetIndex >= 0 && presetIndex < PRESETS.length ? presetIndex : DEFAULT_PRESET;
             int[] p = PRESETS[idx];
-            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4]);
+            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], false);
         }
 
         public static Config fromPrefs(Context context) {
@@ -176,7 +184,8 @@ public final class VideoCallBeautyFilter {
             int rosy = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_ROSY, DEFAULT_ROSY);
             int warmth = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_WARMTH, DEFAULT_WARMTH);
             int clarity = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_CLARITY, DEFAULT_CLARITY);
-            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity);
+            boolean mirrorOut = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, false);
+            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, mirrorOut);
         }
 
         public void save(Context context) {
@@ -190,6 +199,7 @@ public final class VideoCallBeautyFilter {
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_ROSY, rosyPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_WARMTH, warmthPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_CLARITY, clarityPct)
+                .putBoolean(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, mirrorOutgoing)
                 .apply();
             invalidateCache();
         }
@@ -253,6 +263,7 @@ public final class VideoCallBeautyFilter {
     private static volatile UniformUploader uniformUploader = GLES_UNIFORM_UPLOADER;
     private static volatile Config cachedConfig;
     private static volatile long cachedAtMs;
+    private static volatile boolean frontCameraActive = true;
 
     static void setShaderCompilerForTest(ShaderCompiler compiler) {
         shaderCompiler = compiler != null ? compiler : GLES_SHADER_COMPILER;
@@ -274,7 +285,65 @@ public final class VideoCallBeautyFilter {
         PENDING_USE_SHADER.remove();
         shaderCompiler = GLES_SHADER_COMPILER;
         uniformUploader = GLES_UNIFORM_UPLOADER;
+        frontCameraActive = true;
         invalidateCache();
+    }
+
+    static void setFrontCameraActiveForTest(boolean front) {
+        frontCameraActive = front;
+    }
+
+    /**
+     * Hooked at entry of {@code org.webrtc.Camera1Session.startCapturing()} so outgoing mirror
+     * applies strictly to the front selfie camera and leaves the rear camera unmirrored.
+     */
+    @SuppressWarnings("deprecation")
+    public static void onCameraStarted(android.hardware.Camera.CameraInfo info) {
+        if (info != null) {
+            frontCameraActive = info.facing == android.hardware.Camera.CameraInfo.CAMERA_FACING_FRONT;
+        }
+    }
+
+    /**
+     * Hooked at entry of {@code org.webrtc.MediaCodecVideoEncoder.encodeTexture} (Hardware surface
+     * encoder — primary path on modern Android devices) and {@code org.webrtc.YuvConverter.convert}
+     * (Software I420 fallback). Right-multiplies the 4x4 column-major texture transform matrix by
+     * {@code RendererCommon.horizontalFlipMatrix()} when Mirror Outgoing Selfie is enabled on the
+     * front camera, flipping the outgoing encoded frame horizontally in every orientation without
+     * affecting the local preview ({@code EglRenderer}) or rear camera.
+     */
+    public static float[] transformOutgoingMatrix(float[] matrix) {
+        if (matrix == null || matrix.length != 16) {
+            return matrix;
+        }
+        if (!frontCameraActive) {
+            return matrix;
+        }
+        try {
+            Config cfg = readCachedConfig();
+            if (!cfg.mirrorOutgoing) {
+                return matrix;
+            }
+            return multiplyHorizontalFlip(matrix);
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG, "outgoing mirror matrix skipped", failure);
+            return matrix;
+        }
+    }
+
+    /**
+     * Computes {@code m * horizontalFlipMatrix()} in OpenGL column-major 4x4 layout where
+     * {@code horizontalFlipMatrix()} maps {@code (x, y, z, 1) -> (1 - x, y, z, 1)}.
+     */
+    static float[] multiplyHorizontalFlip(float[] m) {
+        float[] out = new float[16];
+        for (int r = 0; r < 4; r++) {
+            out[r] = -m[r];
+            out[4 + r] = m[4 + r];
+            out[8 + r] = m[8 + r];
+            out[12 + r] = m[r] + m[12 + r];
+        }
+        return out;
     }
 
     private static void drainGlErrors(UniformUploader uploader) {
@@ -308,6 +377,10 @@ public final class VideoCallBeautyFilter {
     public static String formatSummary(Context context, boolean vi) {
         Config cfg = Config.fromPrefs(context);
         if (!cfg.enabled) {
+            if (cfg.mirrorOutgoing) {
+                return vi ? "L\u1eadt g\u01b0\u01a1ng g\u1eedi \u0111i \u00b7 L\u00e0m \u0111\u1eb9p t\u1ef1 \u0111\u1ed9ng t\u1eaft"
+                          : "Mirror outgoing ON \u00b7 Auto beauty off";
+            }
             if (cfg.upgradeNative) {
                 return vi
                     ? "T\u1eaft t\u1ef1 \u0111\u1ed9ng \u00b7 \u0110ang n\u00e2ng c\u1ea5p b\u1ed9 l\u1ecdc g\u1ed1c c\u1ee7a Zalo"
@@ -316,8 +389,12 @@ public final class VideoCallBeautyFilter {
             return vi ? "\u0110ang t\u1eaft" : "Off";
         }
         String name = presetName(cfg.matchingPreset(), vi);
-        return name + " \u00b7 " + (vi ? "M\u1ecbn " : "Smooth ") + cfg.smoothPct + "%"
+        String summary = name + " \u00b7 " + (vi ? "M\u1ecbn " : "Smooth ") + cfg.smoothPct + "%"
             + " \u00b7 " + (vi ? "S\u00e1ng " : "Glow ") + cfg.brightPct + "%";
+        if (cfg.mirrorOutgoing) {
+            summary += vi ? " \u00b7 L\u1eadt g\u01b0\u01a1ng" : " \u00b7 Mirror";
+        }
+        return summary;
     }
 
     // ==================== WebRTC GlShader bytecode hooks ====================
@@ -511,13 +588,16 @@ public final class VideoCallBeautyFilter {
             + "  float y = dot(c, vec3(0.299, 0.587, 0.114));\n"
             + "  float cb = 0.5 - 0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b;\n"
             + "  float cr = 0.5 + 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b;\n"
-            + "  float dCb = (cb - 0.42) / 0.115;\n"
-            + "  float dCr = (cr - 0.585) / 0.095;\n"
+            + "  float dCb = (cb - 0.42) / 0.120;\n"
+            + "  float dCr = (cr - 0.585) / 0.100;\n"
             + "  float ellipse = dCb * dCb + dCr * dCr;\n"
-            + "  float chroma = 1.0 - smoothstep(0.62, 1.55, ellipse);\n"
-            + "  float lum = smoothstep(0.10, 0.24, y) * (1.0 - smoothstep(0.86, 0.98, y));\n"
-            + "  float warmBias = smoothstep(-0.02, 0.055, c.r - c.b);\n"
+            + "  float chroma = 1.0 - smoothstep(0.60, 1.60, ellipse);\n"
+            + "  float lum = smoothstep(0.09, 0.23, y) * (1.0 - smoothstep(0.87, 0.985, y));\n"
+            + "  float warmBias = smoothstep(-0.025, 0.050, c.r - c.b);\n"
             + "  return clamp(chroma * lum * warmBias, 0.0, 1.0);\n"
+            + "}\n"
+            + "float kxHardLight(float x) {\n"
+            + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
             + "vec3 kxApplyStudioBeauty(vec2 uv, vec3 central, float nativeMode) {\n"
             + "  float studioOn = " + UNIFORM_B + ".z;\n"
@@ -526,43 +606,54 @@ public final class VideoCallBeautyFilter {
             + "  if (active < 0.005) {\n"
             + "    return central;\n"
             + "  }\n"
-            + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.56);\n"
+            + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.58);\n"
             + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.22);\n"
             + "  float rosyAmt = studioOn > 0.5 ? " + UNIFORM_A + ".z : max(" + UNIFORM_A + ".z, 0.16);\n"
             + "  float warmthAmt = studioOn > 0.5 ? " + UNIFORM_A + ".w : " + UNIFORM_A + ".w * 0.5;\n"
-            + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.34);\n"
+            + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.36);\n"
             + "  float skin = kxSkinMask(central);\n"
-            + "  vec2 s1 = vec2(0.00240, 0.00340) * (0.75 + 1.15 * smoothAmt);\n"
-            + "  vec2 s2 = s1 * 2.35;\n"
-            + "  float invRange = 1.0 / (0.014 + 0.026 * smoothAmt + 0.058 * smoothAmt * smoothAmt);\n"
-            + "  float centerW = mix(1.45, 0.45, smoothAmt);\n"
+            + "  vec2 s1 = vec2(0.00220, 0.00310) * (0.75 + 1.10 * smoothAmt);\n"
+            + "  vec2 s2 = s1 * 2.20;\n"
+            + "  vec2 s3 = s1 * 3.70;\n"
+            + "  float invRange = 1.0 / (0.015 + 0.030 * smoothAmt + 0.068 * smoothAmt * smoothAmt);\n"
+            + "  float invWide = invRange * 1.35;\n"
+            + "  float centerW = mix(1.35, 0.38, smoothAmt);\n"
             + "  vec3 sum = central * centerW;\n"
             + "  float wSum = centerW;\n"
             + "  vec3 t; vec3 d; float w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.95 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.72 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 1.00 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.80 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s3 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invWide); sum += t * w; wSum += w;\n"
             + "  vec3 smoothCol = sum / wSum;\n"
-            + "  float skinBlend = clamp(smoothAmt * (0.18 + 0.80 * skin), 0.0, 0.96);\n"
+            + "  float hp = clamp(central.g - smoothCol.g + 0.5, 0.0, 1.0);\n"
+            + "  hp = kxHardLight(kxHardLight(kxHardLight(hp)));\n"
+            + "  float edgeKeep = smoothstep(0.16, 0.52, abs(hp - 0.5) * 2.0);\n"
+            + "  float skinBlend = clamp(smoothAmt * (0.22 + 0.78 * skin) * (1.0 - edgeKeep * 0.55), 0.0, 0.97);\n"
             + "  vec3 outCol = mix(central, smoothCol, skinBlend);\n"
             + "  float luma = dot(outCol, vec3(0.299, 0.587, 0.114));\n"
             + "  float midtone = clamp(4.0 * luma * (1.0 - luma), 0.0, 1.0);\n"
-            + "  float shadowLift = (1.0 - luma) * (1.0 - luma) * skin * smoothAmt * 0.14;\n"
-            + "  vec3 lift = (outCol * (1.0 - outCol) * 2.35 + 0.075 * (1.0 - outCol));\n"
-            + "  outCol += lift * brightAmt * (0.13 + 0.17 * skin) + vec3(shadowLift);\n"
-            + "  outCol += vec3(0.078, -0.010, 0.012) * rosyAmt * skin * midtone;\n"
+            + "  float shadowLift = (1.0 - luma) * (1.0 - luma) * skin * smoothAmt * 0.16;\n"
+            + "  vec3 lift = (outCol * (1.0 - outCol) * 2.45 + 0.080 * (1.0 - outCol));\n"
+            + "  outCol += lift * brightAmt * (0.14 + 0.18 * skin) + vec3(shadowLift);\n"
+            + "  outCol += vec3(0.082, -0.010, 0.012) * rosyAmt * skin * midtone;\n"
             + "  outCol += vec3(0.058, 0.012, -0.058) * warmthAmt * (0.45 + 0.55 * midtone);\n"
             + "  vec3 detail = central - smoothCol;\n"
-            + "  float sharpMask = (1.0 - skin * 0.78) * clarityAmt * 0.85;\n"
+            + "  float sharpMask = (1.0 - skin * 0.80) * clarityAmt * 0.92;\n"
             + "  outCol += detail * sharpMask;\n"
             + "  return clamp(outCol, 0.0, 1.0);\n"
             + "}\n";
@@ -660,35 +751,41 @@ public final class VideoCallBeautyFilter {
             + "  float e = ((cb - 0.42) / 0.115) * ((cb - 0.42) / 0.115) + ((cr - 0.585) / 0.095) * ((cr - 0.585) / 0.095);\n"
             + "  return clamp((1.0 - smoothstep(0.62, 1.55, e)) * smoothstep(0.10, 0.24, y) * (1.0 - smoothstep(0.86, 0.98, y)) * smoothstep(-0.02, 0.055, c.r - c.b), 0.0, 1.0);\n"
             + "}\n"
+            + "float kxYuvHardLight(float x) {\n"
+            + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
+            + "}\n"
             + "vec3 kxSampleBeauty(vec2 uv) {\n"
+            + "  if (" + UNIFORM_B + ".z < 0.5) return texture2D(tex, uv).rgb;\n"
             + "  vec3 c = texture2D(tex, uv).rgb;\n"
-            + "  if (" + UNIFORM_B + ".z < 0.005) return c;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
             + "  float skin = kxYuvSkin(c);\n"
-            + "  vec2 sx = xUnit * (2.6 + 3.2 * sm);\n"
+            + "  vec2 sx = xUnit * (2.6 + 3.4 * sm);\n"
             + "  vec2 sy = vec2(-sx.y, sx.x);\n"
-            + "  vec2 d1 = (sx + sy) * 1.45;\n"
-            + "  vec2 d2 = (sx - sy) * 1.45;\n"
-            + "  float invR = 1.0 / (0.014 + 0.026 * sm + 0.058 * sm * sm);\n"
-            + "  float cW = mix(1.40, 0.48, sm);\n"
+            + "  vec2 d1 = (sx + sy) * 1.50;\n"
+            + "  vec2 d2 = (sx - sy) * 1.50;\n"
+            + "  float invR = 1.0 / (0.015 + 0.030 * sm + 0.068 * sm * sm);\n"
+            + "  float cW = mix(1.35, 0.40, sm);\n"
             + "  vec3 sum = c * cW; float wS = cW; vec3 t; vec3 d; float w;\n"
-            + "  t = texture2D(tex, uv + sx).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - sx).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv + sy).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - sy).rgb; d = t - c; w = 0.95 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv + d1).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - d1).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv + d2).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
-            + "  t = texture2D(tex, uv - d2).rgb; d = t - c; w = 0.70 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + sx).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - sx).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + sy).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - sy).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + d1).rgb; d = t - c; w = 0.78 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - d1).rgb; d = t - c; w = 0.78 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv + d2).rgb; d = t - c; w = 0.78 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
+            + "  t = texture2D(tex, uv - d2).rgb; d = t - c; w = 0.78 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
             + "  vec3 smCol = sum / wS;\n"
-            + "  vec3 outC = mix(c, smCol, clamp(sm * (0.18 + 0.80 * skin), 0.0, 0.96));\n"
+            + "  float hp = clamp(c.g - smCol.g + 0.5, 0.0, 1.0);\n"
+            + "  hp = kxYuvHardLight(kxYuvHardLight(kxYuvHardLight(hp)));\n"
+            + "  float edgeKeep = smoothstep(0.16, 0.52, abs(hp - 0.5) * 2.0);\n"
+            + "  vec3 outC = mix(c, smCol, clamp(sm * (0.22 + 0.78 * skin) * (1.0 - edgeKeep * 0.55), 0.0, 0.97));\n"
             + "  float y = dot(outC, vec3(0.299, 0.587, 0.114));\n"
             + "  float mid = clamp(4.0 * y * (1.0 - y), 0.0, 1.0);\n"
-            + "  float shLift = (1.0 - y) * (1.0 - y) * skin * sm * 0.14;\n"
-            + "  outC += (outC * (1.0 - outC) * 2.35 + 0.075 * (1.0 - outC)) * " + UNIFORM_A + ".y * (0.13 + 0.17 * skin) + vec3(shLift);\n"
-            + "  outC += vec3(0.078, -0.010, 0.012) * " + UNIFORM_A + ".z * skin * mid;\n"
+            + "  float shLift = (1.0 - y) * (1.0 - y) * skin * sm * 0.16;\n"
+            + "  outC += (outC * (1.0 - outC) * 2.45 + 0.080 * (1.0 - outC)) * " + UNIFORM_A + ".y * (0.14 + 0.18 * skin) + vec3(shLift);\n"
+            + "  outC += vec3(0.082, -0.010, 0.012) * " + UNIFORM_A + ".z * skin * mid;\n"
             + "  outC += vec3(0.058, 0.012, -0.058) * " + UNIFORM_A + ".w * (0.45 + 0.55 * mid);\n"
-            + "  outC += (c - smCol) * (1.0 - skin * 0.78) * " + UNIFORM_B + ".x * 0.75;\n"
+            + "  outC += (c - smCol) * (1.0 - skin * 0.80) * " + UNIFORM_B + ".x * 0.85;\n"
             + "  return clamp(outC, 0.0, 1.0);\n"
             + "}\n"
             + "void main() {\n"
@@ -717,6 +814,7 @@ public final class VideoCallBeautyFilter {
         Config initial = Config.fromPrefs(activity);
         final boolean[] draftEnabled = { initial.enabled };
         final boolean[] draftUpgradeNative = { initial.upgradeNative };
+        final boolean[] draftMirrorOutgoing = { initial.mirrorOutgoing };
         final int[] draftVals = {
             initial.smoothPct, initial.brightPct, initial.rosyPct, initial.warmthPct, initial.clarityPct
         };
@@ -763,7 +861,8 @@ public final class VideoCallBeautyFilter {
 
         Runnable persistLive = () -> {
             Config next = new Config(draftEnabled[0], draftUpgradeNative[0],
-                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4]);
+                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
+                draftMirrorOutgoing[0]);
             next.save(activity);
             if (onChanged != null) onChanged.run();
         };
@@ -775,7 +874,8 @@ public final class VideoCallBeautyFilter {
                     masterSwitchRef[0].setChecked(draftEnabled[0]);
                 }
                 Config cur = new Config(draftEnabled[0], draftUpgradeNative[0],
-                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4]);
+                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
+                    draftMirrorOutgoing[0]);
                 int matched = cur.matchingPreset();
                 for (int i = 0; i < presetChips.length; i++) {
                     boolean active = i == matched;
@@ -824,6 +924,17 @@ public final class VideoCallBeautyFilter {
                 persistLive.run();
             });
 
+        // Outgoing Mirror Selfie switch
+        addDialogSwitch(body, activity,
+            vi ? "L\u1eadt g\u01b0\u01a1ng camera g\u1eedi \u0111i (Selfie qua g\u01b0\u01a1ng)" : "Mirror outgoing selfie video",
+            vi ? "\u0110\u1ea3o ngang h\u00ecnh g\u1eedi sang m\u00e1y \u0111\u1ed1i ph\u01b0\u01a1ng cho kh\u1edbp h\u01b0\u1edbng g\u01b0\u01a1ng b\u1ea1n th\u1ea5y (ho\u1ea1t \u0111\u1ed9ng k\u1ec3 c\u1ea3 khi t\u1eaft l\u00e0m \u0111\u1eb9p)"
+               : "Flips outgoing front-camera video horizontally so the remote caller sees the same mirrored selfie view you see",
+            draftMirrorOutgoing[0], dark, subColor, checked -> {
+                if (binding[0]) return;
+                draftMirrorOutgoing[0] = checked;
+                persistLive.run();
+            });
+
         // Preset strip
         TextView presetHeader = ZaloUi.text(activity,
             vi ? "B\u1ed9 l\u1ecdc c\u00e0i s\u1eb5n (ch\u1ea1m \u0111\u1ec3 \u00e1p d\u1ee5ng ngay)" : "Studio presets (tap to apply live)", dark);
@@ -867,14 +978,14 @@ public final class VideoCallBeautyFilter {
         // 5 fine-tuning sliders
         String[] sliderLabels = vi
             ? new String[] {
-                "M\u1ecbn da gi\u1eef n\u00e9t (Bilateral)",
+                "M\u1ecbn da t\u00e1ch t\u1ea7n s\u1ed1 (TikTok v3)",
                 "S\u00e1ng da t\u1ef1 nhi\u00ean",
                 "H\u1ed3ng h\u00e0o r\u1ea1ng r\u1ee1",
                 "T\u00f4ng m\u00e0u (L\u1ea1nh \u2194 \u1ea4m)",
                 "\u0110\u1ed9 n\u00e9t m\u1eaft & chi ti\u1ebft"
             }
             : new String[] {
-                "Skin smoothing (Bilateral)",
+                "Skin smoothing (TikTok Freq-Sep v3)",
                 "Adaptive radiance",
                 "Ros\u00e9 undertone",
                 "Studio tone (Cool \u2194 Warm)",

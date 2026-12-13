@@ -76,7 +76,7 @@ public final class SpotifySettingsDialog extends Dialog {
 
     static AuroraTokens.BrandSpec brandSpecFor(Activity activity) {
         return new AuroraTokens.BrandSpec(
-                "Spotify X0R",
+                "Spotify Aurora",
                 "Clean-Room Audio, Declutter & Privacy Suite",
                 BuildConfig.BUNDLE_VERSION,
                 AuroraHubChrome.resolveHostVersion(activity),
@@ -85,7 +85,7 @@ public final class SpotifySettingsDialog extends Dialog {
                 ACCENT_CYAN,
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v5.1 Spatial Glass Hub (Themes, 200+ Languages, Safe Mode, Crash Flight Recorder & .kxprof Backup)",
+                        "Aurora v5.1 Spatial Glass Hub (Themes, 200+ Languages, Safe Mode, Crash Flight Recorder & .kxprof Backup)",
                         "40 clean-room non-root KazeXor patches for Spotify 9.2.8.2987: CMP Popup Discard, Home/Browse Proto Ad & WatchFeed Filter, Smart Sleep Timer Pro (Fade + Shake), Per-Device BT Volume Profiles, Ear Health Ceiling, Audio Clarity EQ, Now Playing Touch Lock & Vol-Key Skip, Driving HUD, Personal Track Notes Vault, Local Quick-Pins, Clean Share Links, Zero Ad-ID & PBKDF2 App Lock",
                         "Built on MorpheApp patcher framework • 100% Independent Clean-Room KazeXor Patches (GPL-3.0)"
                 }
@@ -279,9 +279,9 @@ public final class SpotifySettingsDialog extends Dialog {
 
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(makeText(t("Master Pause (Stock Behavior)", "Tạm dừng toàn bộ X0R (Về bản gốc)"), 14f, aurora.textPrimary, true));
+        col.addView(makeText(t("Master Pause (Stock Behavior)", "Tạm dừng toàn bộ Aurora (Về bản gốc)"), 14f, aurora.textPrimary, true));
         col.addView(makeText(t("Temporarily bypass all runtime switches without losing settings.",
-                "Tạm ngưng mọi công tắc X0R để so sánh bản gốc mà không mất cấu hình."), 11.5f, aurora.textSecondary, false));
+                "Tạm ngưng mọi công tắc Aurora để so sánh bản gốc mà không mất cấu hình."), 11.5f, aurora.textSecondary, false));
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final AuroraComponents.AuroraSwitch sw = new AuroraComponents.AuroraSwitch(host, aurora, paused);
@@ -304,6 +304,11 @@ public final class SpotifySettingsDialog extends Dialog {
         strip.setOrientation(LinearLayout.HORIZONTAL);
         int count = 0;
 
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.X0R_SETTINGS_HUB)) {
+            strip.addView(makeStudioChip(t("Hidden Lab (18 Flags)", "Cờ ẩn Lab (18 cờ)"),
+                    v -> showHiddenLabDialog()));
+            count++;
+        }
         if (SpotifySettings.isApplied(SpotifyPatchFeature.SMART_SLEEP_TIMER_PRO)) {
             long rem = SpotifyAudioGuard.getSleepRemainingSeconds();
             String lbl = rem > 0
@@ -391,7 +396,7 @@ public final class SpotifySettingsDialog extends Dialog {
 
     private View buildSearchBar() {
         EditText et = new EditText(host);
-        et.setHint(t("Search applied Spotify X0R features...", "Tìm tính năng Spotify X0R đã cài..."));
+        et.setHint(t("Search applied Spotify Aurora features...", "Tìm tính năng Spotify Aurora đã cài..."));
         et.setHintTextColor(aurora.textSecondary);
         et.setTextColor(aurora.textPrimary);
         et.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
@@ -701,6 +706,42 @@ public final class SpotifySettingsDialog extends Dialog {
                     SpotifySettings.putInt(SpotifySettings.KEY_PIN_LIMIT, Integer.parseInt(opts[which]));
                     rebuildUi();
                 }).show();
+    }
+
+    private void showHiddenLabDialog() {
+        final String[] keys = {
+                SpotifySettings.KEY_LAB_KARAOKE,
+                SpotifySettings.KEY_LAB_TRANSCRIPT_PIP,
+                SpotifySettings.KEY_LAB_PLAYBACK_UX,
+                SpotifySettings.KEY_LAB_DJ_CAR
+        };
+        final String[] labels = {
+                t("Karaoke Vocal Removal (2 flags)", "Tách lời hát Karaoke (2 cờ)"),
+                t("Podcast Transcripts & Video PiP (6 flags)", "Bản chép Podcast & Video PiP (6 cờ)"),
+                t("Speed v2, Sleep Fade, Queue Peek & EQ (7 flags)", "Tốc độ v2, Hẹn giờ mượt, Queue & EQ (7 cờ)"),
+                t("DJ Persona v2 & Car Lossless Badge (3 flags)", "DJ Persona v2 & Nhãn Lossless ô tô (3 cờ)")
+        };
+        final boolean[] checked = new boolean[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            checked[i] = SpotifySettings.isLabEnabled(keys[i]);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(host);
+        b.setTitle(t("Spotify Hidden Features Lab (18 Flags)", "Phòng thí nghiệm Cờ ẩn Spotify (18 cờ)"));
+        b.setMultiChoiceItems(labels, checked, (d, which, isChecked) -> {
+            checked[which] = isChecked;
+            SpotifySettings.setLabEnabled(keys[which], isChecked);
+        });
+        b.setNeutralButton(t("Enable All", "Bật hết"), (d, w) -> {
+            for (String k : keys) {
+                SpotifySettings.setLabEnabled(k, true);
+            }
+            Toast.makeText(host, t("Enabled all 18 Spotify Hidden Lab flags — restart Spotify to apply",
+                    "Đã bật toàn bộ 18 cờ ẩn Spotify — khởi động lại app để áp dụng"), Toast.LENGTH_LONG).show();
+        });
+        b.setPositiveButton(t("Done", "Xong"), (d, w) ->
+                Toast.makeText(host, t("Saved Hidden Lab flags (restart Spotify to refresh cached flags)",
+                        "Đã lưu cờ ẩn (khởi động lại Spotify để làm mới cờ)"), Toast.LENGTH_SHORT).show());
+        b.show();
     }
 
     // ---- Layout helpers ----

@@ -22,9 +22,40 @@ import app.zaxor.patches.spotify.shared.SpotifyConstants.SETTINGS_ACTIVITY_NAME
 import app.zaxor.patches.spotify.shared.SpotifyFeatureId
 import app.zaxor.patches.spotify.shared.applySpotifyDefault
 import app.zaxor.patches.spotify.shared.ensureSpotifyApplicationOnCreateHooked
+import app.zaxor.patches.spotify.shared.hookRemoteConfigBooleanFlags
 import app.zaxor.patches.spotify.shared.markSpotifyFeatureApplied
 import app.zaxor.patches.spotify.shared.spotifyEl
 import org.w3c.dom.Element
+
+private val SPOTIFY_LAB_KARAOKE_FLAGS = listOf(
+    "enable_vocal_removal",
+    "enable_vocal_removal_mask_v2",
+)
+
+private val SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS = listOf(
+    "enable_transcript_npv",
+    "enable_transcript_translation",
+    "enable_podcast_chapter_transcripts",
+    "enable_pip_setting",
+    "enable_video_quality_setting",
+    "enable_video_selection_sheet",
+)
+
+private val SPOTIFY_LAB_PLAYBACK_UX_FLAGS = listOf(
+    "enable_speed_control_page",
+    "enable_speed_control_popup_page",
+    "enable_speed_shortcuts_v2",
+    "enable_sleeptimer_fade_out",
+    "enable_queue_peek_on_add",
+    "enable_queued_badge",
+    "enable_equalizer",
+)
+
+private val SPOTIFY_LAB_DJ_CAR_FLAGS = listOf(
+    "enable_dj_persona_v2",
+    "enable_dj_voice_commentary_setting",
+    "enable_lossless_signifiers_when_car_is_connected",
+)
 
 private val spotifyDefaultLanguageOption = stringOption(
     key = "defaultLanguage",
@@ -35,14 +66,14 @@ private val spotifyDefaultLanguageOption = stringOption(
         "English" to "en",
     ),
     title = "Default settings language",
-    description = "Initial language for the Spotify X0R in-app Aurora v5.1 control hub (switchable live anytime).",
+    description = "Initial language for the Spotify Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
     required = true,
 ) { it in setOf("auto", "vi", "en") }
 
 @Suppress("unused")
 val spotifySettingsMenuPatch = patch(
-    name = "Spotify X0R Settings Hub",
-    description = "Installs the in-app Aurora X0R v5.1 Spatial Glass Control Hub, draggable floating X0R pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
+    name = "Spotify Aurora Settings Hub",
+    description = "Installs the in-app Aurora v5.1 Spatial Glass Control Hub, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
     default = true,
 ) {
     category(CATEGORY_SETTINGS)
@@ -54,6 +85,34 @@ val spotifySettingsMenuPatch = patch(
         ensureSpotifyApplicationOnCreateHooked()
         applySpotifyDefault("sp_language", spotifyDefaultLanguageOption.value ?: "auto")
         markSpotifyFeatureApplied(SpotifyFeatureId.X0R_SETTINGS_HUB)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_KARAOKE_FLAGS,
+            predicateMethod = "isLabKaraokeVocalRemovalEnabled",
+            forceTrue = true,
+            requireAtLeast = 1,
+            labelPrefix = "zx_lab_karaoke",
+        )
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS,
+            predicateMethod = "isLabTranscriptAndPipEnabled",
+            forceTrue = true,
+            requireAtLeast = 4,
+            labelPrefix = "zx_lab_txpip",
+        )
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_PLAYBACK_UX_FLAGS,
+            predicateMethod = "isLabPlaybackUxEnabled",
+            forceTrue = true,
+            requireAtLeast = 5,
+            labelPrefix = "zx_lab_playux",
+        )
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_DJ_CAR_FLAGS,
+            predicateMethod = "isLabDjAndCarSignifiersEnabled",
+            forceTrue = true,
+            requireAtLeast = 2,
+            labelPrefix = "zx_lab_djcar",
+        )
 
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element
@@ -77,7 +136,7 @@ val spotifySettingsMenuPatch = patch(
                         "activity",
                         "android:name" to SETTINGS_ACTIVITY_NAME,
                         "android:exported" to "false",
-                        "android:label" to "Spotify X0R",
+                        "android:label" to "Spotify Aurora",
                         "android:theme" to "@android:style/Theme.Translucent.NoTitleBar",
                         "android:configChanges" to "orientation|screenSize|uiMode",
                     ),

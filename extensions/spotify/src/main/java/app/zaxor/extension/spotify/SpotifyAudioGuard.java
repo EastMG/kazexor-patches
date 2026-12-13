@@ -304,8 +304,8 @@ public final class SpotifyAudioGuard {
                 @Override
                 public void run() {
                     Toast.makeText(ctx,
-                            vi ? ("Spotify X0R: Đã gia hạn hẹn giờ ngủ +" + extraMinutes + " phút")
-                                    : ("Spotify X0R: Sleep timer extended +" + extraMinutes + " min"),
+                            vi ? ("Spotify Aurora: Đã gia hạn hẹn giờ ngủ +" + extraMinutes + " phút")
+                                    : ("Spotify Aurora: Sleep timer extended +" + extraMinutes + " min"),
                             Toast.LENGTH_SHORT).show();
                 }
             });
@@ -519,8 +519,8 @@ public final class SpotifyAudioGuard {
                                 lastEarAlertElapsedMs = now;
                                 boolean vi = SpotifySettings.isVietnameseUi();
                                 Toast.makeText(appCtx,
-                                        vi ? ("Spotify X0R Bảo vệ tai: Bạn đã nghe tai nghe " + (continuousPlaySec / 60L) + " phút, hãy nghỉ tai vài phút!")
-                                                : ("Spotify X0R Ear Health: " + (continuousPlaySec / 60L) + " min continuous headphone listening. Take a short break!"),
+                                        vi ? ("Spotify Aurora Bảo vệ tai: Bạn đã nghe tai nghe " + (continuousPlaySec / 60L) + " phút, hãy nghỉ tai vài phút!")
+                                                : ("Spotify Aurora Ear Health: " + (continuousPlaySec / 60L) + " min continuous headphone listening. Take a short break!"),
                                         Toast.LENGTH_LONG).show();
                             }
                         }
@@ -566,8 +566,8 @@ public final class SpotifyAudioGuard {
             lastCurfewAlertElapsedMs = now;
             boolean vi = SpotifySettings.isVietnameseUi();
             Toast.makeText(appCtx,
-                    vi ? ("Spotify X0R Nhắc ngủ: Đã qua " + curfewHour + ":00 — bật Hẹn giờ ngủ Pro để nghỉ sớm nhé!")
-                            : ("Spotify X0R Curfew: Past " + curfewHour + ":00 — consider enabling Sleep Timer Pro!"),
+                    vi ? ("Spotify Aurora Nhắc ngủ: Đã qua " + curfewHour + ":00 — bật Hẹn giờ ngủ Pro để nghỉ sớm nhé!")
+                            : ("Spotify Aurora Curfew: Past " + curfewHour + ":00 — consider enabling Sleep Timer Pro!"),
                     Toast.LENGTH_LONG).show();
         }
     }

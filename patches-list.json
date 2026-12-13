@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.127.0-dev.1",
+  "version": "1.135.0-dev.6",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -48,7 +48,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -272,7 +272,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -314,7 +314,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -364,7 +364,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -650,7 +650,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -693,7 +693,7 @@
         {
           "key": "videoBackupCapMb",
           "title": "Default video backup size cap",
-          "description": "Initial smart video backup limit (adjustable live in Photos X0R without restarting).",
+          "description": "Initial smart video backup limit (adjustable live in Photos Aurora without restarting).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "-1",
@@ -784,7 +784,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -826,7 +826,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -989,7 +989,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -1208,7 +1208,7 @@
         {
           "key": "alternateAppName",
           "title": "Disguise alias: alternate app name",
-          "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside X0R Settings without re-patching.",
+          "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside Aurora Settings without re-patching.",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": null,
@@ -1370,7 +1370,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -1420,7 +1420,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -1533,7 +1533,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -1559,58 +1559,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Aurora X0R v5.1 Settings Hub",
-      "description": "Injects the Aurora X0R v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultLanguage",
-          "title": "Default settings language",
-          "description": "Initial language for the Netflix X0R in-app settings hub (switchable live anytime).",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "auto",
-          "values": {
-            "Auto (Follow System)": "auto",
-            "Tiếng Việt": "vi",
-            "Türkçe": "tr",
-            "English": "en"
-          }
-        }
-      ]
     },
     {
       "name": "Auto-Save Sent, VIP Friends & Batch Exporter",
@@ -1762,7 +1710,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -1835,7 +1783,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -1911,7 +1859,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -2025,7 +1973,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -2268,14 +2216,14 @@
     },
     {
       "name": "Block video ad pre-caching",
-      "description": "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in X0R Hub).",
+      "description": "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Ads & Upsell",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -2311,7 +2259,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -2552,7 +2500,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -2839,7 +2787,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -2875,7 +2823,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3015,7 +2963,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -3253,7 +3201,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -3521,7 +3469,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -3563,7 +3511,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3799,14 +3747,14 @@
     },
     {
       "name": "Custom Spotify app name",
-      "description": "Changes Spotify's launcher display label (e.g. Spotify X0R) so patched or cloned installs stand out cleanly.",
+      "description": "Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.",
       "default": false,
       "category": "Setup & Coexistence",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -3838,7 +3786,7 @@
           "description": "Launcher display name for the patched Spotify app.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Spotify X0R",
+          "default": "Spotify Aurora",
           "values": null
         }
       ]
@@ -3975,14 +3923,14 @@
     },
     {
       "name": "Custom app name & launcher icons",
-      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos X0R) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
+      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
       "default": false,
       "category": "MicroG & System",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4028,13 +3976,13 @@
           "description": "Display name shown on the launcher and Android Recents.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Photos X0R",
+          "default": "Photos Aurora",
           "values": null
         },
         {
           "key": "iconPreset",
           "title": "Initial launcher icon preset",
-          "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos X0R).",
+          "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "prism",
@@ -4088,7 +4036,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4339,7 +4287,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -4471,14 +4419,14 @@
     },
     {
       "name": "Disable Canvas video loops",
-      "description": "Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in X0R Hub).",
+      "description": "Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -4618,14 +4566,14 @@
     },
     {
       "name": "Disable Smart Shuffle defaults & upsells",
-      "description": "Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in X0R Hub).",
+      "description": "Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -4747,7 +4695,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4797,7 +4745,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -4870,7 +4818,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -4912,7 +4860,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4962,7 +4910,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -5100,7 +5048,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -5203,7 +5151,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -5326,7 +5274,7 @@
     },
     {
       "name": "Extended character limit for Notes",
-      "description": "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger X0R: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
+      "description": "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger Aurora: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
       "default": true,
       "category": "Conversations & UX",
       "compatiblePackages": [
@@ -5356,7 +5304,7 @@
         {
           "key": "noteLimit",
           "title": "Default Note character limit",
-          "description": "Default character cap for Messenger Notes (60 to 500, adjustable live inside Messenger X0R).",
+          "description": "Default character cap for Messenger Notes (60 to 500, adjustable live inside Messenger Aurora).",
           "required": true,
           "type": "int (Kotlin reflection is not available)",
           "default": 250,
@@ -5553,7 +5501,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -5691,7 +5639,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -5733,7 +5681,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -5775,7 +5723,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -6062,7 +6010,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6262,7 +6210,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -6409,7 +6357,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6593,14 +6541,14 @@
     },
     {
       "name": "Hide Create (+) navigation entry",
-      "description": "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in X0R Hub).",
+      "description": "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -6696,7 +6644,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6746,7 +6694,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -6812,7 +6760,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7000,14 +6948,14 @@
     },
     {
       "name": "Hide Watch Feed, Stories & video carousels",
-      "description": "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in X0R Hub).",
+      "description": "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Ads & Upsell",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -7036,14 +6984,14 @@
     },
     {
       "name": "Hide audiobooks upsell & podcast hero shelves",
-      "description": "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in X0R Hub).",
+      "description": "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -7072,7 +7020,7 @@
     },
     {
       "name": "Hide chosen chats from list",
-      "description": "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger X0R Vault. [Toggle in Settings: Live]",
+      "description": "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger Aurora Vault. [Toggle in Settings: Live]",
       "default": true,
       "category": "Inbox & Tab Declutter",
       "compatiblePackages": [
@@ -7102,14 +7050,14 @@
     },
     {
       "name": "Hide concerts, merch & live-event clutter",
-      "description": "Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in X0R Hub).",
+      "description": "Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -7175,7 +7123,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7225,7 +7173,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7461,7 +7409,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -7780,7 +7728,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8893,7 +8841,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9202,14 +9150,14 @@
     },
     {
       "name": "Keep screen awake on Lyrics & enhanced lyrics flags",
-      "description": "Keeps the screen awake while toggled on in X0R Hub and enables multi-language and car-player lyrics entry flags.",
+      "description": "Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags.",
       "default": true,
       "category": "Lyrics, Car & Vault",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -9376,7 +9324,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9460,7 +9408,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -9502,7 +9450,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9552,7 +9500,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -9621,7 +9569,7 @@
     },
     {
       "name": "Live Remote Config Flag Explorer",
-      "description": "Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket X0R Settings.",
+      "description": "Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket Aurora Settings.",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
@@ -9757,14 +9705,14 @@
     },
     {
       "name": "Local Quick-Pins launcher dock",
-      "description": "Adds an on-device Quick-Pins dock inside X0R Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap.",
+      "description": "Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap.",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -9800,7 +9748,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -9864,6 +9812,40 @@
       "options": []
     },
     {
+      "name": "Locket Core & Aurora Hub",
+      "description": "Firebase Release Signature Compatibility + Aurora v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Play Store update shield",
       "description": "[Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app",
       "default": false,
@@ -9898,42 +9880,8 @@
       "options": []
     },
     {
-      "name": "Locket X0R Core & Aurora Hub",
-      "description": "Firebase Release Signature Compatibility + Aurora X0R v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.2.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket custom app name",
-      "description": "[Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket X0R / Locket Gold) without changing package ID",
+      "description": "[Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket Aurora / Locket Gold) without changing package ID",
       "default": false,
       "category": "Gold & Appearance",
       "compatiblePackages": [
@@ -9970,7 +9918,7 @@
           "description": "Custom display name shown under the Locket icon on your home screen.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Locket X0R",
+          "default": "Locket Aurora",
           "values": null
         }
       ]
@@ -10164,7 +10112,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10214,7 +10162,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10248,49 +10196,7 @@
       "options": []
     },
     {
-      "name": "Maps Phenotype & Hidden Features Lab",
-      "description": "Adds a live privacy-guarded Phenotype / GServices in-memory hook bridge, flag scanner, override studio, curated 3D/Immersive/Lane/EV hidden feature presets, and structural internal Activity launcher inside Maps X0R Hub. [Off by default, toggle live in Aurora X0R]",
-      "default": true,
-      "category": "Settings & Aurora Hub",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.maps",
-          "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
-          "apkFileType": "APK",
-          "appIconColor": "#14B8A6",
-          "signatures": [
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.49.00.1032234246",
-              "versionCodes": {
-                "ARM64_V8A": 1068916962,
-                "ARMEABI_V7A": 1068916962,
-                "X86_64": 1068916962,
-                "X86": 1068916962
-              },
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Maps X0R Aurora v5.1 Hub & Android 18 Guard",
+      "name": "Maps Aurora Control Hub & Android 18 Guard",
       "description": "[9 Features] • 100% Clean-Room Application Lifecycle Bootstrap (Zero Obfuscated Anchors) • Clean-Room Maps API Identity Bridge (X-Android-Package/X-Android-Cert & Self-Cert Digest) & Play Services Check Guard • Android 15–18 Beta Edge-to-Edge, PendingIntent & Receiver Guard • Aurora X0R v5.1 Spatial Glass Hub (248 Locales / 17 RTL) • Draggable Floating X0R Hub Pill & zaxor-maps://settings Deep Link • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode & Crash Flight Recorder • Portable .kxprof & SAF JSON Backup • Opt-In X0R Update Radar & PII-Redacted Diagnostics",
       "default": true,
       "category": "Settings & Aurora Hub",
@@ -10298,7 +10204,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10333,7 +10239,7 @@
         {
           "key": "defaultLanguage",
           "title": "Default Hub language",
-          "description": "Initial language for the Maps X0R Aurora v5.1 Control Hub (248 locales / 17 RTL switchable live anytime).",
+          "description": "Initial language for the Maps Aurora Aurora v5.1 Control Hub (248 locales / 17 RTL switchable live anytime).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "auto",
@@ -10347,15 +10253,15 @@
       ]
     },
     {
-      "name": "Maps X0R Custom App Name & Vector Adaptive Icon Studio",
-      "description": "[2 Features] • Split-Safe Custom Launcher Name (Default: Maps X0R) • 6 Original KazeXor Geometric VectorDrawable Adaptive Icons (Obsidian Compass, Emerald Route, Neon Pin, Cyber Radar, Midnight OLED, Classic Light — Opt-in)",
+      "name": "Maps Custom App Name & Vector Adaptive Icon Studio",
+      "description": "[2 Features] • Split-Safe Custom Launcher Name (Default: Maps Aurora) • 6 Original KazeXor Geometric VectorDrawable Adaptive Icons (Obsidian Compass, Emerald Route, Neon Pin, Cyber Radar, Midnight OLED, Classic Light — Opt-in)",
       "default": false,
       "category": "System & Coexistence",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10390,10 +10296,10 @@
         {
           "key": "appName",
           "title": "Custom launcher name",
-          "description": "Split-safe launcher and app-switcher display name for Maps X0R.",
+          "description": "Split-safe launcher and app-switcher display name for Maps Aurora.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Maps X0R",
+          "default": "Maps Aurora",
           "values": null
         },
         {
@@ -10417,7 +10323,7 @@
       ]
     },
     {
-      "name": "Maps X0R GmsCore / MicroG-RE Compatibility Bridge",
+      "name": "Maps GmsCore / MicroG-RE Compatibility Bridge",
       "description": "[6 Features] • Complete Clean-Room MicroG-RE / Morphe GmsCore Router (Account Type com.google, 60+ Verified Auth/Location/Places/Phenotype/Clearcut Services & Content URIs) • Injects SPOOFED_PACKAGE_NAME, Official Maps SHA-1 SPOOFED_PACKAGE_SIGNATURE & Scoped <queries> • Relaxes GoogleSignatureVerifier, GooglePlayServicesUtilLight & Phenotype FLAG_SYSTEM for Non-Root Sign-In • Supports Original MicroG Signature-Spoofing ROMs (Opt-in)",
       "default": false,
       "category": "System & Coexistence",
@@ -10425,7 +10331,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10473,7 +10379,7 @@
       ]
     },
     {
-      "name": "Maps X0R HTTPS Proxy & User CA Certificate Trust",
+      "name": "Maps HTTPS Proxy & User CA Certificate Trust",
       "description": "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates for Local Debugging or Enterprise Proxies Without Root (Opt-in)",
       "default": false,
       "category": "System & Coexistence",
@@ -10481,7 +10387,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10515,7 +10421,49 @@
       "options": []
     },
     {
-      "name": "Maps X0R Play Store Auto-Update Version Lock",
+      "name": "Maps Phenotype & Hidden Features Lab",
+      "description": "Adds a live privacy-guarded Phenotype / GServices in-memory hook bridge, flag scanner, override studio, curated 3D/Immersive/Lane/EV hidden feature presets, and structural internal Activity launcher inside Maps X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "Settings & Aurora Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Maps Play Store Auto-Update Version Lock",
       "description": "[1 Feature] • Sets Manifest android:versionCode to Max Int (or Custom) to Block Unwanted Play Store / Aurora Store Overwrites (Opt-in)",
       "default": false,
       "category": "System & Coexistence",
@@ -10523,7 +10471,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10567,7 +10515,7 @@
       ]
     },
     {
-      "name": "Maps X0R Side-by-Side Clone Package",
+      "name": "Maps Side-by-Side Clone Package",
       "description": "[3 Features] • 100% Clean-Room Coexistence Alongside Preinstalled System Google Maps (Essential on Pixel / Android 15–18) • Relocates Package, Authorities, Custom Permissions, Process Names, Activity-Aliases & Android 13–18 DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION • Rewrites Matching Authority String Literals in DEX",
       "default": true,
       "category": "System & Coexistence",
@@ -10575,7 +10523,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -10610,7 +10558,7 @@
         {
           "key": "packageName",
           "title": "Clone package name",
-          "description": "Independent package name so Maps X0R installs cleanly beside preinstalled stock Google Maps.",
+          "description": "Independent package name so Maps Aurora installs cleanly beside preinstalled stock Google Maps.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "com.google.android.apps.maps.x0r",
@@ -10952,6 +10900,51 @@
       "options": []
     },
     {
+      "name": "Messenger Aurora Settings Hub",
+      "description": "Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": "Meta Messenger 590.0.0.61.199 with Zaxor X0R 111-patch curated flagship suite: Recalled & Edit History Vault, Exact Message Timestamps (HH:mm:ss & timezone), Ephemeral Capture & Stealth Screenshot, Per-Chat Biometric Lock, Scheduled Dispatch, Time-Machine Jump, E2EE Pinned Banner, Floating Video Player, Keyword Shield, VIP Radar, Clean Inbox Anti-Spinner, Inline Translator, Phishing Guard, MediaView HD Saver, Smart Auto-Reply, GPU AGSL iOS 27.3 RC Liquid Glass, and Aurora X0R Control Hub.",
+          "apkFileType": "APK",
+          "appIconColor": "#0A66FF",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "590.0.0.61.199",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultLanguage",
+          "title": "Default settings language",
+          "description": "Initial language for the Messenger Aurora in-app settings hub (switchable live anytime).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "auto",
+          "values": {
+            "Auto (Follow System)": "auto",
+            "Tiếng Việt": "vi",
+            "Türkçe": "tr",
+            "English": "en"
+          }
+        }
+      ]
+    },
+    {
       "name": "Messenger MobileConfig & Internal Developer Lab",
       "description": "Adds a live privacy-guarded MobileConfig / Quick Experiments (QE) in-memory hook bridge, flag scanner, override studio, curated hidden Messenger presets, and structural Internal Developer Activity launcher inside Messenger X0R Hub. [Off by default, toggle live in Aurora X0R]",
       "default": true,
@@ -11012,51 +11005,6 @@
       "options": []
     },
     {
-      "name": "Messenger X0R Aurora Settings Hub",
-      "description": "Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.orca",
-          "name": "Messenger",
-          "description": "Meta Messenger 590.0.0.61.199 with Zaxor X0R 111-patch curated flagship suite: Recalled & Edit History Vault, Exact Message Timestamps (HH:mm:ss & timezone), Ephemeral Capture & Stealth Screenshot, Per-Chat Biometric Lock, Scheduled Dispatch, Time-Machine Jump, E2EE Pinned Banner, Floating Video Player, Keyword Shield, VIP Radar, Clean Inbox Anti-Spinner, Inline Translator, Phishing Guard, MediaView HD Saver, Smart Auto-Reply, GPU AGSL iOS 27.3 RC Liquid Glass, and Aurora X0R Control Hub.",
-          "apkFileType": "APK",
-          "appIconColor": "#0A66FF",
-          "signatures": [
-            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
-            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "590.0.0.61.199",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultLanguage",
-          "title": "Default settings language",
-          "description": "Initial language for the Messenger X0R in-app settings hub (switchable live anytime).",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "auto",
-          "values": {
-            "Auto (Follow System)": "auto",
-            "Tiếng Việt": "vi",
-            "Türkçe": "tr",
-            "English": "en"
-          }
-        }
-      ]
-    },
-    {
       "name": "Messenger side-by-side clone package",
       "description": "Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]",
       "default": false,
@@ -11100,7 +11048,7 @@
           "description": "Optional custom launcher label for the cloned install (leave blank to keep default).",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Messenger X0R",
+          "default": "Messenger Aurora",
           "values": null
         }
       ]
@@ -11222,7 +11170,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -11331,7 +11279,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -11366,14 +11314,14 @@
     },
     {
       "name": "Mute heart & UI touch haptics",
-      "description": "Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in X0R Hub).",
+      "description": "Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -11466,14 +11414,14 @@
     },
     {
       "name": "Native Home feed pull-to-refresh",
-      "description": "Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in X0R Hub).",
+      "description": "Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Home & Navigation",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -11573,7 +11521,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -11644,6 +11592,58 @@
       "options": []
     },
     {
+      "name": "Netflix Aurora Settings Hub",
+      "description": "Injects the Aurora v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.95.0 build 3 74836",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultLanguage",
+          "title": "Default settings language",
+          "description": "Initial language for the Netflix Aurora in-app settings hub (switchable live anytime).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "auto",
+          "values": {
+            "Auto (Follow System)": "auto",
+            "Tiếng Việt": "vi",
+            "Türkçe": "tr",
+            "English": "en"
+          }
+        }
+      ]
+    },
+    {
       "name": "Netflix Play Store update shield",
       "description": "[Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK",
       "default": false,
@@ -11696,7 +11696,7 @@
     },
     {
       "name": "Netflix custom app name",
-      "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix X0R) at patch time",
+      "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix Aurora) at patch time",
       "default": false,
       "category": "Appearance & Categories",
       "compatiblePackages": [
@@ -11736,7 +11736,7 @@
           "description": "Custom application label shown in the Android launcher.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Netflix X0R",
+          "default": "Netflix Aurora",
           "values": null
         }
       ]
@@ -11852,7 +11852,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -11922,7 +11922,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -12014,7 +12014,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12090,7 +12090,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12132,7 +12132,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12174,7 +12174,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12216,7 +12216,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12400,7 +12400,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -12442,7 +12442,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -12508,7 +12508,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -12551,7 +12551,7 @@
     },
     {
       "name": "Open settings from logo & menu",
-      "description": "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger X0R Control Hub directly. [Toggle in Settings: Live]",
+      "description": "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger Aurora Control Hub directly. [Toggle in Settings: Live]",
       "default": true,
       "category": "Setup & Coexistence",
       "compatiblePackages": [
@@ -12727,7 +12727,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -12831,7 +12831,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -12867,7 +12867,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -12972,7 +12972,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -13007,14 +13007,14 @@
     },
     {
       "name": "Personal track notes & podcast timestamp vault",
-      "description": "Adds a 100% offline on-device vault inside X0R Hub for track notes, guitar chords and podcast timestamps with JSON clipboard export.",
+      "description": "Adds a 100% offline on-device vault inside Aurora Hub for track notes, guitar chords and podcast timestamps with JSON clipboard export.",
       "default": true,
       "category": "Lyrics, Car & Vault",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -13072,115 +13072,15 @@
       "options": []
     },
     {
-      "name": "Photos Phenotype & Dynamic Flag Lab",
-      "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "name": "Photos Aurora Settings Hub",
+      "description": "[28 Quick Studios] • Aurora v5.1 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, 1-Tap Smart Scenarios & Undo, Safe Mode, Crash Flight Recorder, Update Radar, .kxprof Backup) • Universal Capture Location Engine (JPEG/MP4/PNG/WebP/GIF) & Real-Time Auto-Geo Upload Interceptor • Hardware Target-MB Video Compressor (MediaCodec + Keep GPS) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic & CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor & Stitcher • Takeout JSON->EXIF & GPS Home-Leak Auditor • .nomedia Shield & Batch Renamer • Motion & Ultra HDR Lab • Batch EXIF Date Fixer & Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC->JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run & MicroG Health Monitor",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.4.0.1038368332",
-              "versionCodes": {
-                "ARM64_V8A": 52841751,
-                "X86_64": 52841733
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Photos Play Store update shield",
-      "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
-      "default": false,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.4.0.1038368332",
-              "versionCodes": {
-                "ARM64_V8A": 52841751,
-                "X86_64": 52841733
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Photos X0R settings hub",
-      "description": "[28 Quick Studios] • Aurora X0R v5.1 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, 1-Tap Smart Scenarios & Undo, Safe Mode, Crash Flight Recorder, Update Radar, .kxprof Backup) • Universal Capture Location Engine (JPEG/MP4/PNG/WebP/GIF) & Real-Time Auto-Geo Upload Interceptor • Hardware Target-MB Video Compressor (MediaCodec + Keep GPS) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic & CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor & Stitcher • Takeout JSON->EXIF & GPS Home-Leak Auditor • .nomedia Shield & Batch Renamer • Motion & Ultra HDR Lab • Batch EXIF Date Fixer & Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC->JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run & MicroG Health Monitor",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -13223,7 +13123,7 @@
         {
           "key": "defaultLanguage",
           "title": "Default settings language",
-          "description": "Initial language for the Photos X0R in-app Aurora X0R v5.1 control hub (switchable live anytime).",
+          "description": "Initial language for the Photos Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "auto",
@@ -13237,6 +13137,106 @@
       ]
     },
     {
+      "name": "Photos Phenotype & Dynamic Flag Lab",
+      "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.3.0.1035852144",
+              "versionCodes": {
+                "ARM64_V8A": 52801740,
+                "X86_64": 52801740
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Photos Play Store update shield",
+      "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos Aurora builds",
+      "default": false,
+      "category": "MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.3.0.1035852144",
+              "versionCodes": {
+                "ARM64_V8A": 52801740,
+                "X86_64": 52801740
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Photos zero-telemetry privacy shield",
       "description": "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
       "default": true,
@@ -13245,7 +13245,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -13295,7 +13295,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -13389,7 +13389,7 @@
       "options": []
     },
     {
-      "name": "Player X0R Toolbox, A-B Loop & Anki",
+      "name": "Player Studio Toolbox, A-B Loop & Anki",
       "description": "Draggable Spatial Glass in-player toolbox with precision A-B dialogue loop, -3s @ 0.75x quote study lab, Anki .csv export, and Watch Wrapped.",
       "default": true,
       "category": "Playback & Controls",
@@ -13426,7 +13426,7 @@
       "options": [
         {
           "key": "showPlayerToolboxPill",
-          "title": "Show draggable X0R pill inside player",
+          "title": "Show draggable Studio pill inside player",
           "description": "Displays a subtle translucent floating pill inside PlayerActivity for 1-tap A-B Loop and quick settings.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
@@ -14020,7 +14020,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14070,7 +14070,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -14368,7 +14368,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14528,7 +14528,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14741,7 +14741,7 @@
           "description": "Name displayed in the launcher and Android app settings.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Zalo X0R",
+          "default": "Zalo Aurora",
           "values": null
         }
       ]
@@ -14958,7 +14958,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15058,7 +15058,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -15101,7 +15101,7 @@
         {
           "key": "deviceProfile",
           "title": "Initial Pixel device profile",
-          "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos X0R).",
+          "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos Aurora).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "auto",
@@ -15118,6 +15118,56 @@
       ]
     },
     {
+      "name": "Spotify Aurora Settings Hub",
+      "description": "Installs the in-app Aurora v5.1 Spatial Glass Control Hub, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultLanguage",
+          "title": "Default settings language",
+          "description": "Initial language for the Spotify Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "auto",
+          "values": {
+            "Auto (Follow System)": "auto",
+            "Tiếng Việt": "vi",
+            "English": "en"
+          }
+        }
+      ]
+    },
+    {
       "name": "Spotify Biometric & PBKDF2 PIN lock",
       "description": "Protects Spotify and your listening taste profile behind a PBKDF2-HMAC-SHA256 hashed PIN lock with configurable grace timeout.",
       "default": true,
@@ -15126,7 +15176,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15162,7 +15212,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15198,7 +15248,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15234,7 +15284,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15262,56 +15312,6 @@
       "options": []
     },
     {
-      "name": "Spotify X0R Settings Hub",
-      "description": "Installs the in-app Aurora X0R v5.1 Spatial Glass Control Hub, draggable floating X0R pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.spotify.music",
-          "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
-          "apkFileType": "APK",
-          "appIconColor": "#1DB954",
-          "signatures": [
-            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.2.8.2987",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultLanguage",
-          "title": "Default settings language",
-          "description": "Initial language for the Spotify X0R in-app Aurora v5.1 control hub (switchable live anytime).",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "auto",
-          "values": {
-            "Auto (Follow System)": "auto",
-            "Tiếng Việt": "vi",
-            "English": "en"
-          }
-        }
-      ]
-    },
-    {
       "name": "Spotify clone package",
       "description": "Installs the patched Spotify beside the stock app under a different package name.",
       "default": false,
@@ -15320,7 +15320,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15601,7 +15601,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -15651,7 +15651,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -15754,14 +15754,14 @@
     },
     {
       "name": "Strip Premium tab & upgrade banners",
-      "description": "Turns off Spotify's Premium bottom-navigation tab and Premium marketing entry flags (live-toggleable in X0R Hub).",
+      "description": "Turns off Spotify's Premium bottom-navigation tab and Premium marketing entry flags (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Ads & Upsell",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15917,7 +15917,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -15946,14 +15946,14 @@
     },
     {
       "name": "Suppress player & context upsell indicators",
-      "description": "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in X0R Hub).",
+      "description": "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "Ads & Upsell",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -16056,7 +16056,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -16132,7 +16132,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -16204,7 +16204,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -16287,7 +16287,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -16440,7 +16440,7 @@
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -16540,7 +16540,7 @@
         {
           "key": "defaultCatalogLocale",
           "title": "Default catalog locale",
-          "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix X0R.",
+          "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix Aurora.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "en-US",
@@ -16566,7 +16566,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -16787,7 +16787,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -16872,7 +16872,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -16948,7 +16948,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos Aurora (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -16998,7 +16998,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -17309,7 +17309,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -17343,7 +17343,7 @@
       "options": []
     },
     {
-      "name": "Widget Privacy Blur, Quick Tiles & .zaxor Backup",
+      "name": "Widget Privacy Blur, Quick Tiles & Encrypted Backup",
       "description": "Adds tap-to-shuffle & privacy blur on home widgets, Quick Settings tiles, launcher shortcuts, and encrypted .zaxor backup.",
       "default": true,
       "category": "Widgets & Tools",
@@ -17378,14 +17378,14 @@
     },
     {
       "name": "Windshield HUD Mirror Projection & Quick Cockpit Sheet",
-      "description": "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press X0R Quick Cockpit Sheet.",
+      "description": "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press Quick Cockpit Sheet.",
       "default": true,
       "category": "Display, Thermal & Audio",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -18589,8 +18589,8 @@
       "options": []
     },
     {
-      "name": "Zalo X0R Core & Aurora Hub",
-      "description": "[11 Features] • ARM64 ELF64 Native Signature Fix • Aurora X0R v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In X0R Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
+      "name": "Zalo Core & Aurora Hub",
+      "description": "[11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
       "default": true,
       "category": "Backup & System",
       "compatiblePackages": [
@@ -18634,7 +18634,7 @@
     },
     {
       "name": "Zalo custom app name",
-      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo X0R) without cloning the package",
+      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
       "default": false,
       "category": "Setup & Coexistence",
       "compatiblePackages": [
@@ -18671,21 +18671,21 @@
           "description": "Custom home-screen display name for Zalo.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "Zalo X0R",
+          "default": "Zalo Aurora",
           "values": null
         }
       ]
     },
     {
       "name": "Zero Advertising ID & telemetry hygiene",
-      "description": "Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in X0R Hub.",
+      "description": "Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub.",
       "default": true,
       "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [
@@ -18721,7 +18721,7 @@
         {
           "packageName": "com.google.android.apps.maps",
           "name": "Google Maps",
-          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "description": "100% Clean-Room Maps Aurora: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
           "apkFileType": "APK",
           "appIconColor": "#14B8A6",
           "signatures": [
@@ -18871,14 +18871,14 @@
     },
     {
       "name": "Zero-wait Esperanto ad slot interceptor",
-      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in X0R Hub (experimental opt-in).",
+      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub (experimental opt-in).",
       "default": false,
       "category": "Ads & Upsell",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
           "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+          "description": "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
           "apkFileType": "APK",
           "appIconColor": "#1DB954",
           "signatures": [

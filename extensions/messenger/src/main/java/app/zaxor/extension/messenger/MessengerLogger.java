@@ -52,7 +52,7 @@ public final class MessengerLogger {
                 boolean persistedSafe = prefs.getBoolean(KEY_SAFE_MODE, false);
                 if (persistedSafe) {
                     safeModeActive = true;
-                    w("CrashGuard: Safe mode active from prior startup crashes. Clear in Messenger X0R -> Logs.");
+                    w("CrashGuard: Safe mode active from prior startup crashes. Clear in Messenger Aurora -> Logs.");
                 } else if (windowStart > 0L && (processStartMs - windowStart) > CRASH_WINDOW_MS && count > 0) {
                     prefs.edit().putInt(KEY_CRASH_COUNT, 0).putLong(KEY_CRASH_WINDOW_START, 0L).apply();
                 }

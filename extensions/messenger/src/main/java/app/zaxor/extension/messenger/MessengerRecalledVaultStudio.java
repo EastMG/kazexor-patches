@@ -747,7 +747,7 @@ final class MessengerRecalledVaultStudio {
         try {
             ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm == null) return;
-            ClipData clip = ClipData.newPlainText("Messenger X0R", text);
+            ClipData clip = ClipData.newPlainText("Messenger Aurora", text);
             if (Build.VERSION.SDK_INT >= 33) {
                 PersistableBundle extras = new PersistableBundle();
                 extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);

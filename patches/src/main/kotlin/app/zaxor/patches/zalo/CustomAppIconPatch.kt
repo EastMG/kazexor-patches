@@ -98,7 +98,7 @@ private val alternateAppNameOption = stringOption(
     key = "alternateAppName",
     default = null,
     title = "Disguise alias: alternate app name",
-    description = "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside X0R Settings without re-patching.",
+    description = "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside Aurora Settings without re-patching.",
     required = false,
 )
 

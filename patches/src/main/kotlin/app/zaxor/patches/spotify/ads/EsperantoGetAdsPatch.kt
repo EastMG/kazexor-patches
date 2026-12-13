@@ -55,7 +55,7 @@ internal fun freeLocals(m: Method): Int = (m.implementation?.registerCount ?: 0)
 @Suppress("unused")
 val esperantoGetAdsPatch = patch(
     name = "Zero-wait Esperanto ad slot interceptor",
-    description = "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in X0R Hub (experimental opt-in).",
+    description = "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub (experimental opt-in).",
     default = false,
 ) {
     category(CATEGORY_ADS)

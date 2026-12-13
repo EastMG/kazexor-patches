@@ -45,6 +45,7 @@ public final class LocketPatchesSettings {
     static final String KEY_CUSTOM_CAPTIONS_SPEC = "lp_custom_captions_spec";
     static final String KEY_VIEWFINDER_ICONS_VISIBLE = "lp_viewfinder_icons_visible";
     static final String KEY_FLOATING_HUB_PILL = "lp_floating_hub_pill";
+    static final String KEY_TWO_FINGER_HUB_GESTURE = "lp_two_finger_hub_gesture";
     static final String KEY_LAST_CUSTOM_TIMER_SEC = "lp_last_custom_timer_sec";
 
     private static final EnumSet<LocketPatchFeature> APPLIED =
@@ -357,6 +358,20 @@ public final class LocketPatchesSettings {
     public static void setFloatingHubPillVisible(Context context, boolean visible) {
         setBoolean(context, KEY_FLOATING_HUB_PILL, visible);
         LocketPatchesEntry.refreshFloatingHubPill(context);
+    }
+
+    /**
+     * Live toggle for the 2-finger hold gesture that opens Locket Aurora Settings (#153).
+     * Defaults strictly to {@code false} (OFF) so pinching to zoom the camera never opens
+     * Settings accidentally; users can opt in live from the CHUNG / MASTER section.
+     */
+    public static boolean isTwoFingerHubGestureEnabled() {
+        SharedPreferences prefs = preferences();
+        return prefs != null && prefs.getBoolean(KEY_TWO_FINGER_HUB_GESTURE, false);
+    }
+
+    public static void setTwoFingerHubGestureEnabled(Context context, boolean enabled) {
+        setBoolean(context, KEY_TWO_FINGER_HUB_GESTURE, enabled);
     }
 
     public static Context getAppContext() {

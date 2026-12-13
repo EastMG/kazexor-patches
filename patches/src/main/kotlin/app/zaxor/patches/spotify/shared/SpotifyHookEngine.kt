@@ -248,6 +248,7 @@ internal fun hookRemoteConfigBooleanFlags(
     val forceLiteral = if (forceTrue) "0x1" else "0x0"
 
     classDefForEach { cd ->
+        if (cd.type.startsWith("Lapp/zaxor/")) return@classDefForEach
         val builder = cd.methods.firstOrNull { isFlagListBuilderWithAnyKey(it, flagKeys) } ?: return@classDefForEach
         val getters = resolveFlagGettersByKeys(cd.type, builder.implementation!!.instructions.toList(), flagKeys)
         if (getters.isEmpty()) return@classDefForEach

@@ -271,29 +271,29 @@ public final class ZaloUi {
         boolean tr = !vi && ZaloEnv.isTurkish(context);
         String[] changelog = vi
             ? new String[] {
-                "Aurora X0R v5.0 Spatial Glass: 20 Bản Vá Tinh Hoa (gọt từ 141 bản, mất 0 tính năng), Kính 120Hz & API 31+ Blur",
+                "Aurora v5.0 Spatial Glass: 20 Bản Vá Tinh Hoa (gọt từ 141 bản, mất 0 tính năng), Kính 120Hz & API 31+ Blur",
                 "Độc quyền VN: Quét/Tạo VietQR 45+ Ngân hàng, Che mờ & Đóng dấu CCCD, Két AES-256 (.kxv) & Lịch Im Lặng VIP",
                 "Thẻ giải thích kép Khi BẬT / Khi TẮT trực tiếp trên từng công tắc, hỗ trợ 222+ ngôn ngữ chuẩn RTL",
                 "PrismGlass AGSL tự viết, Ghi âm cuộc gọi thuần Java, Chống lừa đảo Punycode & Chống trễ thông báo"
             }
             : tr
             ? new String[] {
-                "Aurora X0R v5.0 Spatial Glass: 20 Amiral Gemisi Paket, 120Hz yaylı hareket ve API 31+ Bulanıklık",
+                "Aurora v5.0 Spatial Glass: 20 Amiral Gemisi Paket, 120Hz yaylı hareket ve API 31+ Bulanıklık",
                 "Özel Stüdyolar: VietQR, Gizlilik Mozaik, Yerel AES-256 Kasa (.kxv) ve VIP Sessiz Saatler",
                 "Her anahtarda Açık / Kapalı davranış kartları ve 222+ dil RTL desteği",
                 "PrismGlass AGSL, Saf Java Arama Kaydı, Kimlik Avı Koruması ve Hızlı Bildirimler"
             }
             : new String[] {
-                "Aurora X0R v5.0 Spatial Glass: 20 Curated Flagship Suites (consolidated from 141, zero feature loss) & API 31+ Blur",
+                "Aurora v5.0 Spatial Glass: 20 Curated Flagship Suites (consolidated from 141, zero feature loss) & API 31+ Blur",
                 "Exclusive Studios: Offline VietQR (45+ Banks), Privacy Mosaic & ID Stamp, AES-256 (.kxv) Vault & Quiet VIP Schedule",
                 "Inline expandable When ON / When OFF dual behavior cards on every toggle across 222+ languages & RTL",
                 "Clean-room PrismGlass AGSL, Pure-Java Call Recorder, Anti-Phishing Shield & Fast Push Accelerator"
             };
         String subtitle = vi
-            ? "Aurora X0R v5.0 • 20 Bản Vá Tinh Hoa • Không cần Root"
-            : (tr ? "Aurora X0R v5.0 • 20 Paket • %100 Root Gerektirmez" : "Aurora X0R v5.0 • 20 Flagship Suites • Non-Root");
+            ? "Aurora v5.0 • 20 Bản Vá Tinh Hoa • Không cần Root"
+            : (tr ? "Aurora v5.0 • 20 Paket • %100 Root Gerektirmez" : "Aurora v5.0 • 20 Flagship Suites • Non-Root");
         return new AuroraTokens.BrandSpec(
-            "Zalo X0R",
+            "Zalo Aurora",
             subtitle,
             ZaxorBuildInfo.version(),
             hostVer,
@@ -1092,7 +1092,7 @@ public final class ZaloUi {
         bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         TextView badge = new TextView(context);
-        badge.setText("X0R v5");
+        badge.setText("Aurora v5");
         badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
         badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         badge.setTextColor(p.accentInk);

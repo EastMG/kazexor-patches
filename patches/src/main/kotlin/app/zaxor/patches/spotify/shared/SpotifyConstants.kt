@@ -41,7 +41,7 @@ object SpotifyConstants {
     val COMPATIBILITY_SPOTIFY = Compatibility(
         name = "Spotify",
         packageName = PACKAGE_NAME,
-        description = "Listen to music and podcasts with KazeXor Aurora X0R v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+        description = "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1DB954,
         formFactor = FormFactor.MOBILE,

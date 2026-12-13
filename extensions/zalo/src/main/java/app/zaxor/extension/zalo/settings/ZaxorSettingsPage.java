@@ -467,8 +467,8 @@ public final class ZaxorSettingsPage {
         if (f1 == 0L && f2 == 0L && f3 == 0L) {
             boolean vi = ZaloEnv.isVietnamese(Patch.CORE, hostCtx);
             Toast.makeText(hostCtx,
-                vi ? "Mở Cài đặt Zalo 1 lần để nạp danh sách tính năng X0R"
-                   : "Open Zalo Settings once to initialize the X0R feature hub",
+                vi ? "Mở Cài đặt Zalo 1 lần để nạp danh sách tính năng Aurora"
+                   : "Open Zalo Settings once to initialize the Aurora feature hub",
                 Toast.LENGTH_SHORT).show();
             return;
         }
@@ -1417,6 +1417,14 @@ public final class ZaxorSettingsPage {
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CHAT_PEEK_PREVIEW, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(peekRow), peekLabel, peekNote, darkMode);
             SettingsSearch.tagKeywords(peekRow, "peek pop preview silent read only xem nhanh khong bao da xem");
+
+            String digestLabel = vietnamese
+                ? "Tóm tắt tin chưa đọc ẩn danh (0 báo Đã xem)"
+                : "Stealth Unread Digest (Zero Seen Receipts)";
+            View digestRow = ZaloUi.row(context, digestLabel, ZaloUi.zdsIcon(context, "unhide", darkMode), true, darkMode, null);
+            digestRow.setOnClickListener(v -> app.zaxor.extension.zalo.chat.StealthUnreadDigest.show(context, darkMode, vietnamese));
+            list.addView(digestRow);
+            SettingsSearch.tagKeywords(digestRow, "stealth unread digest tom tat tin chua doc an danh xem trom khong bao da xem");
         }
         if ((features3 & FEATURE3_PROTECTED_CHAT_FREEDOM) != 0) {
             String freedomLabel = vietnamese ? "Cho phép chụp màn hình & sao chép trong chat bảo vệ" : "Protected chat capture & copy freedom";
@@ -1869,8 +1877,8 @@ public final class ZaxorSettingsPage {
 
             String avatarHdrLabel = vietnamese ? "Hiện chữ cái avatar cá nhân trên thanh Tìm kiếm nổi" : "Show self-avatar monogram on floating Search pill";
             String avatarHdrNote = vietnamese
-                ? "Gắn huy hiệu tròn mang chữ cái đầu tên bạn lên thanh Tìm kiếm kính lỏng — chạm để mở nhanh X0R Hub"
-                : "Places a circular self monogram badge on the floating Liquid Glass search pill — tap to jump to X0R Hub";
+                ? "Gắn huy hiệu tròn mang chữ cái đầu tên bạn lên thanh Tìm kiếm kính lỏng — chạm để mở nhanh Aurora Hub"
+                : "Places a circular self monogram badge on the floating Liquid Glass search pill — tap to jump to Aurora Hub";
             screenGlassChildren[7] = ZaloUi.toggleRow(glassGroup, context, avatarHdrLabel, "contact",
                 ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_HEADER_AVATAR, false), darkMode,
                 (button, checked) -> {
@@ -1881,10 +1889,10 @@ public final class ZaxorSettingsPage {
             SettingsSearch.tagKeywords(screenGlassChildren[7], "header avatar monogram search pill liquid glass anh dai dien thanh tim kiem");
             screenGlassChildren[7].setVisibility(glassOn ? View.VISIBLE : View.GONE);
 
-            String dockX0rLabel = vietnamese ? "Nút tròn mở nhanh X0R cạnh thanh dock đáy" : "Circular 'X0R' Quick-Hub pill beside bottom dock";
+            String dockX0rLabel = vietnamese ? "Nút tròn mở nhanh Aurora cạnh thanh dock đáy" : "Circular 'Hub' Quick-Hub pill beside bottom dock";
             String dockX0rNote = vietnamese
-                ? "Thêm nút kính tròn X0R nổi ngay bên cạnh thanh điều hướng kính lỏng để mở nhanh Cài đặt Zalo X0R"
-                : "Adds a floating circular PrismGlass 'X0R' shortcut pill beside the bottom dock to open Zalo X0R Hub in 1 tap";
+                ? "Thêm nút kính tròn Aurora nổi ngay bên cạnh thanh điều hướng kính lỏng để mở nhanh Cài đặt Zalo Aurora"
+                : "Adds a floating circular PrismGlass 'Hub' shortcut pill beside the bottom dock to open Zalo Aurora Hub in 1 tap";
             screenGlassChildren[8] = ZaloUi.toggleRow(glassGroup, context, dockX0rLabel, "setting",
                 ZaxorPrefs.rawBool(context, ZaxorPrefs.DOCK_X0R_SHORTCUT, false), darkMode,
                 (button, checked) -> {
@@ -3009,6 +3017,18 @@ public final class ZaxorSettingsPage {
                         public String getLastErrorExcerpt() {
                             return ZaxorLog.recentRedactedExcerpt(3000);
                         }
+
+                        @Override
+                        public boolean isLoggingDisabled() {
+                            return ZaxorLog.isAvailable() && ZaxorLog.isOff();
+                        }
+
+                        @Override
+                        public boolean enableLoggingNow(android.app.Activity activity) {
+                            if (!ZaxorLog.isAvailable()) return false;
+                            ZaxorLog.setOff(activity != null ? activity : appCtx, false);
+                            return !ZaxorLog.isOff();
+                        }
                     });
                 Runnable reopenHub = () -> {
                     ZaloUi.invalidatePaletteCache();
@@ -3107,14 +3127,14 @@ public final class ZaxorSettingsPage {
         String pauseTitle = vietnamese ? "Tạm dừng toàn bộ tinh chỉnh (Master Pause)" : "Master Pause (pause all tweaks)";
         String pauseNote = vietnamese
             ? "Tạm thời quay về Zalo gốc mà không mất cấu hình (Khóa sinh trắc học vẫn luôn hoạt động)"
-            : "Temporarily pause Zalo X0R tweaks without losing settings (Biometric App Lock remains immune)";
+            : "Temporarily pause Zalo Aurora tweaks without losing settings (Biometric App Lock remains immune)";
         View pauseRow = ZaloUi.toggleRow(list, context, pauseTitle, "pause",
             ZaxorPrefs.isMasterPaused(context), darkMode, (btn, checked) -> {
                 ZaxorPrefs.setMasterPaused(context, checked);
                 Toast.makeText(context,
                     checked
-                        ? (vietnamese ? "Đã tạm dừng tinh chỉnh Zalo X0R (Khóa sinh trắc học vẫn bảo vệ)" : "Zalo X0R tweaks paused (Biometric Lock remains active)")
-                        : (vietnamese ? "Đã bật lại tinh chỉnh Zalo X0R" : "Zalo X0R tweaks resumed"),
+                        ? (vietnamese ? "Đã tạm dừng tinh chỉnh Zalo Aurora (Khóa sinh trắc học vẫn bảo vệ)" : "Zalo Aurora tweaks paused (Biometric Lock remains active)")
+                        : (vietnamese ? "Đã bật lại tinh chỉnh Zalo Aurora" : "Zalo Aurora tweaks resumed"),
                     Toast.LENGTH_SHORT).show();
             });
         ZaloUi.setRowNote(ZaloUi.rowTitle(pauseRow), pauseTitle, pauseNote, darkMode);
@@ -3213,7 +3233,7 @@ public final class ZaxorSettingsPage {
 
         String fullVaultTitle = vietnamese
             ? "Sao lưu toàn phần mã hóa AES-256 (.kxbackup)"
-            : "Encrypted full X0R Vault backup (.kxbackup)";
+            : "Encrypted full Aurora Vault backup (.kxbackup)";
         String fullVaultNote = vietnamese
             ? "Gói toàn bộ cài đặt, ghi chú cuộc gọi, lá chắn VIP, lịch nhắc, tem chat, dấu trang & kho tin thu hồi vào tệp mã hóa mật khẩu (AES-256-GCM)"
             : "Bundles settings, call recording notes/tags, Call Shield VIPs, reminders, tags, bookmarks & recalled vault into an AES-256-GCM archive";
@@ -4206,12 +4226,12 @@ public final class ZaxorSettingsPage {
         ZaloUi.setRowNote(ZaloUi.rowTitle(hideRow), hideLabel, hideNote, darkMode);
         SettingsSearch.tagKeywords(hideRow, "reaction hide heart accidental bar cam xuc tha tim an");
 
-        String nativeExpandLabel = vietnamese ? "Mở khóa nút '+' bảng cảm xúc mở rộng gốc" : "Unlock native '+' expanded reaction picker";
+        String nativeExpandLabel = vietnamese ? "Hiện nút '+' bảng cảm xúc gốc (yêu cầu zStyle)" : "Show native '+' reaction button (requires zStyle)";
         String nativeExpandNote = vietnamese
-            ? "Bật nút '+' gốc ngay trên thanh thả cảm xúc của Zalo để mở bảng biểu cảm đầy đủ không bị giới hạn tài khoản"
-            : "Unlocks Zalo's native '+' expanded reaction sheet directly on the quick-reaction bar";
+            ? "Chỉ bật hiển thị nút '+' gốc trên thanh cảm xúc (bảng 1000+ biểu cảm bên trong do máy chủ Zalo khóa theo gói trả phí zStyle — hãy dùng '+ Emoji bất kỳ' để thả emoji tự do miễn phí)"
+            : "Forces Zalo's native '+' button visible (the 1000+ emoji sheet is server-gated by paid zStyle — use '+ Any Emoji' for free custom reactions)";
         View nativeExpandRow = ZaloUi.toggleRow(group, context, nativeExpandLabel, "face_smile",
-            prefs.getBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, true), darkMode,
+            prefs.getBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, false), darkMode,
             (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, checked).apply());
         ZaloUi.setRowNote(ZaloUi.rowTitle(nativeExpandRow), nativeExpandLabel, nativeExpandNote, darkMode);
         SettingsSearch.tagKeywords(nativeExpandRow, "native expand reaction picker plus unlock cam xuc mo rong dau cong goc");

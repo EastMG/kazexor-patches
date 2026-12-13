@@ -15,6 +15,7 @@ import org.json.JSONObject;
 
 import app.zaxor.extension.zalo.buglog.Hits;
 import app.zaxor.extension.zalo.buglog.Patch;
+import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 
@@ -49,6 +50,8 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
  * baked capability mask ({@link #bakedCapabilities()}).
  */
 public final class ZaloRemoteConfig {
+    private static final String TAG = "ZaloRemoteConfig";
+
     private ZaloRemoteConfig() { }
 
     // Capability bits baked by ZaloRemoteConfigPatch.finalize() based on which Morphe patches were applied.
@@ -78,6 +81,10 @@ public final class ZaloRemoteConfig {
 
     /** Expanded undo-delete snackbar window in milliseconds (clamped inside Zalo's 3000..15000 ms range). */
     public static final int UNDO_DELETE_TIMEOUT_MS = 10_000;
+    /** Boosted batch file selection cap for client-side file picker (file@max_file_count). */
+    public static final int BOOSTED_MAX_FILE_COUNT = 50;
+    /** Boosted conversation cap per Comm4Work chat label (features@comm4work@chat_label@max_conversation_ids). */
+    public static final int BOOSTED_COMM4WORK_LABEL_CONVS = 200;
 
     private static final long CACHE_TTL_MS = 2_000L;
     private static volatile int cachedFlags = -1;
@@ -172,15 +179,20 @@ public final class ZaloRemoteConfig {
 
     public static int filterInt(String key, int original) {
         if (key == null || key.isEmpty()) return original;
-        String k = normalizeKey(key);
-        if (!isManagedIntKey(k)) return original;
-        int flags = loadLiveFlags();
-        if (flags == 0) return original;
-        int out = evaluateInt(k, original, flags);
-        if (out != original && (flags & ALL_HIDDEN_MASK) != 0 && isHiddenIntKey(k)) {
-            markHiddenHit();
+        try {
+            String k = normalizeKey(key);
+            if (!isManagedIntKey(k)) return original;
+            int flags = loadLiveFlags();
+            if (flags == 0) return original;
+            int out = evaluateInt(k, original, flags);
+            if (out != original && (flags & ALL_HIDDEN_MASK) != 0 && isHiddenIntKey(k)) {
+                markHiddenHit();
+            }
+            return out;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterInt failed", failure);
+            return original;
         }
-        return out;
     }
 
     /**
@@ -190,74 +202,99 @@ public final class ZaloRemoteConfig {
      */
     public static int filterMqlInt(String key, int original) {
         if (key == null || key.isEmpty()) return original;
-        String k = normalizeKey(key);
-        if (!"platform@remote_config_log@enable".equals(k)) return original;
-        int flags = loadLiveFlags();
-        return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? 0 : original;
+        try {
+            String k = normalizeKey(key);
+            if (!"platform@remote_config_log@enable".equals(k)) return original;
+            int flags = loadLiveFlags();
+            return (flags & FLAG_TRACKERS_SUPPRESSED) != 0 ? 0 : original;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterMqlInt failed", failure);
+            return original;
+        }
     }
 
     public static boolean filterBool(String key, boolean original) {
         if (key == null || key.isEmpty()) return original;
-        String k = normalizeKey(key);
-        if (!"platform@camera@enable_camera_x".equals(k)
-                && !"platform@camera@use_legacy_approach".equals(k)) {
+        try {
+            String k = normalizeKey(key);
+            if (!"platform@camera@enable_camera_x".equals(k)
+                    && !"platform@camera@use_legacy_approach".equals(k)) {
+                return original;
+            }
+            int flags = loadLiveFlags();
+            if ((flags & FLAG_HIDDEN_NETWORK_CAMERA) == 0) return original;
+            markHiddenHit();
+            return evaluateBool(k, original, flags);
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterBool failed", failure);
             return original;
         }
-        int flags = loadLiveFlags();
-        if ((flags & FLAG_HIDDEN_NETWORK_CAMERA) == 0) return original;
-        markHiddenHit();
-        return evaluateBool(k, original, flags);
     }
 
     public static long filterLong(String key, long original) {
         if (key == null || key.isEmpty()) return original;
-        String k = normalizeKey(key);
-        if (!"friend@relation_cleanup@enable".equals(k)
-                && !"friend@relation_cleanup@select_all_candidates".equals(k)
-                && !"platform@location@submit_device_tracking_info_interval".equals(k)) {
+        try {
+            String k = normalizeKey(key);
+            if (!"friend@relation_cleanup@enable".equals(k)
+                    && !"friend@relation_cleanup@select_all_candidates".equals(k)
+                    && !"platform@location@submit_device_tracking_info_interval".equals(k)) {
+                return original;
+            }
+            int flags = loadLiveFlags();
+            if (flags == 0) return original;
+            long out = evaluateLong(k, original, flags);
+            if (out != original && k.startsWith("friend@relation_cleanup@")) {
+                markHiddenHit();
+            }
+            return out;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterLong failed", failure);
             return original;
         }
-        int flags = loadLiveFlags();
-        if (flags == 0) return original;
-        long out = evaluateLong(k, original, flags);
-        if (out != original && k.startsWith("friend@relation_cleanup@")) {
-            markHiddenHit();
-        }
-        return out;
     }
 
     public static JSONObject filterJson(String key, JSONObject original) {
-        if (key == null || key.isEmpty()) return original;
-        String k = normalizeKey(key);
-        if (!"social@story@promotion_story".equals(k)
-                && !"social@mini_survey_mutual_feed".equals(k)
-                && !"auto_translate@rm_setting@zinstant_data_banner_promote".equals(k)
-                && !"auto_translate@rm_setting@zinstant_data_msg_promote".equals(k)) {
+        if (key == null || key.isEmpty() || original == null) return original;
+        try {
+            String k = normalizeKey(key);
+            if (!"social@story@promotion_story".equals(k)
+                    && !"social@mini_survey_mutual_feed".equals(k)
+                    && !"auto_translate@rm_setting@zinstant_data_banner_promote".equals(k)
+                    && !"auto_translate@rm_setting@zinstant_data_msg_promote".equals(k)) {
+                return original;
+            }
+            int flags = loadLiveFlags();
+            return evaluateJson(k, original, flags);
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterJson failed", failure);
             return original;
         }
-        int flags = loadLiveFlags();
-        return evaluateJson(k, original, flags);
     }
 
     public static boolean filterLegacyBool(String key, boolean original) {
         if (key == null || key.isEmpty()) return original;
-        if (!"ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
-                && !"ENABLE_FEED_TRANSLATE".equals(key)
-                && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)
-                && !"ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key)
-                && !"ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT".equals(key)
-                && !"ENABLE_SUGGEST_PROMOTION".equals(key)
-                && !"ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL".equals(key)
-                && !"ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER".equals(key)) {
+        try {
+            if (!"ENABLE_SUPPORT_HEIC_FORMAT".equals(key)
+                    && !"ENABLE_FEED_TRANSLATE".equals(key)
+                    && !"CONFIG_ENABLE_CLONE_GROUP".equals(key)
+                    && !"ENABLE_CAMERA_DOCUMENT_SCANNER".equals(key)
+                    && !"ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT".equals(key)
+                    && !"ENABLE_SUGGEST_PROMOTION".equals(key)
+                    && !"ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL".equals(key)
+                    && !"ENABLE_SUBMIT_TRACKING_LOG_SUGGEST_STICKER".equals(key)) {
+                return original;
+            }
+            int flags = loadLiveFlags();
+            if (flags == 0) return original;
+            boolean out = evaluateLegacyBool(key, original, flags);
+            if (out != original && isHiddenLegacyBoolKey(key)) {
+                markHiddenHit();
+            }
+            return out;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterLegacyBool failed", failure);
             return original;
         }
-        int flags = loadLiveFlags();
-        if (flags == 0) return original;
-        boolean out = evaluateLegacyBool(key, original, flags);
-        if (out != original && isHiddenLegacyBoolKey(key)) {
-            markHiddenHit();
-        }
-        return out;
     }
 
     private static boolean isHiddenLegacyBoolKey(String key) {
@@ -274,13 +311,18 @@ public final class ZaloRemoteConfig {
                 && !"ENABLE_SEARCH_MENTION_WITHOUT_PREFIX".equals(key)) {
             return original;
         }
-        int flags = loadLiveFlags();
-        if (flags == 0) return original;
-        int out = evaluateLegacyInt(key, original, flags);
-        if (out != original) {
-            markHiddenHit();
+        try {
+            int flags = loadLiveFlags();
+            if (flags == 0) return original;
+            int out = evaluateLegacyInt(key, original, flags);
+            if (out != original) {
+                markHiddenHit();
+            }
+            return out;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "filterLegacyInt failed", failure);
+            return original;
         }
-        return out;
     }
 
     // -------------------------------------------------------------------------
@@ -341,6 +383,7 @@ public final class ZaloRemoteConfig {
             case "features@comm4work@chat_label@enable_chat_filter":
             case "features@comm4work@chat_label@enable_manage_tag":
             case "features@comm4work@chat_label@tag_show_beta_badge":
+            case "features@comm4work@chat_label@max_conversation_ids":
             // Toggle 2: Media, Audio Player, PDF, MediaStore Voice & View Origin
             case "chat_file@audio_file_player":
             case "android@miniapp@pdf_preview@enable":
@@ -350,6 +393,7 @@ public final class ZaloRemoteConfig {
             case "media_picker@pick_quality@clear_exif":
             case "share_view@show_caption_toggle":
             case "mediastore@show_voice":
+            case "file@max_file_count":
             // Toggle 3: Network HTTP/3, Global Search v3, ESC & OS Font Sync
             case "network@enable_http3":
             case "platform@enable_esc_as_back":
@@ -454,6 +498,8 @@ public final class ZaloRemoteConfig {
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 0 : original;
             case "undo_delete_message@timeout":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, UNDO_DELETE_TIMEOUT_MS) : original;
+            case "features@comm4work@chat_label@max_conversation_ids":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, BOOSTED_COMM4WORK_LABEL_CONVS) : original;
 
             // --- Package 1 / Toggle 2: In-Chat Audio Player, MiniApp PDF, MediaStore Voice & View Origin ---
             case "chat_file@audio_file_player":
@@ -465,6 +511,8 @@ public final class ZaloRemoteConfig {
             case "share_view@show_caption_toggle":
             case "mediastore@show_voice":
                 return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? 1 : original;
+            case "file@max_file_count":
+                return (flags & FLAG_HIDDEN_MEDIA_READER) != 0 ? Math.max(original, BOOSTED_MAX_FILE_COUNT) : original;
 
             // --- Package 1 / Toggle 3: HTTP/3 (QUIC), Global Search v3, ESC Back & OS Font Sync ---
             case "network@enable_http3":
@@ -555,7 +603,8 @@ public final class ZaloRemoteConfig {
     }
 
     public static JSONObject evaluateJson(String rawKey, JSONObject original, int flags) {
-        if (rawKey == null || rawKey.isEmpty() || flags == 0) {
+        // Never fabricate a non-null JSONObject when Zalo's config returned null (#137, #141).
+        if (original == null || rawKey == null || rawKey.isEmpty() || flags == 0) {
             return original;
         }
         String k = normalizeKey(rawKey);

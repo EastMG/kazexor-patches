@@ -56,8 +56,8 @@ public enum MessengerPatchFeature {
     OPEN_SETTINGS_FROM_MENU(
             "open_settings_from_menu", "msg_open_settings_from_menu", true, Section.SETUP, false,
             "Mở cài đặt từ Menu & nhấn giữ biểu trưng", "Open settings from menu & logo long-press",
-            "Thêm lối vào Messenger X0R vào mục Menu và cho phép nhấn giữ dòng chữ Messenger đầu hộp thư để mở nhanh cài đặt.",
-            "Adds a Messenger X0R entry to the Menu tab and opens settings when long-pressing the Messenger header wordmark."
+            "Thêm lối vào Messenger Aurora vào mục Menu và cho phép nhấn giữ dòng chữ Messenger đầu hộp thư để mở nhanh cài đặt.",
+            "Adds a Messenger Aurora entry to the Menu tab and opens settings when long-pressing the Messenger header wordmark."
     ),
 
     // ── 2. Privacy, Ghost Mode & Security (19) ──────────────────────────────
@@ -661,7 +661,7 @@ public enum MessengerPatchFeature {
     // ── 7. Appearance, iOS 27.3 RC Liquid Glass & Chat Heads (19) ───────────
     LIQUID_GLASS_TAB_BAR(
             "liquid_glass_tab_bar", "msg_liquid_glass_bar", true, Section.APPEARANCE, false,
-            "Thanh điều hướng kính lỏng iOS 27.3 RC (X0R)", "iOS 27.3 RC Liquid Glass floating tab bar",
+            "Thanh điều hướng kính lỏng iOS 27.3 RC (Aurora)", "iOS 27.3 RC Liquid Glass floating tab bar",
             "Biến thanh điều hướng đáy và ô tìm kiếm đầu hộp thư thành kính lỏng nổi khúc xạ GPU thời gian thực trên Android 12+ với giọt kính trượt, độ nảy lò xo và tự khôi phục khi tắt.",
             "Transforms the bottom navigation dock and top inbox search bar into live GPU-refractive iOS 27.3 RC Liquid Glass with a gliding active drop, spring bounce, and clean stock restore."
     ),

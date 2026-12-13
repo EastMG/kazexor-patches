@@ -182,12 +182,12 @@ public final class LocketPatchesEntry {
 
     /** Native 2.2.3+ Compose Settings row title (localized via {@link LocketI18n}). */
     public static String getNativeSettingsTitle() {
-        return LocketI18n.tr("C\u00e0i \u0111\u1eb7t Locket X0R", "Locket X0R Settings");
+        return LocketI18n.tr("C\u00e0i \u0111\u1eb7t Locket Aurora", "Locket Aurora Settings");
     }
 
     /** Native 2.2.3+ Compose Settings row subtitle (localized via {@link LocketI18n}). */
     public static String getNativeSettingsSubtitle() {
-        return LocketI18n.tr("T\u00f9y ch\u1ec9nh b\u1ea3n v\u00e1 \u2022 Aurora X0R Hub", "Patch settings \u2022 Aurora X0R Hub");
+        return LocketI18n.tr("T\u00f9y ch\u1ec9nh b\u1ea3n v\u00e1 \u2022 Aurora Hub", "Patch settings \u2022 Aurora Hub");
     }
 
     /**
@@ -330,7 +330,7 @@ public final class LocketPatchesEntry {
                 float density = activity.getResources().getDisplayMetrics().density;
                 TextView pill = new TextView(activity);
                 pill.setTag(FLOATING_PILL_TAG);
-                pill.setText("X0R");
+                pill.setText("Hub");
                 pill.setTextColor(Color.parseColor("#FFB000"));
                 pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
                 pill.setTypeface(Typeface.DEFAULT_BOLD);
@@ -765,8 +765,8 @@ public final class LocketPatchesEntry {
                 Toast.makeText(
                         activity,
                         LocketI18n.tr(
-                                "Không thể mở Cài đặt Locket X0R: " + ex.getClass().getSimpleName(),
-                                "Unable to open Locket X0R Settings: " + ex.getClass().getSimpleName()
+                                "Không thể mở Cài đặt Locket Aurora: " + ex.getClass().getSimpleName(),
+                                "Unable to open Locket Aurora Settings: " + ex.getClass().getSimpleName()
                         ),
                         Toast.LENGTH_LONG
                 ).show();
@@ -823,8 +823,8 @@ public final class LocketPatchesEntry {
                         TAB_CHAT_URI, iconResId));
             }
             shortcuts.add(buildShortcut(context, SHORTCUT_ID,
-                    "Locket X0R",
-                    LocketI18n.tr("Cài đặt Locket X0R", "Locket X0R Settings"),
+                    "Locket Aurora",
+                    LocketI18n.tr("Cài đặt Locket Aurora", "Locket Aurora Settings"),
                     EXTRAS_URI, iconResId));
             manager.setDynamicShortcuts(shortcuts);
             LocketPatchesLogger.debug("Entry", "Registered " + shortcuts.size() + " dynamic launcher shortcuts");

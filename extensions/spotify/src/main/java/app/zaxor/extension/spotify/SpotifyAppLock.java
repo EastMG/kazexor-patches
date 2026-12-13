@@ -121,10 +121,10 @@ public final class SpotifyAppLock {
         final boolean vi = SpotifySettings.isVietnameseUi();
         final EditText input = new EditText(activity);
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        input.setHint(vi ? "Nhập mã PIN Spotify X0R" : "Enter Spotify X0R PIN");
+        input.setHint(vi ? "Nhập mã PIN Spotify Aurora" : "Enter Spotify Aurora PIN");
 
         AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(vi ? "Khóa ứng dụng Spotify X0R" : "Spotify X0R App Lock")
+                .setTitle(vi ? "Khóa ứng dụng Spotify Aurora" : "Spotify Aurora App Lock")
                 .setMessage(vi ? "Nhập mã PIN để tiếp tục sử dụng." : "Enter your PIN to unlock Spotify.")
                 .setView(input)
                 .setCancelable(false)

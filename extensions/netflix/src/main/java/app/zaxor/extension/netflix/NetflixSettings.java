@@ -78,6 +78,7 @@ public final class NetflixSettings {
     public static final String KEY_FORCE_DOLBY_VISION = "nf_force_dolby_vision";
     public static final String KEY_FORCE_AV1_HDR10PLUS = "nf_force_av1_hdr10plus";
     public static final String KEY_FORCE_SDR = "nf_force_sdr";
+    public static final String KEY_UNLOCK_PIP = "nf_unlock_pip";
 
     // Wave 2: Home declutter sub-options
     public static final String KEY_HIDE_BILLBOARD = "nf_hide_billboard";
@@ -830,6 +831,14 @@ public final class NetflixSettings {
 
     public static void setForceSdr(boolean v) {
         putBoolean(KEY_FORCE_SDR, v);
+    }
+
+    public static boolean isUnlockPip() {
+        return getBoolean(KEY_UNLOCK_PIP, defaultBoolean(KEY_UNLOCK_PIP, true));
+    }
+
+    public static void setUnlockPip(boolean v) {
+        putBoolean(KEY_UNLOCK_PIP, v);
     }
 
     public static boolean isStripShareLocale() {
@@ -1625,7 +1634,7 @@ public final class NetflixSettings {
                 KEY_HIDE_TAB_CLIPS, KEY_HIDE_TAB_UPNEXT, KEY_HIDE_TAB_SEARCH, KEY_HIDE_TAB_MY_NETFLIX, KEY_HIDE_TAB_GAMES,
                 KEY_AMOLED_ELEVATED,
                 KEY_SPOOF_ANDROID_ID, KEY_SPOOF_WIFI, KEY_HIDE_VPN, KEY_ZERO_AD_ID, KEY_MINIMIZE_NET_FP, KEY_HIDE_CARRIER,
-                KEY_FORCE_AV1, KEY_FORCE_HDR10, KEY_FORCE_DOLBY_VISION, KEY_FORCE_AV1_HDR10PLUS, KEY_FORCE_SDR,
+                KEY_FORCE_AV1, KEY_FORCE_HDR10, KEY_FORCE_DOLBY_VISION, KEY_FORCE_AV1_HDR10PLUS, KEY_FORCE_SDR, KEY_UNLOCK_PIP,
                 KEY_HIDE_BILLBOARD, KEY_HIDE_COMING_SOON, KEY_HIDE_TOP_TEN, KEY_HIDE_TRENDING_CLIPS,
                 KEY_OFFLINE_MULTICHANNEL, KEY_OFFLINE_FORCE_ENABLE,
                 KEY_SWIPE_BRIGHTNESS, KEY_SWIPE_VOLUME,

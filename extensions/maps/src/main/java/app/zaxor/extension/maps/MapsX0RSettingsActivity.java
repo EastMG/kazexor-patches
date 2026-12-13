@@ -65,21 +65,21 @@ public final class MapsX0RSettingsActivity extends Activity {
         String hostVer = AuroraHubChrome.resolveHostVersion(this);
         String[] changelog = vi
                 ? new String[] {
-                        "100% Clean-Room KazeXor Maps X0R Apex (23 Suites nguyên bản, modified_by = 0, giáp Android 15–18 Beta)",
+                        "100% Clean-Room Maps Aurora Apex (23 Suites nguyên bản, modified_by = 0, giáp Android 15–18 Beta)",
                         "ĐỘC QUYỀN: Chiếu gương kính lái OLED Windshield HUD, G-Force/Góc nghiêng/Sprint 0–100 & Auto-SOS va chạm",
                         "ĐỘC QUYỀN: Tối ưu lộ trình đa điểm TSP 2-Opt Offline, Báo thức đến điểm Geo-Fence & Radar GNSS L5 + Hầm",
-                        "Kho Địa điểm cục bộ + Radar Camera OSM/ALPR + OLED Power-Saver + Live GPS HUD + Aurora X0R v5.1 (248 ngôn ngữ)"
+                        "Kho Địa điểm cục bộ + Radar Camera OSM/ALPR + OLED Power-Saver + Live GPS HUD + Aurora v5.1 (248 ngôn ngữ)"
                 }
                 : new String[] {
-                        "100% Clean-Room KazeXor Maps X0R Apex (23 original suites, modified_by = 0, Android 15–18 Beta guard)",
+                        "100% Clean-Room Maps Aurora Apex (23 original suites, modified_by = 0, Android 15–18 Beta guard)",
                         "EXCLUSIVE: Mirrored OLED Windshield HUD, G-Force Friction Circle, Lean-Angle, 0–100 Sprint & Impact SOS Guard",
                         "EXCLUSIVE: Offline TSP 2-Opt Multi-Stop Route Optimizer, Proximity Arrival Wake Alarm & GNSS L5 Skyplot + Tunnel DR",
-                        "Local Places Vault + Offline OSM/ALPR Radar + OLED Power-Saver + Live GPS HUD + Aurora X0R v5.1 (248 locales)"
+                        "Local Places Vault + Offline OSM/ALPR Radar + OLED Power-Saver + Live GPS HUD + Aurora v5.1 (248 locales)"
                 };
         return new AuroraTokens.BrandSpec(
-                "Maps X0R",
-                vi ? "Aurora X0R v5.1 • Dẫn đường Clean-Room • 100% Non-Root"
-                        : "Aurora X0R v5.1 • Clean-Room Navigation • 100% Non-Root",
+                "Maps Aurora",
+                vi ? "Aurora v5.1 • Dẫn đường Clean-Room • 100% Non-Root"
+                        : "Aurora v5.1 • Clean-Room Navigation • 100% Non-Root",
                 BuildConfig.BUNDLE_VERSION,
                 hostVer,
                 0xFF14B8A6,
@@ -214,7 +214,7 @@ public final class MapsX0RSettingsActivity extends Activity {
         header.setBackgroundColor(AuroraTokens.withAlpha(aurora.dockBg, aurora.dark ? 220 : 238));
 
         TextView title = new TextView(this);
-        title.setText(t("Trung tâm điều khiển Maps X0R", "Maps X0R Control Hub"));
+        title.setText(t("Trung tâm điều khiển Maps Aurora", "Maps Aurora Control Hub"));
         title.setTextColor(aurora.textPrimary);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -285,13 +285,13 @@ public final class MapsX0RSettingsActivity extends Activity {
 
     private void populateControls(LinearLayout box, AuroraTokens.BrandSpec brand, String curLang) {
         // 1. Core & Aurora Hub
-        addSectionTitle(box, t("Lõi hệ thống & Aurora X0R v5.1", "Core & Aurora X0R v5.1"));
+        addSectionTitle(box, t("Lõi hệ thống & Aurora v5.1", "Core & Aurora v5.1"));
         addBoolToggle(box, t("Tạm dừng toàn bộ (Master Pause)", "Master Pause"),
                 t("Tạm ngắt toàn bộ tùy chỉnh runtime để so sánh với Maps gốc", "Temporarily pause all runtime overrides"),
                 ZaxorMapsPrefs.isMasterPaused(),
                 on -> ZaxorMapsPrefs.setMasterPaused(this, on));
         if (ZaxorMapsPrefs.floatingPillPatched()) {
-            addBoolToggle(box, t("Nút nổi mở nhanh Maps X0R (Floating Pill)", "Floating Maps X0R Pill"),
+            addBoolToggle(box, t("Nút nổi mở nhanh Maps Aurora (Floating Pill)", "Floating Maps Aurora Pill"),
                     t("Hiển thị nút kéo thả góc trên phải (nếu tắt: nhấn giữ icon Maps ngoài màn hình chính để mở lại)", "Draggable corner pill (if off: long-press Maps launcher icon to reopen)"),
                     ZaxorMapsPrefs.FLOATING_PILL,
                     on -> {
@@ -475,7 +475,7 @@ public final class MapsX0RSettingsActivity extends Activity {
                     MapsWindshieldHudProjector.statusSummary(isViUi()),
                     () -> MapsWindshieldHudProjector.toggle(this));
             addBoolToggle(box, t("Mặc định lật gương ngang (Đặt trên Taplo kính lái)", "Default Horizontal Mirror Flip (Windshield Mode)"),
-                    t("Lật ngược hiển thị để phản chiếu chuẩn trên kính lái ô tô ban đêm (nhấn giữ nút X0R mở nhanh)", "Mirrors readout horizontally for crisp car windshield reflection (long-press X0R pill for Quick Sheet)"),
+                    t("Lật ngược hiển thị để phản chiếu chuẩn trên kính lái ô tô ban đêm (nhấn giữ nút Aurora mở nhanh)", "Mirrors readout horizontally for crisp car windshield reflection (long-press Aurora pill for Quick Sheet)"),
                     ZaxorMapsPrefs.WINDSHIELD_MIRROR_DEFAULT,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_WINDSHIELD_MIRROR_DEFAULT, on));
         }
@@ -618,7 +618,7 @@ public final class MapsX0RSettingsActivity extends Activity {
         }
         if (ZaxorMapsPrefs.externalLinksPatched()) {
             addBoolToggle(box, t("Chuyển đổi link Apple Maps / OSM / Waze / Bing / Plus Codes", "Open Apple Maps / OSM / Waze / Bing / Plus Codes"),
-                    t("Tự chuyển đổi link bản đồ ngoài thành tọa độ geo: ngoại tuyến khi mở bằng Maps X0R", "Offline URI converter rewriting external map links into geo: intents"),
+                    t("Tự chuyển đổi link bản đồ ngoài thành tọa độ geo: ngoại tuyến khi mở bằng Maps Aurora", "Offline URI converter rewriting external map links into geo: intents"),
                     ZaxorMapsPrefs.EXTERNAL_LINKS,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_EXTERNAL_LINKS, on));
         }
@@ -1296,7 +1296,7 @@ public final class MapsX0RSettingsActivity extends Activity {
             t("Đặt lại tất cả về mặc định an toàn", "Reset All Settings to Safe Defaults"),
         };
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(t("Sao lưu & Khôi phục Maps X0R", "Maps X0R Backup & Restore"))
+                .setTitle(t("Sao lưu & Khôi phục Maps Aurora", "Maps Aurora Backup & Restore"))
                 .setItems(labels, (d, which) -> {
                     if (which == 0) ZaxorDiagnosticsDialog.launchSafExportSettings(this);
                     else if (which == 1) ZaxorDiagnosticsDialog.launchSafImportSettings(this);

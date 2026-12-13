@@ -354,11 +354,11 @@ internal object MapsPatchKernel {
         var appName = ""
         document("AndroidManifest.xml").use { manifest ->
             val appEl = manifest.getElementsByTagName("application").item(0) as? Element
-                ?: throw PatchException("Maps X0R: AndroidManifest.xml missing <application> element.")
+                ?: throw PatchException("Maps Aurora: AndroidManifest.xml missing <application> element.")
             appName = appEl.getAttribute("android:name").trim()
         }
         if (appName.isEmpty()) {
-            throw PatchException("Maps X0R: <application> has no android:name class to hook.")
+            throw PatchException("Maps Aurora: <application> has no android:name class to hook.")
         }
         val fqcn = when {
             appName.startsWith(".") -> "$PACKAGE_NAME$appName"
@@ -381,7 +381,7 @@ internal object MapsPatchKernel {
             hops++
         }
         val resolvedDesc = targetDesc
-            ?: throw PatchException("Maps X0R: could not locate Application.onCreate()V starting from $fqcn")
+            ?: throw PatchException("Maps Aurora: could not locate Application.onCreate()V starting from $fqcn")
 
         val mutableCls = mutableClassDefBy(resolvedDesc)
         val onCreate = mutableCls.methods.first {
@@ -2226,7 +2226,7 @@ internal object MapsPatchKernel {
         for (name in missing) {
             val m = prefsCls.methods.firstOrNull {
                 it.name == name && it.parameterTypes.isEmpty() && it.returnType == "Z"
-            } ?: throw PatchException("Maps X0R: marker $PREFS_CLASS->$name()Z not found")
+            } ?: throw PatchException("Maps Aurora: marker $PREFS_CLASS->$name()Z not found")
             m.addInstructions(
                 0,
                 """

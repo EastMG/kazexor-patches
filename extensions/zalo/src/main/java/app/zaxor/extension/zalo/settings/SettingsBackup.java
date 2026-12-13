@@ -286,6 +286,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
             ZaxorPrefs.VIDEO_BEAUTY_ENABLED,
             ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE,
+            ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING,
             ZaxorPrefs.CHAT_PEEK_PREVIEW,
             ZaxorPrefs.PROTECTED_CHAT_FREEDOM,
             ZaxorPrefs.OA_ALLOWLIST_MODE,
@@ -581,7 +582,7 @@ public final class SettingsBackup extends Fragment {
             return (value == 1 || value == 3 || value == 6 || value == 12) ? value : 0;
         }
         if (ZaxorPrefs.CALL_RECORDING_VIDEO_QUALITY.equals(key)) {
-            return Math.max(0, Math.min(2, value));
+            return Math.max(0, Math.min(app.zaxor.extension.zalo.call.RecordingCodecs.MAX_VIDEO_LEVEL, value));
         }
         if (ZaxorPrefs.CALL_RECORDING_AAC_KBPS.equals(key)) {
             return Math.max(32, Math.min(320, value));
@@ -657,7 +658,7 @@ public final class SettingsBackup extends Fragment {
             return Math.max(0, Math.min(60, value));
         }
         if (ZaxorPrefs.VIDEO_BEAUTY_PRESET.equals(key)) {
-            return Math.max(-1, Math.min(5, value));
+            return Math.max(-1, Math.min(6, value));
         }
         if (ZaxorPrefs.VIDEO_BEAUTY_SMOOTH.equals(key)
                 || ZaxorPrefs.VIDEO_BEAUTY_BRIGHT.equals(key)

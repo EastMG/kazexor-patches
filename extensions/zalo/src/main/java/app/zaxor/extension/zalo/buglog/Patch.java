@@ -311,7 +311,7 @@ public enum Patch {
     OLED_NIGHT_DIMMER("oled-night-dimmer", "ui.OledNightDimmer"),
     RECALLED_MESSAGE_VAULT("recalled-message-vault",
         "chat.ZaloRecalledMessageKeeper", "chat.ZaloRecalledVaultStore", "chat.ZaloRecalledVaultStudio"),
-    CHAT_PEEK_PREVIEW("chat-peek-preview", "chat.ChatPeekPreview"),
+    CHAT_PEEK_PREVIEW("chat-peek-preview", "chat.ChatPeekPreview", "chat.StealthUnreadDigest"),
     PROTECTED_CHAT_FREEDOM("protected-chat-freedom", "chat.ProtectedChatFreedom"),
     SHARE_SHEET_PINNED_CHATS("share-sheet-pinned-chats", "chat.ShareSheetPinnedChats"),
     DUAL_PANE_FOLDABLE_LAYOUT("dual-pane-foldable-layout", "ui.DualPaneFoldableLayout"),

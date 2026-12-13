@@ -22,9 +22,12 @@ import java.util.List;
 import java.util.TimeZone;
 
 import app.zaxor.extension.zalo.call.CallRecordingIndex;
+import app.zaxor.extension.zalo.call.RecordingCodecs;
 import app.zaxor.extension.zalo.call.VideoCallBeautyFilter;
 import app.zaxor.extension.zalo.chat.ChatExporter;
+import app.zaxor.extension.zalo.chat.StealthUnreadDigest;
 import app.zaxor.extension.zalo.chat.ZaloSlashSnippets;
+import app.zaxor.extension.zalo.media.ZaloPrivacyMosaicStudio;
 import app.zaxor.extension.zalo.messages.InboxFilter;
 import app.zaxor.extension.zalo.messages.NotificationRules;
 import app.zaxor.extension.zalo.settings.SettingsBackup;
@@ -169,5 +172,52 @@ public class ZaloUltimateWaveTest {
         // On last tab (OA): swiping right (-1 -> previous tab) stays inside classifier; swiping left (+1) hands off to dock.
         assertFalse(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, -1));
         assertTrue(InboxFilter.shouldAllowDockHandoff(tabs, InboxFilter.Mode.OA, null, 1));
+    }
+
+    @Test
+    public void stealthUnreadDigestAndAntiScamWatermarkPresetsWork() {
+        List<StealthUnreadDigest.UnreadEntry> deduped = StealthUnreadDigest.sanitizeSnapshot(Arrays.asList(
+            new StealthUnreadDigest.UnreadEntry("100", "Sếp", false, false),
+            new StealthUnreadDigest.UnreadEntry("100", "Sếp (dup)", false, false),
+            new StealthUnreadDigest.UnreadEntry("group_9", "Team Dev", true, false),
+            new StealthUnreadDigest.UnreadEntry("", "Ignored", false, false)
+        ));
+        assertEquals(2, deduped.size());
+        String summary = StealthUnreadDigest.formatDigestText(deduped, true);
+        assertTrue(summary.contains("2 hội thoại"));
+        assertTrue(summary.contains("1. Sếp"));
+        assertTrue(summary.contains("2. [Nhóm] Team Dev"));
+
+        String[] presetsVi = ZaloPrivacyMosaicStudio.purposePresets(true);
+        assertEquals(4, presetsVi.length);
+        String stamp = ZaloPrivacyMosaicStudio.formatCccdStamp(presetsVi[1], true, 1797129000000L);
+        assertTrue(stamp.contains("NGÂN HÀNG"));
+        assertTrue(stamp.contains("13/12/2026"));
+    }
+
+    @Test
+    public void callVideoRecordingSupports1080p2k4k60fpsAndAutoMax() {
+        assertEquals(7, RecordingCodecs.MAX_VIDEO_LEVEL);
+        assertEquals(7, RecordingCodecs.LEVEL_AUTO_MAX);
+        assertEquals(8_000_000, RecordingCodecs.videoBitRate(3, RecordingCodecs.AVC));
+        assertEquals(12_000_000, RecordingCodecs.videoBitRate(4, RecordingCodecs.AVC));
+        assertEquals(18_000_000, RecordingCodecs.videoBitRate(5, RecordingCodecs.AVC));
+        assertEquals(28_000_000, RecordingCodecs.videoBitRate(6, RecordingCodecs.AVC));
+        assertEquals(18_000_000, RecordingCodecs.videoBitRate(6, RecordingCodecs.HEVC));
+
+        long gb = 1024L * 1024L * 1024L;
+        assertEquals(6, RecordingCodecs.pickAutoMaxLevel(12L * gb, 6)); // Flagship -> 4K60
+        assertEquals(5, RecordingCodecs.pickAutoMaxLevel(8L * gb, 6));  // 8GB -> 2K60
+        assertEquals(4, RecordingCodecs.pickAutoMaxLevel(6L * gb, 6));  // 6GB -> 1080p60
+        assertEquals(3, RecordingCodecs.pickAutoMaxLevel(4L * gb, 6));  // 4GB -> 1080p30
+        assertEquals(1, RecordingCodecs.pickAutoMaxLevel(2L * gb, 6));  // 2GB weak phone -> 720p20
+        assertEquals(2, RecordingCodecs.pickAutoMaxLevel(12L * gb, 2)); // Capped by encoder
+
+        int[][] chain = RecordingCodecs.fallbackChainForLevel(6);
+        assertEquals(2160, chain[0][0]);
+        assertEquals(60, chain[0][2]);
+        assertEquals(2160, chain[1][0]);
+        assertEquals(30, chain[1][2]); // Steps down 4K60 -> 4K30 before 2K60
+        assertEquals(480, chain[chain.length - 1][0]);
     }
 }

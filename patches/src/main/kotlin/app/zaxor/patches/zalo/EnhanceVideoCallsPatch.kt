@@ -100,6 +100,27 @@ private object WebRtcGlShaderReleaseFingerprint : Fingerprint(
     ),
 )
 
+private object WebRtcMediaCodecEncodeTextureFingerprint : Fingerprint(
+    definingClass = "Lorg/webrtc/MediaCodecVideoEncoder;",
+    name = "encodeTexture",
+    returnType = "Z",
+    parameters = listOf("Z", "I", "[F", "J", "Z", "I"),
+)
+
+private object WebRtcYuvConverterConvertFingerprint : Fingerprint(
+    definingClass = "Lorg/webrtc/YuvConverter;",
+    name = "convert",
+    returnType = "V",
+    parameters = listOf("Ljava/nio/ByteBuffer;", "I", "I", "I", "I", "[F"),
+)
+
+private object WebRtcCamera1StartCapturingFingerprint : Fingerprint(
+    definingClass = "Lorg/webrtc/Camera1Session;",
+    name = "startCapturing",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
 internal val enhanceVideoCallsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
@@ -228,6 +249,48 @@ internal val enhanceVideoCallsPatch = patch {
             "invoke-static {p0}, $VIDEO_CALL_BEAUTY->onReleaseShader(Ljava/lang/Object;)V",
         )
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, relMethod)
+
+        // Hook outgoing WebRTC video encoder matrices (Hardware MediaCodecVideoEncoder.encodeTexture +
+        // Software YuvConverter.convert) and Camera1Session.startCapturing so "Mirror outgoing selfie"
+        // flips the exact outgoing frame horizontally on both HW & SW paths while leaving local preview
+        // and rear camera untouched.
+        check(WebRtcMediaCodecEncodeTextureFingerprint.matchAll(1..1).size == 1)
+        val hwEncodeMethod = WebRtcMediaCodecEncodeTextureFingerprint.method
+        hwEncodeMethod.addInstructions(
+            0,
+            """
+                invoke-static/range {p3 .. p3}, $VIDEO_CALL_BEAUTY->transformOutgoingMatrix([F)[F
+                move-result-object p3
+            """.trimIndent(),
+        )
+        registerTouched(PatchId.ENHANCE_VIDEO_CALLS, hwEncodeMethod)
+
+        check(WebRtcYuvConverterConvertFingerprint.matchAll(1..1).size == 1)
+        val swYuvMethod = WebRtcYuvConverterConvertFingerprint.method
+        swYuvMethod.addInstructions(
+            0,
+            """
+                invoke-static/range {p6 .. p6}, $VIDEO_CALL_BEAUTY->transformOutgoingMatrix([F)[F
+                move-result-object p6
+            """.trimIndent(),
+        )
+        registerTouched(PatchId.ENHANCE_VIDEO_CALLS, swYuvMethod)
+
+        WebRtcCamera1StartCapturingFingerprint.matchAll(0..1).forEach { match ->
+            val camStart = match.method
+            val camImpl = checkNotNull(camStart.implementation)
+            check(camImpl.registerCount <= 16) {
+                "org.webrtc.Camera1Session.startCapturing registerCount out of 4-bit range: ${camImpl.registerCount}"
+            }
+            camStart.addInstructions(
+                0,
+                """
+                    iget-object v0, p0, Lorg/webrtc/Camera1Session;->info:Landroid/hardware/Camera${'$'}CameraInfo;
+                    invoke-static {v0}, $VIDEO_CALL_BEAUTY->onCameraStarted(Landroid/hardware/Camera${'$'}CameraInfo;)V
+                """.trimIndent(),
+            )
+            registerTouched(PatchId.ENHANCE_VIDEO_CALLS, camStart)
+        }
 
         attachZaxorSettings("attachEnhanceVideoCalls")
     }

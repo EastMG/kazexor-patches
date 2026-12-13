@@ -1799,15 +1799,15 @@ public final class MessengerRecalledMessageKeeper {
         }
         String label;
         if (MessengerRecalledVaultStore.TYPE_PHOTO.equals(entry.contentType)) {
-            label = MessengerI18n.t("📷 Ảnh đã thu hồi (Xem trong Kho X0R)", "📷 Recalled photo (View in X0R Vault)");
+            label = MessengerI18n.t("📷 Ảnh đã thu hồi (Xem trong Kho Aurora)", "📷 Recalled photo (View in Aurora Vault)");
         } else if (MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType)) {
-            label = MessengerI18n.t("🎬 Video đã thu hồi (Xem trong Kho X0R)", "🎬 Recalled video (View in X0R Vault)");
+            label = MessengerI18n.t("🎬 Video đã thu hồi (Xem trong Kho Aurora)", "🎬 Recalled video (View in Aurora Vault)");
         } else if (MessengerRecalledVaultStore.TYPE_AUDIO.equals(entry.contentType)) {
             String dur = MessengerRecalledVaultStore.formatDuration(entry.durationMs);
             label = dur.isEmpty()
-                    ? MessengerI18n.t("🎤 Tin nhắn thoại đã thu hồi (Nghe trong Kho X0R)", "🎤 Recalled voice note (Play in X0R Vault)")
-                    : MessengerI18n.t("🎤 Tin nhắn thoại (" + dur + ") đã thu hồi (Nghe trong Kho X0R)",
-                            "🎤 Recalled voice note (" + dur + ") (Play in X0R Vault)");
+                    ? MessengerI18n.t("🎤 Tin nhắn thoại đã thu hồi (Nghe trong Kho Aurora)", "🎤 Recalled voice note (Play in Aurora Vault)")
+                    : MessengerI18n.t("🎤 Tin nhắn thoại (" + dur + ") đã thu hồi (Nghe trong Kho Aurora)",
+                            "🎤 Recalled voice note (" + dur + ") (Play in Aurora Vault)");
         } else if (MessengerRecalledVaultStore.TYPE_STICKER.equals(entry.contentType)) {
             label = MessengerI18n.t("🎨 Nhãn dán đã thu hồi", "🎨 Recalled sticker");
         } else if (MessengerRecalledVaultStore.TYPE_FILE.equals(entry.contentType)) {

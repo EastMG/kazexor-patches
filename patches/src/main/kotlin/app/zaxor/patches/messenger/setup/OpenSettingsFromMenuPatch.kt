@@ -39,7 +39,7 @@ private const val SHORTCUT_SPEC =
 @Suppress("unused")
 val openSettingsFromMenuPatch = bytecodePatch(
     name = "Open settings from logo & menu",
-    description = "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger X0R Control Hub directly. [Toggle in Settings: Live]",
+    description = "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger Aurora Control Hub directly. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
