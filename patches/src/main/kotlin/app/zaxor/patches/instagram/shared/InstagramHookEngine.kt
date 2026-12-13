@@ -27,6 +27,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val BOOTSTRAP_HELPER_NAME = "zaxorIgBootstrap"
+private const val TIGON_BUILDER_TYPE = "Lcom/facebook/tigon/iface/TigonRequestBuilder;"
 
 /**
  * Ensures a register-isolated {@code private static zaxorIgBootstrap(Context)V} helper exists on
@@ -87,6 +88,41 @@ internal fun BytecodePatchContext.markInstagramFeatureApplied(featureId: String)
         """
             const-string v0, "$featureId"
             invoke-static {v0}, $HOOKS_CLASS->markApplied(Ljava/lang/String;)V
+        """.trimIndent(),
+    )
+}
+
+/**
+ * Hooks {@code com.facebook.tigon.iface.TigonRequestBuilder.<init>(String, String)} once so all
+ * outbound Instagram REST/Tigon requests pass through {@code InstagramHooks.filterTigonUrl(String)}.
+ */
+internal fun BytecodePatchContext.ensureInstagramTigonFilterHook() {
+    val builderDef = classDefByOrNull(TIGON_BUILDER_TYPE) ?: return
+    val mutCls = mutableClassDefBy(builderDef.type)
+    val ctor = mutCls.methods.firstOrNull {
+        it.name == "<init>" &&
+            it.parameterTypes.map { p -> p.toString() } == listOf("Ljava/lang/String;", "Ljava/lang/String;") &&
+            it.returnType == "V" &&
+            it.implementation != null
+    } ?: return
+
+    val alreadyHooked = ctor.implementation?.instructions?.any { ins ->
+        ins is ReferenceInstruction &&
+            (ins.reference as? MethodReference)?.let { ref ->
+                ref.definingClass == HOOKS_CLASS && ref.name == "filterTigonUrl"
+            } == true
+    } == true
+    if (alreadyHooked) return
+
+    val regCount = ctor.implementation!!.registerCount
+    val urlReg = regCount - 1
+    if (urlReg < 0 || urlReg >= 256) return
+
+    ctor.addInstructions(
+        0,
+        """
+            invoke-static/range {p2 .. p2}, $HOOKS_CLASS->filterTigonUrl(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object p2
         """.trimIndent(),
     )
 }

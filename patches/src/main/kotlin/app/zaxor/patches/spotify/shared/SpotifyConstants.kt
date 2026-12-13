@@ -41,7 +41,7 @@ object SpotifyConstants {
     val COMPATIBILITY_SPOTIFY = Compatibility(
         name = "Spotify",
         packageName = PACKAGE_NAME,
-        description = "Listen to music and podcasts with KazeXor Aurora v5.1 Hub, clean-room declutter, audio ergonomics and privacy enhancements.",
+        description = "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1DB954,
         formFactor = FormFactor.MOBILE,
@@ -98,4 +98,8 @@ object SpotifyFeatureId {
     const val REMOTE_CONFIG_FLAG_LAB = "remote_config_flag_lab"
     const val LYRICS_LRC_EXPORTER = "lyrics_lrc_exporter"
     const val CUSTOM_SPEED_STUDIO = "custom_speed_studio"
+    const val LAB_KARAOKE_VOCAL_REMOVAL = "lab_karaoke_vocal_removal"
+    const val LAB_TRANSCRIPT_VIDEO_PIP = "lab_transcript_video_pip"
+    const val LAB_PLAYBACK_UX_SUITE = "lab_playback_ux_suite"
+    const val LAB_DJ_CAR_SIGNIFIERS = "lab_dj_car_signifiers"
 }

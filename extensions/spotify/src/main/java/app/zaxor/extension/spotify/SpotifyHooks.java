@@ -169,25 +169,25 @@ public final class SpotifyHooks {
     }
 
     public static boolean isLabKaraokeVocalRemovalEnabled() {
-        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_KARAOKE);
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_KARAOKE_VOCAL_REMOVAL);
         if (on) hit("lab_karaoke");
         return on;
     }
 
     public static boolean isLabTranscriptAndPipEnabled() {
-        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_TRANSCRIPT_PIP);
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_TRANSCRIPT_VIDEO_PIP);
         if (on) hit("lab_tx_pip");
         return on;
     }
 
     public static boolean isLabPlaybackUxEnabled() {
-        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_PLAYBACK_UX);
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_PLAYBACK_UX_SUITE);
         if (on) hit("lab_play_ux");
         return on;
     }
 
     public static boolean isLabDjAndCarSignifiersEnabled() {
-        boolean on = SpotifySettings.isLabEnabled(SpotifySettings.KEY_LAB_DJ_CAR);
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_DJ_CAR_SIGNIFIERS);
         if (on) hit("lab_dj_car");
         return on;
     }

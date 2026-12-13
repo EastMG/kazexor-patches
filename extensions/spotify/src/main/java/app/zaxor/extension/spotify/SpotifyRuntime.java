@@ -196,6 +196,44 @@ public final class SpotifyRuntime {
         }
     }
 
+    /**
+     * Clean non-root process restart that works identically for stock `com.spotify.music`
+     * and cloned packages (`com.spotify.music.x0r`), ensuring cached RemoteConfig flags reload.
+     */
+    public static boolean restartApp(final Activity activity) {
+        Context ctx = activity != null ? activity : SpotifySettings.getAppContext();
+        if (ctx == null) return false;
+        try {
+            Intent launch = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+            if (launch == null) return false;
+            Intent restartIntent = launch.getComponent() != null
+                    ? Intent.makeRestartActivityTask(launch.getComponent())
+                    : new Intent(launch).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            restartIntent.setPackage(ctx.getPackageName());
+            ctx.startActivity(restartIntent);
+            if (activity != null && !activity.isFinishing()) {
+                try {
+                    activity.finishAffinity();
+                } catch (Throwable ignored) {
+                }
+            }
+            MAIN.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        android.os.Process.killProcess(android.os.Process.myPid());
+                    } catch (Throwable ignored) {
+                    }
+                    System.exit(0);
+                }
+            }, 150L);
+            return true;
+        } catch (Throwable t) {
+            SpotifyLogger.error("restartApp failed", t);
+            return false;
+        }
+    }
+
     public static void refreshActiveWindow() {
         final Activity act = topActivityRef.get();
         if (act == null || act.isFinishing() || act.isDestroyed()) return;

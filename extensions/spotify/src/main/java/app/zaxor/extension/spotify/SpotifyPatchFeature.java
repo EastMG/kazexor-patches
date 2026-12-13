@@ -22,8 +22,8 @@ public enum SpotifyPatchFeature {
             false,
             "Nút nổi Spotify X0R Hub",
             "Floating Spotify X0R Pill",
-            "Hiển thị nút X0R mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora X0R v5.1 (mặc định TẮT — luôn mở được từ thẻ Spotify X0R trong Cài đặt Spotify).",
-            "Shows a draggable translucent X0R pill to open the Aurora X0R v5.1 control hub anytime (default OFF — always reachable from the exclusive Spotify X0R card inside Spotify Settings)."
+            "Hiển thị nút X0R mờ trên góc màn hình để mở nhanh trung tâm điều khiển Aurora X0R v6.0 (mặc định TẮT — luôn mở được từ thẻ Spotify X0R trong Cài đặt Spotify).",
+            "Shows a draggable translucent X0R pill to open the Aurora X0R v6.0 control hub anytime (default OFF — always reachable from the exclusive Spotify X0R card inside Spotify Settings)."
     ),
 
     // ---- ADS, UPSELLS & DECLUTTER ----
@@ -472,12 +472,56 @@ public enum SpotifyPatchFeature {
             "remote_config_flag_lab",
             "sp_remote_config_flag_lab",
             false,
-            Section.SETTINGS,
-            false,
+            Section.HIDDEN_LAB,
+            true,
             "Quét & ghi đè cờ Remote Config (Flag Lab)",
             "Remote Config & Hidden Flag Explorer",
-            "Quét động toàn bộ cờ thí nghiệm Remote Config trong Spotify, bật cờ ẩn đề xuất và mở Dev Activities nếu có.",
-            "Live privacy-guarded Remote Config flag scanner, override studio, and internal Activity launcher."
+            "Quét động toàn bộ cờ thí nghiệm Remote Config trong Spotify, bật 6 preset cờ ẩn đề xuất và mở Dev Activities nếu có.",
+            "Live privacy-guarded Remote Config flag scanner, 6 curated client experiment presets, override studio, and internal Activity launcher."
+    ),
+    LAB_KARAOKE_VOCAL_REMOVAL(
+            "lab_karaoke_vocal_removal",
+            SpotifySettings.KEY_LAB_KARAOKE,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Tách lời hát Karaoke & Vocal Mask v2 (2 cờ ẩn)",
+            "Karaoke Vocal Isolation & Mask v2 (2 flags)",
+            "Bật cờ ẩn tách giọng hát Karaoke (enable_vocal_removal & mask_v2) ngay trong trình phát lời bài hát. Khởi động lại Spotify để áp dụng.",
+            "Enables Spotify's hidden Karaoke vocal-removal and mask v2 client flags inside lyrics. Restart Spotify to apply."
+    ),
+    LAB_TRANSCRIPT_VIDEO_PIP(
+            "lab_transcript_video_pip",
+            SpotifySettings.KEY_LAB_TRANSCRIPT_PIP,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Bản chép Podcast, Dịch & Video PiP (6 cờ ẩn)",
+            "Podcast Transcripts, Translation & Video PiP (6 flags)",
+            "Bật cờ ẩn bản chép Podcast, dịch lời, mục chương, Video PiP và chọn độ phân giải video. Khởi động lại Spotify để áp dụng.",
+            "Enables hidden podcast transcripts, translation, chapter transcripts, Video PiP and video quality picker flags. Restart Spotify to apply."
+    ),
+    LAB_PLAYBACK_UX_SUITE(
+            "lab_playback_ux_suite",
+            SpotifySettings.KEY_LAB_PLAYBACK_UX,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Tốc độ v2, Hẹn giờ giảm âm mượt, Queue Peek & EQ (7 cờ ẩn)",
+            "Speed v2, Sleep Fade, Queue Peek & Native EQ (7 flags)",
+            "Bật cụm 7 cờ ẩn điều khiển phát: trang tốc độ v2, phím tắt tốc độ, giảm âm mượt khi hẹn giờ ngủ, xem trước Queue & EQ gốc.",
+            "Enables 7 hidden playback flags: Speed v2 page/shortcuts, Sleep Timer fade-out, Queue peek/badge, and native Equalizer."
+    ),
+    LAB_DJ_CAR_SIGNIFIERS(
+            "lab_dj_car_signifiers",
+            SpotifySettings.KEY_LAB_DJ_CAR,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "AI DJ Persona v2 & Nhãn Lossless ô tô (3 cờ ẩn)",
+            "AI DJ Persona v2 & Car Lossless Badge (3 flags)",
+            "Bật cờ ẩn AI DJ Persona v2, tùy chọn lời bình DJ và hiển thị nhãn chất lượng Lossless khi kết nối ô tô.",
+            "Enables hidden AI DJ Persona v2, DJ voice commentary setting, and Car Lossless audio signifiers."
     ),
     LYRICS_LRC_EXPORTER(
             "lyrics_lrc_exporter",
@@ -504,6 +548,7 @@ public enum SpotifyPatchFeature {
 
     public enum Section {
         SETTINGS("Lõi X0R", "X0R Core"),
+        HIDDEN_LAB("Cờ ẩn & Phòng thí nghiệm", "Hidden Flags Lab"),
         ADS_DECLUTTER("Quảng cáo & Làm sạch", "Ads & Declutter"),
         HOME_NAV("Home & Thư viện", "Home & Library"),
         PLAYBACK_AUDIO("Âm thanh & Điều khiển", "Playback & Audio"),

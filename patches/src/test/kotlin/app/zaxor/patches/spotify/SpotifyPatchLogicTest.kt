@@ -30,7 +30,15 @@ import app.zaxor.patches.spotify.lyrics.ENHANCED_LYRICS_FLAG_KEYS
 import app.zaxor.patches.spotify.premium.hidePremiumTabPatch
 import app.zaxor.patches.spotify.premium.isPremiumConfigClass
 import app.zaxor.patches.spotify.privacy.AD_ID_INFO_CLASS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_DJ_CAR_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_KARAOKE_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_PLAYBACK_UX_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS
+import app.zaxor.patches.spotify.settings.spotifyDjCarSignifiersLabPatch
+import app.zaxor.patches.spotify.settings.spotifyKaraokeVocalLabPatch
+import app.zaxor.patches.spotify.settings.spotifyPlaybackUxLabPatch
 import app.zaxor.patches.spotify.settings.spotifySettingsMenuPatch
+import app.zaxor.patches.spotify.settings.spotifyTranscriptVideoPipLabPatch
 import app.zaxor.patches.spotify.setup.WIDGET_ACCESS_FLAG_KEYS
 import app.zaxor.patches.spotify.setup.authorityToClone
 import app.zaxor.patches.spotify.setup.customSpotifyAppNamePatch
@@ -90,6 +98,10 @@ class SpotifyPatchLogicTest {
     @Test fun repoRuleDefaults() {
         // Runtime-toggleable patches default true; packaging/static-irreversible/experimental stay opt-in (false).
         assertTrue(spotifySettingsMenuPatch.default)
+        assertTrue(spotifyKaraokeVocalLabPatch.default)
+        assertTrue(spotifyTranscriptVideoPipLabPatch.default)
+        assertTrue(spotifyPlaybackUxLabPatch.default)
+        assertTrue(spotifyDjCarSignifiersLabPatch.default)
         assertTrue(hidePremiumTabPatch.default)
         assertTrue(blockInAppMessagesPatch.default)
         assertTrue(raisePinLimitPatch.default)
@@ -108,7 +120,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(43, ktIds.size, "Expected 43 Spotify feature IDs")
+        assertEquals(47, ktIds.size, "Expected 47 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -126,8 +138,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(43, names.size, "Expected 43 Spotify patches")
-        assertEquals(43, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(47, names.size, "Expected 47 Spotify patches")
+        assertEquals(47, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify
@@ -168,6 +180,10 @@ class SpotifyPatchLogicTest {
             HEART_HAPTIC_FLAG_KEYS to 1,
             ENHANCED_LYRICS_FLAG_KEYS to 2,
             WIDGET_ACCESS_FLAG_KEYS to 1,
+            SPOTIFY_LAB_KARAOKE_FLAGS to 1,
+            SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS to 4,
+            SPOTIFY_LAB_PLAYBACK_UX_FLAGS to 5,
+            SPOTIFY_LAB_DJ_CAR_FLAGS to 2,
         )
         for ((keys, minCount) in flagGroups) {
             var resolved = 0

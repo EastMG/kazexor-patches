@@ -13,7 +13,10 @@ package app.zaxor.extension.instagram;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.media.AudioManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -45,6 +48,8 @@ public final class InstagramRuntime {
     private static volatile boolean installed;
     private static volatile long lastBackPressMs = 0L;
     private static volatile int resumedActivities = 0;
+    private static volatile String lastSanitizedClip = null;
+    private static volatile boolean sessionMutedApplied = false;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private InstagramRuntime() {}
@@ -54,6 +59,7 @@ public final class InstagramRuntime {
         Context appCtx = ctx.getApplicationContext();
         if (!(appCtx instanceof Application)) return;
         installed = true;
+        installClipboardSanitizer(appCtx);
         ((Application) appCtx).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
@@ -69,6 +75,7 @@ public final class InstagramRuntime {
                 InstagramLogger.markStable(activity);
                 InstagramAppLock.onActivityResumed(activity);
                 InstagramAudioStudio.enforceEarHealthCeiling(activity);
+                applyReelsAutoMuteIfNeeded(activity);
                 applyWindowPreferences(activity);
                 if (!(activity instanceof InstagramSettingsActivity)) {
                     syncFloatingPill(activity);
@@ -97,6 +104,7 @@ public final class InstagramRuntime {
             @Override
             public void onActivityStopped(Activity activity) {
                 if (resumedActivities == 0) {
+                    sessionMutedApplied = false;
                     InstagramAppLock.lockSession();
                 }
             }
@@ -107,6 +115,44 @@ public final class InstagramRuntime {
             @Override
             public void onActivityDestroyed(Activity activity) {}
         });
+    }
+
+    private static void installClipboardSanitizer(final Context appCtx) {
+        try {
+            final ClipboardManager cm = (ClipboardManager) appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return;
+            cm.addPrimaryClipChangedListener(() -> {
+                try {
+                    if (!cm.hasPrimaryClip()) return;
+                    ClipData clip = cm.getPrimaryClip();
+                    if (clip == null || clip.getItemCount() == 0) return;
+                    CharSequence cs = clip.getItemAt(0).getText();
+                    if (cs == null) return;
+                    String raw = cs.toString();
+                    if (raw.equals(lastSanitizedClip)) return;
+                    String cleaned = InstagramHooks.sanitizeClipboardText(raw);
+                    if (cleaned != null && !cleaned.equals(raw)) {
+                        lastSanitizedClip = cleaned;
+                        cm.setPrimaryClip(ClipData.newPlainText("Instagram Clean Link", cleaned));
+                    }
+                } catch (Throwable ignored) {
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void applyReelsAutoMuteIfNeeded(Activity activity) {
+        if (sessionMutedApplied || activity == null) return;
+        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.REELS_AUTO_MUTE)) return;
+        sessionMutedApplied = true;
+        try {
+            AudioManager am = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) {
+                am.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void applyWindowPreferences(Activity activity) {
