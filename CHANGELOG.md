@@ -1,3 +1,9 @@
+## [1.135.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.1...v1.135.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **zalo:** add hardware ISP face-tracked V-Line slimming and TikTok Beauty v4 ([30fceed](https://github.com/k4z3x0r/kazexor-patches/commit/30fceedba72a2773b8ef2b0c1c0e955d4cc54044))
+
 ## [1.134.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0...v1.134.1) (2026-12-13)
 
 ### 🐛 Bug Fixes
