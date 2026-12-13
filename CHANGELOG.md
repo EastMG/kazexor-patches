@@ -1,3 +1,9 @@
+## [1.133.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.4...v1.133.1-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** remove broken tab-header glass capsule overlay ([#107](https://github.com/k4z3x0r/kazexor-patches/issues/107), [#143](https://github.com/k4z3x0r/kazexor-patches/issues/143)) and clarify native '+' zStyle gate ([#144](https://github.com/k4z3x0r/kazexor-patches/issues/144)) ([4b3d2c8](https://github.com/k4z3x0r/kazexor-patches/commit/4b3d2c89789cf61b6cfa1ca0e5a4e61befb8e0c0))
+
 ## [1.133.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.3...v1.133.1-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes
