@@ -1,3 +1,9 @@
+## [1.137.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.9...v1.137.0-dev.10) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **spotify:** detect single-Activity Settings header and show 1-time Hub discovery hint ([fe137f7](https://github.com/k4z3x0r/kazexor-patches/commit/fe137f7036f939f2b74fda4f6bb1e9cea1cab10e))
+
 ## [1.137.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.8...v1.137.0-dev.9) (2026-12-13)
 
 ### 🐛 Bug Fixes
