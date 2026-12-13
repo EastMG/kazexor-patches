@@ -1,3 +1,9 @@
+## [1.133.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.2...v1.133.1-dev.3) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** use app-namespace tag key in VoiceModeAccessibility to stop ChatView crash ([#141](https://github.com/k4z3x0r/kazexor-patches/issues/141)) ([8e18cec](https://github.com/k4z3x0r/kazexor-patches/commit/8e18cec4f2d3a7372c8581cc22e7d396f469aa4b))
+
 ## [1.133.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.1...v1.133.1-dev.2) (2026-12-12)
 
 ### 🐛 Bug Fixes
