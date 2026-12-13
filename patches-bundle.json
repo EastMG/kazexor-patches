@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T18:55:35",
-  "description": "## [1.137.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.10...v1.137.0-dev.11) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo,maps,messenger:** resolve Gmail Feedback [#02](https://github.com/k4z3x0r/kazexor-patches/issues/02) (ZALO-NEW-06/07, MAP-NEW-01, MSG-NEW-02) ([60313e0](https://github.com/k4z3x0r/kazexor-patches/commit/60313e08af7c7188f85975a92a33b8987cbcdd7c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.11/patches-1.137.0-dev.11.mpp",
+  "created_at": "2026-12-13T19:09:35",
+  "description": "## [1.137.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.11...v1.137.0-dev.12) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **zalo,photos:** decouple Zalo AMOLED bubble glass ([#78](https://github.com/k4z3x0r/kazexor-patches/issues/78)) and add Photos hide-in-app-settings toggle ([#171](https://github.com/k4z3x0r/kazexor-patches/issues/171)) ([dc80eaf](https://github.com/k4z3x0r/kazexor-patches/commit/dc80eafcbcc0df989c0909761f505f3c8cebc203))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.12/patches-1.137.0-dev.12.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.11"
+  "version": "1.137.0-dev.12"
 }
