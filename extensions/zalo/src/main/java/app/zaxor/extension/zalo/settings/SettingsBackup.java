@@ -286,6 +286,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
             ZaxorPrefs.VIDEO_BEAUTY_ENABLED,
             ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE,
+            ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING,
             ZaxorPrefs.CHAT_PEEK_PREVIEW,
             ZaxorPrefs.PROTECTED_CHAT_FREEDOM,
             ZaxorPrefs.OA_ALLOWLIST_MODE,

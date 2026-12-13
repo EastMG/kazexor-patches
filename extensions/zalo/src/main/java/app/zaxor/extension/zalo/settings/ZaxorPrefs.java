@@ -542,6 +542,8 @@ public final class ZaxorPrefs {
     public static final String VIDEO_BEAUTY_CLARITY = "video_beauty_clarity";
     /** Studio Beauty real-time GPU V-Line face slimming intensity (0..100); default 0. */
     public static final String VIDEO_BEAUTY_SLIM = "video_beauty_slim";
+    /** Horizontally mirror outgoing video call camera frames to match local selfie preview; default off. */
+    public static final String VIDEO_BEAUTY_MIRROR_OUTGOING = "video_beauty_mirror_outgoing";
     /** Clean-room 20-feature wave preferences: */
     /** Long-press Peek & Pop read-only chat preview (zero read receipts); default on. */
     public static final String CHAT_PEEK_PREVIEW = "chat_peek_preview";

@@ -114,14 +114,21 @@ public final class VideoCallBeautyFilter {
         public final int warmthPct;
         public final int clarityPct;
         public final int slimPct;
+        public final boolean mirrorOutgoing;
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct) {
-            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, DEFAULT_SLIM);
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, DEFAULT_SLIM, false);
         }
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct, int slimPct) {
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, slimPct, false);
+        }
+
+        public Config(boolean enabled, boolean upgradeNative,
+                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct, int slimPct,
+                boolean mirrorOutgoing) {
             this.enabled = enabled;
             this.upgradeNative = upgradeNative;
             this.smoothPct = clampPct(smoothPct);
@@ -130,6 +137,7 @@ public final class VideoCallBeautyFilter {
             this.warmthPct = clampPct(warmthPct);
             this.clarityPct = clampPct(clarityPct);
             this.slimPct = clampPct(slimPct);
+            this.mirrorOutgoing = mirrorOutgoing;
         }
 
         public float smoothNorm() {
@@ -170,13 +178,13 @@ public final class VideoCallBeautyFilter {
 
         public static Config defaults() {
             return new Config(false, true,
-                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, DEFAULT_SLIM);
+                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, DEFAULT_SLIM, false);
         }
 
         public static Config forPreset(boolean enabled, boolean upgradeNative, int presetIndex) {
             int idx = presetIndex >= 0 && presetIndex < PRESETS.length ? presetIndex : DEFAULT_PRESET;
             int[] p = PRESETS[idx];
-            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], p[5]);
+            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], p[5], false);
         }
 
         public static Config fromPrefs(Context context) {
@@ -189,7 +197,8 @@ public final class VideoCallBeautyFilter {
             int warmth = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_WARMTH, DEFAULT_WARMTH);
             int clarity = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_CLARITY, DEFAULT_CLARITY);
             int slim = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_SLIM, DEFAULT_SLIM);
-            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, slim);
+            boolean mirrorOut = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, false);
+            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, slim, mirrorOut);
         }
 
         public void save(Context context) {
@@ -204,6 +213,7 @@ public final class VideoCallBeautyFilter {
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_WARMTH, warmthPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_CLARITY, clarityPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_SLIM, slimPct)
+                .putBoolean(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, mirrorOutgoing)
                 .apply();
             invalidateCache();
         }
@@ -322,6 +332,10 @@ public final class VideoCallBeautyFilter {
     public static String formatSummary(Context context, boolean vi) {
         Config cfg = Config.fromPrefs(context);
         if (!cfg.enabled) {
+            if (cfg.mirrorOutgoing) {
+                return vi ? "L\u1eadt g\u01b0\u01a1ng g\u1eedi \u0111i \u00b7 L\u00e0m \u0111\u1eb9p t\u1ef1 \u0111\u1ed9ng t\u1eaft"
+                          : "Mirror outgoing ON \u00b7 Auto beauty off";
+            }
             if (cfg.upgradeNative) {
                 return vi
                     ? "T\u1eaft t\u1ef1 \u0111\u1ed9ng \u00b7 \u0110ang n\u00e2ng c\u1ea5p b\u1ed9 l\u1ecdc g\u1ed1c c\u1ee7a Zalo"
@@ -334,6 +348,9 @@ public final class VideoCallBeautyFilter {
             + " \u00b7 " + (vi ? "S\u00e1ng " : "Glow ") + cfg.brightPct + "%";
         if (cfg.slimPct > 0) {
             summary += " \u00b7 " + (vi ? "Thon " : "Slim ") + cfg.slimPct + "%";
+        }
+        if (cfg.mirrorOutgoing) {
+            summary += vi ? " \u00b7 L\u1eadt g\u01b0\u01a1ng" : " \u00b7 Mirror";
         }
         return summary;
     }
@@ -469,11 +486,12 @@ public final class VideoCallBeautyFilter {
                     cfg.warmthSigned());
             }
             if (slots.locB >= 0) {
+                float packedFlags = (cfg.enabled ? 1.0f : 0.0f) + (cfg.mirrorOutgoing ? 2.0f : 0.0f);
                 gl.uniform4f(
                     slots.locB,
                     cfg.clarityNorm(),
                     cfg.upgradeNative ? 1.0f : 0.0f,
-                    cfg.enabled ? 1.0f : 0.0f,
+                    packedFlags,
                     cfg.slimNorm());
             }
             drainGlErrors(gl);
@@ -562,7 +580,8 @@ public final class VideoCallBeautyFilter {
             + "  return clamp(uv - shift, vec2(0.001, 0.001), vec2(0.999, 0.999));\n"
             + "}\n"
             + "vec3 kxApplyStudioBeauty(vec2 uv, vec3 central, float nativeMode) {\n"
-            + "  float studioOn = " + UNIFORM_B + ".z;\n"
+            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
+            + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
             + "  float nativeUp = " + UNIFORM_B + ".y;\n"
             + "  float active = max(studioOn, nativeMode * nativeUp);\n"
             + "  if (active < 0.005) {\n"
@@ -690,8 +709,10 @@ public final class VideoCallBeautyFilter {
             + "uniform samplerExternalOES oesTex;\n"
             + STUDIO_BEAUTY_ZRGB_TEX
             + "void main() {\n"
-            + "  vec4 src = texture2D(oesTex, interp_tc);\n"
-            + "  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, 0.0);\n"
+            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
+            + "  vec2 tc = mirrorOut > 0.5 ? vec2(1.0 - interp_tc.x, interp_tc.y) : interp_tc;\n"
+            + "  vec4 src = texture2D(oesTex, tc);\n"
+            + "  vec3 col = kxApplyStudioBeauty(tc, src.rgb, 0.0);\n"
             + "  gl_FragColor = vec4(col, src.a);\n"
             + "}\n";
     }
@@ -735,8 +756,18 @@ public final class VideoCallBeautyFilter {
             + "  if (d2c < 0.0484) { float wc = 1.0 - d2c / 0.0484; sh += vec2(0.0, -0.022) * (wc * wc) * slimAmt; }\n"
             + "  return clamp(uv - sh, vec2(0.001, 0.001), vec2(0.999, 0.999));\n"
             + "}\n"
+            + "vec2 kxMirrorYuvUv(vec2 uv, float mirrorOut) {\n"
+            + "  if (mirrorOut < 0.5) return uv;\n"
+            + "  if (abs(xUnit.x) >= abs(xUnit.y)) {\n"
+            + "    return vec2(1.0 - uv.x, uv.y);\n"
+            + "  }\n"
+            + "  return vec2(uv.x, 1.0 - uv.y);\n"
+            + "}\n"
             + "vec3 kxSampleBeauty(vec2 uv) {\n"
-            + "  if (" + UNIFORM_B + ".z < 0.005) return texture2D(tex, uv).rgb;\n"
+            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
+            + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
+            + "  uv = kxMirrorYuvUv(uv, mirrorOut);\n"
+            + "  if (studioOn < 0.5) return texture2D(tex, uv).rgb;\n"
             + "  uv = kxYuvSlimUv(uv, " + UNIFORM_B + ".w);\n"
             + "  vec3 c = texture2D(tex, uv).rgb;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
@@ -796,6 +827,7 @@ public final class VideoCallBeautyFilter {
         Config initial = Config.fromPrefs(activity);
         final boolean[] draftEnabled = { initial.enabled };
         final boolean[] draftUpgradeNative = { initial.upgradeNative };
+        final boolean[] draftMirrorOutgoing = { initial.mirrorOutgoing };
         final int[] draftVals = {
             initial.smoothPct, initial.brightPct, initial.rosyPct, initial.warmthPct, initial.clarityPct, initial.slimPct
         };
@@ -842,7 +874,8 @@ public final class VideoCallBeautyFilter {
 
         Runnable persistLive = () -> {
             Config next = new Config(draftEnabled[0], draftUpgradeNative[0],
-                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5]);
+                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
+                draftMirrorOutgoing[0]);
             next.save(activity);
             if (onChanged != null) onChanged.run();
         };
@@ -854,7 +887,8 @@ public final class VideoCallBeautyFilter {
                     masterSwitchRef[0].setChecked(draftEnabled[0]);
                 }
                 Config cur = new Config(draftEnabled[0], draftUpgradeNative[0],
-                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5]);
+                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
+                    draftMirrorOutgoing[0]);
                 int matched = cur.matchingPreset();
                 for (int i = 0; i < presetChips.length; i++) {
                     boolean active = i == matched;
@@ -900,6 +934,17 @@ public final class VideoCallBeautyFilter {
             draftUpgradeNative[0], dark, subColor, checked -> {
                 if (binding[0]) return;
                 draftUpgradeNative[0] = checked;
+                persistLive.run();
+            });
+
+        // Outgoing Mirror Selfie switch
+        addDialogSwitch(body, activity,
+            vi ? "L\u1eadt g\u01b0\u01a1ng camera g\u1eedi \u0111i (Selfie qua g\u01b0\u01a1ng)" : "Mirror outgoing selfie video",
+            vi ? "\u0110\u1ea3o ngang h\u00ecnh g\u1eedi sang m\u00e1y \u0111\u1ed1i ph\u01b0\u01a1ng cho kh\u1edbp h\u01b0\u1edbng g\u01b0\u01a1ng b\u1ea1n th\u1ea5y (ho\u1ea1t \u0111\u1ed9ng k\u1ec3 c\u1ea3 khi t\u1eaft l\u00e0m \u0111\u1eb9p)"
+               : "Flips outgoing front-camera video horizontally so the remote caller sees the same mirrored selfie view you see",
+            draftMirrorOutgoing[0], dark, subColor, checked -> {
+                if (binding[0]) return;
+                draftMirrorOutgoing[0] = checked;
                 persistLive.run();
             });
 

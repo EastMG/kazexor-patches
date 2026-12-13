@@ -121,7 +121,8 @@ public class VideoCallBeautyFilterTest {
 
         String zrgb = VideoCallBeautyFilter.rewriteFragmentShader(STOCK_ZRGB);
         assertTrue(zrgb.contains("uniform samplerExternalOES oesTex;"));
-        assertTrue(zrgb.contains("kxApplyStudioBeauty(interp_tc, src.rgb, 0.0)"));
+        assertTrue(zrgb.contains("kxApplyStudioBeauty(tc, src.rgb, 0.0)"));
+        assertTrue(zrgb.contains("1.0 - interp_tc.x"));
         assertTrue(zrgb.contains("texture2D(oesTex,"));
         assertFalse(zrgb.contains("kxApplyStudioBeauty(samplerExternalOES"));
 
@@ -130,6 +131,7 @@ public class VideoCallBeautyFilterTest {
         assertTrue(yuvConv.contains("uniform vec2 xUnit;"));
         assertTrue(yuvConv.contains("uniform vec4 coeffs;"));
         assertTrue(yuvConv.contains("kxSampleBeauty("));
+        assertTrue(yuvConv.contains("kxMirrorYuvUv("));
         assertTrue(yuvConv.contains("kxYuvHardLight("));
         assertTrue(yuvConv.contains("kxYuvSlimUv("));
     }
@@ -236,5 +238,6 @@ public class VideoCallBeautyFilterTest {
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_WARMTH));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_CLARITY));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_SLIM));
+        assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING));
     }
 }
