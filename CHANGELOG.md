@@ -1,3 +1,11 @@
+## [1.136.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.1...v1.136.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* **locket:** unlock all 7 remaining Locket 2.2.3 native Remote Config hidden flags ([cb58aba](https://github.com/k4z3x0r/kazexor-patches/commit/cb58abacbaf459697d624c2195a3f4bb726dcdb3))
+* **zalo:** add 0 MB Google Photos Mod media sync bridge (Pictures/Zalo & Movies/Zalo, SHA-256 deduplicated) ([d415736](https://github.com/k4z3x0r/kazexor-patches/commit/d41573608dc2f0076a96df360893d5d4152adb47))
+* **zalo:** wire 22 Wave-2 verified hidden client flags into ZaloRemoteConfig Lab ([f148b42](https://github.com/k4z3x0r/kazexor-patches/commit/f148b42afd87ec2b4a850fa92f560ab2cab07118))
+
 ## [1.135.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0...v1.135.1) (2026-12-13)
 
 ### 🐛 Bug Fixes

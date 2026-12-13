@@ -49,7 +49,7 @@
 ## 📱 Ứng Dụng Hỗ Trợ
 
 <!-- PATCHES_START_VI -->
-> **[v1.135.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.135.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**515 bản vá** trên **8 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
+> **[v1.136.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.136.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**515 bản vá** trên **8 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
 
 | # | Ứng dụng | Số bản vá | Phiên bản | Tên gói |
 |---|---|---|---|---|
@@ -163,7 +163,7 @@
 ## 📱 Supported Applications
 
 <!-- PATCHES_START -->
-> **[v1.135.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.135.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**515 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.136.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.136.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**515 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
