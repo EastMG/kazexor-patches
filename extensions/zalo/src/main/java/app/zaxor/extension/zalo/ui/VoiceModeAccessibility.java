@@ -37,6 +37,7 @@ import java.util.WeakHashMap;
 public final class VoiceModeAccessibility {
 
     private static final int MIN_TARGET_DP = 48;
+    private static final int TAG_ENHANCED_KEY = 0x7E4E5A71;
     private static final String TAG_ENHANCED = "zaxor_voice_a11y_enhanced";
     private static final WeakHashMap<View, ViewTreeObserver.OnGlobalLayoutListener> WATCHED_ROOTS =
             new WeakHashMap<>();
@@ -166,7 +167,10 @@ public final class VoiceModeAccessibility {
                             long now = SystemClock.uptimeMillis();
                             if (now - lastScanMs < 400L) return;
                             lastScanMs = now;
-                            enhanceTree(root);
+                            try {
+                                enhanceTree(root);
+                            } catch (Throwable ignored) {
+                            }
                         }
                     };
                     root.getViewTreeObserver().addOnGlobalLayoutListener(listener);
@@ -238,8 +242,8 @@ public final class VoiceModeAccessibility {
             view.setFocusable(true);
             changed = true;
         }
-        if (!TAG_ENHANCED.equals(view.getTag(android.R.id.hint))) {
-            view.setTag(android.R.id.hint, TAG_ENHANCED);
+        if (!TAG_ENHANCED.equals(view.getTag(TAG_ENHANCED_KEY))) {
+            view.setTag(TAG_ENHANCED_KEY, TAG_ENHANCED);
             view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
                 @Override
                 public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {

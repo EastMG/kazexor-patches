@@ -158,7 +158,7 @@ public final class InboxFilter {
      * WeakHashMap key in memory across Activity / MessagesView recreations.
      */
     private static final WeakHashMap<View, WeakReference<BarHandle>> BARS = new WeakHashMap<>();
-    private static final WeakHashMap<View, Boolean> SWIPE_INSTALLED = new WeakHashMap<>();
+    private static final WeakHashMap<View, InboxSwipeTouchController> SWIPE_INSTALLED = new WeakHashMap<>();
     private static volatile RecyclerTouchBridge cachedTouchBridge;
     private static volatile Mode activeMode = Mode.ALL;
     private static volatile String activeTagId;
@@ -1025,6 +1025,56 @@ public final class InboxFilter {
         }
     }
 
+    private static int bindSiblingEmptyViews(View listView, InboxSwipeTouchController controller) {
+        if (listView == null || controller == null) return 0;
+        ViewParent listParent = listView.getParent();
+        if (!(listParent instanceof ViewGroup)) return 0;
+        ViewGroup container = (ViewGroup) listParent;
+        int count = 0;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (child == null || child == listView || BAR_TAG.equals(child.getTag())) continue;
+            if (child instanceof android.view.ViewStub) continue;
+            bindEmptyViewSwipeFallback(child, controller);
+            count++;
+        }
+        return count;
+    }
+
+    private static void bindEmptyViewSwipeFallback(View emptyView, InboxSwipeTouchController controller) {
+        if (emptyView == null || controller == null) return;
+        View.OnTouchListener fallback = (v, ev) -> controller.onRecyclerTouchFallback(v, ev);
+        emptyView.setClickable(true);
+        emptyView.setOnTouchListener(fallback);
+        if (emptyView instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) emptyView;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                View child = vg.getChildAt(i);
+                if (child != null) {
+                    bindEmptyViewSwipeFallback(child, controller);
+                }
+            }
+            vg.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+                @Override public void onChildViewAdded(View parent, View child) {
+                    if (child != null) {
+                        bindEmptyViewSwipeFallback(child, controller);
+                    }
+                }
+                @Override public void onChildViewRemoved(View parent, View child) { }
+            });
+        }
+    }
+
+    private static View findSiblingById(ViewGroup parent, Context context, String resName) {
+        if (parent == null || context == null || resName == null) return null;
+        String pkg = context.getPackageName();
+        int id = context.getResources().getIdentifier(resName, "id", pkg);
+        if (id == 0 && !"com.zing.zalo".equals(pkg)) {
+            id = context.getResources().getIdentifier(resName, "id", "com.zing.zalo");
+        }
+        return id != 0 ? parent.findViewById(id) : null;
+    }
+
     private static View findMessagesListView(View root, Context context) {
         String pkg = context.getPackageName();
         for (String name : new String[] { "recycler_view_msgList", "messageslist" }) {
@@ -1142,8 +1192,14 @@ public final class InboxFilter {
             }
             return;
         }
+        if (!visible) {
+            if (handle.rootView.getVisibility() != View.GONE) {
+                handle.rootView.setVisibility(View.GONE);
+            }
+        }
         int topOverlap = visible ? fullBleedTop : 0;
-        int targetMargin = topOverlap > 0 ? topOverlap + ZaloUi.px(ctx, 4) : 0;
+        int nativeTabOffset = visible && topOverlap > 0 ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
+        int targetMargin = topOverlap > 0 ? topOverlap + nativeTabOffset + ZaloUi.px(ctx, 4) : 0;
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1155,6 +1211,25 @@ public final class InboxFilter {
         if (topOverlap > 0) {
             handle.dock.setConversationBackdrop(handle.listView, true);
         }
+    }
+
+    /**
+     * Measures the height of any visible native {@code ZdsTabBar} (Ưu tiên / Khác) sharing the
+     * Messages page when {@link InboxFilter} is mounted in fallback overlay mode so the floating
+     * glass dock sits cleanly below it instead of hiding behind it with a 4px rim peeking out (#143).
+     */
+    private static int findVisibleNativeTabBarHeight(View anchor) {
+        if (anchor == null) return 0;
+        View cur = anchor;
+        for (int up = 0; up < 4 && cur.getParent() instanceof View; up++) {
+            cur = (View) cur.getParent();
+            View zds = findViewByClassName(cur, ZDS_TAB_BAR_CLASS);
+            if (zds != null && zds.getVisibility() == View.VISIBLE) {
+                int h = zds.getHeight() > 0 ? zds.getHeight() : zds.getMeasuredHeight();
+                if (h > 0) return h;
+            }
+        }
+        return 0;
     }
 
     static void ensureListClearsDock(BarHandle handle, boolean visible) {
@@ -1383,6 +1458,15 @@ public final class InboxFilter {
             for (BarHandle handle : snapshot) {
                 Context context = handle.rootView.getContext();
                 applyBarState(handle, isEnabled(context));
+                if (handle.listView != null) {
+                    InboxSwipeTouchController ctrl;
+                    synchronized (LOCK) {
+                        ctrl = SWIPE_INSTALLED.get(handle.listView);
+                    }
+                    if (ctrl != null) {
+                        bindSiblingEmptyViews(handle.listView, ctrl);
+                    }
+                }
                 if (scrollToTop && handle.listView != null) {
                     try {
                         handle.listView.getClass().getMethod("scrollToPosition", int.class)
@@ -1744,17 +1828,28 @@ public final class InboxFilter {
     static boolean attachSwipeTabSwitcher(View listView) {
         if (listView == null) return false;
         synchronized (LOCK) {
-            if (Boolean.TRUE.equals(SWIPE_INSTALLED.get(listView))) return true;
+            InboxSwipeTouchController existing = SWIPE_INSTALLED.get(listView);
+            if (existing != null) {
+                bindSiblingEmptyViews(listView, existing);
+                return true;
+            }
         }
         InboxSwipeTouchController controller = new InboxSwipeTouchController(listView);
-        if (!RecyclerTouchBridge.attach(listView, controller)) {
-            return false;
-        }
+        boolean bridgeOk = RecyclerTouchBridge.attach(listView, controller);
         // Keep RecyclerView clickable so empty/short classifier tabs still receive ACTION_DOWN/MOVE
         // instead of dropping touches straight through to the outer MainTab dock ViewPager.
         listView.setClickable(true);
+        // CRITICAL: On empty tabs or empty space below the last chat row, Android ViewGroup has
+        // mFirstTouchTarget == null, so ViewGroup.dispatchTouchEvent NEVER calls
+        // RecyclerView.onInterceptTouchEvent(ACTION_MOVE) — it routes ACTION_MOVE straight to
+        // onTouchEvent / OnTouchListener. Hooking OnTouchListener on BOTH listView AND its sibling
+        // empty_view + ScrollView guarantees bidirectional swipes work on EVERY tab (populated OR empty)!
+        listView.setOnTouchListener((v, ev) -> controller.onRecyclerTouchFallback(v, ev));
+        int boundSiblings = bindSiblingEmptyViews(listView, controller);
+        ZaxorLog.i(Patch.INBOX_FILTER_CHIPS, TAG,
+            "swipe switcher attached bridge=" + bridgeOk + " siblings=" + boundSiblings);
         synchronized (LOCK) {
-            SWIPE_INSTALLED.put(listView, Boolean.TRUE);
+            SWIPE_INSTALLED.put(listView, controller);
         }
         listView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(View v) { }
@@ -1992,8 +2087,8 @@ public final class InboxFilter {
                     return false;
                 }
                 activePointerId = ev.getPointerId(0);
-                downX = lastX = ev.getX(0);
-                downY = lastY = ev.getY(0);
+                downX = lastX = ev.getRawX();
+                downY = lastY = ev.getRawY();
                 tracking = true;
                 velocityTracker = VelocityTracker.obtain();
                 velocityTracker.addMovement(ev);
@@ -2017,8 +2112,8 @@ public final class InboxFilter {
             if (velocityTracker != null) velocityTracker.addMovement(ev);
             int idx = ev.findPointerIndex(activePointerId);
             if (idx < 0) idx = 0;
-            lastX = ev.getX(idx);
-            lastY = ev.getY(idx);
+            lastX = ev.getRawX();
+            lastY = ev.getRawY();
             float dx = lastX - downX;
             float dy = lastY - downY;
             float absDx = Math.abs(dx);
@@ -2061,8 +2156,8 @@ public final class InboxFilter {
 
             switch (action) {
                 case MotionEvent.ACTION_MOVE: {
-                    lastX = ev.getX(idx);
-                    lastY = ev.getY(idx);
+                    lastX = ev.getRawX();
+                    lastY = ev.getRawY();
                     float dx = lastX - downX;
                     int dir = dx < 0f ? 1 : -1;
                     boolean canStep = canStepActiveTab(ctx, dir);
@@ -2071,8 +2166,8 @@ public final class InboxFilter {
                     break;
                 }
                 case MotionEvent.ACTION_UP: {
-                    lastX = ev.getX(idx);
-                    lastY = ev.getY(idx);
+                    lastX = ev.getRawX();
+                    lastY = ev.getRawY();
                     float dx = lastX - downX;
                     float dy = lastY - downY;
                     float vx = 0f;
@@ -2105,9 +2200,48 @@ public final class InboxFilter {
 
         void onRequestDisallowInterceptTouchEvent(boolean disallow) {
             if (disallow) {
-                View rv = listRef.get();
+                // A child inside RecyclerView requested disallow-intercept: pause our own tracking
+                // WITHOUT calling setAllAncestorPagersDisallow(rv, false), so the outer MainTab
+                // ViewPager never steals the gesture mid-swipe!
+                tracking = false;
+                swiping = false;
+                activePointerId = MotionEvent.INVALID_POINTER_ID;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    velocityTracker = null;
+                }
+            }
+        }
+
+        /**
+         * Fallback path when {@code RecyclerView} has {@code mFirstTouchTarget == null} (empty
+         * classifier tab or empty space below the last conversation row), where Android skips
+         * {@code onInterceptTouchEvent(ACTION_MOVE)} and delivers directly to {@code onTouchEvent}.
+         */
+        boolean onRecyclerTouchFallback(View rv, MotionEvent ev) {
+            if (rv == null || ev == null) return false;
+            int action = ev.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                if (!tracking) {
+                    onInterceptTouchEvent(rv, ev);
+                }
+                return false;
+            }
+            if (swiping) {
+                onTouchEvent(rv, ev);
+                return true;
+            }
+            if (tracking && action == MotionEvent.ACTION_MOVE) {
+                if (onInterceptTouchEvent(rv, ev)) {
+                    onTouchEvent(rv, ev);
+                    return true;
+                }
+                return false;
+            }
+            if (tracking && (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL)) {
                 resetGesture(rv, true);
             }
+            return false;
         }
 
         void resetImmediate() {

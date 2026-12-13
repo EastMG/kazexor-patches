@@ -4187,12 +4187,12 @@ public final class ZaxorSettingsPage {
         ZaloUi.setRowNote(ZaloUi.rowTitle(hideRow), hideLabel, hideNote, darkMode);
         SettingsSearch.tagKeywords(hideRow, "reaction hide heart accidental bar cam xuc tha tim an");
 
-        String nativeExpandLabel = vietnamese ? "Mở khóa nút '+' bảng cảm xúc mở rộng gốc" : "Unlock native '+' expanded reaction picker";
+        String nativeExpandLabel = vietnamese ? "Hiện nút '+' bảng cảm xúc gốc (yêu cầu zStyle)" : "Show native '+' reaction button (requires zStyle)";
         String nativeExpandNote = vietnamese
-            ? "Bật nút '+' gốc ngay trên thanh thả cảm xúc của Zalo để mở bảng biểu cảm đầy đủ không bị giới hạn tài khoản"
-            : "Unlocks Zalo's native '+' expanded reaction sheet directly on the quick-reaction bar";
+            ? "Chỉ bật hiển thị nút '+' gốc trên thanh cảm xúc (bảng 1000+ biểu cảm bên trong do máy chủ Zalo khóa theo gói trả phí zStyle — hãy dùng '+ Emoji bất kỳ' để thả emoji tự do miễn phí)"
+            : "Forces Zalo's native '+' button visible (the 1000+ emoji sheet is server-gated by paid zStyle — use '+ Any Emoji' for free custom reactions)";
         View nativeExpandRow = ZaloUi.toggleRow(group, context, nativeExpandLabel, "face_smile",
-            prefs.getBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, true), darkMode,
+            prefs.getBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, false), darkMode,
             (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, checked).apply());
         ZaloUi.setRowNote(ZaloUi.rowTitle(nativeExpandRow), nativeExpandLabel, nativeExpandNote, darkMode);
         SettingsSearch.tagKeywords(nativeExpandRow, "native expand reaction picker plus unlock cam xuc mo rong dau cong goc");

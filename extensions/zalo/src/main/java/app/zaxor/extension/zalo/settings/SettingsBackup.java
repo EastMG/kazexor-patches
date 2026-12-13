@@ -286,6 +286,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
             ZaxorPrefs.VIDEO_BEAUTY_ENABLED,
             ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE,
+            ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING,
             ZaxorPrefs.CHAT_PEEK_PREVIEW,
             ZaxorPrefs.PROTECTED_CHAT_FREEDOM,
             ZaxorPrefs.OA_ALLOWLIST_MODE,
@@ -657,7 +658,7 @@ public final class SettingsBackup extends Fragment {
             return Math.max(0, Math.min(60, value));
         }
         if (ZaxorPrefs.VIDEO_BEAUTY_PRESET.equals(key)) {
-            return Math.max(-1, Math.min(5, value));
+            return Math.max(-1, Math.min(6, value));
         }
         if (ZaxorPrefs.VIDEO_BEAUTY_SMOOTH.equals(key)
                 || ZaxorPrefs.VIDEO_BEAUTY_BRIGHT.equals(key)

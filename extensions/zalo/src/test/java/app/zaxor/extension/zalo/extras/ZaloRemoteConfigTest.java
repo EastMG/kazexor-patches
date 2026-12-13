@@ -121,6 +121,12 @@ public class ZaloRemoteConfigTest {
         assertEquals(0, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_banner_promote", transPromo, ads).length());
         assertEquals(0, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_msg_promote", transPromo,
             ZaloRemoteConfig.FLAG_TOOLTIPS_SUPPRESSED).length());
+        // Null-preservation regression guard (#137, #141): never fabricate a non-null {} when Zalo returned null.
+        assertSame(null, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_msg_promote", null, ads));
+        assertSame(null, ZaloRemoteConfig.evaluateJson("auto_translate@rm_setting@zinstant_data_banner_promote", null, ads));
+        assertSame(null, ZaloRemoteConfig.evaluateJson("social@story@promotion_story", null, ads));
+        assertSame(null, ZaloRemoteConfig.evaluateJson("social@mini_survey_mutual_feed", null, ads));
+        assertSame(null, ZaloRemoteConfig.filterJson("auto_translate@rm_setting@zinstant_data_msg_promote", null));
     }
 
     @Test

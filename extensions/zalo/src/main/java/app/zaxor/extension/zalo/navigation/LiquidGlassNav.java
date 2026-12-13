@@ -1956,13 +1956,11 @@ public final class LiquidGlassNav {
                     && view.findViewWithTag(TAG_INBOX_FILTER_BAR) == null
                     && (reachesTopHeader(view, pagerTop) || shiftedTopViews.containsKey(view))) {
                 shiftTopDown(view, topOverlap);
-                if (fullBleed && isTimelineTabHeader(view)) {
-                    ensureTimelineTabGlassCapsule(view);
-                }
                 if (view.getVisibility() == View.VISIBLE) {
                     int h = view.getHeight() > 0 ? view.getHeight() : view.getMeasuredHeight();
                     if (h > 0) {
-                        maxBottom = Math.max(maxBottom, pagerTop + topOverlap + h);
+                        view.getLocationOnScreen(location);
+                        maxBottom = Math.max(maxBottom, Math.max(pagerTop + topOverlap + h, location[1] + h));
                     }
                 }
                 return maxBottom;
@@ -2052,11 +2050,12 @@ public final class LiquidGlassNav {
 
                 int marginH = dp(header, 10);
                 int marginV = dp(header, 2);
-                int initialH = Math.max(dp(header, 36), header.getHeight() > 0 ? header.getHeight() : dp(header, 40));
-                pill.setCornerRadius(Math.max(dp(header, 16), (initialH - marginV * 2) / 2f));
+                int measuredH = header.getHeight() > 0 ? header.getHeight() : header.getMeasuredHeight();
+                int initialH = measuredH > marginV * 2 ? (measuredH - marginV * 2) : dp(header, 36);
+                // Full capsule radius: LiquidGlassView.clampedCornerRadius() clamps to exact half-height on every layout.
+                pill.setCornerRadius(999f);
 
-                header.setBackground(null);
-                header.setElevation(0f);
+                clearTabHeaderOpaqueBackgrounds(header, 0);
                 header.setTranslationZ(dpf(header, Math.max(1f, FULL_BLEED_Z_DP - 0.5f)));
 
                 if (canEmbedInside) {
@@ -2071,6 +2070,10 @@ public final class LiquidGlassNav {
                     lp.topMargin = marginV;
                     lp.bottomMargin = marginV;
                     vg.addView(pill, 0, lp);
+                    header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or2, ob) -> {
+                        clearTabHeaderOpaqueBackgrounds(v, 0);
+                        pill.setVisibility(v.getVisibility());
+                    });
                 } else {
                     int hIdx = hostParent.indexOfChild(header);
                     ViewGroup.MarginLayoutParams lp = hostParent instanceof FrameLayout
@@ -2081,19 +2084,24 @@ public final class LiquidGlassNav {
                     lp.leftMargin = marginH;
                     lp.rightMargin = marginH;
                     pill.setTranslationZ(dpf(header, Math.max(0.5f, FULL_BLEED_Z_DP - 0.75f)));
+                    pill.setTranslationY(header.getY() + marginV);
+                    pill.setVisibility(header.getVisibility());
                     hostParent.addView(pill, Math.max(0, hIdx), lp);
                     header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or2, ob) -> {
+                        clearTabHeaderOpaqueBackgrounds(v, 0);
                         int h = b - t;
-                        if (h > 0 && pill.getParent() == hostParent) {
+                        if (h > marginV * 2 && pill.getParent() == hostParent) {
                             ViewGroup.LayoutParams plp = pill.getLayoutParams();
-                            int targetH = Math.max(dp(v, 32), h - marginV * 2);
+                            int targetH = h - marginV * 2;
                             if (plp != null && plp.height != targetH) {
                                 plp.height = targetH;
                                 pill.setLayoutParams(plp);
-                                pill.setCornerRadius(targetH / 2f);
+                                pill.setCornerRadius(999f);
                             }
                             pill.setTranslationY(v.getY() + marginV);
                             pill.setVisibility(v.getVisibility());
+                        } else if (pill.getParent() == hostParent) {
+                            pill.setVisibility(View.GONE);
                         }
                     });
                 }
@@ -2103,6 +2111,31 @@ public final class LiquidGlassNav {
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG,
                     "timeline glass pill mount failed", failure);
+            }
+        }
+
+        /**
+         * Recursively clears opaque host backgrounds inside a Full-Bleed tab header container
+         * (covering nested LinearLayout/FrameLayout/ZdsTabBar wrappers on both Messages Ưu tiên/Khác
+         * and Timeline Nhật ký/Zalo Video) while preserving TextViews, icons, and thin active-tab
+         * underline indicators (Issue #143).
+         */
+        private void clearTabHeaderOpaqueBackgrounds(View node, int depth) {
+            if (node == null || depth > 5 || node instanceof LiquidGlassView) return;
+            if (node instanceof TextView || node instanceof ImageView) return;
+            int h = node.getHeight() > 0 ? node.getHeight() : node.getMeasuredHeight();
+            if (h > 0 && h <= dp(node, 6)) return;
+            if (node.getBackground() != null) {
+                node.setBackground(null);
+            }
+            if (node.getElevation() != 0f) {
+                node.setElevation(0f);
+            }
+            if (node instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) node;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    clearTabHeaderOpaqueBackgrounds(vg.getChildAt(i), depth + 1);
+                }
             }
         }
 
