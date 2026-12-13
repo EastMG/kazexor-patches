@@ -92,7 +92,10 @@ public class VideoCallBeautyFilterTest {
         assertTrue(rect.contains("uniform samplerExternalOES oes_tex;"));
         assertTrue(rect.contains("uniform vec4 uKxBeautyA;"));
         assertTrue(rect.contains("uniform vec4 uKxBeautyB;"));
-        assertTrue(rect.contains("kxApplyStudioBeauty(interp_tc, src.rgb, 0.0)"));
+        assertTrue(rect.contains("uniform vec4 uKxFace;"));
+        assertTrue(rect.contains("uniform vec4 uKxFaceAxis;"));
+        assertTrue(rect.contains("kxTrackedSlimUv(interp_tc)"));
+        assertTrue(rect.contains("kxApplyStudioBeauty(tc, src.rgb, 0.0)"));
         assertTrue(rect.contains("kxHardLight("));
         assertFalse("GLSL ES 1.00 forbids passing samplerExternalOES as a function parameter (#104/#105)",
             rect.contains("kxApplyStudioBeauty(samplerExternalOES"));
@@ -112,7 +115,7 @@ public class VideoCallBeautyFilterTest {
         assertTrue(corner.contains("uniform float viewHeight;"));
         assertTrue(corner.contains("uniform float cornerRadius;"));
         assertTrue(corner.contains("isOutsideCorners()"));
-        assertTrue(corner.contains("kxApplyStudioBeauty(interp_tc, src.rgb, 1.0)"));
+        assertTrue(corner.contains("kxApplyStudioBeauty(tc, src.rgb, 1.0)"));
         assertFalse(corner.contains("kxApplyStudioBeauty(samplerExternalOES"));
 
         String circle = VideoCallBeautyFilter.rewriteFragmentShader(STOCK_BLUR_OES_CIRCLE);
@@ -122,7 +125,8 @@ public class VideoCallBeautyFilterTest {
 
         String zrgb = VideoCallBeautyFilter.rewriteFragmentShader(STOCK_ZRGB);
         assertTrue(zrgb.contains("uniform samplerExternalOES oesTex;"));
-        assertTrue(zrgb.contains("kxApplyStudioBeauty(interp_tc, src.rgb, 0.0)"));
+        assertTrue(zrgb.contains("kxTrackedSlimUv(interp_tc)"));
+        assertTrue(zrgb.contains("kxApplyStudioBeauty(tc, src.rgb, 0.0)"));
         assertTrue(zrgb.contains("texture2D(oesTex,"));
         assertFalse(zrgb.contains("kxApplyStudioBeauty(samplerExternalOES"));
 
@@ -130,8 +134,35 @@ public class VideoCallBeautyFilterTest {
         assertTrue(yuvConv.contains("uniform samplerExternalOES tex;"));
         assertTrue(yuvConv.contains("uniform vec2 xUnit;"));
         assertTrue(yuvConv.contains("uniform vec4 coeffs;"));
+        assertTrue(yuvConv.contains("kxYuvSlimUv("));
         assertTrue(yuvConv.contains("kxSampleBeauty("));
         assertTrue(yuvConv.contains("kxYuvHardLight("));
+    }
+
+    @Test
+    public void hardwareIspFaceTrackingMapsSensorRectAndOrientationToOesUvCleanly() {
+        VideoCallBeautyFilter.resetRuntimeStateForTest();
+        // Before any face is detected -> confidence MUST be 0 (zero background distortion)
+        float[] empty = VideoCallBeautyFilter.snapshotFaceUniforms(1000L, 0.5f);
+        assertEquals(0f, empty[7], 1e-6f);
+
+        // Standard Android portrait front camera (orientation 270): downAxis = (-1, 0)
+        VideoCallBeautyFilter.onCameraFrameOrientation(270);
+        // Sensor rect centered at (200, -100), width 600 (along sensor X / face height), height 500 (along sensor Y / face width)
+        VideoCallBeautyFilter.updateTrackedFaceSensorRect(-100, -350, 500, 150, 1000L);
+        float[] tracked = VideoCallBeautyFilter.snapshotFaceUniforms(1050L, 0.4f);
+        assertEquals(0.60f, tracked[0], 1e-5f); // centerU = (200 + 1000) / 2000
+        assertEquals(0.55f, tracked[1], 1e-5f); // centerV = (1000 - (-100)) / 2000
+        assertEquals(0.125f, tracked[2], 1e-5f); // halfRight = 500 / 4000 (swapped in portrait!)
+        assertEquals(0.150f, tracked[3], 1e-5f); // halfDown  = 600 / 4000
+        assertEquals(-1.0f, tracked[4], 1e-5f); // downU
+        assertEquals(0.0f, tracked[5], 1e-5f);  // downV
+        assertEquals(0.4f, tracked[6], 1e-5f);  // slimNorm
+        assertTrue("Active face must have positive confidence", tracked[7] > 0.5f);
+
+        // Stale face (>750ms without updates) fades cleanly back to 0 confidence
+        float[] stale = VideoCallBeautyFilter.snapshotFaceUniforms(2000L, 0.4f);
+        assertEquals(0f, stale[7], 1e-6f);
     }
 
     @Test
@@ -196,7 +227,11 @@ public class VideoCallBeautyFilterTest {
         VideoCallBeautyFilter.setUniformUploaderForTest(new VideoCallBeautyFilter.UniformUploader() {
             @Override public int getUniformLocation(int program, String name) {
                 locLookups.incrementAndGet();
-                return "uKxBeautyA".equals(name) ? 3 : 4;
+                if ("uKxBeautyA".equals(name)) return 3;
+                if ("uKxBeautyB".equals(name)) return 4;
+                if ("uKxFace".equals(name)) return 5;
+                if ("uKxFaceAxis".equals(name)) return 6;
+                return -1;
             }
             @Override public void uniform4f(int loc, float x, float y, float z, float w) {
                 uniformWrites.incrementAndGet();
@@ -217,26 +252,26 @@ public class VideoCallBeautyFilterTest {
         // Both EGLContexts assign OpenGL program ID == 1 (#104 root cause).
         VideoCallBeautyFilter.beginUseProgram(localCameraShader);
         VideoCallBeautyFilter.onUseProgram(1);
-        assertEquals("Local camera shader queries 2 uniforms once", 2, locLookups.get());
-        assertEquals("Local camera shader uploads 2 vec4 uniforms", 2, uniformWrites.get());
+        assertEquals("Local camera shader queries 4 uniforms once", 4, locLookups.get());
+        assertEquals("Local camera shader uploads 4 vec4 uniforms", 4, uniformWrites.get());
 
         // Remote YUV shader also has program ID == 1 in its own EGLContext -> MUST make ZERO GL calls.
         VideoCallBeautyFilter.beginUseProgram(remoteYuvShader);
         VideoCallBeautyFilter.onUseProgram(1);
-        assertEquals("Remote YUV shader must never trigger glGetUniformLocation", 2, locLookups.get());
-        assertEquals("Remote YUV shader must never trigger glUniform4f", 2, uniformWrites.get());
+        assertEquals("Remote YUV shader must never trigger glGetUniformLocation", 4, locLookups.get());
+        assertEquals("Remote YUV shader must never trigger glUniform4f", 4, uniformWrites.get());
 
         // Second frame on local camera shader hits cache without repeating glGetUniformLocation.
         VideoCallBeautyFilter.beginUseProgram(localCameraShader);
         VideoCallBeautyFilter.onUseProgram(1);
-        assertEquals(2, locLookups.get());
-        assertEquals(4, uniformWrites.get());
+        assertEquals(4, locLookups.get());
+        assertEquals(8, uniformWrites.get());
 
         // Release evicts shader immediately.
         VideoCallBeautyFilter.onReleaseShader(localCameraShader);
         VideoCallBeautyFilter.beginUseProgram(localCameraShader);
         VideoCallBeautyFilter.onUseProgram(1);
-        assertEquals(4, uniformWrites.get());
+        assertEquals(8, uniformWrites.get());
 
         // Strict GPU driver compile failure must cleanly fall back to stock source & zero GL calls (#105).
         VideoCallBeautyFilter.setShaderCompilerForTest(src -> false);
@@ -244,7 +279,7 @@ public class VideoCallBeautyFilterTest {
         assertEquals(STOCK_OES_RECT, VideoCallBeautyFilter.rewriteFragmentShader(strictGpuShader, STOCK_OES_RECT));
         VideoCallBeautyFilter.beginUseProgram(strictGpuShader);
         VideoCallBeautyFilter.onUseProgram(1);
-        assertEquals(4, uniformWrites.get());
+        assertEquals(8, uniformWrites.get());
     }
 
     @Test
@@ -285,6 +320,7 @@ public class VideoCallBeautyFilterTest {
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_ROSY));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_WARMTH));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_CLARITY));
+        assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_SLIM));
         assertTrue(SettingsBackup.isBackupableKey(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING));
     }
 }

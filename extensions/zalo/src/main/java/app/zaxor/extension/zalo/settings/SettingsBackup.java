@@ -359,6 +359,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.VIDEO_BEAUTY_ROSY,
             ZaxorPrefs.VIDEO_BEAUTY_WARMTH,
             ZaxorPrefs.VIDEO_BEAUTY_CLARITY,
+            ZaxorPrefs.VIDEO_BEAUTY_SLIM,
             ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS,
             ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT,
             ZaxorPrefs.CALL_SHIELD_MODE,
@@ -664,7 +665,8 @@ public final class SettingsBackup extends Fragment {
                 || ZaxorPrefs.VIDEO_BEAUTY_BRIGHT.equals(key)
                 || ZaxorPrefs.VIDEO_BEAUTY_ROSY.equals(key)
                 || ZaxorPrefs.VIDEO_BEAUTY_WARMTH.equals(key)
-                || ZaxorPrefs.VIDEO_BEAUTY_CLARITY.equals(key)) {
+                || ZaxorPrefs.VIDEO_BEAUTY_CLARITY.equals(key)
+                || ZaxorPrefs.VIDEO_BEAUTY_SLIM.equals(key)) {
             return Math.max(0, Math.min(100, value));
         }
         if (ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS.equals(key)) {

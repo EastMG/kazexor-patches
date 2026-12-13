@@ -63,6 +63,8 @@ public final class VideoCallBeautyFilter {
     private static final String TAG = "VideoCallBeauty";
     private static final String UNIFORM_A = "uKxBeautyA";
     private static final String UNIFORM_B = "uKxBeautyB";
+    private static final String UNIFORM_FACE = "uKxFace";
+    private static final String UNIFORM_FACE_AXIS = "uKxFaceAxis";
     private static final String KX_MARKER = "/* KX_STUDIO_BEAUTY_V1 */";
 
     public static final int PRESET_NATURAL_SILK = 0;
@@ -73,15 +75,15 @@ public final class VideoCallBeautyFilter {
     public static final int PRESET_SUBTLE_CLEAN = 5;
     public static final int PRESET_TIKTOK_STUDIO = 6;
 
-    /** { smooth, bright, rosy, warmth, clarity } in 0..100 (warmth 50 = neutral). */
+    /** { smooth, bright, rosy, warmth, clarity, slim } in 0..100 (warmth 50 = neutral). */
     static final int[][] PRESETS = {
-        { 56, 24, 18, 54, 38 }, // Natural Silk
-        { 68, 32, 40, 56, 40 }, // Rosé Glow
-        { 80, 48, 24, 46, 46 }, // K-Beauty Porcelain
-        { 62, 30, 26, 68, 42 }, // Golden Studio
-        { 90, 40, 24, 52, 34 }, // Soft Airbrush
-        { 32, 18, 10, 52, 50 }, // Subtle Clean
-        { 96, 48, 30, 52, 56 }, // TikTok Studio
+        { 62, 26, 20, 54, 40,  0 }, // Natural Silk
+        { 74, 34, 42, 56, 42, 16 }, // Rosé Glow
+        { 86, 50, 26, 46, 48, 28 }, // K-Beauty Porcelain
+        { 68, 32, 28, 68, 42, 12 }, // Golden Studio
+        { 94, 44, 26, 52, 36, 24 }, // Soft Airbrush
+        { 36, 20, 12, 52, 52,  0 }, // Subtle Clean
+        { 98, 52, 32, 52, 58, 38 }, // TikTok Studio
     };
 
     public static final int DEFAULT_PRESET = PRESET_NATURAL_SILK;
@@ -90,16 +92,22 @@ public final class VideoCallBeautyFilter {
     public static final int DEFAULT_ROSY = PRESETS[DEFAULT_PRESET][2];
     public static final int DEFAULT_WARMTH = PRESETS[DEFAULT_PRESET][3];
     public static final int DEFAULT_CLARITY = PRESETS[DEFAULT_PRESET][4];
+    public static final int DEFAULT_SLIM = PRESETS[DEFAULT_PRESET][5];
 
     private static final long CACHE_TTL_MS = 250L;
+    private static final long FACE_STALE_MS = 750L;
 
     private static final class UniformSlots {
         final int locA;
         final int locB;
+        final int locFace;
+        final int locFaceAxis;
 
-        UniformSlots(int locA, int locB) {
+        UniformSlots(int locA, int locB, int locFace, int locFaceAxis) {
             this.locA = locA;
             this.locB = locB;
+            this.locFace = locFace;
+            this.locFaceAxis = locFaceAxis;
         }
     }
 
@@ -112,16 +120,23 @@ public final class VideoCallBeautyFilter {
         public final int rosyPct;
         public final int warmthPct;
         public final int clarityPct;
+        public final int slimPct;
         public final boolean mirrorOutgoing;
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct) {
-            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, false);
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, 0, false);
         }
 
         public Config(boolean enabled, boolean upgradeNative,
                 int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct,
                 boolean mirrorOutgoing) {
+            this(enabled, upgradeNative, smoothPct, brightPct, rosyPct, warmthPct, clarityPct, 0, mirrorOutgoing);
+        }
+
+        public Config(boolean enabled, boolean upgradeNative,
+                int smoothPct, int brightPct, int rosyPct, int warmthPct, int clarityPct,
+                int slimPct, boolean mirrorOutgoing) {
             this.enabled = enabled;
             this.upgradeNative = upgradeNative;
             this.smoothPct = clampPct(smoothPct);
@@ -129,6 +144,7 @@ public final class VideoCallBeautyFilter {
             this.rosyPct = clampPct(rosyPct);
             this.warmthPct = clampPct(warmthPct);
             this.clarityPct = clampPct(clarityPct);
+            this.slimPct = clampPct(slimPct);
             this.mirrorOutgoing = mirrorOutgoing;
         }
 
@@ -153,11 +169,15 @@ public final class VideoCallBeautyFilter {
             return clarityPct / 100f;
         }
 
+        public float slimNorm() {
+            return slimPct / 100f;
+        }
+
         public int matchingPreset() {
             for (int i = 0; i < PRESETS.length; i++) {
                 int[] p = PRESETS[i];
                 if (smoothPct == p[0] && brightPct == p[1] && rosyPct == p[2]
-                        && warmthPct == p[3] && clarityPct == p[4]) {
+                        && warmthPct == p[3] && clarityPct == p[4] && slimPct == p[5]) {
                     return i;
                 }
             }
@@ -166,13 +186,13 @@ public final class VideoCallBeautyFilter {
 
         public static Config defaults() {
             return new Config(false, true,
-                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, false);
+                DEFAULT_SMOOTH, DEFAULT_BRIGHT, DEFAULT_ROSY, DEFAULT_WARMTH, DEFAULT_CLARITY, DEFAULT_SLIM, false);
         }
 
         public static Config forPreset(boolean enabled, boolean upgradeNative, int presetIndex) {
             int idx = presetIndex >= 0 && presetIndex < PRESETS.length ? presetIndex : DEFAULT_PRESET;
             int[] p = PRESETS[idx];
-            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], false);
+            return new Config(enabled, upgradeNative, p[0], p[1], p[2], p[3], p[4], p[5], false);
         }
 
         public static Config fromPrefs(Context context) {
@@ -184,8 +204,9 @@ public final class VideoCallBeautyFilter {
             int rosy = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_ROSY, DEFAULT_ROSY);
             int warmth = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_WARMTH, DEFAULT_WARMTH);
             int clarity = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_CLARITY, DEFAULT_CLARITY);
+            int slim = ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_BEAUTY_SLIM, DEFAULT_SLIM);
             boolean mirrorOut = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, false);
-            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, mirrorOut);
+            return new Config(enabled, upgradeNative, smooth, bright, rosy, warmth, clarity, slim, mirrorOut);
         }
 
         public void save(Context context) {
@@ -199,13 +220,15 @@ public final class VideoCallBeautyFilter {
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_ROSY, rosyPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_WARMTH, warmthPct)
                 .putInt(ZaxorPrefs.VIDEO_BEAUTY_CLARITY, clarityPct)
+                .putInt(ZaxorPrefs.VIDEO_BEAUTY_SLIM, slimPct)
                 .putBoolean(ZaxorPrefs.VIDEO_BEAUTY_MIRROR_OUTGOING, mirrorOutgoing)
                 .apply();
             invalidateCache();
         }
     }
 
-    private static final UniformSlots UNRESOLVED_SLOTS = new UniformSlots(Integer.MIN_VALUE, Integer.MIN_VALUE);
+    private static final UniformSlots UNRESOLVED_SLOTS =
+        new UniformSlots(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
 
     interface ShaderCompiler {
         boolean compiles(String fragmentSource);
@@ -264,6 +287,16 @@ public final class VideoCallBeautyFilter {
     private static volatile Config cachedConfig;
     private static volatile long cachedAtMs;
     private static volatile boolean frontCameraActive = true;
+    private static volatile int cameraFrameOrientation = 270;
+
+    // Hardware ISP real-time face tracking state (EMA-smoothed OES sensor UV coordinates).
+    private static final Object FACE_LOCK = new Object();
+    private static float faceCenterU = 0.5f;
+    private static float faceCenterV = 0.5f;
+    private static float faceHalfRight = 0.20f;
+    private static float faceHalfDown = 0.24f;
+    private static float faceConfidence = 0.0f;
+    private static long faceLastSeenMs = 0L;
 
     static void setShaderCompilerForTest(ShaderCompiler compiler) {
         shaderCompiler = compiler != null ? compiler : GLES_SHADER_COMPILER;
@@ -286,11 +319,24 @@ public final class VideoCallBeautyFilter {
         shaderCompiler = GLES_SHADER_COMPILER;
         uniformUploader = GLES_UNIFORM_UPLOADER;
         frontCameraActive = true;
+        cameraFrameOrientation = 270;
+        clearTrackedFace();
         invalidateCache();
     }
 
     static void setFrontCameraActiveForTest(boolean front) {
         frontCameraActive = front;
+    }
+
+    private static void clearTrackedFace() {
+        synchronized (FACE_LOCK) {
+            faceCenterU = 0.5f;
+            faceCenterV = 0.5f;
+            faceHalfRight = 0.20f;
+            faceHalfDown = 0.24f;
+            faceConfidence = 0.0f;
+            faceLastSeenMs = 0L;
+        }
     }
 
     /**
@@ -301,7 +347,151 @@ public final class VideoCallBeautyFilter {
     public static void onCameraStarted(android.hardware.Camera.CameraInfo info) {
         if (info != null) {
             frontCameraActive = info.facing == android.hardware.Camera.CameraInfo.CAMERA_FACING_FRONT;
+            cameraFrameOrientation = normalizeOrientation(info.orientation);
         }
+    }
+
+    /**
+     * Hooked right after {@code Camera.startPreview()} in {@code Camera1Session.startCapturing()}.
+     * Enables Android's zero-CPU hardware ISP face detector when supported by the camera HAL so
+     * V-Line jawline slimming tracks the real face position and size at 30 FPS with zero distortion.
+     */
+    @SuppressWarnings("deprecation")
+    public static void onCameraPreviewStarted(android.hardware.Camera camera, android.hardware.Camera.CameraInfo info) {
+        onCameraStarted(info);
+        clearTrackedFace();
+        if (camera == null) return;
+        try {
+            android.hardware.Camera.Parameters params = camera.getParameters();
+            if (params == null || params.getMaxNumDetectedFaces() <= 0) {
+                return;
+            }
+            camera.setFaceDetectionListener((faces, cam) -> onHardwareFacesDetected(faces));
+            camera.startFaceDetection();
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG, "hardware face detection unavailable", failure);
+        }
+    }
+
+    /** Hooked right before {@code Camera.stopPreview()} in {@code Camera1Session.stopInternal()}. */
+    @SuppressWarnings("deprecation")
+    public static void onCameraPreviewStopping(android.hardware.Camera camera) {
+        clearTrackedFace();
+        if (camera == null) return;
+        try {
+            camera.setFaceDetectionListener(null);
+            camera.stopFaceDetection();
+        } catch (Throwable ignored) {
+            // Camera HAL may already have stopped face detection during teardown.
+        }
+    }
+
+    /** Hooked at return of {@code Camera1Session.getFrameOrientation()} to keep V-Line axes aligned. */
+    public static void onCameraFrameOrientation(int orientationDeg) {
+        cameraFrameOrientation = normalizeOrientation(orientationDeg);
+    }
+
+    static int normalizeOrientation(int deg) {
+        int m = ((deg % 360) + 360) % 360;
+        if (m >= 45 && m < 135) return 90;
+        if (m >= 135 && m < 225) return 180;
+        if (m >= 225 && m < 315) return 270;
+        return 0;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void onHardwareFacesDetected(android.hardware.Camera.Face[] faces) {
+        if (faces == null || faces.length == 0) {
+            synchronized (FACE_LOCK) {
+                faceConfidence *= 0.72f;
+                if (faceConfidence < 0.02f) faceConfidence = 0f;
+            }
+            return;
+        }
+        android.hardware.Camera.Face primary = null;
+        int bestArea = -1;
+        for (android.hardware.Camera.Face f : faces) {
+            if (f == null || f.rect == null) continue;
+            int area = Math.abs(f.rect.width() * f.rect.height());
+            if (area > bestArea) {
+                bestArea = area;
+                primary = f;
+            }
+        }
+        if (primary == null || primary.rect == null || bestArea <= 0) return;
+        updateTrackedFaceSensorRect(
+            primary.rect.left, primary.rect.top, primary.rect.right, primary.rect.bottom,
+            SystemClock.uptimeMillis());
+    }
+
+    /**
+     * Converts Android Camera driver sensor coordinates {@code [-1000, +1000]} into EMA-smoothed
+     * OES texture coordinates {@code [0, 1]} aligned with {@code cameraFrameOrientation}.
+     */
+    static void updateTrackedFaceSensorRect(int left, int top, int right, int bottom, long nowMs) {
+        float minX = Math.min(left, right);
+        float maxX = Math.max(left, right);
+        float minY = Math.min(top, bottom);
+        float maxY = Math.max(top, bottom);
+        float rawW = (maxX - minX) / 4000f;
+        float rawH = (maxY - minY) / 4000f;
+        if (rawW < 0.03f || rawH < 0.03f) return;
+
+        float cu = ((minX + maxX) * 0.5f + 1000f) / 2000f;
+        float cv = (1000f - (minY + maxY) * 0.5f) / 2000f;
+        int rot = cameraFrameOrientation;
+        boolean swapped = (rot == 90 || rot == 270);
+        float hr = Math.max(0.06f, Math.min(0.45f, swapped ? rawH : rawW));
+        float hd = Math.max(0.06f, Math.min(0.45f, swapped ? rawW : rawH));
+
+        synchronized (FACE_LOCK) {
+            if (faceConfidence < 0.05f || (nowMs - faceLastSeenMs) > FACE_STALE_MS) {
+                faceCenterU = cu;
+                faceCenterV = cv;
+                faceHalfRight = hr;
+                faceHalfDown = hd;
+                faceConfidence = 0.65f;
+            } else {
+                float alpha = 0.30f;
+                faceCenterU += (cu - faceCenterU) * alpha;
+                faceCenterV += (cv - faceCenterV) * alpha;
+                faceHalfRight += (hr - faceHalfRight) * alpha;
+                faceHalfDown += (hd - faceHalfDown) * alpha;
+                faceConfidence = Math.min(1.0f, faceConfidence + 0.18f);
+            }
+            faceLastSeenMs = nowMs;
+        }
+    }
+
+    /** Returns {@code { downU, downV }} unit vector pointing forehead -> chin in OES UV space. */
+    static float[] downAxisForOrientation(int rot) {
+        switch (normalizeOrientation(rot)) {
+            case 90:  return new float[] {  1.0f,  0.0f };
+            case 180: return new float[] {  0.0f,  1.0f };
+            case 270: return new float[] { -1.0f,  0.0f };
+            default:  return new float[] {  0.0f, -1.0f };
+        }
+    }
+
+    static float[] snapshotFaceUniforms(long nowMs, float slimNorm) {
+        float cu, cv, hr, hd, conf;
+        synchronized (FACE_LOCK) {
+            long age = nowMs - faceLastSeenMs;
+            if (faceLastSeenMs == 0L || age > FACE_STALE_MS) {
+                conf = 0f;
+            } else if (age > 250L) {
+                float decay = 1.0f - (age - 250f) / (FACE_STALE_MS - 250f);
+                conf = Math.max(0f, faceConfidence * decay);
+            } else {
+                conf = faceConfidence;
+            }
+            cu = faceCenterU;
+            cv = faceCenterV;
+            hr = faceHalfRight;
+            hd = faceHalfDown;
+        }
+        float[] down = downAxisForOrientation(cameraFrameOrientation);
+        return new float[] { cu, cv, hr, hd, down[0], down[1], slimNorm, conf };
     }
 
     /**
@@ -508,15 +698,17 @@ public final class VideoCallBeautyFilter {
             if (slots == UNRESOLVED_SLOTS) {
                 int locA = gl.getUniformLocation(program, UNIFORM_A);
                 int locB = gl.getUniformLocation(program, UNIFORM_B);
+                int locFace = gl.getUniformLocation(program, UNIFORM_FACE);
+                int locFaceAxis = gl.getUniformLocation(program, UNIFORM_FACE_AXIS);
                 drainGlErrors(gl);
-                slots = new UniformSlots(locA, locB);
+                slots = new UniformSlots(locA, locB, locFace, locFaceAxis);
                 synchronized (SHADER_LOCK) {
                     if (REWRITTEN_SHADERS.containsKey(shader)) {
                         REWRITTEN_SHADERS.put(shader, slots);
                     }
                 }
             }
-            if (slots.locA < 0 && slots.locB < 0) return;
+            if (slots.locA < 0 && slots.locB < 0 && slots.locFace < 0 && slots.locFaceAxis < 0) return;
 
             Config cfg = readCachedConfig();
             if (slots.locA >= 0) {
@@ -533,7 +725,18 @@ public final class VideoCallBeautyFilter {
                     cfg.clarityNorm(),
                     cfg.upgradeNative ? 1.0f : 0.0f,
                     cfg.enabled ? 1.0f : 0.0f,
-                    0.0f);
+                    cfg.slimNorm());
+            }
+            if (slots.locFace >= 0 || slots.locFaceAxis >= 0) {
+                long nowMs = (cachedAtMs == Long.MAX_VALUE / 2) ? faceLastSeenMs : SystemClock.uptimeMillis();
+                float activeSlim = cfg.enabled ? cfg.slimNorm() : 0f;
+                float[] faceData = snapshotFaceUniforms(nowMs, activeSlim);
+                if (slots.locFace >= 0) {
+                    gl.uniform4f(slots.locFace, faceData[0], faceData[1], faceData[2], faceData[3]);
+                }
+                if (slots.locFaceAxis >= 0) {
+                    gl.uniform4f(slots.locFaceAxis, faceData[4], faceData[5], faceData[6], faceData[7]);
+                }
             }
             drainGlErrors(gl);
         } catch (RuntimeException | LinkageError failure) {
@@ -584,16 +787,36 @@ public final class VideoCallBeautyFilter {
     private static String buildStudioBeautyFunctions(String samplerName) {
         return "uniform vec4 " + UNIFORM_A + ";\n"
             + "uniform vec4 " + UNIFORM_B + ";\n"
+            + "uniform vec4 " + UNIFORM_FACE + ";\n"
+            + "uniform vec4 " + UNIFORM_FACE_AXIS + ";\n"
+            + "vec2 kxTrackedSlimUv(vec2 uv) {\n"
+            + "  float slim = " + UNIFORM_FACE_AXIS + ".z * " + UNIFORM_FACE_AXIS + ".w;\n"
+            + "  if (slim < 0.005) return uv;\n"
+            + "  vec2 downA = " + UNIFORM_FACE_AXIS + ".xy;\n"
+            + "  vec2 rightA = vec2(-downA.y, downA.x);\n"
+            + "  vec2 d = uv - " + UNIFORM_FACE + ".xy;\n"
+            + "  float hr = max(" + UNIFORM_FACE + ".z, 0.06);\n"
+            + "  float hd = max(" + UNIFORM_FACE + ".w, 0.06);\n"
+            + "  float fx = dot(d, rightA) / hr;\n"
+            + "  float fy = dot(d, downA) / hd;\n"
+            + "  float ax = abs(fx);\n"
+            + "  if (ax > 1.55 || fy < 0.02 || fy > 1.28) return uv;\n"
+            + "  float jawY = smoothstep(0.04, 0.42, fy) * (1.0 - smoothstep(0.74, 1.24, fy));\n"
+            + "  float jawX = smoothstep(0.22, 0.78, ax) * (1.0 - smoothstep(1.02, 1.52, ax));\n"
+            + "  float pull = slim * 0.135 * hr * jawY * jawX;\n"
+            + "  float sgn = fx >= 0.0 ? 1.0 : -1.0;\n"
+            + "  return clamp(uv + rightA * (sgn * pull), vec2(0.002), vec2(0.998));\n"
+            + "}\n"
             + "float kxSkinMask(vec3 c) {\n"
             + "  float y = dot(c, vec3(0.299, 0.587, 0.114));\n"
             + "  float cb = 0.5 - 0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b;\n"
             + "  float cr = 0.5 + 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b;\n"
-            + "  float dCb = (cb - 0.42) / 0.120;\n"
-            + "  float dCr = (cr - 0.585) / 0.100;\n"
+            + "  float dCb = (cb - 0.425) / 0.135;\n"
+            + "  float dCr = (cr - 0.580) / 0.112;\n"
             + "  float ellipse = dCb * dCb + dCr * dCr;\n"
-            + "  float chroma = 1.0 - smoothstep(0.60, 1.60, ellipse);\n"
-            + "  float lum = smoothstep(0.09, 0.23, y) * (1.0 - smoothstep(0.87, 0.985, y));\n"
-            + "  float warmBias = smoothstep(-0.025, 0.050, c.r - c.b);\n"
+            + "  float chroma = 1.0 - smoothstep(0.62, 1.72, ellipse);\n"
+            + "  float lum = smoothstep(0.07, 0.21, y) * (1.0 - smoothstep(0.88, 0.99, y));\n"
+            + "  float warmBias = smoothstep(-0.032, 0.045, c.r - c.b);\n"
             + "  return clamp(chroma * lum * warmBias, 0.0, 1.0);\n"
             + "}\n"
             + "float kxHardLight(float x) {\n"
@@ -606,18 +829,18 @@ public final class VideoCallBeautyFilter {
             + "  if (active < 0.005) {\n"
             + "    return central;\n"
             + "  }\n"
-            + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.58);\n"
-            + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.22);\n"
-            + "  float rosyAmt = studioOn > 0.5 ? " + UNIFORM_A + ".z : max(" + UNIFORM_A + ".z, 0.16);\n"
+            + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.62);\n"
+            + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.24);\n"
+            + "  float rosyAmt = studioOn > 0.5 ? " + UNIFORM_A + ".z : max(" + UNIFORM_A + ".z, 0.18);\n"
             + "  float warmthAmt = studioOn > 0.5 ? " + UNIFORM_A + ".w : " + UNIFORM_A + ".w * 0.5;\n"
-            + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.36);\n"
+            + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.38);\n"
             + "  float skin = kxSkinMask(central);\n"
-            + "  vec2 s1 = vec2(0.00220, 0.00310) * (0.75 + 1.10 * smoothAmt);\n"
-            + "  vec2 s2 = s1 * 2.20;\n"
-            + "  vec2 s3 = s1 * 3.70;\n"
-            + "  float invRange = 1.0 / (0.015 + 0.030 * smoothAmt + 0.068 * smoothAmt * smoothAmt);\n"
-            + "  float invWide = invRange * 1.35;\n"
-            + "  float centerW = mix(1.35, 0.38, smoothAmt);\n"
+            + "  vec2 s1 = vec2(0.00245, 0.00345) * (0.78 + 1.25 * smoothAmt);\n"
+            + "  vec2 s2 = s1 * 2.25;\n"
+            + "  vec2 s3 = s1 * 3.85;\n"
+            + "  float invRange = 1.0 / (0.018 + 0.036 * smoothAmt + 0.082 * smoothAmt * smoothAmt);\n"
+            + "  float invWide = invRange * 1.28;\n"
+            + "  float centerW = mix(1.30, 0.30, smoothAmt);\n"
             + "  vec3 sum = central * centerW;\n"
             + "  float wSum = centerW;\n"
             + "  vec3 t; vec3 d; float w;\n"
@@ -699,8 +922,9 @@ public final class VideoCallBeautyFilter {
             sb.append("  vec2 d = real_coord - vec2(0.5, 0.5);\n");
             sb.append("  if (dot(d, d) > 0.25) { gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0); return; }\n");
         }
-        sb.append("  vec4 src = texture2D(oes_tex, interp_tc);\n");
-        sb.append("  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, ")
+        sb.append("  vec2 tc = kxTrackedSlimUv(interp_tc);\n");
+        sb.append("  vec4 src = texture2D(oes_tex, tc);\n");
+        sb.append("  vec3 col = kxApplyStudioBeauty(tc, src.rgb, ")
             .append(isNativeBlur ? "1.0" : "0.0").append(");\n");
         if (isNativeBlur) {
             // Keep exposureValue actively referenced so GlShader.getUniformLocation never fails,
@@ -723,8 +947,9 @@ public final class VideoCallBeautyFilter {
             + "uniform samplerExternalOES oesTex;\n"
             + STUDIO_BEAUTY_ZRGB_TEX
             + "void main() {\n"
-            + "  vec4 src = texture2D(oesTex, interp_tc);\n"
-            + "  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, 0.0);\n"
+            + "  vec2 tc = kxTrackedSlimUv(interp_tc);\n"
+            + "  vec4 src = texture2D(oesTex, tc);\n"
+            + "  vec3 col = kxApplyStudioBeauty(tc, src.rgb, 0.0);\n"
             + "  gl_FragColor = vec4(col, src.a);\n"
             + "}\n";
     }
@@ -744,27 +969,48 @@ public final class VideoCallBeautyFilter {
             + "uniform vec4 coeffs;\n"
             + "uniform vec4 " + UNIFORM_A + ";\n"
             + "uniform vec4 " + UNIFORM_B + ";\n"
+            + "uniform vec4 " + UNIFORM_FACE + ";\n"
+            + "uniform vec4 " + UNIFORM_FACE_AXIS + ";\n"
+            + "vec2 kxYuvSlimUv(vec2 uv) {\n"
+            + "  float slim = " + UNIFORM_FACE_AXIS + ".z * " + UNIFORM_FACE_AXIS + ".w;\n"
+            + "  if (slim < 0.005) return uv;\n"
+            + "  vec2 downA = " + UNIFORM_FACE_AXIS + ".xy;\n"
+            + "  vec2 rightA = vec2(-downA.y, downA.x);\n"
+            + "  vec2 d = uv - " + UNIFORM_FACE + ".xy;\n"
+            + "  float hr = max(" + UNIFORM_FACE + ".z, 0.06);\n"
+            + "  float hd = max(" + UNIFORM_FACE + ".w, 0.06);\n"
+            + "  float fx = dot(d, rightA) / hr;\n"
+            + "  float fy = dot(d, downA) / hd;\n"
+            + "  float ax = abs(fx);\n"
+            + "  if (ax > 1.55 || fy < 0.02 || fy > 1.28) return uv;\n"
+            + "  float jawY = smoothstep(0.04, 0.42, fy) * (1.0 - smoothstep(0.74, 1.24, fy));\n"
+            + "  float jawX = smoothstep(0.22, 0.78, ax) * (1.0 - smoothstep(1.02, 1.52, ax));\n"
+            + "  float pull = slim * 0.135 * hr * jawY * jawX;\n"
+            + "  float sgn = fx >= 0.0 ? 1.0 : -1.0;\n"
+            + "  return clamp(uv + rightA * (sgn * pull), vec2(0.002), vec2(0.998));\n"
+            + "}\n"
             + "float kxYuvSkin(vec3 c) {\n"
             + "  float y = dot(c, vec3(0.299, 0.587, 0.114));\n"
             + "  float cb = 0.5 - 0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b;\n"
             + "  float cr = 0.5 + 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b;\n"
-            + "  float e = ((cb - 0.42) / 0.115) * ((cb - 0.42) / 0.115) + ((cr - 0.585) / 0.095) * ((cr - 0.585) / 0.095);\n"
-            + "  return clamp((1.0 - smoothstep(0.62, 1.55, e)) * smoothstep(0.10, 0.24, y) * (1.0 - smoothstep(0.86, 0.98, y)) * smoothstep(-0.02, 0.055, c.r - c.b), 0.0, 1.0);\n"
+            + "  float e = ((cb - 0.425) / 0.132) * ((cb - 0.425) / 0.132) + ((cr - 0.580) / 0.110) * ((cr - 0.580) / 0.110);\n"
+            + "  return clamp((1.0 - smoothstep(0.62, 1.70, e)) * smoothstep(0.07, 0.22, y) * (1.0 - smoothstep(0.88, 0.99, y)) * smoothstep(-0.030, 0.048, c.r - c.b), 0.0, 1.0);\n"
             + "}\n"
             + "float kxYuvHardLight(float x) {\n"
             + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
             + "vec3 kxSampleBeauty(vec2 uv) {\n"
+            + "  uv = kxYuvSlimUv(uv);\n"
             + "  if (" + UNIFORM_B + ".z < 0.5) return texture2D(tex, uv).rgb;\n"
             + "  vec3 c = texture2D(tex, uv).rgb;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
             + "  float skin = kxYuvSkin(c);\n"
-            + "  vec2 sx = xUnit * (2.6 + 3.4 * sm);\n"
+            + "  vec2 sx = xUnit * (2.8 + 3.8 * sm);\n"
             + "  vec2 sy = vec2(-sx.y, sx.x);\n"
-            + "  vec2 d1 = (sx + sy) * 1.50;\n"
-            + "  vec2 d2 = (sx - sy) * 1.50;\n"
-            + "  float invR = 1.0 / (0.015 + 0.030 * sm + 0.068 * sm * sm);\n"
-            + "  float cW = mix(1.35, 0.40, sm);\n"
+            + "  vec2 d1 = (sx + sy) * 1.55;\n"
+            + "  vec2 d2 = (sx - sy) * 1.55;\n"
+            + "  float invR = 1.0 / (0.018 + 0.036 * sm + 0.082 * sm * sm);\n"
+            + "  float cW = mix(1.30, 0.32, sm);\n"
             + "  vec3 sum = c * cW; float wS = cW; vec3 t; vec3 d; float w;\n"
             + "  t = texture2D(tex, uv + sx).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
             + "  t = texture2D(tex, uv - sx).rgb; d = t - c; w = 1.00 * exp(-dot(d, d) * invR); sum += t * w; wS += w;\n"
@@ -816,7 +1062,8 @@ public final class VideoCallBeautyFilter {
         final boolean[] draftUpgradeNative = { initial.upgradeNative };
         final boolean[] draftMirrorOutgoing = { initial.mirrorOutgoing };
         final int[] draftVals = {
-            initial.smoothPct, initial.brightPct, initial.rosyPct, initial.warmthPct, initial.clarityPct
+            initial.smoothPct, initial.brightPct, initial.rosyPct,
+            initial.warmthPct, initial.clarityPct, initial.slimPct
         };
         final boolean[] binding = { false };
 
@@ -855,13 +1102,13 @@ public final class VideoCallBeautyFilter {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final TextView[] presetChips = new TextView[PRESETS.length];
-        final SeekBar[] seekBars = new SeekBar[5];
-        final TextView[] valueLabels = new TextView[5];
+        final SeekBar[] seekBars = new SeekBar[6];
+        final TextView[] valueLabels = new TextView[6];
         final CompoundButton[] masterSwitchRef = { null };
 
         Runnable persistLive = () -> {
             Config next = new Config(draftEnabled[0], draftUpgradeNative[0],
-                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
+                draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
                 draftMirrorOutgoing[0]);
             next.save(activity);
             if (onChanged != null) onChanged.run();
@@ -874,7 +1121,7 @@ public final class VideoCallBeautyFilter {
                     masterSwitchRef[0].setChecked(draftEnabled[0]);
                 }
                 Config cur = new Config(draftEnabled[0], draftUpgradeNative[0],
-                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4],
+                    draftVals[0], draftVals[1], draftVals[2], draftVals[3], draftVals[4], draftVals[5],
                     draftMirrorOutgoing[0]);
                 int matched = cur.matchingPreset();
                 for (int i = 0; i < presetChips.length; i++) {
@@ -887,7 +1134,7 @@ public final class VideoCallBeautyFilter {
                     presetChips[i].setTextColor(active ? accent : textColor);
                     presetChips[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
                 }
-                for (int i = 0; i < 5; i++) {
+                for (int i = 0; i < 6; i++) {
                     seekBars[i].setProgress(draftVals[i]);
                     if (i == 3) {
                         int delta = draftVals[i] - 50;
@@ -961,7 +1208,7 @@ public final class VideoCallBeautyFilter {
                 ZaloUi.px(activity, 12), ZaloUi.px(activity, 6));
             chip.setOnClickListener(v -> {
                 try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
-                System.arraycopy(PRESETS[idx], 0, draftVals, 0, 5);
+                System.arraycopy(PRESETS[idx], 0, draftVals, 0, 6);
                 if (!draftEnabled[0]) draftEnabled[0] = true;
                 syncUi.run();
                 persistLive.run();
@@ -975,24 +1222,26 @@ public final class VideoCallBeautyFilter {
         presetScroll.addView(presetRow);
         body.addView(presetScroll);
 
-        // 5 fine-tuning sliders
+        // 6 fine-tuning sliders (including hardware ISP face-tracked V-Line)
         String[] sliderLabels = vi
             ? new String[] {
-                "M\u1ecbn da t\u00e1ch t\u1ea7n s\u1ed1 (TikTok v3)",
+                "M\u1ecbn da t\u00e1ch t\u1ea7n s\u1ed1 (TikTok v4)",
                 "S\u00e1ng da t\u1ef1 nhi\u00ean",
                 "H\u1ed3ng h\u00e0o r\u1ea1ng r\u1ee1",
                 "T\u00f4ng m\u00e0u (L\u1ea1nh \u2194 \u1ea4m)",
-                "\u0110\u1ed9 n\u00e9t m\u1eaft & chi ti\u1ebft"
+                "\u0110\u1ed9 n\u00e9t m\u1eaft & chi ti\u1ebft",
+                "Thon g\u1ecdn m\u1eb7t V-Line (T\u1ef1 b\u00e1m khu\u00f4n m\u1eb7t)"
             }
             : new String[] {
-                "Skin smoothing (TikTok Freq-Sep v3)",
+                "Skin smoothing (TikTok Freq-Sep v4)",
                 "Adaptive radiance",
                 "Ros\u00e9 undertone",
                 "Studio tone (Cool \u2194 Warm)",
-                "Eye & detail clarity"
+                "Eye & detail clarity",
+                "V-Line face slim (Camera Face Tracking)"
             };
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 6; i++) {
             final int slot = i;
             LinearLayout hdr = new LinearLayout(activity);
             hdr.setOrientation(LinearLayout.HORIZONTAL);
@@ -1048,7 +1297,7 @@ public final class VideoCallBeautyFilter {
         resetBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 10), ZaloUi.px(activity, 8));
         resetBtn.setOnClickListener(v -> {
-            System.arraycopy(PRESETS[DEFAULT_PRESET], 0, draftVals, 0, 5);
+            System.arraycopy(PRESETS[DEFAULT_PRESET], 0, draftVals, 0, 6);
             syncUi.run();
             persistLive.run();
             Toast.makeText(activity,

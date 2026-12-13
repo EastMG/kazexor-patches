@@ -540,6 +540,8 @@ public final class ZaxorPrefs {
     public static final String VIDEO_BEAUTY_WARMTH = "video_beauty_warmth";
     /** Studio Beauty selective eye & detail clarity sharpening (0..100). */
     public static final String VIDEO_BEAUTY_CLARITY = "video_beauty_clarity";
+    /** Studio Beauty ISP face-tracked V-Line jawline slimming (0..100); default 0 (opt-in). */
+    public static final String VIDEO_BEAUTY_SLIM = "video_beauty_slim";
     /** Horizontally mirror outgoing video call camera frames to match local selfie preview; default off. */
     public static final String VIDEO_BEAUTY_MIRROR_OUTGOING = "video_beauty_mirror_outgoing";
     /** Clean-room 20-feature wave preferences: */
