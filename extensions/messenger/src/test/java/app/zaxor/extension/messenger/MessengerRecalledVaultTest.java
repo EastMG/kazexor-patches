@@ -217,4 +217,27 @@ public class MessengerRecalledVaultTest {
         assertTrue(MessengerRecalledMessageKeeper.shouldSuppressMustache("Stock mustache text", true));
         assertFalse(MessengerRecalledMessageKeeper.shouldSuppressMustache("Stock mustache text", false));
     }
+
+    @Test
+    public void recalledMessageVaultDefaultsEnabledAndCrossMatchesOfflineIdsAndTextTombstones() {
+        assertTrue(MessengerPatchFeature.RECALLED_MESSAGE_VAULT.defaultEnabled);
+        MessengerSettings.markApplied(MessengerPatchFeature.RECALLED_MESSAGE_VAULT.id);
+        assertTrue(MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT));
+
+        // Cross-match when notification stored offlineId and tombstone arrives referencing it as messageId
+        MessengerRecalledVaultStore.recordSnapshot(new MessengerRecalledVaultStore.VaultEntry(
+                "", "7788990011223344", "ONE_TO_ONE:1:2", "2", "Hải Ngọc", false,
+                MessengerRecalledVaultStore.TYPE_TEXT, "Tin nhắn bị thu hồi từ thông báo", "", "", "",
+                0L, 1000L, 0L, "notification"));
+        MessengerRecalledVaultStore.VaultEntry crossHit =
+                MessengerRecalledVaultStore.findRecalledOrSnapshot("7788990011223344", "");
+        assertNotNull(crossHit);
+        assertEquals("Tin nhắn bị thu hồi từ thông báo", crossHit.text);
+
+        // Text-shaped tombstones must be recognized while already-badged restored text must not
+        assertTrue(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Bạn đã thu hồi một tin nhắn"));
+        assertTrue(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Alice unsent a message"));
+        assertFalse(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Nội dung gốc\n[Đã thu hồi]"));
+        assertFalse(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Hôm nay trời đẹp quá"));
+    }
 }

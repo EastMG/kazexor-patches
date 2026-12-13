@@ -1406,6 +1406,18 @@ public final class ZaxorSettingsPage {
                 SettingsSearch.tagKeywords(boundsChild[0], "mini chat bounds rotation guard bong bong xoay man hinh");
                 boundsChild[0].setVisibility(legacyOn ? View.VISIBLE : View.GONE);
             }
+            String autoBubbleLbl = vietnamese
+                ? "Tự động mở bong bóng chat khi có tin nhắn mới"
+                : "Auto-open chat bubbles on incoming messages";
+            String autoBubbleNote = vietnamese
+                ? "Tự bung bong bóng chat (Android Bubbles) khi có tin nhắn đến thay vì chỉ hiện thông báo nổi. Tôn trọng quyền thông báo/bong bóng của Android và tự tắt với đoạn chat đã khóa (tắt mục Mini Chat kiểu cũ ở trên để dùng Android Bubbles)"
+                : "Automatically expands incoming message notifications into Android Chat Bubbles instead of floating banners only. Respects Android bubble/notification permissions and locked-chat privacy (turn off Legacy Mini Chat above to use native Android Bubbles)";
+            View autoBubbleRow = ZaloUi.toggleRow(miniChatGroup, context, autoBubbleLbl, "chat",
+                ZaxorPrefs.rawBool(context, ZaxorPrefs.AUTO_EXPAND_INCOMING_BUBBLES,
+                    app.zaxor.extension.zalo.chat.ChatHeadAction.DEFAULT_AUTO_EXPAND_INCOMING_BUBBLES),
+                darkMode, (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.AUTO_EXPAND_INCOMING_BUBBLES, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(autoBubbleRow), autoBubbleLbl, autoBubbleNote, darkMode);
+            SettingsSearch.tagKeywords(autoBubbleRow, "auto expand incoming chat bubble tu dong mo bong bong tin nhan moi android");
         }
         if ((features3 & FEATURE3_CHAT_PEEK_PREVIEW) != 0) {
             String peekLabel = vietnamese ? "Xem nhanh tin nhắn không báo 'Đã xem' (Peek)" : "Peek & Pop read-only chat preview";
@@ -4226,10 +4238,10 @@ public final class ZaxorSettingsPage {
         ZaloUi.setRowNote(ZaloUi.rowTitle(hideRow), hideLabel, hideNote, darkMode);
         SettingsSearch.tagKeywords(hideRow, "reaction hide heart accidental bar cam xuc tha tim an");
 
-        String nativeExpandLabel = vietnamese ? "Hiện nút '+' bảng cảm xúc gốc (yêu cầu zStyle)" : "Show native '+' reaction button (requires zStyle)";
+        String nativeExpandLabel = vietnamese ? "Nút '+' mở bảng Emoji tùy chỉnh miễn phí" : "Native '+' opens free custom emoji picker";
         String nativeExpandNote = vietnamese
-            ? "Chỉ bật hiển thị nút '+' gốc trên thanh cảm xúc (bảng 1000+ biểu cảm bên trong do máy chủ Zalo khóa theo gói trả phí zStyle — hãy dùng '+ Emoji bất kỳ' để thả emoji tự do miễn phí)"
-            : "Forces Zalo's native '+' button visible (the 1000+ emoji sheet is server-gated by paid zStyle — use '+ Any Emoji' for free custom reactions)";
+            ? "Hiển thị nút '+' gốc ngay trên thanh cảm xúc và chuyển hướng thẳng sang bộ chọn Emoji bất kỳ của Aurora (hoạt động miễn phí không cần gói zStyle)"
+            : "Shows Zalo's native '+' button on the reaction bar and routes taps directly to Aurora's free arbitrary emoji picker (no paid zStyle needed)";
         View nativeExpandRow = ZaloUi.toggleRow(group, context, nativeExpandLabel, "face_smile",
             prefs.getBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, false), darkMode,
             (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION, checked).apply());

@@ -271,6 +271,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.WAVE_V_HIGH_CONTRAST_TIMESTAMPS,
             ZaxorPrefs.WAVE_V_MINICHAT_BOUNDS_GUARD,
             ZaxorPrefs.USE_LEGACY_MINI_CHAT,
+            ZaxorPrefs.AUTO_EXPAND_INCOMING_BUBBLES,
             ZaxorPrefs.PHISHING_LINK_GUARD,
             ZaxorPrefs.PHISHING_UNSHORTEN_PREVIEW,
             ZaxorPrefs.CHAT_ENTITY_EXTRACTOR,

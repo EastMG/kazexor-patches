@@ -229,13 +229,17 @@ public class ZaloCleanRoom20WaveTest {
         }
     }
 
-    // #10 Native Extended Reaction Picker Gate
+    // #10 Native Extended Reaction Picker Gate & Redirect to Free Custom Emoji Picker
     @Test
     public void nativeExpandReactionRespectsHideBarAndToggle() {
         assertTrue(ReactionControls.isNativeExpandReactionActive(false, true));
         assertFalse(ReactionControls.isNativeExpandReactionActive(true, true));
         assertFalse(ReactionControls.isNativeExpandReactionActive(false, false));
         assertFalse(ReactionControls.isNativeExpandReactionActive(true, false));
+        assertTrue(ReactionControls.shouldRedirectNativeExpandToCustomEmoji(false, true, true));
+        assertFalse(ReactionControls.shouldRedirectNativeExpandToCustomEmoji(false, true, false));
+        assertFalse(ReactionControls.shouldRedirectNativeExpandToCustomEmoji(true, true, true));
+        assertFalse(ReactionControls.shouldRedirectNativeExpandToCustomEmoji(false, false, true));
     }
 
     // #12 Quick Scheduled Template Cards Serialization Round-Trip
