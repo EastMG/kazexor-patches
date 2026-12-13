@@ -54,4 +54,16 @@ public class MapsColdStartCrashRecorderTest {
         assertTrue(appendix.contains("IllegalStateException"));
         assertTrue(appendix.contains("Android 11 early startup fault"));
     }
+
+    @Test
+    public void shouldContainGmsBackgroundSecurityException_matchesDroidGuardAndNeverMain() {
+        SecurityException dgErr = new SecurityException(
+                "PackageVerificationRslt: not allowed: pkg=com.google.android.apps.maps, sha256=[72a1...]");
+        assertTrue(MapsX0RRuntime.shouldContainGmsBackgroundSecurityException("DG", false, dgErr));
+        assertFalse("Must never swallow main-thread SecurityExceptions",
+                MapsX0RRuntime.shouldContainGmsBackgroundSecurityException("main", true, dgErr));
+        assertFalse("Must not swallow unrelated background exceptions",
+                MapsX0RRuntime.shouldContainGmsBackgroundSecurityException(
+                        "DG", false, new IllegalStateException("other fault")));
+    }
 }

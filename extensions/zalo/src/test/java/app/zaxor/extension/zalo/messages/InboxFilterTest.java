@@ -278,5 +278,11 @@ public class InboxFilterTest {
         assertEquals(322, InboxFilter.resolveInPlaceFullBleedPadTop(12, 310));
         assertEquals(12, InboxFilter.resolveInPlaceFullBleedPadTop(12, 0));
         assertEquals(12, InboxFilter.resolveInPlaceFullBleedPadTop(12, -40));
+
+        // Overlay dock MUST clear native ZdsTabBar (Ưu tiên / Khác) even when Full-Bleed is OFF (Issue #158)
+        assertEquals(126, InboxFilter.resolveOverlayDockTopMargin(true, 0, 120, 12, 6));
+        assertEquals(232, InboxFilter.resolveOverlayDockTopMargin(true, 100, 120, 12, 6));
+        assertEquals(0, InboxFilter.resolveOverlayDockTopMargin(true, 0, 0, 12, 6));
+        assertEquals(0, InboxFilter.resolveOverlayDockTopMargin(false, 100, 120, 12, 6));
     }
 }

@@ -1198,8 +1198,9 @@ public final class InboxFilter {
             }
         }
         int topOverlap = visible ? fullBleedTop : 0;
-        int nativeTabOffset = visible && topOverlap > 0 ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
-        int targetMargin = topOverlap > 0 ? topOverlap + nativeTabOffset + ZaloUi.px(ctx, 4) : 0;
+        int nativeTabOffset = visible ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
+        int targetMargin = resolveOverlayDockTopMargin(
+            visible, topOverlap, nativeTabOffset, ZaloUi.px(ctx, 4), ZaloUi.px(ctx, 2));
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1211,6 +1212,20 @@ public final class InboxFilter {
         if (topOverlap > 0) {
             handle.dock.setConversationBackdrop(handle.listView, true);
         }
+    }
+
+    /**
+     * Computes top margin for fallback overlay mode so the floating glass dock ALWAYS clears
+     * Zalo's native {@code ZdsTabBar} (Ưu tiên / Khác) even when Full-Bleed mode is OFF (#158).
+     */
+    static int resolveOverlayDockTopMargin(
+            boolean visible, int fullBleedTop, int nativeTabOffset, int fullBleedGapPx, int nativeTabGapPx) {
+        if (!visible) return 0;
+        int tabH = Math.max(0, nativeTabOffset);
+        if (fullBleedTop > 0) {
+            return fullBleedTop + tabH + Math.max(0, fullBleedGapPx);
+        }
+        return tabH > 0 ? tabH + Math.max(0, nativeTabGapPx) : 0;
     }
 
     /**
