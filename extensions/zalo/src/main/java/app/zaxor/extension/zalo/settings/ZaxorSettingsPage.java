@@ -2991,6 +2991,18 @@ public final class ZaxorSettingsPage {
                         public String getLastErrorExcerpt() {
                             return ZaxorLog.recentRedactedExcerpt(3000);
                         }
+
+                        @Override
+                        public boolean isLoggingDisabled() {
+                            return ZaxorLog.isAvailable() && ZaxorLog.isOff();
+                        }
+
+                        @Override
+                        public boolean enableLoggingNow(android.app.Activity activity) {
+                            if (!ZaxorLog.isAvailable()) return false;
+                            ZaxorLog.setOff(activity != null ? activity : appCtx, false);
+                            return !ZaxorLog.isOff();
+                        }
                     });
                 Runnable reopenHub = () -> {
                     reopeningForTheme[0] = true;

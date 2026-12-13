@@ -2485,6 +2485,20 @@ final class LocketPatchesDialog extends Dialog {
                     public String getLastErrorExcerpt() {
                         return LocketPatchesLogger.getRecentRedactedExcerpt(3000);
                     }
+
+                    @Override
+                    public boolean isLoggingDisabled() {
+                        return LocketPatchesLogger.getMode() == LocketPatchesLogger.LogMode.OFF;
+                    }
+
+                    @Override
+                    public boolean enableLoggingNow(Activity act) {
+                        LocketPatchesSettings.setLogMode(
+                                act != null ? act : hostActivity,
+                                LocketPatchesLogger.LogMode.STANDARD
+                        );
+                        return LocketPatchesLogger.getMode() != LocketPatchesLogger.LogMode.OFF;
+                    }
                 });
 
         final FrameLayout heroHost = new FrameLayout(hostActivity);

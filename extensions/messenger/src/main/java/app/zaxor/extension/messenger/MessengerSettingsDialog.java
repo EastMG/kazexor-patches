@@ -1051,11 +1051,26 @@ public final class MessengerSettingsDialog {
         LinearLayout.LayoutParams gd1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         gd1.setMarginEnd(ui.dp(8));
         globalDock.addView(langDockBtn, gd1);
+        AuroraTokens.BrandSpec messengerBrand = MessengerSettingsUi.brandSpec(activity);
+        AuroraSupportCenterDialog.registerDiagnosticsProvider(
+                messengerBrand.appName,
+                new AuroraSupportCenterDialog.SupportDiagnosticsProvider() {
+                    @Override
+                    public String getNonSensitiveFlagsSummary() {
+                        return "active=" + active + "/" + applied
+                                + ", lang=" + MessengerSettings.getLanguage();
+                    }
+
+                    @Override
+                    public String getLastErrorExcerpt() {
+                        return app.zaxor.aurora.AuroraDiagnosticReport.getLastRecordedError();
+                    }
+                });
         View supportDockBtn = AuroraHubChrome.makeVectorPillButton(activity, ui.aurora,
                 AuroraGraphics.Icon.SUPPORT, AuroraTokens.ensureReadableInk(ui.aurora.accentSecondary, ui.aurora.chipBg, 4.5),
                 AuroraI18n.s(effLang, AuroraGlobalStrings.K_SUPPORT_CENTER),
                 AuroraI18n.s(effLang, AuroraGlobalStrings.K_SUPPORT_TITLE), v ->
-                        AuroraSupportCenterDialog.show(activity, MessengerSettingsUi.brandSpec(activity),
+                        AuroraSupportCenterDialog.show(activity, messengerBrand,
                                 active, applied, effLang));
         globalDock.addView(supportDockBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ui.add(heroBento, globalDock, 8);
