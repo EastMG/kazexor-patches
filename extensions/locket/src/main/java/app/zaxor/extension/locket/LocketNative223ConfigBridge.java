@@ -103,7 +103,13 @@ public final class LocketNative223ConfigBridge {
         // Ad-Free History & Friend Card
         rules.put("android_history_ads_enabled", new StaticRule(LocketPatchFeature.REMOVE_ADS, "false"));
         rules.put("android_history_ads_test_ad", new StaticRule(LocketPatchFeature.REMOVE_ADS, "false"));
+        rules.put("android_history_ads_first_slot", new StaticRule(LocketPatchFeature.REMOVE_ADS, "999999"));
+        rules.put("android_history_ads_interval", new StaticRule(LocketPatchFeature.REMOVE_ADS, "999999"));
+        rules.put("android_history_ads_fetch_distance", new StaticRule(LocketPatchFeature.REMOVE_ADS, "0"));
         rules.put("android_history_friend_card_enabled", new StaticRule(LocketPatchFeature.HIDE_HISTORY_FRIEND_CARD, "false"));
+        rules.put("daily_reminder_config",
+                new StaticRule(LocketPatchFeature.STREAK_NUDGE_SILENCER, LocketPatchFeature.HIDE_UPSELLS, "null"));
+        rules.put("signup_survey", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, ""));
 
         // Feature Unlocks & Camera/UI Tweaks
         rules.put("android_catch_up_enabled", new StaticRule(LocketPatchFeature.UNLOCK_CATCH_UP, "true"));
@@ -158,6 +164,8 @@ public final class LocketNative223ConfigBridge {
         rules.put("android_profile_cache_max_stale_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "3600000"));
         rules.put("android_fetch_users_batch_size", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "100"));
         rules.put("android_camera_settle_wait", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "0"));
+        rules.put("android_home_trip_top_refresh", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
+        rules.put("android_foreground_service_enabled", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
 
         return Collections.unmodifiableMap(rules);
     }
@@ -221,7 +229,82 @@ public final class LocketNative223ConfigBridge {
                 return patchCameraV2Config(stockValue, hq, silent);
             }
         }
+        if ("android_rollcall_rendition_config".equals(key) && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
+            return patchRollcallRenditionConfig(stockValue);
+        }
+        if ("widget_rewind_event".equals(key) && gate.isActive(LocketPatchFeature.MONTHLY_REWIND_247)) {
+            return patchWidgetRewindEvent(stockValue);
+        }
+        if ("journal_holidays".equals(key) && gate.isActive(LocketPatchFeature.KEEP_HOLIDAY_CAPTIONS)) {
+            return patchJournalHolidays(stockValue);
+        }
         return stockValue;
+    }
+
+    static String patchRollcallRenditionConfig(String stockValue) {
+        if (stockValue == null || stockValue.trim().isEmpty()) {
+            return stockValue;
+        }
+        try {
+            JSONObject root = new JSONObject(stockValue);
+            JSONObject main = root.optJSONObject("main");
+            if (main != null) {
+                if (main.has("quality") && main.optDouble("quality", 0.0) < 0.95) {
+                    main.put("quality", 0.95);
+                }
+                if (main.has("max_size") && main.optInt("max_size", 0) < 2160) {
+                    main.put("max_size", 2160);
+                }
+                if (main.has("size") && main.optInt("size", 0) < 2160) {
+                    main.put("size", 2160);
+                }
+            }
+            JSONObject thumb = root.optJSONObject("thumbnail");
+            if (thumb != null) {
+                if (thumb.has("quality") && thumb.optDouble("quality", 0.0) < 0.90) {
+                    thumb.put("quality", 0.90);
+                }
+            }
+            return root.toString();
+        } catch (Throwable ignored) {
+            return stockValue;
+        }
+    }
+
+    static String patchWidgetRewindEvent(String stockValue) {
+        if (stockValue == null || stockValue.trim().isEmpty()) {
+            return stockValue;
+        }
+        try {
+            JSONObject root = new JSONObject(stockValue);
+            if (root.has("enabled") && !root.optBoolean("enabled", true)) {
+                root.put("enabled", true);
+                return root.toString();
+            }
+            return stockValue;
+        } catch (Throwable ignored) {
+            return stockValue;
+        }
+    }
+
+    static String patchJournalHolidays(String stockValue) {
+        if (stockValue == null || stockValue.trim().isEmpty() || "[]".equals(stockValue.trim())) {
+            return stockValue;
+        }
+        try {
+            JSONArray arr = new JSONArray(stockValue);
+            boolean modified = false;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject item = arr.optJSONObject(i);
+                if (item != null && item.has("enabled") && !item.optBoolean("enabled", true)) {
+                    item.put("enabled", true);
+                    modified = true;
+                }
+            }
+            return modified ? arr.toString() : stockValue;
+        } catch (Throwable ignored) {
+            return stockValue;
+        }
     }
 
     private static String patchCameraV2Config(String stockValue, boolean hq, boolean silent) {

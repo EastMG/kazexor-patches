@@ -2887,6 +2887,28 @@ public final class ZaxorSettingsPage {
                 ZaloUi.setRowNote(ZaloUi.rowTitle(driveRow), driveLabel, driveNote, darkMode);
                 SettingsSearch.tagKeywords(driveRow, "google drive backup restore hidden sao luu khoi phuc");
             }
+            {
+                String photosSyncTitle = vietnamese
+                    ? "Sao lưu Ảnh & Video 0 MB (Google Photos Mod)"
+                    : "0 MB Photo & Video Sync (Google Photos Mod)";
+                View photosSyncRow = ZaloUi.row(context, photosSyncTitle,
+                    ZaloUi.zdsIcon(context, "photo", darkMode), true, darkMode, null);
+                TextView photosSyncLabel = ZaloUi.rowTitle(photosSyncRow);
+                Runnable refreshPhotosSync = () -> {
+                    String sub = app.zaxor.extension.zalo.media.ZaloPhotosZeroMbSync.summaryLine(context, vietnamese)
+                        + "\n" + (vietnamese
+                            ? "Xuất ảnh & video Zalo ra Pictures/Zalo & Movies/Zalo (chống trùng SHA-256) để Google Photos Mod (Pixel XL) sao lưu 0 MB"
+                            : "Exports Zalo photos & videos to Pictures/Zalo & Movies/Zalo (SHA-256 deduplicated) for 0 MB Pixel XL Google Photos backup");
+                    ZaloUi.setRowNote(photosSyncLabel, photosSyncTitle, sub, darkMode);
+                };
+                refreshPhotosSync.run();
+                photosSyncRow.setOnClickListener(v ->
+                    app.zaxor.extension.zalo.media.ZaloPhotosZeroMbSync.showSyncDialog(
+                        context, darkMode, vietnamese, refreshPhotosSync));
+                SettingsSearch.tagKeywords(photosSyncRow,
+                    "google photos mod pixel xl unlimited zero mb 0mb sao luu anh video khong ton dung luong");
+                list.addView(photosSyncRow);
+            }
             if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
                 String mapsLabel = vietnamese
                     ? "Bản đồ vị trí qua MicroG (chống văng 16KB)"
@@ -5004,8 +5026,8 @@ public final class ZaxorSettingsPage {
             ? "Hoàn tác xóa tin (10s), Ngày nổi & Xem trước tức thì"
             : "10s Undo Delete, Floating Date & Realtime Inbox Preview";
         String chatUxNote = vietnamese
-            ? "Hoàn tác xóa tin 10s, ngày nổi, xem trước tức thì, ghi âm UI v2.3, kéo mở bảng Sticker, ghim tin người lạ, lọc/quản lý thẻ Comm4Work và tag nhóm không cần @"
-            : "10s undo-delete, floating date, realtime preview, voice UI v2.3, expandable sticker panel, pin stranger chats, Comm4Work labels, and prefix-free @mention search";
+            ? "Hoàn tác xóa tin 10s, hiệu ứng bàn phím IME mượt, ngày nổi, xem trước tức thì, ghi âm UI v2.3, gợi ý/Sheet cửa hàng Sticker, ghim thẻ QR E2EE, gửi POI, màu tên nhóm, Mini Profile, Focus Mode nhãn & tag không cần @"
+            : "10s undo-delete, smooth IME keyboard animation, floating date, realtime preview, voice UI v2.3, sticker sheet store, pin/forward bank QR in E2EE, POI location, group name colors, Mini Profile, Focus Mode & prefix-free @mention";
         View chatUxRow = ZaloUi.toggleRow(list, context, chatUxLabel, "chat",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_UX, false), darkMode,
             (button, checked) -> {
@@ -5020,8 +5042,8 @@ public final class ZaxorSettingsPage {
             ? "Trình phát Audio chat, Xem PDF MiniApp & Ảnh Gốc Native"
             : "In-Chat Audio Player, MiniApp PDF & Native View Origin";
         String mediaNote = vietnamese
-            ? "Trình phát Audio trong chat, xem PDF MiniApp, tab Thoại trong Kho Media, vuốt chọn nhiều ảnh, tự mở tệp sau tải, ảnh gốc/xóa EXIF native và tự tải HD"
-            : "In-chat audio player, MiniApp PDF preview, MediaStore voice tab, gallery swipe multi-select, auto-open downloaded files, native original/EXIF clear, and auto-HD";
+            ? "Trình phát Audio trong chat, xem PDF MiniApp, Google Photo Picker chuẩn Android, tab Thoại trong Kho Media, vuốt chọn nhiều ảnh, tự mở tệp sau tải, ảnh gốc/xóa EXIF native và tự tải HD"
+            : "In-chat audio player, MiniApp PDF preview, native Google Photo Picker, MediaStore voice tab, gallery swipe multi-select, auto-open downloaded files, native original/EXIF clear, and auto-HD";
         View mediaRow = ZaloUi.toggleRow(list, context, mediaLabel, "my_documents",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_MEDIA_READER, false), darkMode,
             (button, checked) -> {
@@ -5036,8 +5058,8 @@ public final class ZaxorSettingsPage {
             ? "Tăng tốc mạng HTTP/3 (QUIC), CameraX, Quét PDF & phím ESC"
             : "HTTP/3 (QUIC), Modern CameraX, Doc Scanner & Hardware ESC";
         String netCamNote = vietnamese
-            ? "HTTP/3 QUIC, CameraX + máy quét tài liệu PDF, Tìm kiếm toàn cục v3 (Global Search v3), phím ESC quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
-            : "HTTP/3 QUIC, CameraX + Camera Doc Scanner, Global Search v3, hardware ESC back, and OS font size sync (restart required)";
+            ? "HTTP/3 QUIC, CameraX + máy quét tài liệu PDF, Tìm kiếm toàn cục v3, tăng giới hạn 8 cửa sổ đa nhiệm thu nhỏ, phím ESC quay lại và đồng bộ cỡ chữ hệ thống (cần khởi động lại)"
+            : "HTTP/3 QUIC, CameraX + Camera Doc Scanner, Global Search v3, 8 parallel minimized tasks, hardware ESC back, and OS font size sync (restart required)";
         View netCamRow = ZaloUi.toggleRow(list, context, netCamLabel, "setting",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_NETWORK_CAMERA, false), darkMode,
             (button, checked) -> {
@@ -5053,8 +5075,8 @@ public final class ZaxorSettingsPage {
             ? "Hiệu ứng MediaPipe, Làm đẹp Story & Bảng tin nâng cao"
             : "MediaPipe Face FX, Story Beauty & Enhanced Feed UI v3";
         String socialNote = vietnamese
-            ? "MediaPipe Face FX, làm đẹp Story, Mini Profile mới, tìm bạn mới, font Text Story, Typography bảng tin mới, Gallery mini trong Camera Story, Emoji Status & Reactions v3"
-            : "MediaPipe Face FX, Story beauty, new Mini Profile, new friend finder UI, Text Story thumb fonts, new feed typography, camera mini gallery, Emoji Status & Reactions v3";
+            ? "MediaPipe Face FX, làm đẹp Story, ẩn thông tin người lạ sâu hơn, Feed Snapshot & phân loại danh mục, sảnh chờ nhóm mới, Mini Profile, tìm bạn mới, font Text Story, Emoji Status & Reactions v3"
+            : "MediaPipe Face FX, Story beauty, hide stranger profile info, Feed Snapshot & categories, group lobby sheet, new Mini Profile, friend finder UI, Text Story fonts, Emoji Status & Reactions v3";
         View socialRow = ZaloUi.toggleRow(list, context, socialLabel, "search",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_SOCIAL_BEAUTY, false), darkMode,
             (button, checked) -> {
@@ -5069,8 +5091,8 @@ public final class ZaxorSettingsPage {
             ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm & Xuất dữ liệu"
             : "Friend Cleanup, E2EE Incognito, Clone Group & Data Export";
         String toolsNote = vietnamese
-            ? "Dọn bạn bè, E2EE Ẩn danh, Nhân bản nhóm, OCR đăng nhập QR PC/Web, Trung tâm Dữ liệu nhạy cảm, Danh bạ chuyển tiền, Xuất dữ liệu tài khoản và sao lưu PC→Mobile"
-            : "Friend Cleanup, E2EE Incognito, Clone Group, QR PC-Web OCR, Sensitive Data Hub, Transfer Address Book, Account Data Export & PC-to-Mobile backup";
+            ? "Dọn bạn bè, lọc bạn bè đã khóa tài khoản, liên kết Email tài khoản, phân tích dung lượng chat, E2EE Ẩn danh, Nhân bản nhóm, OCR đăng nhập QR PC/Web, Trung tâm Dữ liệu nhạy cảm & Xuất dữ liệu"
+            : "Friend Cleanup, Deactivated Friends list, Account Email setup, Chat Resource Analyzer, E2EE Incognito, Clone Group, QR PC-Web OCR, Sensitive Data Hub & Account Data Export";
         View toolsRow = ZaloUi.toggleRow(list, context, toolsLabel, "group",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_TOOLS_CLEANUP, false), darkMode,
             (button, checked) -> {
@@ -5085,8 +5107,8 @@ public final class ZaxorSettingsPage {
             ? "Đọc chữ TTS / Thoại STT (E2EE), Dịch Native & CallStyle"
             : "Native TTS/STT (incl. E2EE), AI OCR, Translate & CallStyle";
         String speechNote = vietnamese
-            ? "TTS/STT gốc (cả E2EE), AI Vision & OCR, Dịch gốc, Phụ đề gọi VoIP (Live Call ASR), Đổi nền cuộc gọi VoIP, Nhạc chuông hệ thống v2, CallStyle & chặn gọi người lạ v2"
-            : "Native TTS/STT (incl. E2EE), AI Vision & OCR, native Translate, Live Call ASR captions, VoIP Call Background, System Ringtone v2, CallStyle & Stranger Call v2";
+            ? "TTS/STT gốc (cả E2EE), AI Vision & OCR, Dịch gốc, ép bật Phụ đề gọi VoIP (bỏ hỏi quyền + xem người nói), VoIP PiP mọi bản Android, Đổi nền cuộc gọi, Nhạc chuông nâng cao v2 & CallStyle"
+            : "Native TTS/STT (incl. E2EE), AI Vision & OCR, native Translate, forced Live Call ASR captions (skip consent + speaker review), VoIP PiP on all Android versions, Call Background, Ringtone v2 & CallStyle";
         View speechRow = ZaloUi.toggleRow(list, context, speechLabel, "edit",
             prefs.getBoolean(ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL, false), darkMode,
             (button, checked) -> {

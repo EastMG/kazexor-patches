@@ -487,6 +487,10 @@ public final class ZaxorPrefs {
     public static final String USE_LEGACY_MINI_CHAT = "use_legacy_mini_chat";
     /** Automatically expand incoming message notifications into Android Chat Bubbles (API 30+, opt-in); default off. */
     public static final String AUTO_EXPAND_INCOMING_BUBBLES = "auto_expand_incoming_bubbles";
+    /** Opt-in Zero-MB Google Photos Mod auto-sync exporting Zalo photos/videos to Pictures/Zalo & Movies/Zalo; default off. */
+    public static final String PHOTOS_ZERO_MB_AUTO_SYNC = "photos_zero_mb_auto_sync";
+    /** Include MP4 videos in Zero-MB Google Photos Mod media sync; default on. */
+    public static final String PHOTOS_ZERO_MB_INCLUDE_VIDEOS = "photos_zero_mb_include_videos";
     /** Phishing & Punycode link guard master toggle; default on. */
     public static final String PHISHING_LINK_GUARD = "phishing_link_guard";
     /** Child of {@link #PHISHING_LINK_GUARD}: resolve shortened URLs via SSRF-hardened HEAD-only check; default on. */

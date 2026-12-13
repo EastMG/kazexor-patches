@@ -149,6 +149,21 @@ public class ZaloRemoteConfigTest {
         assertEquals(0, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@tag_show_beta_badge", 1, chatUx));
         assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("ENABLE_SEARCH_MENTION_WITHOUT_PREFIX", 0, chatUx));
         assertEquals(200, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@max_conversation_ids", 20, chatUx));
+        // Wave-2 Chat UX flags
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@chat@keyboard_animation", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@chat_sticker.expand_suggestion_new_ui.enable", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@chat_sticker.sheet_store_enable", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@comm4work@chat_label@force_setting_focus_mode", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@qr@bank_card@can_pin_e2ee", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@qr@bank_card@canForward", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@qr@payment_card@can_pin", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@location.send_poi_enable", 0, chatUx));
+        assertEquals(86, ZaloRemoteConfig.evaluateInt("chat@ui_configs@chat_bubble@max_width_percent_large", 72, chatUx));
+        assertEquals(32, ZaloRemoteConfig.evaluateInt("chat@message@rtf_configs@rtf_font_size_max", 24, chatUx));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("CONFIG_ENABLE_GROUP_NAME_COLOR", false, chatUx));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("CONFIG_ENABLE_MINI_PROFILE", false, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_ENABLE_GROUP_NAME_COLOR", 0, chatUx));
+        assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_ENABLE_MINI_PROFILE", 0, chatUx));
 
         // Toggle 2: Media Reader & View Origin
         int media = ZaloRemoteConfig.FLAG_HIDDEN_MEDIA_READER;
@@ -163,6 +178,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD", 0, media));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("mediastore@show_voice", 0, media));
         assertTrue(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_GALLERY_SWIPE_TO_MULTI_SELECT", false, media));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@gallery@enable_google_photo_picker", 0, media));
         assertEquals(50, ZaloRemoteConfig.evaluateInt("file@max_file_count", 9, media));
 
         // Toggle 3: Network HTTP/3 & CameraX pair
@@ -174,6 +190,7 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@setting@sync_os_font_size@enable", 0, netCam));
         assertTrue(ZaloRemoteConfig.evaluateLegacyBool("ENABLE_CAMERA_DOCUMENT_SCANNER", false, netCam));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@globalsearch@globalsearch_v3@enable", 0, netCam));
+        assertEquals(8, ZaloRemoteConfig.evaluateInt("inapp_browser_config@unified_ui@max_minimized_tasks", 3, netCam));
 
         // Toggle 4: MediaPipe, Story Beauty & Feed UI
         int social = ZaloRemoteConfig.FLAG_HIDDEN_SOCIAL_BEAUTY;
@@ -188,6 +205,10 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("story@text_story@enable_thumb_font", 0, social));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("social@post_feed@new_typo", 0, social));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("social@story@enable_camera_gallery_mini", 0, social));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("profile@hide_stranger_info_enable", 0, social));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("feed@feed_snapshot@enable", 0, social));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("feed@enable_cates", 0, social));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("group@enable_group_lobby_bts", 0, social));
 
         // Toggle 5: Friend Cleanup, E2EE Incognito, Clone Group & Data Export
         int tools = ZaloRemoteConfig.FLAG_HIDDEN_TOOLS_CLEANUP;
@@ -200,6 +221,11 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("qr_login_pcweb@ocr@enable", 0, tools));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("sensitive_data_hub@enable", 0, tools));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("zalo_transfer@address_book@enable", 0, tools));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("contacttab@enable_deactivated_friends", 0, tools));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@setting@account@email_setup@enable", 0, tools));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("CONFIG_CHAT_RESOURCE_ANALYZER", false, tools));
+        assertTrue(ZaloRemoteConfig.evaluateLegacyBool("CONFIG_CHAT_RESOURCE_ANALYZER_12345", false, tools));
+        assertEquals(1, ZaloRemoteConfig.evaluateLegacyInt("CONFIG_CHAT_RESOURCE_ANALYZER", 0, tools));
 
         // Toggle 6: Native TTS/STT, OCR, Translate & CallStyle
         int speech = ZaloRemoteConfig.FLAG_HIDDEN_SPEECH_TRANSLATE_CALL;
@@ -211,9 +237,14 @@ public class ZaloRemoteConfigTest {
         assertEquals(1, ZaloRemoteConfig.evaluateInt("ai_vision@enable_features", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@voip@stranger_call_setting_v2", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("voip@asr@enable", 0, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("voip@asr@force_on_transcript", 0, speech));
+        assertEquals(0, ZaloRemoteConfig.evaluateInt("voip@asr@request_consent", 1, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("voip@asr@ccss@speaker_review", 0, speech));
         assertEquals(0, ZaloRemoteConfig.evaluateInt("voip@asr@beta_label", 1, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("voip@setting_call_background@enable", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("features@voip@enable_item_base_on_system_ringtone_v2", 0, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@voip@android_version_apply_pip", 0, speech));
+        assertEquals(1, ZaloRemoteConfig.evaluateInt("features@voip@feature_ringtone", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("auto_translate@enable", 0, speech));
         assertEquals(1, ZaloRemoteConfig.evaluateInt("chat_translate@enable", 0, speech));
         assertEquals(0, ZaloRemoteConfig.evaluateInt("chat_translate@show_beta", 1, speech));
