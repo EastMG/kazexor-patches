@@ -1,3 +1,9 @@
+## [1.134.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.4...v1.134.0-dev.5) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** hook MediaCodecVideoEncoder.encodeTexture & YuvConverter.convert for outgoing selfie mirror ([d32a0c0](https://github.com/k4z3x0r/kazexor-patches/commit/d32a0c0bf4d1d4ac3b2ba6c1e499cbfe760c5c49))
+
 ## [1.134.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.3...v1.134.0-dev.4) (2026-12-13)
 
 ### 🐛 Bug Fixes
