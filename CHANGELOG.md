@@ -1,3 +1,9 @@
+## [1.137.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.11...v1.137.0-dev.12) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo,photos:** decouple Zalo AMOLED bubble glass ([#78](https://github.com/k4z3x0r/kazexor-patches/issues/78)) and add Photos hide-in-app-settings toggle ([#171](https://github.com/k4z3x0r/kazexor-patches/issues/171)) ([dc80eaf](https://github.com/k4z3x0r/kazexor-patches/commit/dc80eafcbcc0df989c0909761f505f3c8cebc203))
+
 ## [1.137.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.10...v1.137.0-dev.11) (2026-12-13)
 
 ### 🐛 Bug Fixes
