@@ -1,3 +1,13 @@
+## [1.134.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.134.0-dev.1...v1.134.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* **zalo:** add Mirror Outgoing Selfie toggle for video calls (orientation-aware GPU shader) ([1335f06](https://github.com/k4z3x0r/kazexor-patches/commit/1335f06448e3fbad3989475719f422ca29cec550))
+
+### 🐛 Bug Fixes
+
+* **zalo:** clear InboxFilter overlay below native ZdsTabBar ([#143](https://github.com/k4z3x0r/kazexor-patches/issues/143)), exclude call channels from CustomSounds ([#151](https://github.com/k4z3x0r/kazexor-patches/issues/151)), and dynamically clear Avatar FLAG_SECURE ([#150](https://github.com/k4z3x0r/kazexor-patches/issues/150)) ([705aa49](https://github.com/k4z3x0r/kazexor-patches/commit/705aa49f55aed1f1eb9418f1399047ac97fb94d7))
+
 ## [1.134.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.133.1-dev.6...v1.134.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
