@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T09:19:53",
-  "description": "## [1.137.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.1...v1.137.0-dev.2) (2026-12-13)\n\n### ✨ New Features\n\n* **locket,instagram,zalo:** add 5 CCD digicam filters ([#148](https://github.com/k4z3x0r/kazexor-patches/issues/148)), block Instagram Meta Verified/Subscriptions upsells, and add instant pause sync for Zalo 0MB Google Photos ([2e38def](https://github.com/k4z3x0r/kazexor-patches/commit/2e38def3837978963765695f61f2afb59a20a42c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.2/patches-1.137.0-dev.2.mpp",
+  "created_at": "2026-12-13T11:14:52",
+  "description": "## [1.137.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.2...v1.137.0-dev.3) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **locket:** bridge full overlay_items caption catalog on Native 2.2.3+ ([30c6f6a](https://github.com/k4z3x0r/kazexor-patches/commit/30c6f6abdad22b28e5647868ed0cd9d1e8ae9744))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.137.0-dev.3/patches-1.137.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.137.0-dev.2"
+  "version": "1.137.0-dev.3"
 }
