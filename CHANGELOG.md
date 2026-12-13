@@ -1,3 +1,9 @@
+## [1.137.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.13...v1.137.0-dev.14) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **maps,instagram:** enforce default-OFF pill init and Settings-only ModalActivity entry ([2ab405e](https://github.com/k4z3x0r/kazexor-patches/commit/2ab405e1dadfebe95878cc281a235031f8c1dc0c))
+
 ## [1.137.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.12...v1.137.0-dev.13) (2026-12-13)
 
 ### 🐛 Bug Fixes
