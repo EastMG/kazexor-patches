@@ -1,3 +1,9 @@
+## [1.137.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.3...v1.137.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo:** claim ACTION_DOWN on non-interactive empty-tab views so InboxFilter tab swipe never drops ([ec0089d](https://github.com/k4z3x0r/kazexor-patches/commit/ec0089dbee2df4f146d5d7477bea69911002996f))
+
 ## [1.137.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.2...v1.137.0-dev.3) (2026-12-13)
 
 ### 🐛 Bug Fixes
