@@ -1,3 +1,27 @@
+## [1.137.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.136.0...v1.137.0) (2026-12-13)
+
+### ✨ New Features
+
+* **all:** upgrade StructuralFlagHookEngine for R8/Redex interface & URI anchors + int/long flags across all 6 Lab apps ([9240c16](https://github.com/k4z3x0r/kazexor-patches/commit/9240c16ffd9ef70ca1dea6a7dc2a2918364bc9bd))
+* **aurora-ui,instagram:** redesign 3-channel step-by-step Support & Bug Report UX across all 8 apps ([efec673](https://github.com/k4z3x0r/kazexor-patches/commit/efec673d05a695fdfe67cdf1843d6215f825bd14))
+* **locket,instagram,zalo:** add 5 CCD digicam filters ([#148](https://github.com/k4z3x0r/kazexor-patches/issues/148)), block Instagram Meta Verified/Subscriptions upsells, and add instant pause sync for Zalo 0MB Google Photos ([2e38def](https://github.com/k4z3x0r/kazexor-patches/commit/2e38def3837978963765695f61f2afb59a20a42c))
+* **spotify,instagram:** add Spotify Hidden Labs (4 patches), Instagram Tigon/Clipboard hooks & Wave 2 (5 patches) ([f55c46e](https://github.com/k4z3x0r/kazexor-patches/commit/f55c46e92e6fa44f15b8c61702562afd3cbba746))
+* **ui:** add 1-tap Enable All curated hidden flags button to AuroraFlagLabDialog across all 6 apps ([3708ef0](https://github.com/k4z3x0r/kazexor-patches/commit/3708ef05564f52afce5b282bacdbcde592254c02))
+
+### 🐛 Bug Fixes
+
+* **instagram:** declare minSdk = 28 on 458.0.0.58.163 AppTarget ([0ea2425](https://github.com/k4z3x0r/kazexor-patches/commit/0ea2425151ad0b41ad56ff628fb89eceac5ed288))
+* **locket:** align Locket 2.2.3 AppTarget minSdk to 29 per stock APK ([0947081](https://github.com/k4z3x0r/kazexor-patches/commit/094708155be20db34f8b94b005a77dd0d467d623))
+* **locket:** bridge full overlay_items caption catalog on Native 2.2.3+ ([30c6f6a](https://github.com/k4z3x0r/kazexor-patches/commit/30c6f6abdad22b28e5647868ed0cd9d1e8ae9744))
+* **maps,instagram:** enforce default-OFF pill init and Settings-only ModalActivity entry ([2ab405e](https://github.com/k4z3x0r/kazexor-patches/commit/2ab405e1dadfebe95878cc281a235031f8c1dc0c))
+* **shared-ui,zalo:** prevent Settings card overlap on narrow screens ([#174](https://github.com/k4z3x0r/kazexor-patches/issues/174)) and add Contacts tab call confirmation (ZALO-NEW-08) ([ec62673](https://github.com/k4z3x0r/kazexor-patches/commit/ec62673406e4c45f44ad4a445b2ee64935e27674))
+* **spotify:** detect single-Activity Settings header and show 1-time Hub discovery hint ([fe137f7](https://github.com/k4z3x0r/kazexor-patches/commit/fe137f7036f939f2b74fda4f6bb1e9cea1cab10e))
+* **spotify:** route zaxor-spotify://settings directly to exported SpotifySettingsActivity ([e0f226e](https://github.com/k4z3x0r/kazexor-patches/commit/e0f226eb6dc96abd6e46f4f1ca7391024ef65381))
+* **zalo,maps,messenger:** resolve Gmail Feedback [#02](https://github.com/k4z3x0r/kazexor-patches/issues/02) (ZALO-NEW-06/07, MAP-NEW-01, MSG-NEW-02) ([60313e0](https://github.com/k4z3x0r/kazexor-patches/commit/60313e08af7c7188f85975a92a33b8987cbcdd7c))
+* **zalo,messenger:** align Zalo composer right icon symmetrically and harden Messenger Liquid Glass ([be4ea88](https://github.com/k4z3x0r/kazexor-patches/commit/be4ea88727c96a7cb4224645ad3ea27baaa59c58))
+* **zalo,photos:** decouple Zalo AMOLED bubble glass ([#78](https://github.com/k4z3x0r/kazexor-patches/issues/78)) and add Photos hide-in-app-settings toggle ([#171](https://github.com/k4z3x0r/kazexor-patches/issues/171)) ([dc80eaf](https://github.com/k4z3x0r/kazexor-patches/commit/dc80eafcbcc0df989c0909761f505f3c8cebc203))
+* **zalo:** claim ACTION_DOWN on non-interactive empty-tab views so InboxFilter tab swipe never drops ([ec0089d](https://github.com/k4z3x0r/kazexor-patches/commit/ec0089dbee2df4f146d5d7477bea69911002996f))
+
 ## [1.137.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.15...v1.137.0-dev.16) (2026-12-13)
 
 ### ✨ New Features
