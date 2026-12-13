@@ -961,7 +961,10 @@ public final class InboxFilter {
         }
         int overlap = dockBottomInWindow - listTopInWindow;
         int safeGap = Math.max(0, gapPx);
-        boolean measured = dockBottomInWindow > 0 && listTopInWindow > 0;
+        // `listTopInWindow == 0` is valid in Full-Bleed mode where RecyclerView starts at window y=0;
+        // requiring `listTopInWindow > 0` caused Full-Bleed to fall back to `fallbackHeightPx` (44dp)
+        // or `baseTop` (0px), pulling chat rows up over the Search bar (#160).
+        boolean measured = dockBottomInWindow > 0 && listTopInWindow >= 0;
         if (measured) {
             // `overlap` is already measured from listView's top edge (listTopInWindow) down to
             // dockBottomInWindow, so the required absolute top padding is max(baseTop, overlap + gap)
