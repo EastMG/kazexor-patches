@@ -1,3 +1,9 @@
+## [1.135.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.3...v1.135.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **maps,zalo:** contain Maps DroidGuard SecurityException ([#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)), Zalo MicroG VTM GLThread NPE ([#156](https://github.com/k4z3x0r/kazexor-patches/issues/156)), and clear ZdsTabBar in InboxFilter overlay ([#158](https://github.com/k4z3x0r/kazexor-patches/issues/158)) ([1d07a6b](https://github.com/k4z3x0r/kazexor-patches/commit/1d07a6bc0a9d352bcc7e577aa636dda5e00d7d1c))
+
 ## [1.135.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.0-dev.2...v1.135.0-dev.3) (2026-12-13)
 
 ### ✨ New Features
