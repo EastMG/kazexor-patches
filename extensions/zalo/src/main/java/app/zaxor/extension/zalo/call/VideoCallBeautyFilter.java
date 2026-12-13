@@ -263,6 +263,7 @@ public final class VideoCallBeautyFilter {
     private static volatile UniformUploader uniformUploader = GLES_UNIFORM_UPLOADER;
     private static volatile Config cachedConfig;
     private static volatile long cachedAtMs;
+    private static volatile boolean frontCameraActive = true;
 
     static void setShaderCompilerForTest(ShaderCompiler compiler) {
         shaderCompiler = compiler != null ? compiler : GLES_SHADER_COMPILER;
@@ -284,7 +285,65 @@ public final class VideoCallBeautyFilter {
         PENDING_USE_SHADER.remove();
         shaderCompiler = GLES_SHADER_COMPILER;
         uniformUploader = GLES_UNIFORM_UPLOADER;
+        frontCameraActive = true;
         invalidateCache();
+    }
+
+    static void setFrontCameraActiveForTest(boolean front) {
+        frontCameraActive = front;
+    }
+
+    /**
+     * Hooked at entry of {@code org.webrtc.Camera1Session.startCapturing()} so outgoing mirror
+     * applies strictly to the front selfie camera and leaves the rear camera unmirrored.
+     */
+    @SuppressWarnings("deprecation")
+    public static void onCameraStarted(android.hardware.Camera.CameraInfo info) {
+        if (info != null) {
+            frontCameraActive = info.facing == android.hardware.Camera.CameraInfo.CAMERA_FACING_FRONT;
+        }
+    }
+
+    /**
+     * Hooked at entry of {@code org.webrtc.MediaCodecVideoEncoder.encodeTexture} (Hardware surface
+     * encoder — primary path on modern Android devices) and {@code org.webrtc.YuvConverter.convert}
+     * (Software I420 fallback). Right-multiplies the 4x4 column-major texture transform matrix by
+     * {@code RendererCommon.horizontalFlipMatrix()} when Mirror Outgoing Selfie is enabled on the
+     * front camera, flipping the outgoing encoded frame horizontally in every orientation without
+     * affecting the local preview ({@code EglRenderer}) or rear camera.
+     */
+    public static float[] transformOutgoingMatrix(float[] matrix) {
+        if (matrix == null || matrix.length != 16) {
+            return matrix;
+        }
+        if (!frontCameraActive) {
+            return matrix;
+        }
+        try {
+            Config cfg = readCachedConfig();
+            if (!cfg.mirrorOutgoing) {
+                return matrix;
+            }
+            return multiplyHorizontalFlip(matrix);
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG, "outgoing mirror matrix skipped", failure);
+            return matrix;
+        }
+    }
+
+    /**
+     * Computes {@code m * horizontalFlipMatrix()} in OpenGL column-major 4x4 layout where
+     * {@code horizontalFlipMatrix()} maps {@code (x, y, z, 1) -> (1 - x, y, z, 1)}.
+     */
+    static float[] multiplyHorizontalFlip(float[] m) {
+        float[] out = new float[16];
+        for (int r = 0; r < 4; r++) {
+            out[r] = -m[r];
+            out[4 + r] = m[4 + r];
+            out[8 + r] = m[8 + r];
+            out[12 + r] = m[r] + m[12 + r];
+        }
+        return out;
     }
 
     private static void drainGlErrors(UniformUploader uploader) {
@@ -469,12 +528,11 @@ public final class VideoCallBeautyFilter {
                     cfg.warmthSigned());
             }
             if (slots.locB >= 0) {
-                float packedFlags = (cfg.enabled ? 1.0f : 0.0f) + (cfg.mirrorOutgoing ? 2.0f : 0.0f);
                 gl.uniform4f(
                     slots.locB,
                     cfg.clarityNorm(),
                     cfg.upgradeNative ? 1.0f : 0.0f,
-                    packedFlags,
+                    cfg.enabled ? 1.0f : 0.0f,
                     0.0f);
             }
             drainGlErrors(gl);
@@ -542,8 +600,7 @@ public final class VideoCallBeautyFilter {
             + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
             + "vec3 kxApplyStudioBeauty(vec2 uv, vec3 central, float nativeMode) {\n"
-            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
-            + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
+            + "  float studioOn = " + UNIFORM_B + ".z;\n"
             + "  float nativeUp = " + UNIFORM_B + ".y;\n"
             + "  float active = max(studioOn, nativeMode * nativeUp);\n"
             + "  if (active < 0.005) {\n"
@@ -666,10 +723,8 @@ public final class VideoCallBeautyFilter {
             + "uniform samplerExternalOES oesTex;\n"
             + STUDIO_BEAUTY_ZRGB_TEX
             + "void main() {\n"
-            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
-            + "  vec2 tc = mirrorOut > 0.5 ? vec2(1.0 - interp_tc.x, interp_tc.y) : interp_tc;\n"
-            + "  vec4 src = texture2D(oesTex, tc);\n"
-            + "  vec3 col = kxApplyStudioBeauty(tc, src.rgb, 0.0);\n"
+            + "  vec4 src = texture2D(oesTex, interp_tc);\n"
+            + "  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, 0.0);\n"
             + "  gl_FragColor = vec4(col, src.a);\n"
             + "}\n";
     }
@@ -699,18 +754,8 @@ public final class VideoCallBeautyFilter {
             + "float kxYuvHardLight(float x) {\n"
             + "  return x < 0.5 ? (2.0 * x * x) : (1.0 - 2.0 * (1.0 - x) * (1.0 - x));\n"
             + "}\n"
-            + "vec2 kxMirrorYuvUv(vec2 uv, float mirrorOut) {\n"
-            + "  if (mirrorOut < 0.5) return uv;\n"
-            + "  if (abs(xUnit.x) >= abs(xUnit.y)) {\n"
-            + "    return vec2(1.0 - uv.x, uv.y);\n"
-            + "  }\n"
-            + "  return vec2(uv.x, 1.0 - uv.y);\n"
-            + "}\n"
             + "vec3 kxSampleBeauty(vec2 uv) {\n"
-            + "  float mirrorOut = step(1.5, " + UNIFORM_B + ".z);\n"
-            + "  float studioOn = step(0.5, " + UNIFORM_B + ".z - 2.0 * mirrorOut);\n"
-            + "  uv = kxMirrorYuvUv(uv, mirrorOut);\n"
-            + "  if (studioOn < 0.5) return texture2D(tex, uv).rgb;\n"
+            + "  if (" + UNIFORM_B + ".z < 0.5) return texture2D(tex, uv).rgb;\n"
             + "  vec3 c = texture2D(tex, uv).rgb;\n"
             + "  float sm = " + UNIFORM_A + ".x;\n"
             + "  float skin = kxYuvSkin(c);\n"
