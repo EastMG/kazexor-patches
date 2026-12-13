@@ -168,14 +168,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -410,14 +410,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -487,14 +487,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -558,14 +558,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -760,14 +760,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1077,14 +1077,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1271,14 +1271,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1508,14 +1508,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1615,14 +1615,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1871,14 +1871,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1985,14 +1985,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -2448,14 +2448,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -2512,14 +2512,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -2630,14 +2630,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -3081,14 +3081,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -3323,14 +3323,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5026,14 +5026,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5233,14 +5233,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5583,14 +5583,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5617,14 +5617,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5651,14 +5651,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5811,14 +5811,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5845,14 +5845,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5879,14 +5879,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5977,14 +5977,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -6120,14 +6120,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -6298,14 +6298,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -6967,14 +6967,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7363,14 +7363,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7497,14 +7497,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7545,14 +7545,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7579,14 +7579,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9082,14 +9082,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9116,14 +9116,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9166,14 +9166,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9266,14 +9266,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9440,14 +9440,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9793,14 +9793,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9827,14 +9827,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9895,14 +9895,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -10037,14 +10037,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -10071,14 +10071,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -10105,14 +10105,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -11061,14 +11061,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -11674,14 +11674,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -11967,14 +11967,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -12805,14 +12805,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -13733,14 +13733,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -13940,14 +13940,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -14102,14 +14102,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -14177,14 +14177,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -14275,14 +14275,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -14545,14 +14545,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -14927,14 +14927,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -15044,14 +15044,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -15313,14 +15313,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -15645,14 +15645,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -16765,14 +16765,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -17042,14 +17042,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -17203,14 +17203,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -17410,14 +17410,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -17564,14 +17564,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -17640,14 +17640,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -19732,14 +19732,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -19883,14 +19883,14 @@
               "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 27,
+              "minSdk": 29,
               "description": null
             }
           ]
