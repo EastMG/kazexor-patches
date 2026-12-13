@@ -1,3 +1,9 @@
+## [1.137.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.10...v1.137.0-dev.11) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **zalo,maps,messenger:** resolve Gmail Feedback [#02](https://github.com/k4z3x0r/kazexor-patches/issues/02) (ZALO-NEW-06/07, MAP-NEW-01, MSG-NEW-02) ([60313e0](https://github.com/k4z3x0r/kazexor-patches/commit/60313e08af7c7188f85975a92a33b8987cbcdd7c))
+
 ## [1.137.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.9...v1.137.0-dev.10) (2026-12-13)
 
 ### 🐛 Bug Fixes
