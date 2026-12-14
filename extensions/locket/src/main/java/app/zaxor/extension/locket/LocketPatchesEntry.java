@@ -157,20 +157,29 @@ public final class LocketPatchesEntry {
                     + LocketPatchesSettings.getAppliedPatchCount()
                     + ", paused=" + LocketPatchesSettings.isPaused() + ")");
         }
-        applyWindowPreferences(activity);
-        if (!LocketPatchesSettings.isPaused() && LocketMusicSpoofer.isFeatureActive()) {
-            LocketLiveMusicReader.ensureBroadcastReceiverRegistered(activity);
-        }
-        LocketMicrophone.requestIfNeeded(activity);
-        LocketGridDrawable.scanAndAttachNativePreview(activity);
-        if (activity.getWindow() != null && activity.getWindow().getDecorView() != null) {
-            activity.getWindow().getDecorView().postDelayed(
-                    () -> LocketGridDrawable.scanAndAttachNativePreview(activity), 450L);
-        }
-        LocketGridDrawable.refreshAll();
-        syncFloatingHubPill(activity);
-        registerLauncherShortcut(activity);
-        handleIntent(activity, activity.getIntent());
+        try { applyWindowPreferences(activity); } catch (Throwable ignored) {}
+        try {
+            if (!LocketPatchesSettings.isPaused() && LocketMusicSpoofer.isFeatureActive()) {
+                LocketLiveMusicReader.ensureBroadcastReceiverRegistered(activity);
+            }
+        } catch (Throwable ignored) {}
+        try { LocketMicrophone.requestIfNeeded(activity); } catch (Throwable ignored) {}
+        try { LocketGridDrawable.scanAndAttachNativePreview(activity); } catch (Throwable ignored) {}
+        try {
+            if (activity.getWindow() != null && activity.getWindow().getDecorView() != null) {
+                activity.getWindow().getDecorView().postDelayed(() -> {
+                    try {
+                        if (!activity.isFinishing() && !activity.isDestroyed()) {
+                            LocketGridDrawable.scanAndAttachNativePreview(activity);
+                        }
+                    } catch (Throwable ignored) {}
+                }, 450L);
+            }
+        } catch (Throwable ignored) {}
+        try { LocketGridDrawable.refreshAll(); } catch (Throwable ignored) {}
+        try { syncFloatingHubPill(activity); } catch (Throwable ignored) {}
+        try { registerLauncherShortcut(activity); } catch (Throwable ignored) {}
+        try { handleIntent(activity, activity.getIntent()); } catch (Throwable ignored) {}
     }
 
     private static final String FLOATING_PILL_TAG = "zaxor_floating_hub_pill";

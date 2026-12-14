@@ -55,15 +55,21 @@ public final class ConversationGlass {
             glass.setCornerRadius(radiusPx);
             glass.setSampleNearestSourceEdge(true);
             glass.setDynamicBackground(true);
-            glass.setBackdropBaseColor(dark ? 0xFF000000 : LiquidGlassNav.LIGHT_GLASS_BASE_COLOR);
             LiquidGlassNav.styleOverlay(glass);
-            // Guaranteed frosted rounded-card fallback background so cross-window PopupWindow
-            // rendering (e.g. Samsung OneUI 8.0 / Android 16) never displays floating menu items
-            // without a visible card surface (#204).
+            // Guaranteed elevated frosted card surface & tints AFTER styleOverlay(glass) (#204):
+            // PrismOpticsRenderer (API 33+) draws opaque alpha=1.0 pixels over View.getBackground(),
+            // so relying solely on cardBg or a #000000 backdropBaseColor caused the popover card to
+            // blend invisibly into AMOLED black / Samsung OneUI 8.0 cross-window PopupWindow surfaces.
+            glass.setBackdropBaseColor(dark ? 0xFF1C2230 : 0xFFF4F7FC);
+            glass.setTints(
+                    dark ? 0xC81C2230 : 0xD8FFFFFF,
+                    dark ? 0xEE1C2230 : 0xF5FFFFFF,
+                    dark ? 0x48FFFFFF : 0x2E0F172A);
+            glass.setLensHairline(true);
             android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
-            cardBg.setColor(dark ? 0xE41A1F2B : 0xF0FFFFFF);
+            cardBg.setColor(dark ? 0xE81C2230 : 0xF5FFFFFF);
             cardBg.setCornerRadius(radiusPx);
-            cardBg.setStroke(Math.max(1, Math.round(density)), dark ? 0x33FFFFFF : 0x220F172A);
+            cardBg.setStroke(Math.max(1, Math.round(density)), dark ? 0x48FFFFFF : 0x2E0F172A);
             glass.setBackground(cardBg);
             glass.setClipToOutline(true);
             glass.setElevation(10f * density);

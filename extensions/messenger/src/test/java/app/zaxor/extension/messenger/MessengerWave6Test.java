@@ -113,6 +113,26 @@ public class MessengerWave6Test {
         String editBadge = MessengerRecalledMessageKeeper.formatEditedMustacheBadge(reloaded);
         assertTrue(editBadge.contains("[Đã sửa · Gốc:"));
         assertTrue(editBadge.contains("Hẹn 7h tối nhé"));
+
+        // Regression: sentinel offlineId ("0") must NEVER cross-match unrelated messages or cause false [Đã sửa]
+        assertFalse(MessengerRecalledVaultStore.isUsableOfflineId("0"));
+        assertFalse(MessengerRecalledVaultStore.isUsableOfflineId("-1"));
+        assertFalse(MessengerRecalledVaultStore.isUsableOfflineId("null"));
+        assertTrue(MessengerRecalledVaultStore.isUsableOfflineId("ot_71829384719283"));
+
+        MessengerRecalledVaultStore.VaultEntry msgA = new MessengerRecalledVaultStore.VaultEntry(
+                "mid.A", "0", "ONE_TO_ONE:10:20", "20", "Linh",
+                false, MessengerRecalledVaultStore.TYPE_TEXT,
+                "Tin nhắn A", "", "", "", 0L, 1_700_000_100_000L, 0L, "snapshot");
+        MessengerRecalledVaultStore.VaultEntry msgB = new MessengerRecalledVaultStore.VaultEntry(
+                "mid.B", "0", "ONE_TO_ONE:10:20", "20", "Linh",
+                false, MessengerRecalledVaultStore.TYPE_TEXT,
+                "Tin nhắn B", "", "", "", 0L, 1_700_000_101_000L, 0L, "snapshot");
+        MessengerRecalledVaultStore.recordSnapshot(msgA);
+        assertNull(MessengerRecalledVaultStore.findRecalledOrSnapshot("mid.B", "0"));
+        assertFalse(MessengerRecalledVaultStore.sameMessageIdentity(msgA, msgB));
+        assertTrue(MessengerRecalledVaultStore.isEquivalentTextForEdit("Xin chào\u200B  nhé\r\n", "Xin chào nhé"));
+        assertFalse(MessengerRecalledVaultStore.isEquivalentTextForEdit("Hẹn 7h", "Hẹn 8h"));
         assertFalse(MessengerRecalledMessageKeeper.shouldSuppressMustache(editBadge, true));
     }
 
