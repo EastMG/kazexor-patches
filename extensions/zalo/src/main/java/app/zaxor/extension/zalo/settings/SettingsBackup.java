@@ -320,7 +320,17 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.HIDDEN_TOOLS_CLEANUP,
             ZaxorPrefs.HIDDEN_SPEECH_TRANSLATE_CALL,
             ZaxorPrefs.HIDDEN_NEXTGEN_CODECS,
-            ZaxorPrefs.SLASH_SNIPPETS_ENABLED
+            ZaxorPrefs.SLASH_SNIPPETS_ENABLED,
+            ZaxorPrefs.WRONG_GROUP_GUARD_ENABLED,
+            ZaxorPrefs.VN_SCAM_SHIELD_ENABLED,
+            ZaxorPrefs.ANTI_EDIT_HISTORY_ENABLED,
+            ZaxorPrefs.OFF_DUTY_WORK_STEALTH,
+            ZaxorPrefs.VOICE_SKIP_SILENCE_ENABLED,
+            ZaxorPrefs.AUTO_KEEP_VIP_MEDIA_ENABLED,
+            ZaxorPrefs.STREAMER_REDACT_MODE,
+            ZaxorPrefs.STREAMER_AUTO_ON_RECORD,
+            ZaxorPrefs.FLIP_TO_LOCK_PANIC,
+            ZaxorPrefs.SENIOR_SAFE_MODE_ACTIVE
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -368,7 +378,9 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CALL_SHIELD_MODE,
             ZaxorPrefs.CALL_SHIELD_SCOPE,
             ZaxorPrefs.CALL_SHIELD_START_HOUR,
-            ZaxorPrefs.CALL_SHIELD_END_HOUR
+            ZaxorPrefs.CALL_SHIELD_END_HOUR,
+            ZaxorPrefs.CALL_HAPTIC_PACER_MIN,
+            ZaxorPrefs.CALL_SLEEP_AUTO_HANGUP_MIN
         };
         for (String key : intKeys) map.put(key, "i");
 
@@ -387,7 +399,10 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.LANGUAGE_OVERRIDE,
             ZaxorPrefs.OA_ALLOWLIST_KEYWORDS,
             ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON,
-            ZaxorPrefs.SLASH_SNIPPETS_JSON
+            ZaxorPrefs.SLASH_SNIPPETS_JSON,
+            ZaxorPrefs.OFF_DUTY_WORK_KEYWORDS,
+            ZaxorPrefs.STORAGE_RADAR_WHITELIST_CSV,
+            ZaxorPrefs.AUTO_KEEP_VIP_CHATS_CSV
         };
         for (String key : stringKeys) map.put(key, "s");
 

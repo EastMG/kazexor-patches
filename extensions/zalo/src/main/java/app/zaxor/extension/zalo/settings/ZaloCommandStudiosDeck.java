@@ -40,12 +40,14 @@ import app.zaxor.extension.zalo.chat.GhostMode;
 import app.zaxor.extension.zalo.chat.MessageBookmarks;
 import app.zaxor.extension.zalo.chat.ZaloBillSplitterStudio;
 import app.zaxor.extension.zalo.chat.ZaloCalendarMeetingExtractor;
+import app.zaxor.extension.zalo.chat.ZaloEliteChatGuards;
 import app.zaxor.extension.zalo.chat.ZaloLinkInspectorStudio;
 import app.zaxor.extension.zalo.chat.ZaloQuickTallyAndDigestStudio;
 import app.zaxor.extension.zalo.chat.ZaloRecalledMessageKeeper;
 import app.zaxor.extension.zalo.chat.ZaloRecalledVaultStore;
 import app.zaxor.extension.zalo.chat.ZaloRecalledVaultStudio;
 import app.zaxor.extension.zalo.chat.ZaloVietQrStudio;
+import app.zaxor.extension.zalo.media.ZaloMediaEliteTools;
 import app.zaxor.extension.zalo.media.ZaloPdfDocumentStudio;
 import app.zaxor.extension.zalo.media.ZaloPrivacyMosaicStudio;
 import app.zaxor.extension.zalo.media.ZaloSmartCacheSweeper;
@@ -57,8 +59,10 @@ import app.zaxor.extension.zalo.messages.ZaloWorkQuietSchedule;
 import app.zaxor.extension.zalo.navigation.LiquidGlassDialog;
 import app.zaxor.extension.zalo.navigation.NavigationTabsPage;
 import app.zaxor.extension.zalo.passcode.BiometricLock;
+import app.zaxor.extension.zalo.privacy.ZaloStealthAndSafetySuite;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 import app.zaxor.extension.zalo.vault.ZaloLocalKxvVault;
+import app.zaxor.extension.zalo.work.ZaloWorkProductivitySuite;
 
 /**
  * Futuristic Aurora X0R v5.0 Tabbed Command Studios Deck for Zalo X0R.
@@ -479,6 +483,38 @@ final class ZaloCommandStudiosDeck {
                 vi ? "Thu\u1ea7n Java \u2022 AAC/Opus/MP4" : "Pure-Java \u2022 AAC/Opus/MP4",
                 "emerald", "MEDIA", false, AuroraGraphics.Icon.VIDEO,
                 () -> CallRecorder.openFolder(activity)));
+        }
+
+        // Elite Wave Studios (strictly bitmask-gated — Zero Dead Hub Controls)
+        if ((f3 & ZaxorSettingsPage.FEATURE3_PHISHING_LINK_GUARD) != 0) {
+            out.add(new StudioTile("elite_guards",
+                vi ? "Khiên Chống Lừa Đảo & Anti-Edit" : "Scam Shield, Anti-Edit & Brain",
+                vi ? "Gửi nhầm • Diff sửa • .md" : "Wrong-group • Edit diff • .md",
+                "emerald", "SECURITY", true, AuroraGraphics.Icon.SHIELD,
+                () -> ZaloEliteChatGuards.openGuardStudio(activity, darkMode)));
+        }
+        if ((f2 & ZaxorSettingsPage.FEATURE2_NOTIFICATION_RULES) != 0) {
+            boolean offDuty = ZaloWorkProductivitySuite.isOffDutyWorkStealthActive(activity);
+            out.add(new StudioTile("work_elite",
+                vi ? "Nghỉ Ngơi, Hẹn Giờ & Kho .kxz" : "Off-Duty, Scheduler & .kxz",
+                (offDuty ? (vi ? "Đang ẩn việc" : "Off-Duty ON") : (vi ? "Hẹn giờ • Unreplied" : "Queue • Unreplied")),
+                offDuty ? "emerald" : "cyan", "WORK", true, AuroraGraphics.Icon.CLOCK,
+                () -> ZaloWorkProductivitySuite.openWorkSuiteStudio(activity, darkMode, onRefresh)));
+        }
+        if ((f1 & ZaxorSettingsPage.FEATURE_BUG_LOG) != 0) {
+            out.add(new StudioTile("media_elite",
+                vi ? "Giữ File VIP, Skip-Silence & Radar" : "VIP Keep, Skip-Silence & Radar",
+                vi ? "Chống hết hạn • Hóa đơn" : "Anti-expiry • Receipt rename",
+                "amber", "MEDIA", true, AuroraGraphics.Icon.SPARKLE,
+                () -> ZaloMediaEliteTools.openMediaEliteStudio(activity, darkMode)));
+        }
+        if ((f2 & ZaxorSettingsPage.FEATURE2_BIOMETRIC_APP_LOCK) != 0) {
+            boolean senior = ZaloStealthAndSafetySuite.isSeniorSafeModeActive(activity);
+            out.add(new StudioTile("stealth_safety",
+                vi ? "Quay Màn Hình, Úp Khóa & Bố Mẹ" : "Streamer, Flip-Lock & Senior",
+                senior ? (vi ? "Chế độ Bố Mẹ: BẬT" : "Senior Mode: ON") : (vi ? "Ẩn danh • Hẹn ngắt gọi" : "Redact • Call timer"),
+                senior ? "emerald" : "violet", "SECURITY", true, AuroraGraphics.Icon.LOCK,
+                () -> ZaloStealthAndSafetySuite.openStealthSafetyStudio(activity, darkMode, onRefresh)));
         }
         return out;
     }

@@ -469,5 +469,29 @@ val x0rQuicksnapDailyVaultPatch = bytecodePatch(
                     }
                 }
             }
+
+        // 3) Block markQuickSnapSeen coroutine when vault is active so viewed Quicksnaps never vanish and can be replayed
+        mutableClassDefByOrNull("Lcom/facebook/messaging/quicksnap/consumption/viewer/MsgrQuicksnapViewerViewModel\$markQuickSnapSeen\$1;")
+            ?.methods
+            ?.firstOrNull {
+                it.name == "invokeSuspend" &&
+                    it.returnType == "Ljava/lang/Object;" &&
+                    it.implementation != null &&
+                    it.localRegisterCount() >= 1
+            }
+            ?.let { m ->
+                m.addInstructions(
+                    0,
+                    """
+                        invoke-static {}, $QUICKSNAP_VAULT_CLASS->shouldBlockMarkSeen()Z
+                        move-result v0
+                        if-eqz v0, :x0r_qs_allow_seen
+                        const/4 v0, 0x0
+                        return-object v0
+                        :x0r_qs_allow_seen
+                        nop
+                    """.trimIndent(),
+                )
+            }
     }
 }

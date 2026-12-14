@@ -625,6 +625,45 @@ public final class ZaxorPrefs {
     public static final String SLASH_SNIPPETS_ENABLED = "slash_snippets_enabled";
     /** Serialized JSON array of user Quick Reply Slash Snippets. */
     public static final String SLASH_SNIPPETS_JSON = "slash_snippets_json";
+    /** Elite Wave: Wrong-Group & Cross-Chat Paste-Mismatch Guard; opt-in default off. */
+    public static final String WRONG_GROUP_GUARD_ENABLED = "wrong_group_guard_enabled";
+    /** Elite Wave: VN Financial & Deepfake Scam Shield; opt-in default off. */
+    public static final String VN_SCAM_SHIELD_ENABLED = "vn_scam_shield_enabled";
+    /** Elite Wave: Anti-Edit Message History Diff capture; opt-in default off. */
+    public static final String ANTI_EDIT_HISTORY_ENABLED = "anti_edit_history_enabled";
+    /** Device-local JSON ring-buffer of observed message edits (excluded from backup). */
+    public static final String ANTI_EDIT_HISTORY_JSON = "anti_edit_history_json";
+    /** Device-local JSON queue of scheduled local messages. */
+    public static final String SCHEDULED_MESSAGES_JSON = "scheduled_messages_json";
+    /** Elite Wave: Off-Duty Work Stealth mode hiding/muting work groups; opt-in default off. */
+    public static final String OFF_DUTY_WORK_STEALTH = "off_duty_work_stealth";
+    /** Portable CSV of folded keywords identifying work groups for Off-Duty Work Stealth. */
+    public static final String OFF_DUTY_WORK_KEYWORDS = "off_duty_work_keywords";
+    /** Elite Wave: Voice Note Skip-Silence trimmer; opt-in default off. */
+    public static final String VOICE_SKIP_SILENCE_ENABLED = "voice_skip_silence_enabled";
+    /** Portable CSV of whitelisted folders excluded from Per-Chat Storage Radar purge. */
+    public static final String STORAGE_RADAR_WHITELIST_CSV = "storage_radar_whitelist_csv";
+    /** Elite Wave: Auto-Keep VIP Media Sentinel mirroring VIP files before server expiry; opt-in default off. */
+    public static final String AUTO_KEEP_VIP_MEDIA_ENABLED = "auto_keep_vip_media_enabled";
+    /** Portable CSV of VIP chat names for Auto-Keep Media Sentinel. */
+    public static final String AUTO_KEEP_VIP_CHATS_CSV = "auto_keep_vip_chats_csv";
+    /** Elite Wave: Manual Streamer / Screen-Record Redact Mode; opt-in default off. */
+    public static final String STREAMER_REDACT_MODE = "streamer_redact_mode";
+    /** Elite Wave: Automatically redact when a virtual/presentation display is active; opt-in default off. */
+    public static final String STREAMER_AUTO_ON_RECORD = "streamer_auto_on_record";
+    /** Elite Wave: Accelerometer Flip-to-Lock Panic; opt-in default off (pause-immune). */
+    public static final String FLIP_TO_LOCK_PANIC = "flip_to_lock_panic";
+    /** Device-local salted SHA-256 secret search dial-code (excluded from backup). */
+    public static final String SECRET_DIAL_CODE_SALT = "secret_dial_code_salt";
+    public static final String SECRET_DIAL_CODE_HASH = "secret_dial_code_hash";
+    /** Elite Wave: Periodic call duration haptic pacer interval in minutes (0/5/10/15); default 0. */
+    public static final String CALL_HAPTIC_PACER_MIN = "call_haptic_pacer_min";
+    /** Elite Wave: Call sleep auto-hangup timer in minutes (0/30/60/120); default 0. */
+    public static final String CALL_SLEEP_AUTO_HANGUP_MIN = "call_sleep_auto_hangup_min";
+    /** Elite Wave: 1-Tap Senior / Parent Safe-Mode Super-Preset active flag; opt-in default off. */
+    public static final String SENIOR_SAFE_MODE_ACTIVE = "senior_safe_mode_active";
+    /** Device-local pre-Senior-Mode preference snapshot for 1-tap revert (excluded from backup). */
+    public static final String SENIOR_SAFE_MODE_SNAPSHOT = "senior_safe_mode_snapshot";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -640,6 +679,8 @@ public final class ZaxorPrefs {
         if (key == null) return false;
         return MASTER_PAUSE.equals(key)
             || HIDE_IN_RECENTS.equals(key)
+            || FLIP_TO_LOCK_PANIC.equals(key)
+            || SENIOR_SAFE_MODE_ACTIVE.equals(key)
             || BUG_LOG_DETAILED.equals(key)
             || BUG_LOG_OFF.equals(key)
             || BUG_LOG_EXIT_SEEN.equals(key)
