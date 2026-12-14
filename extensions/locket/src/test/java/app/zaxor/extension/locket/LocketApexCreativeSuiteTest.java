@@ -124,5 +124,7 @@ public class LocketApexCreativeSuiteTest {
         int br60 = LocketVideoHelper.resolveNativeLongVideoBitrate(60_000L);
         assertTrue("16s bitrate should stay < 2.8 Mbps so file < 6 MiB, got " + br16, br16 >= 1_500_000 && br16 <= 2_700_000);
         assertTrue("60s bitrate should stay < 750 kbps so file < 6 MiB, got " + br60, br60 >= 480_000 && br60 <= 750_000);
+        // Native 2.4.1 Apple Music / Live Music payload bridge returns null safely when feature is off.
+        assertEquals(null, LocketLiveMusicReader.resolveNative241TrackPayload());
     }
 }
