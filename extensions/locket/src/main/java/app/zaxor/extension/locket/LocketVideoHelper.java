@@ -813,10 +813,40 @@ public final class LocketVideoHelper {
 
     /**
      * Adaptive bitrate calculator for Locket Native 2.4.1+ Media3 long-video transcoding.
-     * Keeps 15s–60s H.264 uploads comfortably below Firebase Storage's hard 6 MiB server rule
-     * (~5.0 MiB target budget including audio &amp; MP4 container overhead) while preserving crisp
-     * 4 Mbps encoding on &lt;= 10s clips.
+     * Reads the ACTUAL recorded clip duration from {@code inputFile} via {@link MediaMetadataRetriever}
+     * (falling back to {@code fallbackDurationMs}) so short &lt;= 10s clips stay at crisp 4 Mbps while
+     * 15s–60s clips scale cleanly to stay under Firebase Storage's hard 6 MiB server rule (~5.2 MiB budget).
      */
+    public static int resolveNativeLongVideoBitrate(File inputFile, long fallbackDurationMs) {
+        long actualMs = readActualFileDurationMs(inputFile);
+        long effectiveMs = (actualMs > 0L) ? actualMs : fallbackDurationMs;
+        return resolveNativeLongVideoBitrate(effectiveMs);
+    }
+
+    private static long readActualFileDurationMs(File inputFile) {
+        if (inputFile == null || !inputFile.isFile() || !inputFile.canRead()) {
+            return 0L;
+        }
+        MediaMetadataRetriever mmr = null;
+        try {
+            mmr = new MediaMetadataRetriever();
+            mmr.setDataSource(inputFile.getAbsolutePath());
+            String dur = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+            if (dur != null && !dur.isEmpty()) {
+                return Long.parseLong(dur.trim());
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (mmr != null) {
+                try {
+                    mmr.release();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return 0L;
+    }
+
     public static int resolveNativeLongVideoBitrate(long durationMs) {
         int customKbps = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_VIDEO_BITRATE_KBPS);
         int customBps = resolveCustomBitrateBps(customKbps);
@@ -824,14 +854,15 @@ public final class LocketVideoHelper {
             return customBps;
         }
         if (durationMs <= 10_000L) {
+            LocketPatchesLogger.info("Video", "Native 2.4.1 crisp bitrate=4000 kbps for " + durationMs + " ms clip");
             return 4_000_000;
         }
         double sec = durationMs / 1000.0d;
-        // 5.0 MiB total budget = ~41,500,000 bits minus 96 kbps AAC audio & container overhead.
-        long targetVideoBps = Math.round((41_500_000.0d / sec) - 96_000.0d);
+        // 5.2 MiB total budget = ~43,200,000 bits minus 96 kbps AAC audio & container overhead.
+        long targetVideoBps = Math.round((43_200_000.0d / sec) - 96_000.0d);
         int clamped = (int) Math.max(480_000L, Math.min(4_000_000L, targetVideoBps));
         LocketPatchesLogger.info("Video", "Native 2.4.1 adaptive bitrate=" + (clamped / 1000)
-                + " kbps for " + durationMs + " ms clip (<=5.0 MiB server budget)");
+                + " kbps for " + durationMs + " ms clip (<=5.2 MiB server budget)");
         return clamped;
     }
 

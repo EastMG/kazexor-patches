@@ -37,6 +37,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.shared.smaliRegisterName
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -368,6 +369,7 @@ internal val unlockLocketGoldPatch = patch {
                 var durationLowReg = -1
                 var bitrateIdx = -1
                 var bitrateReg = -1
+                var fileReg = -1
                 for (i in insns.indices) {
                     val insn = insns[i]
                     if (durationLowReg < 0 &&
@@ -384,22 +386,42 @@ internal val unlockLocketGoldPatch = patch {
                             durationLowReg = insn.registerB
                         }
                     }
-                    if (insn.opcode == Opcode.CONST &&
+                    if (bitrateIdx < 0 &&
+                        insn.opcode == Opcode.CONST &&
                         insn is NarrowLiteralInstruction &&
                         insn is OneRegisterInstruction &&
                         insn.narrowLiteral == 4_000_000
                     ) {
                         bitrateIdx = i
                         bitrateReg = insn.registerA
-                        break
+                    }
+                    if (bitrateIdx >= 0 && fileReg < 0 &&
+                        insn.opcode == Opcode.INVOKE_STATIC &&
+                        insn is FiveRegisterInstruction &&
+                        insn is ReferenceInstruction
+                    ) {
+                        val ref = insn.reference as? MethodReference
+                        if (ref != null &&
+                            ref.definingClass == "Landroid/net/Uri;" &&
+                            ref.name == "fromFile" &&
+                            insn.registerC in 0..15
+                        ) {
+                            fileReg = insn.registerC
+                            break
+                        }
                     }
                 }
                 if (durationLowReg in 0..14 && bitrateIdx >= 0 && bitrateReg in 0..255) {
                     val durationHighReg = durationLowReg + 1
+                    val invokeLine = if (fileReg in 0..15) {
+                        "invoke-static {v$fileReg, v$durationLowReg, v$durationHighReg}, Lapp/zaxor/extension/locket/LocketVideoHelper;->resolveNativeLongVideoBitrate(Ljava/io/File;J)I"
+                    } else {
+                        "invoke-static {v$durationLowReg, v$durationHighReg}, Lapp/zaxor/extension/locket/LocketVideoHelper;->resolveNativeLongVideoBitrate(J)I"
+                    }
                     mutableMethod.addInstructions(
                         bitrateIdx + 1,
                         """
-                            invoke-static {v$durationLowReg, v$durationHighReg}, Lapp/zaxor/extension/locket/LocketVideoHelper;->resolveNativeLongVideoBitrate(J)I
+                            $invokeLine
                             move-result v$bitrateReg
                         """.trimIndent(),
                     )

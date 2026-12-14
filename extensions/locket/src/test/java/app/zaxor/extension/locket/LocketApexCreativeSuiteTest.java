@@ -107,7 +107,11 @@ public class LocketApexCreativeSuiteTest {
         assertEquals("0.0", LocketNative223ConfigBridge.resolveOverrideWithGate("sentry_sample_rate", "1.0", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("streak_visualization", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("color_palette", "false", allOn));
-        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"recovery_enabled\":true"));
+        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"enable_streak_record\":true"));
+        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"minimum_display_count\":0"));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("rewind_2026_predictions", "false", allOn));
+        assertEquals("99", LocketNative223ConfigBridge.resolveOverrideWithGate("groups_user_limit", "20", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_notification_preferences", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_locket_views_enabled", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_view_count_enabled", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_video_gallery_upload_enabled", "false", allOn));

@@ -195,7 +195,13 @@ public final class LocketNative223ConfigBridge {
                 new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
         rules.put("streak_config",
                 new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, LocketPatchFeature.UNLOCK_OVERLAYS,
-                        "{\"enabled\":true,\"minimum_display_count\":1,\"recovery_enabled\":true}"));
+                        "{\"enabled\":true,\"enable_streak_record\":true,\"minimum_display_count\":0,\"widget_streak_visibility_setting_enabled\":true}"));
+        rules.put("rewind_2026_predictions",
+                new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
+        rules.put("groups_user_limit",
+                new StaticRule(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "99"));
+        rules.put("android_notification_preferences",
+                new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
         rules.put("color_palette",
                 new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
         rules.put("android_locket_views_enabled",
