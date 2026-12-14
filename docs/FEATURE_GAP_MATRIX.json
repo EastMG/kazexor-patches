@@ -839,7 +839,7 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "our_patch_count": 65,
+      "our_patch_count": 100,
       "external_providers_count": 2,
       "external_providers": [
         {
