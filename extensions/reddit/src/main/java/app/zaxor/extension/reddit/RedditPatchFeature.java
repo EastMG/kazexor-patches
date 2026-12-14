@@ -1,0 +1,71 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/reddit/src/main/java/app/zaxor/extension/reddit/RedditPatchFeature.java
+
+package app.zaxor.extension.reddit;
+
+public enum RedditPatchFeature {
+    SETTINGS_HUB("rd_settings_hub", "rd_settings_hub_on", Section.SETTINGS, "Reddit Aurora Control Hub", "Trung tâm điều khiển Reddit X0R", "Installs the exclusive Aurora v6.0 Control Hub inside Reddit Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho Reddit.", true),
+    EXTERNAL_BROWSER("rd_external_browser", "rd_external_browser_on", Section.PRIVACY, "Reddit External Browser Redirect", "Mở trình duyệt ngoài", "Bypasses Reddit WebBrowserActivity and opens sanitized links in your default browser.", "Bỏ qua trình duyệt nội bộ Reddit và mở liên kết sạch bằng trình duyệt mặc định.", true),
+    PROMOTED_FILTER("rd_promoted_filter", "rd_promoted_filter_on", Section.DECLUTTER, "Reddit Promoted Post Declutter", "Ẩn bài đăng quảng bá", "Hides Promoted and sponsored feed cards across subreddits.", "Ẩn các thẻ bài viết Promoted và quảng cáo trong bảng tin.", true),
+    LINK_SANITIZER("rd_link_sanitizer", "rd_link_sanitizer_on", Section.PRIVACY, "Reddit Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Reddit.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("rd_antiphishing_guard", "rd_antiphishing_guard_on", Section.PRIVACY, "Reddit Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Reddit.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("rd_telemetry_shield", "rd_telemetry_shield_on", Section.PRIVACY, "Reddit Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in Reddit.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("rd_biometric_lock", "rd_biometric_lock_on", Section.PRIVACY, "Reddit Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects Reddit behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("rd_recents_veil", "rd_recents_veil_on", Section.PRIVACY, "Reddit Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank Reddit previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("rd_flip_panic", "rd_flip_panic_on", Section.PRIVACY, "Reddit Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers Reddit with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("rd_oled_black", "rd_oled_black_on", Section.UX, "Reddit OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on Reddit.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("rd_bedtime_dimmer", "rd_bedtime_dimmer_on", Section.UX, "Reddit Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside Reddit to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("rd_refresh_120hz", "rd_refresh_120hz_on", Section.UX, "Reddit High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Reddit.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("rd_keep_awake", "rd_keep_awake_on", Section.UX, "Reddit Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using Reddit.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("rd_double_back_exit", "rd_double_back_exit_on", Section.UX, "Reddit Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in Reddit.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("rd_clone_package", "rd_clone_package_on", Section.SETUP, "Reddit Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.reddit.frontpage.x0r ('Reddit X0R') so you can install alongside stock Reddit.", "Đổi tên gói sang com.reddit.frontpage.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("rd_custom_app_name", "rd_custom_app_name_on", Section.SETUP, "Reddit Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes Reddit's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("rd_play_store_shield", "rd_play_store_shield_on", Section.SETUP, "Reddit Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Reddit.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    RedditPatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}

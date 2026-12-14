@@ -1,0 +1,70 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/SoundCloudPatchFeature.java
+
+package app.zaxor.extension.soundcloud;
+
+public enum SoundCloudPatchFeature {
+    SETTINGS_HUB("sc_settings_hub", "sc_settings_hub_on", Section.SETTINGS, "SoundCloud Aurora Control Hub", "Trung tâm điều khiển SoundCloud X0R", "Installs the exclusive Aurora v6.0 Control Hub inside SoundCloud Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho SoundCloud.", true),
+    AD_INTERSTITIAL_BLOCKER("sc_ad_blocker", "sc_ad_blocker_on", Section.DECLUTTER, "SoundCloud Multi-SDK Ad Blocker", "Chặn quảng cáo 4 SDK", "Hooks Amazon APS/DTB, Meta Audience Network, and Google AdMob interstitial activities.", "Chặn trực tiếp màn hình quảng cáo từ Amazon APS/DTB, Meta và Google AdMob.", true),
+    LINK_SANITIZER("sc_link_sanitizer", "sc_link_sanitizer_on", Section.PRIVACY, "SoundCloud Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in SoundCloud.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("sc_antiphishing_guard", "sc_antiphishing_guard_on", Section.PRIVACY, "SoundCloud Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in SoundCloud.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("sc_telemetry_shield", "sc_telemetry_shield_on", Section.PRIVACY, "SoundCloud Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in SoundCloud.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("sc_biometric_lock", "sc_biometric_lock_on", Section.PRIVACY, "SoundCloud Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects SoundCloud behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("sc_recents_veil", "sc_recents_veil_on", Section.PRIVACY, "SoundCloud Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank SoundCloud previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("sc_flip_panic", "sc_flip_panic_on", Section.PRIVACY, "SoundCloud Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers SoundCloud with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("sc_oled_black", "sc_oled_black_on", Section.UX, "SoundCloud OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on SoundCloud.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("sc_bedtime_dimmer", "sc_bedtime_dimmer_on", Section.UX, "SoundCloud Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside SoundCloud to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("sc_refresh_120hz", "sc_refresh_120hz_on", Section.UX, "SoundCloud High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in SoundCloud.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("sc_keep_awake", "sc_keep_awake_on", Section.UX, "SoundCloud Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using SoundCloud.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("sc_double_back_exit", "sc_double_back_exit_on", Section.UX, "SoundCloud Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in SoundCloud.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("sc_clone_package", "sc_clone_package_on", Section.SETUP, "SoundCloud Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.soundcloud.android.x0r ('SoundCloud X0R') so you can install alongside stock SoundCloud.", "Đổi tên gói sang com.soundcloud.android.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("sc_custom_app_name", "sc_custom_app_name_on", Section.SETUP, "SoundCloud Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes SoundCloud's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("sc_play_store_shield", "sc_play_store_shield_on", Section.SETUP, "SoundCloud Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched SoundCloud.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    SoundCloudPatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}

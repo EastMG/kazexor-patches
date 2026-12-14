@@ -1,0 +1,65 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// patches/src/main/kotlin/app/zaxor/patches/threads/shared/ThreadsConstants.kt
+
+package app.zaxor.patches.threads.shared
+
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+internal object ThreadsConstants {
+    const val PACKAGE_NAME = "com.instagram.barcelona"
+    const val CLONE_PACKAGE_NAME = "com.instagram.barcelona.x0r"
+    const val EXTENSION_FILE = "extensions/threads.mpe"
+    const val EXTENSION_PREFIX = "Lapp/zaxor/extension/threads/"
+    const val HOOKS_CLASS = "${EXTENSION_PREFIX}ThreadsHooks;"
+    const val SETTINGS_ACTIVITY_CLASS = "app.zaxor.extension.threads.ThreadsSettingsActivity"
+    const val APP_CLASS = "Lcom/instagram/barcelona/app/BarcelonaAppShell;"
+
+    const val CERT_1 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+    const val CERT_2 = "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432"
+    const val CERT_3 = "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_UX = "03 · Appearance & Hardware UX"
+    const val CATEGORY_SETUP = "04 · Setup & Coexistence"
+
+    val COMPATIBILITY = Compatibility(
+        name = "Threads",
+        packageName = PACKAGE_NAME,
+        description = "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        appIconColor = 0x101010,
+        signatures = setOf(CERT_1, CERT_2, CERT_3),
+        targets = listOf(
+            AppTarget(version = "458.0.0.54.164", minSdk = 28),
+        ),
+    )
+}
+
+internal object ThreadsFeatureId {
+    const val SETTINGS_HUB = "th_settings_hub"
+    const val EXTERNAL_BROWSER = "th_external_browser"
+    const val META_AI_DECLUTTER = "th_meta_ai_declutter"
+    const val LINK_SANITIZER = "th_link_sanitizer"
+    const val ANTIPHISHING_GUARD = "th_antiphishing_guard"
+    const val TELEMETRY_SHIELD = "th_telemetry_shield"
+    const val BIOMETRIC_APP_LOCK = "th_biometric_lock"
+    const val RECENTS_PRIVACY_VEIL = "th_recents_veil"
+    const val FLIP_TO_HIDE_PANIC = "th_flip_panic"
+    const val OLED_BLACK = "th_oled_black"
+    const val BEDTIME_DIMMER = "th_bedtime_dimmer"
+    const val REFRESH_120HZ = "th_refresh_120hz"
+    const val KEEP_SCREEN_AWAKE = "th_keep_awake"
+    const val DOUBLE_BACK_EXIT = "th_double_back_exit"
+    const val CLONE_PACKAGE = "th_clone_package"
+    const val CUSTOM_APP_NAME = "th_custom_app_name"
+    const val PLAY_STORE_SHIELD = "th_play_store_shield"
+}

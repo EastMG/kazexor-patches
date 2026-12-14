@@ -1,0 +1,71 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/threads/src/main/java/app/zaxor/extension/threads/ThreadsPatchFeature.java
+
+package app.zaxor.extension.threads;
+
+public enum ThreadsPatchFeature {
+    SETTINGS_HUB("th_settings_hub", "th_settings_hub_on", Section.SETTINGS, "Threads Aurora Control Hub", "Trung tâm điều khiển Threads X0R", "Installs the exclusive Aurora v6.0 Control Hub inside Threads Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho Threads.", true),
+    EXTERNAL_BROWSER("th_external_browser", "th_external_browser_on", Section.PRIVACY, "Threads External Browser Redirect", "Mở trình duyệt ngoài", "Bypasses ThreadsBrowserLiteActivity and CustomTabsActivity to open clean URLs in your default browser.", "Bỏ qua trình duyệt nội bộ Threads và mở liên kết sạch bằng trình duyệt mặc định.", true),
+    META_AI_DECLUTTER("th_meta_ai_declutter", "th_meta_ai_declutter_on", Section.DECLUTTER, "Threads Sponsored & Meta AI Declutter", "Ẩn Sponsored & Meta AI", "Hides sponsored feed insertions and Meta AI prompts across Threads.", "Ẩn thẻ tài trợ và hộp gợi ý Meta AI trên bảng tin Threads.", true),
+    LINK_SANITIZER("th_link_sanitizer", "th_link_sanitizer_on", Section.PRIVACY, "Threads Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Threads.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("th_antiphishing_guard", "th_antiphishing_guard_on", Section.PRIVACY, "Threads Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Threads.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("th_telemetry_shield", "th_telemetry_shield_on", Section.PRIVACY, "Threads Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in Threads.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("th_biometric_lock", "th_biometric_lock_on", Section.PRIVACY, "Threads Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects Threads behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("th_recents_veil", "th_recents_veil_on", Section.PRIVACY, "Threads Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank Threads previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("th_flip_panic", "th_flip_panic_on", Section.PRIVACY, "Threads Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers Threads with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("th_oled_black", "th_oled_black_on", Section.UX, "Threads OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on Threads.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("th_bedtime_dimmer", "th_bedtime_dimmer_on", Section.UX, "Threads Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside Threads to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("th_refresh_120hz", "th_refresh_120hz_on", Section.UX, "Threads High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Threads.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("th_keep_awake", "th_keep_awake_on", Section.UX, "Threads Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using Threads.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("th_double_back_exit", "th_double_back_exit_on", Section.UX, "Threads Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in Threads.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("th_clone_package", "th_clone_package_on", Section.SETUP, "Threads Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.instagram.barcelona.x0r ('Threads X0R') so you can install alongside stock Threads.", "Đổi tên gói sang com.instagram.barcelona.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("th_custom_app_name", "th_custom_app_name_on", Section.SETUP, "Threads Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes Threads's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("th_play_store_shield", "th_play_store_shield_on", Section.SETUP, "Threads Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Threads.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    ThreadsPatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}

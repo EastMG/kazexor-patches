@@ -1,0 +1,155 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookPatchFeature.java
+// Java / Android API 26+ / Clean-Room Facebook 589 feature catalog (24 modular patches)
+
+package app.zaxor.extension.facebook;
+
+public enum FacebookPatchFeature {
+    SETTINGS_HUB("fb_settings_hub", "fb_settings_hub", true, Section.SETUP,
+            "Trung tâm điều khiển Aurora", "Aurora Control Hub",
+            "Gắn mục cài đặt Facebook X0R độc quyền trong Cài đặt Facebook và phím tắt màn hình chính.",
+            "Installs the exclusive Facebook X0R entry inside Facebook Settings and a launcher shortcut."),
+    EXTERNAL_BROWSER("fb_external_browser", "fb_external_browser", false, Section.PRIVACY,
+            "Mở liên kết bằng trình duyệt ngoài", "Open links in external browser",
+            "Bỏ qua trình duyệt nội bộ Facebook (BrowserLite) và mở thẳng trình duyệt mặc định sau khi làm sạch link.",
+            "Bypasses Facebook's in-app BrowserLite and opens cleaned URLs in your default browser."),
+    LINK_TRACKING_STRIPPER("fb_link_tracking_stripper", "fb_link_tracking_stripper", true, Section.PRIVACY,
+            "Gỡ mã theo dõi liên kết (fbclid / utm)", "Strip tracking parameters (fbclid / utm)",
+            "Giải nén liên kết l.facebook.com và xóa sạch fbclid, utm_*, mibextid trước khi mở hoặc sao chép.",
+            "Unwraps l.facebook.com link shims and strips fbclid, utm_*, and mibextid tracking parameters."),
+    ANTIPHISHING_GUARD("fb_antiphishing_guard", "fb_antiphishing_guard", true, Section.PRIVACY,
+            "Lá chắn chống lừa đảo & Punycode", "Anti-phishing & Punycode shield",
+            "Cảnh báo ngoại tuyến tên miền giả mạo (xn--), địa chỉ IP trần và đường dẫn mạo danh ngân hàng/Meta.",
+            "Warns offline on Punycode (xn--), raw IP hosts, and bank/Meta lookalike links."),
+    TELEMETRY_SHIELD("fb_telemetry_shield", "fb_telemetry_shield", false, Section.PRIVACY,
+            "Khiên chặn đo lường & theo dõi", "Telemetry & analytics shield",
+            "Giảm tải thu thập hành vi nền và gỡ các cờ theo dõi khỏi liên kết chia sẻ.",
+            "Suppresses background analytics beacons and strips tracking flags from outbound links."),
+    BIOMETRIC_APP_LOCK("fb_biometric_app_lock", "fb_biometric_app_lock", false, Section.PRIVACY,
+            "Khóa sinh trắc học & mã PIN", "Biometric & PIN app lock",
+            "Bảo vệ Facebook bằng vân tay, khuôn mặt hoặc mã PIN kèm màn chắn FLAG_SECURE tự khóa khi rời app.",
+            "Protects Facebook behind an API 29+ BiometricPrompt / device PIN curtain with FLAG_SECURE."),
+    RECENTS_PRIVACY_VEIL("fb_recents_privacy_veil", "fb_recents_privacy_veil", false, Section.PRIVACY,
+            "Che màn hình đa nhiệm & chống chụp lén", "Recents & capture privacy veil",
+            "Gắn cờ FLAG_SECURE để làm trống bản xem trước Facebook trong màn hình đa nhiệm.",
+            "Applies FLAG_SECURE to blank Facebook previews in Android Recents and block screen capture."),
+    FLIP_TO_HIDE_PANIC("fb_flip_to_hide_panic", "fb_flip_to_hide_panic", false, Section.PRIVACY,
+            "Úp máy che màn hình khẩn cấp", "Flip-to-hide panic veil",
+            "Úp điện thoại xuống bàn để tự động bật màn che riêng tư tức thì.",
+            "Placing the phone face-down automatically triggers an instant privacy curtain."),
+    SPONSORED_FILTER("fb_sponsored_filter", "fb_sponsored_filter", false, Section.FEED,
+            "Lọc bài viết Được tài trợ (Quảng cáo)", "Hide Sponsored feed posts",
+            "Ẩn tự động các thẻ bài viết Được tài trợ và đối tác trả phí trên bảng tin.",
+            "Automatically hides Sponsored and Paid Partnership cards in the main feed."),
+    META_AI_PURGE("fb_meta_ai_purge", "fb_meta_ai_purge", false, Section.FEED,
+            "Ẩn bề mặt Meta AI", "Hide Meta AI surfaces",
+            "Ẩn thanh gợi ý Meta AI, vòng tròn nổi và thẻ tóm tắt AI trong bảng tin và tìm kiếm.",
+            "Hides Meta AI search prompts, floating rings, and AI summary cards."),
+    PYMK_HIDER("fb_pymk_hider", "fb_pymk_hider", false, Section.FEED,
+            "Ẩn gợi ý Những người bạn có thể biết", "Hide People You May Know",
+            "Ẩn các băng chuyền gợi ý kết bạn xuất hiện xen giữa bảng tin.",
+            "Hides People You May Know friend suggestion carousels in the feed."),
+    REELS_STORIES_HIDER("fb_reels_stories_hider", "fb_reels_stories_hider", false, Section.FEED,
+            "Ẩn kệ Reels & Tin (Story)", "Hide Reels & Stories shelves",
+            "Ẩn kệ video ngắn Reels và Tin trên bảng tin để tập trung đọc bài viết.",
+            "Hides Reels and Stories shelves in the feed for distraction-free browsing."),
+    KEYWORD_FILTER("fb_keyword_filter", "fb_keyword_filter", false, Section.FEED,
+            "Lọc bài viết theo từ khóa tùy chỉnh", "Custom feed keyword filter",
+            "Ẩn các bài viết chứa từ khóa bạn muốn né (cách nhau bằng dấu phẩy).",
+            "Hides feed cards matching your comma-separated muted keyword list."),
+    BADGE_PROMO_SILENCER("fb_badge_promo_silencer", "fb_badge_promo_silencer", false, Section.FEED,
+            "Ẩn chấm đỏ & banner quảng bá", "Hide tab badges & promo banners",
+            "Dọn sạch chấm đỏ thông báo và biểu ngữ nhắc nâng cấp trên thanh điều hướng.",
+            "Suppresses red notification dots and promotional banners on navigation tabs."),
+    OLED_BLACK("fb_oled_black", "fb_oled_black", false, Section.MEDIA_UX,
+            "Nền đen thuần OLED (#000000)", "OLED pure black canvas",
+            "Chuyển nền tối sang đen tuyệt đối #000000 giúp tiết kiệm pin màn hình AMOLED.",
+            "Applies a true #000000 pure black canvas and system bars in dark mode."),
+    BEDTIME_DIMMER("fb_bedtime_dimmer", "fb_bedtime_dimmer", false, Section.MEDIA_UX,
+            "Màng lọc ấm dịu mắt ban đêm", "Bedtime warm screen dimmer",
+            "Phủ lớp lọc ánh sáng xanh dịu mắt có thể chỉnh cường độ khi lướt đêm.",
+            "Applies an adjustable warm night-reading dimmer overlay."),
+    REFRESH_120HZ("fb_refresh_120hz", "fb_refresh_120hz", false, Section.MEDIA_UX,
+            "Mở khóa tần số quét cao (90/120Hz)", "High refresh rate unlocker",
+            "Yêu cầu màn hình duy trì tần số quét cao nhất khi cuộn bảng tin Facebook.",
+            "Requests the highest supported display refresh rate for buttery-smooth scrolling."),
+    KEEP_SCREEN_AWAKE("fb_keep_screen_awake", "fb_keep_screen_awake", false, Section.MEDIA_UX,
+            "Giữ sáng màn hình khi đọc & xem", "Keep screen awake",
+            "Ngăn màn hình tự tắt khi đang đọc bài dài hoặc xem video.",
+            "Prevents the display from sleeping while reading long posts or watching video."),
+    VIDEO_AUDIO_GUARD("fb_video_audio_guard", "fb_video_audio_guard", false, Section.MEDIA_UX,
+            "Tự tắt tiếng video & trần âm lượng", "Video auto-mute & volume ceiling",
+            "Giảm âm lượng đột ngột của video tự phát trên bảng tin để bảo vệ tai.",
+            "Caps sudden media volume spikes while scrolling auto-playing feed videos."),
+    DOOMSCROLL_GUARD("fb_doomscroll_guard", "fb_doomscroll_guard", false, Section.MEDIA_UX,
+            "Nhắc nghỉ ngơi chống lướt quá đà", "Doomscroll break reminder",
+            "Hiển thị lời nhắc nhẹ khi bạn lướt Facebook liên tục vượt ngưỡng đặt trước.",
+            "Displays a gentle focus break reminder after continuous browsing."),
+    DOUBLE_BACK_EXIT("fb_double_back_exit", "fb_double_back_exit", false, Section.MEDIA_UX,
+            "Bấm Quay lại 2 lần để thoát", "Double-back exit confirmation",
+            "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm ứng dụng.",
+            "Requires pressing Back twice within 2 seconds to avoid accidental exits."),
+    CLONE_PACKAGE("fb_clone_package", "fb_clone_package", false, Section.SETUP,
+            "Cài song song (Nhân bản gói)", "Side-by-side clone package",
+            "Đổi gói cài đặt sang com.facebook.katana.x0r để dùng song song với bản gốc.",
+            "Renames package to com.facebook.katana.x0r for side-by-side installation."),
+    CUSTOM_APP_NAME("fb_custom_app_name", "fb_custom_app_name", false, Section.SETUP,
+            "Đổi tên ứng dụng tùy chỉnh", "Custom launcher label",
+            "Đổi tên hiển thị của Facebook ngoài màn hình chính.",
+            "Changes Facebook's launcher display name."),
+    PLAY_STORE_SHIELD("fb_play_store_shield", "fb_play_store_shield", false, Section.SETUP,
+            "Chặn tự cập nhật từ CH Play", "Play Store update shield",
+            "Đặt mã phiên bản tối đa để CH Play không tự ghi đè bản Facebook đã vá.",
+            "Sets max versionCode so Google Play Store does not overwrite your patched Facebook.");
+
+    public enum Section {
+        PRIVACY("Quyền riêng tư & Bảo mật", "Privacy & Security"),
+        FEED("Bảng tin & Chặn quảng cáo", "Feed & Ad Declutter"),
+        MEDIA_UX("Giao diện & Tiện ích", "Appearance & UX"),
+        SETUP("Cài đặt & Đóng gói", "Setup & Packaging");
+
+        public final String vi;
+        public final String en;
+
+        Section(String vi, String en) {
+            this.vi = vi;
+            this.en = en;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final boolean defaultEnabled;
+    public final Section section;
+    public final String titleVi;
+    public final String titleEn;
+    public final String descVi;
+    public final String descEn;
+
+    FacebookPatchFeature(String id, String prefKey, boolean defaultEnabled, Section section,
+                         String titleVi, String titleEn, String descVi, String descEn) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.defaultEnabled = defaultEnabled;
+        this.section = section;
+        this.titleVi = titleVi;
+        this.titleEn = titleEn;
+        this.descVi = descVi;
+        this.descEn = descEn;
+    }
+
+    public String title(boolean vi) {
+        return vi ? titleVi : titleEn;
+    }
+
+    public String description(boolean vi) {
+        return vi ? descVi : descEn;
+    }
+}

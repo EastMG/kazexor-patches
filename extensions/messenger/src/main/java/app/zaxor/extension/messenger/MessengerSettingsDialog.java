@@ -3166,6 +3166,29 @@ public final class MessengerSettingsDialog {
 
         ui.insetRule(backupCard, 66);
         ui.add(backupCard, buildSystemActionRow(
+                activity, ui, MessengerVectorIcons.INFO, ui.light ? 0xFF7C3AED : 0xFFA78BFA,
+                MessengerI18n.t("🧪 Mở Menu Ẩn Gatekeeper & MobileConfig", "🧪 Open Hidden Gatekeeper & MobileConfig"),
+                MessengerI18n.t("Truy cập trực tiếp công tắc tính năng nội bộ Meta.", "Launch Meta's hidden internal feature flags & experiments."),
+                false, () -> {
+                    try {
+                        android.content.Intent i = new android.content.Intent();
+                        i.setClassName(activity.getPackageName(), "com.facebook.abtest.gkprefs.GkSettingsListActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable t) {
+                        try {
+                            android.content.Intent i2 = new android.content.Intent();
+                            i2.setClassName(activity.getPackageName(), "com.facebook.debug.mce2edebug.MobileConfigE2EDebugActivity");
+                            activity.startActivity(i2);
+                        } catch (Throwable ignored) {
+                            android.widget.Toast.makeText(activity,
+                                    MessengerI18n.t("Menu ẩn bị hạn chế trên bản build này", "Hidden internal lab restricted on this build"),
+                                    android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }), 0);
+
+        ui.insetRule(backupCard, 66);
+        ui.add(backupCard, buildSystemActionRow(
                 activity, ui, MessengerVectorIcons.INFO, ui.light ? 0xFF475569 : 0xFF94A3B8,
                 MessengerI18n.t("Xem nhật ký chẩn đoán", "View diagnostic logs"),
                 MessengerI18n.t("Kiểm tra nhật ký hoạt động của các bản vá.", "Inspect runtime patch status and hook logs."),

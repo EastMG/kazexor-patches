@@ -1,0 +1,70 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/waze/src/main/java/app/zaxor/extension/waze/WazePatchFeature.java
+
+package app.zaxor.extension.waze;
+
+public enum WazePatchFeature {
+    SETTINGS_HUB("wz_settings_hub", "wz_settings_hub_on", Section.SETTINGS, "Waze Aurora Control Hub", "Trung tâm điều khiển Waze X0R", "Installs the exclusive Aurora v6.0 Control Hub inside Waze Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho Waze.", true),
+    EXTERNAL_BROWSER("wz_external_browser", "wz_external_browser_on", Section.PRIVACY, "Waze External Browser Redirect", "Mở trình duyệt ngoài", "Bypasses Waze InternalWebBrowser and opens sanitized links in your default browser.", "Bỏ qua trình duyệt nội bộ Waze và mở liên kết sạch bằng trình duyệt mặc định.", true),
+    LINK_SANITIZER("wz_link_sanitizer", "wz_link_sanitizer_on", Section.PRIVACY, "Waze Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Waze.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("wz_antiphishing_guard", "wz_antiphishing_guard_on", Section.PRIVACY, "Waze Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Waze.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("wz_telemetry_shield", "wz_telemetry_shield_on", Section.PRIVACY, "Waze Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in Waze.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("wz_biometric_lock", "wz_biometric_lock_on", Section.PRIVACY, "Waze Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects Waze behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("wz_recents_veil", "wz_recents_veil_on", Section.PRIVACY, "Waze Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank Waze previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("wz_flip_panic", "wz_flip_panic_on", Section.PRIVACY, "Waze Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers Waze with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("wz_oled_black", "wz_oled_black_on", Section.UX, "Waze OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on Waze.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("wz_bedtime_dimmer", "wz_bedtime_dimmer_on", Section.UX, "Waze Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside Waze to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("wz_refresh_120hz", "wz_refresh_120hz_on", Section.UX, "Waze High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Waze.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("wz_keep_awake", "wz_keep_awake_on", Section.UX, "Waze Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using Waze.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("wz_double_back_exit", "wz_double_back_exit_on", Section.UX, "Waze Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in Waze.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("wz_clone_package", "wz_clone_package_on", Section.SETUP, "Waze Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.waze.x0r ('Waze X0R') so you can install alongside stock Waze.", "Đổi tên gói sang com.waze.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("wz_custom_app_name", "wz_custom_app_name_on", Section.SETUP, "Waze Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes Waze's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("wz_play_store_shield", "wz_play_store_shield_on", Section.SETUP, "Waze Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Waze.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    WazePatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}

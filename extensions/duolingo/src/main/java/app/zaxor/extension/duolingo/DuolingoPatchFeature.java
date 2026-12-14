@@ -1,0 +1,70 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/duolingo/src/main/java/app/zaxor/extension/duolingo/DuolingoPatchFeature.java
+
+package app.zaxor.extension.duolingo;
+
+public enum DuolingoPatchFeature {
+    SETTINGS_HUB("dl_settings_hub", "dl_settings_hub_on", Section.SETTINGS, "Duolingo Aurora Control Hub", "Trung tâm điều khiển Duolingo X0R", "Installs the exclusive Aurora v6.0 Control Hub inside Duolingo Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho Duolingo.", true),
+    PANGLE_AD_BLOCKER("dl_pangle_ad_blocker", "dl_pangle_ad_blocker_on", Section.DECLUTTER, "Duolingo Pangle Video Ad Blocker", "Chặn quảng cáo video Pangle", "Hooks Pangle TTAdActivity and TTFullScreenVideoActivity to skip post-lesson video ad interruptions.", "Chặn trực tiếp màn hình quảng cáo video toàn màn hình của Pangle sau mỗi bài học.", true),
+    LINK_SANITIZER("dl_link_sanitizer", "dl_link_sanitizer_on", Section.PRIVACY, "Duolingo Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Duolingo.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("dl_antiphishing_guard", "dl_antiphishing_guard_on", Section.PRIVACY, "Duolingo Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Duolingo.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("dl_telemetry_shield", "dl_telemetry_shield_on", Section.PRIVACY, "Duolingo Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in Duolingo.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("dl_biometric_lock", "dl_biometric_lock_on", Section.PRIVACY, "Duolingo Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects Duolingo behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("dl_recents_veil", "dl_recents_veil_on", Section.PRIVACY, "Duolingo Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank Duolingo previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("dl_flip_panic", "dl_flip_panic_on", Section.PRIVACY, "Duolingo Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers Duolingo with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("dl_oled_black", "dl_oled_black_on", Section.UX, "Duolingo OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on Duolingo.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("dl_bedtime_dimmer", "dl_bedtime_dimmer_on", Section.UX, "Duolingo Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside Duolingo to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("dl_refresh_120hz", "dl_refresh_120hz_on", Section.UX, "Duolingo High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Duolingo.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("dl_keep_awake", "dl_keep_awake_on", Section.UX, "Duolingo Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using Duolingo.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("dl_double_back_exit", "dl_double_back_exit_on", Section.UX, "Duolingo Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in Duolingo.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("dl_clone_package", "dl_clone_package_on", Section.SETUP, "Duolingo Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.duolingo.x0r ('Duolingo X0R') so you can install alongside stock Duolingo.", "Đổi tên gói sang com.duolingo.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("dl_custom_app_name", "dl_custom_app_name_on", Section.SETUP, "Duolingo Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes Duolingo's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("dl_play_store_shield", "dl_play_store_shield_on", Section.SETUP, "Duolingo Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Duolingo.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    DuolingoPatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}
