@@ -22,6 +22,7 @@ import app.zaxor.patches.hypic.shared.HypicConstants.APP_CLASS
 import app.zaxor.patches.hypic.shared.HypicConstants.EXTENSION_PREFIX
 import app.zaxor.patches.hypic.shared.HypicConstants.HOOKS_CLASS
 import app.zaxor.patches.photos.shared.PhotosPatchKernel
+import app.zaxor.patches.shared.isParamIntact
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -375,6 +376,7 @@ internal fun BytecodePatchContext.ensureHypicUpgradePromoSuppressorHook() {
     if (subTipCls != null) {
         for (m in subTipCls.methods) {
             if (m.name != "<init>" || m.returnType != "V" || m.implementation == null) continue
+            if (!m.isParamIntact(0)) continue
             val insns = m.implementation!!.instructions
             if (insns.any { it.toString().contains("HypicHooks;->hideSubscribeTipIfEnabled") }) continue
             val retIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }.takeIf { it >= 0 } ?: continue
@@ -392,7 +394,7 @@ internal fun BytecodePatchContext.ensureHypicUpgradePromoSuppressorHook() {
         val onCreate = composeSubCls.methods.firstOrNull {
             it.name == "onCreate" && it.returnType == "V" && it.implementation != null
         }
-        if (onCreate != null) {
+        if (onCreate != null && onCreate.isParamIntact(0)) {
             val insns = onCreate.implementation!!.instructions
             if (insns.none { it.toString().contains("HypicHooks;->shouldAutoCloseSubscribeActivity") }) {
                 val retIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }.takeIf { it >= 0 }
