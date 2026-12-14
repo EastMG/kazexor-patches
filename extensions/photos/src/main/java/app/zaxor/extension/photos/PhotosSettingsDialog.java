@@ -167,6 +167,8 @@ public final class PhotosSettingsDialog extends Dialog {
         hhLp.bottomMargin = dp(10);
         body.addView(heroHolder, hhLp);
 
+        body.addView(buildCloudMediaCounterCard());
+
         if (PhotosLogger.isSafeModeActive()) {
             body.addView(buildSafeModeBanner());
         }
@@ -328,6 +330,73 @@ public final class PhotosSettingsDialog extends Dialog {
                 active, applied, isViUi(), this::rebuildUi, this::dismiss);
         heroHolder.addView(hero, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private View buildCloudMediaCounterCard() {
+        final boolean vi = isViUi();
+        final LinearLayout card = makeCard(aurora.accent, 0);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setOnClickListener(v -> PhotosBackupHealthMonitor.openHealthDashboard(host));
+
+        final TextView title = new TextView(host);
+        title.setText(vi ? "\u2601\uFE0F Tổng Ảnh & Video Đã Sao Lưu" : "\u2601\uFE0F Total Backed-Up Photos & Videos");
+        title.setTextColor(aurora.textPrimary);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        card.addView(title);
+
+        final TextView mainStat = new TextView(host);
+        mainStat.setTextColor(aurora.accent);
+        mainStat.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        mainStat.setTypeface(Typeface.DEFAULT_BOLD);
+        mainStat.setPaddingRelative(0, dp(4), 0, dp(2));
+        PhotosBackupHealthMonitor.CloudBackupCount cached = PhotosBackupHealthMonitor.getCachedCloudBackupCount();
+        if (cached != null && (cached.dbFound || cached.totalBackedUp() > 0)) {
+            mainStat.setText(cached.formatCompactCloudSummary(vi));
+        } else {
+            mainStat.setText(vi ? "Đang đếm từ CSDL Google Photos..." : "Counting from Google Photos DB...");
+        }
+        card.addView(mainStat);
+
+        final TextView subStat = new TextView(host);
+        subStat.setTextColor(aurora.textSecondary);
+        subStat.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        subStat.setText(vi
+                ? "Chạm để mở chi tiết Sức khỏe Sao lưu 4K & đối chiếu máy/Cloud"
+                : "Tap for 4K Backup Health & local vs cloud delta");
+        card.addView(subStat);
+
+        final Context appCtx = host.getApplicationContext() != null ? host.getApplicationContext() : host;
+        Thread t = new Thread(() -> {
+            try {
+                final PhotosBackupHealthMonitor.CloudBackupCount cloud =
+                        PhotosBackupHealthMonitor.queryCloudBackedUpCounts(appCtx);
+                final PhotosBackupHealthMonitor.LocalCloudDeltaReport delta =
+                        PhotosBackupHealthMonitor.computeLocalCloudDelta(appCtx, cloud);
+                host.runOnUiThread(() -> {
+                    if (host.isFinishing() || host.isDestroyed() || !isShowing()) return;
+                    if (cloud.dbFound || cloud.totalBackedUp() > 0) {
+                        mainStat.setText(vi
+                                ? ("Tổng: " + cloud.totalBackedUp() + " mục (" + cloud.backedUpPhotos + " ảnh · " + cloud.backedUpVideos + " video)")
+                                : ("Total: " + cloud.totalBackedUp() + " items (" + cloud.backedUpPhotos + " photos · " + cloud.backedUpVideos + " videos)"));
+                    } else {
+                        mainStat.setText(vi
+                                ? "Chưa đồng bộ CSDL Photos (mở lưới ảnh để cập nhật)"
+                                : "Photos DB syncing (open main grid to refresh)");
+                    }
+                    subStat.setText(vi
+                            ? ("Trên máy: " + delta.localTotal + " mục · Chưa sao lưu: ~" + delta.estimatedUnbacked + " · Chạm xem chi tiết")
+                            : ("On device: " + delta.localTotal + " items · Pending: ~" + delta.estimatedUnbacked + " · Tap for details"));
+                });
+            } catch (Throwable ignored) {
+            }
+        }, "PhotosX0R-HubCloudCount");
+        t.setDaemon(true);
+        t.start();
+
+        return card;
     }
 
     private View buildSafeModeBanner() {

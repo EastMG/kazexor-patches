@@ -35,6 +35,7 @@ public final class PhotosSettings {
     public static final String KEY_LANGUAGE = "photos_language";
     public static final String KEY_MASTER_PAUSE = "photos_master_pause";
     public static final String KEY_HIDE_INAPP_SETTINGS_ENTRY = "photos_hide_inapp_settings_entry";
+    public static final String KEY_HOME_CLOUD_COUNTER = "photos_home_cloud_counter";
     public static final String KEY_VIEWER_BRIGHTNESS_PCT = "photos_viewer_brightness_pct";
     public static final String KEY_DIMMER_INTENSITY_PCT = "photos_dimmer_intensity_pct";
     public static final String KEY_DIMMER_WARM = "photos_dimmer_warm";
@@ -277,6 +278,18 @@ public final class PhotosSettings {
         SharedPreferences sp = prefs;
         if (sp != null) {
             sp.edit().putBoolean(KEY_HIDE_INAPP_SETTINGS_ENTRY, hide).apply();
+        }
+    }
+
+    public static boolean isHomeCloudCounterEnabled() {
+        SharedPreferences sp = prefs;
+        return sp == null || sp.getBoolean(KEY_HOME_CLOUD_COUNTER, true);
+    }
+
+    public static void setHomeCloudCounterEnabled(boolean enabled) {
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putBoolean(KEY_HOME_CLOUD_COUNTER, enabled).apply();
         }
     }
 
