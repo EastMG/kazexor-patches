@@ -150,6 +150,7 @@ public final class SpotifyRuntime {
                     public void run() {
                         attachWindowCallback(activity);
                         applyWindowEnhancements(activity);
+                        SpotifyProAudioSuite.applyAccentThemeToActivity(activity);
                         syncExclusiveSettingsEntry(activity);
                         maybeShowFirstHubDiscoveryHint(activity);
                         if (activity.getWindow() != null) {
