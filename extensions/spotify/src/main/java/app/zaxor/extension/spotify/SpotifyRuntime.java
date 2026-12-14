@@ -98,6 +98,7 @@ public final class SpotifyRuntime {
         SpotifyLogger.init(context);
         SpotifyLogger.installCrashHandler(context.getApplicationContext());
         SpotifyAudioGuard.init(context.getApplicationContext());
+        SpotifyProAudioSuite.applyVinylReverbFromSettings();
         SpotifyProxyRouter.applyFromSettings();
         if (context instanceof Application) {
             registerLifecycle((Application) context);
@@ -744,8 +745,33 @@ public final class SpotifyRuntime {
             return delegate.dispatchKeyEvent(event);
         }
 
+        private float npDownX = 0f;
+        private float npDownY = 0f;
+        private boolean npBlockingVertical = false;
+
         @Override public boolean dispatchKeyShortcutEvent(KeyEvent e) { return delegate.dispatchKeyShortcutEvent(e); }
-        @Override public boolean dispatchTouchEvent(MotionEvent e) { return delegate.dispatchTouchEvent(e); }
+        @Override public boolean dispatchTouchEvent(MotionEvent e) {
+            if (e != null && SpotifySettings.isFeatureActive(SpotifyPatchFeature.NOW_PLAYING_SCROLL_LOCK)) {
+                int action = e.getActionMasked();
+                if (action == MotionEvent.ACTION_DOWN) {
+                    npDownX = e.getRawX();
+                    npDownY = e.getRawY();
+                    npBlockingVertical = false;
+                } else if (action == MotionEvent.ACTION_MOVE) {
+                    float dx = Math.abs(e.getRawX() - npDownX);
+                    float dy = Math.abs(e.getRawY() - npDownY);
+                    if (!npBlockingVertical && dy > 28f && dy > dx * 1.4f) {
+                        npBlockingVertical = true;
+                    }
+                    if (npBlockingVertical) return true;
+                } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    boolean wasBlocking = npBlockingVertical;
+                    npBlockingVertical = false;
+                    if (wasBlocking) return true;
+                }
+            }
+            return delegate.dispatchTouchEvent(e);
+        }
         @Override public boolean dispatchTrackballEvent(MotionEvent e) { return delegate.dispatchTrackballEvent(e); }
         @Override public boolean dispatchGenericMotionEvent(MotionEvent e) { return delegate.dispatchGenericMotionEvent(e); }
         @Override public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent e) { return delegate.dispatchPopulateAccessibilityEvent(e); }
