@@ -1,3 +1,9 @@
+## [1.138.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.138.0-dev.1...v1.138.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **fblite:** add 54-patch clean-room Facebook Lite suite with Tier-2 secondary DEX patcher ([375a7a8](https://github.com/k4z3x0r/kazexor-patches/commit/375a7a8178b39939d4e511883bb8c516012f5fe1))
+
 ## [1.138.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0...v1.138.0-dev.1) (2026-12-14)
 
 ### ✨ New Features

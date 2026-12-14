@@ -49,6 +49,7 @@
 | **Facebook Lite Protocol PYMK And Upsell Blocker** | Reversibly neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Protocol Reels And Feed Ad Shield** | Reversibly neutralizes FB_FEED_ADS_DELIVERY and Reels VPV ad actions inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Pure Black OLED Surface** | Applies true #000000 OLED black decor, status bar, and navigation bar colors. |
+| **Facebook Lite Recalled Message Vault** | Captures visible chat messages into a local offline 200-entry ring buffer viewable in Aurora Hub even after server-side unsend. |
 | **Facebook Lite Recents Privacy Veil** | Applies FLAG_SECURE to mask Facebook Lite previews in Android Recent Apps and prevent background screen capture. |
 | **Facebook Lite Reels And Video Auto-Mute** | Mutes media volume once at session entry so Reels and autoplay videos never blare unexpectedly. |
 | **Facebook Lite Reels Double-Tap Time Skip** | Double-tap the left or right half of any video or Reel to seek backward or forward by 5s/10s/15s with an on-screen HUD. |
