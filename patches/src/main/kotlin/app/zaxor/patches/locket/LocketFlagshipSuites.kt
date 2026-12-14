@@ -847,7 +847,7 @@ val locketOfflineDraftsVaultPatch = patch(
 
 @Suppress("unused")
 val locketOverlaysAndCaptionLimitsPatch = patch(
-    name = "24/7 Camera Overlays & Unlimited Captions",
+    name = "24/7 Camera Overlays & Endless Caption Studio",
     description = "Unlocks all camera overlays 24/7 with granular category filters, unlimited multi-line caption lengths, and quick caption templates.",
     default = true,
 ) {
@@ -1479,7 +1479,7 @@ val locketRefreshStartTabHapticsPatch = patch(
 
 @Suppress("unused")
 val locketGoldAndUnsendAnytimePatch = patch(
-    name = "Unlock Locket Gold & Anytime Unsend",
+    name = "Locket Gold Suite & Anytime Message Retract",
     description = "Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window.",
     default = true,
 ) {
@@ -1493,7 +1493,7 @@ val locketGoldAndUnsendAnytimePatch = patch(
 
 @Suppress("unused")
 val locketAntiDeleteAndScreenshotPatch = patch(
-    name = "Keep Deleted Lockets, Unsent Chat & Screenshot",
+    name = "Moment Recall Vault, Unsent Chat & Screenshot",
     description = "Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots.",
     default = true,
 ) {
@@ -1508,7 +1508,7 @@ val locketAntiDeleteAndScreenshotPatch = patch(
 
 @Suppress("unused")
 val locketPlayIntegrityAndSslBypassPatch = patch(
-    name = "Bypass Play Integrity & SSL Pinning",
+    name = "Integrity Attestation & TLS Pinning Guard",
     description = "Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass.",
     default = true,
 ) {
