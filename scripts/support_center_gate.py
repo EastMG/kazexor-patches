@@ -29,7 +29,6 @@ REQUIRED_APPS: Dict[str, Tuple[str, ...]] = {
     "duolingo": ("extensions/duolingo/src/main/java/app/zaxor/extension/duolingo/DuolingoSettingsDialog.java",),
     "facebook": ("extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookSettingsDialog.java",),
     "fblite": ("extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLiteSettingsDialog.java",),
-    "hypic": ("extensions/hypic/src/main/java/app/zaxor/extension/hypic/HypicSettingsDialog.java",),
     "instagram": ("extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSettingsDialog.java",),
     "locket": ("extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchesDialog.java",),
     "maps": ("extensions/maps/src/main/java/app/zaxor/extension/maps/MapsX0RSettingsActivity.java",),

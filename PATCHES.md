@@ -256,23 +256,6 @@
 
 ---
 
-## Hypic (com.xt.retouchoversea)
-
-<img src="https://publicmetadata.co.uk/com.xt.retouchoversea" width="48" height="48" alt="">
-
-**Supported versions:** `10.4.0`
-
-| Patch | Details |
-|---|---|
-| **Hypic Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Hypic Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
-| **Hypic Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
-| **Hypic Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
-| **Hypic OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
-| **Hypic Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
-| **Hypic Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Hypic instance beside the stock app. |
-
----
-
 ## Instagram (com.instagram.android)
 
 <img src="https://publicmetadata.co.uk/com.instagram.android" width="48" height="48" alt="">
