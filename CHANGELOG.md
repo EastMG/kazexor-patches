@@ -1,3 +1,9 @@
+## [1.148.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.6...v1.148.0-dev.7) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** expand Locket 2.4.1 to 100 clean-room Morphe patches (+35 Wave 14 Apex patches) ([1cc69a1](https://github.com/k4z3x0r/kazexor-patches/commit/1cc69a1e9cff6726ddc9a98998749222064fff39))
+
 ## [1.148.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.5...v1.148.0-dev.6) (2026-12-14)
 
 ### ✨ New Features
