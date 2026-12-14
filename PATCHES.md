@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.138.0-dev.1** (`dev`) · **830 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.139.0-dev.1** (`dev`) · **831 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -49,7 +49,6 @@
 | **Facebook Lite Protocol PYMK And Upsell Blocker** | Reversibly neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Protocol Reels And Feed Ad Shield** | Reversibly neutralizes FB_FEED_ADS_DELIVERY and Reels VPV ad actions inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Pure Black OLED Surface** | Applies true #000000 OLED black decor, status bar, and navigation bar colors. |
-| **Facebook Lite Recalled Message Vault** | Captures visible chat messages into a local offline 200-entry ring buffer viewable in Aurora Hub even after server-side unsend. |
 | **Facebook Lite Recents Privacy Veil** | Applies FLAG_SECURE to mask Facebook Lite previews in Android Recent Apps and prevent background screen capture. |
 | **Facebook Lite Reels And Video Auto-Mute** | Mutes media volume once at session entry so Reels and autoplay videos never blare unexpectedly. |
 | **Facebook Lite Reels Double-Tap Time Skip** | Double-tap the left or right half of any video or Reel to seek backward or forward by 5s/10s/15s with an on-screen HUD. |
@@ -76,7 +75,6 @@
 |---|---|
 | **120Hz Refresh Rate, Keep Awake &amp; Cockpit Night-Vision** | Unlocks 120Hz/144Hz panning smoothness, keeps display awake while driving, and adds scheduled night dimmer, cockpit red/amber tint, tunnel auto-dimmer, and OLED glare veil. |
 | **AMOLED Black, Light Map &amp; Mono Power-Saving Filter** | True-black #000000 AMOLED with live Material 3 dynamic surface remapping (geo_sys/gm3/m3 tokens + OLED system bars), forced light map day mode, or monochrome 2D power-saving OLED dim filter. |
-| **Account Sheet Trimmer, Multi-Account &amp; Map Data Vault** | Deeply trims Google account sheet bloat, adds a 1-tap Google/MicroG Account Switcher, offline Map Data Backup/Restore Vault, and Send-to-Car location handoff. |
 | **Ad, Ask Maps &amp; Sign-In Prompt Declutter + Debug Export** | Cleanly hides sponsored ad cards, Ask Maps promo chips, sign-in nags, and redundant account items, plus 1-tap runtime diagnostic snapshot export. |
 | **Android Auto Two-Wheeler, C5 Display &amp; BYD DiLink EV Suite** | Declares Car App Library metadata, unlocks Two-Wheeler &amp; all travel modes on Android Auto, broadcasts live Turn-by-Turn to C5 displays, tracks Auto-Catcher stats, and embeds BYD EV range, GPS anti-flicker &amp; nav voice volume. |
 | **Any Android Auto / Open Car Host &amp; EV Telemetry** | Unlocks Android Auto &amp; open-source Car Host manifest metadata for Clone &amp; non-GMS builds and reads BYD/AAOS EV battery telemetry. |
@@ -86,7 +84,6 @@
 | **Collapsed Search, Elevated Nav Controls &amp; Full POI Discovery** | Starts Maps with the bottom search sheet collapsed, elevates right-side navigation controls, hides Assistant triggers, keeps 3D buildings &amp; all POI icons visible, and adds Label chips &amp; review badges. |
 | **Crisp Rectangular Card Corners &amp; Blue Pin Reticle** | Converts overly rounded material cards into crisp 3dp rectangular surfaces and adds an optional Blue Pin precision center reticle. |
 | **Deep Outbound Telemetry &amp; Analytics Blocker** | Drops outbound Clearcut, Firebase logging, Crashlytics, and App Measurement requests cleanly at the HTTP connection layer. |
-| **Device Certification Bypass &amp; Android 9/10 Legacy Backport** | Installs standalone Play Protect / UncertifiedDeviceActivity bypass for uncertified head-units &amp; custom ROMs and relaxes manifest minSdk down to Android 9 (API 28). |
 | **Double-Back to Exit Navigation Guard** | Requires pressing Back twice on MapsActivity so accidental back gestures never abort active navigation. |
 | **Floating GPS Joystick, Ephemeral Privacy &amp; Rain Touch Lock** | Adds an on-screen N/S/E/W Virtual GPS Joystick, 1-tap Ephemeral Privacy auto-purge on exit, 2-second Rain &amp; Glove Touch Lock shield, Volume-Key zoom, and stationary OLED auto-dim. |
 | **Fuel/EV Range Guardian, Trip Computer &amp; Split-Fare Studio** | 100% offline Haversine Trip Computer (VND/USD/EUR fuel &amp; EV costs), Fuel/EV Range Reserve Guardian (-15% buffer), Toll &amp; Split-Fare Receipt Calculator (1–20 riders), and 6-item pre-drive checklist. |
@@ -115,8 +112,6 @@
 | **Offline Parked-Car Saver, Meter &amp; Digital Compass Radar** | Saves your exact parked vehicle GPS pin 100% offline with parking-meter countdown alerts and a sensor-driven magnetic compass &amp; bearing/distance radar. |
 | **Offline Speed Camera Radar, Waze Alerts &amp; Flock Detour** | Offline OSM speed-camera &amp; ALPR radar with ±45° heading-cone filter and speeding chime, Waze-format live community alerts, and Flock camera corridor detours. |
 | **Picture-in-Picture (PiP) Guard &amp; Live-Update Suppressor** | Lets you toggle automatic Picture-in-Picture window entry live and optionally suppresses persistent Live Update navigation notifications. |
-| **Pro Survey Coordinates, Area Ruler, Geo-Voice &amp; Shipper Checklist** | Converts WGS84 to VN-2000/UTM/DMS, measures multi-point distance &amp; polygon area, encodes compact Convoy Rendezvous codes, and streamlines multi-drop delivery. |
-| **Rain &amp; Glove Touch Lock with Volume-Key Zoom** | Blocks stray raindrop touches with a 2-second hold-to-unlock rain shield, adds glove-friendly Volume-Key map zoom, and auto-dims OLED when stationary. |
 | **Third-Party Speed &amp; Camera Alert Receiver** | Registers a clean-room broadcast receiver so external speed-camera and navigation apps can display live alerts inside Maps. |
 | **Timeline Region, Ultra-Clean Canvas &amp; Smart Auto-Recenter** | Non-root TelephonyManager SIM/network country spoof unlocking Timeline &amp; speed limits, full-bleed map canvas hiding bottom bar/chips/Live View AR, and timed Smart Auto-Recenter. |
 | **Tracking-Free Clean Share, Link Expander &amp; External Maps** | Strips g_st, g_ep, utm_*, and fbclid tracking tags from shared Maps links, expands short maps.app.goo.gl URLs, and adds an external map link toolkit. |
@@ -535,10 +530,6 @@
 | **Block Meta AI thread initiation** | Stops direct conversations with Meta AI and AI bots from opening via search, links, or the chat list. [Toggle in Settings: Live] |
 | **Block Meta Audience Network SDK** | Disables Meta Audience Network ad SDK activities in Messenger's manifest so third-party ad activities cannot launch. |
 | **Block Meta client analytics telemetry** | Stops Analytics2 upload services/receivers (releasing starter wakelocks cleanly), in-process upload starters, and native XAnalytics flush timers. [Toggle in Settings: Live] |
-| **Block attention-time telemetry** | Drops Viewpoint and dwell-time attention tracking telemetry events before upload. [Toggle in Settings: Live] |
-| **Block inbox &amp; ad-click logging** | Drops inbox sponsored ad-impression and ad-click telemetry events before upload. [Toggle in Settings: Live] |
-| **Block installed-app &amp; device-ID scan** | Filters installed-package enumeration and blocks cross-app Meta PhoneID and device-ID harvesting. [Toggle in Settings: Live] |
-| **Block live connection telemetry** | Suppresses background MQTT and DGW live-connection state telemetry logs. [Toggle in Settings: Live] |
 | **Blur behind menus (Android 12+)** | Adds native GPU backdrop blur behind long-press message/chat menus, popup sheets, and dialogs on Android 12+. [Toggle in Settings: Live] |
 | **Bottom navigation tab layout studio** | Unlocks granular live switches in Messenger Aurora Hub to hide Notifications/People tabs or reveal Instants, Menu, People, and Settings bottom tabs. [Toggle in Settings: Restart] |
 | **Business &amp; AI chat clutter surgeon** | Strips 3D Avatar stickers, business quick-reply/typing suggestions, inline event prompts, and mini-games in calls via individual Hub switches. [Toggle in Settings: Restart] |
@@ -598,17 +589,11 @@
 | **Hide Active Now green-dot carousel** | Hides the horizontal Active Now online friends bar while optionally keeping Stories intact. [Toggle in Settings: Live] |
 | **Hide Broadcast Channel &amp; Community suggestions** | Removes unsolicited Broadcast Channel and Community recommendation cards from inbox and search. [Toggle in Settings: Live] |
 | **Hide Create story tile** | Removes the Create story tile at the start of the stories and notes row (588/589 dynamic parameter discovery). [Toggle in Settings: Live] |
-| **Hide Customize theme shortcuts** | Hides repetitive Customize theme and chat-style upsell prompts inside thread settings. [Toggle in Settings: Restart] |
 | **Hide Facebook buttons &amp; shortcuts** | Hides cross-app Facebook toolbar buttons, Marketplace/FB drawer shortcuts, profile links, and share-to-Facebook buttons. [Toggle in Settings: Restart] |
 | **Hide Instants + button** | Hides the floating Instants/Quicksnap + button on the right edge of your chat list and under chat heads. [Toggle in Settings: Live] |
 | **Hide Marketplace inbox banners** | Hides Marketplace commerce folder banners and promotional cards cluttering the main inbox. [Toggle in Settings: Live] |
 | **Hide chosen chats from list** | Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger Aurora Vault. [Toggle in Settings: Live] |
-| **Hide compose new-message button** | Removes the compose new-message pencil button from the top inbox title bar. [Toggle in Settings: Live] |
 | **Hide growth &amp; notes upsell prompts** | Hides growth promotion cards and repetitive Notes NUX upsell bottom sheets. [Toggle in Settings: Restart] |
-| **Hide header audio &amp; video call buttons** | Removes the audio and video call icons from the top conversation header bar to prevent accidental calls. [Toggle in Settings: Live] |
-| **Hide joined community folders** | Hides joined Community chat folders from the Messenger navigation drawer and inbox sidebar. [Toggle in Settings: Restart] |
-| **Hide recent Reels in Search** | Filters recent Reels and Watch video rows out of Messenger Search results. [Toggle in Settings: Live] |
-| **Hide recent photo tray card** | Hides the recent-photo suggestion card that pops up inside conversations after taking a screenshot or photo. [Toggle in Settings: Live] |
 | **Hide stories and notes tray** | Hides the horizontal Stories and Notes tray at the top of the Chats inbox. [Toggle in Settings: Restart] |
 | **Hide strangers in Search** | Removes non-contact strangers and More People suggestions from Messenger Search results. [Toggle in Settings: Live] |
 | **Icon-only bottom navigation bar** | Removes text labels beneath bottom navigation icons while keeping accessibility descriptions intact. [Toggle in Settings: Restart] |
@@ -639,7 +624,6 @@
 | **Mark as read button in chat** | Adds a floating blue checkmark button in chat: tap to mark the conversation read locally without sending Seen, or long-press to confirm sending a remote Seen receipt while Hide read receipts is active. [Toggle in Settings: Live] |
 | **Mark chats read locally when opened** | Marks conversations read locally on your phone (clearing bold text and badge counts) whenever Hide read receipts holds back Seen on chat open. [Toggle in Settings: Live] |
 | **Markdown bold &amp; italic chat composer** | Adds Bold and Italic Unicode formatting actions to the text selection menu inside Messenger's composer. [Toggle in Settings: Live] |
-| **Mask avatars on Blocked list** | Hides contact profile pictures when viewing Messenger's Blocked Users list. [Toggle in Settings: Live] |
 | **Material You dynamic theme** | Re-tints Messenger's dark surfaces and Mig DarkColorScheme with your Android 12+ Material You Monet wallpaper palette (graceful tinted palette on API 26-30) with zero hot-path overhead. [Toggle in Settings: Live] |
 | **MediaView one-tap HD saver** | Adds a floating HD download button inside Messenger's fullscreen media viewer to save original photos and videos directly to Download/Zaxor/Messenger/ without root. [Toggle in Settings: Live] |
 | **Message action menu editor** | Filters unused long-press message actions by label right out of Messenger's action builder list to keep your menu clean and thumb-friendly. [Toggle in Settings: Live] |
@@ -667,8 +651,6 @@
 | **Per-chat custom wallpaper** | Applies a custom local gallery image as a per-conversation chat wallpaper with an automatic dark readability scrim. [Toggle in Settings: Live] |
 | **Per-contact private notes** | Saves encrypted-private on-device notes per conversation (phone numbers, addresses, birthdays, orders) via a Liquid Glass notepad sheet. [Toggle in Settings: Live] |
 | **Phishing &amp; punycode link guard** | Inspects clicked URLs offline after unwrapping link shims and warns before opening Punycode (xn--), Cyrillic homographs, raw IP links, shorteners, or bank/Meta lookalike domains. [Toggle in Settings: Live] |
-| **Photo caption above media** | Reorders media message containers so photo text captions appear cleanly above the image instead of below. [Toggle in Settings: Live] |
-| **Pin emoji search to emoji tab** | Keeps expression search anchored on the Emoji tab instead of automatically jumping into Stickers or GIFs. [Toggle in Settings: Live] |
 | **Pin inbox search bar permanently** | Keeps the full search bar at the top of your chat list instead of collapsing it into a toolbar icon (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart] |
 | **Pin more chats locally** | Raises Messenger's pinned-conversation cap up to 20 chats locally and keeps overflow pinned chats ordered right below server pins (0 hardcoded MobileConfig IDs). [Toggle in Settings: Live] |
 | **Pre-send photo anti-fraud watermark** | Stamps a customizable diagonal anti-theft / ID-verification watermark directly onto outgoing photos before send via a Liquid Glass Studio. [Toggle in Settings: Live] |
@@ -709,7 +691,6 @@
 | **Story freeze at end** | Holds the current Story on screen when its timer completes instead of auto-advancing to the next person, while preserving manual taps and swipes. [Toggle in Settings: Live] |
 | **Stranger first-send confirmation guard** | Guards the first outgoing message to non-friend contacts behind an explicit confirmation step to prevent accidental sends. [Toggle in Settings: Live] |
 | **Strip AI sticker creation tools** | Hides AI-generated sticker tabs and GenAI sticker suggestion rows in the sticker tray. [Toggle in Settings: Restart] |
-| **Strip Avatar 3D sticker tray** | Removes Meta's 3D Avatar sticker tab and Avatar sticker suggestion rows from Messenger's sticker picker. [Toggle in Settings: Restart] |
 | **Strip Messenger inbox sponsor units** | Filters sponsored ad threads (AdContextData) directly out of the Messenger inbox list on Messenger 588/589+. [Toggle in Settings: Live] |
 | **Strip Meta ad-attribution parameters** | Removes extended Meta ad-attribution query parameters (mibextid, sfnsn, fb_source, fb_action_ids, __cft__, __tn__, ref) from outbound links. [Toggle in Settings: Live] |
 | **Strip Stories bottom navigation tab** | Removes the Stories tab from Messenger's bottom navigation bar. [Toggle in Settings: Restart] |
@@ -721,7 +702,6 @@
 | **Tasker &amp; automation broadcast bridge** | Emits opt-in local Android broadcasts for VIP messages and call events so power users can build Tasker or MacroDroid automations (Zero PII by default). [Toggle in Settings: Live] |
 | **Thread time-machine jump** | Adds a one-tap jump to the oldest loaded message in the active conversation without endless manual scrolling. [Toggle in Settings: Live] |
 | **Translucent blurred chat bars** | Upgrades the in-chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with multi-layer specular frosted glass fallback on Android 8-11. [Toggle in Settings: Live] |
-| **Translucent ghost action buttons** | Lowers the visual opacity of secondary chat and toolbar action buttons while preserving full tap targets. [Toggle in Settings: Live] |
 | **Typing indicator in chat list** | Shows 'typing...' directly over a conversation's last message in your inbox list without opening the chat (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart] |
 | **Universal view-once composer** | Enables the View-Once ephemeral photo capability across all chats where Messenger normally hides the option. [Toggle in Settings: Live] |
 | **Unread mentions &amp; links digest** | Extracts @mentions, web URLs, and monetary amounts from long unread group threads into a concise Liquid Glass digest. [Toggle in Settings: Live] |
@@ -780,6 +760,7 @@
 | **Headphone Disconnect Auto-Pause** | Automatically pauses playback cleanly when wired or Bluetooth headphones disconnect. |
 | **Hide Cluttered Player Buttons** | Selectively hides player overlay buttons (Moments, Cast, Lock, Report, Next Episode, Key Plays).<br><sub>Options: Hide Moments button, Hide Cast / Altcast button, Hide Lock button, +1 more</sub> |
 | **Hide Content Advisory Overlays** | Hides age rating and content advisory banners at the start of playback. |
+| **Hide Household Verification Prompts** | Suppresses Netflix Household, misdetection, and travel verification prompts across CLCS interstitials and UMA alerts. |
 | **Hide Netflix Games Rows** | Removes Netflix Games promotional shelves and cards from the Home feed. |
 | **Hide Pause-Screen Ads** | Suppresses advertisements displayed when video playback is paused. |
 | **Hide Play Store Rating Prompts** | Suppresses in-app Play Store review and rating prompt dialogs. |
