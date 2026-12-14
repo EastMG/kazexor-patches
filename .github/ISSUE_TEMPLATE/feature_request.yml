@@ -1,6 +1,6 @@
 name: "✨ Đề Xuất Tính Năng / Feature Request"
 description: "Đề xuất bản vá Non-Root mới, cải tiến Aurora X0R UI hoặc hỗ trợ thêm ứng dụng mới · Propose a new non-root patch, Aurora UI enhancement, or new app."
-title: "feat(<app>): "
+title: "✨ feat(<app>): "
 type: "Feature"
 labels: ["enhancement", "status: triage"]
 body:

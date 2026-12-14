@@ -1,6 +1,6 @@
 name: "🚀 Cập Nhật Phiên Bản APK Mới / APK Version Update"
 description: "Yêu cầu nâng cấp tương thích bản vá cho phiên bản APK gốc mới nhất · Request patch compatibility for a newer stock APK release."
-title: "chore(<app>): support v"
+title: "🚀 chore(<app>): support v"
 type: "Task"
 labels: ["apk-update", "status: triage"]
 body:

@@ -1,6 +1,6 @@
 name: "🐞 Báo Lỗi / Bug Report"
 description: "Báo cáo lỗi crash, lỗi vá APK, hỏng công tắc hoặc lỗi giao diện · Report a crash, patching failure, broken switch, or UI glitch."
-title: "bug(<app>): "
+title: "🐞 bug(<app>): "
 type: "Bug"
 labels: ["bug", "status: triage"]
 body:
