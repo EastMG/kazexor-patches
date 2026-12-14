@@ -71,156 +71,6 @@
       "options": []
     },
     {
-      "name": "1.1.1.1 WARP Aurora Control Hub & Declutter Suite",
-      "description": "Installs Aurora v6.0 Control Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings & Local Domain shortcuts, floating pill default OFF), hooks SplashActivity for fast launch, and hides WARP+/Zero Trust upsell banners.",
-      "default": true,
-      "category": "00 · Core Settings Hub",
-      "compatiblePackages": [
-        {
-          "packageName": "com.cloudflare.onedotonedotonedotone",
-          "name": "1.1.1.1 WARP",
-          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
-          "apkFileType": null,
-          "appIconColor": "#F38020",
-          "signatures": [
-            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.38.12",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "1.1.1.1 WARP Custom Label & Play Store Shield",
-      "description": "Customizes the launcher display name and sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP.",
-      "default": false,
-      "category": "04 · Setup & Coexistence",
-      "compatiblePackages": [
-        {
-          "packageName": "com.cloudflare.onedotonedotonedotone",
-          "name": "1.1.1.1 WARP",
-          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
-          "apkFileType": null,
-          "appIconColor": "#F38020",
-          "signatures": [
-            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.38.12",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "1.1.1.1 WARP Privacy, Telemetry & SSL Security Suite",
-      "description": "Hooks FirebaseAnalytics telemetry shield & OkHttp CertificatePinner SSL guard, plus live toggles for Link Sanitizer, Anti-Phishing, Biometric App Lock, Recents FLAG_SECURE Veil, and Flip-to-Hide Panic Shield. [All live in Hub]",
-      "default": true,
-      "category": "02 · Network, Privacy & Security",
-      "compatiblePackages": [
-        {
-          "packageName": "com.cloudflare.onedotonedotonedotone",
-          "name": "1.1.1.1 WARP",
-          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
-          "apkFileType": null,
-          "appIconColor": "#F38020",
-          "signatures": [
-            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.38.12",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "1.1.1.1 WARP Side-by-Side Clone Package",
-      "description": "Renames package & authorities to com.cloudflare.onedotonedotonedotone.x0r ('1.1.1.1 X0R') so you can install alongside stock 1.1.1.1 WARP.",
-      "default": false,
-      "category": "04 · Setup & Coexistence",
-      "compatiblePackages": [
-        {
-          "packageName": "com.cloudflare.onedotonedotonedotone",
-          "name": "1.1.1.1 WARP",
-          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
-          "apkFileType": null,
-          "appIconColor": "#F38020",
-          "signatures": [
-            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.38.12",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "1.1.1.1 WARP Unlimited UI & OLED Display Studio",
-      "description": "Hooks AccountData for opt-in local WARP+ Unlimited UI mode (UI only; server bandwidth unchanged), plus OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, and Keep Screen Awake. [All live in Hub]",
-      "default": true,
-      "category": "03 · Appearance & Hardware UX",
-      "compatiblePackages": [
-        {
-          "packageName": "com.cloudflare.onedotonedotonedotone",
-          "name": "1.1.1.1 WARP",
-          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
-          "apkFileType": null,
-          "appIconColor": "#F38020",
-          "signatures": [
-            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.38.12",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "120Hz Refresh Lock, Start Tab & Mute Haptics",
       "description": "Locks smooth 120Hz display refresh rate, sets your preferred initial startup tab, and optionally silences haptic vibrations.",
       "default": true,
@@ -38279,6 +38129,156 @@
           }
         }
       ]
+    },
+    {
+      "name": "WARP Command Hub & Instant Launch",
+      "description": "Adds an in-app Command Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings & Local Domain shortcuts, floating pill default OFF), trims SplashActivity launch animations, and hides WARP+/Zero Trust upsell banners.",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "WARP Custom App Label & Update Lock",
+      "description": "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
+      "default": false,
+      "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "WARP Side-by-Side Clone Package",
+      "description": "Renames the package and authorities so you can install a second independent 1.1.1.1 WARP instance beside the stock app.",
+      "default": false,
+      "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "WARP Unlimited UI & Pure OLED Studio",
+      "description": "Enables an opt-in local WARP+ Unlimited interface mode (UI preview only; server quota unchanged), paired with Pure Black OLED Canvas, Bedtime Warm Dimmer, 120Hz Refresh Rate, and Keep Screen Awake.",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "WARP Zero-Telemetry & TLS Security Shield",
+      "description": "Blocks FirebaseAnalytics background telemetry and adds an opt-in OkHttp CertificatePinner bypass for local proxy inspection, plus live switches for Link Sanitizer, Anti-Phishing, Biometric Lock, Recents Privacy Veil, and Flip-to-Hide Panic.",
+      "default": true,
+      "category": "02 · Network, Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Watch-Time Binge Guard & Sparkline",

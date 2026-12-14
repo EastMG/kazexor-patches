@@ -68,8 +68,8 @@ private val wpSettingsManifestPatch = resourcePatch {
 
 @Suppress("unused")
 val wpSettingsHubPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Aurora Control Hub & Declutter Suite",
-    description = "Installs Aurora v6.0 Control Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings & Local Domain shortcuts, floating pill default OFF), hooks SplashActivity for fast launch, and hides WARP+/Zero Trust upsell banners.",
+    name = "WARP Command Hub & Instant Launch",
+    description = "Adds an in-app Command Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings & Local Domain shortcuts, floating pill default OFF), trims SplashActivity launch animations, and hides WARP+/Zero Trust upsell banners.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -89,8 +89,8 @@ val wpSettingsHubPatch = bytecodePatch(
 
 @Suppress("unused")
 val wpPrivacySecuritySuitePatch = bytecodePatch(
-    name = "1.1.1.1 WARP Privacy, Telemetry & SSL Security Suite",
-    description = "Hooks FirebaseAnalytics telemetry shield & OkHttp CertificatePinner SSL guard, plus live toggles for Link Sanitizer, Anti-Phishing, Biometric App Lock, Recents FLAG_SECURE Veil, and Flip-to-Hide Panic Shield. [All live in Hub]",
+    name = "WARP Zero-Telemetry & TLS Security Shield",
+    description = "Blocks FirebaseAnalytics background telemetry and adds an opt-in OkHttp CertificatePinner bypass for local proxy inspection, plus live switches for Link Sanitizer, Anti-Phishing, Biometric Lock, Recents Privacy Veil, and Flip-to-Hide Panic.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -114,8 +114,8 @@ val wpPrivacySecuritySuitePatch = bytecodePatch(
 
 @Suppress("unused")
 val wpUnlimitedUiDisplaySuitePatch = bytecodePatch(
-    name = "1.1.1.1 WARP Unlimited UI & OLED Display Studio",
-    description = "Hooks AccountData for opt-in local WARP+ Unlimited UI mode (UI only; server bandwidth unchanged), plus OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, and Keep Screen Awake. [All live in Hub]",
+    name = "WARP Unlimited UI & Pure OLED Studio",
+    description = "Enables an opt-in local WARP+ Unlimited interface mode (UI preview only; server quota unchanged), paired with Pure Black OLED Canvas, Bedtime Warm Dimmer, 120Hz Refresh Rate, and Keep Screen Awake.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -189,8 +189,8 @@ private val wpCloneManifestPatch = resourcePatch {
 
 @Suppress("unused")
 val wpClonePackagePatch = bytecodePatch(
-    name = "1.1.1.1 WARP Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.cloudflare.onedotonedotonedotone.x0r ('1.1.1.1 X0R') so you can install alongside stock 1.1.1.1 WARP.",
+    name = "WARP Side-by-Side Clone Package",
+    description = "Renames the package and authorities so you can install a second independent 1.1.1.1 WARP instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -221,8 +221,8 @@ private val wpLabelAndShieldManifestPatch = resourcePatch {
 
 @Suppress("unused")
 val wpLabelAndPlayShieldPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Custom Label & Play Store Shield",
-    description = "Customizes the launcher display name and sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP.",
+    name = "WARP Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
