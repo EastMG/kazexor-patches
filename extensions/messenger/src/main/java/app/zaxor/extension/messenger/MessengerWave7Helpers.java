@@ -374,7 +374,19 @@ public final class MessengerWave7Helpers {
     static boolean isAutoAdvanceTrigger(String triggerReason) {
         if (triggerReason == null || triggerReason.trim().isEmpty()) return false;
         String up = triggerReason.trim().toUpperCase(Locale.ROOT);
-        return "AUTO_PLAY".equals(up) || "AUTO_EXIT".equals(up) || "AUTO_ADVANCE".equals(up);
+        if (up.contains("TAP") || up.contains("SWIPE") || up.contains("CLICK")
+                || up.contains("MANUAL") || up.contains("USER") || up.contains("BACK")
+                || up.contains("CLOSE") || up.contains("DISMISS") || up.contains("PREV")) {
+            return false;
+        }
+        return up.startsWith("AUTO")
+                || up.contains("AUTO_PLAY")
+                || up.contains("AUTO_ADVANCE")
+                || up.contains("AUTO_EXIT")
+                || up.contains("TIMER")
+                || up.contains("COMPLETE")
+                || up.contains("EXPIRE")
+                || up.contains("FINISH");
     }
 
     // ── 5. Silent Incoming Call Shield ──────────────────────────────────────

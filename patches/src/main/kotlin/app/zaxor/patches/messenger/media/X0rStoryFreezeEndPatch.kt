@@ -46,7 +46,7 @@ val x0rStoryFreezeEndPatch = bytecodePatch(
         val viewerCls = mutableClassDefByOrNull(MONTAGE_VIEWER_FRAGMENT)
             ?: throw PatchException("X0R Story freeze: missing $MONTAGE_VIEWER_FRAGMENT")
 
-        val autoAdvanceHandler = viewerCls.methods.firstOrNull { m ->
+        val autoAdvanceHandlers = viewerCls.methods.filter { m ->
             AccessFlags.STATIC.isSet(m.accessFlags) &&
                 m.returnType == "V" &&
                 m.parameterTypes.size == 2 &&
@@ -55,18 +55,23 @@ val x0rStoryFreezeEndPatch = bytecodePatch(
                 m.implementation?.instructions?.any { ins ->
                     ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string == "AUTO_PLAY"
                 } == true
-        } ?: throw PatchException("X0R Story freeze: missing static (MontageViewerFragment, String)V AUTO_PLAY handler")
+        }
+        if (autoAdvanceHandlers.isEmpty()) {
+            throw PatchException("X0R Story freeze: missing static (MontageViewerFragment, String)V AUTO_PLAY handler")
+        }
 
-        autoAdvanceHandler.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static {p1}, $WAVE7_CLASS->shouldFreezeStoryAdvance(Ljava/lang/String;)Z
-                move-result v0
-                if-eqz v0, :zaxor_allow_story_adv
-                return-void
-                :zaxor_allow_story_adv
-                nop
-            """.trimIndent(),
-        )
+        for (autoAdvanceHandler in autoAdvanceHandlers) {
+            autoAdvanceHandler.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {p1}, $WAVE7_CLASS->shouldFreezeStoryAdvance(Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :zaxor_allow_story_adv
+                    return-void
+                    :zaxor_allow_story_adv
+                    nop
+                """.trimIndent(),
+            )
+        }
     }
 }

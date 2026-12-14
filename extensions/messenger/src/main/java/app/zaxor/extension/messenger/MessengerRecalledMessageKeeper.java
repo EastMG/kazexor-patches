@@ -432,7 +432,7 @@ public final class MessengerRecalledMessageKeeper {
                     && (MessengerRecalledVaultStore.TYPE_TEXT.equals(prior.contentType)
                     || MessengerRecalledVaultStore.TYPE_EDITED.equals(prior.contentType))
                     && !prior.text.isEmpty()
-                    && !prior.text.equals(rawText)
+                    && !prior.text.trim().equals(rawText.trim())
                     && (!isSelf || MessengerSettings.isRecalledKeepOwnEnabled())) {
                 editedEntry = MessengerRecalledVaultStore.recordEdited(prior, rawText, System.currentTimeMillis());
             } else {
@@ -497,6 +497,9 @@ public final class MessengerRecalledMessageKeeper {
         // (guaranteed visible even when Messenger's native "Đã chỉnh sửa" header occupies the mustache slot!)
         if (editedEntry != null && editedEntry.isEdited() && MessengerSettings.isRecalledBadgeEnabled()) {
             Object withEditBadge = buildBadgedEditedTextFromLive(vsb, rawText, editedEntry);
+            if (withEditBadge == null) {
+                withEditBadge = attachCustomMustacheToLiveVsb(vsb, formatEditedMustacheBadge(editedEntry));
+            }
             if (withEditBadge != null) {
                 Object finalEdited = withEditBadge;
                 if (!sentBadge.isEmpty()) {
@@ -1161,7 +1164,7 @@ public final class MessengerRecalledMessageKeeper {
 
     static String formatEditedMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
         String orig = entry != null ? entry.originalTextBeforeEdit() : "";
-        if (orig.length() > 72) orig = orig.substring(0, 71) + "…";
+        if (orig.length() > 140) orig = orig.substring(0, 139) + "…";
         orig = orig.replace('\n', ' ');
         return MessengerI18n.t(
                 "[Đã sửa · Gốc: \"" + orig + "\"]",
