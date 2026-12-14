@@ -205,7 +205,7 @@ public final class InstagramSettingsDialog {
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
                         "Aurora X0R v6.0 Spatial Glass Hub (100% Clean-Room, Non-Root)",
-                        "42 modular patches for Instagram 458.0.0.58.163: Tigon Ad/Tracker Filter, HD Downloader, Ghost Mode, Action Guard, DM Vault & Clipboard Cleaner"
+                        "105 modular patches for Instagram 458.0.0.58.163: Full Privacy/Ghost Suite, Flip-to-Hide Panic, 9:16 Safe-Zone, Circadian OLED Shift, DM CRM Notes, Media Forensic & Liquid Glass M3"
                 }
         );
         AuroraSupportCenterDialog.registerDiagnosticsProvider(
@@ -479,6 +479,39 @@ public final class InstagramSettingsDialog {
         if (InstagramSettings.isApplied(InstagramPatchFeature.BIOMETRIC_PIN_LOCK)) {
             tiles.add(makeStudioTile(activity, vi ? "Khóa PIN" : "PBKDF2 PIN",
                     vi ? "Bảo mật ứng dụng" : "App Lock", dp, () -> openSetPinDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.DM_MACROS_AND_BOOKMARKS)) {
+            tiles.add(makeStudioTile(activity, vi ? "DM Macros" : "DM Macros",
+                    vi ? "Lệnh tắt /slash" : "Quick-Reply /slash", dp, () -> InstagramPrivacyAndDmEngine.openDmMacrosStudioDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.REELS_SCROLL_LOCK_QUOTA)) {
+            tiles.add(makeStudioTile(activity, vi ? "Hạn mức Reels" : "Reels Quota",
+                    vi ? "Khóa cuộn & Gate" : "Scroll Lock & Gate", dp, () -> InstagramMediaAndPlaybackEngine.openReelsQuotaDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.KEYWORD_BOT_COMMENT_FILTER)) {
+            tiles.add(makeStudioTile(activity, vi ? "Lọc Từ Khóa" : "Keyword Shield",
+                    vi ? "Ẩn bài & Bot spam" : "Feed & Bot Filter", dp, () -> InstagramFeedAndUiApexEngine.openKeywordShieldDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.AUTO_ECO_CACHE_PRO_HUD)) {
+            tiles.add(makeStudioTile(activity, vi ? "Dọn Cache" : "Cache Cleaner",
+                    vi ? "Giải phóng dung lượng" : "Free Media Cache", dp, () -> InstagramFeedAndUiApexEngine.openCacheCleanerDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.VIRTUAL_GPS_SPOOFER)) {
+            tiles.add(makeStudioTile(activity, vi ? "Giả lập GPS" : "GPS Spoofer",
+                    InstagramSystemAndChatEngine.getSpoofedLabel(), dp, () -> InstagramSystemAndChatEngine.openGpsSpooferDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.GRANULAR_SURFACE_HIDER)
+                || InstagramSettings.isApplied(InstagramPatchFeature.GRANULAR_BUTTON_SETTINGS_HIDER)) {
+            tiles.add(makeStudioTile(activity, vi ? "Ẩn Thành Phần Lẻ" : "Granular Declutter",
+                    vi ? "Story • Feed • Nút bấm" : "Surfaces & Buttons", dp, () -> InstagramDeclutterAndLayoutEngine.openGranularDeclutterDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.DM_CONTACT_CRM_NOTES)) {
+            tiles.add(makeStudioTile(activity, vi ? "Ghi Chú DM" : "DM CRM Notes",
+                    vi ? "Nhãn riêng @username" : "Private @user Tags", dp, () -> InstagramSignatureExclusiveEngine.openCrmNotesDialog(activity, vi)));
+        }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.MEDIA_FORENSIC_QUOTE_INSPECTOR)) {
+            tiles.add(makeStudioTile(activity, vi ? "Soi CDN Media" : "Media Forensic",
+                    vi ? "URL gốc & CDN host" : "CDN & Clean Links", dp, () -> InstagramSignatureExclusiveEngine.openMediaForensicDialog(activity, vi)));
         }
         if (tiles.isEmpty()) return;
 

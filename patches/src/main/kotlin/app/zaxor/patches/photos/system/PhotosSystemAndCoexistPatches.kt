@@ -214,6 +214,7 @@ val photosDeviceProfileSpoofPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
+        app.zaxor.patches.photos.shared.ensurePhotosPlayProtectGuardInstalled()
         listOf(
             "debug.photos.fondue",
             "debug.photos.fondue_triggering",
@@ -513,6 +514,7 @@ val photosGmsCoreSupportPatch = patch(
         currentPhotosState().microgRouteTable = routeTable
         applyPhotosDefault("photos_microg_pkg", routeTable?.gmsPackage ?: "com.google.android.gms")
         PhotosPatchKernel.ensurePhotosGoogleCertificatesDynamiteGuarded()
+        app.zaxor.patches.photos.shared.ensurePhotosPlayProtectGuardInstalled()
 
         // 2a. Preserve active MicroG account across cold restarts (AccountValidityMonitor + FrictionlessEligibility)
         var monitorHooked = false

@@ -87,7 +87,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
                         "Aurora v5.0 Spatial Glass UI (14 Themes, API 31+ Backdrop Blur, Kinetic Spring Sheets, Dual ON/OFF Explanations, 222+ Languages, 17 RTL & Adaptive 120Hz)",
-                        "36 modular non-root Studio & Feature patches for Google Photos 8.4.0 / 8.3.0: Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer isolation), Auto-Scrub EXIF/GPS on Share, Storage Hygiene & System Trash, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore), MX Viewer Gestures + Video Speed/Loop/Autoplay Guard, Live EXIF HUD, Bottom Nav Customizer, Smart Video Backup Cap, 6 Real Adaptive Vector Icons & App Lock",
+                        "49 modular non-root Studio & Feature patches for Google Photos 8.3.0: Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer isolation), Smart Backup Grace Window, Quick Share Profiles, Filename-to-EXIF Restorer, Immich/WebDAV NAS Bridge, Screenshot Auto-Expiry, Restore Creations Archive, Proactive AI & MDD Prefetcher, Floating Pill Dock & Story Typography, External SD & USB OTG Bridge, Pro AI Video Boost & Relighting, Local Face Clustering, RAW Retention & Locked Folder Guard, Storage Hygiene, Timeline Filter v2, MX Viewer Gestures, Live EXIF HUD, 6 Vector Icons & App Lock",
                         "Built on MorpheApp patcher framework \u2022 Clean-room KazeXor Patches (GPL-3.0)"
                 }
         );
@@ -482,6 +482,27 @@ public final class PhotosSettingsDialog extends Dialog {
                         || PhotosSettings.isApplied(PhotosPatchFeature.HIDE_AI_TOOLS);
             case "phenotype_lab":
                 return PhotosSettings.isApplied(PhotosPatchFeature.PHENOTYPE_FLAG_LAB);
+            case "x0r_creations_archive":
+                return PhotosSettings.isApplied(PhotosPatchFeature.RESTORE_MADE_FOR_YOU_CREATIONS);
+            case "x0r_ai_guardian":
+                return PhotosSettings.isApplied(PhotosPatchFeature.PROACTIVE_AI_MODEL_PREFETCH)
+                        || PhotosSettings.isApplied(PhotosPatchFeature.GMSCORE_SUPPORT);
+            case "x0r_dock_typo":
+                return PhotosSettings.isApplied(PhotosPatchFeature.FLOATING_DOCK_STORY_TYPOGRAPHY)
+                        || PhotosSettings.isApplied(PhotosPatchFeature.CUSTOMIZE_BOTTOM_NAV);
+            case "x0r_usb_bridge":
+                return PhotosSettings.isApplied(PhotosPatchFeature.EXTERNAL_USB_OTG_BRIDGE)
+                        || PhotosSettings.isApplied(PhotosPatchFeature.INDEPENDENT_MEDIA_SCANNER);
+            case "x0r_grace_window":
+                return PhotosSettings.isApplied(PhotosPatchFeature.SMART_BACKUP_GRACE_WINDOW);
+            case "x0r_share_profiles":
+                return PhotosSettings.isApplied(PhotosPatchFeature.QUICK_SHARE_PROFILES);
+            case "x0r_exif_restorer":
+                return PhotosSettings.isApplied(PhotosPatchFeature.FILENAME_EXIF_DATE_GPS_RESTORER);
+            case "x0r_nas_bridge":
+                return PhotosSettings.isApplied(PhotosPatchFeature.IMMICH_WEBDAV_NAS_BRIDGE);
+            case "x0r_screenshot_expiry":
+                return PhotosSettings.isApplied(PhotosPatchFeature.SMART_SCREENSHOT_AUTO_EXPIRY);
             case "timeline":
                 return PhotosSettings.isApplied(PhotosPatchFeature.TIMELINE_FOLDER_FILTER);
             case "viewer":
@@ -575,7 +596,7 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosI18n.formatProfileBadgeLocalized(
                                 PhotosDeviceProfileEngine.formatShortBadge(false),
                                 PhotosDeviceProfileEngine.formatShortBadge(true)), "blue", "PIXEL_CLOUD", "1"},
-                {"hidden_labs", PhotosI18n.t("8.4.0 Hidden Labs", "Cờ Ẩn 8.4.0 Labs"),
+                {"hidden_labs", PhotosI18n.t("Hidden Labs", "Cờ Ẩn Labs"),
                         PhotosI18n.t("45 flags \u2022 Live Hits", "45 cờ ẩn \u2022 Đếm thực"), "violet", "PIXEL_CLOUD", "1"},
                 {"phenotype_lab", PhotosI18n.t("Phenotype Flag Explorer", "Quét Cờ Động Phenotype"),
                         PhotosI18n.t("Live Scan \u2022 Override", "Quét động \u2022 Ghi đè"), "indigo", "PIXEL_CLOUD", "1"},
@@ -591,6 +612,18 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosI18n.t(".cube \u2022 Histogram \u2022 QR", ".cube \u2022 Histogram \u2022 QR"), "cyan", "MEDIA", "0"},
                 {"x0r_usb_bridge", PhotosI18n.t("Aurora USB & SD Bridge", "Cầu Nối USB OTG & SD"),
                         PhotosI18n.t("2-Phase SAF Scanner", "Quét ổ ngoài không root"), "blue", "TOOLS", "1"},
+                {"x0r_creations_archive", PhotosI18n.t("Creations & MFY Archive", "Kho Creations & Dành Cho Bạn"),
+                        PhotosI18n.t("Restore \u2022 Offline Export", "Khôi phục \u2022 Xuất ngoại tuyến"), "cyan", "MEDIA", "1"},
+                {"x0r_grace_window", PhotosI18n.t("Backup Grace Window", "Ân Hạn Sao Lưu"),
+                        PhotosSettings.getBackupGraceMinutes() + PhotosI18n.t("m hold", "p giữ ảnh"), "blue", "PIXEL_CLOUD", "1"},
+                {"x0r_share_profiles", PhotosI18n.t("Quick Share Profiles", "Hồ Sơ Chia Sẻ Nhanh"),
+                        PhotosSettings.getQuickShareProfile(), "violet", "PRIVACY", "1"},
+                {"x0r_exif_restorer", PhotosI18n.t("Filename \u2192 EXIF Restorer", "Khôi Phục Ngày EXIF"),
+                        PhotosI18n.t("Zalo \u2022 FB \u2022 Pixel Date", "Sửa ngày ảnh Zalo / FB"), "emerald", "MEDIA", "0"},
+                {"x0r_nas_bridge", PhotosI18n.t("Immich & NAS Bridge", "Cầu Nối Immich / NAS"),
+                        PhotosSettings.getNasMode().toUpperCase(java.util.Locale.US) + " \u2022 LAN", "indigo", "PIXEL_CLOUD", "0"},
+                {"x0r_screenshot_expiry", PhotosI18n.t("Screenshot Auto-Expiry", "Dọn Chụp Màn Hình Cũ"),
+                        ">" + PhotosSettings.getScreenshotExpiryDays() + PhotosI18n.t("d \u2022 Safe Trash", " ngày \u2022 Thùng rác"), "amber", "TOOLS", "0"},
                 {"x0r_export_offload", PhotosI18n.t("Aurora Queue & Safe Offload", "Hàng Đợi Xuất & Dọn Máy"),
                         PhotosI18n.t("Resumable \u2022 Cloud Verified", "Tạm dừng \u2022 Đối chiếu Cloud"), "emerald", "PIXEL_CLOUD", "0"},
                 {"x0r_ai_guardian", PhotosI18n.t("Aurora AI Model Guardian", "Giám Sát Model AI / MDD"),
@@ -1142,6 +1175,18 @@ public final class PhotosSettingsDialog extends Dialog {
             PhotosProPhotographyEngine.openStudioMenu(host);
         } else if ("x0r_usb_bridge".equals(id)) {
             PhotosExternalVolumeBridge.openVolumeBridgeDialog(host);
+        } else if ("x0r_creations_archive".equals(id)) {
+            PhotosCreationsArchiveEngine.openCreationsArchiveDialog(host);
+        } else if ("x0r_grace_window".equals(id)) {
+            PhotosWave26SignatureEngine.openGraceWindowDialog(host);
+        } else if ("x0r_share_profiles".equals(id)) {
+            PhotosWave26SignatureEngine.openShareProfilesDialog(host);
+        } else if ("x0r_exif_restorer".equals(id)) {
+            PhotosWave26SignatureEngine.openFilenameExifRestorerDialog(host);
+        } else if ("x0r_nas_bridge".equals(id)) {
+            PhotosWave26SignatureEngine.openNasBridgeDialog(host);
+        } else if ("x0r_screenshot_expiry".equals(id)) {
+            PhotosWave26SignatureEngine.openScreenshotExpiryDialog(host);
         } else if ("x0r_export_offload".equals(id)) {
             PhotosCheckpointExportQueue.openExportAndOffloadDialog(host);
         } else if ("x0r_ai_guardian".equals(id)) {
@@ -2120,7 +2165,7 @@ public final class PhotosSettingsDialog extends Dialog {
             rows[i] = (on ? "[ON] " : "[OFF] ") + titles[i] + "  (hits: " + hits + ")";
         }
         PhotosAuroraModal.showChoices(host,
-                PhotosI18n.t("8.4.0 Hidden Labs (64 Flags)", "Cờ Ẩn 8.4.0 Labs (64 Cờ)"),
+                PhotosI18n.t("Hidden Labs (64 Flags)", "Cờ Ẩn Labs (64 Cờ)"),
                 PhotosI18n.t("Tap any group to toggle live (restart Photos to refresh cached flags)",
                         "Chạm từng nhóm để bật/tắt trực tiếp (khởi động lại Photos để áp dụng)"),
                 rows, -1, which -> {

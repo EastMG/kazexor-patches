@@ -1144,6 +1144,60 @@ public final class PhotosSettings {
         }
     }
 
+    public static int getBackupGraceMinutes() {
+        SharedPreferences sp = prefs;
+        int raw = sp != null ? sp.getInt("backup_grace_minutes", 60) : 60;
+        return clamp(raw, 5, 1440);
+    }
+
+    public static void setBackupGraceMinutes(int mins) {
+        SharedPreferences sp = prefs;
+        if (sp != null) sp.edit().putInt("backup_grace_minutes", clamp(mins, 5, 1440)).apply();
+    }
+
+    public static String getQuickShareProfile() {
+        SharedPreferences sp = prefs;
+        String raw = sp != null ? sp.getString("quick_share_profile", "original") : "original";
+        return PhotosWave26SignatureEngine.normalizeShareProfile(raw);
+    }
+
+    public static void setQuickShareProfile(String profile) {
+        SharedPreferences sp = prefs;
+        if (sp != null) sp.edit().putString("quick_share_profile", PhotosWave26SignatureEngine.normalizeShareProfile(profile)).apply();
+    }
+
+    public static String getNasEndpointUrl() {
+        SharedPreferences sp = prefs;
+        return sp != null ? sp.getString("nas_endpoint_url", "") : "";
+    }
+
+    public static void setNasEndpointUrl(String url) {
+        SharedPreferences sp = prefs;
+        if (sp != null) sp.edit().putString("nas_endpoint_url", url != null ? url.trim() : "").apply();
+    }
+
+    public static String getNasMode() {
+        SharedPreferences sp = prefs;
+        String m = sp != null ? sp.getString("nas_mode", "immich") : "immich";
+        return "webdav".equals(m) ? "webdav" : "immich";
+    }
+
+    public static void setNasMode(String mode) {
+        SharedPreferences sp = prefs;
+        if (sp != null) sp.edit().putString("nas_mode", "webdav".equals(mode) ? "webdav" : "immich").apply();
+    }
+
+    public static int getScreenshotExpiryDays() {
+        SharedPreferences sp = prefs;
+        int raw = sp != null ? sp.getInt("screenshot_expiry_days", 30) : 30;
+        return clamp(raw, 1, 365);
+    }
+
+    public static void setScreenshotExpiryDays(int days) {
+        SharedPreferences sp = prefs;
+        if (sp != null) sp.edit().putInt("screenshot_expiry_days", clamp(days, 1, 365)).apply();
+    }
+
     public static void resetForTesting(SharedPreferences mockPrefs) {
         prefs = mockPrefs;
         APPLIED_FEATURES.clear();

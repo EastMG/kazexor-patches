@@ -62,7 +62,9 @@ public final class InstagramRuntime {
         installClipboardSanitizer(appCtx);
         ((Application) appCtx).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
-            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
+            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+                InstagramLiveGestureEngine.interceptInAppBrowserIfEnabled(activity);
+            }
 
             @Override
             public void onActivityStarted(Activity activity) {}
@@ -70,6 +72,7 @@ public final class InstagramRuntime {
             @Override
             public void onActivityResumed(Activity activity) {
                 if (activity == null) return;
+                if (InstagramLiveGestureEngine.interceptInAppBrowserIfEnabled(activity)) return;
                 resumedActivities++;
                 InstagramVaultAndFocus.onForeground();
                 InstagramLogger.markStable(activity);
@@ -78,6 +81,12 @@ public final class InstagramRuntime {
                 applyReelsAutoMuteIfNeeded(activity);
                 applyWindowPreferences(activity);
                 if (!(activity instanceof InstagramSettingsActivity)) {
+                    InstagramLiveGestureEngine.installWindowTouchProxy(activity);
+                    InstagramLiveGestureEngine.resumeShakeDetector(activity);
+                    InstagramLiveGestureEngine.syncProMediaHud(activity);
+                    InstagramSignatureExclusiveEngine.resumeFlipPanicDetector(activity);
+                    InstagramSignatureExclusiveEngine.syncCreatorSafeZoneOverlay(activity);
+                    InstagramSignatureExclusiveEngine.syncCircadianAndPixelShift(activity);
                     syncFloatingPill(activity);
                     syncExclusiveSettingsEntry(activity);
                     app.zaxor.aurora.AuroraExclusiveSettingsEntry.ensureLauncherShortcut(
@@ -89,12 +98,16 @@ public final class InstagramRuntime {
                     );
                     attachOledVeil(activity);
                     scheduleDeclutterPass(activity);
+                    InstagramLiveGestureEngine.applyResourceNameDeclutterPass(activity);
+                    InstagramRecalledDmKeeper.decorateRecalledBubbles(activity);
                     checkFocusReminder(activity);
                 }
             }
 
             @Override
             public void onActivityPaused(Activity activity) {
+                InstagramLiveGestureEngine.pauseShakeDetector(activity);
+                InstagramSignatureExclusiveEngine.pauseFlipPanicDetector(activity);
                 resumedActivities = Math.max(0, resumedActivities - 1);
                 if (resumedActivities == 0) {
                     InstagramVaultAndFocus.onBackground();
@@ -163,6 +176,11 @@ public final class InstagramRuntime {
         } else {
             w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.ALLOW_SCREENSHOTS_UNLOCK)
+                && !InstagramSettings.isFeatureActive(InstagramPatchFeature.RECENTS_PRIVACY_SHIELD)) {
+            w.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
+        InstagramMediaAndPlaybackEngine.applyWindowSdrGuard(activity);
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.TRUE_BLACK_OLED)) {
             try {
                 w.getDecorView().setBackgroundColor(Color.BLACK);
@@ -170,8 +188,11 @@ public final class InstagramRuntime {
                 w.setNavigationBarColor(Color.BLACK);
             } catch (Throwable ignored) {
             }
+        } else {
+            InstagramFeedAndUiApexEngine.applySurfaceTheme(activity);
         }
-        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REFRESH_120HZ)) {
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REFRESH_120HZ)
+                && !InstagramFeedAndUiApexEngine.isLowBatteryEcoTriggered(activity)) {
             applyHighRefreshRate(activity, w);
         }
     }
