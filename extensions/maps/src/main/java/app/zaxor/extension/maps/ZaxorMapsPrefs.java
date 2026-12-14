@@ -171,6 +171,7 @@ public final class ZaxorMapsPrefs {
     public static final String KEY_EPHEMERAL_PRIVACY_SESSION = "maps_ephemeral_privacy_session";
     public static final String KEY_SECTION_CONTROL_ENABLED = "maps_section_control_enabled";
     public static final String KEY_LIVE_WEATHER_PILL = "maps_live_weather_pill";
+    public static final String KEY_WEATHER_INTERVAL_KM = "maps_weather_interval_km";
     public static final String KEY_SUN_GLARE_COMPASS = "maps_sun_glare_compass";
     public static final String KEY_RAIN_TOUCH_LOCK = "maps_rain_touch_lock";
     public static final String KEY_VOLUME_KEY_ZOOM = "maps_volume_key_zoom";
@@ -395,6 +396,7 @@ public final class ZaxorMapsPrefs {
     public static volatile boolean EPHEMERAL_PRIVACY_SESSION = false;
     public static volatile boolean SECTION_CONTROL_ENABLED = false;
     public static volatile boolean LIVE_WEATHER_PILL = false;
+    public static volatile int WEATHER_INTERVAL_KM = 15;
     public static volatile boolean SUN_GLARE_COMPASS = false;
     public static volatile boolean RAIN_TOUCH_LOCK = false;
     public static volatile boolean VOLUME_KEY_ZOOM = false;
