@@ -65,6 +65,9 @@ public final class LocketNative223ConfigBridge {
     private static final Pattern MAX_FRIENDS_PATTERN = Pattern.compile("(\"max_friends_count\"\\s*:\\s*)\\d+");
     // Locket Native 2.2.3 video-config parser enforces 500 <= maximum_duration < 10001 ms (values > 10000 are rejected back to 2500ms).
     static final long MAX_NATIVE_223_VIDEO_DURATION_MS = 10_000L;
+    private static final String ALL_ENABLED_OVERLAY_ITEMS_JSON =
+            "[\"standard\",\"time\",\"static_content\",\"location\",\"weather\",\"review\","
+                    + "\"music\",\"streak\",\"link\",\"star_sign\",\"color_palette\",\"poll\"]";
     private static final String ALL_ENABLED_FEATURE_GATES_JSON =
             "{\"app_icon_picker\":\"enabled\",\"camera_roll\":\"enabled\",\"camera_theme\":\"enabled\","
                     + "\"custom_widget_frames\":\"enabled\",\"locket_views\":\"enabled\",\"long_captions\":\"enabled\","
@@ -114,7 +117,14 @@ public final class LocketNative223ConfigBridge {
         // Feature Unlocks & Camera/UI Tweaks
         rules.put("android_catch_up_enabled", new StaticRule(LocketPatchFeature.UNLOCK_CATCH_UP, "true"));
         rules.put("android_widget_frame_event_enabled", new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, "true"));
-        rules.put("android_overlay_items_enabled", new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
+        rules.put("android_overlay_items_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, ALL_ENABLED_OVERLAY_ITEMS_JSON));
+        rules.put("android_overlay_sending_enabled", new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
+        rules.put("android_overlay_receiving_enabled", new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
+        rules.put("overlay_dynamic_captions",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.POLL_STREAK_ZODIAC_CAPTIONS, ALL_ENABLED_OVERLAY_ITEMS_JSON));
+        rules.put("music_caption_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
         rules.put("android_music_caption_send_enabled",
                 new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
         rules.put("android_music_caption_enabled",
