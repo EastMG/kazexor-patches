@@ -1,3 +1,14 @@
+## [1.148.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.3...v1.148.0-dev.4) (2026-12-14)
+
+### ✨ New Features
+
+* **portfolio:** add 9 clean-room app suites, deepen Facebook/CapCut hooks & bump Locket 2.4.1 (20 apps / 1001 patches) ([45d67a3](https://github.com/k4z3x0r/kazexor-patches/commit/45d67a3ea229c4bad87770fcc3e8f146cd1d0bbb))
+* **rea:** complete 20-app Morphe cert audit, SoundCloud Vungle hook & 7 hidden debug lab launchers ([8a14e95](https://github.com/k4z3x0r/kazexor-patches/commit/8a14e953ecb93e048ede3ff1fe3119be3c9bdc06))
+
+### 🐛 Bug Fixes
+
+* **ci:** register 11 new package channels in version-sources.json & normalize self-repo NOTICE check ([0369cb0](https://github.com/k4z3x0r/kazexor-patches/commit/0369cb07651296df7d8d91a9c6a34e4e8eb21ed8))
+
 ## [1.148.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.2...v1.148.0-dev.3) (2026-12-14)
 
 ### ✨ New Features

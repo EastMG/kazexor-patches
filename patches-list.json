@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.148.0-dev.3",
+  "version": "1.148.0-dev.4",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Private Presence",
@@ -741,7 +741,7 @@
       "options": []
     },
     {
-      "name": "24/7 Camera Overlays & Unlimited Captions",
+      "name": "24/7 Camera Overlays & Endless Caption Studio",
       "description": "Unlocks all camera overlays 24/7 with granular category filters, unlimited multi-line caption lengths, and quick caption templates.",
       "default": true,
       "category": "02 · Camera & Media Studios",
@@ -3559,47 +3559,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass Play Integrity & SSL Pinning",
-      "description": "Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass.",
-      "default": true,
-      "category": "04 · Widgets, Backup & Tools",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.4.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.2.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 29,
               "description": null
             }
           ]
@@ -20242,6 +20201,47 @@
       "options": []
     },
     {
+      "name": "Integrity Attestation & TLS Pinning Guard",
+      "description": "Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass.",
+      "default": true,
+      "category": "04 · Widgets, Backup & Tools",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Interactive 0.5x–5x Zoom Bar & Tap Stops",
       "description": "Keeps the optical zoom pill always visible with hardware-clamped 0.5x–5x tap stops and a smooth interactive zoom picker.",
       "default": true,
@@ -20363,47 +20363,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep Deleted Lockets, Unsent Chat & Screenshot",
-      "description": "Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots.",
-      "default": true,
-      "category": "03 · Feed & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.4.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.2.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 29,
               "description": null
             }
           ]
@@ -21564,6 +21523,47 @@
       "description": "Firebase Release Signature Compatibility + Aurora v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
       "default": true,
       "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Gold Suite & Anytime Message Retract",
+      "description": "Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window.",
+      "default": true,
+      "category": "01 · Gold & Appearance",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -23161,6 +23161,47 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Moment Recall Vault, Unsent Chat & Screenshot",
+      "description": "Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots.",
+      "default": true,
+      "category": "03 · Feed & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -31503,47 +31544,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Unlock Locket Gold & Anytime Unsend",
-      "description": "Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window.",
-      "default": true,
-      "category": "01 · Gold & Appearance",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.4.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.2.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 29,
               "description": null
             }
           ]
