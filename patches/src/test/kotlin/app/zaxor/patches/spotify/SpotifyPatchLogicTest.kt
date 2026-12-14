@@ -106,7 +106,7 @@ class SpotifyPatchLogicTest {
         assertTrue(blockInAppMessagesPatch.default)
         assertTrue(raisePinLimitPatch.default)
         assertTrue(sanitizeShareLinksPatch.default)
-        assertTrue(!esperantoGetAdsPatch.default)
+        assertTrue(esperantoGetAdsPatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
         assertTrue(!customSpotifyAppNamePatch.default)
