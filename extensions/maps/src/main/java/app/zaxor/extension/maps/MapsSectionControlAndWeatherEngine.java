@@ -41,6 +41,9 @@ public final class MapsSectionControlAndWeatherEngine {
     private static final String TAG_WEATHER_PILL = "zaxor_maps_weather_pill";
     private static final String TAG_SECTION_PILL = "zaxor_maps_section_pill";
     private static final long WEATHER_TTL_MS = 20L * 60L * 1000L;
+    private static final long WEATHER_MIN_COOLDOWN_MS = 90L * 1000L;
+    private static final long WEATHER_STALE_MS = 30L * 60L * 1000L;
+    public static final double DEFAULT_WEATHER_INTERVAL_KM = 15.0;
 
     private static volatile long sectionStartMs = 0L;
     private static volatile double sectionDistanceM = 0.0;
@@ -49,7 +52,12 @@ public final class MapsSectionControlAndWeatherEngine {
     private static volatile boolean sectionActive = false;
 
     private static volatile long lastWeatherFetchMs = 0L;
+    private static volatile long lastWeatherSuccessMs = 0L;
+    private static volatile double lastWeatherLat = Double.NaN;
+    private static volatile double lastWeatherLon = Double.NaN;
     private static volatile String cachedWeatherBadge = "";
+    private static volatile java.lang.ref.WeakReference<TextView> liveWeatherPillRef =
+            new java.lang.ref.WeakReference<>(null);
 
     private MapsSectionControlAndWeatherEngine() {}
 
@@ -129,10 +137,67 @@ public final class MapsSectionControlAndWeatherEngine {
         }
     }
 
+    /** Pure Haversine great-circle distance in kilometers (MAP-FR-NEW-01). */
+    public static double haversineKm(double lat1, double lon1, double lat2, double lon2) {
+        if (Double.isNaN(lat1) || Double.isNaN(lon1) || Double.isNaN(lat2) || Double.isNaN(lon2)) {
+            return Double.POSITIVE_INFINITY;
+        }
+        final double R = 6371.0088;
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2.0) * Math.sin(dLat / 2.0)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLon / 2.0) * Math.sin(dLon / 2.0);
+        double c = 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0.0, 1.0 - a)));
+        return R * c;
+    }
+
+    /**
+     * Pure refresh policy for long-distance Route Weather HUD (MAP-FR-NEW-01):
+     * refreshes every 10-20 km traveled (respecting a 90s API rate-limit cooldown) OR after TTL expiry.
+     */
+    public static boolean shouldRefreshRouteWeather(
+            double lastLat, double lastLon,
+            double curLat, double curLon,
+            long lastFetchMs, long nowMs,
+            double intervalKm,
+            boolean hasCachedBadge
+    ) {
+        if (Double.isNaN(curLat) || Double.isNaN(curLon)) return false;
+        long elapsed = nowMs - lastFetchMs;
+        if (!hasCachedBadge) {
+            return lastFetchMs <= 0L || elapsed >= WEATHER_MIN_COOLDOWN_MS;
+        }
+        if (elapsed < WEATHER_MIN_COOLDOWN_MS) {
+            return false;
+        }
+        double clampedInterval = Math.max(5.0, Math.min(50.0, intervalKm > 0.0 ? intervalKm : DEFAULT_WEATHER_INTERVAL_KM));
+        double movedKm = haversineKm(lastLat, lastLon, curLat, curLon);
+        return movedKm >= clampedInterval || elapsed >= WEATHER_TTL_MS;
+    }
+
+    /** Formats compact corner weather label with stale-data age indicator when older than 30 min. */
+    public static String formatRouteWeatherLabel(String badge, long lastSuccessMs, long nowMs) {
+        if (badge == null || badge.isEmpty()) {
+            return "☁ --";
+        }
+        if (lastSuccessMs > 0L && (nowMs - lastSuccessMs) > WEATHER_STALE_MS) {
+            long mins = Math.max(31L, (nowMs - lastSuccessMs) / 60_000L);
+            return badge + " · " + mins + "m";
+        }
+        return badge;
+    }
+
     public static void fetchWeatherAsync(final double lat, final double lon) {
         if (!ZaxorMapsPrefs.weatherAndSunGlarePatched() || !ZaxorMapsPrefs.LIVE_WEATHER_PILL) return;
-        long now = System.currentTimeMillis();
-        if (now - lastWeatherFetchMs < WEATHER_TTL_MS && !cachedWeatherBadge.isEmpty()) return;
+        final long now = System.currentTimeMillis();
+        double intervalKm = ZaxorMapsPrefs.WEATHER_INTERVAL_KM > 0
+                ? ZaxorMapsPrefs.WEATHER_INTERVAL_KM : DEFAULT_WEATHER_INTERVAL_KM;
+        if (!shouldRefreshRouteWeather(
+                lastWeatherLat, lastWeatherLon, lat, lon, lastWeatherFetchMs, now, intervalKm,
+                !cachedWeatherBadge.isEmpty())) {
+            return;
+        }
         lastWeatherFetchMs = now;
         Thread t = new Thread(new Runnable() {
             @Override
@@ -155,7 +220,15 @@ public final class MapsSectionControlAndWeatherEngine {
                         String badge = parseOpenMeteoBadge(sb.toString());
                         if (!badge.isEmpty()) {
                             cachedWeatherBadge = badge;
+                            lastWeatherSuccessMs = System.currentTimeMillis();
+                            lastWeatherLat = lat;
+                            lastWeatherLon = lon;
                             ZaxorMapsPrefs.recordHit("weather.open_meteo_ok");
+                            final TextView pill = liveWeatherPillRef.get();
+                            if (pill != null) {
+                                final String updated = formatRouteWeatherLabel(badge, lastWeatherSuccessMs, lastWeatherSuccessMs);
+                                pill.post(() -> pill.setText(updated));
+                            }
                         }
                     }
                 } catch (Throwable ignored) {
@@ -208,23 +281,23 @@ public final class MapsSectionControlAndWeatherEngine {
             if (root == null) return;
             removeByTag(activity, TAG_WEATHER_PILL);
 
+            // MAP-FR-NEW-01: Respect location permissions strictly — never fabricate coordinates or weather data.
             Location loc = MapsLiveHud.resolveBestKnownLocation(activity);
-            double lat = loc != null ? loc.getLatitude() : 10.7725;
-            double lon = loc != null ? loc.getLongitude() : 106.6980;
-            if (ZaxorMapsPrefs.LIVE_WEATHER_PILL) {
-                fetchWeatherAsync(lat, lon);
+            if (loc != null && ZaxorMapsPrefs.LIVE_WEATHER_PILL) {
+                fetchWeatherAsync(loc.getLatitude(), loc.getLongitude());
             }
-            Calendar cal = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
-            double utcHr = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60.0;
-            double[] sun = computeSolarPosition(lat, lon, cal.get(Calendar.DAY_OF_YEAR), utcHr);
-            String text = cachedWeatherBadge.isEmpty() ? "☀ Weather" : cachedWeatherBadge;
-            if (ZaxorMapsPrefs.SUN_GLARE_COMPASS) {
+            String text = formatRouteWeatherLabel(cachedWeatherBadge, lastWeatherSuccessMs, System.currentTimeMillis());
+            if (loc != null && ZaxorMapsPrefs.SUN_GLARE_COMPASS) {
+                Calendar cal = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
+                double utcHr = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60.0;
+                double[] sun = computeSolarPosition(loc.getLatitude(), loc.getLongitude(), cal.get(Calendar.DAY_OF_YEAR), utcHr);
                 text += String.format(Locale.US, " • ☀%.0f°", sun[0]);
             }
 
             TextView tv = new TextView(activity);
             tv.setTag(TAG_WEATHER_PILL);
             tv.setText(text);
+            liveWeatherPillRef = new java.lang.ref.WeakReference<>(tv);
             tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
             tv.setTextColor(Color.WHITE);
             tv.setTypeface(Typeface.DEFAULT_BOLD);
