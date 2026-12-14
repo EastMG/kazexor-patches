@@ -358,7 +358,8 @@ internal val unlockLocketGoldPatch = patch {
         // Replaces the hardcoded 4,000,000 bps (0x003d0900) VideoEncoderSettings bitrate with
         // LocketVideoHelper.resolveNativeLongVideoBitrate(durationMs) so 15s-60s clips stay < 5.5 MiB
         // and pass Firebase Storage's hard 6 MiB server rule cleanly.
-        nativeVideoTranscodeBitrateFingerprint.methodOrNull?.let { transcodeMethod ->
+        for (match in nativeVideoTranscodeBitrateFingerprint.matchAll()) {
+            val transcodeMethod = match.method
             val mutableMethod = mutableClassDefBy(transcodeMethod.definingClass).methods.firstOrNull {
                 it.name == transcodeMethod.name &&
                     it.parameterTypes == transcodeMethod.parameterTypes &&

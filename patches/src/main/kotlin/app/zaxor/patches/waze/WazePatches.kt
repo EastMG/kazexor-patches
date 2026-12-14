@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/waze/WazePatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Waze
 
 package app.zaxor.patches.waze
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.waze.shared.WazeConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.waze.shared.WazeConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.waze.shared.WazeConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.waze.shared.WazeConstants.CATEGORY_SETUP
@@ -25,9 +25,9 @@ import app.zaxor.patches.waze.shared.WazeConstants.PACKAGE_NAME
 import app.zaxor.patches.waze.shared.WazeConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.waze.shared.WazeFeatureId
 import app.zaxor.patches.waze.shared.ensureWazeAppCreateHook
-import app.zaxor.patches.waze.shared.markWazeFeatureApplied
 import app.zaxor.patches.waze.shared.ensureWazeBrowserHook
 import app.zaxor.patches.waze.shared.ensureWazeTelemetryHook
+import app.zaxor.patches.waze.shared.markWazeFeatureApplied
 import org.w3c.dom.Element
 
 private val wzSettingsManifestPatch = resourcePatch {
@@ -61,10 +61,12 @@ private val wzSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val wzSettingsHubPatch = bytecodePatch(
-    name = "Waze Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Waze Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val wzCommandHubSuitePatch = bytecodePatch(
+    name = "Waze Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Waze Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -74,192 +76,94 @@ val wzSettingsHubPatch = bytecodePatch(
     execute {
         ensureWazeAppCreateHook()
         markWazeFeatureApplied(WazeFeatureId.SETTINGS_HUB)
+        markWazeFeatureApplied(WazeFeatureId.STOP_AD_PIN_HIDER)
+        markWazeFeatureApplied(WazeFeatureId.DRIVING_RATING_SILENCER)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_PARTNER_PROMO_POPUPS)
+        markWazeFeatureApplied(WazeFeatureId.REPORT_MOOD_CLUTTER_HIDER)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_INBOX_OFFERS_BADGE)
+        markWazeFeatureApplied(WazeFeatureId.DISABLE_SUGGESTED_DEST_POPUP)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_CALENDAR_PLAN_NAGS)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_AUDIO_BANNER_OVERLAP)
     }
 }
 
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
 @Suppress("unused")
-val wzExternalBrowserPatch = bytecodePatch(
-    name = "Waze External Browser Redirect",
-    description = "Bypasses Waze InternalWebBrowser and opens sanitized links in your default browser. [Toggle in Settings: Live]",
+val wzPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Waze Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
+    dependsOn(wzCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-        markWazeFeatureApplied(WazeFeatureId.EXTERNAL_BROWSER)
-        ensureWazeBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val wzLinkSanitizerPatch = bytecodePatch(
-    name = "Waze Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.LINK_SANITIZER)
-        ensureWazeBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val wzAntiphishingGuardPatch = bytecodePatch(
-    name = "Waze Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.ANTIPHISHING_GUARD)
-        ensureWazeBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val wzTelemetryShieldPatch = bytecodePatch(
-    name = "Waze Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.TELEMETRY_SHIELD)
         ensureWazeTelemetryHook()
-    }
-}
-
-@Suppress("unused")
-val wzBiometricAppLockPatch = bytecodePatch(
-    name = "Waze Biometric Vault App Lock",
-    description = "Protects Waze behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        markWazeFeatureApplied(WazeFeatureId.EXTERNAL_BROWSER)
+        markWazeFeatureApplied(WazeFeatureId.LINK_SANITIZER)
+        markWazeFeatureApplied(WazeFeatureId.ANTIPHISHING_GUARD)
+        markWazeFeatureApplied(WazeFeatureId.TELEMETRY_SHIELD)
         markWazeFeatureApplied(WazeFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val wzRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Waze Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Waze previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWazeFeatureApplied(WazeFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val wzFlipToHidePanicPatch = bytecodePatch(
-    name = "Waze Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Waze with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWazeFeatureApplied(WazeFeatureId.FLIP_TO_HIDE_PANIC)
+        markWazeFeatureApplied(WazeFeatureId.CLEAN_ETA_SHARE_URL)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_RECENT_SEARCH_CLUTTER)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val wzOledBlackPatch = bytecodePatch(
-    name = "Waze OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Waze. [Toggle in Settings: Live]",
+val wzMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Waze Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
+    dependsOn(wzCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureWazeBrowserHook()
+        markWazeFeatureApplied(WazeFeatureId.THERMAL_SAFETY_MONITOR)
+        markWazeFeatureApplied(WazeFeatureId.PASSENGER_TYPING_GUARD)
+        markWazeFeatureApplied(WazeFeatureId.VOICE_CLARITY_AUDIO_DUCK)
+        markWazeFeatureApplied(WazeFeatureId.TUNNEL_LOW_SIGNAL_UI_GUARD)
+        markWazeFeatureApplied(WazeFeatureId.LONG_TRIP_HEAT_ALERT)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val wzOledHardwareStudioPatch = bytecodePatch(
+    name = "Waze OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markWazeFeatureApplied(WazeFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val wzBedtimeDimmerPatch = bytecodePatch(
-    name = "Waze Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Waze to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWazeFeatureApplied(WazeFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val wzRefresh120hzPatch = bytecodePatch(
-    name = "Waze High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWazeFeatureApplied(WazeFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val wzKeepScreenAwakePatch = bytecodePatch(
-    name = "Waze Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWazeFeatureApplied(WazeFeatureId.KEEP_SCREEN_AWAKE)
+        markWazeFeatureApplied(WazeFeatureId.DOUBLE_BACK_EXIT)
+        markWazeFeatureApplied(WazeFeatureId.HUD_NIGHT_BRIGHTNESS)
+        markWazeFeatureApplied(WazeFeatureId.HUD_COCKPIT_SPEEDOMETER)
+        markWazeFeatureApplied(WazeFeatureId.AUTO_BRIGHTNESS_DAY_NIGHT)
+        markWazeFeatureApplied(WazeFeatureId.HIGH_VISIBILITY_NIGHT_ROUTE)
+        markWazeFeatureApplied(WazeFeatureId.LOW_BATTERY_OLED_SAVER)
+        markWazeFeatureApplied(WazeFeatureId.SMOOTH_120HZ_MAP_PANNING)
+        markWazeFeatureApplied(WazeFeatureId.HIGHWAY_OLED_ANTIBURNIN)
     }
 }
 
-@Suppress("unused")
-val wzDoubleBackExitPatch = bytecodePatch(
-    name = "Waze Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Waze. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val wzCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -315,404 +219,51 @@ private val wzCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val wzClonePackagePatch = bytecodePatch(
+val wzClonePackageSuitePatch = bytecodePatch(
     name = "Waze Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.waze.x0r ('Waze X0R') so you can install alongside stock Waze.",
+    description = "Renames the package and authorities so you can install a second independent Waze instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(wzSettingsHubPatch, wzCloneManifestPatch)
+    dependsOn(wzCommandHubSuitePatch, wzCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markWazeFeatureApplied(WazeFeatureId.CLONE_PACKAGE) }
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val wzCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val wzLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Waze X0R",
         title = "Custom app name",
-        description = "Launcher display name for Waze.",
+        description = "Home screen display name for Waze.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Waze X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Waze X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val wzCustomAppNamePatch = bytecodePatch(
-    name = "Waze Custom Launcher Label",
-    description = "Changes Waze's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(wzSettingsHubPatch, wzCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markWazeFeatureApplied(WazeFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val wzPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val wzPlayStoreShieldPatch = bytecodePatch(
-    name = "Waze Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Waze.",
+val wzCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Waze Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(wzSettingsHubPatch, wzPlayStoreShieldManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markWazeFeatureApplied(WazeFeatureId.PLAY_STORE_SHIELD) }
-}
-
-// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
-
-@Suppress("unused")
-val wzStopAdPinHiderPatch = bytecodePatch(
-    name = "Waze Zero-Speed Stop Ad & Promoted Pin Hider",
-    description = "Hides stop-light banner ads and sponsored promoted pin cards on the map. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
+    dependsOn(wzCommandHubSuitePatch, wzLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute {
-        markWazeFeatureApplied(WazeFeatureId.STOP_AD_PIN_HIDER)
-    }
-}
-
-@Suppress("unused")
-val wzHudNightBrightnessPatch = bytecodePatch(
-    name = "Waze Windshield Night Comfort Guard",
-    description = "Applies anti-glare OLED dark chrome and warm night comfort for night driving. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HUD_NIGHT_BRIGHTNESS)
-    }
-}
-
-@Suppress("unused")
-val wzThermalSafetyMonitorPatch = bytecodePatch(
-    name = "Waze Dashboard Thermal Safety Monitor",
-    description = "Passively monitors battery temperature and warns if dashboard heat exceeds 43°C. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.THERMAL_SAFETY_MONITOR)
-    }
-}
-
-@Suppress("unused")
-val wzDrivingRatingSilencerPatch = bytecodePatch(
-    name = "Waze Rating & Feedback Nag Silencer",
-    description = "Suppresses non-essential rating and feedback banners during active navigation. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.DRIVING_RATING_SILENCER)
-    }
-}
-
-// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
-
-@Suppress("unused")
-val wzHudCockpitSpeedometerPatch = bytecodePatch(
-    name = "Waze Cockpit Speedometer & Windshield HUD Mode",
-    description = "Enhances night driving readability with high-contrast OLED cockpit ergonomics. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HUD_COCKPIT_SPEEDOMETER)
-    }
-}
-
-@Suppress("unused")
-val wzPassengerTypingGuardPatch = bytecodePatch(
-    name = "Waze Passenger Input Convenience Guard",
-    description = "Reduces UI friction when a passenger updates route destinations. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.PASSENGER_TYPING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val wzAutoBrightnessDayNightPatch = bytecodePatch(
-    name = "Waze Day/Night Auto-Brightness Comfort Boost",
-    description = "Balances crisp daytime visibility with glare-free nighttime OLED dimming. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.AUTO_BRIGHTNESS_DAY_NIGHT)
-    }
-}
-
-// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
-
-@Suppress("unused")
-val wzHidePartnerPromoPopupsPatch = bytecodePatch(
-    name = "Waze Partner Brand & Gas Promo Popup Hider",
-    description = "Removes partner brand takeover banners and gas-station promotional popups. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIDE_PARTNER_PROMO_POPUPS)
-    }
-}
-
-@Suppress("unused")
-val wzHighVisibilityNightRoutePatch = bytecodePatch(
-    name = "Waze High-Visibility Night Route Ergonomics",
-    description = "Combines OLED dark chrome with crisp contrast to reduce eye fatigue on highways. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIGH_VISIBILITY_NIGHT_ROUTE)
-    }
-}
-
-@Suppress("unused")
-val wzReportMoodClutterHiderPatch = bytecodePatch(
-    name = "Waze Map Mood-Avatar & Report Nag Cleaner",
-    description = "Reduces non-essential map popups so hazards, police, and traffic stay front and center. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.REPORT_MOOD_CLUTTER_HIDER)
-    }
-}
-
-@Suppress("unused")
-val wzVoiceClarityAudioDuckPatch = bytecodePatch(
-    name = "Waze Navigation Voice Clarity & Music Guard",
-    description = "Helps keep turn-by-turn voice prompts audible alongside music apps. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.VOICE_CLARITY_AUDIO_DUCK)
-    }
-}
-
-@Suppress("unused")
-val wzLowBatteryOledSaverPatch = bytecodePatch(
-    name = "Waze Low-Battery Auto-OLED Saver (<20%)",
-    description = "Protects remaining battery on long drives by prioritizing dark OLED power saving. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.LOW_BATTERY_OLED_SAVER)
-    }
-}
-
-// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
-
-@Suppress("unused")
-val wzHideInboxOffersBadgePatch = bytecodePatch(
-    name = "Waze Inbox Offers & Promo Badge Silencer",
-    description = "Suppresses unread promotional offer badges inside the Waze side menu. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIDE_INBOX_OFFERS_BADGE)
-    }
-}
-
-@Suppress("unused")
-val wzDisableSuggestedDestPopupPatch = bytecodePatch(
-    name = "Waze Suggested Destination Popup Cleaner",
-    description = "Prevents automatic suggested-destination cards from covering the search bar. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.DISABLE_SUGGESTED_DEST_POPUP)
-    }
-}
-
-@Suppress("unused")
-val wzSmooth120hzMapPanningPatch = bytecodePatch(
-    name = "Waze 120Hz Map Panning & Pinch-Zoom Smoothness",
-    description = "Locks peak display refresh rate while panning routes and inspecting junctions. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.SMOOTH_120HZ_MAP_PANNING)
-    }
-}
-
-@Suppress("unused")
-val wzTunnelLowSignalUiGuardPatch = bytecodePatch(
-    name = "Waze Tunnel & Weak-GPS Overlay Clarity Guard",
-    description = "Keeps the map unobstructed and awake when passing through tunnels with weak signal. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.TUNNEL_LOW_SIGNAL_UI_GUARD)
-    }
-}
-
-// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
-
-@Suppress("unused")
-val wzHideCalendarPlanNagsPatch = bytecodePatch(
-    name = "Waze Plan-a-Drive & Calendar Sync Nag Hider",
-    description = "Clears repetitive Plan a Drive and calendar sync reminder cards. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIDE_CALENDAR_PLAN_NAGS)
-    }
-}
-
-@Suppress("unused")
-val wzCleanEtaShareUrlPatch = bytecodePatch(
-    name = "Waze Clean ETA Share Link Sanitizer",
-    description = "Strips unnecessary tracking query parameters when sharing ETA links with family. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.CLEAN_ETA_SHARE_URL)
-    }
-}
-
-@Suppress("unused")
-val wzLongTripHeatAlertPatch = bytecodePatch(
-    name = "Waze Charging & Sun-Exposure Heat Alert",
-    description = "Monitors battery heat during long daytime drives to protect phone health. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.LONG_TRIP_HEAT_ALERT)
-    }
-}
-
-@Suppress("unused")
-val wzHideAudioBannerOverlapPatch = bytecodePatch(
-    name = "Waze Floating Audio App Banner Cleaner",
-    description = "Keeps the map viewport clean if you prefer controlling music from your car. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIDE_AUDIO_BANNER_OVERLAP)
-    }
-}
-
-@Suppress("unused")
-val wzHideRecentSearchClutterPatch = bytecodePatch(
-    name = "Waze Recent Destinations Privacy Cleaner",
-    description = "Reduces visual clutter and recent destination exposure on the search screen. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIDE_RECENT_SEARCH_CLUTTER)
-    }
-}
-
-@Suppress("unused")
-val wzHighwayOledAntiburninPatch = bytecodePatch(
-    name = "Waze Highway Long-Drive OLED Anti-Burn-In Dimmer",
-    description = "Applies subtle low-glare dimming to protect OLED screens during multi-hour trips. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wzSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWazeFeatureApplied(WazeFeatureId.HIGHWAY_OLED_ANTIBURNIN)
+        markWazeFeatureApplied(WazeFeatureId.CUSTOM_APP_NAME)
+        markWazeFeatureApplied(WazeFeatureId.PLAY_STORE_SHIELD)
     }
 }

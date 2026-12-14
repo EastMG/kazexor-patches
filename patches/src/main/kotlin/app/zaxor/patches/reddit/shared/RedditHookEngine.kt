@@ -73,3 +73,29 @@ internal fun BytecodePatchContext.ensureRedditBrowserHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureRedditSdkTelemetryAndAdShieldHook() {
+    val sdkTargets = listOf(
+        "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
+        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
+    )
+    for ((clsName, methodNames) in sdkTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("RedditHooks;->shouldSuppressTelemetry") }) continue
+            val lbl = "zaxor_rd_allow_" + m.name.hashCode().and(0xFFFF)
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
