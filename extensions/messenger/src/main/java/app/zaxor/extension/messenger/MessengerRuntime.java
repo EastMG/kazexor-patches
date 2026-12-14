@@ -301,6 +301,8 @@ public final class MessengerRuntime {
                 }
             } else if (Boolean.TRUE.equals(APPLIED_SECURE_FLAG.remove(activity))) {
                 window.clearFlags(FLAG_SECURE);
+            } else {
+                MessengerWave7Helpers.clearEphemeralSecureFlagForActivity(activity);
             }
 
             // AMOLED pure black dark theme (skip translucent/floating windows so sheets/dialogs stay intact)

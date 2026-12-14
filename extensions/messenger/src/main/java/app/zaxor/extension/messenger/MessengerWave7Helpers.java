@@ -121,7 +121,9 @@ public final class MessengerWave7Helpers {
      * when the fragment's {@code Bundle} arguments explicitly carry {@code is_view_once_message=true}.
      */
     public static void captureMediaViewIfViewOnce(final Object fragment) {
-        if (fragment == null || !shouldPreventViewOnceExpire()) return;
+        if (fragment == null) return;
+        clearEphemeralSecureFlagForFragment(fragment);
+        if (!shouldPreventViewOnceExpire()) return;
         try {
             java.lang.reflect.Method getArgs = fragment.getClass().getMethod("getArguments");
             Object argsObj = getArgs.invoke(fragment);
@@ -141,7 +143,9 @@ public final class MessengerWave7Helpers {
      * or Meta expires it server-side.
      */
     public static void captureEphemeralViewerToVault(final Object fragment) {
-        if (fragment == null || !shouldPreventViewOnceExpire()) return;
+        if (fragment == null) return;
+        clearEphemeralSecureFlagForFragment(fragment);
+        if (!shouldPreventViewOnceExpire()) return;
         final long nowElapsed = SystemClock.elapsedRealtime();
         if ((nowElapsed - lastViewOnceCaptureElapsedMs) < VIEW_ONCE_CAPTURE_DEDUP_MS) return;
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -278,10 +282,33 @@ public final class MessengerWave7Helpers {
                 && !MessengerSettings.isActive(MessengerPatchFeature.SECURE_CHAT);
     }
 
+    /** Pure-JVM decision helper for {@link #clearEphemeralSecureFlag(Window)} (unit-tested without Android runtime). */
+    public static boolean shouldClearSecureFlags(int windowFlags, boolean appLockRequiresSecure) {
+        return shouldAllowEphemeralScreenshot()
+                && !appLockRequiresSecure
+                && (windowFlags & WindowManager.LayoutParams.FLAG_SECURE) != 0;
+    }
+
     public static void clearEphemeralSecureFlag(Window window) {
         if (window == null || !shouldAllowEphemeralScreenshot()) return;
+        if (MessengerAppLock.requiresWindowSecure(window)) return;
         try {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            WindowManager.LayoutParams lp = window.getAttributes();
+            if (lp == null || shouldClearSecureFlags(lp.flags, false)) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static void restoreRecentsScreenshotIfAllowed(Activity activity) {
+        if (activity == null || Build.VERSION.SDK_INT < 33) return;
+        if (!shouldAllowEphemeralScreenshot() || MessengerAppLock.isLockEnabled()) return;
+        String name = activity.getClass().getName();
+        if (name.contains("payments") || name.contains("CardForm") || name.contains("MessengerSettings")) {
+            return;
+        }
+        try {
+            activity.setRecentsScreenshotEnabled(true);
         } catch (Throwable ignored) {}
     }
 
