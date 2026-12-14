@@ -1,3 +1,9 @@
+## [1.147.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.5...v1.147.1-dev.6) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **photos:** fall back to inline PhotosSettingsDialog on root-mount installs ([#206](https://github.com/k4z3x0r/kazexor-patches/issues/206)) ([95fa72c](https://github.com/k4z3x0r/kazexor-patches/commit/95fa72c8a42dc5c42e3aac4a177363be92e0cf24))
+
 ## [1.147.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.4...v1.147.1-dev.5) (2026-12-14)
 
 ### 🐛 Bug Fixes
