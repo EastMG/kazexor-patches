@@ -1,3 +1,9 @@
+## [1.147.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.4...v1.147.1-dev.5) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **fblite:** hide X0R Settings banner on Reels/Home and show only on Settings screens ([3e71221](https://github.com/k4z3x0r/kazexor-patches/commit/3e712219d34e291058c1993ddb8b29775c73fa75))
+
 ## [1.147.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.3...v1.147.1-dev.4) (2026-12-14)
 
 ### 🐛 Bug Fixes
