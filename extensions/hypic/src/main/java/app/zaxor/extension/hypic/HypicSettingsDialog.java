@@ -43,15 +43,15 @@ public final class HypicSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "Bộ 16 bản vá Clean-Room cho Hypic 10.4.0",
-                        "Nền đen thuần OLED, 120Hz, Khóa sinh trắc học & Úp máy che màn hình",
-                        "100% không cần Root, hỗ trợ cài song song Hypic X0R"
+                        "10 bản vá Clean-Room cho Hypic 10.4.0 (Mở khóa Pro cục bộ, Ẩn quảng bá/Paywall, Gỡ popup cài lại, GmsCore)",
+                        "Kho phòng Lab ẩn (Dev Debug, Model Lab, Export Format/JPEG Slider, B/C Switch, Clipboard, Haptics)",
+                        "Nền đen thuần OLED, 120Hz, Khóa sinh trắc học & hỗ trợ cài song song Hypic X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "16 Clean-Room modular patches for Hypic 10.4.0",
-                        "OLED Pure Black, Bedtime Dimmer, 120Hz, Biometric App Lock & Flip-to-Hide Panic Shield",
-                        "100% non-root architecture with Side-by-Side Clone coexistence"
+                        "10 Clean-Room modular patches for Hypic 10.4.0 (Pro Unlocker, Promo/Paywall Suppressor, Reinstall Guard, GmsCore)",
+                        "Built-in Hidden Labs launcher (Dev Debug, Model Lab, Export Format & JPEG Quality, B/C Switch, Clipboard, Haptics)",
+                        "OLED Pure Black, Bedtime Dimmer, 120Hz, Biometric App Lock & Side-by-Side Clone coexistence"
                 };
         return new AuroraTokens.BrandSpec(
                 "Hypic X0R",
@@ -131,17 +131,36 @@ public final class HypicSettingsDialog {
                     HypicRuntime.syncFloatingPill(activity);
                 }));
 
-        content.addView(AuroraComponents.makeButton(activity, p,
-                vi ? "🧪 Mở Menu Ẩn Hypic Lynx Debug Lab" : "🧪 Open Hidden Hypic Lynx Debug Lab",
-                1, v -> {
-                    try {
-                        Intent i = new Intent();
-                        i.setClassName(activity.getPackageName(), "com.lm.components.lynx.debug.DebugToolActivity");
-                        activity.startActivity(i);
-                    } catch (Throwable ignored) {
-                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden debug menu restricted on this build", Toast.LENGTH_SHORT).show();
-                    }
-                }));
+        content.addView(AuroraComponents.makeSectionHeading(activity, p,
+                vi ? "Phòng Lab & Cài đặt Ẩn Hypic" : "Hidden Hypic Labs & Deep Settings"));
+
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🎛️ Định dạng & Thanh trượt chất lượng JPEG" : "🎛️ Export Format & JPEG Quality Slider",
+                "com.xt.retouch.settings.export.ExportFormatSettingsActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🛠️ Menu Dev Debug Tổng (ByteDance)" : "🛠️ Hypic Internal Dev Debug Menu",
+                "com.xt.retouch.debug.DevDebugActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🧠 Phòng Lab Model AI Cục Bộ" : "🧠 Local AI & Beauty Model Lab",
+                "com.xt.retouch.debug.DevModelActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🧩 Trình Debug Template JSON" : "🧩 Template Config Debugger",
+                "com.xt.retouch.debug.TemplateDebugActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🧪 Phòng Lab Lynx Debug" : "🧪 Hypic Lynx Debug Lab",
+                "com.lm.components.lynx.debug.DebugToolActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🌐 Debug Cache Web/Lynx Offline" : "🌐 Web/Lynx Offline Cache Debugger",
+                "com.xt.retouch.debug.web.WebOfflineDebugActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "🔀 Công tắc B/C Nội bộ" : "🔀 Internal B/C Feature Switch",
+                "com.xt.retouch.settings.bcswitch.BCSwitchActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "📋 Cài đặt Quyền đọc Clipboard" : "📋 Clipboard Privacy Settings",
+                "com.xt.retouch.settings.clipboard.ClipboardSettingsActivity");
+        addHiddenLabButton(activity, content, p, vi,
+                vi ? "📳 Cài đặt Rung Phản Hồi (Haptics)" : "📳 Editor Haptic Feedback Settings",
+                "com.xt.retouch.settings.haptic.HapticFeedbackPreferenceActivity");
 
         for (HypicPatchFeature.Section sec : HypicPatchFeature.Section.values()) {
             List<HypicPatchFeature> secFeatures = new ArrayList<>();
@@ -172,5 +191,28 @@ public final class HypicSettingsDialog {
             dialog.setOnDismissListener(d -> onDismiss.run());
         }
         dialog.show();
+    }
+
+    private static void addHiddenLabButton(
+            final Activity activity,
+            LinearLayout content,
+            AuroraTokens.AuroraPalette p,
+            final boolean vi,
+            String label,
+            final String targetClassName
+    ) {
+        content.addView(AuroraComponents.makeButton(activity, p, label, 1, v -> {
+            try {
+                Intent i = new Intent();
+                i.setClassName(activity.getPackageName(), targetClassName);
+                activity.startActivity(i);
+            } catch (Throwable ignored) {
+                Toast.makeText(
+                        activity,
+                        vi ? "Màn hình ẩn bị hạn chế trên bản build này" : "Hidden screen restricted on this build",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        }));
     }
 }

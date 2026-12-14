@@ -120,6 +120,28 @@ internal fun BytecodePatchContext.ensureHypicWatermarkHook() {
             )
         }
     }
+
+    val wmCfgCls = mutableClassDefByOrNull("Lcom/xt/retouch/config/api/model/RemoveWaterMarkSettingConfig;")
+    if (wmCfgCls != null) {
+        for (m in wmCfgCls.methods) {
+            if (m.returnType != "Z" || m.parameterTypes.isNotEmpty() || m.implementation == null) continue
+            if (m.hypicLocalRegisterCount() < 1) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockExportWatermark") }) continue
+            val lbl = "zaxor_hp_allow_wm_cfg_${m.name.hashCode().and(0xFFFF)}"
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockExportWatermark()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    const/4 v0, 0x0
+                    return v0
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
 }
 
 internal fun BytecodePatchContext.ensureHypicSdkTelemetryAndAdShieldHook() {
