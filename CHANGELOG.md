@@ -1,3 +1,9 @@
+## [1.139.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.1-dev.1...v1.139.1-dev.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **zalo:** lower AppTarget minSdk from 32 to 26 to support Android 8-12 (API 26-31) ([0e05fd8](https://github.com/k4z3x0r/kazexor-patches/commit/0e05fd87d0716285af59403048b5d1c07dc66770))
+
 ## [1.139.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.0...v1.139.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
