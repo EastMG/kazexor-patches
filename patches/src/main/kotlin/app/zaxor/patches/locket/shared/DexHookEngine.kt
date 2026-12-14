@@ -1192,8 +1192,12 @@ private val hybridPreviewViewInitFingerprint = Fingerprint(
  *    to cropped gallery Moments (never touching Profile Pics, Group Photos, or Rollcall).
  */
 internal fun ensurePhotoPipelineHooked() {
-    // 1. Nitro Image saveToFile (absent on Native 2.2.3+ Compose builds)
-    val saveMethod = nitroImageSaveToFileFingerprint.methodOrNull ?: return
+    // 1. Nitro Image saveToFile (RN builds); fall back structurally to Native 2.4.1+ JPEG Bitmap.compress sites.
+    val saveMethod = nitroImageSaveToFileFingerprint.methodOrNull
+    if (saveMethod == null) {
+        ensureNative241PhotoPipelineHooked()
+        return
+    }
     if (!AccessFlags.STATIC.isSet(saveMethod.accessFlags)) {
         throw PatchException(
             "Expected static Nitro Image saveToFile method, got ${saveMethod.definingClass}->${saveMethod.name}.",
@@ -1280,6 +1284,160 @@ internal fun ensurePhotoPipelineHooked() {
                 :zaxor_stock_crop
             """.trimIndent(),
         )
+    }
+    // Ensure Native 2.4.1+ JPEG Bitmap.compress sites are also structurally hooked when present.
+    ensureNative241PhotoPipelineHooked()
+}
+
+/**
+ * Structural Native 2.4.1+ photo capture hook (zero hardcoded obfuscated names):
+ * rewrites app-owned {@code Bitmap.compress(CompressFormat, int, OutputStream)} invocations inside
+ * methods referencing {@code Bitmap$CompressFormat;->JPEG} to route through
+ * {@code LocketPhotoProcessor.compressNative241CapturedPhoto(...)}, enabling all live photo filters,
+ * 3D LUTs, Wave 14 Kelvin WB / 35mm Grain / Vignette / Synced Lyrics / EXIF Signature, and Retro Stamps
+ * on Native Jetpack Compose + CameraX builds.
+ */
+private fun ensureNative241PhotoPipelineHooked() {
+    // Also structurally hook Native 2.4.1+ draft image.jpg writer (method referencing "image.jpg" with Function1 param)
+    // right before return-object so every captured photo is graded BEFORE the Review screen loads image.jpg!
+    val draftClasses = mutableListOf<String>()
+    classDefForEach { classDef ->
+        val t = classDef.type
+        if (t.startsWith("Landroidx/") || t.startsWith("Lcom/google/") || t.startsWith("Lapp/zaxor/")) {
+            return@classDefForEach
+        }
+        val hits = classDef.methods.any { m ->
+            val impl = m.implementation ?: return@any false
+            impl.instructions.any { insn ->
+                val ref = (insn as? ReferenceInstruction)?.reference
+                ref is StringReference && ref.string == "image.jpg"
+            }
+        }
+        if (hits) draftClasses.add(t)
+    }
+    for (classType in draftClasses) {
+        val mutableClass = mutableClassDefBy(classType)
+        for (method in mutableClass.methods) {
+            val impl = method.implementation ?: continue
+            val hasImageJpg = impl.instructions.any { insn ->
+                val ref = (insn as? ReferenceInstruction)?.reference
+                ref is StringReference && ref.string == "image.jpg"
+            }
+            if (!hasImageJpg) continue
+            val alreadyHooked = impl.instructions.any { insn ->
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+                ref != null && ref.definingClass == LOCKET_PHOTO_PROCESSOR_CLASS && ref.name == "gradeLatestNative241DraftImage"
+            }
+            if (alreadyHooked) continue
+            val retIndices = impl.instructions.withIndex()
+                .filter { it.value.opcode == Opcode.RETURN_OBJECT || it.value.opcode == Opcode.RETURN_VOID }
+                .map { it.index }
+                .reversed()
+            for (retIdx in retIndices) {
+                method.addInstructions(
+                    retIdx,
+                    "invoke-static {}, $LOCKET_PHOTO_PROCESSOR_CLASS->gradeLatestNative241DraftImage()V",
+                )
+            }
+        }
+    }
+
+    val candidateClasses = mutableListOf<String>()
+    classDefForEach { classDef ->
+        val t = classDef.type
+        if (t.startsWith("Landroidx/") ||
+            t.startsWith("Lcom/google/") ||
+            t.startsWith("Lcom/bumptech/") ||
+            t.startsWith("Lcoil") ||
+            t.startsWith("Lio/coil") ||
+            t.startsWith("Lio/sentry/") ||
+            t.startsWith("Lapp/zaxor/")
+        ) {
+            return@classDefForEach
+        }
+        val matches = classDef.methods.any { m ->
+            val impl = m.implementation ?: return@any false
+            impl.instructions.any { insn ->
+                val ref = (insn as? ReferenceInstruction)?.reference
+                ref is MethodReference &&
+                    ref.definingClass == "Landroid/graphics/Bitmap;" &&
+                    ((ref.name == "compress" && ref.returnType == "Z" && ref.parameterTypes.size == 3) ||
+                        (ref.name == "createBitmap" && ref.returnType == "Landroid/graphics/Bitmap;" &&
+                            ref.parameterTypes.size == 7 &&
+                            ref.parameterTypes[0] == "Landroid/graphics/Bitmap;" &&
+                            ref.parameterTypes[5] == "Landroid/graphics/Matrix;"))
+            }
+        }
+        if (matches) {
+            candidateClasses.add(t)
+        }
+    }
+
+    for (classType in candidateClasses) {
+        val mutableClass = mutableClassDefBy(classType)
+        for (method in mutableClass.methods) {
+            val impl = method.implementation ?: continue
+            val compressIndices = mutableListOf<Int>()
+            val createBitmapIndices = mutableListOf<Int>()
+            for ((idx, insn) in impl.instructions.withIndex()) {
+                val ref = (insn as? ReferenceInstruction)?.reference
+                if (ref is MethodReference && ref.definingClass == "Landroid/graphics/Bitmap;") {
+                    if (ref.name == "compress" && ref.returnType == "Z" && ref.parameterTypes.size == 3) {
+                        compressIndices.add(idx)
+                    } else if (ref.name == "createBitmap" &&
+                        ref.returnType == "Landroid/graphics/Bitmap;" &&
+                        ref.parameterTypes.size == 7 &&
+                        ref.parameterTypes[0] == "Landroid/graphics/Bitmap;" &&
+                        ref.parameterTypes[5] == "Landroid/graphics/Matrix;"
+                    ) {
+                        createBitmapIndices.add(idx)
+                    }
+                }
+            }
+            // Rewrite createBitmap(Bitmap, int, int, int, int, Matrix, boolean) -> LocketPhotoProcessor.createNative241CapturedBitmap(...)
+            for (idx in createBitmapIndices.asReversed()) {
+                val insn = method.instructions[idx]
+                if (insn.opcode == Opcode.INVOKE_STATIC_RANGE) {
+                    val range = insn as? RegisterRangeInstruction ?: continue
+                    if (range.registerCount != 7) continue
+                    val start = method.smaliRegisterName(range.startRegister)
+                    val end = method.smaliRegisterName(range.startRegister + 6)
+                    method.replaceInstruction(
+                        idx,
+                        "invoke-static/range {$start .. $end}, $LOCKET_PHOTO_PROCESSOR_CLASS->createNative241CapturedBitmap(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;",
+                    )
+                }
+            }
+            if (compressIndices.isEmpty()) continue
+            for (idx in compressIndices.asReversed()) {
+                val insn = method.instructions[idx]
+                when (insn.opcode) {
+                    Opcode.INVOKE_VIRTUAL -> {
+                        val five = insn as? FiveRegisterInstruction ?: continue
+                        if (five.registerCount != 4) continue
+                        val r0 = method.smaliRegisterName(five.registerC)
+                        val r1 = method.smaliRegisterName(five.registerD)
+                        val r2 = method.smaliRegisterName(five.registerE)
+                        val r3 = method.smaliRegisterName(five.registerF)
+                        method.replaceInstruction(
+                            idx,
+                            "invoke-static {$r0, $r1, $r2, $r3}, $LOCKET_PHOTO_PROCESSOR_CLASS->compressNative241CapturedPhoto(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
+                        )
+                    }
+                    Opcode.INVOKE_VIRTUAL_RANGE -> {
+                        val range = insn as? RegisterRangeInstruction ?: continue
+                        if (range.registerCount != 4) continue
+                        val start = method.smaliRegisterName(range.startRegister)
+                        val end = method.smaliRegisterName(range.startRegister + 3)
+                        method.replaceInstruction(
+                            idx,
+                            "invoke-static/range {$start .. $end}, $LOCKET_PHOTO_PROCESSOR_CLASS->compressNative241CapturedPhoto(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
+                        )
+                    }
+                    else -> continue
+                }
+            }
+        }
     }
 }
 

@@ -34,6 +34,11 @@ import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.os.BatteryManager;
 import android.os.Environment;
+import android.view.SurfaceView;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.BufferedInputStream;
@@ -540,6 +545,125 @@ public final class LocketWave14ApexEngine {
                 String prompt = getDailyPhotoPrompt(today, LocketI18n.isVietnamese());
                 Toast.makeText(activity, "✨ " + prompt, Toast.LENGTH_LONG).show();
             }
+        }
+        // 4. Attach Native 2.4.1 live viewfinder overlay (tracks live camera SurfaceView/TextureView bounds)
+        attachNative241ViewfinderOverlay(activity);
+    }
+
+    private static final String NATIVE_OVERLAY_TAG = "zaxor_wave14_native_vf_overlay";
+
+    /**
+     * Attaches a lightweight, non-touch-blocking viewfinder overlay onto the host Activity's DecorView
+     * so Cinema 2.39:1/16:9/4:5 Masks, Focus Peaking, Mood Aura Ring, Camera Grid, and Pocket Lock
+     * render live over Native 2.4.1's Jetpack Compose CameraX viewfinder.
+     */
+    public static void attachNative241ViewfinderOverlay(Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        try {
+            View decor = activity.getWindow().getDecorView();
+            if (!(decor instanceof ViewGroup)) {
+                return;
+            }
+            ViewGroup root = (ViewGroup) decor;
+            View existing = root.findViewWithTag(NATIVE_OVERLAY_TAG);
+            if (existing != null) {
+                existing.bringToFront();
+                existing.postInvalidate();
+                return;
+            }
+            Native241ViewfinderOverlayView overlay = new Native241ViewfinderOverlayView(activity);
+            overlay.setTag(NATIVE_OVERLAY_TAG);
+            root.addView(overlay, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+            LocketPatchesLogger.info("Wave14Overlay", "Attached Native 2.4.1 live viewfinder overlay");
+        } catch (Throwable t) {
+            LocketPatchesLogger.warn("Wave14Overlay", "Overlay attach skipped: " + t.getMessage());
+        }
+    }
+
+    private static final class Native241ViewfinderOverlayView extends View {
+        private final int[] hostLoc = new int[2];
+        private final Rect visibleRect = new Rect();
+        private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        Native241ViewfinderOverlayView(Context context) {
+            super(context);
+            setClickable(false);
+            setFocusable(false);
+            setWillNotDraw(false);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            gridPaint.setColor(0x88FFFFFF);
+            gridPaint.setStrokeWidth(Math.max(1.5f, context.getResources().getDisplayMetrics().density));
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if (LocketPatchesSettings.isPaused()) {
+                return;
+            }
+            boolean gridOn = LocketPatchesSettings.isApplied(LocketPatchFeature.CAMERA_GRID_OVERLAY)
+                    && LocketPatchesSettings.isActive(LocketPatchFeature.CAMERA_GRID_OVERLAY);
+            boolean w14On = hasAnyWave14ViewfinderOverlay();
+            if (!gridOn && !w14On) {
+                return;
+            }
+            View root = getRootView();
+            View camView = findLiveCameraPreviewView(root);
+            if (camView == null || !camView.getGlobalVisibleRect(visibleRect)) {
+                postInvalidateDelayed(500L);
+                return;
+            }
+            getLocationInWindow(hostLoc);
+            int vw = visibleRect.width();
+            int vh = visibleRect.height();
+            if (vw < 400 || vh < 400) {
+                postInvalidateDelayed(500L);
+                return;
+            }
+            float left = visibleRect.left - hostLoc[0];
+            float top = visibleRect.top - hostLoc[1];
+            float density = getResources().getDisplayMetrics().density;
+
+            canvas.save();
+            canvas.translate(left, top);
+            canvas.clipRect(0f, 0f, (float) vw, (float) vh);
+            if (gridOn) {
+                float thirdW = vw / 3f;
+                float thirdH = vh / 3f;
+                canvas.drawLine(thirdW, 0f, thirdW, vh, gridPaint);
+                canvas.drawLine(thirdW * 2f, 0f, thirdW * 2f, vh, gridPaint);
+                canvas.drawLine(0f, thirdH, vw, thirdH, gridPaint);
+                canvas.drawLine(0f, thirdH * 2f, vw, thirdH * 2f, gridPaint);
+            }
+            if (w14On) {
+                drawWave14ViewfinderOverlays(canvas, (float) vw, (float) vh, density);
+            }
+            canvas.restore();
+            postInvalidateDelayed(500L);
+        }
+
+        private static View findLiveCameraPreviewView(View node) {
+            if (node == null || !node.isShown()) {
+                return null;
+            }
+            if ((node instanceof SurfaceView || node instanceof TextureView)
+                    && node.getWidth() >= 400 && node.getHeight() >= 400) {
+                return node;
+            }
+            if (node instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) node;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    View found = findLiveCameraPreviewView(vg.getChildAt(i));
+                    if (found != null) {
+                        return found;
+                    }
+                }
+            }
+            return null;
         }
     }
 
