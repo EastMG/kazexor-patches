@@ -126,6 +126,12 @@ public final class SpotifyHooks {
         return on;
     }
 
+    public static boolean isBlockPlaylistAdsTrackersEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.BLOCK_PLAYLIST_ADS_TRACKERS);
+        if (on) hit("playlist_ads");
+        return on;
+    }
+
     public static boolean isHideConcertsMerchEnabled() {
         boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.HIDE_CONCERTS_MERCH);
         if (on) hit("concerts_merch");
@@ -189,6 +195,30 @@ public final class SpotifyHooks {
     public static boolean isLabDjAndCarSignifiersEnabled() {
         boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_DJ_CAR_SIGNIFIERS);
         if (on) hit("lab_dj_car");
+        return on;
+    }
+
+    public static boolean isLabAutomixCrossfadeEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_AUTOMIX_CROSSFADE);
+        if (on) hit("lab_automix");
+        return on;
+    }
+
+    public static boolean isLabMusicVideosEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_MUSIC_VIDEOS_SUITE);
+        if (on) hit("lab_mv");
+        return on;
+    }
+
+    public static boolean isLabLyricsProEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_LYRICS_PRO_SUITE);
+        if (on) hit("lab_lyrics_pro");
+        return on;
+    }
+
+    public static boolean isLabJamSocialEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_JAM_SOCIAL_SUITE);
+        if (on) hit("lab_jam_social");
         return on;
     }
 

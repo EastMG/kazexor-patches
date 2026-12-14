@@ -165,4 +165,12 @@ public class SpotifySuiteEngineTest {
         assertTrue(SpotifySignatureTrust.isSelfPackage("com.spotify.music"));
         assertFalse(SpotifySignatureTrust.isSelfPackage("com.android.vending"));
     }
+
+    @Test
+    public void smartAudioAdAutoMuteDetectsAdMetadataOnly() {
+        assertTrue(SpotifyAudioGuard.isAdTrackMetadata("spotify:ad:abc123", "Some Brand", "Sponsor"));
+        assertTrue(SpotifyAudioGuard.isAdTrackMetadata("spotify:track:xyz", "Advertisement", ""));
+        assertFalse(SpotifyAudioGuard.isAdTrackMetadata("spotify:track:4cOdK2wGLETKBW3PvgPWqT", "Never Gonna Give You Up", "Rick Astley"));
+        assertFalse(SpotifyAudioGuard.isAdTrackMetadata("spotify:episode:123", "Podcast Ep 1", "Host"));
+    }
 }

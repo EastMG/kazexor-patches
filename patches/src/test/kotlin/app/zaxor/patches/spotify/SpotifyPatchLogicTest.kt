@@ -12,12 +12,15 @@
 package app.zaxor.patches.spotify
 
 import app.zaxor.patches.spotify.ads.PLAYER_UPSELL_FLAG_KEYS
+import app.zaxor.patches.spotify.ads.PLAYLIST_AD_AND_TRACKER_FLAG_KEYS
 import app.zaxor.patches.spotify.ads.VIDEO_AD_CACHE_FLAG_KEYS
 import app.zaxor.patches.spotify.ads.blockInAppMessagesPatch
+import app.zaxor.patches.spotify.ads.blockPlaylistAdsAndTrackersPatch
 import app.zaxor.patches.spotify.ads.esperantoGetAdsPatch
 import app.zaxor.patches.spotify.ads.isGetAdsClient
 import app.zaxor.patches.spotify.ads.isPresentationApply
 import app.zaxor.patches.spotify.ads.isResponseParser
+import app.zaxor.patches.spotify.ads.smartAudioAdAutoMutePatch
 import app.zaxor.patches.spotify.appearance.CANVAS_FLAG_KEYS
 import app.zaxor.patches.spotify.appearance.HEART_HAPTIC_FLAG_KEYS
 import app.zaxor.patches.spotify.audio.isCapturePolicyHelper
@@ -30,12 +33,20 @@ import app.zaxor.patches.spotify.lyrics.ENHANCED_LYRICS_FLAG_KEYS
 import app.zaxor.patches.spotify.premium.hidePremiumTabPatch
 import app.zaxor.patches.spotify.premium.isPremiumConfigClass
 import app.zaxor.patches.spotify.privacy.AD_ID_INFO_CLASS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_AUTOMIX_CROSSFADE_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_DJ_CAR_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_JAM_SOCIAL_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_KARAOKE_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_LYRICS_PRO_FLAGS
+import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_MUSIC_VIDEOS_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_PLAYBACK_UX_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS
+import app.zaxor.patches.spotify.settings.spotifyAutomixCrossfadeLabPatch
 import app.zaxor.patches.spotify.settings.spotifyDjCarSignifiersLabPatch
+import app.zaxor.patches.spotify.settings.spotifyJamSocialLabPatch
 import app.zaxor.patches.spotify.settings.spotifyKaraokeVocalLabPatch
+import app.zaxor.patches.spotify.settings.spotifyLyricsProLabPatch
+import app.zaxor.patches.spotify.settings.spotifyMusicVideosLabPatch
 import app.zaxor.patches.spotify.settings.spotifyPlaybackUxLabPatch
 import app.zaxor.patches.spotify.settings.spotifySettingsMenuPatch
 import app.zaxor.patches.spotify.settings.spotifyTranscriptVideoPipLabPatch
@@ -108,6 +119,12 @@ class SpotifyPatchLogicTest {
         assertTrue(raisePinLimitPatch.default)
         assertTrue(sanitizeShareLinksPatch.default)
         assertTrue(esperantoGetAdsPatch.default)
+        assertTrue(blockPlaylistAdsAndTrackersPatch.default)
+        assertTrue(smartAudioAdAutoMutePatch.default)
+        assertTrue(spotifyAutomixCrossfadeLabPatch.default)
+        assertTrue(spotifyMusicVideosLabPatch.default)
+        assertTrue(spotifyLyricsProLabPatch.default)
+        assertTrue(spotifyJamSocialLabPatch.default)
         assertTrue(spoofSpotifySignaturePatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
@@ -122,7 +139,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(48, ktIds.size, "Expected 48 Spotify feature IDs")
+        assertEquals(54, ktIds.size, "Expected 54 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -140,8 +157,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(48, names.size, "Expected 48 Spotify patches")
-        assertEquals(48, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(54, names.size, "Expected 54 Spotify patches")
+        assertEquals(54, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify
@@ -186,6 +203,11 @@ class SpotifyPatchLogicTest {
             SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS to 4,
             SPOTIFY_LAB_PLAYBACK_UX_FLAGS to 5,
             SPOTIFY_LAB_DJ_CAR_FLAGS to 2,
+            PLAYLIST_AD_AND_TRACKER_FLAG_KEYS to 10,
+            SPOTIFY_LAB_AUTOMIX_CROSSFADE_FLAGS to 4,
+            SPOTIFY_LAB_MUSIC_VIDEOS_FLAGS to 5,
+            SPOTIFY_LAB_LYRICS_PRO_FLAGS to 5,
+            SPOTIFY_LAB_JAM_SOCIAL_FLAGS to 4,
         )
         for ((keys, minCount) in flagGroups) {
             var resolved = 0

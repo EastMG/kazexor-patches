@@ -65,6 +65,10 @@ public final class SpotifySettings {
     public static final String KEY_LAB_TRANSCRIPT_PIP = "sp_lab_transcript_video_pip";
     public static final String KEY_LAB_PLAYBACK_UX = "sp_lab_speed_queue_eq";
     public static final String KEY_LAB_DJ_CAR = "sp_lab_dj_car_signifiers";
+    public static final String KEY_LAB_AUTOMIX_CROSSFADE = "sp_lab_automix_crossfade";
+    public static final String KEY_LAB_MUSIC_VIDEOS = "sp_lab_music_videos";
+    public static final String KEY_LAB_LYRICS_PRO = "sp_lab_lyrics_pro";
+    public static final String KEY_LAB_JAM_SOCIAL = "sp_lab_jam_social";
 
     private static volatile SharedPreferences prefs;
     private static volatile Context appContext;
