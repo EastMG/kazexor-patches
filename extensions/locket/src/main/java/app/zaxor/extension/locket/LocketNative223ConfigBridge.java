@@ -179,6 +179,12 @@ public final class LocketNative223ConfigBridge {
                 new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
         rules.put("android_history_ads_debug_mode",
                 new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
+        rules.put("sentry_sample_rate",
+                new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "0.0"));
+        rules.put("streak_visualization",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
+        rules.put("color_palette",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
 
         // High-Clarity Media & Video CDN
         rules.put("android_upload_thumbnail_image_quality", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
