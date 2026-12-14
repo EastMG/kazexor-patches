@@ -115,7 +115,16 @@ public final class LocketNative223ConfigBridge {
         rules.put("android_catch_up_enabled", new StaticRule(LocketPatchFeature.UNLOCK_CATCH_UP, "true"));
         rules.put("android_widget_frame_event_enabled", new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, "true"));
         rules.put("android_overlay_items_enabled", new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
-        rules.put("android_music_caption_send_enabled", new StaticRule(LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
+        rules.put("android_music_caption_send_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
+        rules.put("android_music_caption_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
+        rules.put("android_now_playing_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.MUSIC_CAPTION_SPOOFER, "true"));
+        rules.put("android_weather_caption_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "true"));
+        rules.put("android_location_caption_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "true"));
         rules.put("android_orientation_rotation_enabled", new StaticRule(LocketPatchFeature.CAMERA_ORIENTATION_ROTATION, "true"));
         rules.put("android_standalone_ultrawide_enabled",
                 new StaticRule(LocketPatchFeature.ALWAYS_SHOW_ZOOM_BUTTON, LocketPatchFeature.INTERACTIVE_ZOOM_PICKER, "true"));

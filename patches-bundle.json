@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T01:44:36",
-  "description": "## [1.139.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.138.0...v1.139.0) (2026-12-14)\n\n### ✨ New Features\n\n* **fblite:** add 54-patch clean-room Facebook Lite suite with Tier-2 secondary DEX patcher ([375a7a8](https://github.com/k4z3x0r/kazexor-patches/commit/375a7a8178b39939d4e511883bb8c516012f5fe1))\n* **ui-ux,portfolio:** unify Zalo-style native Settings row, Aurora Pro Weapons, 00..08 categories across all 9 apps, and wave expansions ([2a46f3a](https://github.com/k4z3x0r/kazexor-patches/commit/2a46f3af8f7e128f85e21227ebde65dad740c593))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.139.0/patches-1.139.0.mpp",
+  "created_at": "2026-12-14T03:46:52",
+  "description": "## [1.139.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.1-dev.1...v1.139.1-dev.2) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **zalo:** lower AppTarget minSdk from 32 to 26 to support Android 8-12 (API 26-31) ([0e05fd8](https://github.com/k4z3x0r/kazexor-patches/commit/0e05fd87d0716285af59403048b5d1c07dc66770))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.139.1-dev.2/patches-1.139.1-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.139.0"
+  "version": "1.139.1-dev.2"
 }

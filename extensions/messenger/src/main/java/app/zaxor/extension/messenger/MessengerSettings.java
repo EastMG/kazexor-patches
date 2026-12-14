@@ -39,6 +39,7 @@ public final class MessengerSettings {
     public static final String KEY_PAUSED = "msg_master_paused";
     public static final String KEY_LANGUAGE = "msg_language";
     public static final String KEY_QUICK_PILL = "msg_show_quick_pill";
+    public static final String KEY_HIDE_IN_APP_SETTINGS = "msg_hide_in_app_settings";
     public static final String KEY_NOTE_LIMIT = "msg_note_char_limit";
     public static final String KEY_QUICKSNAP_AUTOSAVE = "msg_quicksnap_autosave";
     public static final String KEY_BUBBLES_MODE = "msg_bubbles_mode";
@@ -231,6 +232,14 @@ public final class MessengerSettings {
 
     public static void setQuickPillEnabled(boolean enabled) {
         putBoolean(KEY_QUICK_PILL, enabled);
+    }
+
+    public static boolean isHideInAppSettingsEntry() {
+        return getBooleanRaw(KEY_HIDE_IN_APP_SETTINGS, false);
+    }
+
+    public static void setHideInAppSettingsEntry(boolean hidden) {
+        putBoolean(KEY_HIDE_IN_APP_SETTINGS, hidden);
     }
 
     public static boolean isUiLightTheme() {
@@ -795,7 +804,7 @@ public final class MessengerSettings {
             return false;
         }
         if (KEY_LANGUAGE.equals(key)
-                || KEY_QUICK_PILL.equals(key) || KEY_NOTE_LIMIT.equals(key)
+                || KEY_QUICK_PILL.equals(key) || KEY_HIDE_IN_APP_SETTINGS.equals(key) || KEY_NOTE_LIMIT.equals(key)
                 || KEY_QUICKSNAP_AUTOSAVE.equals(key)
                 || KEY_BUBBLES_MODE.equals(key) || KEY_REFRESH_RATE_HZ.equals(key)
                 || KEY_STORY_RING_PCT.equals(key) || KEY_HOME_HEADER_TEXT.equals(key)
@@ -845,6 +854,7 @@ public final class MessengerSettings {
             JSONObject settings = new JSONObject();
             settings.put(KEY_LANGUAGE, getLanguage());
             settings.put(KEY_QUICK_PILL, isQuickPillEnabled());
+            settings.put(KEY_HIDE_IN_APP_SETTINGS, isHideInAppSettingsEntry());
             settings.put(KEY_NOTE_LIMIT, getNoteCharLimit());
             settings.put(KEY_QUICKSNAP_AUTOSAVE, isQuicksnapAutoSaveEnabled());
             settings.put(KEY_BUBBLES_MODE, getBubblesMode());

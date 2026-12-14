@@ -3038,6 +3038,22 @@ public final class MessengerSettingsDialog {
                 MessengerSettings::setQuickPillEnabled), 0);
 
         ui.insetRule(appearCard, 66);
+        ui.add(appearCard, buildSystemSwitchRow(
+                ui, MessengerVectorIcons.EYE_OFF, ui.light ? 0xFF6366F1 : 0xFF818CF8,
+                MessengerI18n.t("Ẩn mục Messenger X0R trong Cài đặt", "Hide in-app Aurora Settings entry"),
+                MessengerI18n.t("Giữ trang Cài đặt hoàn toàn nguyên bản; mở lại bằng cách nhấn giữ biểu tượng ứng dụng (Launcher Shortcut).",
+                        "Keeps Messenger Settings 100% stock; reopen anytime via app-icon long-press shortcut."),
+                MessengerSettings.isHideInAppSettingsEntry(), true,
+                hidden -> {
+                    MessengerSettings.setHideInAppSettingsEntry(hidden);
+                    if (hidden) {
+                        app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+                    } else {
+                        MessengerRuntime.attachSettingsBanner(activity);
+                    }
+                }), 0);
+
+        ui.insetRule(appearCard, 66);
         // Inline Language Selector Row
         LinearLayout langRow = ui.column();
         langRow.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(14));
