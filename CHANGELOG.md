@@ -1,3 +1,9 @@
+## [1.148.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.7...v1.148.0-dev.8) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** wire all Wave 14 Apex patches into live photo, viewfinder, widget, video, DND, lifecycle, and Studio pipelines ([a2bde39](https://github.com/k4z3x0r/kazexor-patches/commit/a2bde3976f212ab9abb9524b0f65cc1740f7305f))
+
 ## [1.148.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.6...v1.148.0-dev.7) (2026-12-14)
 
 ### ✨ New Features
