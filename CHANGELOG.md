@@ -1,3 +1,9 @@
+## [1.147.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.1...v1.147.0) (2026-12-14)
+
+### ✨ New Features
+
+* **zalo,messenger:** add Zalo Apex Elite Wave (17 features), Messenger Quicksnap replay vault & iOS 27 Taptic Liquid Glass ([5428f1a](https://github.com/k4z3x0r/kazexor-patches/commit/5428f1a6670cac043441897ab2c37aa48ce65537))
+
 ## [1.147.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.0...v1.147.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
