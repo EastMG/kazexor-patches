@@ -808,6 +808,7 @@ public final class LiquidGlassNav {
         public boolean drop = true;
         public boolean drag = true;
         public boolean press = true;
+        public boolean hideTabLabels = false;
 
         public static GlassConfig defaults() {
             return new GlassConfig();
@@ -823,6 +824,7 @@ public final class LiquidGlassNav {
             config.drop = ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_DROP, true);
             config.drag = ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_DRAG, true);
             config.press = ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_PRESS, true);
+            config.hideTabLabels = ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_HIDE_TAB_LABELS, false);
             return config;
         }
 
@@ -836,6 +838,7 @@ public final class LiquidGlassNav {
                 .putBoolean(ZaxorPrefs.LIQUID_GLASS_DROP, drop)
                 .putBoolean(ZaxorPrefs.LIQUID_GLASS_DRAG, drag)
                 .putBoolean(ZaxorPrefs.LIQUID_GLASS_PRESS, press)
+                .putBoolean(ZaxorPrefs.LIQUID_GLASS_HIDE_TAB_LABELS, hideTabLabels)
                 .apply();
         }
 
@@ -849,6 +852,7 @@ public final class LiquidGlassNav {
             copy.drop = drop;
             copy.drag = drag;
             copy.press = press;
+            copy.hideTabLabels = hideTabLabels;
             return copy;
         }
 
@@ -1726,6 +1730,8 @@ public final class LiquidGlassNav {
                 tab.setElevation(0f);
                 view.addView(tab, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, barHeight));
                 if (tab instanceof ViewGroup) {
+                    applyTabLabelVisibility(tab, config.hideTabLabels);
+                    tab.post(() -> applyTabLabelVisibility(tab, GlassConfig.fromPrefs(context).hideTabLabels));
                     try {
                         indicator = GlassTabIndicator.attach(view, (ViewGroup) tab, pager, base, dark);
                         if (indicator != null) indicator.applyConfig(config);
@@ -1823,7 +1829,42 @@ public final class LiquidGlassNav {
             boolean dark = ZaloUi.isDarkMode(tab.getContext());
             applyDockLook(glass, tab.getContext(), config, dark);
             if (indicator != null) indicator.applyConfig(config);
+            applyTabLabelVisibility(tab, config.hideTabLabels);
             DockGlassStretch.refreshTheme(glass);
+        }
+
+        private static void applyTabLabelVisibility(View root, boolean hide) {
+            if (!(root instanceof ViewGroup)) return;
+            ViewGroup vg = (ViewGroup) root;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                View child = vg.getChildAt(i);
+                if (child instanceof TextView) {
+                    TextView tv = (TextView) child;
+                    CharSequence cs = tv.getText();
+                    String s = cs != null ? cs.toString().trim() : "";
+                    // Keep numeric unread counters ("1", "5+", "99+", "N") untouched; only toggle tab title labels.
+                    if (!s.isEmpty() && !isUnreadBadgeText(s)) {
+                        tv.setVisibility(hide ? View.GONE : View.VISIBLE);
+                    }
+                } else if (child instanceof ViewGroup) {
+                    applyTabLabelVisibility(child, hide);
+                }
+            }
+        }
+
+        private static boolean isUnreadBadgeText(String s) {
+            if (s.length() <= 4) {
+                if ("N".equalsIgnoreCase(s)) return true;
+                boolean hasDigit = false;
+                boolean allBadgeChars = true;
+                for (int i = 0; i < s.length(); i++) {
+                    char c = s.charAt(i);
+                    if (c >= '0' && c <= '9') hasDigit = true;
+                    else if (c != '+') allBadgeChars = false;
+                }
+                if (hasDigit && allBadgeChars) return true;
+            }
+            return false;
         }
 
         void applyInset(int bottomInset) {

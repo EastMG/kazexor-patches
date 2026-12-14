@@ -120,6 +120,7 @@ public final class LiquidGlassDialog {
     private CompoundButton dropSwitch;
     private CompoundButton dragSwitch;
     private CompoundButton pressSwitch;
+    private CompoundButton hideTabLabelsSwitch;
     private View dragRow;
     private TextView dragNote;
     private boolean binding;
@@ -325,6 +326,8 @@ public final class LiquidGlassDialog {
         dragRow = drag.row;
         dragNote = drag.note;
         pressSwitch = toggle(list, s.press, null, checked -> draft.press = checked).toggle;
+        hideTabLabelsSwitch = toggle(list, s.hideTabLabels, s.hideTabLabelsNote,
+            checked -> draft.hideTabLabels = checked).toggle;
 
         TextView note = ZaloUi.text(context, s.note, dark);
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
@@ -418,6 +421,7 @@ public final class LiquidGlassDialog {
                 dispersionSlider.set(draft.dispersion);
                 dropSwitch.setChecked(draft.drop);
                 pressSwitch.setChecked(draft.press);
+                if (hideTabLabelsSwitch != null) hideTabLabelsSwitch.setChecked(draft.hideTabLabels);
             }
             // Without the drop there is nothing to drag: shown off and disabled, the saved choice is kept.
             dragSwitch.setChecked(draft.drop && draft.drag);
@@ -646,6 +650,8 @@ public final class LiquidGlassDialog {
         final String drag;
         final String dragNote;
         final String press;
+        final String hideTabLabels;
+        final String hideTabLabelsNote;
         final String note;
         final String defaults;
         final String cancel;
@@ -679,6 +685,9 @@ public final class LiquidGlassDialog {
             drag = vi ? "Kéo giọt kính để chuyển mục" : "Drag the drop to switch tabs";
             dragNote = vi ? "Cần bật giọt kính" : "Needs the glass drop";
             press = vi ? "Hiệu ứng khi nhấn" : "Press effect";
+            hideTabLabels = vi ? "Ẩn chữ tiêu đề tab (chỉ hiện icon)" : "Hide tab titles (icons only)";
+            hideTabLabelsNote = vi ? "Ẩn chữ Tin nhắn, Cá nhân... để tránh đè lên biểu tượng trên thanh kính lỏng"
+                : "Hides bottom tab labels to prevent text overlapping icons on the liquid glass dock";
             note = vi ? "Thay đổi áp dụng ngay cho thanh điều hướng, kính lỏng Chat/Tìm kiếm & thanh lọc tin nhắn."
                 : "Changes apply immediately to the navigation bar, Chat/Search glass, and inbox filter bar.";
             defaults = vi ? "Mặc định" : "Default";
