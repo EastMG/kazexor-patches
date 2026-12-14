@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T11:09:17",
-  "description": "## [1.146.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.145.0...v1.146.0) (2026-12-14)\n\n### ✨ New Features\n\n* **spotify:** consolidate 94 features into 48 flagship patches with 20 audiophile & cross-platform engines ([2aa8a0f](https://github.com/k4z3x0r/kazexor-patches/commit/2aa8a0fcd11d13a788ab338a65ce64b18375e58e))\n\n### 🐛 Bug Fixes\n\n* **instagram,photos,shared-ui:** fix Instagram Hub fragment watcher & launcher shortcut eviction ([#194](https://github.com/k4z3x0r/kazexor-patches/issues/194)), add Photos Storage Hygiene image previews & Select All toggle ([#195](https://github.com/k4z3x0r/kazexor-patches/issues/195)) ([ca131a3](https://github.com/k4z3x0r/kazexor-patches/commit/ca131a3648cd234b1f26f1dfec1b57f3641b0d4e))\n* **instagram:** prevent duplicate launcher icons and clean up blocked gesture cancellation ([4eba0ad](https://github.com/k4z3x0r/kazexor-patches/commit/4eba0ad34290d544d8b55a58113b5ab812c471d6))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.146.0/patches-1.146.0.mpp",
+  "created_at": "2026-12-14T13:33:18",
+  "description": "## [1.146.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.0...v1.146.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **netflix:** expand relative manifest component names and rewrite custom permissions in ClonePackagePatch ([b39e4c8](https://github.com/k4z3x0r/kazexor-patches/commit/b39e4c8bbf6889aaaa05b4ac7c40ca67de6e297e))\n* **spotify:** hook Android 13+ PackageInfoFlags & hasSigningCertificate, keep signature trust in Safe Mode, add Material You Accent Studio ([9767041](https://github.com/k4z3x0r/kazexor-patches/commit/9767041b8e0cc0b6340f0c58126c1b4abf65772f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.146.1/patches-1.146.1.mpp",
   "signature_download_url": "",
-  "version": "1.146.0"
+  "version": "1.146.1"
 }
