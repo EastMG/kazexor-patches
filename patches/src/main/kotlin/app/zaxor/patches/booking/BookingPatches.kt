@@ -452,3 +452,35 @@ val bkRatingNagSilencerPatch = bytecodePatch(
         markBookingFeatureApplied(BookingFeatureId.RATING_NAG_SILENCER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val bkTotalPriceFirstHighlightPatch = bytecodePatch(
+    name = "Booking Total-Price-First Focus Guard",
+    description = "Keeps comparison screens clean and awake so taxes and hidden fees stay clear. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.TOTAL_PRICE_FIRST_HIGHLIGHT)
+    }
+}
+
+@Suppress("unused")
+val bkOfflineConfirmationVaultPatch = bytecodePatch(
+    name = "Booking Offline Confirmation Privacy Vault",
+    description = "Secures itinerary and booking code views behind Biometric Lock & FLAG_SECURE. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.OFFLINE_CONFIRMATION_VAULT)
+    }
+}

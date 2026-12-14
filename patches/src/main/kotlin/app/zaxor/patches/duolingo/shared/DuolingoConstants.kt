@@ -64,4 +64,7 @@ internal object DuolingoFeatureId {
     const val FOCUS_ZEN_STUDY_MODE = "dl_focus_zen_mode"
     const val POST_LESSON_NAG_HIDER = "dl_post_lesson_nag_hider"
     const val LISTENING_VOLUME_CEILING = "dl_listening_volume_ceiling"
+    const val AUTO_FOCUS_KEYBOARD_STUDY = "dl_auto_focus_keyboard"
+    const val SLOW_AUDIO_REPLAY_ERGONOMICS = "dl_slow_audio_replay"
+    const val STUDY_POMODORO_TIMER = "dl_study_pomodoro_timer"
 }

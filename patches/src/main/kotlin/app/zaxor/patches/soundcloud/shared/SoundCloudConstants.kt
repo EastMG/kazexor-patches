@@ -65,4 +65,7 @@ internal object SoundCloudFeatureId {
     const val WAVEFORM_COMMENT_HIDER = "sc_waveform_comment_hider"
     const val SLEEP_FADEOUT_TIMER = "sc_sleep_fadeout_timer"
     const val AUDIO_VOLUME_CEILING = "sc_audio_volume_ceiling"
+    const val AUTO_SKIP_SHORT_PREVIEWS = "sc_auto_skip_short_previews"
+    const val BASS_NIGHT_NORMALIZER = "sc_bass_night_normalizer"
+    const val COVER_ART_METADATA_SAVER = "sc_cover_art_metadata_saver"
 }

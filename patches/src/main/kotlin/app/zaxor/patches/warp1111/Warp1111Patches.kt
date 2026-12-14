@@ -435,3 +435,65 @@ val wpTunnelAwakeGuardPatch = bytecodePatch(
         markWarp1111FeatureApplied(Warp1111FeatureId.TUNNEL_AWAKE_GUARD)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val wpAutoConnectHelperPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Fast Launch & Auto-Connect Helper",
+    description = "Streamlines launch transitions so you can toggle WARP/1.1.1.1 DNS immediately. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.AUTO_CONNECT_HELPER)
+    }
+}
+
+@Suppress("unused")
+val wpLiveLatencyRegionPillPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Live Endpoint & Latency Status",
+    description = "Shows quick diagnostic shortcuts to inspect Cloudflare edge latency and tunnel state. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.LIVE_LATENCY_REGION_PILL)
+    }
+}
+
+@Suppress("unused")
+val wpSplitTunnelVnPresetPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Banking & Local Split-Tunnel Guide",
+    description = "Provides a built-in split-tunneling checklist to keep banking OTPs smooth. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.SPLIT_TUNNEL_VN_PRESET)
+    }
+}
+
+@Suppress("unused")
+val wpDnsLeakQuickCheckPatch = bytecodePatch(
+    name = "1.1.1.1 WARP One-Tap DNS & IP Quick Check",
+    description = "Adds a one-tap Cloudflare trace check directly inside the Aurora Control Hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.DNS_LEAK_QUICK_CHECK)
+    }
+}

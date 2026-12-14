@@ -434,3 +434,50 @@ val dlListeningVolumeCeilingPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.LISTENING_VOLUME_CEILING)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val dlAutoFocusKeyboardStudyPatch = bytecodePatch(
+    name = "Duolingo Active Typing & Keyboard Study Guard",
+    description = "Supports distraction-free keyboard typing drills with steady screen focus. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.AUTO_FOCUS_KEYBOARD_STUDY)
+    }
+}
+
+@Suppress("unused")
+val dlSlowAudioReplayErgonomicsPatch = bytecodePatch(
+    name = "Duolingo Listening Replay & Clarity Guard",
+    description = "Keeps listening exercises clear with balanced headphone volume protection. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.SLOW_AUDIO_REPLAY_ERGONOMICS)
+    }
+}
+
+@Suppress("unused")
+val dlStudyPomodoroTimerPatch = bytecodePatch(
+    name = "Duolingo Study Session Pomodoro Timer",
+    description = "Shows a gentle break reminder after 20 minutes of continuous language study. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.STUDY_POMODORO_TIMER)
+    }
+}

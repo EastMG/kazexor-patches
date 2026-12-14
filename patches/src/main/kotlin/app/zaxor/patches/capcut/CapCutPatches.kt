@@ -523,3 +523,50 @@ val ccRenderCachePrunerPatch = bytecodePatch(
         markCapCutFeatureApplied(CapCutFeatureId.RENDER_CACHE_PRUNER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val ccDraftLocalBackupPatch = bytecodePatch(
+    name = "CapCut Local Project Draft Backup Utility",
+    description = "Provides safe local project draft backup & export helpers to Download/CapCutBackup. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.DRAFT_LOCAL_BACKUP)
+    }
+}
+
+@Suppress("unused")
+val ccTimelineLandscapePrecisionPatch = bytecodePatch(
+    name = "CapCut Timeline Precision & Landscape Lock",
+    description = "Enhances long timeline editing with high-refresh landscape stability. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.TIMELINE_LANDSCAPE_PRECISION)
+    }
+}
+
+@Suppress("unused")
+val ccCustomBrandLogoOverlayPatch = bytecodePatch(
+    name = "CapCut Custom Channel Watermark Guide",
+    description = "Displays an opt-in corner placement guide for consistent personal channel branding. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_BRAND_LOGO_OVERLAY)
+    }
+}

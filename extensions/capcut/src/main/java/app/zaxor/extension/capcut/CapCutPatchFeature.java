@@ -119,7 +119,19 @@ public enum CapCutPatchFeature {
     RENDER_CACHE_PRUNER("cc_render_cache_pruner", "cc_render_cache_pruner_on", false, Section.STUDIO,
             "Tự dọn rác render sau xuất video", "CapCut Render Cache Auto-Pruner",
             "Dọn sạch bộ đệm render tạm sau khi xuất video mà vẫn giữ nguyên bản nháp.",
-            "Prunes temporary render cache files on exit while keeping every project draft intact.");
+            "Prunes temporary render cache files on exit while keeping every project draft intact."),
+    DRAFT_LOCAL_BACKUP("cc_draft_local_backup", "cc_draft_local_backup_on", true, Section.STUDIO,
+            "Sao lưu bản nháp sang thư mục cục bộ", "CapCut Local Project Draft Backup Utility",
+            "Hỗ trợ sao lưu nhanh thư mục dự án nháp sang Download/CapCutBackup.",
+            "Provides safe local project draft backup & export helpers to Download/CapCutBackup."),
+    TIMELINE_LANDSCAPE_PRECISION("cc_timeline_landscape_precision", "cc_timeline_landscape_precision_on", false, Section.STUDIO,
+            "Khóa xoay ngang & zoom timeline siêu mượt", "CapCut Timeline Precision & Landscape Lock",
+            "Tối ưu dựng timeline dài với khóa xoay ngang và độ mượt 120Hz.",
+            "Enhances long timeline editing with high-refresh landscape stability."),
+    CUSTOM_BRAND_LOGO_OVERLAY("cc_custom_brand_logo_overlay", "cc_custom_brand_logo_overlay_on", false, Section.STUDIO,
+            "Khung căn lề chữ ký kênh cá nhân", "CapCut Custom Channel Watermark Guide",
+            "Hiển thị khung căn góc nhất quán khi chèn logo/chữ ký kênh cá nhân.",
+            "Displays an opt-in corner placement guide for consistent personal channel branding.");
 
     public enum Section {
         DECLUTTER("Chặn quảng cáo & Gọn sạch", "Ad-Free & Declutter"),

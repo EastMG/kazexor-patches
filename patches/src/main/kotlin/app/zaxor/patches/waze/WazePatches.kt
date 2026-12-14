@@ -438,3 +438,50 @@ val wzDrivingRatingSilencerPatch = bytecodePatch(
         markWazeFeatureApplied(WazeFeatureId.DRIVING_RATING_SILENCER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val wzHudCockpitSpeedometerPatch = bytecodePatch(
+    name = "Waze Cockpit Speedometer & Windshield HUD Mode",
+    description = "Enhances night driving readability with high-contrast OLED cockpit ergonomics. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HUD_COCKPIT_SPEEDOMETER)
+    }
+}
+
+@Suppress("unused")
+val wzPassengerTypingGuardPatch = bytecodePatch(
+    name = "Waze Passenger Input Convenience Guard",
+    description = "Reduces UI friction when a passenger updates route destinations. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.PASSENGER_TYPING_GUARD)
+    }
+}
+
+@Suppress("unused")
+val wzAutoBrightnessDayNightPatch = bytecodePatch(
+    name = "Waze Day/Night Auto-Brightness Comfort Boost",
+    description = "Balances crisp daytime visibility with glare-free nighttime OLED dimming. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.AUTO_BRIGHTNESS_DAY_NIGHT)
+    }
+}

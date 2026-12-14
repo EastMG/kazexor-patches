@@ -127,7 +127,23 @@ public enum FacebookPatchFeature {
     REELS_AUTO_MUTE("fb_reels_auto_mute", "fb_reels_auto_mute_on", false, Section.MEDIA_UX,
             "Tự hạ âm thanh Reels & Story", "Facebook Story & Reels Auto-Mute Guard",
             "Kiểm soát âm lượng đột ngột khi lướt Reels và Story.",
-            "Keeps sudden Reels and Story audio tame when scrolling in quiet environments.");
+            "Keeps sudden Reels and Story audio tame when scrolling in quiet environments."),
+    FORCE_HD_PHOTO("fb_force_hd_photo", "fb_force_hd_photo_on", true, Section.MEDIA_UX,
+            "Ép xem & tải ảnh chất lượng HD gốc", "Facebook Force HD Photo & Upload Quality",
+            "Ưu tiên hiển thị và tải lên ảnh chất lượng HD gốc không bị nén mờ.",
+            "Prefers high-resolution photo viewing and crisp upload quality on Wi-Fi and mobile data."),
+    STEALTH_TYPING_STORY_SEEN("fb_stealth_typing_story_seen", "fb_stealth_typing_story_seen_on", false, Section.PRIVACY,
+            "Xem Story & bình luận ẩn dấu vết", "Facebook Story & Comment Stealth Guard",
+            "Hạn chế gửi trạng thái đã xem Story và đang nhập khi tương tác.",
+            "Minimizes seen and typing presence leaks while viewing Stories and browsing comments."),
+    DISABLE_SWIPE_CAMERA_REELS("fb_disable_swipe_camera_reels", "fb_disable_swipe_camera_reels_on", false, Section.MEDIA_UX,
+            "Khóa vuốt nhầm mở Camera/Reels", "Facebook Disable Accidental Swipe-to-Camera & Reels",
+            "Ngăn thao tác vuốt ngang nhầm tay mở Camera hoặc Reels.",
+            "Prevents accidental horizontal swipes from opening Camera or Reels unexpectedly."),
+    COMMENT_SORT_NEWEST("fb_comment_sort_newest", "fb_comment_sort_newest_on", true, Section.FEED,
+            "Mặc định sắp xếp bình luận mới nhất", "Facebook Default Newest Comment Sort",
+            "Ưu tiên hiển thị bình luận mới nhất thay vì lọc Phù hợp nhất.",
+            "Prioritizes chronological newest comments instead of filtered Most Relevant sorting.");
 
     public enum Section {
         PRIVACY("Quyền riêng tư & Bảo mật", "Privacy & Security"),

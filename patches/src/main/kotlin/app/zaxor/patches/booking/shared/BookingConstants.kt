@@ -65,4 +65,6 @@ internal object BookingFeatureId {
     const val GENIUS_CROSSSELL_DECLUTTER = "bk_genius_crosssell_declutter"
     const val PREFERRED_PARTNER_HIDER = "bk_preferred_partner_hider"
     const val RATING_NAG_SILENCER = "bk_rating_nag_silencer"
+    const val TOTAL_PRICE_FIRST_HIGHLIGHT = "bk_total_price_highlight"
+    const val OFFLINE_CONFIRMATION_VAULT = "bk_offline_confirmation_vault"
 }

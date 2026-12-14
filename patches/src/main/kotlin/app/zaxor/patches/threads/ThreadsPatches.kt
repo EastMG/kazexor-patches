@@ -468,3 +468,35 @@ val thRepostSpamDeclutterPatch = bytecodePatch(
         markThreadsFeatureApplied(ThreadsFeatureId.REPOST_SPAM_DECLUTTER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val thThreadUnrollCopyPatch = bytecodePatch(
+    name = "Threads One-Tap Thread Unroll & Full Copy",
+    description = "Enables effortless text selection and copying across multi-reply author threads. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.THREAD_UNROLL_COPY)
+    }
+}
+
+@Suppress("unused")
+val thMediaCarouselVoiceSaverPatch = bytecodePatch(
+    name = "Threads High-Res Media, Carousel & Voice Saver",
+    description = "Provides clean high-resolution media and voice-note saving helpers in Threads. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.MEDIA_CAROUSEL_VOICE_SAVER)
+    }
+}

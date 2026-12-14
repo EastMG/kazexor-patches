@@ -78,4 +78,8 @@ internal object FacebookFeatureId {
     const val AUTO_REFRESH_GUARD = "fb_auto_refresh_guard"
     const val QUICK_TEXT_COPY = "fb_quick_text_copy"
     const val REELS_AUTO_MUTE = "fb_reels_auto_mute"
+    const val FORCE_HD_PHOTO = "fb_force_hd_photo"
+    const val STEALTH_TYPING_STORY_SEEN = "fb_stealth_typing_story_seen"
+    const val DISABLE_SWIPE_CAMERA_REELS = "fb_disable_swipe_camera_reels"
+    const val COMMENT_SORT_NEWEST = "fb_comment_sort_newest"
 }

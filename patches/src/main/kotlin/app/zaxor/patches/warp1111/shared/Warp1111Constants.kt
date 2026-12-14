@@ -64,4 +64,8 @@ internal object Warp1111FeatureId {
     const val CRASHLYTICS_TELEMETRY_TRIM = "wp_crashlytics_trim"
     const val DNS_QUICK_ACCESS = "wp_dns_quick_access"
     const val TUNNEL_AWAKE_GUARD = "wp_tunnel_awake_guard"
+    const val AUTO_CONNECT_HELPER = "wp_auto_connect_helper"
+    const val LIVE_LATENCY_REGION_PILL = "wp_live_latency_region_pill"
+    const val SPLIT_TUNNEL_VN_PRESET = "wp_split_tunnel_vn_preset"
+    const val DNS_LEAK_QUICK_CHECK = "wp_dns_leak_quick_check"
 }

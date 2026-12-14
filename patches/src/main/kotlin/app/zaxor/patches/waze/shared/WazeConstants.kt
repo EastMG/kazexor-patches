@@ -64,4 +64,7 @@ internal object WazeFeatureId {
     const val HUD_NIGHT_BRIGHTNESS = "wz_hud_night_brightness"
     const val THERMAL_SAFETY_MONITOR = "wz_thermal_safety_monitor"
     const val DRIVING_RATING_SILENCER = "wz_driving_rating_silencer"
+    const val HUD_COCKPIT_SPEEDOMETER = "wz_hud_cockpit_speedometer"
+    const val PASSENGER_TYPING_GUARD = "wz_passenger_typing_guard"
+    const val AUTO_BRIGHTNESS_DAY_NIGHT = "wz_auto_brightness_day_night"
 }

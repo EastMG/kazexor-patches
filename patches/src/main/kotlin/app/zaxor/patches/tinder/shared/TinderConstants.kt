@@ -64,4 +64,8 @@ internal object TinderFeatureId {
     const val SUPERLIKE_ACCIDENT_GUARD = "td_superlike_guard"
     const val CHAT_SCAM_LINK_GUARD = "td_chat_scam_guard"
     const val PROMO_NOISE_FILTER = "td_promo_noise_filter"
+    const val EMPTY_SPAM_PROFILE_FILTER = "td_empty_spam_profile_filter"
+    const val QUICK_BIO_TRANSLATOR = "td_quick_bio_translator"
+    const val DISABLE_SHAKE_AUTOPLAY = "td_disable_shake_autoplay"
+    const val STEALTH_LAUNCHER_ALIAS = "td_stealth_launcher_alias"
 }

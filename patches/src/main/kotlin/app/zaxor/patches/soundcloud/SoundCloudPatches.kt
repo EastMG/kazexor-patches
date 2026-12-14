@@ -451,3 +451,50 @@ val scAudioVolumeCeilingPatch = bytecodePatch(
         markSoundCloudFeatureApplied(SoundCloudFeatureId.AUDIO_VOLUME_CEILING)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val scAutoSkipShortPreviewsPatch = bytecodePatch(
+    name = "SoundCloud Short Preview Snippet Guard",
+    description = "Flags and helps skip 30-second Go+ preview snippets during playlist playback. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.AUTO_SKIP_SHORT_PREVIEWS)
+    }
+}
+
+@Suppress("unused")
+val scBassNightNormalizerPatch = bytecodePatch(
+    name = "SoundCloud Warm Night Audio Normalizer",
+    description = "Smooths loudness jumps across user-uploaded remixes and DJ mixes. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.BASS_NIGHT_NORMALIZER)
+    }
+}
+
+@Suppress("unused")
+val scCoverArtMetadataSaverPatch = bytecodePatch(
+    name = "SoundCloud Cover Art & Clean Track Metadata Copy",
+    description = "Helps copy clean Artist - Title strings and high-res artwork without tracking params. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.COVER_ART_METADATA_SAVER)
+    }
+}

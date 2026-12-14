@@ -67,4 +67,6 @@ internal object ThreadsFeatureId {
     const val SPOILER_MUTE_SHIELD = "th_spoiler_mute_shield"
     const val LINK_SHIM_UNWRAPPER = "th_link_shim_unwrapper"
     const val REPOST_SPAM_DECLUTTER = "th_repost_spam_declutter"
+    const val THREAD_UNROLL_COPY = "th_thread_unroll_copy"
+    const val MEDIA_CAROUSEL_VOICE_SAVER = "th_media_carousel_voice_saver"
 }

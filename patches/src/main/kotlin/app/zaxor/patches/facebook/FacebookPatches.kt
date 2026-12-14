@@ -552,3 +552,65 @@ val fbReelsAutoMutePatch = bytecodePatch(
         markFacebookFeatureApplied(FacebookFeatureId.REELS_AUTO_MUTE)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val fbForceHdPhotoPatch = bytecodePatch(
+    name = "Facebook Force HD Photo & Upload Quality",
+    description = "Prefers high-resolution photo viewing and crisp upload quality on Wi-Fi and mobile data. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.FORCE_HD_PHOTO)
+    }
+}
+
+@Suppress("unused")
+val fbStealthTypingStorySeenPatch = bytecodePatch(
+    name = "Facebook Story & Comment Stealth Guard",
+    description = "Minimizes seen and typing presence leaks while viewing Stories and browsing comments. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.STEALTH_TYPING_STORY_SEEN)
+    }
+}
+
+@Suppress("unused")
+val fbDisableSwipeCameraReelsPatch = bytecodePatch(
+    name = "Facebook Disable Accidental Swipe-to-Camera & Reels",
+    description = "Prevents accidental horizontal swipes from opening Camera or Reels unexpectedly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DISABLE_SWIPE_CAMERA_REELS)
+    }
+}
+
+@Suppress("unused")
+val fbCommentSortNewestPatch = bytecodePatch(
+    name = "Facebook Default Newest Comment Sort",
+    description = "Prioritizes chronological newest comments instead of filtered Most Relevant sorting. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.COMMENT_SORT_NEWEST)
+    }
+}

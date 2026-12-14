@@ -436,3 +436,65 @@ val hpStudioVolumeGuardPatch = bytecodePatch(
         markHypicFeatureApplied(HypicFeatureId.STUDIO_VOLUME_GUARD)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val hpExifGpsPrivacyScrubberPatch = bytecodePatch(
+    name = "Hypic Export EXIF & GPS Privacy Scrubber",
+    description = "Protects location privacy by scrubbing sensitive GPS and device tags from exported photos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.EXIF_GPS_PRIVACY_SCRUBBER)
+    }
+}
+
+@Suppress("unused")
+val hpLosslessExportQualityLockPatch = bytecodePatch(
+    name = "Hypic High-Quality Export Preset Guard",
+    description = "Prioritizes maximum sharpness and minimal compression when saving portraits. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.LOSSLESS_EXPORT_QUALITY_LOCK)
+    }
+}
+
+@Suppress("unused")
+val hpSplitBeforeAfterComparatorPatch = bytecodePatch(
+    name = "Hypic Smooth 120Hz Before/After Comparator",
+    description = "Keeps the editor canvas locked at peak display refresh rate for crisp comparisons. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.SPLIT_BEFORE_AFTER_COMPARATOR)
+    }
+}
+
+@Suppress("unused")
+val hpPreserveOriginalTimestampPatch = bytecodePatch(
+    name = "Hypic Preserve Original Photo Timestamp",
+    description = "Helps maintain chronological gallery ordering for edited photos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.PRESERVE_ORIGINAL_TIMESTAMP)
+    }
+}

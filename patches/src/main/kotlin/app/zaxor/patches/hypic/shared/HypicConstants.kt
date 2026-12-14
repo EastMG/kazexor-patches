@@ -64,4 +64,8 @@ internal object HypicFeatureId {
     const val VIP_POPUP_DECLUTTER = "hp_vip_popup_declutter"
     const val EXPORT_CACHE_CLEANER = "hp_export_cache_cleaner"
     const val STUDIO_VOLUME_GUARD = "hp_studio_volume_guard"
+    const val EXIF_GPS_PRIVACY_SCRUBBER = "hp_exif_gps_scrubber"
+    const val LOSSLESS_EXPORT_QUALITY_LOCK = "hp_lossless_export_lock"
+    const val SPLIT_BEFORE_AFTER_COMPARATOR = "hp_split_before_after"
+    const val PRESERVE_ORIGINAL_TIMESTAMP = "hp_preserve_timestamp"
 }

@@ -76,4 +76,7 @@ internal object CapCutFeatureId {
     const val TEMPLATE_PREVIEW_MUTE = "cc_template_preview_mute"
     const val CLOUD_SYNC_NAG_SILENCER = "cc_cloud_sync_nag_silencer"
     const val RENDER_CACHE_PRUNER = "cc_render_cache_pruner"
+    const val DRAFT_LOCAL_BACKUP = "cc_draft_local_backup"
+    const val TIMELINE_LANDSCAPE_PRECISION = "cc_timeline_landscape_precision"
+    const val CUSTOM_BRAND_LOGO_OVERLAY = "cc_custom_brand_logo_overlay"
 }

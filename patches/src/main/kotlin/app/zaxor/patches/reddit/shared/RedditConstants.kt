@@ -66,4 +66,8 @@ internal object RedditFeatureId {
     const val RECOMMENDED_AI_HIDER = "rd_recommended_ai_hider"
     const val SPOILER_KEYWORD_SHIELD = "rd_spoiler_keyword_shield"
     const val SHAKE_REPORT_SILENCER = "rd_shake_report_silencer"
+    const val MEDIA_AUDIO_DOWNLOADER = "rd_media_audio_downloader"
+    const val COMPACT_MONOSPACE_READER = "rd_compact_monospace_reader"
+    const val AUTO_EXPAND_JUMP_PARENT = "rd_auto_expand_jump_parent"
+    const val ANONYMOUS_BROWSING_TOGGLE = "rd_anonymous_browsing_toggle"
 }

@@ -22,7 +22,7 @@ public class FacebookExtensionTest {
 
     @Test
     public void catalogHas24UniqueFeaturesAndStrictIsAppliedGating() {
-        assertEquals(29, FacebookPatchFeature.values().length);
+        assertEquals(33, FacebookPatchFeature.values().length);
         assertFalse(FacebookSettings.isActive(FacebookPatchFeature.SPONSORED_FILTER));
         FacebookSettings.markApplied(FacebookPatchFeature.SPONSORED_FILTER.id);
         assertTrue(FacebookSettings.isApplied(FacebookPatchFeature.SPONSORED_FILTER));

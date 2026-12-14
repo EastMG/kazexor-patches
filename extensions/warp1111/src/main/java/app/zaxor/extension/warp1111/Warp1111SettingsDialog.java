@@ -13,6 +13,8 @@ package app.zaxor.extension.warp1111;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +130,17 @@ public final class Warp1111SettingsDialog {
                 (sw, checked) -> {
                     Warp1111Settings.setFloatingPillEnabled(checked);
                     Warp1111Runtime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🌐 Kiểm tra nhanh IP / WARP / DNS Leak" : "🌐 Quick IP / WARP / DNS Trace Check",
+                1, v -> {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://1.1.1.1/cdn-cgi/trace"));
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trình duyệt kiểm tra" : "Unable to open trace URL", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (Warp1111PatchFeature.Section sec : Warp1111PatchFeature.Section.values()) {

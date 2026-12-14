@@ -466,3 +466,65 @@ val rdShakeReportSilencerPatch = bytecodePatch(
         markRedditFeatureApplied(RedditFeatureId.SHAKE_REPORT_SILENCER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val rdMediaAudioDownloaderPatch = bytecodePatch(
+    name = "Reddit Clean Media & DASH Video Saver Helper",
+    description = "Streamlines saving Reddit photos and audio-merged video clips cleanly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.MEDIA_AUDIO_DOWNLOADER)
+    }
+}
+
+@Suppress("unused")
+val rdCompactMonospaceReaderPatch = bytecodePatch(
+    name = "Reddit Compact Card & Monospace Code Reader",
+    description = "Improves technical subreddit readability with cleaner spacing and high-contrast text. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.COMPACT_MONOSPACE_READER)
+    }
+}
+
+@Suppress("unused")
+val rdAutoExpandJumpParentPatch = bytecodePatch(
+    name = "Reddit Auto-Expand & Next-Parent Comment Jump",
+    description = "Speeds up reading deep comment chains with quick parent-thread navigation. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.AUTO_EXPAND_JUMP_PARENT)
+    }
+}
+
+@Suppress("unused")
+val rdAnonymousBrowsingTogglePatch = bytecodePatch(
+    name = "Reddit Anonymous Browsing Quick-Toggle",
+    description = "Provides one-tap privacy focus and history minimization while browsing subreddits. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.ANONYMOUS_BROWSING_TOGGLE)
+    }
+}

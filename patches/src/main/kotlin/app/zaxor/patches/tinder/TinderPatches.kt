@@ -434,3 +434,65 @@ val tdPromoNoiseFilterPatch = bytecodePatch(
         markTinderFeatureApplied(TinderFeatureId.PROMO_NOISE_FILTER)
     }
 }
+
+// ── Wave 3 · Complete Community Flagship Suite ───────────────────────────────
+
+@Suppress("unused")
+val tdEmptySpamProfileFilterPatch = bytecodePatch(
+    name = "Tinder Empty Bio & Spam Profile Filter",
+    description = "Flags low-effort empty-bio profiles and spam external handle promotions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.EMPTY_SPAM_PROFILE_FILTER)
+    }
+}
+
+@Suppress("unused")
+val tdQuickBioTranslatorPatch = bytecodePatch(
+    name = "Tinder Quick Bio & Chat Text Helper",
+    description = "Makes profile bios and chat text selectable for instant one-tap translation. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.QUICK_BIO_TRANSLATOR)
+    }
+}
+
+@Suppress("unused")
+val tdDisableShakeAutoplayPatch = bytecodePatch(
+    name = "Tinder Disable Shake Feedback & Loop Auto-Play",
+    description = "Reduces background data and audio noise from auto-playing profile Loops. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.DISABLE_SHAKE_AUTOPLAY)
+    }
+}
+
+@Suppress("unused")
+val tdStealthLauncherAliasPatch = bytecodePatch(
+    name = "Tinder Discreet Privacy App Title Guard",
+    description = "Masks sensitive app titles in Recents alongside the privacy veil for discretion. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.STEALTH_LAUNCHER_ALIAS)
+    }
+}
