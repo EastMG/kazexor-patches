@@ -67,4 +67,70 @@ internal fun BytecodePatchContext.ensureWarp1111SplashHook() {
     )
 }
 
+internal fun BytecodePatchContext.ensureWarp1111TelemetryHook() {
+    val faCls = mutableClassDefByOrNull("Lcom/google/firebase/analytics/FirebaseAnalytics;")
+    faCls?.methods?.forEach { m ->
+        if (m.name == "setCurrentScreen" && m.returnType == "V" && m.implementation != null) {
+            if (m.implementation!!.instructions.none { it.toString().contains("Warp1111Hooks;->shouldSuppressTelemetry") }) {
+                m.addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                        move-result v0
+                        if-eqz v0, :zaxor_wp_allow_fa
+                        return-void
+                        :zaxor_wp_allow_fa
+                        nop
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+}
 
+internal fun BytecodePatchContext.ensureWarp1111SslPinningHook() {
+    val pinnerCls = mutableClassDefByOrNull("Lokhttp3/CertificatePinner;") ?: return
+    for (m in pinnerCls.methods) {
+        if ((m.name == "check" || m.name == "check\$okhttp") &&
+            m.returnType == "V" &&
+            m.implementation != null
+        ) {
+            if (m.implementation!!.instructions.any { it.toString().contains("Warp1111Hooks;->shouldBypassSslPinning") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBypassSslPinning()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wp_allow_pin
+                    return-void
+                    :zaxor_wp_allow_pin
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWarp1111UnlimitedUiHook() {
+    val accCls = mutableClassDefByOrNull("Lcom/cloudflare/app/data/warpapi/AccountData;") ?: return
+    for (m in accCls.methods) {
+        if ((m.name == "<init>" || m.name == "copy") &&
+            m.parameterTypes.size >= 2 &&
+            m.parameterTypes[1].toString() == "Lcom/cloudflare/app/data/warpapi/WarpPlusState;" &&
+            m.implementation != null
+        ) {
+            if (m.implementation!!.instructions.any { it.toString().contains("Warp1111Hooks;->shouldUseUnlimitedUi") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldUseUnlimitedUi()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wp_keep_state
+                    sget-object p2, Lcom/cloudflare/app/data/warpapi/WarpPlusState;->UNLIMITED:Lcom/cloudflare/app/data/warpapi/WarpPlusState;
+                    :zaxor_wp_keep_state
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

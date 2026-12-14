@@ -116,14 +116,7 @@ public final class Warp1111Runtime {
     }
 
     public static boolean shouldInterceptBackPress(Activity activity) {
-        if (activity == null || !Warp1111Settings.isActive(Warp1111PatchFeature.DOUBLE_BACK_EXIT)) return false;
-        long now = SystemClock.elapsedRealtime();
-        if (now - lastBackPressMs < 2000L) return false;
-        lastBackPressMs = now;
-        Toast.makeText(activity,
-                Warp1111Settings.isVietnamese() ? "Bấm Quay lại lần nữa để thoát 1.1.1.1 WARP" : "Press Back again to exit 1.1.1.1 WARP",
-                Toast.LENGTH_SHORT).show();
-        return true;
+        return false;
     }
 
     public static void applyPolicies(Activity activity) {
@@ -255,7 +248,7 @@ public final class Warp1111Runtime {
     }
 
     private static void scheduleDeclutter(final Activity activity) {
-        if (!(Warp1111Settings.isActive(Warp1111PatchFeature.FAST_SPLASH_BYPASS)) || activity.getWindow() == null) return;
+        if (!(Warp1111Settings.isActive(Warp1111PatchFeature.REFERRAL_UPSELL_HIDER)) || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
         decor.postDelayed(() -> scanAndHideCards(decor), 900L);
     }

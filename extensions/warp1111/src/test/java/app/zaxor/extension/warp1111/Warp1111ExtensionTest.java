@@ -32,6 +32,9 @@ public class Warp1111ExtensionTest {
         Warp1111Settings.markApplied(Warp1111PatchFeature.TELEMETRY_SHIELD.id);
         assertTrue(Warp1111Settings.isApplied(Warp1111PatchFeature.TELEMETRY_SHIELD));
         assertTrue(Warp1111Settings.isActive(Warp1111PatchFeature.TELEMETRY_SHIELD));
+        assertFalse(Warp1111Hooks.shouldBypassSslPinning());
+        assertFalse(Warp1111Hooks.shouldUseUnlimitedUi());
+        assertEquals(18, Warp1111PatchFeature.values().length);
     }
 
     @Test
