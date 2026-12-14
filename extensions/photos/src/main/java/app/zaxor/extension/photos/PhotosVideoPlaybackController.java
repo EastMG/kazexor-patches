@@ -75,6 +75,11 @@ public final class PhotosVideoPlaybackController {
     private static volatile boolean mutedThisSession;
     private static volatile boolean videoActivelyPlaying;
     private static final android.os.Handler UI_HANDLER = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final long SEEK_HIDE_DEBOUNCE_MS = 2800L;
+    private static final Runnable PENDING_HIDE_MINI_BAR = () -> {
+        videoActivelyPlaying = false;
+        postSyncTopViewerMiniBar(false);
+    };
     private static final Object AUDIO_FX_LOCK = new Object();
     private static volatile LoudnessEnhancer activeLoudnessEnhancer;
     private static volatile int activeLoudnessSessionId;
@@ -147,24 +152,33 @@ public final class PhotosVideoPlaybackController {
                 activeExoPlayer = new WeakReference<>(player);
                 mutedThisSession = false;
             }
-            videoActivelyPlaying = playWhenReady;
-            if (playWhenReady && PhotosSettings.isFeatureActive(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)) {
-                applyConfiguredPolicyToExo(player);
-                applyLoudnessToExo(player);
-                applyAutoLandscapeIfEnabled();
-                // Re-apply configured speed after 250ms in case Google Photos' native controller resets speed on ready (#202)
-                final float wantedSpeed = resolveEffectiveSpeed();
-                if (Math.abs(wantedSpeed - 1.0f) > 0.01f) {
-                    final WeakReference<Object> playerRef = new WeakReference<>(player);
-                    UI_HANDLER.postDelayed(() -> {
-                        Object p = playerRef.get();
-                        if (p != null && videoActivelyPlaying && PhotosSettings.isFeatureActive(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)) {
-                            applySpeedToExo(p, resolveEffectiveSpeed());
-                        }
-                    }, 250L);
+            if (playWhenReady) {
+                UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
+                videoActivelyPlaying = true;
+                if (PhotosSettings.isFeatureActive(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)) {
+                    applyConfiguredPolicyToExo(player);
+                    applyLoudnessToExo(player);
+                    applyAutoLandscapeIfEnabled();
+                    // Re-apply configured speed after 250ms & 750ms in case Google Photos' native seek/ready controller resets speed (#202)
+                    final float wantedSpeed = resolveEffectiveSpeed();
+                    if (Math.abs(wantedSpeed - 1.0f) > 0.01f) {
+                        final WeakReference<Object> playerRef = new WeakReference<>(player);
+                        Runnable reapply = () -> {
+                            Object p = playerRef.get();
+                            if (p != null && videoActivelyPlaying && PhotosSettings.isFeatureActive(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)) {
+                                applySpeedToExo(p, resolveEffectiveSpeed());
+                            }
+                        };
+                        UI_HANDLER.postDelayed(reapply, 250L);
+                        UI_HANDLER.postDelayed(reapply, 750L);
+                    }
                 }
+                postSyncTopViewerMiniBar(true);
+            } else {
+                // Debounce hiding on playWhenReady=false so tapping/scrubbing the timeline does not hide the mini-bar (#202)
+                UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
+                UI_HANDLER.postDelayed(PENDING_HIDE_MINI_BAR, SEEK_HIDE_DEBOUNCE_MS);
             }
-            postSyncTopViewerMiniBar(playWhenReady);
         }
         return playWhenReady;
     }
@@ -185,6 +199,7 @@ public final class PhotosVideoPlaybackController {
                 activeMediaPlayer = new WeakReference<>(mp);
                 mutedThisSession = false;
             }
+            UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
             videoActivelyPlaying = true;
             if (PhotosSettings.isFeatureActive(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)) {
                 applyConfiguredPolicyToMediaPlayer(mp);
@@ -319,6 +334,18 @@ public final class PhotosVideoPlaybackController {
                             break;
                         }
                     }
+                    // 3. Structural public-method fallback for R8-minified / ForwardingPlayer delegates (#202)
+                    if (!applied) {
+                        for (java.lang.reflect.Method m : player.getClass().getMethods()) {
+                            if (m.getReturnType() == void.class
+                                    && m.getParameterTypes().length == 1
+                                    && m.getParameterTypes()[0] == paramsCls) {
+                                AuroraReflectCache.invoke(player, m.getName(), new Class<?>[]{paramsCls}, paramsObj);
+                                applied = true;
+                                break;
+                            }
+                        }
+                    }
                 }
                 if (applied) break;
             }
@@ -373,6 +400,7 @@ public final class PhotosVideoPlaybackController {
         View existing = vg.findViewWithTag(VIDEO_BAR_TAG);
 
         if (!isViewer) {
+            UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
             videoActivelyPlaying = false;
         }
         boolean want = isViewer
@@ -405,6 +433,7 @@ public final class PhotosVideoPlaybackController {
         speedBtn.setTypeface(Typeface.DEFAULT_BOLD);
         speedBtn.setPadding(Math.round(8 * d), Math.round(4 * d), Math.round(8 * d), Math.round(4 * d));
         speedBtn.setOnClickListener(v -> {
+            if (hasActivePlayer()) UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
             float next = cycleNextSpeed();
             speedBtn.setText(formatSpeedLabel(next));
             Toast.makeText(activity,
@@ -420,6 +449,7 @@ public final class PhotosVideoPlaybackController {
         loopBtn.setTypeface(Typeface.DEFAULT_BOLD);
         loopBtn.setPadding(Math.round(8 * d), Math.round(4 * d), Math.round(6 * d), Math.round(4 * d));
         loopBtn.setOnClickListener(v -> {
+            if (hasActivePlayer()) UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
             boolean nextLoop = !PhotosSettings.isVideoLoopEnabled();
             PhotosSettings.setVideoLoopEnabled(nextLoop);
             loopBtn.setText(nextLoop ? "🔁 ON" : "🔁");
@@ -662,6 +692,8 @@ public final class PhotosVideoPlaybackController {
         resolvedSetRepeatMethod = "";
         resolvedSetVolumeMethod = "";
         resolvedSetPlayWhenReadyMethod = "setPlayWhenReady";
+        UI_HANDLER.removeCallbacks(PENDING_HIDE_MINI_BAR);
+        videoActivelyPlaying = false;
         holdBoostActive = false;
         preHoldSpeed = 1.0f;
         mutedThisSession = false;
