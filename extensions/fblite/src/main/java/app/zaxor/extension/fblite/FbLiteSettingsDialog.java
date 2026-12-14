@@ -192,6 +192,15 @@ public final class FbLiteSettingsDialog {
             actionRow.addView(cacheBtn, lp);
         }
 
+        if (FbLiteSettings.isApplied(FbLitePatchFeature.RECALLED_MESSAGE_VAULT)) {
+            TextView vaultBtn = makePill(activity, vi ? "Kho Tin" : "Msg Vault", 0xFF1E293B, 0xFFF59E0B, dp);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.setMarginStart(Math.round(8 * dp));
+            vaultBtn.setOnClickListener(v -> FbLiteApexVaultAndGuardEngine.showVaultDialog(activity));
+            actionRow.addView(vaultBtn, lp);
+        }
+
         coreCard.addView(actionRow);
         root.addView(coreCard);
 

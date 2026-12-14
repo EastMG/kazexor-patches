@@ -71,3 +71,55 @@ val fbLiteC2paGenAiProvenanceStripperPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_C2PA_STRIPPER) }
 }
+
+@Suppress("unused")
+val fbLiteProtocolPymkAndUpsellBlockerPatch = bytecodePatch(
+    name = "Facebook Lite Protocol PYMK And Upsell Blocker",
+    description = "Reversibly neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery inside unpacked Superpack secondary DEX files.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FBLITE)
+    category(CATEGORY_ADS_FEED)
+    dependsOn(fbLiteSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_PROTOCOL_PYMK) }
+}
+
+@Suppress("unused")
+val fbLiteProtocolMetaAiConsentBlockerPatch = bytecodePatch(
+    name = "Facebook Lite Protocol Meta AI Consent Blocker",
+    description = "Reversibly neutralizes FBLiteGenAINuxConsentStatusQuery and FBLiteGenAIWriteConsentMutation inside unpacked Superpack secondary DEX files.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FBLITE)
+    category(CATEGORY_ADS_FEED)
+    dependsOn(fbLiteSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_PROTOCOL_META_AI) }
+}
+
+@Suppress("unused")
+val fbLiteProtocolAntiUnsendShieldPatch = bytecodePatch(
+    name = "Facebook Lite Protocol Anti-Unsend Shield",
+    description = "Reversibly neutralizes msg.action.msyslite.GlobalMessageDelete inside unpacked Superpack secondary DEX files to block client-side global unsend actions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FBLITE)
+    category(CATEGORY_PRIVACY)
+    dependsOn(fbLiteSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_ANTI_UNSEND) }
+}
+
+@Suppress("unused")
+val fbLiteProtocolImpressionTelemetryShieldPatch = bytecodePatch(
+    name = "Facebook Lite Protocol Impression Telemetry Shield",
+    description = "Reversibly neutralizes FBLiteSafetyNoticeImpressionReportMutation and UpdateSharedLinkMetaDataMutation inside unpacked Superpack secondary DEX files.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FBLITE)
+    category(CATEGORY_PRIVACY)
+    dependsOn(fbLiteSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_IMPRESSION_TELEMETRY) }
+}

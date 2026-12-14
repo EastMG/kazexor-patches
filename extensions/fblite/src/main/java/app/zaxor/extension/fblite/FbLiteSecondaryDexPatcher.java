@@ -94,6 +94,45 @@ public final class FbLiteSecondaryDexPatcher {
                 "com.meta.genai.c2pa.C2paJni",
                 "com.meta.genai.c2pa.C2paJn_"
         ));
+        // 5. Tier-2 Protocol PYMK & Auto-EB Upsell Blocker
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_PROTOCOL_PYMK,
+                "FBLitePYMKQuery",
+                "FBLitePYMKQuer_"
+        ));
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_PROTOCOL_PYMK,
+                "FBLiteEncryptedBackupsAutoEBUpsellQuery",
+                "FBLiteEncryptedBackupsAutoEBUpsellQuer_"
+        ));
+        // 6. Tier-2 Protocol Meta AI Consent Blocker
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_PROTOCOL_META_AI,
+                "FBLiteGenAINuxConsentStatusQuery",
+                "FBLiteGenAINuxConsentStatusQuer_"
+        ));
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_PROTOCOL_META_AI,
+                "FBLiteGenAIWriteConsentMutation",
+                "FBLiteGenAIWriteConsentMutatio_"
+        ));
+        // 7. Tier-2 Protocol Anti-Unsend Shield (MSYS GlobalMessageDelete)
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_ANTI_UNSEND,
+                "msg.action.msyslite.GlobalMessageDelete",
+                "msg.action.msyslite.GlobalMessageDelet_"
+        ));
+        // 8. Tier-2 Protocol Impression & Link Metadata Telemetry Shield
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_IMPRESSION_TELEMETRY,
+                "FBLiteSafetyNoticeImpressionReportMutation",
+                "FBLiteSafetyNoticeImpressionReportMutatio_"
+        ));
+        RULES.add(new TokenRule(
+                FbLitePatchFeature.TIER2_IMPRESSION_TELEMETRY,
+                "UpdateSharedLinkMetaDataMutation",
+                "UpdateSharedLinkMetaDataMutatio_"
+        ));
     }
 
     private FbLiteSecondaryDexPatcher() {}

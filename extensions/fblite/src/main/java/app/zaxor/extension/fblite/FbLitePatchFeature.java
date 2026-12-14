@@ -417,6 +417,87 @@ public enum FbLitePatchFeature {
             "Neutralizes com.meta.genai.c2pa.ProvenanceSignerFactory and C2paJni in unpacked secondary DEXes.",
             "Vô hiệu hóa com.meta.genai.c2pa.ProvenanceSignerFactory và C2paJni gắn dấu AI vào ảnh tải lên.",
             false
+    ),
+    TIER2_PROTOCOL_PYMK(
+            "fblite_tier2_protocol_pymk",
+            Section.FEED_ADS,
+            "Protocol PYMK & Upsell Blocker",
+            "Chặn PYMK & Upsell Sao lưu tầng GraphQL",
+            "Neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLitePYMKQuery và FBLiteEncryptedBackupsAutoEBUpsellQuery ngay tầng GraphQL.",
+            false
+    ),
+    TIER2_PROTOCOL_META_AI(
+            "fblite_tier2_protocol_meta_ai",
+            Section.FEED_ADS,
+            "Protocol Meta AI Consent Blocker",
+            "Chặn Meta AI & GenAI tầng GraphQL",
+            "Neutralizes FBLiteGenAINuxConsentStatusQuery and FBLiteGenAIWriteConsentMutation in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLiteGenAINuxConsentStatusQuery và FBLiteGenAIWriteConsentMutation ngay tầng GraphQL.",
+            false
+    ),
+    TIER2_ANTI_UNSEND(
+            "fblite_tier2_anti_unsend",
+            Section.PRIVACY,
+            "Protocol Anti-Unsend Shield",
+            "Chống thu hồi tin nhắn tầng MSYS",
+            "Neutralizes msg.action.msyslite.GlobalMessageDelete in unpacked secondary DEXes to block client-side global delete actions.",
+            "Vô hiệu hóa msg.action.msyslite.GlobalMessageDelete trong secondary DEX để chặn hành động thu hồi/xóa toàn cục phía client.",
+            false
+    ),
+    TIER2_IMPRESSION_TELEMETRY(
+            "fblite_tier2_impression_telemetry",
+            Section.PRIVACY,
+            "Protocol Impression Telemetry Shield",
+            "Chặn báo cáo Impression & Link Metadata",
+            "Neutralizes FBLiteSafetyNoticeImpressionReportMutation and UpdateSharedLinkMetaDataMutation in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLiteSafetyNoticeImpressionReportMutation và UpdateSharedLinkMetaDataMutation trong secondary DEX.",
+            false
+    ),
+    RECALLED_MESSAGE_VAULT(
+            "fblite_recalled_message_vault",
+            Section.PRIVACY,
+            "Recalled Message Vault",
+            "Kho lưu tin nhắn chống thu hồi cục bộ",
+            "Captures visible chat messages into an offline 200-entry ring buffer so you can read recalled messages in the Hub.",
+            "Chụp nhanh tin nhắn vào kho cục bộ offline (200 tin) để đọc lại ngay cả khi bị đối phương thu hồi.",
+            false
+    ),
+    FORCE_SDR_ANTI_HDR(
+            "fblite_force_sdr_anti_hdr",
+            Section.APPEARANCE,
+            "Force SDR Anti-HDR Brightness",
+            "Chống chói sáng HDR khi xem Reels",
+            "Locks display color mode to SDR and prevents Reels HDR videos from spiking screen brightness at night.",
+            "Khóa chế độ màu SDR và chặn video Reels HDR tự đẩy độ sáng màn hình lên chói mắt vào ban đêm.",
+            false
+    ),
+    STORIES_REELS_SHELF_HIDER(
+            "fblite_stories_reels_shelf_hider",
+            Section.FEED_ADS,
+            "Stories & Reels Shelf Hider",
+            "Ẩn khay Stories & Reels đầu bảng tin",
+            "Hides the top Stories and Reels shelves for a clean, distraction-free text and posts news feed.",
+            "Ẩn hoàn toàn khay Stories và Reels trên đầu bảng tin cho trải nghiệm đọc bài tối giản.",
+            false
+    ),
+    ANTIPHISHING_PUNYCODE_GUARD(
+            "fblite_antiphishing_punycode_guard",
+            Section.SECURITY,
+            "Anti-Phishing Punycode Guard",
+            "Cảnh báo link lừa đảo & Punycode",
+            "Scans external links for xn-- Punycode homographs and lookalike domains before launching your browser.",
+            "Quét tên miền Punycode (xn--) và link giả mạo lừa đảo trước khi mở trình duyệt ngoài.",
+            true
+    ),
+    FLIP_TO_HIDE_PANIC(
+            "fblite_flip_to_hide_panic",
+            Section.SECURITY,
+            "Flip-to-Hide Panic Shield",
+            "Úp máy ẩn nhanh & khóa tức thì",
+            "Detects placing your phone face-down and immediately hides Facebook Lite to Home and engages App Lock.",
+            "Tự động ẩn Facebook Lite về màn hình chính và khóa PIN ngay khi bạn úp ngược điện thoại xuống bàn.",
+            false
     );
 
     public enum Section {

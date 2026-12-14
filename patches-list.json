@@ -6878,6 +6878,33 @@
       "options": []
     },
     {
+      "name": "Facebook Lite Anti-Phishing Punycode Guard",
+      "description": "Detects xn-- Punycode homograph and lookalike phishing domains before opening external links.",
+      "default": true,
+      "category": "Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Lite Aurora Control Hub",
       "description": "Installs the exclusive Aurora v6.0 Settings Hub entry, dynamic launcher shortcut, and opt-in floating quick-access pill (default OFF) with Safe Mode and strictly isApplied-gated controls.",
       "default": true,
@@ -7337,6 +7364,60 @@
       "options": []
     },
     {
+      "name": "Facebook Lite Flip-to-Hide Panic Shield",
+      "description": "Detects placing your phone face-down and immediately hides Facebook Lite to Home while engaging App Lock.",
+      "default": true,
+      "category": "Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Lite Force SDR Anti-HDR Brightness",
+      "description": "Locks window color mode to SDR and prevents HDR Reels videos from spiking screen brightness at night.",
+      "default": true,
+      "category": "Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Lite High Refresh Rate Lock",
       "description": "Requests the highest supported display refresh rate mode (90Hz/120Hz/144Hz) for fluid scrolling.",
       "default": true,
@@ -7661,6 +7742,33 @@
       "options": []
     },
     {
+      "name": "Facebook Lite Protocol Anti-Unsend Shield",
+      "description": "Reversibly neutralizes msg.action.msyslite.GlobalMessageDelete inside unpacked Superpack secondary DEX files to block client-side global unsend actions.",
+      "default": true,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Lite Protocol Ghost Read-Receipt Shield",
       "description": "Reversibly neutralizes msg.action.msyslite.MarkThreadAsRead inside unpacked Superpack secondary DEX files before ART loads them (100% non-root, Android 14+ DCL read-only safe).",
       "default": true,
@@ -7715,6 +7823,87 @@
       "options": []
     },
     {
+      "name": "Facebook Lite Protocol Impression Telemetry Shield",
+      "description": "Reversibly neutralizes FBLiteSafetyNoticeImpressionReportMutation and UpdateSharedLinkMetaDataMutation inside unpacked Superpack secondary DEX files.",
+      "default": true,
+      "category": "Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Lite Protocol Meta AI Consent Blocker",
+      "description": "Reversibly neutralizes FBLiteGenAINuxConsentStatusQuery and FBLiteGenAIWriteConsentMutation inside unpacked Superpack secondary DEX files.",
+      "default": true,
+      "category": "Ads & Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Lite Protocol PYMK And Upsell Blocker",
+      "description": "Reversibly neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery inside unpacked Superpack secondary DEX files.",
+      "default": true,
+      "category": "Ads & Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Lite Protocol Reels And Feed Ad Shield",
       "description": "Reversibly neutralizes FB_FEED_ADS_DELIVERY and Reels VPV ad actions inside unpacked Superpack secondary DEX files.",
       "default": true,
@@ -7746,6 +7935,33 @@
       "description": "Applies true #000000 OLED black decor, status bar, and navigation bar colors.",
       "default": true,
       "category": "Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Lite Recalled Message Vault",
+      "description": "Captures visible chat messages into a local offline 200-entry ring buffer viewable in Aurora Hub even after server-side unsend.",
+      "default": true,
+      "category": "Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.lite",
@@ -7933,6 +8149,33 @@
     {
       "name": "Facebook Lite Sponsored Surface Filter",
       "description": "Live-toggleable view-tree filter that hides Sponsored, Paid partnership, and Promoted cards.",
+      "default": true,
+      "category": "Ads & Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.lite",
+          "name": "Facebook Lite",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "542.0.0.7.103",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Lite Stories And Reels Shelf Hider",
+      "description": "Hides top Stories and Reels shelves from the news feed for a distraction-free reading layout.",
       "default": true,
       "category": "Ads & Feed",
       "compatiblePackages": [

@@ -137,4 +137,11 @@ public class FbLiteExtensionTest {
         String afterRestore = new String(dex, 64, payload.length, "UTF-8");
         assertTrue(afterRestore.contains("MarkThreadAsRead"));
     }
+
+    @Test
+    public void antiPhishingDetectsPunycodeAndLookalikeDomains() {
+        assertTrue(FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://xn--facebok-9za.com/login") != null);
+        assertTrue(FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://faceb00k-security.net/verify") != null);
+        assertEquals(null, FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://www.facebook.com/groups/123"));
+    }
 }

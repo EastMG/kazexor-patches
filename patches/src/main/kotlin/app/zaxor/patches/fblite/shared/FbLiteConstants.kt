@@ -88,6 +88,15 @@ internal object FbLiteFeatureId {
     const val TIER2_GHOST_TYPING = "fblite_tier2_ghost_typing"
     const val TIER2_PROTOCOL_ADS = "fblite_tier2_protocol_ads"
     const val TIER2_C2PA_STRIPPER = "fblite_tier2_c2pa_stripper"
+    const val TIER2_PROTOCOL_PYMK = "fblite_tier2_protocol_pymk"
+    const val TIER2_PROTOCOL_META_AI = "fblite_tier2_protocol_meta_ai"
+    const val TIER2_ANTI_UNSEND = "fblite_tier2_anti_unsend"
+    const val TIER2_IMPRESSION_TELEMETRY = "fblite_tier2_impression_telemetry"
+    const val RECALLED_MESSAGE_VAULT = "fblite_recalled_message_vault"
+    const val FORCE_SDR_ANTI_HDR = "fblite_force_sdr_anti_hdr"
+    const val STORIES_REELS_SHELF_HIDER = "fblite_stories_reels_shelf_hider"
+    const val ANTIPHISHING_PUNYCODE_GUARD = "fblite_antiphishing_punycode_guard"
+    const val FLIP_TO_HIDE_PANIC = "fblite_flip_to_hide_panic"
 
     val ALL: List<String> = listOf(
         SETTINGS_HUB,
@@ -135,5 +144,14 @@ internal object FbLiteFeatureId {
         TIER2_GHOST_TYPING,
         TIER2_PROTOCOL_ADS,
         TIER2_C2PA_STRIPPER,
+        TIER2_PROTOCOL_PYMK,
+        TIER2_PROTOCOL_META_AI,
+        TIER2_ANTI_UNSEND,
+        TIER2_IMPRESSION_TELEMETRY,
+        RECALLED_MESSAGE_VAULT,
+        FORCE_SDR_ANTI_HDR,
+        STORIES_REELS_SHELF_HIDER,
+        ANTIPHISHING_PUNYCODE_GUARD,
+        FLIP_TO_HIDE_PANIC,
     )
 }

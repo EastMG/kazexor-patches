@@ -83,8 +83,10 @@ public final class FbLiteRuntime {
                 FbLiteAppLock.onActivityResumed(activity);
                 enforceAudioRules(activity);
                 applyWindowPreferences(activity);
+                FbLiteApexVaultAndGuardEngine.applyForceSdrAntiHdr(activity);
                 applyFontScaleIfEnabled(activity);
                 if (!(activity instanceof FbLiteSettingsActivity)) {
+                    FbLiteApexVaultAndGuardEngine.registerFlipSensor(activity);
                     syncFloatingPill(activity);
                     syncExclusiveSettingsEntry(activity);
                     AuroraExclusiveSettingsEntry.ensureLauncherShortcut(
@@ -102,6 +104,7 @@ public final class FbLiteRuntime {
 
             @Override
             public void onActivityPaused(Activity activity) {
+                FbLiteApexVaultAndGuardEngine.unregisterFlipSensor();
                 resumedActivities = Math.max(0, resumedActivities - 1);
             }
 
@@ -366,6 +369,8 @@ public final class FbLiteRuntime {
             if (act != null && !act.isFinishing()) {
                 FbLiteSurfaceEngine.runDeclutterPass(act);
                 FbLiteSurfaceEngine.runNavBarDeclutterPass(act);
+                FbLiteApexVaultAndGuardEngine.hideStoriesAndReelsShelves(act);
+                FbLiteApexVaultAndGuardEngine.captureVisibleMessages(act);
                 FbLiteReelsAndFontEngine.applySystemFonts(act);
                 FbLiteReelsAndFontEngine.applyCopyStudioPass(act);
                 FbLiteReelsAndFontEngine.runCreatorProfileRoutingPass(act);

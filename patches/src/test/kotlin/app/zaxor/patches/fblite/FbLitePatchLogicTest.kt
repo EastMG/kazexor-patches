@@ -36,7 +36,7 @@ class FbLitePatchLogicTest {
         val javaEnum = File(root, "extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLitePatchFeature.java")
             .readText(Charsets.UTF_8)
         val javaIds = Regex(""""(fblite_[a-z0-9_]+)"""").findAll(javaEnum).map { it.groupValues[1] }.toList()
-        assertEquals(45, FbLiteFeatureId.ALL.size, "Expected 45 Facebook Lite feature IDs")
+        assertEquals(54, FbLiteFeatureId.ALL.size, "Expected 54 Facebook Lite feature IDs")
         assertEquals(FbLiteFeatureId.ALL, javaIds, "Kotlin FbLiteFeatureId.ALL must match Java FbLitePatchFeature enum 1-to-1")
     }
 
@@ -56,6 +56,6 @@ class FbLitePatchLogicTest {
                 count++
             }
         }
-        assertEquals(45, count, "Expected 45 modular Facebook Lite patches")
+        assertEquals(54, count, "Expected 54 modular Facebook Lite patches")
     }
 }

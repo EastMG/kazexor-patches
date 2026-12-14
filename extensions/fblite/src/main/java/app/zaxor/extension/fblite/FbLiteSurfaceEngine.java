@@ -134,6 +134,28 @@ public final class FbLiteSurfaceEngine {
                             url = FbLiteLinkSanitizer.sanitizeUrl(url);
                         }
                         if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                            if (FbLiteSettings.isFeatureActive(FbLitePatchFeature.ANTIPHISHING_PUNYCODE_GUARD)) {
+                                String risk = FbLiteApexVaultAndGuardEngine.analyzeUrlRisk(url);
+                                if (risk != null) {
+                                    final String safeUrl = url;
+                                    boolean vi = FbLiteSettings.isVietnamese();
+                                    new android.app.AlertDialog.Builder(activity)
+                                            .setTitle(vi ? "Cảnh báo liên kết đáng ngờ" : "Suspicious Link Warning")
+                                            .setMessage(risk + "\n\n" + safeUrl)
+                                            .setPositiveButton(vi ? "Vẫn mở" : "Open Anyway", (d, w) -> {
+                                                try {
+                                                    Intent ext = new Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl));
+                                                    ext.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                    activity.startActivity(ext);
+                                                } catch (Throwable ignored) {
+                                                }
+                                                activity.finish();
+                                            })
+                                            .setNegativeButton(vi ? "Chặn & Đóng" : "Block & Close", (d, w) -> activity.finish())
+                                            .show();
+                                    return true;
+                                }
+                            }
                             try {
                                 Intent ext = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                                 ext.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
