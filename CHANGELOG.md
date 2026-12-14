@@ -1,3 +1,9 @@
+## [1.147.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.3...v1.147.1-dev.4) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **instagram:** wire Flag-Secure unlocker bytecode hooks and live DM/View-Once vault ([#205](https://github.com/k4z3x0r/kazexor-patches/issues/205)) ([9fc09a2](https://github.com/k4z3x0r/kazexor-patches/commit/9fc09a227bb2898366a3b16f799aac7929e2e84e))
+
 ## [1.147.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.2...v1.147.1-dev.3) (2026-12-14)
 
 ### 🐛 Bug Fixes
