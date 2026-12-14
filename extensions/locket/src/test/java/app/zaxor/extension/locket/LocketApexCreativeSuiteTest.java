@@ -114,5 +114,11 @@ public class LocketApexCreativeSuiteTest {
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_private_posting_enabled", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("custom_widget_frame_upload_enabled", "false", allOn));
         assertEquals("🖼️ CUSTOM FRAME", LocketApexCreativeSuite.resolveVipFrameBadgeText(LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD));
+        // Native 2.4.1 adaptive long-video bitrate keeps 15s-60s clips under Firebase Storage's 6 MiB rule.
+        assertEquals(4_000_000, LocketVideoHelper.resolveNativeLongVideoBitrate(8_000L));
+        int br16 = LocketVideoHelper.resolveNativeLongVideoBitrate(16_000L);
+        int br60 = LocketVideoHelper.resolveNativeLongVideoBitrate(60_000L);
+        assertTrue("16s bitrate should stay < 2.8 Mbps so file < 6 MiB, got " + br16, br16 >= 1_500_000 && br16 <= 2_700_000);
+        assertTrue("60s bitrate should stay < 750 kbps so file < 6 MiB, got " + br60, br60 >= 480_000 && br60 <= 750_000);
     }
 }

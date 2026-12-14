@@ -37,8 +37,10 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.shared.smaliRegisterName
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -83,6 +85,10 @@ private val hitFriendLimitFingerprint = Fingerprint(
 private val videoRecordingMaxDurationParserFingerprint = Fingerprint(
     returnType = "J",
     strings = listOf("android_camera_video_recording", "maximum_duration"),
+)
+
+private val nativeVideoTranscodeBitrateFingerprint = Fingerprint(
+    strings = listOf("video/avc", "Not a video MIME type: %s"),
 )
 
 /**
@@ -343,6 +349,60 @@ internal val unlockLocketGoldPatch = patch {
                 }
                 for ((idx, reg) in indicesToLift) {
                     m.replaceInstruction(idx, "const-wide/32 v$reg, 0x2000000")
+                }
+            }
+        }
+
+        // Native 2.4.1+ Media3 adaptive long-video bitrate hook:
+        // Replaces the hardcoded 4,000,000 bps (0x003d0900) VideoEncoderSettings bitrate with
+        // LocketVideoHelper.resolveNativeLongVideoBitrate(durationMs) so 15s-60s clips stay < 5.5 MiB
+        // and pass Firebase Storage's hard 6 MiB server rule cleanly.
+        nativeVideoTranscodeBitrateFingerprint.methodOrNull?.let { transcodeMethod ->
+            val mutableMethod = mutableClassDefBy(transcodeMethod.definingClass).methods.firstOrNull {
+                it.name == transcodeMethod.name &&
+                    it.parameterTypes == transcodeMethod.parameterTypes &&
+                    it.returnType == transcodeMethod.returnType
+            }
+            val insns = mutableMethod?.implementation?.instructions?.toList()
+            if (mutableMethod != null && insns != null) {
+                var durationLowReg = -1
+                var bitrateIdx = -1
+                var bitrateReg = -1
+                for (i in insns.indices) {
+                    val insn = insns[i]
+                    if (durationLowReg < 0 &&
+                        insn.opcode == Opcode.CMP_LONG &&
+                        insn is ThreeRegisterInstruction &&
+                        i > 0
+                    ) {
+                        val prev = insns[i - 1]
+                        if ((prev.opcode == Opcode.CONST_WIDE_16 || prev.opcode == Opcode.CONST_WIDE_32) &&
+                            prev is WideLiteralInstruction &&
+                            prev.wideLiteral == 2500L &&
+                            insn.registerB in 0..14
+                        ) {
+                            durationLowReg = insn.registerB
+                        }
+                    }
+                    if (insn.opcode == Opcode.CONST &&
+                        insn is NarrowLiteralInstruction &&
+                        insn is OneRegisterInstruction &&
+                        insn.narrowLiteral == 4_000_000
+                    ) {
+                        bitrateIdx = i
+                        bitrateReg = insn.registerA
+                        break
+                    }
+                }
+                if (durationLowReg in 0..14 && bitrateIdx >= 0 && bitrateReg in 0..255) {
+                    val durationHighReg = durationLowReg + 1
+                    mutableMethod.addInstructions(
+                        bitrateIdx + 1,
+                        """
+                            invoke-static {v$durationLowReg, v$durationHighReg}, Lapp/zaxor/extension/locket/LocketVideoHelper;->resolveNativeLongVideoBitrate(J)I
+                            move-result v$bitrateReg
+                        """.trimIndent(),
+                    )
                 }
             }
         }

@@ -811,6 +811,30 @@ public final class LocketVideoHelper {
         return false;
     }
 
+    /**
+     * Adaptive bitrate calculator for Locket Native 2.4.1+ Media3 long-video transcoding.
+     * Keeps 15s–60s H.264 uploads comfortably below Firebase Storage's hard 6 MiB server rule
+     * (~5.0 MiB target budget including audio &amp; MP4 container overhead) while preserving crisp
+     * 4 Mbps encoding on &lt;= 10s clips.
+     */
+    public static int resolveNativeLongVideoBitrate(long durationMs) {
+        int customKbps = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_VIDEO_BITRATE_KBPS);
+        int customBps = resolveCustomBitrateBps(customKbps);
+        if (customBps > 0) {
+            return customBps;
+        }
+        if (durationMs <= 10_000L) {
+            return 4_000_000;
+        }
+        double sec = durationMs / 1000.0d;
+        // 5.0 MiB total budget = ~41,500,000 bits minus 96 kbps AAC audio & container overhead.
+        long targetVideoBps = Math.round((41_500_000.0d / sec) - 96_000.0d);
+        int clamped = (int) Math.max(480_000L, Math.min(4_000_000L, targetVideoBps));
+        LocketPatchesLogger.info("Video", "Native 2.4.1 adaptive bitrate=" + (clamped / 1000)
+                + " kbps for " + durationMs + " ms clip (<=5.0 MiB server budget)");
+        return clamped;
+    }
+
     private static void stageCustomBitrateOnlyIfSet(boolean adaptiveActive) {
         if (!adaptiveActive) {
             return;
