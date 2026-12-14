@@ -4,6 +4,8 @@
 
 * **zalo,messenger:** add Zalo Apex Elite Wave (17 features), Messenger Quicksnap replay vault & iOS 27 Taptic Liquid Glass ([5428f1a](https://github.com/k4z3x0r/kazexor-patches/commit/5428f1a6670cac043441897ab2c37aa48ce65537))
 
+## [1.146.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.0...v1.146.1) (2026-12-14)
+
 ### 🐛 Bug Fixes
 
 * **netflix:** expand relative manifest component names and rewrite custom permissions in ClonePackagePatch ([b39e4c8](https://github.com/k4z3x0r/kazexor-patches/commit/b39e4c8bbf6889aaaa05b4ac7c40ca67de6e297e))
