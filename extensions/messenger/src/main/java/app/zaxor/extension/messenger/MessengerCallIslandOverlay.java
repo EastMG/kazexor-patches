@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerCallIslandOverlay.java
-// Java / Android API 26+ / Clean-Room iOS 27.3 RC Liquid Glass Dynamic Call Island Overlay
+// Java / Android API 26+ / Clean-Room iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island Overlay
 package app.zaxor.extension.messenger;
 
 import android.animation.Animator;
@@ -46,6 +46,8 @@ import android.os.Looper;
 import android.os.Parcelable;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -66,18 +68,20 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * Clean-room non-root iOS 27.3 RC Liquid Glass Dynamic Call Island overlay for incoming Messenger calls.
- * Features translucent optical Liquid Glass surface with real Android 12+ backdrop blur, rotating
- * dual-layer specular refraction rim, top/bottom glass caustic highlights, real caller avatar with
- * CallKit-style Messenger mini badge, symmetric 5-bar animated voice waveform, and glassy Apple
- * Decline / Accept vector phone buttons with an expanding emerald ring ripple.
+ * Clean-room non-root iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island overlay.
+ *
+ * <p>Replaces the stock Android {@code CallStyle} foreground notification with a minimal
+ * {@code IMPORTANCE_MIN} {@code CATEGORY_SERVICE} placeholder (keeping VoIP foreground service
+ * alive while completely suppressing the legacy Android/HyperOS call card), and renders an
+ * interactive optical Liquid Glass Dynamic Island supporting compact pill mode and swipe-down
+ * expanded iOS 27 call card mode.
  */
 @SuppressWarnings("unused")
 public final class MessengerCallIslandOverlay {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final long AUTO_DISMISS_MS = 38_000L;
     private static final long DEDUP_WINDOW_MS = 4_000L;
-    private static final String SILENT_ISLAND_CHANNEL_ID = "zaxor_ios_call_island_bg";
+    private static final String MIN_ISLAND_CHANNEL_ID = "zaxor_ios_call_island_min";
 
     private static volatile View activeIslandView;
     private static volatile WindowManager activeWindowManager;
@@ -93,7 +97,7 @@ public final class MessengerCallIslandOverlay {
 
     private MessengerCallIslandOverlay() {}
 
-    /** Hook entrypoint for {@code Service.startForeground(int, Notification[, int])}. Returns demoted notification when island takes over. */
+    /** Hook entrypoint for {@code Service.startForeground(int, Notification[, int])}. */
     public static Notification onForegroundNotification(Object serviceObj, int id, Notification notification) {
         Context ctx = (serviceObj instanceof Context)
                 ? ((Context) serviceObj).getApplicationContext()
@@ -101,7 +105,7 @@ public final class MessengerCallIslandOverlay {
         return handleIncomingNotification(ctx, id, notification);
     }
 
-    /** Hook entrypoint for {@code NotificationManager.notify([String,] int, Notification)}. Returns demoted notification when island takes over. */
+    /** Hook entrypoint for {@code NotificationManager.notify([String,] int, Notification)}. */
     public static Notification onSystemNotification(int id, Notification notification) {
         return handleIncomingNotification(MessengerSettings.getAppContext(), id, notification);
     }
@@ -143,7 +147,7 @@ public final class MessengerCallIslandOverlay {
             if (notifId != Integer.MIN_VALUE) {
                 activeNotificationId = notifId;
             }
-            return demoteStockHeadsUp(ctx.getApplicationContext(), notification);
+            return buildSilentPlaceholderNotification(ctx.getApplicationContext(), notification, caller);
         }
 
         final Bundle extras = notification.extras;
@@ -175,48 +179,63 @@ public final class MessengerCallIslandOverlay {
         final PendingIntent finalAccept = acceptPi != null ? acceptPi : contentPi;
         final PendingIntent finalDecline = declinePi;
         final Context appCtx = ctx.getApplicationContext();
-        final Bitmap avatarBmp = extractCircularAvatar(appCtx, notification);
+        final Bitmap avatarBmp = extractCircularAvatar(appCtx, notification, dp(appCtx, 68));
 
         activeNotificationId = notifId;
         lastShownCaller = caller;
         lastShownMs = now;
 
         MAIN.post(() -> showInternal(appCtx, caller, subtitle, isVideo, avatarBmp, finalAccept, finalDecline, contentPi));
-        return demoteStockHeadsUp(appCtx, notification);
+        return buildSilentPlaceholderNotification(appCtx, notification, caller);
     }
 
     /**
-     * Re-routes the stock call foreground notification onto an IMPORTANCE_LOW silent channel
-     * so Android keeps the VoIP foreground service alive without popping a duplicate stock heads-up banner.
+     * Replaces the legacy Android {@code CallStyle} notification with a clean {@code IMPORTANCE_MIN}
+     * {@code CATEGORY_SERVICE} foreground placeholder so Android keeps the VoIP service alive
+     * WITHOUT rendering the old Android/HyperOS call banner in heads-up OR the notification shade.
      */
-    private static Notification demoteStockHeadsUp(Context ctx, Notification original) {
+    private static Notification buildSilentPlaceholderNotification(Context ctx, Notification original, String caller) {
         if (ctx == null || original == null || Build.VERSION.SDK_INT < 26) return original;
         try {
             NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return original;
-            if (nm.getNotificationChannel(SILENT_ISLAND_CHANNEL_ID) == null) {
+            if (nm.getNotificationChannel(MIN_ISLAND_CHANNEL_ID) == null) {
                 NotificationChannel ch = new NotificationChannel(
-                        SILENT_ISLAND_CHANNEL_ID,
-                        MessengerI18n.t("Đảo cuộc gọi Kính Lỏng (nền)", "Liquid Glass Call Island (background)"),
-                        NotificationManager.IMPORTANCE_LOW
+                        MIN_ISLAND_CHANNEL_ID,
+                        MessengerI18n.t("Đảo cuộc gọi iOS 27 (ẩn nền)", "iOS 27 Call Island (silent bg)"),
+                        NotificationManager.IMPORTANCE_MIN
                 );
                 ch.setSound(null, null);
                 ch.enableVibration(false);
                 ch.enableLights(false);
                 ch.setShowBadge(false);
+                ch.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
                 nm.createNotificationChannel(ch);
             }
-            Notification.Builder b = Notification.Builder.recoverBuilder(ctx, original);
-            b.setChannelId(SILENT_ISLAND_CHANNEL_ID);
-            b.setFullScreenIntent(null, false);
+            Notification.Builder b = new Notification.Builder(ctx, MIN_ISLAND_CHANNEL_ID);
+            Icon small = original.getSmallIcon();
+            if (small != null) {
+                b.setSmallIcon(small);
+            } else {
+                b.setSmallIcon(android.R.drawable.stat_sys_phone_call);
+            }
+            b.setContentTitle("Messenger • " + caller);
+            b.setContentText(MessengerI18n.t("Đang hiển thị trên Đảo Kính Lỏng iOS 27", "Active in iOS 27 Liquid Glass Island"));
+            b.setCategory(Notification.CATEGORY_SERVICE);
+            b.setOngoing(true);
+            b.setOnlyAlertOnce(true);
+            b.setLocalOnly(true);
+            if (original.contentIntent != null) {
+                b.setContentIntent(original.contentIntent);
+            }
             return b.build();
         } catch (Throwable t) {
-            MessengerLogger.w("Call Island demoteStockHeadsUp fallback: " + t.getMessage());
+            MessengerLogger.w("Call Island placeholder fallback: " + t.getMessage());
             return original;
         }
     }
 
-    /** Displays an interactive preview of the iOS 27.3 RC Liquid Glass Call Island from Settings Hub. */
+    /** Displays an interactive preview of the iOS 27.3 RC Expandable Liquid Glass Call Island from Settings Hub. */
     public static void showPreview(Context ctx) {
         if (ctx == null) return;
         final Context appCtx = ctx.getApplicationContext();
@@ -230,6 +249,9 @@ public final class MessengerCallIslandOverlay {
 
     private static boolean isIncomingCallNotification(Notification n) {
         if (n == null) return false;
+        if (Build.VERSION.SDK_INT >= 26 && MIN_ISLAND_CHANNEL_ID.equals(n.getChannelId())) {
+            return false;
+        }
         Bundle extras = n.extras;
         String text = extras != null ? String.valueOf(extras.getCharSequence(Notification.EXTRA_TEXT, "")) : "";
         String lowText = text.toLowerCase(Locale.US);
@@ -281,7 +303,7 @@ public final class MessengerCallIslandOverlay {
         return "Messenger";
     }
 
-    private static Bitmap extractCircularAvatar(Context ctx, Notification n) {
+    private static Bitmap extractCircularAvatar(Context ctx, Notification n, int size) {
         if (ctx == null || n == null) return null;
         try {
             Icon icon = null;
@@ -294,7 +316,6 @@ public final class MessengerCallIslandOverlay {
             if (icon == null) return null;
             Drawable d = icon.loadDrawable(ctx);
             if (d == null) return null;
-            int size = dp(ctx, 52);
             Bitmap raw = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             Canvas c = new Canvas(raw);
             d.setBounds(0, 0, size, size);
@@ -334,63 +355,31 @@ public final class MessengerCallIslandOverlay {
             if (wm == null) return;
 
             DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
-            int pillWidth = Math.min(dp(ctx, 392), (int) (dm.widthPixels * 0.945f));
+            int pillWidth = Math.min(dp(ctx, 394), (int) (dm.widthPixels * 0.945f));
+            final int accentTint = isVideo ? 0xFF38BDF8 : 0xFF34D399;
 
-            // iOS 27.3 RC Optical Liquid Glass Dynamic Island container
-            final LiquidGlassCapsuleLayout pill = new LiquidGlassCapsuleLayout(ctx, isVideo ? 0xFF38BDF8 : 0xFF34D399);
-            pill.setOrientation(LinearLayout.HORIZONTAL);
-            pill.setGravity(Gravity.CENTER_VERTICAL);
-            pill.setPadding(dp(ctx, 13), dp(ctx, 12), dp(ctx, 13), dp(ctx, 12));
-            pill.setElevation(dp(ctx, 28));
-            pill.setClipChildren(false);
-            pill.setClipToPadding(false);
+            // Root Optical Liquid Glass Dynamic Island container (VERTICAL so it morphs cleanly on Swipe-Down!)
+            final LiquidGlassCapsuleLayout root = new LiquidGlassCapsuleLayout(ctx, accentTint);
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setPadding(dp(ctx, 13), dp(ctx, 12), dp(ctx, 13), dp(ctx, 10));
+            root.setElevation(dp(ctx, 28));
+            root.setClipChildren(false);
+            root.setClipToPadding(false);
 
-            // Left: 52dp circular caller photo with Liquid Glass halo + CallKit Messenger mini badge
+            // ── TOP COMPACT ROW (iOS 27.3 RC Dynamic Island Pill) ──
+            final LinearLayout compactRow = new LinearLayout(ctx);
+            compactRow.setOrientation(LinearLayout.HORIZONTAL);
+            compactRow.setGravity(Gravity.CENTER_VERTICAL);
+            compactRow.setClipChildren(false);
+
+            // Avatar + CallKit Messenger mini badge
             int avSize = dp(ctx, 52);
-            FrameLayout avatarFrame = new FrameLayout(ctx);
-            avatarFrame.setClipChildren(false);
+            FrameLayout avatarFrame = buildAvatarWithBadge(ctx, callerName, avatarBmp, avSize, dp(ctx, 18));
             LinearLayout.LayoutParams avFrameLp = new LinearLayout.LayoutParams(avSize, avSize);
             avFrameLp.rightMargin = dp(ctx, 12);
+            compactRow.addView(avatarFrame, avFrameLp);
 
-            if (avatarBmp != null) {
-                ImageView iv = new ImageView(ctx);
-                iv.setImageBitmap(avatarBmp);
-                iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                GradientDrawable ring = new GradientDrawable();
-                ring.setShape(GradientDrawable.OVAL);
-                ring.setStroke(Math.max(2, dp(ctx, 1)), 0x77FFFFFF);
-                iv.setBackground(ring);
-                iv.setPadding(dp(ctx, 1), dp(ctx, 1), dp(ctx, 1), dp(ctx, 1));
-                avatarFrame.addView(iv, new FrameLayout.LayoutParams(avSize, avSize));
-            } else {
-                String initial = (callerName != null && !callerName.isEmpty())
-                        ? callerName.substring(0, 1).toUpperCase(Locale.US) : "M";
-                TextView avatar = new TextView(ctx);
-                avatar.setText(initial);
-                avatar.setTextColor(Color.WHITE);
-                avatar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-                avatar.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-                avatar.setGravity(Gravity.CENTER);
-                GradientDrawable avBg = new GradientDrawable(
-                        GradientDrawable.Orientation.TL_BR,
-                        new int[]{0xFF00B2FF, 0xFF006AFF, 0xFFA033FF}
-                );
-                avBg.setShape(GradientDrawable.OVAL);
-                avBg.setStroke(Math.max(2, dp(ctx, 1)), 0x88FFFFFF);
-                avatar.setBackground(avBg);
-                avatarFrame.addView(avatar, new FrameLayout.LayoutParams(avSize, avSize));
-            }
-
-            // Mini Messenger CallKit app badge at bottom-right of avatar
-            int badgeSize = dp(ctx, 18);
-            MessengerMiniBadgeView badge = new MessengerMiniBadgeView(ctx);
-            FrameLayout.LayoutParams badgeLp = new FrameLayout.LayoutParams(badgeSize, badgeSize, Gravity.BOTTOM | Gravity.END);
-            badgeLp.rightMargin = -dp(ctx, 1);
-            badgeLp.bottomMargin = -dp(ctx, 1);
-            avatarFrame.addView(badge, badgeLp);
-            pill.addView(avatarFrame, avFrameLp);
-
-            // Center: iOS 27 typography — symmetric 5-bar waveform + subtle app label on top, luminous white name below
+            // Center caller info + 5-bar waveform
             LinearLayout infoCol = new LinearLayout(ctx);
             infoCol.setOrientation(LinearLayout.VERTICAL);
 
@@ -398,7 +387,7 @@ public final class MessengerCallIslandOverlay {
             subRow.setOrientation(LinearLayout.HORIZONTAL);
             subRow.setGravity(Gravity.CENTER_VERTICAL);
 
-            final IosWaveformView waveView = new IosWaveformView(ctx, isVideo ? 0xFF38BDF8 : 0xFF30D158);
+            final IosWaveformView waveView = new IosWaveformView(ctx, accentTint);
             LinearLayout.LayoutParams waveLp = new LinearLayout.LayoutParams(dp(ctx, 20), dp(ctx, 12));
             waveLp.rightMargin = dp(ctx, 6);
             subRow.addView(waveView, waveLp);
@@ -429,9 +418,14 @@ public final class MessengerCallIslandOverlay {
 
             LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             infoLp.rightMargin = dp(ctx, 10);
-            pill.addView(infoCol, infoLp);
+            compactRow.addView(infoCol, infoLp);
 
-            // Right: Glassy iOS 27.3 RC Decline & Accept circular buttons with expanding ring ripple on Accept
+            // Compact Decline & Accept buttons (hidden when expanded into full iOS 27 card)
+            final LinearLayout compactActions = new LinearLayout(ctx);
+            compactActions.setOrientation(LinearLayout.HORIZONTAL);
+            compactActions.setGravity(Gravity.CENTER_VERTICAL);
+            compactActions.setClipChildren(false);
+
             int btnSize = dp(ctx, 48);
             View declineBtn = makeLiquidGlassActionButton(
                     ctx, IosPhoneGlyphView.MODE_DECLINE,
@@ -445,7 +439,7 @@ public final class MessengerCallIslandOverlay {
             });
             LinearLayout.LayoutParams decLp = new LinearLayout.LayoutParams(btnSize, btnSize);
             decLp.rightMargin = dp(ctx, 10);
-            pill.addView(declineBtn, decLp);
+            compactActions.addView(declineBtn, decLp);
 
             FrameLayout acceptWrapper = new FrameLayout(ctx);
             acceptWrapper.setClipChildren(false);
@@ -464,34 +458,138 @@ public final class MessengerCallIslandOverlay {
                 dismissAnimated(true);
             });
             acceptWrapper.addView(acceptBtn, new FrameLayout.LayoutParams(btnSize, btnSize, Gravity.CENTER));
-            pill.addView(acceptWrapper, new LinearLayout.LayoutParams(btnSize, btnSize));
+            compactActions.addView(acceptWrapper, new LinearLayout.LayoutParams(btnSize, btnSize));
 
-            // Swipe-up to collapse smoothly back into the cutout, tap to expand full call screen
+            compactRow.addView(compactActions);
+            root.addView(compactRow, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // ── EXPANDED SECTION (revealed smoothly when user swipes down on the Island!) ──
+            final LinearLayout expandedPanel = new LinearLayout(ctx);
+            expandedPanel.setOrientation(LinearLayout.VERTICAL);
+            expandedPanel.setVisibility(View.GONE);
+            expandedPanel.setPadding(dp(ctx, 4), dp(ctx, 14), dp(ctx, 4), dp(ctx, 4));
+
+            // Subtle glass divider line
+            View divider = new View(ctx);
+            divider.setBackgroundColor(0x22FFFFFF);
+            LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 1));
+            divLp.bottomMargin = dp(ctx, 12);
+            expandedPanel.addView(divider, divLp);
+
+            // Live status pill row
+            TextView callMetaTv = new TextView(ctx);
+            callMetaTv.setText(isVideo
+                    ? MessengerI18n.t("Cuộc gọi video mã hóa đầu cuối • Vuốt lên để thu gọn", "End-to-end encrypted video call • Swipe up to collapse")
+                    : MessengerI18n.t("Cuộc gọi thoại Messenger • Vuốt lên để thu gọn", "Messenger voice call • Swipe up to collapse"));
+            callMetaTv.setTextColor(0xB8CBD5E1);
+            callMetaTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            callMetaTv.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            metaLp.bottomMargin = dp(ctx, 14);
+            expandedPanel.addView(callMetaTv, metaLp);
+
+            // Expanded 3-action Liquid Glass bar: Decline | Full Screen | Accept
+            LinearLayout expBtnRow = new LinearLayout(ctx);
+            expBtnRow.setOrientation(LinearLayout.HORIZONTAL);
+            expBtnRow.setGravity(Gravity.CENTER);
+
+            View expDecline = makeExpandedPillButton(
+                    ctx,
+                    MessengerI18n.t("Từ chối", "Decline"),
+                    IosPhoneGlyphView.MODE_DECLINE,
+                    0xEEFF453A, 0xF2D70015, 0x66FFA59E
+            );
+            expDecline.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                firePendingIntent(declinePi);
+                dismissAnimated(true);
+            });
+            LinearLayout.LayoutParams expBtnLp1 = new LinearLayout.LayoutParams(0, dp(ctx, 48), 1f);
+            expBtnLp1.rightMargin = dp(ctx, 10);
+            expBtnRow.addView(expDecline, expBtnLp1);
+
+            View expAccept = makeExpandedPillButton(
+                    ctx,
+                    MessengerI18n.t("Trả lời", "Accept"),
+                    isVideo ? IosPhoneGlyphView.MODE_VIDEO : IosPhoneGlyphView.MODE_ACCEPT,
+                    0xEE34E065, 0xF21FA844, 0x7786EFAC
+            );
+            expAccept.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                firePendingIntent(acceptPi);
+                dismissAnimated(true);
+            });
+            LinearLayout.LayoutParams expBtnLp2 = new LinearLayout.LayoutParams(0, dp(ctx, 48), 1f);
+            expBtnRow.addView(expAccept, expBtnLp2);
+            expandedPanel.addView(expBtnRow, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            root.addView(expandedPanel, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // Subtle iOS Liquid Glass grabber pill at bottom edge (hints swipe-down to expand)
+            View grabber = new View(ctx);
+            GradientDrawable grabBg = new GradientDrawable();
+            grabBg.setColor(0x40FFFFFF);
+            grabBg.setCornerRadius(dp(ctx, 2));
+            grabber.setBackground(grabBg);
+            LinearLayout.LayoutParams grabLp = new LinearLayout.LayoutParams(dp(ctx, 34), dp(ctx, 3));
+            grabLp.gravity = Gravity.CENTER_HORIZONTAL;
+            grabLp.topMargin = dp(ctx, 6);
+            root.addView(grabber, grabLp);
+
+            // Interactive Swipe-Down to Expand & Swipe-Up to Collapse/Dismiss
+            final boolean[] isExpanded = new boolean[]{false};
             final float[] downY = new float[1];
-            final boolean[] swiped = new boolean[1];
-            pill.setOnTouchListener((v, ev) -> {
+            final boolean[] dragging = new boolean[1];
+
+            final Runnable toggleExpand = () -> {
+                boolean next = !isExpanded[0];
+                isExpanded[0] = next;
+                AutoTransition tr = new AutoTransition();
+                tr.setDuration(260L);
+                tr.setInterpolator(new OvershootInterpolator(0.85f));
+                TransitionManager.beginDelayedTransition(root, tr);
+                expandedPanel.setVisibility(next ? View.VISIBLE : View.GONE);
+                compactActions.setVisibility(next ? View.GONE : View.VISIBLE);
+                root.setExpandedMode(next);
+            };
+
+            root.setOnTouchListener((v, ev) -> {
                 switch (ev.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         downY[0] = ev.getRawY();
-                        swiped[0] = false;
+                        dragging[0] = false;
                         return false;
                     case MotionEvent.ACTION_MOVE:
                         float dy = ev.getRawY() - downY[0];
-                        if (dy < -dp(ctx, 10)) {
-                            swiped[0] = true;
-                            v.setTranslationY(dy);
-                            v.setAlpha(Math.max(0.15f, 1f + dy / dp(ctx, 88)));
+                        if (Math.abs(dy) > dp(ctx, 12)) {
+                            dragging[0] = true;
+                            if (dy < 0 && !isExpanded[0]) {
+                                v.setTranslationY(dy);
+                                v.setAlpha(Math.max(0.18f, 1f + dy / dp(ctx, 90)));
+                            }
                             return true;
                         }
                         return false;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
-                        if (swiped[0]) {
+                        if (dragging[0]) {
                             float totalDy = ev.getRawY() - downY[0];
-                            if (totalDy < -dp(ctx, 32)) {
-                                dismissAnimated(true);
+                            if (totalDy > dp(ctx, 26) && !isExpanded[0]) {
+                                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                                toggleExpand.run();
+                            } else if (totalDy < -dp(ctx, 26)) {
+                                if (isExpanded[0]) {
+                                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                                    toggleExpand.run();
+                                } else {
+                                    dismissAnimated(true);
+                                }
                             } else {
-                                v.animate().translationY(0f).alpha(1f).setDuration(190L).start();
+                                v.animate().translationY(0f).alpha(1f).setDuration(180L).start();
                             }
                             return true;
                         }
@@ -501,7 +599,7 @@ public final class MessengerCallIslandOverlay {
                 }
             });
 
-            pill.setOnClickListener(v -> {
+            root.setOnClickListener(v -> {
                 firePendingIntent(contentPi != null ? contentPi : acceptPi);
                 dismissAnimated(true);
             });
@@ -524,7 +622,9 @@ public final class MessengerCallIslandOverlay {
             );
             lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
             lp.y = topOffset;
-            if (Build.VERSION.SDK_INT >= 28) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                Api30WindowHelper.enableCutoutAlways(lp);
+            } else if (Build.VERSION.SDK_INT >= 28) {
                 Api28WindowHelper.enableCutoutShortEdges(lp);
             }
             if (Build.VERSION.SDK_INT >= 31) {
@@ -532,17 +632,17 @@ public final class MessengerCallIslandOverlay {
             }
 
             // iOS 27.3 RC Fluid Spring Morph right out of the top-center cutout
-            pill.setPivotX(pillWidth / 2f);
-            pill.setPivotY(0f);
-            pill.setScaleX(0.20f);
-            pill.setScaleY(0.32f);
-            pill.setAlpha(0f);
+            root.setPivotX(pillWidth / 2f);
+            root.setPivotY(0f);
+            root.setScaleX(0.20f);
+            root.setScaleY(0.32f);
+            root.setAlpha(0f);
 
-            wm.addView(pill, lp);
+            wm.addView(root, lp);
             activeWindowManager = wm;
-            activeIslandView = pill;
+            activeIslandView = root;
 
-            pill.animate()
+            root.animate()
                     .scaleX(1f)
                     .scaleY(1f)
                     .alpha(1f)
@@ -585,16 +685,95 @@ public final class MessengerCallIslandOverlay {
             shimmer.setDuration(3600L);
             shimmer.setRepeatCount(ValueAnimator.INFINITE);
             shimmer.setInterpolator(new LinearInterpolator());
-            shimmer.addUpdateListener(anim -> pill.setSpecularAngle((Float) anim.getAnimatedValue()));
+            shimmer.addUpdateListener(anim -> root.setSpecularAngle((Float) anim.getAnimatedValue()));
             shimmer.start();
             activeShimmerAnimator = shimmer;
 
             MAIN.removeCallbacks(AUTO_DISMISS_TASK);
             MAIN.postDelayed(AUTO_DISMISS_TASK, AUTO_DISMISS_MS);
-            MessengerLogger.i("iOS 27.3 RC Liquid Glass Call Island shown for: " + callerName);
+            MessengerLogger.i("iOS 27.3 RC Expandable Liquid Glass Call Island shown for: " + callerName);
         } catch (Throwable t) {
             MessengerLogger.w("Call Island show failed: " + t.getMessage());
         }
+    }
+
+    private static FrameLayout buildAvatarWithBadge(
+            Context ctx, String callerName, Bitmap avatarBmp, int avSize, int badgeSize
+    ) {
+        FrameLayout frame = new FrameLayout(ctx);
+        frame.setClipChildren(false);
+        if (avatarBmp != null) {
+            ImageView iv = new ImageView(ctx);
+            iv.setImageBitmap(avatarBmp);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            GradientDrawable ring = new GradientDrawable();
+            ring.setShape(GradientDrawable.OVAL);
+            ring.setStroke(Math.max(2, dp(ctx, 1)), 0x77FFFFFF);
+            iv.setBackground(ring);
+            iv.setPadding(dp(ctx, 1), dp(ctx, 1), dp(ctx, 1), dp(ctx, 1));
+            frame.addView(iv, new FrameLayout.LayoutParams(avSize, avSize));
+        } else {
+            String initial = (callerName != null && !callerName.isEmpty())
+                    ? callerName.substring(0, 1).toUpperCase(Locale.US) : "M";
+            TextView avatar = new TextView(ctx);
+            avatar.setText(initial);
+            avatar.setTextColor(Color.WHITE);
+            avatar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+            avatar.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            avatar.setGravity(Gravity.CENTER);
+            GradientDrawable avBg = new GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    new int[]{0xFF00B2FF, 0xFF006AFF, 0xFFA033FF}
+            );
+            avBg.setShape(GradientDrawable.OVAL);
+            avBg.setStroke(Math.max(2, dp(ctx, 1)), 0x88FFFFFF);
+            avatar.setBackground(avBg);
+            frame.addView(avatar, new FrameLayout.LayoutParams(avSize, avSize));
+        }
+        MessengerMiniBadgeView badge = new MessengerMiniBadgeView(ctx);
+        FrameLayout.LayoutParams badgeLp = new FrameLayout.LayoutParams(badgeSize, badgeSize, Gravity.BOTTOM | Gravity.END);
+        badgeLp.rightMargin = -dp(ctx, 1);
+        badgeLp.bottomMargin = -dp(ctx, 1);
+        frame.addView(badge, badgeLp);
+        return frame;
+    }
+
+    private static View makeExpandedPillButton(
+            Context ctx, String label, int glyphMode, int topColor, int bottomColor, int rimColor
+    ) {
+        LinearLayout btn = new LinearLayout(ctx);
+        btn.setOrientation(LinearLayout.HORIZONTAL);
+        btn.setGravity(Gravity.CENTER);
+        btn.setPadding(dp(ctx, 14), 0, dp(ctx, 14), 0);
+
+        GradientDrawable body = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{topColor, bottomColor}
+        );
+        body.setCornerRadius(dp(ctx, 24));
+        body.setStroke(Math.max(2, dp(ctx, 1)), rimColor);
+
+        GradientDrawable dome = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x48FFFFFF, 0x0CFFFFFF, 0x00000000}
+        );
+        dome.setCornerRadius(dp(ctx, 24));
+
+        btn.setBackground(new LayerDrawable(new Drawable[]{body, dome}));
+        btn.setElevation(dp(ctx, 5));
+
+        IosPhoneGlyphView glyph = new IosPhoneGlyphView(ctx, glyphMode);
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(dp(ctx, 19), dp(ctx, 19));
+        glp.rightMargin = dp(ctx, 8);
+        btn.addView(glyph, glp);
+
+        TextView tv = new TextView(ctx);
+        tv.setText(label);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+        tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        btn.addView(tv);
+        return btn;
     }
 
     private static void dismissAnimated(boolean animate) {
@@ -685,7 +864,6 @@ public final class MessengerCallIslandOverlay {
         body.setShape(GradientDrawable.OVAL);
         body.setStroke(Math.max(2, dp(ctx, 1)), rimColor);
 
-        // Top glossy specular dome highlight (iOS 27 Liquid Glass button polish)
         GradientDrawable domeGloss = new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{0x52FFFFFF, 0x0EFFFFFF, 0x00000000}
@@ -719,7 +897,7 @@ public final class MessengerCallIslandOverlay {
 
     /**
      * Optical Liquid Glass capsule layout (iOS 27.3 RC aesthetic):
-     * frosted translucent dark glass body + caustic top/bottom light refraction + rotating specular rim.
+     * adapts corner radius smoothly between full pill (compact) and squircle card (expanded).
      */
     private static final class LiquidGlassCapsuleLayout extends LinearLayout {
         private final Paint bodyPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -730,14 +908,17 @@ public final class MessengerCallIslandOverlay {
         private final RectF innerBounds = new RectF();
         private final Matrix sweepMatrix = new Matrix();
         private final int tintColor;
+        private final float expandedRadiusPx;
         private SweepGradient rimShader;
         private float specularAngle = 0f;
+        private boolean expandedMode = false;
         private int lastW = -1;
         private int lastH = -1;
 
         LiquidGlassCapsuleLayout(Context ctx, int tintColor) {
             super(ctx);
             this.tintColor = tintColor;
+            this.expandedRadiusPx = dp(ctx, 32);
             setWillNotDraw(false);
             bodyPaint.setStyle(Paint.Style.FILL);
             topSheenPaint.setStyle(Paint.Style.FILL);
@@ -746,6 +927,11 @@ public final class MessengerCallIslandOverlay {
             innerRimPaint.setStyle(Paint.Style.STROKE);
             innerRimPaint.setStrokeWidth(Math.max(1.2f, dp(ctx, 1) * 0.7f));
             innerRimPaint.setColor(0x20FFFFFF);
+        }
+
+        void setExpandedMode(boolean expanded) {
+            this.expandedMode = expanded;
+            invalidate();
         }
 
         void setSpecularAngle(float deg) {
@@ -763,26 +949,23 @@ public final class MessengerCallIslandOverlay {
             }
             float pad = rimPaint.getStrokeWidth() / 2f;
             bounds.set(pad, pad, w - pad, h - pad);
-            float radius = h / 2f;
+            float radius = expandedMode ? Math.min(expandedRadiusPx, h / 2f) : (h / 2f);
 
             if (w != lastW || h != lastH) {
                 lastW = w;
                 lastH = h;
-                // Smoked optical Liquid Glass fill (lets real backdrop blur glow through)
                 bodyPaint.setShader(new LinearGradient(
                         0f, 0f, 0f, h,
                         new int[]{0xC8141923, 0xD8080B12, 0xE205070C},
                         new float[]{0f, 0.55f, 1f},
                         Shader.TileMode.CLAMP
                 ));
-                // Top optical refraction highlight + subtle bottom bounce
                 topSheenPaint.setShader(new LinearGradient(
                         0f, 0f, 0f, h,
                         new int[]{0x38FFFFFF, 0x10FFFFFF, 0x00000000, 0x14FFFFFF},
                         new float[]{0f, 0.24f, 0.62f, 1f},
                         Shader.TileMode.CLAMP
                 ));
-                // Rotating specular rim blending crisp white glass with subtle call accent tint
                 int softTint = (tintColor & 0x00FFFFFF) | 0x68000000;
                 rimShader = new SweepGradient(
                         w / 2f, h / 2f,
@@ -866,7 +1049,6 @@ public final class MessengerCallIslandOverlay {
             canvas.drawCircle(w / 2f, h / 2f, r, bgPaint);
             canvas.drawCircle(w / 2f, h / 2f, r, rimPaint);
 
-            // Crisp miniature Messenger lightning bolt
             bolt.reset();
             bolt.moveTo(w * 0.28f, h * 0.62f);
             bolt.lineTo(w * 0.46f, h * 0.36f);
@@ -970,7 +1152,6 @@ public final class MessengerCallIslandOverlay {
             float barW = w / (bars * 2f - 1f);
             float r = barW / 2f;
             float cy = h / 2f;
-            // Center bar slightly taller for authentic Apple Dynamic Island silhouette
             float[] envelope = {0.65f, 0.90f, 1.0f, 0.90f, 0.65f};
             for (int i = 0; i < bars; i++) {
                 double wave = 0.5 + 0.5 * Math.sin(phase + i * 1.05);
@@ -1010,6 +1191,13 @@ public final class MessengerCallIslandOverlay {
     private static final class Api28WindowHelper {
         static void enableCutoutShortEdges(WindowManager.LayoutParams lp) {
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        }
+    }
+
+    @TargetApi(30)
+    private static final class Api30WindowHelper {
+        static void enableCutoutAlways(WindowManager.LayoutParams lp) {
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
         }
     }
 

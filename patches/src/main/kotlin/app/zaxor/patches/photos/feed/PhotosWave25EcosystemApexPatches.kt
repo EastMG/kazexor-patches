@@ -33,6 +33,7 @@ import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
 import app.zaxor.patches.photos.shared.photosIndexAfterSuperCall
 import app.zaxor.patches.photos.shared.photosMethodRef
+import app.zaxor.patches.shared.insertSafeReturnVoidHook
 import app.zaxor.patches.photos.shared.photosMutable
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -168,12 +169,13 @@ val photosFloatingDockStoryTypographyPatch = bytecodePatch(
                 it.name == "onLayout" && it.returnType == "V" && it.parameterTypes.size == 5
             }
             if (onLayout != null && onLayout.implementation != null) {
-                val returnIdx = onLayout.instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-                if (returnIdx >= 0) {
-                    onLayout.addInstruction(
-                        returnIdx,
-                        "invoke-static {p0}, $HOOKS_CLASS->onFloatingTabBarLaidOut(Landroid/view/ViewGroup;)V",
-                    )
+                val inserted = insertSafeReturnVoidHook(
+                    method = onLayout,
+                    invokeInstruction = "invoke-static {p0}, $HOOKS_CLASS->onFloatingTabBarLaidOut(Landroid/view/ViewGroup;)V",
+                    patchLabel = "Photos FloatingTabBarLayout.onLayout",
+                    0,
+                )
+                if (inserted > 0) {
                     hookedAnchors++
                 }
             }
