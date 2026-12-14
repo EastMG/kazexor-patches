@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T04:56:26",
-  "description": "## [1.141.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.141.0) (2026-12-14)\n\n### ✨ New Features\n\n* **photos:** show live backed-up total photos & videos counter on Home, Hub & Settings ([59d6380](https://github.com/k4z3x0r/kazexor-patches/commit/59d63804af7d565547e8301703b75356f1add4cb))\n\n### 🐛 Bug Fixes\n\n* **spotify:** restore official APK signature trust on re-signed builds ([#179](https://github.com/k4z3x0r/kazexor-patches/issues/179), [#176](https://github.com/k4z3x0r/kazexor-patches/issues/176)) ([cce5173](https://github.com/k4z3x0r/kazexor-patches/commit/cce5173665ebe6375deebfd94fd8f299d01b9bfe))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.141.0/patches-1.141.0.mpp",
+  "created_at": "2026-12-14T05:18:33",
+  "description": "## [1.142.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0-dev.1) (2026-12-14)\n\n### ✨ New Features\n\n* **instagram:** add Custom Launcher Icon, 26 MobileConfig presets, and exact 250-patch consolidation ([43e2010](https://github.com/k4z3x0r/kazexor-patches/commit/43e201094990a9fbb11d2dbc111a843c6b247193))\n* **spotify:** add 4-layer clean-room ad blocker and 4 hidden labs (54 patches) ([95a0f49](https://github.com/k4z3x0r/kazexor-patches/commit/95a0f491076e18e068880a1b6690c2c4ca9c2601))\n\n### 🐛 Bug Fixes\n\n* **photos:** preserve official Google Photos icon and use Stock Pinwheel as default launcher preset ([ff1d854](https://github.com/k4z3x0r/kazexor-patches/commit/ff1d854e553acf8b13259753be85817be10346f5))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.142.0-dev.1/patches-1.142.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.141.0"
+  "version": "1.142.0-dev.1"
 }

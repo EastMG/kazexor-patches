@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.141.0",
+  "version": "1.142.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -650,6 +650,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AI AutoMix, Crossfade & Remote EQ Lab",
+      "description": "Unlocks 6 hidden Spotify audio transition & EQ flags (AutoMix, DJ AutoMix, Crossfade, Always-On Equalizer, Remote Device EQ) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2304,6 +2340,42 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Block playlist display ads & ad telemetry",
+      "description": "Disables 19 verified Spotify flags for playlist display/HTML/sponsored-video ads, Premium upsell dialogs, and ComScore ad telemetry (live-toggleable in Aurora Hub).",
+      "default": true,
+      "category": "01 · Ads & Upsell Blocker",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Block video ad pre-caching",
@@ -4409,13 +4481,13 @@
         {
           "key": "iconPreset",
           "title": "Initial launcher icon preset",
-          "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora).",
+          "description": "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "prism",
+          "default": "stock",
           "values": {
-            "Stock Pinwheel": "stock",
-            "KazeXor Prism Aperture (Default)": "prism",
+            "Stock Pinwheel (Default)": "stock",
+            "KazeXor Prism Aperture": "prism",
             "AMOLED Pure Black": "amoled",
             "Emerald Optical": "emerald",
             "Cyber Indigo": "indigo",
@@ -7694,6 +7766,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Free Jam Hosting & Listen-Along Lab",
+      "description": "Unlocks 6 hidden Spotify Jam & social listening flags (Free Jam hosting, Listen-Along lists, in-car Jam invites, Blend add-to, advanced curation) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -11327,6 +11435,52 @@
       "options": []
     },
     {
+      "name": "Instagram Custom Launcher Icon",
+      "description": "Replaces Instagram's launcher logo with any custom PNG/WebP icon path or switches to one of 13 built-in designer icons (Throwback, Neon, Flame, Floral, Kpop, Metal, Slime, etc.). [Packaging option: static + live switcher]",
+      "default": false,
+      "category": "08 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.android",
+          "name": "Instagram",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#E1306C",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.58.163",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "customIconPath",
+          "title": "Custom PNG/WebP icon path (optional)",
+          "description": "Absolute path to a square 192x192+ PNG/WebP file to replace Instagram's mipmap launcher icons.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "presetIcon",
+          "title": "Built-in Instagram Designer Icon Preset",
+          "description": "Choose: default, throwback, neon, flame, floral, kpop, metal, slime, felipe, haruko, humberto, ricky, uzo, or zipeng.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "default",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Instagram Custom Typeface & Apple Emoji Pack",
       "description": "Enables custom TTF font profiles, Story typography presets, and iOS-style emoji rendering preferences across Instagram text surfaces. [Off by default, toggle live in Aurora Hub]",
       "default": true,
@@ -14743,33 +14897,6 @@
       "description": "Enforces a configurable maximum Reels count per browsing session. [Off by default, toggle live in Aurora Hub]",
       "default": true,
       "category": "05 · Audio & Focus",
-      "compatiblePackages": [
-        {
-          "packageName": "com.instagram.android",
-          "name": "Instagram",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#E1306C",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Instagram Pin Saved Shortcut on Tab Bar",
-      "description": "Adds a quick Saved collections shortcut directly onto the bottom navigation bar. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
-      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.instagram.android",
@@ -19877,6 +20004,42 @@
       "options": []
     },
     {
+      "name": "Multi-Language Lyrics, Stickers & Car Lab",
+      "description": "Unlocks 8 hidden Spotify Lyrics client flags (multi-language translation, fullscreen anywhere, offline lyrics, stickers, Car Player lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Multi-Touch Navigation Zoom Controls (+/-)",
       "description": "Adds a clean-room floating +/- zoom cluster synthesizing smooth two-finger pinch gestures across all Google Maps versions.",
       "default": true,
@@ -19971,6 +20134,42 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Music Videos & Full-Length Switch Lab",
+      "description": "Unlocks 7 hidden Spotify Music Video client flags (animated Audio/MV switch, full-length MVs, settings toggle, MV lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -24451,6 +24650,42 @@
       "options": []
     },
     {
+      "name": "Smart audio-ad automatic volume mute",
+      "description": "Automatically mutes media volume whenever a server-injected audio ad plays and restores volume immediately when real music resumes (live-toggleable in Aurora Hub).",
+      "default": true,
+      "category": "01 · Ads & Upsell Blocker",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Smart auto-reply & quiet mode",
       "description": "Automatically replies to incoming messages matching your keyword rules or active Quiet Mode schedule via standard Android RemoteInput direct-reply with per-thread cooldown and anti-loop protection. [Toggle in Settings: Live]",
       "default": true,
@@ -27840,7 +28075,7 @@
     },
     {
       "name": "Zero-wait Esperanto ad slot interceptor",
-      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "description": "Intercepts all 4 Spotify Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "01 · Ads & Upsell Blocker",
       "compatiblePackages": [
