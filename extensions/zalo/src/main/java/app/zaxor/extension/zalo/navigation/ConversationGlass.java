@@ -57,6 +57,16 @@ public final class ConversationGlass {
             glass.setDynamicBackground(true);
             glass.setBackdropBaseColor(dark ? 0xFF000000 : LiquidGlassNav.LIGHT_GLASS_BASE_COLOR);
             LiquidGlassNav.styleOverlay(glass);
+            // Guaranteed frosted rounded-card fallback background so cross-window PopupWindow
+            // rendering (e.g. Samsung OneUI 8.0 / Android 16) never displays floating menu items
+            // without a visible card surface (#204).
+            android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+            cardBg.setColor(dark ? 0xE41A1F2B : 0xF0FFFFFF);
+            cardBg.setCornerRadius(radiusPx);
+            cardBg.setStroke(Math.max(1, Math.round(density)), dark ? 0x33FFFFFF : 0x220F172A);
+            glass.setBackground(cardBg);
+            glass.setClipToOutline(true);
+            glass.setElevation(10f * density);
             if (!ChatScreenGlass.isSoftBlurEnabled(popup.getContext())) {
                 glass.setForeground(LiquidGlassNav.createCrystalRimDrawable(dark, false, radiusPx));
             }

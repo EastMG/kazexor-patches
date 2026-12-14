@@ -428,8 +428,8 @@ val x0rQuicksnapDailyVaultPatch = bytecodePatch(
         // 1) Auto-capture every Quicksnap media item when MsgrQuicksnapMedia is constructed
         mutableClassDefByOrNull("Lcom/facebook/messaging/quicksnap/data/model/MsgrQuicksnapMedia;")
             ?.methods
-            ?.firstOrNull { it.name == "<init>" && it.implementation != null }
-            ?.let { ctor ->
+            ?.filter { it.name == "<init>" && it.implementation != null }
+            ?.forEach { ctor ->
                 val insns = ctor.implementation!!.instructions.toList()
                 for (i in insns.indices.reversed()) {
                     if (insns[i].opcode == Opcode.RETURN_VOID) {
@@ -486,7 +486,8 @@ val x0rQuicksnapDailyVaultPatch = bytecodePatch(
                         invoke-static {}, $QUICKSNAP_VAULT_CLASS->shouldBlockMarkSeen()Z
                         move-result v0
                         if-eqz v0, :x0r_qs_allow_seen
-                        const/4 v0, 0x0
+                        invoke-static {}, $QUICKSNAP_VAULT_CLASS->kotlinUnitOrNull()Ljava/lang/Object;
+                        move-result-object v0
                         return-object v0
                         :x0r_qs_allow_seen
                         nop

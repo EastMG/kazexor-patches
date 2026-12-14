@@ -16,15 +16,26 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.media.audiofx.PresetReverb;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.SeekBar;
+import android.widget.TextView;
 
+import java.lang.ref.WeakReference;
 import java.net.URI;
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -32,11 +43,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.WeakHashMap;
 
 @SuppressWarnings("unused")
 public final class SpotifyProAudioSuite {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private static final Handler UI_HANDLER = new Handler(Looper.getMainLooper());
+    private static final WeakHashMap<Activity, ViewTreeObserver.OnGlobalLayoutListener> ACCENT_LAYOUT_LISTENERS = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> TINTED_IMAGE_VIEWS = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> TINTED_TEXT_VIEWS = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> TINTED_BG_VIEWS = new WeakHashMap<>();
+    private static final long ACCENT_THROTTLE_MS = 350L;
+    private static volatile long lastAccentSweepMs = 0L;
     private static volatile PresetReverb presetReverb = null;
     private static volatile MediaPlayer lanPlayer = null;
     private static volatile String activeLanUrl = null;
@@ -164,37 +183,143 @@ public final class SpotifyProAudioSuite {
         return 0xFF1DB954;
     }
 
+    /** True if {@code color} belongs to Spotify's signature green accent palette (#1DB954, #1ED760, #169C46, etc.). */
+    public static boolean isSpotifyGreen(int color) {
+        int a = Color.alpha(color);
+        if (a < 128) return false;
+        int r = Color.red(color);
+        int g = Color.green(color);
+        int b = Color.blue(color);
+        return g >= 120 && (g - r) >= 45 && (g - b) >= 35 && r <= 115 && b <= 155;
+    }
+
     public static void applyAccentThemeToActivity(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity instanceof SpotifySettingsActivity) return;
         if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) return;
-        int accent = getActiveAccentColor();
-        if (accent == 0xFF1DB954) return;
+        final int accent = getActiveAccentColor();
         try {
             Window w = activity.getWindow();
             if (w == null) return;
-            int surfaceTint = Color.argb(
-                    255,
-                    (Color.red(accent) * 22) / 255,
-                    (Color.green(accent) * 22) / 255,
-                    (Color.blue(accent) * 22) / 255);
+            int surfaceTint = (accent == 0xFF1DB954)
+                    ? 0xFF000000
+                    : Color.argb(
+                            255,
+                            (Color.red(accent) * 26) / 255,
+                            (Color.green(accent) * 26) / 255,
+                            (Color.blue(accent) * 26) / 255);
             w.setNavigationBarColor(surfaceTint);
-            View decor = w.getDecorView();
+            final View decor = w.getDecorView();
             if (decor instanceof ViewGroup) {
-                tintProgressBars((ViewGroup) decor, ColorStateList.valueOf(accent), 0);
+                final ColorStateList tint = ColorStateList.valueOf(accent);
+                applyAccentToViewTree((ViewGroup) decor, accent, tint, 0);
+                final WeakReference<Activity> actRef = new WeakReference<>(activity);
+                Runnable delayedSweep = () -> {
+                    Activity a = actRef.get();
+                    if (a == null || a.isFinishing() || a.isDestroyed()) return;
+                    if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) return;
+                    Window win = a.getWindow();
+                    if (win == null) return;
+                    View d = win.getDecorView();
+                    if (d instanceof ViewGroup) {
+                        int cur = getActiveAccentColor();
+                        applyAccentToViewTree((ViewGroup) d, cur, ColorStateList.valueOf(cur), 0);
+                    }
+                };
+                UI_HANDLER.postDelayed(delayedSweep, 250L);
+                UI_HANDLER.postDelayed(delayedSweep, 800L);
+                attachAccentLayoutWatcher(activity, decor);
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private static void tintProgressBars(ViewGroup root, ColorStateList tint, int depth) {
-        if (root == null || depth > 7) return;
-        int count = Math.min(root.getChildCount(), 40);
+    private static void attachAccentLayoutWatcher(Activity activity, View decor) {
+        synchronized (ACCENT_LAYOUT_LISTENERS) {
+            if (ACCENT_LAYOUT_LISTENERS.containsKey(activity)) return;
+            final WeakReference<Activity> actRef = new WeakReference<>(activity);
+            ViewTreeObserver.OnGlobalLayoutListener listener = () -> {
+                long now = SystemClock.uptimeMillis();
+                if (now - lastAccentSweepMs < ACCENT_THROTTLE_MS) return;
+                Activity a = actRef.get();
+                if (a == null || a.isFinishing() || a.isDestroyed()) return;
+                if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) return;
+                int cur = getActiveAccentColor();
+                if (cur == 0xFF1DB954 && TINTED_IMAGE_VIEWS.isEmpty() && TINTED_TEXT_VIEWS.isEmpty() && TINTED_BG_VIEWS.isEmpty()) {
+                    return;
+                }
+                Window win = a.getWindow();
+                if (win == null) return;
+                View d = win.getDecorView();
+                if (d instanceof ViewGroup) {
+                    lastAccentSweepMs = now;
+                    applyAccentToViewTree((ViewGroup) d, cur, ColorStateList.valueOf(cur), 0);
+                }
+            };
+            try {
+                ViewTreeObserver vto = decor.getViewTreeObserver();
+                if (vto != null && vto.isAlive()) {
+                    vto.addOnGlobalLayoutListener(listener);
+                    ACCENT_LAYOUT_LISTENERS.put(activity, listener);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static void applyAccentToViewTree(ViewGroup root, int accent, ColorStateList tint, int depth) {
+        if (root == null || depth > 22) return;
+        Object tag = root.getTag();
+        if (tag instanceof String && ((String) tag).startsWith("aurora_")) return;
+        int count = Math.min(root.getChildCount(), 80);
         for (int i = 0; i < count; i++) {
             View child = root.getChildAt(i);
+            if (child == null) continue;
+            Object cTag = child.getTag();
+            if (cTag instanceof String && ((String) cTag).startsWith("aurora_")) continue;
+
             if (child instanceof ProgressBar) {
-                ((ProgressBar) child).setProgressTintList(tint);
-            } else if (child instanceof ViewGroup) {
-                tintProgressBars((ViewGroup) child, tint, depth + 1);
+                ProgressBar pb = (ProgressBar) child;
+                pb.setProgressTintList(tint);
+                pb.setIndeterminateTintList(tint);
+                if (child instanceof SeekBar) {
+                    ((SeekBar) child).setThumbTintList(tint);
+                }
+            } else if (child instanceof CompoundButton) {
+                ((CompoundButton) child).setButtonTintList(tint);
+            } else if (child instanceof ImageView) {
+                ImageView iv = (ImageView) child;
+                ColorStateList imgTint = iv.getImageTintList();
+                boolean wasTinted = Boolean.TRUE.equals(TINTED_IMAGE_VIEWS.get(iv));
+                if (wasTinted || (imgTint != null && isSpotifyGreen(imgTint.getDefaultColor()))) {
+                    iv.setImageTintList(tint);
+                    TINTED_IMAGE_VIEWS.put(iv, Boolean.TRUE);
+                }
+            } else if (child instanceof TextView) {
+                TextView tv = (TextView) child;
+                boolean wasTinted = Boolean.TRUE.equals(TINTED_TEXT_VIEWS.get(tv));
+                if (wasTinted || isSpotifyGreen(tv.getCurrentTextColor())) {
+                    tv.setTextColor(accent);
+                    TINTED_TEXT_VIEWS.put(tv, Boolean.TRUE);
+                }
+            }
+
+            // Background tint / solid Spotify-green pills & FABs (e.g. Play button, active chips)
+            ColorStateList bgTint = child.getBackgroundTintList();
+            boolean bgWasTinted = Boolean.TRUE.equals(TINTED_BG_VIEWS.get(child));
+            if (bgWasTinted || (bgTint != null && isSpotifyGreen(bgTint.getDefaultColor()))) {
+                child.setBackgroundTintList(tint);
+                TINTED_BG_VIEWS.put(child, Boolean.TRUE);
+            } else {
+                Drawable bg = child.getBackground();
+                if (bg instanceof ColorDrawable && isSpotifyGreen(((ColorDrawable) bg).getColor())) {
+                    child.setBackgroundTintList(tint);
+                    TINTED_BG_VIEWS.put(child, Boolean.TRUE);
+                }
+            }
+
+            if (child instanceof ViewGroup) {
+                applyAccentToViewTree((ViewGroup) child, accent, tint, depth + 1);
             }
         }
     }
@@ -205,9 +330,13 @@ public final class SpotifyProAudioSuite {
 
         static int getSystemAccent1(Context ctx) {
             try {
-                return ctx.getColor(android.R.color.system_accent1_500);
+                return ctx.getColor(android.R.color.system_accent1_300);
             } catch (Throwable ignored) {
-                return 0xFF1DB954;
+                try {
+                    return ctx.getColor(android.R.color.system_accent1_500);
+                } catch (Throwable ignored2) {
+                    return 0xFF1DB954;
+                }
             }
         }
     }
