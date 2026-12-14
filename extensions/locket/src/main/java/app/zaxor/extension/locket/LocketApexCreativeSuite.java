@@ -16,17 +16,22 @@ package app.zaxor.extension.locket;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.net.Uri;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -54,6 +59,10 @@ public final class LocketApexCreativeSuite {
     public static final String FRAME_VALENTINE = "SWEET_VALENTINE";
     public static final String FRAME_CYBERPUNK = "CYBERPUNK_NEON";
     public static final String FRAME_MIDAUTUMN = "MIDAUTUMN_FESTIVAL";
+    public static final String FRAME_CUSTOM_UPLOAD = "CUSTOM_UPLOAD";
+
+    private static final String CUSTOM_WIDGET_FRAME_FILE = "zaxor_custom_widget_frame.png";
+    private static final String KEY_PRIVATE_POSTING = "lp_apex_private_posting";
 
     private LocketApexCreativeSuite() {
     }
@@ -287,6 +296,7 @@ public final class LocketApexCreativeSuite {
         if (FRAME_VALENTINE.equals(f)) return "💖 VALENTINE";
         if (FRAME_CYBERPUNK.equals(f)) return "⚡ CYBERPUNK";
         if (FRAME_MIDAUTUMN.equals(f)) return "🥮 TRUNG THU";
+        if (FRAME_CUSTOM_UPLOAD.equals(f)) return "🖼️ CUSTOM FRAME";
         return "";
     }
 
@@ -457,6 +467,91 @@ public final class LocketApexCreativeSuite {
         boolean isNightWindow = hourOfDay >= 0 && hourOfDay < 6;
         boolean isLowBattery = batteryPercent >= 0 && batteryPercent < 15;
         return isNightWindow || isLowBattery;
+    }
+
+    // ── 10. Custom Widget Frame Upload (#18) & Private Posting Mode (#17) ───
+
+    public static File getCustomWidgetFrameFile(Context context) {
+        if (context == null) return null;
+        return new File(context.getFilesDir(), CUSTOM_WIDGET_FRAME_FILE);
+    }
+
+    public static boolean hasCustomWidgetFrame(Context context) {
+        File f = getCustomWidgetFrameFile(context);
+        return f != null && f.isFile() && f.length() > 0L;
+    }
+
+    public static boolean saveCustomWidgetFrame(Context context, Uri uri) {
+        if (context == null || uri == null) return false;
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream is = context.getContentResolver().openInputStream(uri)) {
+                if (is == null) return false;
+                BitmapFactory.decodeStream(is, null, bounds);
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false;
+            int sample = 1;
+            int maxDim = Math.max(bounds.outWidth, bounds.outHeight);
+            while (maxDim / sample > 1024) {
+                sample <<= 1;
+            }
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = sample;
+            Bitmap decoded;
+            try (InputStream is = context.getContentResolver().openInputStream(uri)) {
+                if (is == null) return false;
+                decoded = BitmapFactory.decodeStream(is, null, opts);
+            }
+            if (decoded == null) return false;
+            File outFile = getCustomWidgetFrameFile(context);
+            try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                return decoded.compress(Bitmap.CompressFormat.PNG, 95, fos);
+            } finally {
+                decoded.recycle();
+            }
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public static Bitmap loadCustomWidgetFrame(Context context) {
+        File f = getCustomWidgetFrameFile(context);
+        if (f == null || !f.isFile() || f.length() <= 0L) return null;
+        try {
+            return BitmapFactory.decodeFile(f.getAbsolutePath());
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    public static boolean clearCustomWidgetFrame(Context context) {
+        File f = getCustomWidgetFrameFile(context);
+        return f != null && f.exists() && f.delete();
+    }
+
+    public static Bitmap compositeCustomWidgetFrame(Bitmap photo, Bitmap customFrame) {
+        if (photo == null || customFrame == null) return photo;
+        int w = photo.getWidth();
+        int h = photo.getHeight();
+        if (w <= 0 || h <= 0) return photo;
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(out);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        // Draw custom frame as outer border backdrop, then center the photo cleanly inside a rounded matte.
+        c.drawBitmap(customFrame, null, new Rect(0, 0, w, h), p);
+        int border = Math.max(18, Math.round(Math.min(w, h) * 0.08f));
+        Rect inner = new Rect(border, border, w - border, h - border);
+        c.drawBitmap(photo, null, inner, p);
+        return out;
+    }
+
+    public static boolean isPrivatePostingEnabled() {
+        return "1".equals(LocketPatchesSettings.getExtraString(KEY_PRIVATE_POSTING, "0"));
+    }
+
+    public static void setPrivatePostingEnabled(Context context, boolean enabled) {
+        LocketPatchesSettings.setExtraString(context, KEY_PRIVATE_POSTING, enabled ? "1" : "0");
     }
 
     // ── Internal Math Helpers ────────────────────────────────────────────────

@@ -107,5 +107,12 @@ public class LocketApexCreativeSuiteTest {
         assertEquals("0.0", LocketNative223ConfigBridge.resolveOverrideWithGate("sentry_sample_rate", "1.0", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("streak_visualization", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("color_palette", "false", allOn));
+        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"recovery_enabled\":true"));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_locket_views_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_view_count_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_video_gallery_upload_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_private_posting_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("custom_widget_frame_upload_enabled", "false", allOn));
+        assertEquals("🖼️ CUSTOM FRAME", LocketApexCreativeSuite.resolveVipFrameBadgeText(LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD));
     }
 }

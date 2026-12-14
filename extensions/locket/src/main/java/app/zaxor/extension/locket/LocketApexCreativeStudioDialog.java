@@ -17,6 +17,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -121,7 +122,13 @@ public final class LocketApexCreativeStudioDialog {
             if (!lightMode[0].isEmpty()) {
                 img = LocketApexCreativeSuite.applyGoldenHourAndPrism(img, lightMode[0], 0.80f);
             }
-            if (!vipFrame[0].isEmpty()) {
+            if (LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD.equals(vipFrame[0])) {
+                Bitmap customFrame = LocketApexCreativeSuite.loadCustomWidgetFrame(activity.getApplicationContext());
+                if (customFrame != null) {
+                    img = LocketApexCreativeSuite.compositeCustomWidgetFrame(img, customFrame);
+                    customFrame.recycle();
+                }
+            } else if (!vipFrame[0].isEmpty()) {
                 String today = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
                 img = LocketApexCreativeSuite.renderAllInOnePolaroidCard(
                         img, today, "26°C ☀", "Việt Nam", "Locket Aurora Live", vipFrame[0]);
@@ -197,10 +204,11 @@ public final class LocketApexCreativeStudioDialog {
             rerender.run();
         }));
 
-        // Section 3: 7 VIP Polaroid Frames
-        root.addView(makeSectionLabel(activity, vi ? "🖼️ 7 Khung Polaroid VIP Độc Quyền" : "🖼️ 7 Exclusive VIP Polaroid Frames", dp));
+        // Section 3: 7 VIP Polaroid Frames + Custom Widget Frame Upload (#18)
+        root.addView(makeSectionLabel(activity, vi ? "🖼️ 7 Khung Polaroid VIP & Ảnh Khung Widget Riêng" : "🖼️ 7 VIP Polaroid Frames & Custom Widget Frame", dp));
         root.addView(makeChipRow(activity, dp, new String[][]{
                 { vi ? "Tắt khung" : "No Frame", "" },
+                { vi ? "🖼️ Ảnh Riêng" : "🖼️ Custom Frame", LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD },
                 { "🌸 20-10", LocketApexCreativeSuite.FRAME_20_10 },
                 { "👑 Royal Gold", LocketApexCreativeSuite.FRAME_ROYAL_GOLD },
                 { "🎃 Halloween", LocketApexCreativeSuite.FRAME_HALLOWEEN },
@@ -212,6 +220,54 @@ public final class LocketApexCreativeStudioDialog {
             vipFrame[0] = val;
             rerender.run();
         }));
+
+        root.addView(makeActionButton(activity, dp, 0xFF0284C7,
+                vi ? "📤 Tải Ảnh Riêng Từ Thư Viện Làm Khung Widget" : "📤 Upload Custom Image as Widget Frame",
+                () -> {
+                    Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    pick.addCategory(Intent.CATEGORY_OPENABLE);
+                    pick.setType("image/*");
+                    LocketResultActivity.launch(activity, pick, (code, data) -> {
+                        if (code == Activity.RESULT_OK && data != null && data.getData() != null) {
+                            boolean saved = LocketApexCreativeSuite.saveCustomWidgetFrame(
+                                    activity.getApplicationContext(), data.getData());
+                            if (saved) {
+                                vipFrame[0] = LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD;
+                                rerender.run();
+                            }
+                            Toast.makeText(activity,
+                                    saved ? (vi ? "Đã nạp khung Widget từ ảnh riêng!" : "Loaded custom Widget Frame image!")
+                                            : (vi ? "Không thể đọc ảnh khung" : "Failed to load frame image"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }));
+
+        // Private Posting (#17) 1-Tap Toggle
+        final TextView privateBtn = (TextView) makeActionButton(activity, dp,
+                LocketApexCreativeSuite.isPrivatePostingEnabled() ? 0xFFD97706 : 0xFF334155,
+                "", () -> {});
+        final Runnable refreshPrivateLabel = () -> {
+            boolean on = LocketApexCreativeSuite.isPrivatePostingEnabled();
+            privateBtn.setText(vi
+                    ? ("🔒 Đăng Riêng Tư (Chỉ Mình Tôi): " + (on ? "ĐANG BẬT" : "ĐANG TẮT"))
+                    : ("🔒 Private Posting (Only Me): " + (on ? "ON" : "OFF")));
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(on ? 0xFFD97706 : 0xFF334155);
+            bg.setCornerRadius(12 * dp);
+            privateBtn.setBackground(bg);
+        };
+        refreshPrivateLabel.run();
+        privateBtn.setOnClickListener(v -> {
+            boolean next = !LocketApexCreativeSuite.isPrivatePostingEnabled();
+            LocketApexCreativeSuite.setPrivatePostingEnabled(activity.getApplicationContext(), next);
+            refreshPrivateLabel.run();
+            Toast.makeText(activity,
+                    next ? (vi ? "Đã bật chế độ Đăng Riêng Tư (Chỉ mình tôi)" : "Private Posting (Only Me) enabled")
+                            : (vi ? "Đã tắt chế độ Đăng Riêng Tư" : "Private Posting disabled"),
+                    Toast.LENGTH_SHORT).show();
+        });
+        root.addView(privateBtn);
 
         // Section 4: 1-Tap Utility Actions (Save Preview, Now-Playing Card, Cache Cleaner)
         root.addView(makeSectionLabel(activity, vi ? "⚡ Tiện Ích 1 Chạm" : "⚡ 1-Tap Utilities", dp));

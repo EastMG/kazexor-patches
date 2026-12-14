@@ -16,6 +16,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -36,8 +37,10 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.shared.smaliRegisterName
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -75,6 +78,11 @@ private val accountMenuProfileToStringFingerprint = Fingerprint(
 private val hitFriendLimitFingerprint = Fingerprint(
     returnType = "Z",
     strings = listOf("hit_friend_limit"),
+)
+
+private val videoRecordingMaxDurationParserFingerprint = Fingerprint(
+    returnType = "J",
+    strings = listOf("android_camera_video_recording", "maximum_duration"),
 )
 
 /**
@@ -189,6 +197,29 @@ internal val unlockLocketGoldPatch = patch {
                         it.returnType == "Z"
                 }
                 ?.guardBooleanReturnEarly(PatchFeatureId.UNLOCK_LOCKET_GOLD, false)
+        }
+
+        // Native 2.4.1+ video recording duration parser cap lift (10001ms -> 60001ms for 60s recording).
+        videoRecordingMaxDurationParserFingerprint.methodOrNull?.let { parserMethod ->
+            val mutableParser = mutableClassDefBy(parserMethod.definingClass).methods.firstOrNull {
+                it.name == parserMethod.name &&
+                    it.parameterTypes == parserMethod.parameterTypes &&
+                    it.returnType == parserMethod.returnType
+            }
+            if (mutableParser?.implementation != null) {
+                mutableParser.instructions.forEachIndexed { idx, insn ->
+                    if ((insn.opcode == Opcode.CONST_WIDE_16 ||
+                            insn.opcode == Opcode.CONST_WIDE_32 ||
+                            insn.opcode == Opcode.CONST_WIDE) &&
+                        insn is WideLiteralInstruction &&
+                        insn is OneRegisterInstruction &&
+                        insn.wideLiteral == 10_001L
+                    ) {
+                        val reg = insn.registerA
+                        mutableParser.replaceInstruction(idx, "const-wide/32 v$reg, 0xea61")
+                    }
+                }
+            }
         }
 
         // Native 2.2.3+ Gold Badge switch persistence (Issue #116):
