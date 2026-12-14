@@ -61,4 +61,9 @@ internal object RedditFeatureId {
     const val CLONE_PACKAGE = "rd_clone_package"
     const val CUSTOM_APP_NAME = "rd_custom_app_name"
     const val PLAY_STORE_SHIELD = "rd_play_store_shield"
+    const val IMAGE_WATERMARK_REMOVER = "rd_image_watermark_remover"
+    const val AUTOMOD_COLLAPSER = "rd_automod_collapser"
+    const val RECOMMENDED_AI_HIDER = "rd_recommended_ai_hider"
+    const val SPOILER_KEYWORD_SHIELD = "rd_spoiler_keyword_shield"
+    const val SHAKE_REPORT_SILENCER = "rd_shake_report_silencer"
 }

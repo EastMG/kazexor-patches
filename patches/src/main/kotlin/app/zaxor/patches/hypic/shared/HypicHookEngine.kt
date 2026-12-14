@@ -72,3 +72,37 @@ internal fun BytecodePatchContext.ensureHypicBannerAdSwitchHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureHypicWatermarkHook() {
+    val cls = mutableClassDefByOrNull("Lcom/ss/android/xt/vesdk/VEWatermarkParam;") ?: return
+    for (m in cls.methods) {
+        if (m.name == "setEntities" && m.returnType == "V" && m.implementation != null) {
+            if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockExportWatermark") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockExportWatermark()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_hp_allow_wm_set
+                    return-void
+                    :zaxor_hp_allow_wm_set
+                    nop
+                """.trimIndent(),
+            )
+        } else if (m.name == "getEntities" && m.returnType.startsWith("[") && m.implementation != null) {
+            if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockExportWatermark") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockExportWatermark()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_hp_allow_wm_get
+                    const/4 v0, 0x0
+                    return-object v0
+                    :zaxor_hp_allow_wm_get
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

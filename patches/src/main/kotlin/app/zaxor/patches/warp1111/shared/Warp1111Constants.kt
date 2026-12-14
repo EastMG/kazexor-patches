@@ -60,4 +60,8 @@ internal object Warp1111FeatureId {
     const val CLONE_PACKAGE = "wp_clone_package"
     const val CUSTOM_APP_NAME = "wp_custom_app_name"
     const val PLAY_STORE_SHIELD = "wp_play_store_shield"
+    const val REFERRAL_UPSELL_HIDER = "wp_referral_upsell_hider"
+    const val CRASHLYTICS_TELEMETRY_TRIM = "wp_crashlytics_trim"
+    const val DNS_QUICK_ACCESS = "wp_dns_quick_access"
+    const val TUNNEL_AWAKE_GUARD = "wp_tunnel_awake_guard"
 }

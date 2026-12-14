@@ -71,4 +71,9 @@ internal object CapCutFeatureId {
     const val CLONE_PACKAGE = "cc_clone_package"
     const val CUSTOM_APP_NAME = "cc_custom_app_name"
     const val PLAY_STORE_SHIELD = "cc_play_store_shield"
+    const val WATERMARK_FILTER_SUPPRESSOR = "cc_watermark_filter_suppressor"
+    const val ENDING_CLIP_AUTO_SKIP = "cc_ending_clip_auto_skip"
+    const val TEMPLATE_PREVIEW_MUTE = "cc_template_preview_mute"
+    const val CLOUD_SYNC_NAG_SILENCER = "cc_cloud_sync_nag_silencer"
+    const val RENDER_CACHE_PRUNER = "cc_render_cache_pruner"
 }

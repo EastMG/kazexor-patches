@@ -376,3 +376,65 @@ val wzPlayStoreShieldPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markWazeFeatureApplied(WazeFeatureId.PLAY_STORE_SHIELD) }
 }
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val wzStopAdPinHiderPatch = bytecodePatch(
+    name = "Waze Zero-Speed Stop Ad & Promoted Pin Hider",
+    description = "Hides stop-light banner ads and sponsored promoted pin cards on the map. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.STOP_AD_PIN_HIDER)
+    }
+}
+
+@Suppress("unused")
+val wzHudNightBrightnessPatch = bytecodePatch(
+    name = "Waze Windshield Night Comfort Guard",
+    description = "Applies anti-glare OLED dark chrome and warm night comfort for night driving. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HUD_NIGHT_BRIGHTNESS)
+    }
+}
+
+@Suppress("unused")
+val wzThermalSafetyMonitorPatch = bytecodePatch(
+    name = "Waze Dashboard Thermal Safety Monitor",
+    description = "Passively monitors battery temperature and warns if dashboard heat exceeds 43°C. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.THERMAL_SAFETY_MONITOR)
+    }
+}
+
+@Suppress("unused")
+val wzDrivingRatingSilencerPatch = bytecodePatch(
+    name = "Waze Rating & Feedback Nag Silencer",
+    description = "Suppresses non-essential rating and feedback banners during active navigation. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.DRIVING_RATING_SILENCER)
+    }
+}

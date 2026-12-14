@@ -60,4 +60,8 @@ internal object HypicFeatureId {
     const val CLONE_PACKAGE = "hp_clone_package"
     const val CUSTOM_APP_NAME = "hp_custom_app_name"
     const val PLAY_STORE_SHIELD = "hp_play_store_shield"
+    const val EXPORT_WATERMARK_GUARD = "hp_export_watermark_guard"
+    const val VIP_POPUP_DECLUTTER = "hp_vip_popup_declutter"
+    const val EXPORT_CACHE_CLEANER = "hp_export_cache_cleaner"
+    const val STUDIO_VOLUME_GUARD = "hp_studio_volume_guard"
 }

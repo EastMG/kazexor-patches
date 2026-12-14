@@ -36,4 +36,8 @@ public final class HypicHooks {
     public static boolean shouldBlockBannerAdSwitch() {
         return HypicSettings.isActive(HypicPatchFeature.BANNER_AD_SWITCH_BLOCKER);
     }
+
+    public static boolean shouldBlockExportWatermark() {
+        return HypicSettings.isActive(HypicPatchFeature.EXPORT_WATERMARK_GUARD);
+    }
 }

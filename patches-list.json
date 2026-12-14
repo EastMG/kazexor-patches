@@ -131,6 +131,36 @@
       "options": []
     },
     {
+      "name": "1.1.1.1 WARP Background Telemetry Trim",
+      "description": "Reduces non-essential background analytics and rollout telemetry overhead. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP with KazeXor 13-patch clean-room Aurora suite: Fast Splash Bypass, Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "1.1.1.1 WARP Bedtime Warm Dimmer",
       "description": "Applies an adjustable warm night screen overlay inside 1.1.1.1 WARP to reduce eye strain. [Toggle in Settings: Live]",
       "default": true,
@@ -195,6 +225,36 @@
       "description": "Changes 1.1.1.1 WARP's launcher display name to a custom label.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP with KazeXor 13-patch clean-room Aurora suite: Fast Splash Bypass, Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 WARP Diagnostics Screen Awake Guard",
+      "description": "Keeps the display awake while inspecting tunnel latency and connection options. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
       "compatiblePackages": [
         {
           "packageName": "com.cloudflare.onedotonedotonedotone",
@@ -431,10 +491,70 @@
       "options": []
     },
     {
+      "name": "1.1.1.1 WARP Quick Connection Options Shortcut",
+      "description": "Adds direct quick-access to Connection Options and Tunnel Protocol settings. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP with KazeXor 13-patch clean-room Aurora suite: Fast Splash Bypass, Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "1.1.1.1 WARP Recents & Screenshot Privacy Veil",
       "description": "Applies FLAG_SECURE to blank 1.1.1.1 WARP previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1 WARP",
+          "description": "Cloudflare 1.1.1.1 WARP with KazeXor 13-patch clean-room Aurora suite: Fast Splash Bypass, Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#F38020",
+          "signatures": [
+            "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 WARP Referral & WARP+ Banner Hider",
+      "description": "Hides WARP+ unlimited upgrade cards and friend referral banners on the home screen. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.cloudflare.onedotonedotonedotone",
@@ -2983,6 +3103,36 @@
       "options": []
     },
     {
+      "name": "Booking App Rating & Feedback Nag Silencer",
+      "description": "Suppresses repetitive app rating and survey prompts after browsing. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com with KazeXor 14-patch clean-room Aurora suite: Travel Promo Declutter, Tracking Link Sanitizer, Anti-Phishing Shield, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#003580",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Booking Aurora Control Hub",
       "description": "Installs the exclusive Aurora v6.0 Control Hub inside Booking Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
       "default": true,
@@ -3163,6 +3313,36 @@
       "options": []
     },
     {
+      "name": "Booking Genius & Car/Taxi Cross-Sell Declutter",
+      "description": "Removes Genius onboarding banners and airport taxi/car rental cross-sell cards. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com with KazeXor 14-patch clean-room Aurora suite: Travel Promo Declutter, Tracking Link Sanitizer, Anti-Phishing Shield, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#003580",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Booking High Refresh Rate Unlocker",
       "description": "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Booking. [Toggle in Settings: Live]",
       "default": true,
@@ -3313,10 +3493,70 @@
       "options": []
     },
     {
+      "name": "Booking Screenshot Detector Silencer",
+      "description": "Hooks com.booking.debug.screenshot.ScreenshotDetector.start() to stop screenshot reporting. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com with KazeXor 14-patch clean-room Aurora suite: Travel Promo Declutter, Tracking Link Sanitizer, Anti-Phishing Shield, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#003580",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Booking Side-by-Side Clone Package",
       "description": "Renames package & authorities to com.booking.x0r ('Booking X0R') so you can install alongside stock Booking.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com with KazeXor 14-patch clean-room Aurora suite: Travel Promo Declutter, Tracking Link Sanitizer, Anti-Phishing Shield, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#003580",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Sponsored & Preferred Partner Filter",
+      "description": "Filters sponsored and paid preferred-partner badges in accommodation search. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.booking",
@@ -3405,6 +3645,36 @@
     {
       "name": "Booking Travel Promo & Ad Declutter",
       "description": "Hides sponsored travel banners and intrusive promotional cards during search. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com with KazeXor 14-patch clean-room Aurora suite: Travel Promo Declutter, Tracking Link Sanitizer, Anti-Phishing Shield, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#003580",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Urgency & Scarcity Dark-Pattern Hider",
+      "description": "Hides artificial scarcity badges like Only 1 room left and people viewing now. [Toggle in Settings: Live]",
       "default": true,
       "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
@@ -3718,10 +3988,70 @@
       "options": []
     },
     {
+      "name": "CapCut Cloud Draft Upload Nag Silencer",
+      "description": "Hides repetitive cloud storage full and draft upload upsell banners. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": "ByteDance CapCut 20.5.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#00C2FF",
+          "signatures": [
+            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "CapCut Custom Launcher Label",
       "description": "Changes CapCut's launcher display name to a custom label.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": "ByteDance CapCut 20.5.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#00C2FF",
+          "signatures": [
+            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Default Ending Clip Auto-Skip",
+      "description": "Suppresses default outro ending clip reminders inside new project timelines. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Studio & Hardware",
       "compatiblePackages": [
         {
           "packageName": "com.lemon.lvoverseas",
@@ -3842,6 +4172,36 @@
       "description": "Shows a gentle eye-break reminder during long video editing marathons. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Studio & Hardware",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": "ByteDance CapCut 20.5.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#00C2FF",
+          "signatures": [
+            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Fullscreen Watermark Filter Suppressor",
+      "description": "Structurally hooks PainterLayerImpl WaterMarkConfig application to suppress intrusive watermark filters. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.lemon.lvoverseas",
@@ -4108,6 +4468,36 @@
       "options": []
     },
     {
+      "name": "CapCut Render Cache Auto-Pruner",
+      "description": "Prunes temporary render cache files on exit while keeping every project draft intact. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Studio & Hardware",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": "ByteDance CapCut 20.5.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#00C2FF",
+          "signatures": [
+            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "CapCut Safe-Zone Framing Grid Overlay",
       "description": "Displays an opt-in rule-of-thirds and TikTok/Reels 9:16 safe-zone guide overlay inside the editor so captions never get covered by UI buttons. [Toggle in Settings: Live]",
       "default": true,
@@ -4232,6 +4622,36 @@
       "description": "Hides intrusive promotional popups and upsell banners across the CapCut studio workspace. [Toggle in Settings: Live]",
       "default": true,
       "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": "ByteDance CapCut 20.5.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#00C2FF",
+          "signatures": [
+            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Template Preview Auto-Mute",
+      "description": "Keeps template browser previews quiet so loud music does not blast unexpectedly. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Studio & Hardware",
       "compatiblePackages": [
         {
           "packageName": "com.lemon.lvoverseas",
@@ -6978,6 +7398,36 @@
       "options": []
     },
     {
+      "name": "Duolingo Adjust Attribution Telemetry Blocker",
+      "description": "Suppresses Adjust attribution tracking activity overhead during study sessions. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 14-patch clean-room Aurora suite: Pangle Fullscreen Video Ad Blocker, Upsell Banner Declutter, OLED Pure Black, 120Hz, Focus Screen Awake, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.108.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Duolingo Anti-Phishing & Punycode Guard",
       "description": "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Duolingo. [Toggle in Settings: Live]",
       "default": true,
@@ -7188,6 +7638,36 @@
       "options": []
     },
     {
+      "name": "Duolingo Focus Study Zen Mode",
+      "description": "Hides distracting League leaderboards, Friend Quests, and Shop upsell banners. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 14-patch clean-room Aurora suite: Pangle Fullscreen Video Ad Blocker, Upsell Banner Declutter, OLED Pure Black, 120Hz, Focus Screen Awake, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.108.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Duolingo High Refresh Rate Unlocker",
       "description": "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Duolingo. [Toggle in Settings: Live]",
       "default": true,
@@ -7220,6 +7700,36 @@
     {
       "name": "Duolingo Keep Screen Awake Guard",
       "description": "Prevents the display from sleeping while actively using Duolingo. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 14-patch clean-room Aurora suite: Pangle Fullscreen Video Ad Blocker, Upsell Banner Declutter, OLED Pure Black, 120Hz, Focus Screen Awake, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.108.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Duolingo Listening Volume Ceiling Guard",
+      "description": "Caps sudden audio volume spikes during listening exercises on headphones. [Toggle in Settings: Live]",
       "default": true,
       "category": "03 · Appearance & Hardware UX",
       "compatiblePackages": [
@@ -7312,6 +7822,36 @@
       "description": "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Duolingo.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 14-patch clean-room Aurora suite: Pangle Fullscreen Video Ad Blocker, Upsell Banner Declutter, OLED Pure Black, 120Hz, Focus Screen Awake, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.108.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Duolingo Post-Lesson Super & Max Nag Hider",
+      "description": "Hides Super Duolingo and Max promotional cards after finishing lessons. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.duolingo",
@@ -8005,6 +8545,37 @@
       "options": []
     },
     {
+      "name": "Facebook Auto-Refresh Resume Guard",
+      "description": "Preserves your reading scroll position when returning to Facebook from background apps. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.katana",
+          "name": "Facebook",
+          "description": "Meta Facebook 589.0.0.100.55 with KazeXor 24-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Anti-Phishing Shield, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "589.0.0.100.55",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Bedtime Warm Dimmer",
       "description": "Applies an adjustable warm night-reading screen filter overlay to reduce eye strain. [Toggle in Settings: Live]",
       "default": true,
@@ -8040,6 +8611,37 @@
       "description": "Protects Facebook behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live]",
       "default": true,
       "category": "01 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.katana",
+          "name": "Facebook",
+          "description": "Meta Facebook 589.0.0.100.55 with KazeXor 24-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Anti-Phishing Shield, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "589.0.0.100.55",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Comment & Post Quick Copy",
+      "description": "Enables native text selection across comments and posts for effortless copying. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & UX",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.katana",
@@ -9665,6 +10267,37 @@
       "options": []
     },
     {
+      "name": "Facebook Marketplace & Ads Screenshot Shield",
+      "description": "Hooks FBMarketplaceScreenshotDetectorModule.startObserving and addListener to prevent screenshot reporting. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.katana",
+          "name": "Facebook",
+          "description": "Meta Facebook 589.0.0.100.55 with KazeXor 24-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Anti-Phishing Shield, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "589.0.0.100.55",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Facebook Meta AI Surface Purge",
       "description": "Hides Meta AI search prompts, floating rings, and AI summary cards across Facebook. [Toggle in Settings: Live]",
       "default": true,
@@ -9915,6 +10548,68 @@
     {
       "name": "Facebook Sponsored Post & Ad Filter",
       "description": "Automatically hides Sponsored and Paid Partnership feed cards for a cleaner timeline. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Feed & Ad Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.katana",
+          "name": "Facebook",
+          "description": "Meta Facebook 589.0.0.100.55 with KazeXor 24-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Anti-Phishing Shield, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "589.0.0.100.55",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Story & Reels Auto-Mute Guard",
+      "description": "Keeps sudden Reels and Story audio tame when scrolling in quiet environments. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.katana",
+          "name": "Facebook",
+          "description": "Meta Facebook 589.0.0.100.55 with KazeXor 24-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Anti-Phishing Shield, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#1877F2",
+          "signatures": [
+            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "589.0.0.100.55",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Facebook Suggested Feed & Groups Declutter",
+      "description": "Filters Suggested for you and Groups you might like algorithmic cards from the timeline. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Feed & Ad Declutter",
       "compatiblePackages": [
@@ -12493,6 +13188,36 @@
       ]
     },
     {
+      "name": "Hypic AI Filter Cache Auto-Cleaner",
+      "description": "Safely trims stale temporary AI filter cache while preserving all user photos. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xt.retouchoversea",
+          "name": "Hypic",
+          "description": "Hypic Photo Editor with KazeXor 14-patch clean-room Aurora suite: Album & Gallery Banner Ad Switch Blocker, OLED Pure Black Studio, 120Hz, Keep Screen Awake, Biometric Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF2D87",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hypic Album & Gallery Banner Ad Blocker",
       "description": "Hooks AlbumBannerAdSwitch and GalleryBannerAdSwitch getters to disable in-gallery banner ads. [Toggle in Settings: Live]",
       "default": true,
@@ -12677,6 +13402,36 @@
       "description": "Requires pressing Back twice within 2 seconds to prevent accidental exits in Hypic. [Toggle in Settings: Live]",
       "default": true,
       "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xt.retouchoversea",
+          "name": "Hypic",
+          "description": "Hypic Photo Editor with KazeXor 14-patch clean-room Aurora suite: Album & Gallery Banner Ad Switch Blocker, OLED Pure Black Studio, 120Hz, Keep Screen Awake, Biometric Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF2D87",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hypic Export Watermark Guard",
+      "description": "Hooks VEWatermarkParam entities getter/setter to keep exported photos clean. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.xt.retouchoversea",
@@ -12913,6 +13668,36 @@
       "options": []
     },
     {
+      "name": "Hypic Studio Night Volume Guard",
+      "description": "Keeps preview sound effects capped while editing photos at night. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xt.retouchoversea",
+          "name": "Hypic",
+          "description": "Hypic Photo Editor with KazeXor 14-patch clean-room Aurora suite: Album & Gallery Banner Ad Switch Blocker, OLED Pure Black Studio, 120Hz, Keep Screen Awake, Biometric Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF2D87",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hypic Telemetry & Analytics Shield",
       "description": "Suppresses background advertising-ID and analytics telemetry signals in Hypic. [Toggle in Settings: Live]",
       "default": true,
@@ -12947,6 +13732,36 @@
       "description": "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Hypic. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.xt.retouchoversea",
+          "name": "Hypic",
+          "description": "Hypic Photo Editor with KazeXor 14-patch clean-room Aurora suite: Album & Gallery Banner Ad Switch Blocker, OLED Pure Black Studio, 120Hz, Keep Screen Awake, Biometric Vault Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF2D87",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hypic VIP & Template Popup Declutter",
+      "description": "Hides intrusive VIP subscription and template promo banners in the editor. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.xt.retouchoversea",
@@ -26342,6 +27157,36 @@
       "options": []
     },
     {
+      "name": "Reddit AutoModerator Comment Collapser",
+      "description": "Automatically collapses pinned AutoModerator bot replies at the top of threads. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": "Reddit with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted Feed Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reddit Bedtime Warm Dimmer",
       "description": "Applies an adjustable warm night screen overlay inside Reddit to reduce eye strain. [Toggle in Settings: Live]",
       "default": true,
@@ -26552,6 +27397,36 @@
       "options": []
     },
     {
+      "name": "Reddit Image Attribution Watermark Remover",
+      "description": "Strips saved image attribution banners so downloaded photos stay clean. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": "Reddit with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted Feed Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reddit Keep Screen Awake Guard",
       "description": "Prevents the display from sleeping while actively using Reddit. [Toggle in Settings: Live]",
       "default": true,
@@ -26702,10 +27577,100 @@
       "options": []
     },
     {
+      "name": "Reddit Recommended Subreddit & AI Answers Hider",
+      "description": "Hides Because you visited recommendations and Reddit Answers AI cards. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": "Reddit with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted Feed Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Reddit Shake-to-Report & Rate-App Silencer",
+      "description": "Suppresses accidental shake-to-report prompts and app rating popups. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": "Reddit with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted Feed Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reddit Side-by-Side Clone Package",
       "description": "Renames package & authorities to com.reddit.frontpage.x0r ('Reddit X0R') so you can install alongside stock Reddit.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": "Reddit with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted Feed Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Reddit Spoiler & Keyword Mute Shield",
+      "description": "Hides feed cards matching muted spoiler or unwanted topic keywords. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.reddit.frontpage",
@@ -28278,6 +29243,36 @@
       "options": []
     },
     {
+      "name": "SoundCloud Audio Volume Ceiling Guard",
+      "description": "Caps sudden loudness spikes between remixes and DJ sets to protect your ears. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.soundcloud.android",
+          "name": "SoundCloud",
+          "description": "SoundCloud with KazeXor 14-patch clean-room Aurora suite: 4-SDK Interstitial Ad Blocker (Amazon APS/DTB, Meta, Google), Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF5500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.04-release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "SoundCloud Aurora Control Hub",
       "description": "Installs the exclusive Aurora v6.0 Control Hub inside SoundCloud Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
       "default": true,
@@ -28432,6 +29427,36 @@
       "description": "Placing your phone face-down instantly covers SoundCloud with an opaque black privacy veil. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.soundcloud.android",
+          "name": "SoundCloud",
+          "description": "SoundCloud with KazeXor 14-patch clean-room Aurora suite: 4-SDK Interstitial Ad Blocker (Amazon APS/DTB, Meta, Google), Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF5500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.04-release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SoundCloud Go+ & Next Pro Banner Blocker",
+      "description": "Hooks SmallUpsellBanner to suppress Go+ and Next Pro checkout upsell banners. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.soundcloud.android",
@@ -28668,6 +29693,66 @@
       "options": []
     },
     {
+      "name": "SoundCloud Sleep Fade-Out Timer",
+      "description": "Provides a gentle sleep reminder and volume ceiling for late-night listening. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.soundcloud.android",
+          "name": "SoundCloud",
+          "description": "SoundCloud with KazeXor 14-patch clean-room Aurora suite: 4-SDK Interstitial Ad Blocker (Amazon APS/DTB, Meta, Google), Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF5500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.04-release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SoundCloud Stream Repost & Station Declutter",
+      "description": "Hides repetitive repost cards and station upsell shelves in your Stream. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.soundcloud.android",
+          "name": "SoundCloud",
+          "description": "SoundCloud with KazeXor 14-patch clean-room Aurora suite: 4-SDK Interstitial Ad Blocker (Amazon APS/DTB, Meta, Google), Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF5500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.04-release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "SoundCloud Telemetry & Analytics Shield",
       "description": "Suppresses background advertising-ID and analytics telemetry signals in SoundCloud. [Toggle in Settings: Live]",
       "default": true,
@@ -28702,6 +29787,36 @@
       "description": "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in SoundCloud. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.soundcloud.android",
+          "name": "SoundCloud",
+          "description": "SoundCloud with KazeXor 14-patch clean-room Aurora suite: 4-SDK Interstitial Ad Blocker (Amazon APS/DTB, Meta, Google), Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FF5500",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.04-release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "SoundCloud Waveform Comment Overlay Hider",
+      "description": "Keeps the player waveform clean by hiding floating timed comment bubbles. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
       "compatiblePackages": [
         {
           "packageName": "com.soundcloud.android",
@@ -30008,6 +31123,37 @@
       "options": []
     },
     {
+      "name": "Threads Cross-App Promo & Install Banner Hider",
+      "description": "Hooks XavFbInstallVariantActivity to block intrusive cross-app install promo screens. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#101010",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.54.164",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Threads Custom Launcher Label",
       "description": "Changes Threads's launcher display name to a custom label.",
       "default": false,
@@ -30194,6 +31340,37 @@
       "options": []
     },
     {
+      "name": "Threads Meta Link Shim Unwrapper",
+      "description": "Unwraps l.threads.net and l.instagram.com redirect shims before opening links. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#101010",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.54.164",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Threads OLED Pure Black Canvas",
       "description": "Applies a true #000000 pure black canvas and system bars in dark mode on Threads. [Toggle in Settings: Live]",
       "default": true,
@@ -30287,6 +31464,37 @@
       "options": []
     },
     {
+      "name": "Threads Repost & Quote Spam Declutter",
+      "description": "Cleans repetitive repost banners and follow-suggestion cards in the feed. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#101010",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.54.164",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Threads Side-by-Side Clone Package",
       "description": "Renames package & authorities to com.instagram.barcelona.x0r ('Threads X0R') so you can install alongside stock Threads.",
       "default": false,
@@ -30318,8 +31526,70 @@
       "options": []
     },
     {
+      "name": "Threads Spoiler & Muted Keyword Shield",
+      "description": "Hides Threads posts containing muted spoiler or unwanted keywords. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#101010",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.54.164",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Threads Sponsored & Meta AI Declutter",
       "description": "Hides sponsored feed insertions and Meta AI prompts across Threads. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": "Threads with KazeXor 15-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Sponsored & Meta AI Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#101010",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.54.164",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Threads Suggested & Engagement Bait Filter",
+      "description": "Filters algorithmic Suggested for you insertions to keep your feed focused. [Toggle in Settings: Live]",
       "default": true,
       "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
@@ -30529,6 +31799,36 @@
       "options": []
     },
     {
+      "name": "Tinder Active Status & Promo Banner Filter",
+      "description": "Hides repetitive active-status and boost notification banners. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.46.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Ad SDK Interstitial Blocker",
       "description": "Hooks Meta Audience Network and Google Ad SDK activities to prevent fullscreen ad interruptions. [Toggle in Settings: Live]",
       "default": true,
@@ -30679,6 +31979,36 @@
       "options": []
     },
     {
+      "name": "Tinder Chat Crypto-Scam & Link Guard",
+      "description": "Flags suspicious crypto, shortener, and Punycode phishing URLs offline. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.46.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Custom Launcher Label",
       "description": "Changes Tinder's launcher display name to a custom label.",
       "default": false,
@@ -30743,6 +32073,36 @@
       "description": "Placing your phone face-down instantly covers Tinder with an opaque black privacy veil. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.46.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Gold & Platinum Upsell Card Hider",
+      "description": "Hides promotional Gold, Platinum, and Select upsell cards in the discovery stack. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.tinder",
@@ -30923,6 +32283,36 @@
       "description": "Renames package & authorities to com.tinder.x0r ('Tinder X0R') so you can install alongside stock Tinder.",
       "default": false,
       "category": "04 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.46.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Super-Like & Boost Accidental Guard",
+      "description": "Helps prevent accidental taps on paid Boost and Super Like upsell prompts. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
       "compatiblePackages": [
         {
           "packageName": "com.tinder",
@@ -32690,6 +34080,36 @@
       "options": []
     },
     {
+      "name": "Waze Dashboard Thermal Safety Monitor",
+      "description": "Passively monitors battery temperature and warns if dashboard heat exceeds 43°C. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.waze",
+          "name": "Waze",
+          "description": "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#33CCFF",
+          "signatures": [
+            "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.29.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Waze Double-Back Exit Confirmation",
       "description": "Requires pressing Back twice within 2 seconds to prevent accidental exits in Waze. [Toggle in Settings: Live]",
       "default": true,
@@ -32900,6 +34320,36 @@
       "options": []
     },
     {
+      "name": "Waze Rating & Feedback Nag Silencer",
+      "description": "Suppresses non-essential rating and feedback banners during active navigation. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.waze",
+          "name": "Waze",
+          "description": "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#33CCFF",
+          "signatures": [
+            "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.29.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Waze Recents & Screenshot Privacy Veil",
       "description": "Applies FLAG_SECURE to blank Waze previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
       "default": true,
@@ -32994,6 +34444,66 @@
       "description": "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Waze. [Toggle in Settings: Live]",
       "default": true,
       "category": "02 · Privacy & Stealth",
+      "compatiblePackages": [
+        {
+          "packageName": "com.waze",
+          "name": "Waze",
+          "description": "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#33CCFF",
+          "signatures": [
+            "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.29.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Waze Windshield Night Comfort Guard",
+      "description": "Applies anti-glare OLED dark chrome and warm night comfort for night driving. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.waze",
+          "name": "Waze",
+          "description": "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#33CCFF",
+          "signatures": [
+            "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.29.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Waze Zero-Speed Stop Ad & Promoted Pin Hider",
+      "description": "Hides stop-light banner ads and sponsored promoted pin cards on the map. [Toggle in Settings: Live]",
+      "default": true,
+      "category": "01 · Ad-Free & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.waze",

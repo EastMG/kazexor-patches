@@ -60,4 +60,8 @@ internal object TinderFeatureId {
     const val CLONE_PACKAGE = "td_clone_package"
     const val CUSTOM_APP_NAME = "td_custom_app_name"
     const val PLAY_STORE_SHIELD = "td_play_store_shield"
+    const val GOLD_PLATINUM_UPSELL_HIDER = "td_gold_upsell_hider"
+    const val SUPERLIKE_ACCIDENT_GUARD = "td_superlike_guard"
+    const val CHAT_SCAM_LINK_GUARD = "td_chat_scam_guard"
+    const val PROMO_NOISE_FILTER = "td_promo_noise_filter"
 }

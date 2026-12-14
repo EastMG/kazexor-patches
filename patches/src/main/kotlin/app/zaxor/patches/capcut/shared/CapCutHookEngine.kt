@@ -114,3 +114,26 @@ internal fun BytecodePatchContext.ensureSplashAndAdActivityHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensurePainterWatermarkHook() {
+    val cls = mutableClassDefByOrNull("Lcom/bytedance/ies/painter/sdk/impl/PainterLayerImpl;") ?: return
+    for (m in cls.methods) {
+        if (m.returnType == "V" &&
+            m.parameterTypes.any { it.toString().contains("WaterMarkConfig;") } &&
+            m.implementation != null
+        ) {
+            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->shouldSuppressWatermarkFilter") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressWatermarkFilter()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_cc_allow_wmf
+                    return-void
+                    :zaxor_cc_allow_wmf
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

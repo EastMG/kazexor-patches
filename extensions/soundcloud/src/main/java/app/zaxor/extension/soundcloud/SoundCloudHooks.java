@@ -41,4 +41,8 @@ public final class SoundCloudHooks {
         }
         return false;
     }
+
+    public static boolean shouldHideUpsellBanner() {
+        return SoundCloudSettings.isActive(SoundCloudPatchFeature.GO_UPSELL_BLOCKER);
+    }
 }

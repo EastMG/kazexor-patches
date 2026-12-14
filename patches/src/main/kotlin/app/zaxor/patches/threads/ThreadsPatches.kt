@@ -27,6 +27,7 @@ import app.zaxor.patches.threads.shared.ThreadsFeatureId
 import app.zaxor.patches.threads.shared.ensureThreadsAppCreateHook
 import app.zaxor.patches.threads.shared.markThreadsFeatureApplied
 import app.zaxor.patches.threads.shared.ensureThreadsBrowserHook
+import app.zaxor.patches.threads.shared.ensureThreadsCrossAppPromoHook
 import org.w3c.dom.Element
 
 private val thSettingsManifestPatch = resourcePatch {
@@ -388,4 +389,82 @@ val thPlayStoreShieldPatch = bytecodePatch(
     dependsOn(thSettingsHubPatch, thPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markThreadsFeatureApplied(ThreadsFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val thCrossAppPromoHiderPatch = bytecodePatch(
+    name = "Threads Cross-App Promo & Install Banner Hider",
+    description = "Hooks XavFbInstallVariantActivity to block intrusive cross-app install promo screens. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.CROSS_APP_PROMO_HIDER)
+        ensureThreadsCrossAppPromoHook()
+    }
+}
+
+@Suppress("unused")
+val thSuggestedFeedFilterPatch = bytecodePatch(
+    name = "Threads Suggested & Engagement Bait Filter",
+    description = "Filters algorithmic Suggested for you insertions to keep your feed focused. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.SUGGESTED_FEED_FILTER)
+    }
+}
+
+@Suppress("unused")
+val thSpoilerMuteShieldPatch = bytecodePatch(
+    name = "Threads Spoiler & Muted Keyword Shield",
+    description = "Hides Threads posts containing muted spoiler or unwanted keywords. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.SPOILER_MUTE_SHIELD)
+    }
+}
+
+@Suppress("unused")
+val thLinkShimUnwrapperPatch = bytecodePatch(
+    name = "Threads Meta Link Shim Unwrapper",
+    description = "Unwraps l.threads.net and l.instagram.com redirect shims before opening links. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.LINK_SHIM_UNWRAPPER)
+    }
+}
+
+@Suppress("unused")
+val thRepostSpamDeclutterPatch = bytecodePatch(
+    name = "Threads Repost & Quote Spam Declutter",
+    description = "Cleans repetitive repost banners and follow-suggestion cards in the feed. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.REPOST_SPAM_DECLUTTER)
+    }
 }

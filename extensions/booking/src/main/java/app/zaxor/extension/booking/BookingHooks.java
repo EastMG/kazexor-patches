@@ -34,4 +34,8 @@ public final class BookingHooks {
     }
 
 
+
+    public static boolean shouldBlockScreenshotDetector() {
+        return BookingSettings.isActive(BookingPatchFeature.SCREENSHOT_DETECTOR_SILENCER);
+    }
 }

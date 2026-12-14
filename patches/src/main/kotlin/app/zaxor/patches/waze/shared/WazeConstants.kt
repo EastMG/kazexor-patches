@@ -60,4 +60,8 @@ internal object WazeFeatureId {
     const val CLONE_PACKAGE = "wz_clone_package"
     const val CUSTOM_APP_NAME = "wz_custom_app_name"
     const val PLAY_STORE_SHIELD = "wz_play_store_shield"
+    const val STOP_AD_PIN_HIDER = "wz_stop_ad_pin_hider"
+    const val HUD_NIGHT_BRIGHTNESS = "wz_hud_night_brightness"
+    const val THERMAL_SAFETY_MONITOR = "wz_thermal_safety_monitor"
+    const val DRIVING_RATING_SILENCER = "wz_driving_rating_silencer"
 }

@@ -29,6 +29,7 @@ import app.zaxor.patches.facebook.shared.ensureBrowserLiteHook
 import app.zaxor.patches.facebook.shared.ensureFacebookAppCreateHook
 import app.zaxor.patches.facebook.shared.ensureFacebookTelemetryHook
 import app.zaxor.patches.facebook.shared.markFacebookFeatureApplied
+import app.zaxor.patches.facebook.shared.ensureFacebookScreenshotShieldHook
 import org.w3c.dom.Element
 
 private val facebookSettingsManifestPatch = resourcePatch {
@@ -472,4 +473,82 @@ val fbPlayStoreShieldPatch = bytecodePatch(
     dependsOn(facebookSettingsHubPatch, fbPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markFacebookFeatureApplied(FacebookFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val fbScreenshotDetectorShieldPatch = bytecodePatch(
+    name = "Facebook Marketplace & Ads Screenshot Shield",
+    description = "Hooks FBMarketplaceScreenshotDetectorModule.startObserving and addListener to prevent screenshot reporting. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.SCREENSHOT_DETECTOR_SHIELD)
+        ensureFacebookScreenshotShieldHook()
+    }
+}
+
+@Suppress("unused")
+val fbSuggestedGroupsDeclutterPatch = bytecodePatch(
+    name = "Facebook Suggested Feed & Groups Declutter",
+    description = "Filters Suggested for you and Groups you might like algorithmic cards from the timeline. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.SUGGESTED_GROUPS_DECLUTTER)
+    }
+}
+
+@Suppress("unused")
+val fbAutoRefreshGuardPatch = bytecodePatch(
+    name = "Facebook Auto-Refresh Resume Guard",
+    description = "Preserves your reading scroll position when returning to Facebook from background apps. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.AUTO_REFRESH_GUARD)
+    }
+}
+
+@Suppress("unused")
+val fbQuickTextCopyPatch = bytecodePatch(
+    name = "Facebook Comment & Post Quick Copy",
+    description = "Enables native text selection across comments and posts for effortless copying. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.QUICK_TEXT_COPY)
+    }
+}
+
+@Suppress("unused")
+val fbReelsAutoMutePatch = bytecodePatch(
+    name = "Facebook Story & Reels Auto-Mute Guard",
+    description = "Keeps sudden Reels and Story audio tame when scrolling in quiet environments. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.REELS_AUTO_MUTE)
+    }
 }

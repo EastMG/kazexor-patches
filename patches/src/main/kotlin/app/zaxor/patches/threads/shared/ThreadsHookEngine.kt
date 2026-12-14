@@ -73,3 +73,24 @@ internal fun BytecodePatchContext.ensureThreadsBrowserHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureThreadsCrossAppPromoHook() {
+    val cls = mutableClassDefByOrNull("Lcom/facebook/oxygen/preloads/integration/install/ig4a/xavfullscreen/XavFbInstallVariantActivity;") ?: return
+    val onCreate = cls.methods.firstOrNull {
+        it.name == "onCreate" && it.returnType == "V" &&
+            it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+            it.implementation != null
+    } ?: return
+    if (onCreate.implementation!!.instructions.any { it.toString().contains("ThreadsHooks;->interceptCrossAppPromo") }) return
+    onCreate.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static/range {p0 .. p0}, $HOOKS_CLASS->interceptCrossAppPromo(Landroid/app/Activity;)Z
+            move-result v0
+            if-eqz v0, :zaxor_th_allow_xav
+            return-void
+            :zaxor_th_allow_xav
+            nop
+        """.trimIndent(),
+    )
+}

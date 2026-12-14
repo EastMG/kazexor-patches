@@ -28,6 +28,7 @@ import app.zaxor.patches.booking.shared.ensureBookingAppCreateHook
 import app.zaxor.patches.booking.shared.ensureBookingTelemetryHook
 import app.zaxor.patches.booking.shared.markBookingFeatureApplied
 
+import app.zaxor.patches.booking.shared.ensureBookingScreenshotShieldHook
 import org.w3c.dom.Element
 
 private val bkSettingsManifestPatch = resourcePatch {
@@ -372,4 +373,82 @@ val bkPlayStoreShieldPatch = bytecodePatch(
     dependsOn(bkSettingsHubPatch, bkPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markBookingFeatureApplied(BookingFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val bkScreenshotDetectorSilencerPatch = bytecodePatch(
+    name = "Booking Screenshot Detector Silencer",
+    description = "Hooks com.booking.debug.screenshot.ScreenshotDetector.start() to stop screenshot reporting. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.SCREENSHOT_DETECTOR_SILENCER)
+        ensureBookingScreenshotShieldHook()
+    }
+}
+
+@Suppress("unused")
+val bkUrgencyDarkpatternHiderPatch = bytecodePatch(
+    name = "Booking Urgency & Scarcity Dark-Pattern Hider",
+    description = "Hides artificial scarcity badges like Only 1 room left and people viewing now. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.URGENCY_DARKPATTERN_HIDER)
+    }
+}
+
+@Suppress("unused")
+val bkGeniusCrosssellDeclutterPatch = bytecodePatch(
+    name = "Booking Genius & Car/Taxi Cross-Sell Declutter",
+    description = "Removes Genius onboarding banners and airport taxi/car rental cross-sell cards. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.GENIUS_CROSSSELL_DECLUTTER)
+    }
+}
+
+@Suppress("unused")
+val bkPreferredPartnerHiderPatch = bytecodePatch(
+    name = "Booking Sponsored & Preferred Partner Filter",
+    description = "Filters sponsored and paid preferred-partner badges in accommodation search. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.PREFERRED_PARTNER_HIDER)
+    }
+}
+
+@Suppress("unused")
+val bkRatingNagSilencerPatch = bytecodePatch(
+    name = "Booking App Rating & Feedback Nag Silencer",
+    description = "Suppresses repetitive app rating and survey prompts after browsing. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.RATING_NAG_SILENCER)
+    }
 }

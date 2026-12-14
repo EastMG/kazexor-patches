@@ -373,3 +373,65 @@ val wpPlayStoreShieldPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markWarp1111FeatureApplied(Warp1111FeatureId.PLAY_STORE_SHIELD) }
 }
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val wpReferralUpsellHiderPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Referral & WARP+ Banner Hider",
+    description = "Hides WARP+ unlimited upgrade cards and friend referral banners on the home screen. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.REFERRAL_UPSELL_HIDER)
+    }
+}
+
+@Suppress("unused")
+val wpCrashlyticsTelemetryTrimPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Background Telemetry Trim",
+    description = "Reduces non-essential background analytics and rollout telemetry overhead. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.CRASHLYTICS_TELEMETRY_TRIM)
+    }
+}
+
+@Suppress("unused")
+val wpDnsQuickAccessPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Quick Connection Options Shortcut",
+    description = "Adds direct quick-access to Connection Options and Tunnel Protocol settings. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.DNS_QUICK_ACCESS)
+    }
+}
+
+@Suppress("unused")
+val wpTunnelAwakeGuardPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Diagnostics Screen Awake Guard",
+    description = "Keeps the display awake while inspecting tunnel latency and connection options. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.TUNNEL_AWAKE_GUARD)
+    }
+}

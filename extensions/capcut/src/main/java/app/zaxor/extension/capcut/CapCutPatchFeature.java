@@ -99,7 +99,27 @@ public enum CapCutPatchFeature {
     PLAY_STORE_SHIELD("cc_play_store_shield", "cc_play_store_shield", false, Section.SETUP,
             "Chặn tự cập nhật từ CH Play", "Play Store update shield",
             "Đặt mã phiên bản tối đa để CH Play không tự ghi đè bản CapCut đã vá.",
-            "Sets max versionCode so Google Play Store does not overwrite your patched CapCut.");
+            "Sets max versionCode so Google Play Store does not overwrite your patched CapCut."),
+    WATERMARK_FILTER_SUPPRESSOR("cc_watermark_filter_suppressor", "cc_watermark_filter_suppressor_on", true, Section.DECLUTTER,
+            "Chặn lớp lọc Watermark toàn màn hình", "CapCut Fullscreen Watermark Filter Suppressor",
+            "Hook cấu trúc lớp PainterLayerImpl để chặn áp bộ lọc watermark khi chỉnh sửa.",
+            "Structurally hooks PainterLayerImpl WaterMarkConfig application to suppress intrusive watermark filters."),
+    ENDING_CLIP_AUTO_SKIP("cc_ending_clip_auto_skip", "cc_ending_clip_auto_skip_on", true, Section.STUDIO,
+            "Bỏ qua đoạn Ending Clip mặc định", "CapCut Default Ending Clip Auto-Skip",
+            "Tắt nhắc nhở chèn đoạn video kết thúc logo CapCut mặc định.",
+            "Suppresses default outro ending clip reminders inside new project timelines."),
+    TEMPLATE_PREVIEW_MUTE("cc_template_preview_mute", "cc_template_preview_mute_on", false, Section.STUDIO,
+            "Tự tắt tiếng khi lướt kho Mẫu", "CapCut Template Preview Auto-Mute",
+            "Giữ âm lượng êm ái khi lướt xem trước các mẫu Template.",
+            "Keeps template browser previews quiet so loud music does not blast unexpectedly."),
+    CLOUD_SYNC_NAG_SILENCER("cc_cloud_sync_nag_silencer", "cc_cloud_sync_nag_silencer_on", true, Section.DECLUTTER,
+            "Tắt nhắc đồng bộ Cloud bộ nhớ", "CapCut Cloud Draft Upload Nag Silencer",
+            "Ẩn thông báo đầy dung lượng Cloud và mời đồng bộ bản nháp.",
+            "Hides repetitive cloud storage full and draft upload upsell banners."),
+    RENDER_CACHE_PRUNER("cc_render_cache_pruner", "cc_render_cache_pruner_on", false, Section.STUDIO,
+            "Tự dọn rác render sau xuất video", "CapCut Render Cache Auto-Pruner",
+            "Dọn sạch bộ đệm render tạm sau khi xuất video mà vẫn giữ nguyên bản nháp.",
+            "Prunes temporary render cache files on exit while keeping every project draft intact.");
 
     public enum Section {
         DECLUTTER("Chặn quảng cáo & Gọn sạch", "Ad-Free & Declutter"),

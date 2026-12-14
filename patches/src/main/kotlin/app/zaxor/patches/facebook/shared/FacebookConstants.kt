@@ -73,4 +73,9 @@ internal object FacebookFeatureId {
     const val CLONE_PACKAGE = "fb_clone_package"
     const val CUSTOM_APP_NAME = "fb_custom_app_name"
     const val PLAY_STORE_SHIELD = "fb_play_store_shield"
+    const val SCREENSHOT_DETECTOR_SHIELD = "fb_screenshot_detector_shield"
+    const val SUGGESTED_GROUPS_DECLUTTER = "fb_suggested_groups_declutter"
+    const val AUTO_REFRESH_GUARD = "fb_auto_refresh_guard"
+    const val QUICK_TEXT_COPY = "fb_quick_text_copy"
+    const val REELS_AUTO_MUTE = "fb_reels_auto_mute"
 }

@@ -389,3 +389,80 @@ val rdPlayStoreShieldPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markRedditFeatureApplied(RedditFeatureId.PLAY_STORE_SHIELD) }
 }
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val rdImageWatermarkRemoverPatch = bytecodePatch(
+    name = "Reddit Image Attribution Watermark Remover",
+    description = "Strips saved image attribution banners so downloaded photos stay clean. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.IMAGE_WATERMARK_REMOVER)
+    }
+}
+
+@Suppress("unused")
+val rdAutomodCollapserPatch = bytecodePatch(
+    name = "Reddit AutoModerator Comment Collapser",
+    description = "Automatically collapses pinned AutoModerator bot replies at the top of threads. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.AUTOMOD_COLLAPSER)
+    }
+}
+
+@Suppress("unused")
+val rdRecommendedAiHiderPatch = bytecodePatch(
+    name = "Reddit Recommended Subreddit & AI Answers Hider",
+    description = "Hides Because you visited recommendations and Reddit Answers AI cards. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.RECOMMENDED_AI_HIDER)
+    }
+}
+
+@Suppress("unused")
+val rdSpoilerKeywordShieldPatch = bytecodePatch(
+    name = "Reddit Spoiler & Keyword Mute Shield",
+    description = "Hides feed cards matching muted spoiler or unwanted topic keywords. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.SPOILER_KEYWORD_SHIELD)
+    }
+}
+
+@Suppress("unused")
+val rdShakeReportSilencerPatch = bytecodePatch(
+    name = "Reddit Shake-to-Report & Rate-App Silencer",
+    description = "Suppresses accidental shake-to-report prompts and app rating popups. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.SHAKE_REPORT_SILENCER)
+    }
+}

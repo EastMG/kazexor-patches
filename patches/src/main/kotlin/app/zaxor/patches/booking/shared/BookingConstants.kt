@@ -60,4 +60,9 @@ internal object BookingFeatureId {
     const val CLONE_PACKAGE = "bk_clone_package"
     const val CUSTOM_APP_NAME = "bk_custom_app_name"
     const val PLAY_STORE_SHIELD = "bk_play_store_shield"
+    const val SCREENSHOT_DETECTOR_SILENCER = "bk_screenshot_silencer"
+    const val URGENCY_DARKPATTERN_HIDER = "bk_urgency_hider"
+    const val GENIUS_CROSSSELL_DECLUTTER = "bk_genius_crosssell_declutter"
+    const val PREFERRED_PARTNER_HIDER = "bk_preferred_partner_hider"
+    const val RATING_NAG_SILENCER = "bk_rating_nag_silencer"
 }

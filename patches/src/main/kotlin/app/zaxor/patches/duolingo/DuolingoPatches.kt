@@ -372,3 +372,65 @@ val dlPlayStoreShieldPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markDuolingoFeatureApplied(DuolingoFeatureId.PLAY_STORE_SHIELD) }
 }
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val dlAdjustTelemetryBlockerPatch = bytecodePatch(
+    name = "Duolingo Adjust Attribution Telemetry Blocker",
+    description = "Suppresses Adjust attribution tracking activity overhead during study sessions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.ADJUST_TELEMETRY_BLOCKER)
+    }
+}
+
+@Suppress("unused")
+val dlFocusZenStudyModePatch = bytecodePatch(
+    name = "Duolingo Focus Study Zen Mode",
+    description = "Hides distracting League leaderboards, Friend Quests, and Shop upsell banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.FOCUS_ZEN_STUDY_MODE)
+    }
+}
+
+@Suppress("unused")
+val dlPostLessonNagHiderPatch = bytecodePatch(
+    name = "Duolingo Post-Lesson Super & Max Nag Hider",
+    description = "Hides Super Duolingo and Max promotional cards after finishing lessons. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.POST_LESSON_NAG_HIDER)
+    }
+}
+
+@Suppress("unused")
+val dlListeningVolumeCeilingPatch = bytecodePatch(
+    name = "Duolingo Listening Volume Ceiling Guard",
+    description = "Caps sudden audio volume spikes during listening exercises on headphones. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.LISTENING_VOLUME_CEILING)
+    }
+}

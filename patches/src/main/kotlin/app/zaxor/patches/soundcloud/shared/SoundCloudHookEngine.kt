@@ -80,3 +80,22 @@ internal fun BytecodePatchContext.ensureSoundCloudAdActivityHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureSoundCloudUpsellBannerHook() {
+    val cls = mutableClassDefByOrNull("Lcom/soundcloud/android/ads/display/ui/banner/base/SmallUpsellBanner;") ?: return
+    val m = cls.methods.firstOrNull {
+        it.name == "setOnUpsellClickListener" && it.returnType == "V" && it.implementation != null
+    } ?: return
+    if (m.implementation!!.instructions.any { it.toString().contains("SoundCloudHooks;->shouldHideUpsellBanner") }) return
+    m.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldHideUpsellBanner()Z
+            move-result v0
+            if-eqz v0, :zaxor_sc_allow_upsell
+            return-void
+            :zaxor_sc_allow_upsell
+            nop
+        """.trimIndent(),
+    )
+}

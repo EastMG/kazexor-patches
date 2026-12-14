@@ -27,6 +27,7 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudFeatureId
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAppCreateHook
 import app.zaxor.patches.soundcloud.shared.markSoundCloudFeatureApplied
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAdActivityHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudUpsellBannerHook
 import org.w3c.dom.Element
 
 private val scSettingsManifestPatch = resourcePatch {
@@ -371,4 +372,82 @@ val scPlayStoreShieldPatch = bytecodePatch(
     dependsOn(scSettingsHubPatch, scPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markSoundCloudFeatureApplied(SoundCloudFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val scGoUpsellBlockerPatch = bytecodePatch(
+    name = "SoundCloud Go+ & Next Pro Banner Blocker",
+    description = "Hooks SmallUpsellBanner to suppress Go+ and Next Pro checkout upsell banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.GO_UPSELL_BLOCKER)
+        ensureSoundCloudUpsellBannerHook()
+    }
+}
+
+@Suppress("unused")
+val scStreamRepostDeclutterPatch = bytecodePatch(
+    name = "SoundCloud Stream Repost & Station Declutter",
+    description = "Hides repetitive repost cards and station upsell shelves in your Stream. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.STREAM_REPOST_DECLUTTER)
+    }
+}
+
+@Suppress("unused")
+val scWaveformCommentHiderPatch = bytecodePatch(
+    name = "SoundCloud Waveform Comment Overlay Hider",
+    description = "Keeps the player waveform clean by hiding floating timed comment bubbles. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.WAVEFORM_COMMENT_HIDER)
+    }
+}
+
+@Suppress("unused")
+val scSleepFadeoutTimerPatch = bytecodePatch(
+    name = "SoundCloud Sleep Fade-Out Timer",
+    description = "Provides a gentle sleep reminder and volume ceiling for late-night listening. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.SLEEP_FADEOUT_TIMER)
+    }
+}
+
+@Suppress("unused")
+val scAudioVolumeCeilingPatch = bytecodePatch(
+    name = "SoundCloud Audio Volume Ceiling Guard",
+    description = "Caps sudden loudness spikes between remixes and DJ sets to protect your ears. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.AUDIO_VOLUME_CEILING)
+    }
 }

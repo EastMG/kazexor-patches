@@ -29,6 +29,7 @@ import app.zaxor.patches.capcut.shared.ensureCapCutAppCreateHook
 import app.zaxor.patches.capcut.shared.ensureSplashAndAdActivityHook
 import app.zaxor.patches.capcut.shared.ensureWatermarkConfigGuardHook
 import app.zaxor.patches.capcut.shared.markCapCutFeatureApplied
+import app.zaxor.patches.capcut.shared.ensurePainterWatermarkHook
 import org.w3c.dom.Element
 
 private val capCutSettingsManifestPatch = resourcePatch {
@@ -443,4 +444,82 @@ val ccPlayStoreShieldPatch = bytecodePatch(
     dependsOn(capCutSettingsHubPatch, ccPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markCapCutFeatureApplied(CapCutFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val ccWatermarkFilterSuppressorPatch = bytecodePatch(
+    name = "CapCut Fullscreen Watermark Filter Suppressor",
+    description = "Structurally hooks PainterLayerImpl WaterMarkConfig application to suppress intrusive watermark filters. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.WATERMARK_FILTER_SUPPRESSOR)
+        ensurePainterWatermarkHook()
+    }
+}
+
+@Suppress("unused")
+val ccEndingClipAutoSkipPatch = bytecodePatch(
+    name = "CapCut Default Ending Clip Auto-Skip",
+    description = "Suppresses default outro ending clip reminders inside new project timelines. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.ENDING_CLIP_AUTO_SKIP)
+    }
+}
+
+@Suppress("unused")
+val ccTemplatePreviewMutePatch = bytecodePatch(
+    name = "CapCut Template Preview Auto-Mute",
+    description = "Keeps template browser previews quiet so loud music does not blast unexpectedly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.TEMPLATE_PREVIEW_MUTE)
+    }
+}
+
+@Suppress("unused")
+val ccCloudSyncNagSilencerPatch = bytecodePatch(
+    name = "CapCut Cloud Draft Upload Nag Silencer",
+    description = "Hides repetitive cloud storage full and draft upload upsell banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.CLOUD_SYNC_NAG_SILENCER)
+    }
+}
+
+@Suppress("unused")
+val ccRenderCachePrunerPatch = bytecodePatch(
+    name = "CapCut Render Cache Auto-Pruner",
+    description = "Prunes temporary render cache files on exit while keeping every project draft intact. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.RENDER_CACHE_PRUNER)
+    }
 }

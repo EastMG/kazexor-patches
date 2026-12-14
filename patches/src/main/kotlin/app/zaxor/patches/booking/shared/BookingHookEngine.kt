@@ -90,4 +90,21 @@ internal fun BytecodePatchContext.ensureBookingTelemetryHook() {
     }
 }
 
-
+internal fun BytecodePatchContext.ensureBookingScreenshotShieldHook() {
+    val cls = mutableClassDefByOrNull("Lcom/booking/debug/screenshot/ScreenshotDetector;") ?: return
+    val start = cls.methods.firstOrNull {
+        it.name == "start" && it.returnType == "V" && it.parameterTypes.isEmpty() && it.implementation != null
+    } ?: return
+    if (start.implementation!!.instructions.any { it.toString().contains("BookingHooks;->shouldBlockScreenshotDetector") }) return
+    start.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldBlockScreenshotDetector()Z
+            move-result v0
+            if-eqz v0, :zaxor_bk_allow_ss
+            return-void
+            :zaxor_bk_allow_ss
+            nop
+        """.trimIndent(),
+    )
+}

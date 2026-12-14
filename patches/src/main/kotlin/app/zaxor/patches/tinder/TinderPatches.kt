@@ -372,3 +372,65 @@ val tdPlayStoreShieldPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute { markTinderFeatureApplied(TinderFeatureId.PLAY_STORE_SHIELD) }
 }
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val tdGoldPlatinumUpsellHiderPatch = bytecodePatch(
+    name = "Tinder Gold & Platinum Upsell Card Hider",
+    description = "Hides promotional Gold, Platinum, and Select upsell cards in the discovery stack. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.GOLD_PLATINUM_UPSELL_HIDER)
+    }
+}
+
+@Suppress("unused")
+val tdSuperlikeAccidentGuardPatch = bytecodePatch(
+    name = "Tinder Super-Like & Boost Accidental Guard",
+    description = "Helps prevent accidental taps on paid Boost and Super Like upsell prompts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.SUPERLIKE_ACCIDENT_GUARD)
+    }
+}
+
+@Suppress("unused")
+val tdChatScamLinkGuardPatch = bytecodePatch(
+    name = "Tinder Chat Crypto-Scam & Link Guard",
+    description = "Flags suspicious crypto, shortener, and Punycode phishing URLs offline. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CHAT_SCAM_LINK_GUARD)
+    }
+}
+
+@Suppress("unused")
+val tdPromoNoiseFilterPatch = bytecodePatch(
+    name = "Tinder Active Status & Promo Banner Filter",
+    description = "Hides repetitive active-status and boost notification banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.PROMO_NOISE_FILTER)
+    }
+}

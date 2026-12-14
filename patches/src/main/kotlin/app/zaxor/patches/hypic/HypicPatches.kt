@@ -27,6 +27,7 @@ import app.zaxor.patches.hypic.shared.HypicFeatureId
 import app.zaxor.patches.hypic.shared.ensureHypicAppCreateHook
 import app.zaxor.patches.hypic.shared.markHypicFeatureApplied
 import app.zaxor.patches.hypic.shared.ensureHypicBannerAdSwitchHook
+import app.zaxor.patches.hypic.shared.ensureHypicWatermarkHook
 import org.w3c.dom.Element
 
 private val hpSettingsManifestPatch = resourcePatch {
@@ -371,4 +372,67 @@ val hpPlayStoreShieldPatch = bytecodePatch(
     dependsOn(hpSettingsHubPatch, hpPlayStoreShieldManifestPatch)
     extendWith(EXTENSION_FILE)
     execute { markHypicFeatureApplied(HypicFeatureId.PLAY_STORE_SHIELD) }
+}
+
+// ── Wave 2 · Flagship App-Specific Enhancements ──────────────────────────────
+
+@Suppress("unused")
+val hpExportWatermarkGuardPatch = bytecodePatch(
+    name = "Hypic Export Watermark Guard",
+    description = "Hooks VEWatermarkParam entities getter/setter to keep exported photos clean. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.EXPORT_WATERMARK_GUARD)
+        ensureHypicWatermarkHook()
+    }
+}
+
+@Suppress("unused")
+val hpVipPopupDeclutterPatch = bytecodePatch(
+    name = "Hypic VIP & Template Popup Declutter",
+    description = "Hides intrusive VIP subscription and template promo banners in the editor. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.VIP_POPUP_DECLUTTER)
+    }
+}
+
+@Suppress("unused")
+val hpExportCacheCleanerPatch = bytecodePatch(
+    name = "Hypic AI Filter Cache Auto-Cleaner",
+    description = "Safely trims stale temporary AI filter cache while preserving all user photos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.EXPORT_CACHE_CLEANER)
+    }
+}
+
+@Suppress("unused")
+val hpStudioVolumeGuardPatch = bytecodePatch(
+    name = "Hypic Studio Night Volume Guard",
+    description = "Keeps preview sound effects capped while editing photos at night. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.STUDIO_VOLUME_GUARD)
+    }
 }

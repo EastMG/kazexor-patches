@@ -60,4 +60,9 @@ internal object SoundCloudFeatureId {
     const val CLONE_PACKAGE = "sc_clone_package"
     const val CUSTOM_APP_NAME = "sc_custom_app_name"
     const val PLAY_STORE_SHIELD = "sc_play_store_shield"
+    const val GO_UPSELL_BLOCKER = "sc_go_upsell_blocker"
+    const val STREAM_REPOST_DECLUTTER = "sc_stream_repost_declutter"
+    const val WAVEFORM_COMMENT_HIDER = "sc_waveform_comment_hider"
+    const val SLEEP_FADEOUT_TIMER = "sc_sleep_fadeout_timer"
+    const val AUDIO_VOLUME_CEILING = "sc_audio_volume_ceiling"
 }

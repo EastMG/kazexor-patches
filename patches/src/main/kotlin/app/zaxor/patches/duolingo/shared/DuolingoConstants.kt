@@ -60,4 +60,8 @@ internal object DuolingoFeatureId {
     const val CLONE_PACKAGE = "dl_clone_package"
     const val CUSTOM_APP_NAME = "dl_custom_app_name"
     const val PLAY_STORE_SHIELD = "dl_play_store_shield"
+    const val ADJUST_TELEMETRY_BLOCKER = "dl_adjust_blocker"
+    const val FOCUS_ZEN_STUDY_MODE = "dl_focus_zen_mode"
+    const val POST_LESSON_NAG_HIDER = "dl_post_lesson_nag_hider"
+    const val LISTENING_VOLUME_CEILING = "dl_listening_volume_ceiling"
 }

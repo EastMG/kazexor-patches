@@ -107,7 +107,27 @@ public enum FacebookPatchFeature {
     PLAY_STORE_SHIELD("fb_play_store_shield", "fb_play_store_shield", false, Section.SETUP,
             "Chặn tự cập nhật từ CH Play", "Play Store update shield",
             "Đặt mã phiên bản tối đa để CH Play không tự ghi đè bản Facebook đã vá.",
-            "Sets max versionCode so Google Play Store does not overwrite your patched Facebook.");
+            "Sets max versionCode so Google Play Store does not overwrite your patched Facebook."),
+    SCREENSHOT_DETECTOR_SHIELD("fb_screenshot_detector_shield", "fb_screenshot_detector_shield_on", true, Section.PRIVACY,
+            "Chặn phát hiện chụp màn hình", "Facebook Marketplace & Ads Screenshot Shield",
+            "Chặn module phát hiện chụp màn hình trên Marketplace và quảng cáo Facebook.",
+            "Hooks FBMarketplaceScreenshotDetectorModule.startObserving and addListener to prevent screenshot reporting."),
+    SUGGESTED_GROUPS_DECLUTTER("fb_suggested_groups_declutter", "fb_suggested_groups_declutter_on", true, Section.FEED,
+            "Ẩn gợi ý nhóm & bài viết", "Facebook Suggested Feed & Groups Declutter",
+            "Ẩn các thẻ Gợi ý cho bạn và Nhóm bạn có thể thích khỏi bảng tin.",
+            "Filters Suggested for you and Groups you might like algorithmic cards from the timeline."),
+    AUTO_REFRESH_GUARD("fb_auto_refresh_guard", "fb_auto_refresh_guard_on", false, Section.MEDIA_UX,
+            "Chống tự tải lại bảng tin", "Facebook Auto-Refresh Resume Guard",
+            "Giữ nguyên vị trí bài đang đọc khi quay lại ứng dụng từ nền.",
+            "Preserves your reading scroll position when returning to Facebook from background apps."),
+    QUICK_TEXT_COPY("fb_quick_text_copy", "fb_quick_text_copy_on", true, Section.MEDIA_UX,
+            "Mở khóa sao chép bình luận & bài viết", "Facebook Comment & Post Quick Copy",
+            "Cho phép bôi đen và sao chép nội dung chữ trên bình luận và bài viết.",
+            "Enables native text selection across comments and posts for effortless copying."),
+    REELS_AUTO_MUTE("fb_reels_auto_mute", "fb_reels_auto_mute_on", false, Section.MEDIA_UX,
+            "Tự hạ âm thanh Reels & Story", "Facebook Story & Reels Auto-Mute Guard",
+            "Kiểm soát âm lượng đột ngột khi lướt Reels và Story.",
+            "Keeps sudden Reels and Story audio tame when scrolling in quiet environments.");
 
     public enum Section {
         PRIVACY("Quyền riêng tư & Bảo mật", "Privacy & Security"),

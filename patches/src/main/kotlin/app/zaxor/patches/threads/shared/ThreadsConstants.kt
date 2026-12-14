@@ -62,4 +62,9 @@ internal object ThreadsFeatureId {
     const val CLONE_PACKAGE = "th_clone_package"
     const val CUSTOM_APP_NAME = "th_custom_app_name"
     const val PLAY_STORE_SHIELD = "th_play_store_shield"
+    const val CROSS_APP_PROMO_HIDER = "th_cross_app_promo_hider"
+    const val SUGGESTED_FEED_FILTER = "th_suggested_feed_filter"
+    const val SPOILER_MUTE_SHIELD = "th_spoiler_mute_shield"
+    const val LINK_SHIM_UNWRAPPER = "th_link_shim_unwrapper"
+    const val REPOST_SPAM_DECLUTTER = "th_repost_spam_declutter"
 }

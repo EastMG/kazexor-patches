@@ -67,4 +67,13 @@ public final class ThreadsHooks {
         } catch (Throwable ignored) {}
         return false;
     }
+
+    public static boolean interceptCrossAppPromo(Activity activity) {
+        if (activity == null) return false;
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.CROSS_APP_PROMO_HIDER)) {
+            try { activity.finish(); } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
 }
