@@ -302,6 +302,80 @@ public final class LocketApexCreativeStudioDialog {
                     Toast.makeText(activity, msg, Toast.LENGTH_LONG).show();
                 }));
 
+        // Section 5: Wave 14 Apex Live Controls (Kelvin WB, Cinema Ratio, Grain/Vignette, Widget Radius, Archive)
+        root.addView(makeSectionLabel(activity,
+                vi ? "🚀 Tinh Chỉnh Trực Tiếp Wave 14 (100 Bản Vá)" : "🚀 Wave 14 Live Controls (100 Patches)", dp));
+
+        root.addView(makeChipRow(activity, dp, new String[][]{
+                {"3200", "🔥 3200K"},
+                {"4600", "🎞️ 4600K"},
+                {"5500", "☀️ 5500K"},
+                {"7200", "❄️ 7200K"}
+        }, val -> {
+            int k = Integer.parseInt(val);
+            LocketWave14ApexEngine.setKelvinPreset(activity.getApplicationContext(), k);
+            Toast.makeText(activity,
+                    vi ? ("Đã đặt Cân bằng trắng Kelvin: " + k + "K") : ("Kelvin White Balance set to " + k + "K"),
+                    Toast.LENGTH_SHORT).show();
+        }));
+
+        root.addView(makeChipRow(activity, dp, new String[][]{
+                {LocketWave14ApexEngine.RATIO_ANAMORPHIC, "🎬 2.39:1"},
+                {LocketWave14ApexEngine.RATIO_CINEMA_16_9, "📺 16:9"},
+                {LocketWave14ApexEngine.RATIO_PORTRAIT_4_5, "📱 4:5"}
+        }, val -> {
+            LocketWave14ApexEngine.setCinemaAspectMode(activity.getApplicationContext(), val);
+            LocketGridDrawable.refreshAll();
+            Toast.makeText(activity,
+                    vi ? ("Khung tỉ lệ Cinema: " + val) : ("Cinema Aspect Mask: " + val),
+                    Toast.LENGTH_SHORT).show();
+        }));
+
+        root.addView(makeChipRow(activity, dp, new String[][]{
+                {"25", vi ? "Hạt/Vignette 25%" : "Grain/Vig 25%"},
+                {"45", vi ? "Hạt/Vignette 45%" : "Grain/Vig 45%"},
+                {"70", vi ? "Hạt/Vignette 70%" : "Grain/Vig 70%"}
+        }, val -> {
+            int pct = Integer.parseInt(val);
+            LocketWave14ApexEngine.setGrainStrengthPct(activity.getApplicationContext(), pct);
+            LocketWave14ApexEngine.setVignetteStrengthPct(activity.getApplicationContext(), pct);
+            Toast.makeText(activity,
+                    vi ? ("Độ hạt 35mm & Vignette: " + pct + "%") : ("35mm Grain & Vignette: " + pct + "%"),
+                    Toast.LENGTH_SHORT).show();
+        }));
+
+        root.addView(makeChipRow(activity, dp, new String[][]{
+                {"12", vi ? "Bo góc 12dp" : "Radius 12dp"},
+                {"24", vi ? "Bo góc 24dp" : "Radius 24dp"},
+                {"36", vi ? "Bo góc 36dp" : "Radius 36dp"}
+        }, val -> {
+            int r = Integer.parseInt(val);
+            LocketWave14ApexEngine.setWidgetCornerRadiusDp(activity.getApplicationContext(), r);
+            LocketCleanWidget.requestWidgetRefresh(activity.getApplicationContext());
+            Toast.makeText(activity,
+                    vi ? ("Bo góc Widget: " + r + "dp") : ("Widget Corner Radius: " + r + "dp"),
+                    Toast.LENGTH_SHORT).show();
+        }));
+
+        root.addView(makeActionButton(activity, dp, 0xFFDB2777,
+                vi ? "✨ Gợi Ý Chụp Ảnh Hôm Nay (Daily Prompt Spark)" : "✨ Today's Creative Photo Prompt",
+                () -> {
+                    int doy = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR);
+                    String prompt = LocketWave14ApexEngine.getDailyPhotoPrompt(doy, vi);
+                    Toast.makeText(activity, "✨ " + prompt, Toast.LENGTH_LONG).show();
+                }));
+
+        root.addView(makeActionButton(activity, dp, 0xFF0284C7,
+                vi ? "📦 Xuất Gói Lưu Trữ Tháng Hiện Tại (.zip → Downloads)" : "📦 Export Monthly Moment Archive (.zip → Downloads)",
+                () -> new Thread(() -> {
+                    java.io.File zip = LocketWave14ApexEngine.exportMonthlyArchiveZip(activity.getApplicationContext());
+                    activity.runOnUiThread(() -> Toast.makeText(activity,
+                            zip != null
+                                    ? (vi ? ("Đã xuất gói lưu trữ: " + zip.getName()) : ("Exported archive: " + zip.getName()))
+                                    : (vi ? "Không thể xuất file .zip" : "ZIP export failed"),
+                            Toast.LENGTH_LONG).show());
+                }, "Wave14ZipExport").start()));
+
         rerender.run();
 
         AlertDialog dialog = new AlertDialog.Builder(activity)

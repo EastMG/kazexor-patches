@@ -1357,8 +1357,9 @@ public final class LocketPhotoProcessor {
                 && !LocketCinemaFxEngine.FX_OFF.equals(
                         LocketCinemaFxEngine.normalizePreset(
                                 LocketPatchesSettings.getOptionString(LocketPatchOption.CINEMA_FX_PRESET)));
+        boolean wave14Active = LocketWave14ApexEngine.hasAnyWave14PhotoEffect();
 
-        if (filterMatrix == null && !lutActive && !hasFilmEffect && !hasProMist && !cinemaFxActive && !lensFxActive) {
+        if (filterMatrix == null && !lutActive && !hasFilmEffect && !hasProMist && !cinemaFxActive && !lensFxActive && !wave14Active) {
             return src;
         }
         Bitmap readable = ensureSoftwareReadable(src);
@@ -1410,6 +1411,15 @@ public final class LocketPhotoProcessor {
 
             if (hasFilmEffect) {
                 applyAnalogFilmEffects(out, canvas, filmEffect);
+            }
+
+            if (wave14Active) {
+                Bitmap w14 = LocketWave14ApexEngine.applyWave14PhotoGradingIfEnabled(out);
+                if (w14 != null && w14 != out) {
+                    out.recycle();
+                    out = w14;
+                    canvas = new Canvas(out);
+                }
             }
 
             LocketPatchesLogger.debug("PhotoProcessor",

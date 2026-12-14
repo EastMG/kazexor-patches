@@ -57,4 +57,21 @@ public class LocketWave14ApexEngineTest {
         assertFalse(LocketWave14ApexEngine.getDailyPhotoPrompt(12, true).isEmpty());
         assertFalse(LocketWave14ApexEngine.getDailyPhotoPrompt(12, false).isEmpty());
     }
+
+    @Test
+    public void bilingualCaptionTranslatorHandlesCommonViAndEnPhrases() {
+        assertTrue(LocketWave14ApexEngine.translateCaptionQuick("Good morning everyone").contains("Chào buổi sáng"));
+        assertTrue(LocketWave14ApexEngine.translateCaptionQuick("Đi cà phê thôi").contains("Coffee"));
+        assertEquals("", LocketWave14ApexEngine.translateCaptionQuick("   "));
+    }
+
+    @Test
+    public void wave14GuardsReturnFalseSafelyWhenUnapplied() {
+        assertFalse(LocketWave14ApexEngine.hasAnyWave14PhotoEffect());
+        assertFalse(LocketWave14ApexEngine.hasAnyWave14ViewfinderOverlay());
+        assertFalse(LocketWave14ApexEngine.hasAnyWave14WidgetStyling());
+        assertFalse(LocketWave14ApexEngine.isQuietHoursDndActiveNow(null));
+        assertFalse(LocketWave14ApexEngine.isThermalVideoThrottleActive(null));
+        assertFalse(LocketWave14ApexEngine.isOnMeteredCellularForHdGuard(null));
+    }
 }

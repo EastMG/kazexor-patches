@@ -854,8 +854,20 @@ public final class LocketVideoHelper {
             return customBps;
         }
         if (durationMs <= 10_000L) {
+            if (LocketWave14ApexEngine.isThermalVideoThrottleActive(LocketPatchesSettings.getAppContext())) {
+                int coolBps = LocketWave14ApexEngine.computeGalleryCompressionBitrateBps(durationMs, true);
+                LocketPatchesLogger.info("Video", "Wave14 Thermal Shield throttled short clip to " + (coolBps / 1000) + " kbps");
+                return coolBps;
+            }
             LocketPatchesLogger.info("Video", "Native 2.4.1 crisp bitrate=4000 kbps for " + durationMs + " ms clip");
             return 4_000_000;
+        }
+        boolean thermalThrottled = LocketWave14ApexEngine.isThermalVideoThrottleActive(LocketPatchesSettings.getAppContext());
+        if (thermalThrottled || LocketWave14ApexEngine.isWave14FeatureActive(LocketPatchFeature.GALLERY_VIDEO_COMPRESSOR)) {
+            int w14Bps = LocketWave14ApexEngine.computeGalleryCompressionBitrateBps(durationMs, thermalThrottled);
+            LocketPatchesLogger.info("Video", "Wave14 adaptive bitrate=" + (w14Bps / 1000)
+                    + " kbps (thermal=" + thermalThrottled + ", dur=" + durationMs + " ms)");
+            return w14Bps;
         }
         double sec = durationMs / 1000.0d;
         // 5.2 MiB total budget = ~43,200,000 bits minus 96 kbps AAC audio & container overhead.
