@@ -1392,6 +1392,78 @@ public enum MessengerPatchFeature {
             "Đảo cuộc gọi đến Kính Lỏng kiểu iOS", "iOS Liquid Glass incoming call island",
             "Hiển thị viên thuốc nổi Kính Lỏng bo tròn ngay dưới camera đục lỗ khi có cuộc gọi Messenger đến với nút Nghe xanh lá và Từ chối đỏ chuẩn iOS.",
             "Displays a frosted floating Dynamic Island pill below the cutout for incoming Messenger calls with iOS emerald Accept and crimson Decline buttons."
+    ),
+    X0R_IOS_ONGOING_CALL_PILL(
+            "x0r_ios_ongoing_call_pill", "msg_x0r_ios_ongoing_call_pill", false, Section.APPEARANCE, false,
+            "Viên thuốc Đảo động khi đang gọi kiểu iOS 27", "Live Activity ongoing call island",
+            "Hiển thị viên thuốc kính lỏng nhỏ gọn ôm sát camera trên đỉnh màn hình với bộ đếm thời gian cuộc gọi và nút kết thúc một chạm khi thoát ra ngoài.",
+            "Displays a compact Live Activity glass pill around the cutout with a live MM:SS call timer and 1-tap end button while multitasking."
+    ),
+    X0R_LIQUID_GLASS_CHAT_BUBBLES(
+            "x0r_liquid_glass_chat_bubbles", "msg_x0r_liquid_glass_chat_bubbles", false, Section.APPEARANCE, false,
+            "Bong bóng tin nhắn Kính Lỏng trong suốt iOS 27", "Liquid Glass iMessage chat bubbles",
+            "Biến bong bóng tin nhắn trong phòng trò chuyện thành lớp kính lỏng trong suốt có viền sáng mịn giúp ảnh nền xuyên qua sắc nét.",
+            "Renders chat message bubbles with translucent optical Liquid Glass depth and crisp specular borders so custom wallpapers shine through."
+    ),
+    X0R_LIQUID_GLASS_REACTION_PILL(
+            "x0r_liquid_glass_reaction_pill", "msg_x0r_liquid_glass_reaction_pill", false, Section.APPEARANCE, false,
+            "Thanh cảm xúc nhấn giữ Kính Lỏng nảy lò xo", "Liquid Glass reaction context pill",
+            "Nâng cấp thanh chọn biểu cảm khi nhấn giữ tin nhắn thành viên thuốc kính lỏng sáng bóng kèm hiệu ứng bật lò xo mượt mà.",
+            "Transforms the long-press message emoji reaction tray into a frosted Liquid Glass capsule with spring pop-in animation."
+    ),
+    X0R_IOS_GLASS_PIN_LOCK(
+            "x0r_ios_glass_pin_lock", "msg_x0r_ios_glass_pin_lock", false, Section.PRIVACY, false,
+            "Màn hình khóa mã PIN Kính Lỏng kiểu iPhone", "iOS 27 Liquid Glass PIN lock screen",
+            "Bàn phím số tròn kính lỏng trong suốt trên nền mờ hậu cảnh kiểu màn hình khóa iPhone để mở khóa bảo vệ đoạn trò chuyện.",
+            "Presents a translucent circular iPhone-style Liquid Glass passcode keypad over a blurred backdrop for chat and app unlocking."
+    ),
+    X0R_AURORA_STORY_RINGS(
+            "x0r_aurora_story_rings", "msg_x0r_aurora_story_rings", false, Section.APPEARANCE, false,
+            "Vòng tin quang phổ cực quang & thẻ hộp thư kính", "Aurora gradient Story rings & glass inbox",
+            "Phủ vòng ánh sáng chuyển sắc cực quang quanh ảnh đại diện mục tin và đồng bộ viền kính lỏng nhẹ cho hộp thư.",
+            "Wraps inbox Story avatars in smooth Aurora gradient halos and harmonizes inbox highlights with subtle Liquid Glass rims."
+    ),
+    X0R_IOS_MESSAGE_ISLAND(
+            "x0r_ios_message_island", "msg_x0r_ios_message_island", false, Section.CONVERSATIONS, false,
+            "Đảo động tin nhắn mới & trả lời nhanh ẩn đã xem", "iOS 27 Message Dynamic Island & quick reply",
+            "Hiện viên thuốc kính lỏng nhỏ gọn khi có tin nhắn mới; chạm để mở ô trả lời nhanh ngay tại chỗ mà không thoát ứng dụng đang mở và không báo đã xem.",
+            "Pops a frosted Message Dynamic Island on incoming messages; tap to expand an inline RemoteInput ghost quick-reply bar without leaving your current app."
+    ),
+    X0R_VIP_GROUP_KEYWORD_FILTER(
+            "x0r_vip_group_keyword_filter", "msg_x0r_vip_group_keyword_filter", false, Section.CONVERSATIONS, false,
+            "Bộ lọc thông báo nhóm ồn ào chỉ báo từ khóa ưu tiên", "VIP keyword-only group alert filter",
+            "Tự động tắt tiếng các tin nhắn thường trong nhóm đông người, chỉ giữ thông báo khi có nhắc tên hoặc trúng danh sách từ khóa quan trọng.",
+            "Silences routine noisy group chatter and alerts you only when messages match your configured VIP keywords or mentions."
+    ),
+    X0R_STRANGER_CALL_SHIELD(
+            "x0r_stranger_call_shield", "msg_x0r_stranger_call_shield", false, Section.PRIVACY, false,
+            "Khiên chặn im lặng cuộc gọi từ người lạ", "Stranger & spam call shield",
+            "Tự động ẩn chuông và chặn các cuộc gọi từ tài khoản lạ hoặc mục tin nhắn chờ trong khi vẫn cho người quen gọi bình thường.",
+            "Automatically shields incoming calls from unknown accounts and message requests while allowing trusted contacts through."
+    ),
+    X0R_DRIVING_GAMING_RESPONDER(
+            "x0r_driving_gaming_responder", "msg_x0r_driving_gaming_responder", false, Section.CONVERSATIONS, false,
+            "Tự trả lời thông minh khi đang lái xe hoặc chơi game", "Driving & gaming auto-responder",
+            "Tự nhận diện kết nối âm thanh không dây trên xe hoặc chế độ xoay ngang chơi game để tự động gửi lời nhắn báo bận lịch sự.",
+            "Detects active Bluetooth audio or landscape gaming mode and dispatches a polite cooldown-protected RemoteInput busy reply automatically."
+    ),
+    X0R_CROSS_APP_REF_PIN(
+            "x0r_cross_app_ref_pin", "msg_x0r_cross_app_ref_pin", false, Section.CONVERSATIONS, false,
+            "Ghim thẻ kính lỏng đối chiếu xuyên ứng dụng", "Cross-app floating reference pin",
+            "Ghim nhanh số tài khoản, địa chỉ hoặc mã đơn hàng từ bộ nhớ tạm thành thẻ kính lỏng kéo thả nổi xuyên ứng dụng để chạm sao chép một lần.",
+            "Pins clipboard text (bank accounts, addresses, order IDs) into a draggable Liquid Glass mini-card floating over other apps with 1-tap copy."
+    ),
+    X0R_SENSITIVE_RECALL_TIMER(
+            "x0r_sensitive_recall_timer", "msg_x0r_sensitive_recall_timer", false, Section.PRIVACY, false,
+            "Hẹn giờ đếm ngược nhắc thu hồi tin nhắn nhạy cảm", "Sensitive message recall countdown",
+            "Đặt bộ đếm nhắc tự thu hồi sau vài phút cho mật khẩu, mã xác thực hoặc thông tin riêng tư vừa gửi để tránh quên xóa.",
+            "Schedules a local countdown reminder after sending sensitive info (OTPs, passwords) so you never forget to unsend it."
+    ),
+    X0R_STORAGE_CHAT_INSIGHTS(
+            "x0r_storage_chat_insights", "msg_x0r_storage_chat_insights", false, Section.TRACKING, false,
+            "Phân tích dung lượng bộ nhớ đệm ngoại tuyến", "On-device storage & chat insights",
+            "Quét hoàn toàn ngoại tuyến ngay trên điện thoại để hiển thị chi tiết dung lượng ảnh, video, ghi âm và tệp tạm mà không gửi dữ liệu ra ngoài.",
+            "Runs a 100% offline local scan breaking down cached photos, videos, voice notes, and temporary files with zero telemetry."
     );
 
     public enum Section {

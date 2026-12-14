@@ -1,4 +1,17 @@
-## [1.138.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0...v1.138.0) (2026-12-14)
+## [1.139.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.138.0...v1.139.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **fblite:** add 54-patch clean-room Facebook Lite suite with Tier-2 secondary DEX patcher ([375a7a8](https://github.com/k4z3x0r/kazexor-patches/commit/375a7a8178b39939d4e511883bb8c516012f5fe1))
+* **ui-ux,portfolio:** unify Zalo-style native Settings row, Aurora Pro Weapons, 00..08 categories across all 9 apps, and wave expansions ([2a46f3a](https://github.com/k4z3x0r/kazexor-patches/commit/2a46f3af8f7e128f85e21227ebde65dad740c593))
+
+## [1.138.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.138.0-dev.1...v1.138.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **fblite:** add 54-patch clean-room Facebook Lite suite with Tier-2 secondary DEX patcher ([375a7a8](https://github.com/k4z3x0r/kazexor-patches/commit/375a7a8178b39939d4e511883bb8c516012f5fe1))
+
+## [1.138.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0...v1.138.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
 

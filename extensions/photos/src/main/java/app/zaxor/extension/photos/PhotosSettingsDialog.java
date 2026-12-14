@@ -87,7 +87,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
                         "Aurora v5.0 Spatial Glass UI (14 Themes, API 31+ Backdrop Blur, Kinetic Spring Sheets, Dual ON/OFF Explanations, 222+ Languages, 17 RTL & Adaptive 120Hz)",
-                        "49 modular non-root Studio & Feature patches for Google Photos 8.3.0: Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer isolation), Smart Backup Grace Window, Quick Share Profiles, Filename-to-EXIF Restorer, Immich/WebDAV NAS Bridge, Screenshot Auto-Expiry, Restore Creations Archive, Proactive AI & MDD Prefetcher, Floating Pill Dock & Story Typography, External SD & USB OTG Bridge, Pro AI Video Boost & Relighting, Local Face Clustering, RAW Retention & Locked Folder Guard, Storage Hygiene, Timeline Filter v2, MX Viewer Gestures, Live EXIF HUD, 6 Vector Icons & App Lock",
+                        "35 consolidated non-root Studio & Feature patches (56 live controls) for Google Photos 8.3.0: Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer isolation), 3-Layer Play Protect Guard, Smart Backup Grace Window, Quick Share Profiles, Filename-to-EXIF Restorer, Immich/WebDAV NAS Bridge, Screenshot Auto-Expiry, Restore Creations Archive, Proactive AI & MDD Prefetcher, Floating Pill Dock & Story Typography, External SD & USB OTG Bridge, Pro AI Video Boost & Relighting, Local Face Clustering, RAW Retention & Locked Folder Guard, Storage Hygiene, Timeline Filter v2, MX Viewer Gestures, Live EXIF HUD, 6 Vector Icons & App Lock",
                         "Built on MorpheApp patcher framework \u2022 Clean-room KazeXor Patches (GPL-3.0)"
                 }
         );

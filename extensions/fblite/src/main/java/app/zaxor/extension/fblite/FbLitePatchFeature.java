@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLitePatchFeature.java
-// Java / Android API 26+ / 24 Clean-Room Facebook Lite feature descriptors & strict isApplied IDs
+// Java / Android API 26+ / 50 Clean-Room Facebook Lite feature descriptors & strict isApplied IDs
 
 package app.zaxor.extension.fblite;
 
@@ -265,40 +265,22 @@ public enum FbLitePatchFeature {
             "Thêm nút tải video chọn chất lượng HD/SD và tùy chọn tự động chuyển sang Reel kế tiếp.",
             false
     ),
-    EMPTY_REELS_PROFILE(
-            "fblite_empty_reels_profile",
-            Section.FEED_ADS,
-            "Empty Reels Profile Redirect",
-            "Tự mở trang cá nhân khi chưa có Reels",
-            "Automatically opens the creator's main profile when their Reels tab shows No reels yet.",
-            "Tự động chuyển sang trang cá nhân chính khi trang Reels của tác giả báo Chưa có thước phim nào.",
-            false
-    ),
     DIRECT_CREATOR_PROFILE(
             "fblite_direct_creator_profile",
             Section.FEED_ADS,
             "Direct Creator Profile Router",
             "Mở thẳng trang cá nhân chính của tác giả",
-            "Skips the standalone creator Reels shell and routes directly to their main profile.",
-            "Bỏ qua trang Reels riêng của tác giả và nhảy thẳng vào trang cá nhân chính đầy đủ.",
+            "Skips standalone or empty creator Reels shells and routes directly to their main profile.",
+            "Bỏ qua trang Reels riêng hoặc trống của tác giả và chuyển thẳng vào trang cá nhân chính đầy đủ.",
             false
     ),
     SYSTEM_FONT_OVERRIDE(
             "fblite_system_font_override",
             Section.APPEARANCE,
             "Native System Font Override",
-            "Ép dùng font hệ thống toàn app",
-            "Blocks downloaded Meta fonts (Optimistic, Instagram Sans) and enforces your Android system font.",
-            "Chặn tải font Meta (Optimistic, Instagram Sans) và buộc ứng dụng dùng font mặc định của máy.",
-            false
-    ),
-    FEED_SYSTEM_TYPEFACE(
-            "fblite_feed_system_typeface",
-            Section.APPEARANCE,
-            "Feed System Typeface Renderer",
-            "Vẽ chữ Bảng tin bằng font hệ thống",
-            "Renders news feed posts and comments with your native system sans-serif font instead of server fonts.",
-            "Hiển thị bài viết và bình luận trên Bảng tin bằng font hệ thống thay vì font server gửi xuống.",
+            "Ép dùng font hệ thống toàn app & Bảng tin",
+            "Blocks downloaded Meta fonts (Optimistic, Instagram Sans) and renders feed posts and comments with your native Android system font.",
+            "Chặn tải font Meta (Optimistic, Instagram Sans) và vẽ toàn bộ bài viết, bình luận Bảng tin bằng font hệ thống.",
             false
     ),
     COPY_TRANSLATE_STUDIO(
@@ -385,19 +367,10 @@ public enum FbLitePatchFeature {
     TIER2_GHOST_SEEN(
             "fblite_tier2_ghost_seen",
             Section.PRIVACY,
-            "Protocol Ghost Read-Receipt Shield",
-            "Chặn Đã xem (Anti-Seen tầng MSYS)",
-            "Disables msg.action.msyslite.MarkThreadAsRead inside unpacked secondary DEXes (takes effect on next restart).",
-            "Vô hiệu hóa msg.action.msyslite.MarkThreadAsRead trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
-            false
-    ),
-    TIER2_GHOST_TYPING(
-            "fblite_tier2_ghost_typing",
-            Section.PRIVACY,
-            "Protocol Ghost Typing Shield",
-            "Chặn Đang nhập (Anti-Typing tầng MSYS)",
-            "Disables msg.action.msyslite.SendTypingIndication inside unpacked secondary DEXes (takes effect on next restart).",
-            "Vô hiệu hóa msg.action.msyslite.SendTypingIndication trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
+            "Protocol Ghost Read & Typing Shield",
+            "Chặn Đã xem & Đang nhập (tầng MSYS)",
+            "Disables msg.action.msyslite.MarkThreadAsRead and SendTypingIndication inside unpacked secondary DEXes (takes effect on next restart).",
+            "Vô hiệu hóa MarkThreadAsRead và SendTypingIndication trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
             false
     ),
     TIER2_PROTOCOL_ADS(
@@ -416,6 +389,78 @@ public enum FbLitePatchFeature {
             "Tắt gắn dấu AI C2PA khi đăng ảnh",
             "Neutralizes com.meta.genai.c2pa.ProvenanceSignerFactory and C2paJni in unpacked secondary DEXes.",
             "Vô hiệu hóa com.meta.genai.c2pa.ProvenanceSignerFactory và C2paJni gắn dấu AI vào ảnh tải lên.",
+            false
+    ),
+    TIER2_PROTOCOL_PYMK(
+            "fblite_tier2_protocol_pymk",
+            Section.FEED_ADS,
+            "Protocol PYMK & Upsell Blocker",
+            "Chặn PYMK & Upsell Sao lưu tầng GraphQL",
+            "Neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLitePYMKQuery và FBLiteEncryptedBackupsAutoEBUpsellQuery ngay tầng GraphQL.",
+            false
+    ),
+    TIER2_PROTOCOL_META_AI(
+            "fblite_tier2_protocol_meta_ai",
+            Section.FEED_ADS,
+            "Protocol Meta AI Consent Blocker",
+            "Chặn Meta AI & GenAI tầng GraphQL",
+            "Neutralizes FBLiteGenAINuxConsentStatusQuery and FBLiteGenAIWriteConsentMutation in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLiteGenAINuxConsentStatusQuery và FBLiteGenAIWriteConsentMutation ngay tầng GraphQL.",
+            false
+    ),
+    TIER2_IMPRESSION_TELEMETRY(
+            "fblite_tier2_impression_telemetry",
+            Section.PRIVACY,
+            "Protocol Impression Telemetry Shield",
+            "Chặn báo cáo Impression & Link Metadata",
+            "Neutralizes FBLiteSafetyNoticeImpressionReportMutation and UpdateSharedLinkMetaDataMutation in unpacked secondary DEXes.",
+            "Vô hiệu hóa FBLiteSafetyNoticeImpressionReportMutation và UpdateSharedLinkMetaDataMutation trong secondary DEX.",
+            false
+    ),
+    RECALLED_MESSAGE_VAULT(
+            "fblite_recalled_message_vault",
+            Section.PRIVACY,
+            "Anti-Unsend & Recalled Message Vault",
+            "Chống thu hồi MSYS & Kho lưu tin nhắn",
+            "Neutralizes msg.action.msyslite.GlobalMessageDelete in secondary DEXes and captures visible chat messages into an offline 200-entry ring buffer in the Hub.",
+            "Vô hiệu hóa GlobalMessageDelete tầng MSYS và chụp nhanh tin nhắn vào kho cục bộ offline (200 tin) để đọc lại dù đối phương thu hồi.",
+            false
+    ),
+    FORCE_SDR_ANTI_HDR(
+            "fblite_force_sdr_anti_hdr",
+            Section.APPEARANCE,
+            "Force SDR Anti-HDR Brightness",
+            "Chống chói sáng HDR khi xem Reels",
+            "Locks display color mode to SDR and prevents Reels HDR videos from spiking screen brightness at night.",
+            "Khóa chế độ màu SDR và chặn video Reels HDR tự đẩy độ sáng màn hình lên chói mắt vào ban đêm.",
+            false
+    ),
+    STORIES_REELS_SHELF_HIDER(
+            "fblite_stories_reels_shelf_hider",
+            Section.FEED_ADS,
+            "Stories & Reels Shelf Hider",
+            "Ẩn khay Stories & Reels đầu bảng tin",
+            "Hides the top Stories and Reels shelves for a clean, distraction-free text and posts news feed.",
+            "Ẩn hoàn toàn khay Stories và Reels trên đầu bảng tin cho trải nghiệm đọc bài tối giản.",
+            false
+    ),
+    ANTIPHISHING_PUNYCODE_GUARD(
+            "fblite_antiphishing_punycode_guard",
+            Section.SECURITY,
+            "Anti-Phishing Punycode Guard",
+            "Cảnh báo link lừa đảo & Punycode",
+            "Scans external links for xn-- Punycode homographs and lookalike domains before launching your browser.",
+            "Quét tên miền Punycode (xn--) và link giả mạo lừa đảo trước khi mở trình duyệt ngoài.",
+            true
+    ),
+    FLIP_TO_HIDE_PANIC(
+            "fblite_flip_to_hide_panic",
+            Section.SECURITY,
+            "Flip-to-Hide Panic Shield",
+            "Úp máy ẩn nhanh & khóa tức thì",
+            "Detects placing your phone face-down and immediately hides Facebook Lite to Home and engages App Lock.",
+            "Tự động ẩn Facebook Lite về màn hình chính và khóa PIN ngay khi bạn úp ngược điện thoại xuống bàn.",
             false
     );
 

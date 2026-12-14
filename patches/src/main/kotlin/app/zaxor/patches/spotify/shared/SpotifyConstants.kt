@@ -29,14 +29,14 @@ object SpotifyConstants {
     const val SPOTIFY_CERT_SHA256 =
         "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
 
-    const val CATEGORY_SETTINGS = "Settings"
-    const val CATEGORY_ADS = "Ads & Upsell"
-    const val CATEGORY_HOME = "Home & Navigation"
-    const val CATEGORY_AUDIO = "Playback & Audio"
-    const val CATEGORY_LYRICS_VAULT = "Lyrics, Car & Vault"
-    const val CATEGORY_APPEARANCE = "Appearance"
-    const val CATEGORY_PRIVACY = "Privacy"
-    const val CATEGORY_SETUP = "Setup & Coexistence"
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_ADS = "01 · Ads & Upsell Blocker"
+    const val CATEGORY_AUDIO = "02 · Playback & Audio DSP"
+    const val CATEGORY_HOME = "03 · Home & Navigation"
+    const val CATEGORY_LYRICS_VAULT = "04 · Lyrics, Car & Vault"
+    const val CATEGORY_APPEARANCE = "05 · Appearance & OLED"
+    const val CATEGORY_PRIVACY = "06 · Privacy & Security"
+    const val CATEGORY_SETUP = "07 · Setup & Coexistence"
 
     val COMPATIBILITY_SPOTIFY = Compatibility(
         name = "Spotify",

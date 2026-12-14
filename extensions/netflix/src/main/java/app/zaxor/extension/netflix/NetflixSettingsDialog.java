@@ -209,7 +209,8 @@ public final class NetflixSettingsDialog {
                             NetflixPatchFeature.HIDE_PAUSE_ADS,
                             NetflixPatchFeature.DECLUTTER_HOME_FEED,
                             NetflixPatchFeature.MUTE_FEED_TRAILERS,
-                            NetflixPatchFeature.BLOCK_UMA_POPUPS
+                            NetflixPatchFeature.BLOCK_UMA_POPUPS,
+                            NetflixPatchFeature.HOUSEHOLD_PROMPT_GUARD
                     };
                     for (NetflixPatchFeature f : fs) {
                         if (NetflixSettings.isApplied(f)) {

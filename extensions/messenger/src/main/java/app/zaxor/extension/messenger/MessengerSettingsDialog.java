@@ -2275,6 +2275,61 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
+        if (f == MessengerPatchFeature.X0R_IOS_MESSAGE_ISLAND) {
+            LinearLayout box = ui.column();
+            Button prevBtn = ui.tonalButton(MessengerI18n.t("💬 Xem thử Đảo tin nhắn & Trả lời nhanh", "💬 Preview Message Dynamic Island"));
+            prevBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave17ApexHelpers.showMessageIslandPreview(activity);
+            });
+            ui.add(box, prevBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_IOS_GLASS_PIN_LOCK) {
+            LinearLayout box = ui.column();
+            Button pinBtn = ui.tonalButton(MessengerI18n.t("🔐 Xem thử màn hình khóa PIN Kính Lỏng iOS 27", "🔐 Preview iOS 27 Glass PIN Lock"));
+            pinBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave17ApexHelpers.showIosGlassPinLockDialog(activity, null, null);
+            });
+            ui.add(box, pinBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_CROSS_APP_REF_PIN) {
+            LinearLayout box = ui.column();
+            Button pinBtn = ui.tonalButton(MessengerI18n.t("📌 Ghim bộ nhớ tạm thành thẻ nổi ngay", "📌 Pin clipboard as floating card"));
+            pinBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave17ApexHelpers.showCrossAppReferencePin(activity, null);
+            });
+            ui.add(box, pinBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SENSITIVE_RECALL_TIMER) {
+            LinearLayout box = ui.column();
+            Button tBtn = ui.tonalButton(MessengerI18n.t("⏱ Đặt nhắc thu hồi sau 5 phút", "⏱ Set 5-minute recall reminder"));
+            tBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave17ApexHelpers.scheduleSensitiveRecallReminder(activity, null, 5);
+            });
+            ui.add(box, tBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_STORAGE_CHAT_INSIGHTS) {
+            LinearLayout box = ui.column();
+            Button sBtn = ui.tonalButton(MessengerI18n.t("📊 Quét & xem dung lượng bộ nhớ đệm ngay", "📊 Scan & view local cache breakdown"));
+            sBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave17ApexHelpers.showStorageInsightsDialog(activity);
+            });
+            ui.add(box, sBtn, 4);
+            return box;
+        }
+
         if (f == MessengerPatchFeature.X0R_SEND_ANY_FILE) {
             LinearLayout box = ui.column();
             Button pickBtn = ui.tonalButton(MessengerI18n.t("📎 Chọn tệp bất kỳ để gửi", "📎 Pick any file to send"));

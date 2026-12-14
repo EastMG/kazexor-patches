@@ -37,7 +37,7 @@ public class MessengerAll224ToggleStressTest {
     @Test
     public void everySingleFeatureHasUniqueIdAndUniquePrefKeyAndTogglesCleanly() {
         MessengerPatchFeature[] all = MessengerPatchFeature.values();
-        assertEquals(225, all.length);
+        assertEquals(237, all.length);
 
         Set<String> ids = new HashSet<>();
         Set<String> prefKeys = new HashSet<>();
@@ -144,5 +144,13 @@ public class MessengerAll224ToggleStressTest {
         assertTrue(MessengerWave16Helpers.isVietQrPayload("00020101021238570010A00000072701270006970436"));
         assertEquals(2, MessengerWave15Helpers.splitLongMessage("x".repeat(450), 250).size());
         assertEquals("1. One\n2. Two", MessengerWave15Helpers.formatAsQuotedBullets("One\nTwo"));
+
+        // Wave O FULL APEX pure helpers
+        assertEquals("01:24", MessengerWave17ApexHelpers.formatDurationMmSs(84));
+        assertEquals("1.00 MB", MessengerWave17ApexHelpers.formatMb(1024L * 1024L));
+        assertTrue(MessengerWave17ApexHelpers.shouldSilenceNoisyGroupMessage(true, "An", "hello", "tiền,họp"));
+        assertFalse(MessengerWave17ApexHelpers.shouldSilenceNoisyGroupMessage(true, "An", "chuyển tiền ngay", "tiền,họp"));
+        assertTrue(MessengerWave17ApexHelpers.shouldShieldStrangerCall("Người dùng Facebook", "Tú"));
+        assertFalse(MessengerWave17ApexHelpers.shouldShieldStrangerCall("Đại Ca Tú", "Tú"));
     }
 }

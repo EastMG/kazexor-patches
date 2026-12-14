@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/media/FbLiteWave2MediaAndFontPatches.kt
-// Kotlin / Morphe Patcher / 9 Clean-Room Facebook Lite Wave 2 Reels, Download, Profile Routing, System Font & Focus patches
+// Kotlin / Morphe Patcher / 7 Clean-Room Facebook Lite Wave 2 Reels, Download, Profile Routing, System Font & Focus patches
 
 package app.zaxor.patches.fblite.media
 
@@ -61,22 +61,9 @@ val fbLiteMediaDownloaderAndAutoAdvancePatch = bytecodePatch(
 }
 
 @Suppress("unused")
-val fbLiteEmptyReelsProfileRedirectPatch = bytecodePatch(
-    name = "Facebook Lite Empty Reels Profile Redirect",
-    description = "Automatically opens a creator's main profile whenever their Reels page displays an empty state.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_FBLITE)
-    category(CATEGORY_ADS_FEED)
-    dependsOn(fbLiteSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markFbLiteFeatureApplied(FbLiteFeatureId.EMPTY_REELS_PROFILE) }
-}
-
-@Suppress("unused")
 val fbLiteDirectCreatorProfileRouterPatch = bytecodePatch(
     name = "Facebook Lite Direct Creator Profile Router",
-    description = "Bypasses the standalone creator Reels shell and navigates directly to the creator's main profile.",
+    description = "Bypasses standalone or empty creator Reels shells and routes directly to the creator's main profile.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FBLITE)
@@ -89,7 +76,7 @@ val fbLiteDirectCreatorProfileRouterPatch = bytecodePatch(
 @Suppress("unused")
 val fbLiteNativeSystemFontOverridePatch = bytecodePatch(
     name = "Facebook Lite Native System Font Override",
-    description = "Prevents downloaded Meta fonts (Optimistic, Instagram Sans) from overriding your device's native system typeface.",
+    description = "Blocks downloaded Meta fonts (Optimistic, Instagram Sans) and renders news feed posts and comments using Android's native system typeface.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FBLITE)
@@ -97,19 +84,6 @@ val fbLiteNativeSystemFontOverridePatch = bytecodePatch(
     dependsOn(fbLiteSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute { markFbLiteFeatureApplied(FbLiteFeatureId.SYSTEM_FONT_OVERRIDE) }
-}
-
-@Suppress("unused")
-val fbLiteFeedSystemTypefaceRendererPatch = bytecodePatch(
-    name = "Facebook Lite Feed System Typeface Renderer",
-    description = "Renders news feed posts and comments using Android's native system sans-serif font instead of server-pushed fonts.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_FBLITE)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(fbLiteSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markFbLiteFeatureApplied(FbLiteFeatureId.FEED_SYSTEM_TYPEFACE) }
 }
 
 @Suppress("unused")

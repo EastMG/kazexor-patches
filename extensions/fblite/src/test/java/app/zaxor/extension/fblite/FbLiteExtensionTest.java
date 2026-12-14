@@ -117,7 +117,7 @@ public class FbLiteExtensionTest {
     @Test
     public void tier2SecondaryDexPatcherIsReversibleAndRecomputesChecksums() throws Exception {
         byte[] header = new byte[]{'d', 'e', 'x', '\n', '0', '3', '5', 0};
-        byte[] payload = "___msg.action.msyslite.MarkThreadAsRead___msg.action.msyslite.SendTypingIndication___".getBytes("UTF-8");
+        byte[] payload = "___msg.action.msyslite.MarkThreadAsRead___msg.action.msyslite.SendTypingIndication___msg.action.msyslite.GlobalMessageDelete___".getBytes("UTF-8");
         byte[] dex = new byte[128 + payload.length];
         System.arraycopy(header, 0, dex, 0, header.length);
         System.arraycopy(payload, 0, dex, 64, payload.length);
@@ -129,12 +129,21 @@ public class FbLiteExtensionTest {
         FbLiteSecondaryDexPatcher.recomputeDexChecksums(dex);
         String afterPatch = new String(dex, 64, payload.length, "UTF-8");
         assertTrue(afterPatch.contains("MarkThreadAsRea_"));
-        assertTrue(afterPatch.contains("SendTypingIndication")); // still stock because not enabled
+        assertTrue(afterPatch.contains("SendTypingIndicatio_"));
+        assertTrue(afterPatch.contains("GlobalMessageDelete")); // still stock because RECALLED_MESSAGE_VAULT not enabled
 
         // Disabling restores stock bytes cleanly
         FbLiteSettings.setFeatureEnabled(FbLitePatchFeature.TIER2_GHOST_SEEN, false);
         assertTrue(FbLiteSecondaryDexPatcher.applyRulesInMemory(dex));
         String afterRestore = new String(dex, 64, payload.length, "UTF-8");
         assertTrue(afterRestore.contains("MarkThreadAsRead"));
+        assertTrue(afterRestore.contains("SendTypingIndication"));
+    }
+
+    @Test
+    public void antiPhishingDetectsPunycodeAndLookalikeDomains() {
+        assertTrue(FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://xn--facebok-9za.com/login") != null);
+        assertTrue(FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://faceb00k-security.net/verify") != null);
+        assertEquals(null, FbLiteApexVaultAndGuardEngine.analyzeUrlRisk("https://www.facebook.com/groups/123"));
     }
 }
