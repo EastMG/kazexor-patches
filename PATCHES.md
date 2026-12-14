@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.139.1-dev.2** (`dev`) · **831 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.140.0-dev.1** (`dev`) · **831 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -858,7 +858,7 @@
 | **True Black OLED Audio Surface** | Replaces Spotify's #121212 dark backgrounds with true black. |
 | **Unlock Library 20-pin capacity** | Lets Your Library show and accept more pinned items than Spotify's default limit. |
 | **Zero Advertising ID &amp; telemetry hygiene** | Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub. |
-| **Zero-wait Esperanto ad slot interceptor** | Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub (experimental opt-in). |
+| **Zero-wait Esperanto ad slot interceptor** | Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub. [Off by default, toggle live in Aurora X0R] |
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.139.1-dev.2",
+  "version": "1.140.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -24824,7 +24824,7 @@
       "name": "Spotify clone package",
       "description": "Installs the patched Spotify beside the stock app under a different package name.",
       "default": false,
-      "category": "Setup & Coexistence",
+      "category": "07 · Setup & Coexistence",
       "compatiblePackages": [
         {
           "packageName": "com.spotify.music",
@@ -27804,8 +27804,8 @@
     },
     {
       "name": "Zero-wait Esperanto ad slot interceptor",
-      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub (experimental opt-in).",
-      "default": false,
+      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
       "category": "01 · Ads & Upsell Blocker",
       "compatiblePackages": [
         {
