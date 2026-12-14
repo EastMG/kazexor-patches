@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.141.0** (`main`) · **832 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.142.0** (`main`) · **838 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -221,6 +221,7 @@
 | **Instagram Creator 9:16 Safe-Zone Guide** | Renders a touch-transparent 9:16 Reels and Story safe-zone canvas overlay so captions, text, and subjects never get covered by Instagram UI buttons. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Branding, Like FX &amp; iOS Share Style** | Customizes Home header text, like-heart animations, iOS-style shared post cards, and Aurora visual styling preferences. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Font Scale &amp; Typography Studio** | Allows independent in-app typography scaling (75%–140%) inside Instagram X0R. |
+| **Instagram Custom Launcher Icon** | Replaces Instagram's launcher logo with any custom PNG/WebP icon path or switches to one of 13 built-in designer icons (Throwback, Neon, Flame, Floral, Kpop, Metal, Slime, etc.). [Packaging option: static + live switcher]<br><sub>Options: Custom PNG/WebP icon path (optional), Built-in Instagram Designer Icon Preset</sub> |
 | **Instagram Custom Typeface &amp; Apple Emoji Pack** | Enables custom TTF font profiles, Story typography presets, and iOS-style emoji rendering preferences across Instagram text surfaces. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Version Code Override** | Overrides android:versionCode inside AndroidManifest.xml so patched builds stay protected from unintended Play Store updates.<br><sub>Options: Custom Android Version Code</sub> |
 | **Instagram DM Anti-Phishing &amp; Call Blocker Shield** | Guards against suspicious/shortened DM links, blocks unwanted Instagram VoIP calls, and prevents accidental swipe-up Vanish Mode activation. [Off by default, toggle live in Aurora Hub] |
@@ -348,7 +349,6 @@
 | **Instagram Passive Friendship &amp; Unfollower Snapshot** | Displays mutual-follow indicators and records passive on-device follower diffs with zero API scraping or checkpoint risk. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Per-App HTTP &amp; SOCKS5 Proxy Router** | Routes Instagram JVM network traffic through a user-configured HTTP or SOCKS5 proxy. |
 | **Instagram Per-Session Reels Quota Limiter** | Enforces a configurable maximum Reels count per browsing session. [Off by default, toggle live in Aurora Hub] |
-| **Instagram Pin Saved Shortcut on Tab Bar** | Adds a quick Saved collections shortcut directly onto the bottom navigation bar. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Pinch-to-Zoom &amp; Full-Res Photo Viewer** | Unlocks full-resolution image display, pinch/long-press zoom on feed, comments, and Reels, plus full-screen profile avatar inspection. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Play Store update shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Instagram. |
 | **Instagram Preserve Copied Post Captions** | Preserves full multi-line formatting and line breaks when copying captions. [Off by default, toggle live in Aurora Hub] |
@@ -813,9 +813,11 @@
 | Patch | Details |
 |---|---|
 | **120Hz smooth scroll refresh lock** | Requests the highest available display refresh mode (90Hz/120Hz+) on Spotify windows for fluid library scrolling. |
+| **AI AutoMix, Crossfade &amp; Remote EQ Lab** | Unlocks 6 hidden Spotify audio transition &amp; EQ flags (AutoMix, DJ AutoMix, Crossfade, Always-On Equalizer, Remote Device EQ) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **AI DJ Persona v2 &amp; Car Lossless Badge Lab** | Unlocks Spotify's hidden AI DJ Persona v2, DJ voice commentary setting, and Car Lossless audio signifier client flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Audio Clarity EQ &amp; Loudness Studio** | Provides non-root 5-band Android AudioEffect presets (Bass Boost, Vocal Clarity, Late Night, Acoustic Hi-Fi) and loudness enhancement. |
 | **Auto-pause on disconnect &amp; car auto-play shield** | Instantly pauses playback on headphone/Bluetooth disconnect and suppresses unwanted auto-resume immediately after reconnecting. |
+| **Block playlist display ads &amp; ad telemetry** | Disables 19 verified Spotify flags for playlist display/HTML/sponsored-video ads, Premium upsell dialogs, and ComScore ad telemetry (live-toggleable in Aurora Hub). |
 | **Block video ad pre-caching** | Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub). |
 | **Clean Spotify tracking share URLs** | Removes tracking parameters (si, utm_*, context) from Spotify links you share or copy. |
 | **Custom Spotify app name** | Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.<br><sub>Options: Custom app display name</sub> |
@@ -826,6 +828,7 @@
 | **Ear Health safe volume ceiling &amp; session guard** | Enforces a configurable maximum headphone volume ceiling and notifies you after extended continuous headphone listening. |
 | **Enable third-party &amp; MIUI launcher widgets** | Forces media-provider widget access and MIUI dynamic widget flags on to fix blank or unresponsive widgets on custom launchers. |
 | **Force internal audio capture policy (DSP / EQ)** | Clamps Spotify's AudioAttributes capture policy to ALLOW_CAPTURE_BY_ALL so RootlessJamesDSP and external EQ apps can process playback non-root. |
+| **Free Jam Hosting &amp; Listen-Along Lab** | Unlocks 6 hidden Spotify Jam &amp; social listening flags (Free Jam hosting, Listen-Along lists, in-car Jam invites, Blend add-to, advanced curation) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Hide Create (+) navigation entry** | Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in Aurora Hub). |
 | **Hide Home &amp; Browse brand ads and promo shelves** | Filters ImageBrandAd, VideoBrandAd, BrandAds, PromotionV1/V3, Banner and CTA sections out of Home and Browse using a zero-reflection ProtobufList filter. |
 | **Hide Watch Feed, Stories &amp; video carousels** | Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub). |
@@ -834,6 +837,8 @@
 | **Karaoke Vocal Isolation Lab** | Unlocks Spotify's hidden vocal-removal &amp; Karaoke mask v2 client flags with a live toggle and 1-tap Restart inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Keep screen awake on Lyrics &amp; enhanced lyrics flags** | Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags. |
 | **Local Quick-Pins launcher dock** | Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap. |
+| **Multi-Language Lyrics, Stickers &amp; Car Lab** | Unlocks 8 hidden Spotify Lyrics client flags (multi-language translation, fullscreen anywhere, offline lyrics, stickers, Car Player lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Music Videos &amp; Full-Length Switch Lab** | Unlocks 7 hidden Spotify Music Video client flags (animated Audio/MV switch, full-length MVs, settings toggle, MV lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Mute heart &amp; UI touch haptics** | Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in Aurora Hub). |
 | **Native Home feed pull-to-refresh** | Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in Aurora Hub). |
 | **Now Playing touch lock &amp; volume-key track skip** | Adds a 1-tap screen touch lock overlay to prevent pocket taps plus long-press Volume Up/Down to skip Next/Previous tracks. |
@@ -847,6 +852,7 @@
 | **Recents thumbnail privacy shield** | Applies FLAG_SECURE dynamically so the Android Recents switcher hides your active Spotify screen. |
 | **Restore Spotify APK signature trust** | Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and authentication errors. |
 | **Smart Sleep Timer Pro with fade-out &amp; shake extend** | Adds a countdown sleep timer with smooth 20s volume fade-out, automatic volume restoration and accelerometer shake-to-extend (+5 min). |
+| **Smart audio-ad automatic volume mute** | Automatically mutes media volume whenever a server-injected audio ad plays and restores volume immediately when real music resumes (live-toggleable in Aurora Hub). |
 | **Spotify Aurora Settings Hub** | Installs the in-app Aurora v6.0 Spatial Glass Control Hub, 1-tap Restart Spotify button, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.<br><sub>Options: Default settings language</sub> |
 | **Spotify Biometric &amp; PBKDF2 PIN lock** | Protects Spotify and your listening taste profile behind a PBKDF2-HMAC-SHA256 hashed PIN lock with configurable grace timeout. |
 | **Spotify Custom Music &amp; Podcast Speed Studio** | Adds live playback speed presets (0.5x–3.0x) with vocal pitch-lock option directly inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R] |
@@ -859,7 +865,7 @@
 | **True Black OLED Audio Surface** | Replaces Spotify's #121212 dark backgrounds with true black. |
 | **Unlock Library 20-pin capacity** | Lets Your Library show and accept more pinned items than Spotify's default limit. |
 | **Zero Advertising ID &amp; telemetry hygiene** | Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub. |
-| **Zero-wait Esperanto ad slot interceptor** | Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub. [Off by default, toggle live in Aurora X0R] |
+| **Zero-wait Esperanto ad slot interceptor** | Intercepts all 4 Spotify Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses (live-toggleable in Aurora Hub). |
 
 ---
 

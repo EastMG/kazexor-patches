@@ -1,3 +1,25 @@
+## [1.142.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0) (2026-12-14)
+
+### ✨ New Features
+
+* **instagram:** add Custom Launcher Icon, 26 MobileConfig presets, and exact 250-patch consolidation ([43e2010](https://github.com/k4z3x0r/kazexor-patches/commit/43e201094990a9fbb11d2dbc111a843c6b247193))
+* **spotify:** add 4-layer clean-room ad blocker and 4 hidden labs (54 patches) ([95a0f49](https://github.com/k4z3x0r/kazexor-patches/commit/95a0f491076e18e068880a1b6690c2c4ca9c2601))
+
+### 🐛 Bug Fixes
+
+* **photos:** preserve official Google Photos icon and use Stock Pinwheel as default launcher preset ([ff1d854](https://github.com/k4z3x0r/kazexor-patches/commit/ff1d854e553acf8b13259753be85817be10346f5))
+
+## [1.142.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **instagram:** add Custom Launcher Icon, 26 MobileConfig presets, and exact 250-patch consolidation ([43e2010](https://github.com/k4z3x0r/kazexor-patches/commit/43e201094990a9fbb11d2dbc111a843c6b247193))
+* **spotify:** add 4-layer clean-room ad blocker and 4 hidden labs (54 patches) ([95a0f49](https://github.com/k4z3x0r/kazexor-patches/commit/95a0f491076e18e068880a1b6690c2c4ca9c2601))
+
+### 🐛 Bug Fixes
+
+* **photos:** preserve official Google Photos icon and use Stock Pinwheel as default launcher preset ([ff1d854](https://github.com/k4z3x0r/kazexor-patches/commit/ff1d854e553acf8b13259753be85817be10346f5))
+
 ## [1.141.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.141.0) (2026-12-14)
 
 ### ✨ New Features
