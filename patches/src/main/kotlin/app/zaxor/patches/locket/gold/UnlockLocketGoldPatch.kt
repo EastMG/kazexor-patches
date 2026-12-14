@@ -199,15 +199,53 @@ internal val unlockLocketGoldPatch = patch {
                 ?.guardBooleanReturnEarly(PatchFeatureId.UNLOCK_LOCKET_GOLD, false)
         }
 
-        // Native 2.4.1+ video recording duration parser cap lift (10001ms -> 60001ms for 60s recording).
-        videoRecordingMaxDurationParserFingerprint.methodOrNull?.let { parserMethod ->
-            val mutableParser = mutableClassDefBy(parserMethod.definingClass).methods.firstOrNull {
-                it.name == parserMethod.name &&
-                    it.parameterTypes == parserMethod.parameterTypes &&
-                    it.returnType == parserMethod.returnType
+        // Native 2.4.1+ video recording duration range-check lift (500 <= durationMs < 10001 -> < 60001):
+        // Structurally scans app classes for every (const-wide 500L + cmp-long + const-wide 10001L + cmp-long)
+        // validator so Remote Config parsing AND the camera video recorder start lambda both accept up to 60s.
+        classDefForEach { cls ->
+            if (cls.type.startsWith("Lapp/zaxor/") || cls.type.startsWith("Landroidx/") ||
+                cls.type.startsWith("Landroid/") || cls.type.startsWith("Ljava/") ||
+                cls.type.startsWith("Lkotlin/")
+            ) {
+                return@classDefForEach
             }
-            if (mutableParser?.implementation != null) {
-                mutableParser.instructions.forEachIndexed { idx, insn ->
+            var needsLift = false
+            for (m in cls.methods) {
+                val insns = m.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices) {
+                    val insn = insns[i]
+                    if ((insn.opcode == Opcode.CONST_WIDE_16 ||
+                            insn.opcode == Opcode.CONST_WIDE_32 ||
+                            insn.opcode == Opcode.CONST_WIDE) &&
+                        insn is WideLiteralInstruction &&
+                        insn.wideLiteral == 10_001L
+                    ) {
+                        val has500Before = (maxOf(0, i - 12) until i).any { j ->
+                            val prev = insns[j]
+                            (prev.opcode == Opcode.CONST_WIDE_16 ||
+                                prev.opcode == Opcode.CONST_WIDE_32 ||
+                                prev.opcode == Opcode.CONST_WIDE) &&
+                                prev is WideLiteralInstruction &&
+                                prev.wideLiteral == 500L
+                        }
+                        val hasCmpAfter = (i + 1 until minOf(insns.size, i + 4)).any { j ->
+                            insns[j].opcode == Opcode.CMP_LONG
+                        }
+                        if (has500Before && hasCmpAfter) {
+                            needsLift = true
+                            break
+                        }
+                    }
+                }
+                if (needsLift) break
+            }
+            if (!needsLift) return@classDefForEach
+            val mutableCls = mutableClassDefBy(cls.type)
+            for (m in mutableCls.methods) {
+                val insns = m.implementation?.instructions?.toList() ?: continue
+                val indicesToLift = mutableListOf<Pair<Int, Int>>()
+                for (i in insns.indices) {
+                    val insn = insns[i]
                     if ((insn.opcode == Opcode.CONST_WIDE_16 ||
                             insn.opcode == Opcode.CONST_WIDE_32 ||
                             insn.opcode == Opcode.CONST_WIDE) &&
@@ -215,9 +253,24 @@ internal val unlockLocketGoldPatch = patch {
                         insn is OneRegisterInstruction &&
                         insn.wideLiteral == 10_001L
                     ) {
-                        val reg = insn.registerA
-                        mutableParser.replaceInstruction(idx, "const-wide/32 v$reg, 0xea61")
+                        val has500Before = (maxOf(0, i - 12) until i).any { j ->
+                            val prev = insns[j]
+                            (prev.opcode == Opcode.CONST_WIDE_16 ||
+                                prev.opcode == Opcode.CONST_WIDE_32 ||
+                                prev.opcode == Opcode.CONST_WIDE) &&
+                                prev is WideLiteralInstruction &&
+                                prev.wideLiteral == 500L
+                        }
+                        val hasCmpAfter = (i + 1 until minOf(insns.size, i + 4)).any { j ->
+                            insns[j].opcode == Opcode.CMP_LONG
+                        }
+                        if (has500Before && hasCmpAfter) {
+                            indicesToLift.add(i to insn.registerA)
+                        }
                     }
+                }
+                for ((idx, reg) in indicesToLift) {
+                    m.replaceInstruction(idx, "const-wide/32 v$reg, 0xea61")
                 }
             }
         }
