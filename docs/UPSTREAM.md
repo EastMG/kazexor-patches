@@ -80,8 +80,7 @@ All active upstream links below were verified live against GitHub on `2026-12-12
 
 | Upstream Project | Repository | License | Related Patches / Reuse | KazeXor Improvements |
 | :--- | :--- | :--- | :--- | :--- |
-| **RyuuseiAkira locket-patches** | https://github.com/RyuuseiAkira/locket-patches | `GPL-3.0` | HBC v96 patch engine foundation, Gold/camera/privacy/history/widget suite, biometric lock, bulk save, chat export | Consolidated into single-pass offset-free HBC v96 session; added 22 interactive Camera/Color/LUT/Photobooth/Wrapped/Story Card studios and empirical HEVC-to-AVC upload transcoding. |
-| **toidicakhia morphe-app-patches** | https://github.com/toidicakhia/morphe-app-patches | `GPL-3.0` | Prior community reference (all overlapping KazeXor source files subsequently re-architected clean-room; forbidden Keep deleted Lockets permanently purged) | Clean-room `Wave9HermesRewriter`, TTL-cached JSON-tree `LocketUsernameLookup`, WCAG-contrast `LocketAccentColorEngine`, single-pass HBC v96 session, `#32` zoom freeze fix, and Aurora X0R v4.0 live toggles. |
+| **RyuuseiAkira locket-patches** | https://github.com/RyuuseiAkira/locket-patches | `GPL-3.0` | HBC v96 patch engine foundation, Gold/camera/privacy/history/widget suite, biometric lock, bulk save, chat export | Consolidated into single-pass offset-free HBC v96 session + 100% clean-room Native Kotlin `2.4.1` architecture (`modified_by=0`); added 22+ interactive Camera/Color/LUT/Photobooth/Wrapped/Story Card studios and empirical HEVC-to-AVC upload transcoding. |
 
 ### Netflix (`com.netflix.mediaclient`)
 
