@@ -1,3 +1,9 @@
+## [1.147.1-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.7...v1.147.1-dev.8) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **messenger:** unlock in-chat screenshots across all Window/Recents hooks & fix Quicksnap LithoView auto-save ([a163390](https://github.com/k4z3x0r/kazexor-patches/commit/a163390d3422d9ff6c4eff59c217cf4ecc5acce3))
+
 ## [1.147.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.6...v1.147.1-dev.7) (2026-12-14)
 
 ### 🐛 Bug Fixes
