@@ -63,3 +63,20 @@ jobs:
               });
               core.info(`Added labels to #${issue.number}: ${toAdd.join(', ')}`);
             }
+
+            // Upgrade new issues out of default Backlog to modern Active status icons
+            if (context.payload.action === 'opened') {
+              const allLabels = new Set([...existing, ...toAdd]);
+              const targetStatus = allLabels.has('enhancement') ? 'In review' : 'In progress';
+              try {
+                await github.request('PATCH /repos/{owner}/{repo}/issues/{issue_number}', {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  status: targetStatus,
+                });
+                core.info(`Set status of #${issue.number} to ${targetStatus}`);
+              } catch (err) {
+                core.info(`Skipping status update: ${err.message}`);
+              }
+            }
