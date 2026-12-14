@@ -1,3 +1,17 @@
+## [1.148.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.5...v1.148.0-dev.6) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** hook Native 2.4.1 getSpotifyCurrentlyPlayingTrack to Apple Music, YouTube Music & Universal LiveMusicReader ([d347842](https://github.com/k4z3x0r/kazexor-patches/commit/d34784279307c6b2bbaeea750be08e7f54019cde))
+* **portfolio:** 20/20 Morphe --validate pass, SDK DEX hooks & 6-Suite consolidation ([b4cbe58](https://github.com/k4z3x0r/kazexor-patches/commit/b4cbe5831cddb00e7c8a9f07fc4fbd9ac7b25fc3))
+* **ui:** unify all 20 apps to sleek Zalo-style 'k4z3x0r Setting' native row ([e59014e](https://github.com/k4z3x0r/kazexor-patches/commit/e59014e3d547127e6b346ec7dae25646382a16b4))
+* **warp1111:** replace Settings banner with native 1-row Zalo-style button ([e88ecfa](https://github.com/k4z3x0r/kazexor-patches/commit/e88ecfaef58f2f40aa83786b79623fea54bb1dd1))
+
+### 🐛 Bug Fixes
+
+* **locket:** preserve stock streak_config schema, measure real clip duration for adaptive bitrate, and wire final 2.4.1 flags ([ba50a58](https://github.com/k4z3x0r/kazexor-patches/commit/ba50a58af1334eb07393d0e630a66058cec0a71b))
+* **multi-app:** resolve GitHub issues [#210](https://github.com/k4z3x0r/kazexor-patches/issues/210), [#209](https://github.com/k4z3x0r/kazexor-patches/issues/209), [#208](https://github.com/k4z3x0r/kazexor-patches/issues/208), [#205](https://github.com/k4z3x0r/kazexor-patches/issues/205), [#204](https://github.com/k4z3x0r/kazexor-patches/issues/204), [#174](https://github.com/k4z3x0r/kazexor-patches/issues/174), [#169](https://github.com/k4z3x0r/kazexor-patches/issues/169) ([d978b79](https://github.com/k4z3x0r/kazexor-patches/commit/d978b79dc3d108c5de7eac699a67721901e7014b))
+
 ## [1.148.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.4...v1.148.0-dev.5) (2026-12-14)
 
 ### ✨ New Features
