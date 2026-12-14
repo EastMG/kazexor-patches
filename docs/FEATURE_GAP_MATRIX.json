@@ -2458,7 +2458,7 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "24/7 Camera Overlays & Unlimited Captions"
+            "24/7 Camera Overlays & Endless Caption Studio"
           ],
           "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Extended multi-line caption limits' in patches-list.json."
         },
@@ -2477,7 +2477,7 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "24/7 Camera Overlays & Unlimited Captions"
+            "24/7 Camera Overlays & Endless Caption Studio"
           ],
           "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Enable all interactive caption overlays' in patches-list.json."
         },
