@@ -474,6 +474,7 @@ internal fun BytecodePatchContext.ensureHypicUpgradePromoSuppressorHook() {
 }
 
 internal fun BytecodePatchContext.ensureHypicReinstallPromptRemoverHook() {
+    // 1. Short-circuit CrackingInterceptor.intercept() to pure chain.proceed(chain.request()) passthrough
     val crackingTypes = mutableListOf<String>()
     classDefForEach { cls ->
         if (!cls.type.startsWith(EXTENSION_PREFIX) &&
@@ -486,11 +487,34 @@ internal fun BytecodePatchContext.ensureHypicReinstallPromptRemoverHook() {
     for (clsType in crackingTypes) {
         val mutCls = mutableClassDefBy(clsType)
         for (m in mutCls.methods) {
-            if (m.implementation == null || m.hypicLocalRegisterCount() < 1) continue
-            if (m.returnType == "Z" &&
+            if (m.implementation == null) continue
+            if (m.name == "intercept" &&
+                m.returnType == "Lcom/bytedance/retrofit2/SsResponse;" &&
+                m.parameterTypes.map(CharSequence::toString) == listOf("Lcom/bytedance/retrofit2/intercept/Interceptor\$Chain;") &&
+                m.hypicLocalRegisterCount() >= 2
+            ) {
+                if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockReinstallPrompt") }) continue
+                m.addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static {}, $HOOKS_CLASS->shouldBlockReinstallPrompt()Z
+                        move-result v0
+                        if-eqz v0, :zaxor_hp_crack_intercept
+                        move-object/from16 v1, p1
+                        invoke-interface {v1}, Lcom/bytedance/retrofit2/intercept/Interceptor${'$'}Chain;->request()Lcom/bytedance/retrofit2/client/Request;
+                        move-result-object v0
+                        invoke-interface {v1, v0}, Lcom/bytedance/retrofit2/intercept/Interceptor${'$'}Chain;->proceed(Lcom/bytedance/retrofit2/client/Request;)Lcom/bytedance/retrofit2/SsResponse;
+                        move-result-object v0
+                        return-object v0
+                        :zaxor_hp_crack_intercept
+                        nop
+                    """.trimIndent(),
+                )
+            } else if (m.returnType == "Z" &&
                 m.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;") &&
                 m.hypicHasString("-5") &&
-                m.hypicHasString("34010421")
+                m.hypicHasString("34010421") &&
+                m.hypicLocalRegisterCount() >= 1
             ) {
                 if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockReinstallPrompt") }) continue
                 m.addInstructionsWithLabels(
@@ -506,7 +530,8 @@ internal fun BytecodePatchContext.ensureHypicReinstallPromptRemoverHook() {
                     """.trimIndent(),
                 )
             } else if (m.returnType == "V" &&
-                m.parameterTypes.map(CharSequence::toString) == listOf("I")
+                m.parameterTypes.map(CharSequence::toString) == listOf("I") &&
+                m.hypicLocalRegisterCount() >= 1
             ) {
                 if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockReinstallPrompt") }) continue
                 m.addInstructionsWithLabels(
@@ -521,6 +546,67 @@ internal fun BytecodePatchContext.ensureHypicReinstallPromptRemoverHook() {
                     """.trimIndent(),
                 )
             }
+        }
+    }
+
+    // 2. Force CrackingInterceptConfig.open = 0 so the cracking interceptor stays disabled at config level
+    val crackConfigTypes = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith(EXTENSION_PREFIX) && cls.hypicHasString("CrackingInterceptConfig(open=")) {
+            crackConfigTypes += cls.type
+        }
+    }
+    for (clsType in crackConfigTypes) {
+        val mutCls = mutableClassDefBy(clsType)
+        for (m in mutCls.methods) {
+            if (m.returnType != "I" || m.parameterTypes.isNotEmpty() || m.name == "hashCode") continue
+            if (m.implementation == null || m.hypicLocalRegisterCount() < 1) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockReinstallPrompt") }) continue
+            val lbl = "zaxor_hp_crack_cfg_${m.name.hashCode().and(0xFFFF)}"
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockReinstallPrompt()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    const/4 v0, 0x0
+                    return v0
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+
+    // 3. Guard clearDataCache / clearTemplateCache callback so saved projects & app data are never wiped
+    val clearCacheTypes = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith(EXTENSION_PREFIX) &&
+            cls.hypicHasString("ComponentCoreModule") &&
+            cls.hypicHasString("clearDataCache")
+        ) {
+            clearCacheTypes += cls.type
+        }
+    }
+    for (clsType in clearCacheTypes) {
+        val mutCls = mutableClassDefBy(clsType)
+        for (m in mutCls.methods) {
+            if (m.returnType != "V" || m.parameterTypes.isNotEmpty() || m.implementation == null) continue
+            if (!m.hypicHasString("clearDataCache") && !m.hypicHasString("clearTemplateCache")) continue
+            if (m.hypicLocalRegisterCount() < 1) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("HypicHooks;->shouldBlockReinstallPrompt") }) continue
+            val lbl = "zaxor_hp_keep_data_${m.name.hashCode().and(0xFFFF)}"
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockReinstallPrompt()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
         }
     }
 }
