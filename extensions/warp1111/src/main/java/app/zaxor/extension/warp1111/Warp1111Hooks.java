@@ -12,9 +12,6 @@ package app.zaxor.extension.warp1111;
 
 import android.app.Activity;
 import android.app.Application;
-import android.content.Intent;
-import android.net.Uri;
-import android.widget.Toast;
 
 @SuppressWarnings("unused")
 public final class Warp1111Hooks {
@@ -31,6 +28,14 @@ public final class Warp1111Hooks {
 
     public static boolean shouldSuppressTelemetry() {
         return Warp1111Settings.isActive(Warp1111PatchFeature.TELEMETRY_SHIELD);
+    }
+
+    public static boolean shouldBypassSslPinning() {
+        return Warp1111Settings.isActive(Warp1111PatchFeature.SSL_PINNING_BYPASS);
+    }
+
+    public static boolean shouldUseUnlimitedUi() {
+        return Warp1111Settings.isActive(Warp1111PatchFeature.UNLIMITED_UI_PREVIEW);
     }
 
     public static boolean shouldTrimSplash() {

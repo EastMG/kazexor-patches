@@ -90,4 +90,48 @@ internal fun BytecodePatchContext.ensureBookingTelemetryHook() {
     }
 }
 
+internal fun BytecodePatchContext.ensureBookingScreenshotShieldHook() {
+    val cls = mutableClassDefByOrNull("Lcom/booking/debug/screenshot/ScreenshotDetector;") ?: return
+    val start = cls.methods.firstOrNull {
+        it.name == "start" && it.returnType == "V" && it.parameterTypes.isEmpty() && it.implementation != null
+    } ?: return
+    if (start.implementation!!.instructions.any { it.toString().contains("BookingHooks;->shouldBlockScreenshotDetector") }) return
+    start.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldBlockScreenshotDetector()Z
+            move-result v0
+            if-eqz v0, :zaxor_bk_allow_ss
+            return-void
+            :zaxor_bk_allow_ss
+            nop
+        """.trimIndent(),
+    )
+}
 
+internal fun BytecodePatchContext.ensureBookingSdkTelemetryAndAdShieldHook() {
+    val sdkTargets = listOf(
+        "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
+        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
+        "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
+    )
+    for ((clsName, methodNames) in sdkTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("BookingHooks;->shouldSuppressTelemetry") }) continue
+            val lbl = "zaxor_bk_allow_" + m.name.hashCode().and(0xFFFF)
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

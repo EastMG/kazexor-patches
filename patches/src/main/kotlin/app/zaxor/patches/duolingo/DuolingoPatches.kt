@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/duolingo/DuolingoPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Duolingo
 
 package app.zaxor.patches.duolingo
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_SETUP
@@ -24,9 +24,10 @@ import app.zaxor.patches.duolingo.shared.DuolingoConstants.EXTENSION_FILE
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.PACKAGE_NAME
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.duolingo.shared.DuolingoFeatureId
-import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
-import app.zaxor.patches.duolingo.shared.markDuolingoFeatureApplied
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAdActivityHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.duolingo.shared.markDuolingoFeatureApplied
 import org.w3c.dom.Element
 
 private val dlSettingsManifestPatch = resourcePatch {
@@ -60,10 +61,12 @@ private val dlSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val dlSettingsHubPatch = bytecodePatch(
-    name = "Duolingo Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Duolingo Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val dlCommandHubSuitePatch = bytecodePatch(
+    name = "Duolingo Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Duolingo Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,189 +76,95 @@ val dlSettingsHubPatch = bytecodePatch(
     execute {
         ensureDuolingoAppCreateHook()
         markDuolingoFeatureApplied(DuolingoFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val dlPangleAdBlockerPatch = bytecodePatch(
-    name = "Duolingo Pangle Video Ad Blocker",
-    description = "Hooks Pangle TTAdActivity and TTFullScreenVideoActivity to skip post-lesson video ad interruptions. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.PANGLE_AD_BLOCKER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.FOCUS_ZEN_STUDY_MODE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.POST_LESSON_NAG_HIDER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_STREAK_GEMS_SHOP)
+        markDuolingoFeatureApplied(DuolingoFeatureId.SKIP_MISTAKES_UPSELL)
+        markDuolingoFeatureApplied(DuolingoFeatureId.DAILY_GOAL_QUIET_MODE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_XP_CHEST_POPUPS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_STREAK_WAGER_CARDS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_FEED_QUEST_TABS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_FAMILY_PLAN_BANNERS)
+    }
+}
+
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
+@Suppress("unused")
+val dlPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Duolingo Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
         ensureDuolingoAdActivityHook()
-    }
-}
-
-@Suppress("unused")
-val dlLinkSanitizerPatch = bytecodePatch(
-    name = "Duolingo Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureDuolingoSdkTelemetryAndAdShieldHook()
         markDuolingoFeatureApplied(DuolingoFeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val dlAntiphishingGuardPatch = bytecodePatch(
-    name = "Duolingo Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val dlTelemetryShieldPatch = bytecodePatch(
-    name = "Duolingo Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val dlBiometricAppLockPatch = bytecodePatch(
-    name = "Duolingo Biometric Vault App Lock",
-    description = "Protects Duolingo behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val dlRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Duolingo Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Duolingo previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val dlFlipToHidePanicPatch = bytecodePatch(
-    name = "Duolingo Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Duolingo with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.FLIP_TO_HIDE_PANIC)
+        markDuolingoFeatureApplied(DuolingoFeatureId.ADJUST_TELEMETRY_BLOCKER)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val dlOledBlackPatch = bytecodePatch(
-    name = "Duolingo OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Duolingo. [Toggle in Settings: Live]",
+val dlMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Duolingo Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(dlSettingsHubPatch)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+
+        markDuolingoFeatureApplied(DuolingoFeatureId.LISTENING_VOLUME_CEILING)
+        markDuolingoFeatureApplied(DuolingoFeatureId.AUTO_FOCUS_KEYBOARD_STUDY)
+        markDuolingoFeatureApplied(DuolingoFeatureId.SLOW_AUDIO_REPLAY_ERGONOMICS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.STUDY_POMODORO_TIMER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.REDUCE_CELEBRATION_LAG)
+        markDuolingoFeatureApplied(DuolingoFeatureId.SILENT_MIC_SKIP_ERGONOMICS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.TAME_VICTORY_FANFARE_AUDIO)
+        markDuolingoFeatureApplied(DuolingoFeatureId.CALM_PRACTICE_TIMER_GUARD)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val dlOledHardwareStudioPatch = bytecodePatch(
+    name = "Duolingo OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val dlBedtimeDimmerPatch = bytecodePatch(
-    name = "Duolingo Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Duolingo to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val dlRefresh120hzPatch = bytecodePatch(
-    name = "Duolingo High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val dlKeepScreenAwakePatch = bytecodePatch(
-    name = "Duolingo Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markDuolingoFeatureApplied(DuolingoFeatureId.KEEP_SCREEN_AWAKE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.DOUBLE_BACK_EXIT)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIGH_CONTRAST_SCRIPT_READER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.COMPACT_SMALL_SCREEN_CARDS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.GUIDEBOOK_SCREEN_AWAKE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.NIGHT_STUDY_OLED_SYNC)
     }
 }
 
-@Suppress("unused")
-val dlDoubleBackExitPatch = bytecodePatch(
-    name = "Duolingo Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Duolingo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(dlSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markDuolingoFeatureApplied(DuolingoFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val dlCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -311,64 +220,51 @@ private val dlCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val dlClonePackagePatch = bytecodePatch(
+val dlClonePackageSuitePatch = bytecodePatch(
     name = "Duolingo Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.duolingo.x0r ('Duolingo X0R') so you can install alongside stock Duolingo.",
+    description = "Renames the package and authorities so you can install a second independent Duolingo instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(dlSettingsHubPatch, dlCloneManifestPatch)
+    dependsOn(dlCommandHubSuitePatch, dlCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markDuolingoFeatureApplied(DuolingoFeatureId.CLONE_PACKAGE) }
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val dlCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val dlLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Duolingo X0R",
         title = "Custom app name",
-        description = "Launcher display name for Duolingo.",
+        description = "Home screen display name for Duolingo.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Duolingo X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Duolingo X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val dlCustomAppNamePatch = bytecodePatch(
-    name = "Duolingo Custom Launcher Label",
-    description = "Changes Duolingo's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(dlSettingsHubPatch, dlCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markDuolingoFeatureApplied(DuolingoFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val dlPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val dlPlayStoreShieldPatch = bytecodePatch(
-    name = "Duolingo Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Duolingo.",
+val dlCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Duolingo Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(dlSettingsHubPatch, dlPlayStoreShieldManifestPatch)
+    dependsOn(dlCommandHubSuitePatch, dlLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markDuolingoFeatureApplied(DuolingoFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.CUSTOM_APP_NAME)
+        markDuolingoFeatureApplied(DuolingoFeatureId.PLAY_STORE_SHIELD)
+    }
 }

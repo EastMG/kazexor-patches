@@ -107,5 +107,24 @@ public class LocketApexCreativeSuiteTest {
         assertEquals("0.0", LocketNative223ConfigBridge.resolveOverrideWithGate("sentry_sample_rate", "1.0", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("streak_visualization", "false", allOn));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("color_palette", "false", allOn));
+        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"enable_streak_record\":true"));
+        assertTrue(LocketNative223ConfigBridge.resolveOverrideWithGate("streak_config", "{}", allOn).contains("\"minimum_display_count\":0"));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("rewind_2026_predictions", "false", allOn));
+        assertEquals("99", LocketNative223ConfigBridge.resolveOverrideWithGate("groups_user_limit", "20", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_notification_preferences", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_locket_views_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_view_count_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_video_gallery_upload_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_private_posting_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("custom_widget_frame_upload_enabled", "false", allOn));
+        assertEquals("🖼️ CUSTOM FRAME", LocketApexCreativeSuite.resolveVipFrameBadgeText(LocketApexCreativeSuite.FRAME_CUSTOM_UPLOAD));
+        // Native 2.4.1 adaptive long-video bitrate keeps 15s-60s clips under Firebase Storage's 6 MiB rule.
+        assertEquals(4_000_000, LocketVideoHelper.resolveNativeLongVideoBitrate(8_000L));
+        int br16 = LocketVideoHelper.resolveNativeLongVideoBitrate(16_000L);
+        int br60 = LocketVideoHelper.resolveNativeLongVideoBitrate(60_000L);
+        assertTrue("16s bitrate should stay < 2.8 Mbps so file < 6 MiB, got " + br16, br16 >= 1_500_000 && br16 <= 2_700_000);
+        assertTrue("60s bitrate should stay < 750 kbps so file < 6 MiB, got " + br60, br60 >= 480_000 && br60 <= 750_000);
+        // Native 2.4.1 Apple Music / Live Music payload bridge returns null safely when feature is off.
+        assertEquals(null, LocketLiveMusicReader.resolveNative241TrackPayload());
     }
 }

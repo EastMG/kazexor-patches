@@ -425,6 +425,23 @@ final class LocketPatchesDialog extends Dialog {
                 null
         );
         registerSearchEntry(twoFingerRow, null, "master chung 2 ngon two finger hold gesture zoom pinch camera cai dat settings x0r live", "");
+        if (LocketPatchesSettings.isApplied(LocketPatchFeature.PRO_COLOR_TONE_STUDIO)) {
+            TextView apexSub = ui.addActionRow(
+                    masterCard,
+                    "ic_sparkle",
+                    LocketTheme.COLOR_GOLD,
+                    LocketTheme.COLOR_GOLD_TINT,
+                    LocketI18n.tr("✨ Apex Studio: Color Pop • 7 Khung VIP • Dọn Cache", "✨ Apex Studio: Color Pop • 7 VIP Frames • Cache"),
+                    LocketI18n.tr(
+                            "4 Bộ màu tông da (0–100%), Black Mist + KiraKira, Nắng Hoàng Hôn, Polaroid 7 Khung VIP, Thẻ Nhạc & Dọn Cache",
+                            "4 Skin Tones (0–100%), Black Mist + KiraKira, Golden Hour, 7 VIP Polaroid Frames, Music Card & Cache Cleaner"
+                    ),
+                    LocketTheme.COLOR_WHITE,
+                    () -> LocketApexCreativeStudioDialog.show(hostActivity)
+            );
+            View apexRow = (View) apexSub.getParent().getParent();
+            registerSearchEntry(apexRow, null, "apex studio color pop hsl black mist kirakira golden hour polaroid vip frame 20-10 cache music card", "");
+        }
         registerSearchSection(ui.addSection(content, LocketI18n.tr("CHUNG", "MASTER"), masterCard), masterCard);
 
         // 2. Data-driven feature sections from LocketPatchFeature registry

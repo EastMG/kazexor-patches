@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.148.0-dev.4** (`dev`) · **1001 patches** across **20 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.148.0-dev.9** (`dev`) · **909 patches** across **20 apps** · back to [README](README.md)
 
 ---
 
@@ -12,22 +12,11 @@
 
 | Patch | Details |
 |---|---|
-| **1.1.1.1 WARP Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside 1.1.1.1 WARP Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **1.1.1.1 WARP Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside 1.1.1.1 WARP to reduce eye strain. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Biometric Vault App Lock** | Protects 1.1.1.1 WARP behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Custom Launcher Label** | Changes 1.1.1.1 WARP's launcher display name to a custom label. |
-| **1.1.1.1 WARP Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Fast Splash Trim** | Reduces splash screen wait time and cleans up upsell banners on launch. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers 1.1.1.1 WARP with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Keep Screen Awake Guard** | Prevents the display from sleeping while actively using 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP. |
-| **1.1.1.1 WARP Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank 1.1.1.1 WARP previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Side-by-Side Clone Package** | Renames package &amp; authorities to com.cloudflare.onedotonedotonedotone.x0r ('1.1.1.1 X0R') so you can install alongside stock 1.1.1.1 WARP. |
-| **1.1.1.1 WARP Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in 1.1.1.1 WARP. [Toggle in Settings: Live] |
+| **WARP Command Hub &amp; Instant Launch** | Adds an in-app Command Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings &amp; Local Domain shortcuts, floating pill default OFF), trims SplashActivity launch animations, and hides WARP+/Zero Trust upsell banners. |
+| **WARP Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **WARP Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent 1.1.1.1 WARP instance beside the stock app. |
+| **WARP Unlimited UI &amp; Pure OLED Studio** | Enables an opt-in local WARP+ Unlimited interface mode (UI preview only; server quota unchanged), paired with Pure Black OLED Canvas, Bedtime Warm Dimmer, 120Hz Refresh Rate, and Keep Screen Awake. |
+| **WARP Zero-Telemetry &amp; TLS Security Shield** | Blocks FirebaseAnalytics background telemetry and adds an opt-in OkHttp CertificatePinner bypass for local proxy inspection, plus live switches for Link Sanitizer, Anti-Phishing, Biometric Lock, Recents Privacy Veil, and Flip-to-Hide Panic. |
 
 ---
 
@@ -39,22 +28,12 @@
 
 | Patch | Details |
 |---|---|
-| **Booking Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Booking. [Toggle in Settings: Live] |
-| **Booking Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Booking Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Booking Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Booking to reduce eye strain. [Toggle in Settings: Live] |
-| **Booking Biometric Vault App Lock** | Protects Booking behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Booking Custom Launcher Label** | Changes Booking's launcher display name to a custom label. |
-| **Booking Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Booking. [Toggle in Settings: Live] |
-| **Booking Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Booking with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Booking High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Booking. [Toggle in Settings: Live] |
-| **Booking Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Booking. [Toggle in Settings: Live] |
-| **Booking OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Booking. [Toggle in Settings: Live] |
-| **Booking Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Booking. |
-| **Booking Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Booking previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Booking Side-by-Side Clone Package** | Renames package &amp; authorities to com.booking.x0r ('Booking X0R') so you can install alongside stock Booking. |
-| **Booking Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Booking. [Toggle in Settings: Live] |
-| **Booking Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Booking. [Toggle in Settings: Live] |
-| **Booking Travel Promo &amp; Ad Declutter** | Hides sponsored travel banners and intrusive promotional cards during search. [Toggle in Settings: Live] |
+| **Booking Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Booking Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Booking Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Booking Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Booking OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Booking Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Booking Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Booking instance beside the stock app. |
 
 ---
 
@@ -66,28 +45,12 @@
 
 | Patch | Details |
 |---|---|
-| **CapCut Audio Preview Volume Ceiling** | Caps sudden timeline audio preview volume spikes to protect your ears during editing. [Toggle in Settings: Live] |
-| **CapCut Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside CapCut Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **CapCut Biometric Project Vault Lock** | Protects confidential video drafts behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live] |
-| **CapCut Clean Ending &amp; Watermark Guard** | Hooks GeneratorRemoveWatermarkConfig export/use checks to keep your editing and export workflow clutter-free. [Toggle in Settings: Live] |
-| **CapCut Custom Launcher Label** | Changes CapCut's launcher display name to a custom label. |
-| **CapCut Double-Back Exit Protection** | Requires pressing Back twice within 2 seconds to prevent accidental exits while editing. [Toggle in Settings: Live] |
-| **CapCut Export Completion Haptic &amp; Toast** | Triggers subtle haptic feedback when returning from long video export sessions. [Toggle in Settings: Live] |
-| **CapCut Flip-to-Hide Privacy Curtain** | Placing your phone face-down instantly covers confidential active edits with an opaque black curtain. [Toggle in Settings: Live] |
-| **CapCut Focus Session Timer** | Shows a gentle eye-break reminder during long video editing marathons. [Toggle in Settings: Live] |
-| **CapCut High Refresh Rate Timeline** | Requests the highest display refresh rate (90/120/144Hz) for ultra-smooth timeline scrubbing and preview playback. [Toggle in Settings: Live] |
-| **CapCut Hot-Start Splash Ad Skipper** | Immediately finishes HotStartSplashAdActivity so CapCut opens straight to your projects without splash ads. [Toggle in Settings: Live] |
-| **CapCut Keep Screen Awake During Export** | Keeps the screen awake during long 4K/60fps renders so exports never stall in the background. [Toggle in Settings: Live] |
-| **CapCut Link Tracking &amp; Phishing Guard** | Strips utm_*, tt_*, and share_id tracking params from shared template links and flags Punycode/raw-IP phishing URLs offline. [Toggle in Settings: Live] |
-| **CapCut Night Editor Warm Dimmer** | Applies an adjustable warm night-editing screen filter overlay to reduce eye strain. [Toggle in Settings: Live] |
-| **CapCut OLED Pure Black Studio** | Applies a true #000000 OLED canvas and system bars to reduce battery drain during long edits. [Toggle in Settings: Live] |
-| **CapCut Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched CapCut. |
-| **CapCut Recents &amp; Screen Capture Shield** | Applies FLAG_SECURE to blank unreleased client edits in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **CapCut Safe-Zone Framing Grid Overlay** | Displays an opt-in rule-of-thirds and TikTok/Reels 9:16 safe-zone guide overlay inside the editor so captions never get covered by UI buttons. [Toggle in Settings: Live] |
-| **CapCut Side-by-Side Clone Package** | Renames package &amp; authorities to com.lemon.lvoverseas.x0r ('CapCut X0R') so you can install alongside stock CapCut. |
-| **CapCut Storage &amp; Draft Cache Cleaner** | Safely cleans temporary cache files on launch while strictly preserving all user video project drafts. [Toggle in Settings: Live] |
-| **CapCut Telemetry &amp; Analytics Firewall** | Suppresses background analytics telemetry beacons and strips tracking flags from shared links. [Toggle in Settings: Live] |
-| **CapCut Template &amp; Upsell Banner Declutter** | Hides intrusive promotional popups and upsell banners across the CapCut studio workspace. [Toggle in Settings: Live] |
+| **CapCut Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside CapCut Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **CapCut Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **CapCut Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **CapCut OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **CapCut Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **CapCut Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent CapCut instance beside the stock app. |
 
 ---
 
@@ -99,22 +62,12 @@
 
 | Patch | Details |
 |---|---|
-| **Duolingo Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Duolingo. [Toggle in Settings: Live] |
-| **Duolingo Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Duolingo Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Duolingo Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Duolingo to reduce eye strain. [Toggle in Settings: Live] |
-| **Duolingo Biometric Vault App Lock** | Protects Duolingo behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Duolingo Custom Launcher Label** | Changes Duolingo's launcher display name to a custom label. |
-| **Duolingo Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Duolingo. [Toggle in Settings: Live] |
-| **Duolingo Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Duolingo with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Duolingo High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Duolingo. [Toggle in Settings: Live] |
-| **Duolingo Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Duolingo. [Toggle in Settings: Live] |
-| **Duolingo OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Duolingo. [Toggle in Settings: Live] |
-| **Duolingo Pangle Video Ad Blocker** | Hooks Pangle TTAdActivity and TTFullScreenVideoActivity to skip post-lesson video ad interruptions. [Toggle in Settings: Live] |
-| **Duolingo Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Duolingo. |
-| **Duolingo Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Duolingo previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Duolingo Side-by-Side Clone Package** | Renames package &amp; authorities to com.duolingo.x0r ('Duolingo X0R') so you can install alongside stock Duolingo. |
-| **Duolingo Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Duolingo. [Toggle in Settings: Live] |
-| **Duolingo Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Duolingo. [Toggle in Settings: Live] |
+| **Duolingo Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Duolingo Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Duolingo Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Duolingo Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Duolingo OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Duolingo Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Duolingo Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Duolingo instance beside the stock app. |
 
 ---
 
@@ -126,30 +79,12 @@
 
 | Patch | Details |
 |---|---|
-| **Facebook Anti-Phishing &amp; Punycode Guard** | Inspects outbound links offline and blocks Punycode (xn--), raw IP hosts, and bank/Meta lookalike phishing URLs. [Toggle in Settings: Live] |
-| **Facebook Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Facebook Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Facebook Bedtime Warm Dimmer** | Applies an adjustable warm night-reading screen filter overlay to reduce eye strain. [Toggle in Settings: Live] |
-| **Facebook Biometric Vault App Lock** | Protects Facebook behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live] |
-| **Facebook Custom Feed Keyword Filter** | Hides feed posts containing user-configured muted keywords. [Toggle in Settings: Live] |
-| **Facebook Custom Launcher Label** | Changes Facebook's launcher display name to a custom label. |
-| **Facebook Doomscroll Break Guard** | Shows a gentle focus break reminder when continuous browsing exceeds your configured threshold. [Toggle in Settings: Live] |
-| **Facebook Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental app exits. [Toggle in Settings: Live] |
-| **Facebook External Browser Redirect** | Bypasses Facebook's in-app BrowserLite and opens sanitized external URLs directly in your default system browser. [Toggle in Settings: Live] |
-| **Facebook Flip-to-Hide Panic Shield** | Placing your phone face-down instantly triggers an opaque black privacy veil over Facebook. [Toggle in Settings: Live] |
-| **Facebook High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smooth feed scrolling. [Toggle in Settings: Live] |
-| **Facebook Keep Screen Awake Reader** | Prevents the screen from turning off while reading long posts or watching video. [Toggle in Settings: Live] |
-| **Facebook Meta AI Surface Purge** | Hides Meta AI search prompts, floating rings, and AI summary cards across Facebook. [Toggle in Settings: Live] |
-| **Facebook Notification Badge &amp; Promo Silencer** | Suppresses red notification dots and promotional upsell banners on navigation tabs. [Toggle in Settings: Live] |
-| **Facebook OLED Pure Black Canvas** | Applies a true #000000 pure black dark theme surface and system bars to save AMOLED battery. [Toggle in Settings: Live] |
-| **Facebook People You May Know Hider** | Hides People You May Know friend recommendation carousels in the main feed. [Toggle in Settings: Live] |
-| **Facebook Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Facebook. |
-| **Facebook Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Facebook previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Facebook Reels &amp; Stories Shelf Hider** | Hides Reels and Stories carousels inside the feed for distraction-free reading. [Toggle in Settings: Live] |
-| **Facebook Side-by-Side Clone Package** | Renames package &amp; authorities to com.facebook.katana.x0r ('Facebook X0R') so you can install alongside stock Facebook. |
-| **Facebook Sponsored Post &amp; Ad Filter** | Automatically hides Sponsored and Paid Partnership feed cards for a cleaner timeline. [Toggle in Settings: Live] |
-| **Facebook Telemetry &amp; Beacon Shield** | Reduces background analytics telemetry and strips referral tracking flags across outbound actions. [Toggle in Settings: Live] |
-| **Facebook Tracking Link Sanitizer** | Unwraps l.facebook.com link shims and strips fbclid, utm_*, and mibextid tracking parameters before opening external links. [Toggle in Settings: Live] |
-| **Facebook Video Auto-Mute &amp; Volume Ceiling** | Caps sudden media volume spikes while scrolling auto-playing feed videos. [Toggle in Settings: Live] |
+| **Facebook Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Facebook Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Facebook Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Facebook Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Facebook OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Facebook Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Facebook Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Facebook instance beside the stock app. |
 
 ---
 
@@ -329,22 +264,12 @@
 
 | Patch | Details |
 |---|---|
-| **Hypic Album &amp; Gallery Banner Ad Blocker** | Hooks AlbumBannerAdSwitch and GalleryBannerAdSwitch getters to disable in-gallery banner ads. [Toggle in Settings: Live] |
-| **Hypic Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Hypic. [Toggle in Settings: Live] |
-| **Hypic Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Hypic Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Hypic Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Hypic to reduce eye strain. [Toggle in Settings: Live] |
-| **Hypic Biometric Vault App Lock** | Protects Hypic behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Hypic Custom Launcher Label** | Changes Hypic's launcher display name to a custom label. |
-| **Hypic Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Hypic. [Toggle in Settings: Live] |
-| **Hypic Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Hypic with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Hypic High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Hypic. [Toggle in Settings: Live] |
-| **Hypic Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Hypic. [Toggle in Settings: Live] |
-| **Hypic OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Hypic. [Toggle in Settings: Live] |
-| **Hypic Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Hypic. |
-| **Hypic Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Hypic previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Hypic Side-by-Side Clone Package** | Renames package &amp; authorities to com.xt.retouchoversea.x0r ('Hypic X0R') so you can install alongside stock Hypic. |
-| **Hypic Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Hypic. [Toggle in Settings: Live] |
-| **Hypic Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Hypic. [Toggle in Settings: Live] |
+| **Hypic Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Hypic Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Hypic Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Hypic Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Hypic OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Hypic Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Hypic Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Hypic instance beside the stock app. |
 
 ---
 
@@ -622,21 +547,36 @@
 | **35mm Half-Frame Diptych &amp; 4-Shot Photobooth** | Composes Olympus Pen F 35mm half-frame side-by-side diptychs and live 4-shot burst photobooth film strips. |
 | **3D QR Friend Code, Groups Chat &amp; @Handles** | Unlocks 3D QR friend scanner, Groups chat &amp; Rollcall, displays @handles in friend lists, and adds cached @username lookup fallback. |
 | **9:16 Story Card &amp; Aesthetic Text Status Studio** | Generates share-ready 9:16 Instagram/TikTok Story Cards and minimalist gradient/clock Text-Only status moments. |
+| **AMOLED Night Dimmer for Home Widgets** | Gently dims bright white Home Screen Locket photos at night to prevent eye strain on OLED displays. |
+| **Accidental Pocket-Shutter Touch Lock** | Requires a deliberate touch confirmation when proximity or orientation indicates the phone is in a pocket. |
 | **Ad-Free History &amp; Zero-Telemetry Blocker** | Removes Nimbus history/feed ads and blocks AppsFlyer, Amplitude, Sentry, and Firebase analytics telemetry. |
 | **Adaptive Wi-Fi Video Autoplay Control** | Configures Wi-Fi-only or tap-to-play video autoplay and start-muted playback to save mobile data and battery. |
+| **Ambient Mood Aura Ring Overlays** | Frames your captured moment with a customizable pastel or neon mood aura ring before sending. |
+| **Analog 35mm Organic Film Grain Engine** | Synthesizes natural fine 35mm luminance grain onto captured moments for authentic analog film texture. |
 | **App icon studio (35 icons)** | [35 Icons] • Visual 35-Icon Launcher Picker (Gold, 3D Pastel, Neon, Waves, Flowers, Gems &amp; Year of the Horse) live inside Settings + prevents auto icon reset |
+| **Auto-Apply Apex Studio FX on Capture** | Automatically applies your active Apex Studio skin tone, Black Mist glow, and Polaroid frame right after capture. |
 | **Auto-Save Sent, VIP Friends &amp; Batch Exporter** | Auto-saves your sent moments and incoming VIP friends' moments, plus batch gallery exporter, HD avatar viewer/saver, offline chat transcripts, and account link export. |
 | **BeReal-Style Dual-Camera PiP Studio** | Captures simultaneous front-and-rear picture-in-picture moments with customizable corner placement, border style, scale, and lens swap. |
+| **Bilingual Caption Instant Translator** | Adds a quick translate action on foreign-language moment captions right from the History detail bar. |
 | **Biometric App Lock &amp; Panic Privacy Blur** | Protects Locket &amp; chats with fail-closed biometric/PIN lock plus instant shake-to-lock panic screen blur. |
 | **Catch Up Recap Deck &amp; 24/7 Monthly Rewind** | Unlocks the Catch Up friend recap deck and keeps Monthly Rewind accessible 24/7 all month long. |
 | **CineStill 800T Halation &amp; Light Leak FX** | Applies analog CineStill 800T red halation bloom, vintage light leaks, grain, and chromatic RGB film effects. |
+| **Cinema Aspect-Ratio Viewfinder Masks** | Adds toggleable 2.39:1 Anamorphic, 16:9 Cinema, and 4:5 Portrait framing guides over the square camera preview. |
+| **Close-Friends Inner Circle Feed Filter** | Adds a one-tap Inner Circle filter chip to browse moments exclusively from your starred VIP friends. |
 | **Composition Grid, Horizon &amp; Outdoor HUD** | Overlays Rule-of-Thirds / Golden Ratio grids, haptic virtual horizon level, sensor telemetry, and high-contrast outdoor HUD. |
 | **Custom .cube 3D LUT Cinema Grading** | Imports and renders standard .cube 3D LUT cinema color grading files with adjustable intensity in real time. |
+| **Custom EXIF Camera Model Signature** | Writes a custom camera model tag (e.g. Leica M11, Fujifilm X100VI) into locally exported Locket photos. |
+| **Custom Friend Nickname Alias Display** | Lets you assign private local nicknames to friends across History, chat headers, and Home Widgets. |
+| **Custom Home Widget Corner Radius** | Adjusts the Home Screen Locket widget rounding cleanly between sharp 8dp cards and pill-soft 40dp frames. |
+| **Custom Image Widget Frame Uploader** | Lets you pick any custom PNG or JPG image from your gallery to wrap Locket moments and widget frames. |
+| **Daily Creative Photo Prompt Spark** | Shows an optional daily bilingual creative photography prompt inside the Hub to inspire fresh moments. |
 | **EXIF &amp; GPS Photo Privacy Scrubber** | Automatically strips GPS coordinates and camera model EXIF metadata from outgoing moments before upload. |
 | **Exact Timestamps, Caption Copy &amp; Keep Awake** | Replaces vague relative times with exact clock/date timestamps, enables long-press caption copy, and keeps the screen awake while browsing. |
 | **Forced-Update Skip &amp; Email Sign-In** | Skips forced version-wall prompts on patched builds and always shows the direct Email sign-in button on login. |
 | **Freehand Doodle &amp; Privacy Mosaic Editor** | Draws freehand ink annotations and pixelates sensitive faces, plates, or text with adjustable privacy mosaic blocks before sending. |
+| **Friend Birthday Countdown Ribbon** | Displays a subtle countdown ribbon ahead of close friends' birthdays so you never miss sending a birthday Locket. |
 | **Friend Mute, Retract Sent &amp; Secret Moment Vault** | Locally hides selected friends from feed, mutes per-friend alerts, unlocks retract/unsend on sent items, and adds offline moment search &amp; biometric vault. |
+| **Front-Camera Warm Ring-Light Fill** | Projects a soft peach-warm perimeter ring light around the front viewfinder for flattering low-light selfies. |
 | **GPU Video Filters &amp; Retro Stamp Sync** | Syncs your active GPU film filter, retro quartz date stamp, and no-crop aspect fit seamlessly onto recorded videos. |
 | **Gallery Still-Photo Upload &amp; Flash Swap** | Uploads existing still photos straight from your gallery with optional Flash-to-Gallery button swap and auto-shutter handoff. |
 | **Ghost Friends Radar &amp; Locket Wrapped Studio** | Tracks inactive friend activity offline, builds Locket Wrapped stats &amp; charts, and exports Polaroid 3x3 / 9:16 / 35mm Bestie Collage posters. |
@@ -645,14 +585,17 @@
 | **Hardware H.264 Boomerang &amp; Photo Reels** | Encodes smooth hardware H.264 boomerang loops and multi-photo kinetic slideshow reels ready to send directly to Locket. |
 | **Hide Upsells, Rollcall &amp; Streak Nudge Banners** | Declutters your feed by hiding Gold referral banners, Rollcall prompts, friend recommendation cards, and daily streak nudges. |
 | **High-Clarity Media &amp; 92% JPEG Upload** | Upgrades photo resolution, 92% JPEG clarity, 1080p video capture bitrate/duration, and forces clean JPEG encoding.<br><sub>Options: Photo upload size (px), Photo JPEG quality (%), Video recording resolution, +1 more</sub> |
+| **History Calendar Instant Date Jumper** | Jumps straight to any month or year in your Memories Calendar without endlessly scrolling backwards. |
 | **History Emoji Reactions &amp; Custom Quick-React** | Restores history emoji reactions, preserves smooth reaction particle animations on Native 2.2.3+ &amp; RN, and lets you customize your pinned quick-react emoji bar.<br><sub>Options: Custom quick-react emojis</sub> |
 | **Hold-to-Torch LED &amp; Viewfinder Mic Mute** | Enables continuous hold-to-torch LED lighting on the camera icon plus a 1-tap microphone mute toggle during video capture. |
+| **Home Widget Clock &amp; Weather Mini-HUD** | Renders a compact time and temperature pill in the corner of your Home Screen Locket widget. |
 | **Home Widget Scheduler, Minimal &amp; VIP Slideshow** | Configures 1–720m widget sync interval with battery throttle, clean frameless minimal widget mode, and VIP home slideshow frames.<br><sub>Options: Widget sync interval (min), VIP Widget frame style</sub> |
 | **Instant Shutter &amp; Snapshot Fallback** | Cuts camera shutter latency, adds fast preview snapshot fallback on slow HAL devices, and prevents accidental double-shutter captures. |
 | **Integrity Attestation &amp; TLS Pinning Guard** | Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass. |
 | **Interactive 0.5x–5x Zoom Bar &amp; Tap Stops** | Keeps the optical zoom pill always visible with hardware-clamped 0.5x–5x tap stops and a smooth interactive zoom picker.<br><sub>Options: Zoom tap stops</sub> |
 | **Interactive Sticker &amp; PNG Cutout Editor** | Places, drags, pinches, and rotates custom stickers and transparent PNG cutouts right on top of your Locket canvas. |
 | **Landscape Viewfinder &amp; Home Gallery Preview** | Unlocks smooth landscape camera orientation rotation and shows your latest camera-roll thumbnail directly on the home viewfinder. |
+| **Live Focus Peaking &amp; Sharpness Assist** | Highlights crisp in-focus edges in the camera viewfinder so close-up and night shots stay razor sharp. |
 | **Live Remote Config Flag Explorer** | Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket Aurora Settings. |
 | **Live Viewfinder Pro Color Tone Lab** | Adjusts color temperature, contrast, saturation, film fade, and live LUT preview directly on the Locket camera pipeline. |
 | **Local Offline Camera Drafts Vault** | Saves unfinished photo/caption drafts locally with optional auto-archiving so you can polish and send them later. |
@@ -660,25 +603,42 @@
 | **Locket Gold Suite &amp; Anytime Message Retract** | Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window. |
 | **Locket Play Store update shield** | [Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app |
 | **Locket custom app name** | [Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket Aurora / Locket Gold) without changing package ID<br><sub>Options: Launcher app name</sub> |
+| **Manual Kelvin White-Balance Tuner** | Fine-tunes camera warmth and coolness continuously from 2500K tungsten to 8500K crisp daylight. |
 | **Memories Calendar, Streak Guard &amp; Send Queue** | Browse saved moments on a visual Memories calendar with favorites, daily streak guard reminders, and a scheduled Locket send queue. |
 | **Moment Recall Vault, Unsent Chat &amp; Screenshot** | Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots. |
+| **Monthly Moment Archive Bundle Exporter** | Packages an entire month of Locket memories into a single neatly named offline archive bundle. |
 | **Native UI Polish &amp; Upload Size HUD** | Adds live JPEG/MP4 upload payload size HUD diagnostics and native UX polish toggles (QR tooltips, username suggestions, festive icon). |
 | **No-Crop Gallery Blur Fit &amp; Polaroid Frame** | Fits vertical and wide gallery photos cleanly inside square Locket frames with blurred backdrop padding or classic Polaroid borders. |
+| **One-Handed Reachability Shutter Shift** | Shifts the shutter and zoom bar comfortably toward the left or right thumb for effortless one-handed capture. |
+| **One-Tap Social Story Cross-Share** | Exports clean border-matched 9:16 cards directly to Instagram Stories, TikTok, or Messenger without watermarks. |
 | **Optical 0.5x Fisheye, Bokeh &amp; Auto-HDR FX** | Simulates 0.5x fisheye wide-angle distortion, creamy optical lens bokeh, and balanced local Auto-HDR tone mapping. |
+| **Optical Lens Vignette &amp; Soft Edge Glow** | Applies subtle radial optical lens falloff and soft peripheral glow to draw focus toward the subject. |
+| **Per-Friend Custom Widget Border Palette** | Color-codes your Home Screen Locket widget border automatically based on which friend sent the latest moment. |
+| **Per-Friend Gallery Folder &amp; EXIF Organizer** | Saves downloaded Locket photos into clean Pictures/Locket/&lt;FriendName&gt; subfolders with caption EXIF notes. |
+| **Pin Favorite Moments to Top of History** | Keeps up to 12 starred favorite moments pinned at the top of your Aurora Memories Vault for instant access. |
 | **Poll, Streak, Live Badges &amp; Music/Weather Spoofer** | Adds interactive Poll/Streak/Zodiac caption cards, live battery/love-days/music photo badges, custom Now-Playing Music &amp; 12-Zodiac spoofers, reliable Weather/Location spoofing, and offline caption/music history. |
+| **Private Only-Me Journal Posting Mode** | Adds a one-tap Only-Me privacy mode in Apex Studio to keep personal daily photo logs strictly private. |
 | **Pro Exposure EV, Focus Ring &amp; Night Boost** | Adds live viewfinder EV exposure slider, tap focus ring HUD, low-light night boost, smooth autofocus, and optical distortion correction. |
+| **Quiet-Hours Notification DND Scheduler** | Silences non-VIP Locket push chimes automatically during your configured night or study quiet hours. |
 | **Real-Time GPU Film Filters &amp; Recipe Book** | 15 real-time GPU iOS/film viewfinder filters, Fujifilm-style Film Recipe Book (8 curated looks + .kxfilm share codes), Pro-Mist glow, Leica frames, and Laplacian Best-Shot sharpness ranker.<br><sub>Options: Default live camera filter, Filter blend intensity (%)</sub> |
 | **Rear Camera Default &amp; Unmirrored Selfie** | Optionally launches directly onto the rear lens and unmirrors front-camera selfies so text reads naturally. |
 | **Recents Thumbnail &amp; Lockscreen Push Shield** | Blanks Locket previews in Android Recents and redacts sender/caption content on lockscreen push notifications. |
 | **Retro Film Date Stamp &amp; EXIF Signature** | Stamps authentic quartz film dates and real EXIF lens/focal-length/ISO camera signatures onto captured moments.<br><sub>Options: Date stamp style, Date stamp corner, Date stamp LED color</sub> |
 | **Selfie Screen Flash &amp; Viewfinder Brightness** | Adds a warm/cool soft-box front screen flash for low-light selfies and automatic viewfinder brightness boost. |
 | **Silent Shutter &amp; Mechanical Shutter Sounds** | Silences forced OEM shutter sounds or plays crisp mechanical film-camera shutter audio profiles (Leica / Nikon / Polaroid). |
+| **Smart Gallery Video Trimmer &amp; Compressor** | Trims long gallery videos up to 60 seconds and compresses them under Locket's 6 MiB upload budget automatically. |
+| **Smart Locket Storage Quota &amp; Auto-Cleaner** | Prunes stale temporary thumbnails older than 7 days automatically while strictly preserving login and Vaults. |
+| **Smart Widget Night &amp; Low-Battery Guard** | Pauses background widget refreshes during sleeping hours (00:00–06:00) or when battery drops below 15%. |
 | **Smooth Camera UI &amp; Photo Resolution Cap** | Boosts viewfinder UI frame smoothness and lets you cap high-megapixel camera captures for fast, crisp uploads. |
 | **Stealth Moment &amp; Chat Ghost Mode** | Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control. |
+| **Synced Music Lyrics Photo Card** | Overlays live synced song lyrics onto captured Locket moments when Apple Music, Spotify, or YouTube Music is playing. |
+| **Thermal-Aware Long-Video Bitrate Shield** | Adapts 30s–60s video encoder bitrate automatically when device temperature rises to prevent frame drops. |
+| **VIP Close-Friends Quick-React Macros** | Assigns custom favorite emoji reaction combos per VIP friend for instant one-tap responses in History. |
 | **Video Slow-Mo, 2x Speed, BGM &amp; Voice FX** | Controls video export speed (slow-motion / 2x), mute audio export, fun Voice FX presets, and custom MP3/M4A background music mixing. |
 | **Vietnamese Viral &amp; Seasonal Caption Packs** | Adds curated caption presets, keeps holiday/seasonal overlays unlocked year-round, and includes the Vietnamese viral caption pack. |
 | **Volume-Key Zoom, Self-Timer &amp; Remote Shutter** | Binds hardware volume buttons to optical zoom or capture, adds a 1–60s self-timer, Bluetooth headset remote shutter, and shake gestures.<br><sub>Options: Volume rocker action, Default self-timer (s)</sub> |
 | **Watermark-Free Moment &amp; Clean Share Downloads** | Downloads any photo or MP4 video moment directly in full quality without Locket share watermarks. |
+| **Wi-Fi-Only Deferred HD Upload Guard** | Automatically steps down cellular upload bitrate on 4G/5G while preserving full HD quality over Wi-Fi. |
 | **Widget Privacy Blur, Quick Tiles &amp; Encrypted Backup** | Adds tap-to-shuffle &amp; privacy blur on home widgets, Quick Settings tiles, launcher shortcuts, and encrypted .zaxor backup. |
 | **Zero-Recrop Square Video Passthrough** | Preserves crisp square video quality without destructive double-recropping or aggressive re-compression. |
 | **iOS-Smooth History &amp; 120Hz FlashList Gallery** | Unlocks fluid iOS-style history scrolling, 120Hz FlashList grid rendering, and expanded 60-month history cache &amp; friend limits. |
@@ -965,23 +925,12 @@
 
 | Patch | Details |
 |---|---|
-| **Reddit Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Reddit. [Toggle in Settings: Live] |
-| **Reddit Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Reddit Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Reddit Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Reddit to reduce eye strain. [Toggle in Settings: Live] |
-| **Reddit Biometric Vault App Lock** | Protects Reddit behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Reddit Custom Launcher Label** | Changes Reddit's launcher display name to a custom label. |
-| **Reddit Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Reddit. [Toggle in Settings: Live] |
-| **Reddit External Browser Redirect** | Bypasses Reddit WebBrowserActivity and opens sanitized links in your default browser. [Toggle in Settings: Live] |
-| **Reddit Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Reddit with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Reddit High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Reddit. [Toggle in Settings: Live] |
-| **Reddit Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Reddit. [Toggle in Settings: Live] |
-| **Reddit OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Reddit. [Toggle in Settings: Live] |
-| **Reddit Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Reddit. |
-| **Reddit Promoted Post Declutter** | Hides Promoted and sponsored feed cards across subreddits. [Toggle in Settings: Live] |
-| **Reddit Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Reddit previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Reddit Side-by-Side Clone Package** | Renames package &amp; authorities to com.reddit.frontpage.x0r ('Reddit X0R') so you can install alongside stock Reddit. |
-| **Reddit Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Reddit. [Toggle in Settings: Live] |
-| **Reddit Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Reddit. [Toggle in Settings: Live] |
+| **Reddit Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Reddit Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Reddit Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Reddit Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Reddit OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Reddit Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Reddit Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Reddit instance beside the stock app. |
 
 ---
 
@@ -993,22 +942,12 @@
 
 | Patch | Details |
 |---|---|
-| **SoundCloud Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside SoundCloud Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **SoundCloud Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside SoundCloud to reduce eye strain. [Toggle in Settings: Live] |
-| **SoundCloud Biometric Vault App Lock** | Protects SoundCloud behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **SoundCloud Custom Launcher Label** | Changes SoundCloud's launcher display name to a custom label. |
-| **SoundCloud Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers SoundCloud with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **SoundCloud High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Keep Screen Awake Guard** | Prevents the display from sleeping while actively using SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Multi-SDK Ad Blocker** | Hooks Amazon APS/DTB, Meta Audience Network, and Google AdMob interstitial activities. [Toggle in Settings: Live] |
-| **SoundCloud OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched SoundCloud. |
-| **SoundCloud Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank SoundCloud previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **SoundCloud Side-by-Side Clone Package** | Renames package &amp; authorities to com.soundcloud.android.x0r ('SoundCloud X0R') so you can install alongside stock SoundCloud. |
-| **SoundCloud Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in SoundCloud. [Toggle in Settings: Live] |
-| **SoundCloud Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in SoundCloud. [Toggle in Settings: Live] |
+| **SoundCloud Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside SoundCloud Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **SoundCloud Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **SoundCloud Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **SoundCloud OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **SoundCloud Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **SoundCloud Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent SoundCloud instance beside the stock app. |
 
 ---
 
@@ -1079,23 +1018,12 @@
 
 | Patch | Details |
 |---|---|
-| **Threads Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Threads. [Toggle in Settings: Live] |
-| **Threads Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Threads Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Threads Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Threads to reduce eye strain. [Toggle in Settings: Live] |
-| **Threads Biometric Vault App Lock** | Protects Threads behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Threads Custom Launcher Label** | Changes Threads's launcher display name to a custom label. |
-| **Threads Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Threads. [Toggle in Settings: Live] |
-| **Threads External Browser Redirect** | Bypasses ThreadsBrowserLiteActivity and CustomTabsActivity to open clean URLs in your default browser. [Toggle in Settings: Live] |
-| **Threads Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Threads with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Threads High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Threads. [Toggle in Settings: Live] |
-| **Threads Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Threads. [Toggle in Settings: Live] |
-| **Threads OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Threads. [Toggle in Settings: Live] |
-| **Threads Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Threads. |
-| **Threads Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Threads previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Threads Side-by-Side Clone Package** | Renames package &amp; authorities to com.instagram.barcelona.x0r ('Threads X0R') so you can install alongside stock Threads. |
-| **Threads Sponsored &amp; Meta AI Declutter** | Hides sponsored feed insertions and Meta AI prompts across Threads. [Toggle in Settings: Live] |
-| **Threads Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Threads. [Toggle in Settings: Live] |
-| **Threads Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Threads. [Toggle in Settings: Live] |
+| **Threads Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Threads Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Threads Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Threads Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Threads OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Threads Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Threads Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Threads instance beside the stock app. |
 
 ---
 
@@ -1107,22 +1035,12 @@
 
 | Patch | Details |
 |---|---|
-| **Tinder Ad SDK Interstitial Blocker** | Hooks Meta Audience Network and Google Ad SDK activities to prevent fullscreen ad interruptions. [Toggle in Settings: Live] |
-| **Tinder Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Tinder. [Toggle in Settings: Live] |
-| **Tinder Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Tinder Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Tinder Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Tinder to reduce eye strain. [Toggle in Settings: Live] |
-| **Tinder Biometric Vault App Lock** | Protects Tinder behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Tinder Custom Launcher Label** | Changes Tinder's launcher display name to a custom label. |
-| **Tinder Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Tinder. [Toggle in Settings: Live] |
-| **Tinder Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Tinder with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Tinder High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Tinder. [Toggle in Settings: Live] |
-| **Tinder Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Tinder. [Toggle in Settings: Live] |
-| **Tinder OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Tinder. [Toggle in Settings: Live] |
-| **Tinder Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Tinder. |
-| **Tinder Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Tinder previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Tinder Side-by-Side Clone Package** | Renames package &amp; authorities to com.tinder.x0r ('Tinder X0R') so you can install alongside stock Tinder. |
-| **Tinder Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Tinder. [Toggle in Settings: Live] |
-| **Tinder Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Tinder. [Toggle in Settings: Live] |
+| **Tinder Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Tinder Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Tinder Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Tinder Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Tinder OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Tinder Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Tinder Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Tinder instance beside the stock app. |
 
 ---
 
@@ -1134,22 +1052,12 @@
 
 | Patch | Details |
 |---|---|
-| **Waze Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Waze. [Toggle in Settings: Live] |
-| **Waze Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Waze Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **Waze Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Waze to reduce eye strain. [Toggle in Settings: Live] |
-| **Waze Biometric Vault App Lock** | Protects Waze behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **Waze Custom Launcher Label** | Changes Waze's launcher display name to a custom label. |
-| **Waze Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Waze. [Toggle in Settings: Live] |
-| **Waze External Browser Redirect** | Bypasses Waze InternalWebBrowser and opens sanitized links in your default browser. [Toggle in Settings: Live] |
-| **Waze Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Waze with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **Waze High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Waze. [Toggle in Settings: Live] |
-| **Waze Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Waze. [Toggle in Settings: Live] |
-| **Waze OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Waze. [Toggle in Settings: Live] |
-| **Waze Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Waze. |
-| **Waze Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Waze previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **Waze Side-by-Side Clone Package** | Renames package &amp; authorities to com.waze.x0r ('Waze X0R') so you can install alongside stock Waze. |
-| **Waze Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Waze. [Toggle in Settings: Live] |
-| **Waze Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Waze. [Toggle in Settings: Live] |
+| **Waze Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Waze Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Waze Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Waze Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Waze OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Waze Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Waze Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Waze instance beside the stock app. |
 
 ---
 

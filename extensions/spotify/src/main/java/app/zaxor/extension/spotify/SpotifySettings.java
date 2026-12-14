@@ -223,6 +223,9 @@ public final class SpotifySettings {
     public static void setFeatureToggledOn(SpotifyPatchFeature feature, boolean enabled) {
         if (feature == null || feature.prefKey == null) return;
         putBoolean(feature.prefKey, enabled);
+        if (feature == SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO) {
+            SpotifyProAudioSuite.refreshAccentCache();
+        }
     }
 
     public static String getLanguage() {

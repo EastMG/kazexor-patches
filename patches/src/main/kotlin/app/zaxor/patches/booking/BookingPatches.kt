@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Booking
 
 package app.zaxor.patches.booking
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.booking.shared.BookingConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.booking.shared.BookingConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.booking.shared.BookingConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.booking.shared.BookingConstants.CATEGORY_SETUP
@@ -25,9 +25,10 @@ import app.zaxor.patches.booking.shared.BookingConstants.PACKAGE_NAME
 import app.zaxor.patches.booking.shared.BookingConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.booking.shared.BookingFeatureId
 import app.zaxor.patches.booking.shared.ensureBookingAppCreateHook
+import app.zaxor.patches.booking.shared.ensureBookingScreenshotShieldHook
+import app.zaxor.patches.booking.shared.ensureBookingSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.booking.shared.ensureBookingTelemetryHook
 import app.zaxor.patches.booking.shared.markBookingFeatureApplied
-
 import org.w3c.dom.Element
 
 private val bkSettingsManifestPatch = resourcePatch {
@@ -61,10 +62,12 @@ private val bkSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val bkSettingsHubPatch = bytecodePatch(
-    name = "Booking Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Booking Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val bkCommandHubSuitePatch = bytecodePatch(
+    name = "Booking Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Booking Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -74,189 +77,96 @@ val bkSettingsHubPatch = bytecodePatch(
     execute {
         ensureBookingAppCreateHook()
         markBookingFeatureApplied(BookingFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val bkPromoDeclutterPatch = bytecodePatch(
-    name = "Booking Travel Promo & Ad Declutter",
-    description = "Hides sponsored travel banners and intrusive promotional cards during search. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.PROMO_DECLUTTER)
+        markBookingFeatureApplied(BookingFeatureId.URGENCY_DARKPATTERN_HIDER)
+        markBookingFeatureApplied(BookingFeatureId.GENIUS_CROSSSELL_DECLUTTER)
+        markBookingFeatureApplied(BookingFeatureId.PREFERRED_PARTNER_HIDER)
+        markBookingFeatureApplied(BookingFeatureId.HOME_TAB_NOISE_FILTER)
+        markBookingFeatureApplied(BookingFeatureId.PRICE_DROP_PUSH_SILENCER)
+        markBookingFeatureApplied(BookingFeatureId.INAPP_SURVEY_SILENCER)
+        markBookingFeatureApplied(BookingFeatureId.HIDE_TOP_SERVICE_CHIPS)
+        markBookingFeatureApplied(BookingFeatureId.HIDE_FILTER_PROMO_BANNERS)
+        markBookingFeatureApplied(BookingFeatureId.HIDE_LOYALTY_PRICE_POPUPS)
+        markBookingFeatureApplied(BookingFeatureId.HIDE_SECRET_DEALS_FOOTER)
     }
 }
 
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
 @Suppress("unused")
-val bkLinkSanitizerPatch = bytecodePatch(
-    name = "Booking Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Booking. [Toggle in Settings: Live]",
+val bkPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Booking Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
+    dependsOn(bkCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-        markBookingFeatureApplied(BookingFeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val bkAntiphishingGuardPatch = bytecodePatch(
-    name = "Booking Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Booking. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markBookingFeatureApplied(BookingFeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val bkTelemetryShieldPatch = bytecodePatch(
-    name = "Booking Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Booking. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markBookingFeatureApplied(BookingFeatureId.TELEMETRY_SHIELD)
         ensureBookingTelemetryHook()
-    }
-}
-
-@Suppress("unused")
-val bkBiometricAppLockPatch = bytecodePatch(
-    name = "Booking Biometric Vault App Lock",
-    description = "Protects Booking behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureBookingScreenshotShieldHook()
+        ensureBookingSdkTelemetryAndAdShieldHook()
+        markBookingFeatureApplied(BookingFeatureId.LINK_SANITIZER)
+        markBookingFeatureApplied(BookingFeatureId.ANTIPHISHING_GUARD)
+        markBookingFeatureApplied(BookingFeatureId.TELEMETRY_SHIELD)
         markBookingFeatureApplied(BookingFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val bkRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Booking Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Booking previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val bkFlipToHidePanicPatch = bytecodePatch(
-    name = "Booking Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Booking with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.FLIP_TO_HIDE_PANIC)
+        markBookingFeatureApplied(BookingFeatureId.SCREENSHOT_DETECTOR_SILENCER)
+        markBookingFeatureApplied(BookingFeatureId.OFFLINE_CONFIRMATION_VAULT)
+        markBookingFeatureApplied(BookingFeatureId.CHECKOUT_ACCIDENTAL_BACK)
+        markBookingFeatureApplied(BookingFeatureId.CLEAN_HOTEL_SHARE_URL)
+        markBookingFeatureApplied(BookingFeatureId.HIDE_RECENTLY_VIEWED_TRAIL)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val bkOledBlackPatch = bytecodePatch(
-    name = "Booking OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Booking. [Toggle in Settings: Live]",
+val bkMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Booking Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(bkSettingsHubPatch)
+    dependsOn(bkCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+
+        markBookingFeatureApplied(BookingFeatureId.RATING_NAG_SILENCER)
+        markBookingFeatureApplied(BookingFeatureId.TOTAL_PRICE_FIRST_HIGHLIGHT)
+        markBookingFeatureApplied(BookingFeatureId.QUICK_ADDRESS_MAPS_COPY)
+        markBookingFeatureApplied(BookingFeatureId.FREE_CANCEL_FOCUS_GUARD)
+        markBookingFeatureApplied(BookingFeatureId.DISABLE_MAP_SCROLL_LAG)
+        markBookingFeatureApplied(BookingFeatureId.CHECKIN_DATE_CLARITY_FOCUS)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val bkOledHardwareStudioPatch = bytecodePatch(
+    name = "Booking OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markBookingFeatureApplied(BookingFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val bkBedtimeDimmerPatch = bytecodePatch(
-    name = "Booking Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Booking to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val bkRefresh120hzPatch = bytecodePatch(
-    name = "Booking High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Booking. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val bkKeepScreenAwakePatch = bytecodePatch(
-    name = "Booking Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Booking. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markBookingFeatureApplied(BookingFeatureId.KEEP_SCREEN_AWAKE)
+        markBookingFeatureApplied(BookingFeatureId.DOUBLE_BACK_EXIT)
+        markBookingFeatureApplied(BookingFeatureId.CHECKIN_AWAKE_COPY_GUARD)
     }
 }
 
-@Suppress("unused")
-val bkDoubleBackExitPatch = bytecodePatch(
-    name = "Booking Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Booking. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(bkSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markBookingFeatureApplied(BookingFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val bkCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -312,64 +222,51 @@ private val bkCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val bkClonePackagePatch = bytecodePatch(
+val bkClonePackageSuitePatch = bytecodePatch(
     name = "Booking Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.booking.x0r ('Booking X0R') so you can install alongside stock Booking.",
+    description = "Renames the package and authorities so you can install a second independent Booking instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(bkSettingsHubPatch, bkCloneManifestPatch)
+    dependsOn(bkCommandHubSuitePatch, bkCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markBookingFeatureApplied(BookingFeatureId.CLONE_PACKAGE) }
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val bkCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val bkLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Booking X0R",
         title = "Custom app name",
-        description = "Launcher display name for Booking.",
+        description = "Home screen display name for Booking.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Booking X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Booking X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val bkCustomAppNamePatch = bytecodePatch(
-    name = "Booking Custom Launcher Label",
-    description = "Changes Booking's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(bkSettingsHubPatch, bkCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markBookingFeatureApplied(BookingFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val bkPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val bkPlayStoreShieldPatch = bytecodePatch(
-    name = "Booking Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Booking.",
+val bkCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Booking Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(bkSettingsHubPatch, bkPlayStoreShieldManifestPatch)
+    dependsOn(bkCommandHubSuitePatch, bkLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markBookingFeatureApplied(BookingFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CUSTOM_APP_NAME)
+        markBookingFeatureApplied(BookingFeatureId.PLAY_STORE_SHIELD)
+    }
 }

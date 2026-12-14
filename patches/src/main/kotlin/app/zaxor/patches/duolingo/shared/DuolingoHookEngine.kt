@@ -73,3 +73,31 @@ internal fun BytecodePatchContext.ensureDuolingoAdActivityHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureDuolingoSdkTelemetryAndAdShieldHook() {
+    val sdkTargets = listOf(
+        "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
+        "Lcom/adjust/sdk/Adjust;" to setOf("trackEvent", "onCreate"),
+        "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
+        "Lcom/facebook/appevents/AppEventsLogger;" to setOf("logEvent"),
+    )
+    for ((clsName, methodNames) in sdkTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("DuolingoHooks;->shouldSuppressTelemetry") }) continue
+            val lbl = "zaxor_dl_allow_" + m.name.hashCode().and(0xFFFF)
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

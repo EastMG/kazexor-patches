@@ -1703,11 +1703,17 @@ public final class MessengerSettingsDialog {
         if (f == MessengerPatchFeature.RECORD_CALLS) {
             LinearLayout box = ui.column();
             ui.add(box, buildNestedSubSwitch(ui,
+                    MessengerI18n.t("Quay video màn hình cuộc gọi + âm thanh (.mp4)", "Record call screen video + audio (.mp4)"),
+                    MessengerI18n.t("Quay cả hình ảnh cuộc gọi và âm thanh 2 chiều lưu thành .mp4 trong Movies/MessengerAurora; tắt để chỉ ghi âm .wav.",
+                            "Captures both call screen video and two-way audio into .mp4 in Movies/MessengerAurora; turn off for audio-only .wav."),
+                    MessengerSettings.isCallRecordingVideo(),
+                    MessengerSettings::setCallRecordingVideo), 0);
+            ui.add(box, buildNestedSubSwitch(ui,
                     MessengerI18n.t("Ghi âm 2 kênh tách biệt (Stereo)", "Stereo dual-channel recording"),
                     MessengerI18n.t("Tách giọng bạn (trái) và đối phương (phải); tắt để trộn Mono gọn nhẹ.",
                             "Separates local (L) and remote (R) voices; turn off for mixed Mono."),
                     MessengerSettings.isCallRecordingStereo(),
-                    MessengerSettings::setCallRecordingStereo), 0);
+                    MessengerSettings::setCallRecordingStereo), 6);
             return box;
         }
 

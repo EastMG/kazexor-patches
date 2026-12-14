@@ -72,4 +72,8 @@ public final class FacebookHooks {
     public static boolean shouldSuppressTelemetry() {
         return FacebookSettings.isActive(FacebookPatchFeature.TELEMETRY_SHIELD);
     }
+
+    public static boolean shouldBlockScreenshotDetector() {
+        return FacebookSettings.isActive(FacebookPatchFeature.SCREENSHOT_DETECTOR_SHIELD);
+    }
 }

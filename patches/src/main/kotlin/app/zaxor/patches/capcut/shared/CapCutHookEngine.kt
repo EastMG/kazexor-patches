@@ -114,3 +114,54 @@ internal fun BytecodePatchContext.ensureSplashAndAdActivityHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensurePainterWatermarkHook() {
+    val cls = mutableClassDefByOrNull("Lcom/bytedance/ies/painter/sdk/impl/PainterLayerImpl;") ?: return
+    for (m in cls.methods) {
+        if (m.returnType == "V" &&
+            m.parameterTypes.any { it.toString().contains("WaterMarkConfig;") } &&
+            m.implementation != null
+        ) {
+            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->shouldSuppressWatermarkFilter") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressWatermarkFilter()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_cc_allow_wmf
+                    return-void
+                    :zaxor_cc_allow_wmf
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureCapCutSdkTelemetryAndAdShieldHook() {
+    val sdkTargets = listOf(
+        "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
+        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
+        "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
+        "Lcom/facebook/appevents/AppEventsLogger;" to setOf("logEvent"),
+    )
+    for ((clsName, methodNames) in sdkTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->shouldSuppressTelemetry") }) continue
+            val lbl = "zaxor_cc_allow_" + m.name.hashCode().and(0xFFFF)
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

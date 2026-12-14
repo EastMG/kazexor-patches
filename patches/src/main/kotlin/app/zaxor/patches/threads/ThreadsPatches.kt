@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/threads/ThreadsPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Threads
 
 package app.zaxor.patches.threads
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.threads.shared.ThreadsConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.threads.shared.ThreadsConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.threads.shared.ThreadsConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.threads.shared.ThreadsConstants.CATEGORY_SETUP
@@ -25,8 +25,9 @@ import app.zaxor.patches.threads.shared.ThreadsConstants.PACKAGE_NAME
 import app.zaxor.patches.threads.shared.ThreadsConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.threads.shared.ThreadsFeatureId
 import app.zaxor.patches.threads.shared.ensureThreadsAppCreateHook
-import app.zaxor.patches.threads.shared.markThreadsFeatureApplied
 import app.zaxor.patches.threads.shared.ensureThreadsBrowserHook
+import app.zaxor.patches.threads.shared.ensureThreadsCrossAppPromoHook
+import app.zaxor.patches.threads.shared.markThreadsFeatureApplied
 import org.w3c.dom.Element
 
 private val thSettingsManifestPatch = resourcePatch {
@@ -60,10 +61,12 @@ private val thSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val thSettingsHubPatch = bytecodePatch(
-    name = "Threads Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Threads Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val thCommandHubSuitePatch = bytecodePatch(
+    name = "Threads Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Threads Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,206 +76,95 @@ val thSettingsHubPatch = bytecodePatch(
     execute {
         ensureThreadsAppCreateHook()
         markThreadsFeatureApplied(ThreadsFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val thExternalBrowserPatch = bytecodePatch(
-    name = "Threads External Browser Redirect",
-    description = "Bypasses ThreadsBrowserLiteActivity and CustomTabsActivity to open clean URLs in your default browser. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markThreadsFeatureApplied(ThreadsFeatureId.EXTERNAL_BROWSER)
-        ensureThreadsBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val thMetaAiDeclutterPatch = bytecodePatch(
-    name = "Threads Sponsored & Meta AI Declutter",
-    description = "Hides sponsored feed insertions and Meta AI prompts across Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.META_AI_DECLUTTER)
+        markThreadsFeatureApplied(ThreadsFeatureId.CROSS_APP_PROMO_HIDER)
+        markThreadsFeatureApplied(ThreadsFeatureId.SUGGESTED_FEED_FILTER)
+        markThreadsFeatureApplied(ThreadsFeatureId.SPOILER_MUTE_SHIELD)
+        markThreadsFeatureApplied(ThreadsFeatureId.REPOST_SPAM_DECLUTTER)
+        markThreadsFeatureApplied(ThreadsFeatureId.SIMILAR_ACCOUNTS_HIDER)
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_VANITY_COUNTERS)
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_FEDIVERSE_BANNERS)
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_THREAD_STARTER_PROMPTS)
+        markThreadsFeatureApplied(ThreadsFeatureId.QUIET_QUOTE_NOTIFICATIONS)
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_RECOMMENDED_REPLIES)
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_IG_CROSSPOST_PROMPT)
     }
 }
 
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
 @Suppress("unused")
-val thLinkSanitizerPatch = bytecodePatch(
-    name = "Threads Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Threads. [Toggle in Settings: Live]",
+val thPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Threads Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
+    dependsOn(thCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
+        ensureThreadsCrossAppPromoHook()
+        markThreadsFeatureApplied(ThreadsFeatureId.EXTERNAL_BROWSER)
         markThreadsFeatureApplied(ThreadsFeatureId.LINK_SANITIZER)
-        ensureThreadsBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val thAntiphishingGuardPatch = bytecodePatch(
-    name = "Threads Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.ANTIPHISHING_GUARD)
-        ensureThreadsBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val thTelemetryShieldPatch = bytecodePatch(
-    name = "Threads Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val thBiometricAppLockPatch = bytecodePatch(
-    name = "Threads Biometric Vault App Lock",
-    description = "Protects Threads behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val thRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Threads Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Threads previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val thFlipToHidePanicPatch = bytecodePatch(
-    name = "Threads Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Threads with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.FLIP_TO_HIDE_PANIC)
+        markThreadsFeatureApplied(ThreadsFeatureId.LINK_SHIM_UNWRAPPER)
+        markThreadsFeatureApplied(ThreadsFeatureId.CLEAN_XMT_SHARE_URL)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_IG_APP_REDIRECT)
+        markThreadsFeatureApplied(ThreadsFeatureId.CLEAN_PROFILE_BIO_LINKS)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val thOledBlackPatch = bytecodePatch(
-    name = "Threads OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Threads. [Toggle in Settings: Live]",
+val thMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Threads Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(thSettingsHubPatch)
+    dependsOn(thCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureThreadsBrowserHook()
+        markThreadsFeatureApplied(ThreadsFeatureId.THREAD_UNROLL_COPY)
+        markThreadsFeatureApplied(ThreadsFeatureId.MEDIA_CAROUSEL_VOICE_SAVER)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_PROFILE_SWIPE)
+        markThreadsFeatureApplied(ThreadsFeatureId.EXACT_TIMESTAMP_CLARITY)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_AUTOPLAY_CLIPS)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_DOUBLETAP_LIKE)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val thOledHardwareStudioPatch = bytecodePatch(
+    name = "Threads OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markThreadsFeatureApplied(ThreadsFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val thBedtimeDimmerPatch = bytecodePatch(
-    name = "Threads Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Threads to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val thRefresh120hzPatch = bytecodePatch(
-    name = "Threads High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val thKeepScreenAwakePatch = bytecodePatch(
-    name = "Threads Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markThreadsFeatureApplied(ThreadsFeatureId.KEEP_SCREEN_AWAKE)
+        markThreadsFeatureApplied(ThreadsFeatureId.DOUBLE_BACK_EXIT)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_TAB_RETAP_REFRESH)
     }
 }
 
-@Suppress("unused")
-val thDoubleBackExitPatch = bytecodePatch(
-    name = "Threads Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Threads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(thSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markThreadsFeatureApplied(ThreadsFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val thCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -328,64 +220,51 @@ private val thCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val thClonePackagePatch = bytecodePatch(
+val thClonePackageSuitePatch = bytecodePatch(
     name = "Threads Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.instagram.barcelona.x0r ('Threads X0R') so you can install alongside stock Threads.",
+    description = "Renames the package and authorities so you can install a second independent Threads instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(thSettingsHubPatch, thCloneManifestPatch)
+    dependsOn(thCommandHubSuitePatch, thCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markThreadsFeatureApplied(ThreadsFeatureId.CLONE_PACKAGE) }
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val thCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val thLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Threads X0R",
         title = "Custom app name",
-        description = "Launcher display name for Threads.",
+        description = "Home screen display name for Threads.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Threads X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Threads X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val thCustomAppNamePatch = bytecodePatch(
-    name = "Threads Custom Launcher Label",
-    description = "Changes Threads's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(thSettingsHubPatch, thCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markThreadsFeatureApplied(ThreadsFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val thPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val thPlayStoreShieldPatch = bytecodePatch(
-    name = "Threads Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Threads.",
+val thCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Threads Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(thSettingsHubPatch, thPlayStoreShieldManifestPatch)
+    dependsOn(thCommandHubSuitePatch, thLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markThreadsFeatureApplied(ThreadsFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.CUSTOM_APP_NAME)
+        markThreadsFeatureApplied(ThreadsFeatureId.PLAY_STORE_SHIELD)
+    }
 }

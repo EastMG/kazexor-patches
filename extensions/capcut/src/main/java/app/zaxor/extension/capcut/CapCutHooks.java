@@ -53,4 +53,8 @@ public final class CapCutHooks {
     public static boolean shouldSuppressTelemetry() {
         return CapCutSettings.isActive(CapCutPatchFeature.TELEMETRY_FIREWALL);
     }
+
+    public static boolean shouldSuppressWatermarkFilter() {
+        return CapCutSettings.isActive(CapCutPatchFeature.WATERMARK_FILTER_SUPPRESSOR);
+    }
 }

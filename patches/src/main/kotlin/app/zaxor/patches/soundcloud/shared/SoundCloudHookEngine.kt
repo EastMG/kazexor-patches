@@ -80,3 +80,49 @@ internal fun BytecodePatchContext.ensureSoundCloudAdActivityHook() {
         )
     }
 }
+
+internal fun BytecodePatchContext.ensureSoundCloudUpsellBannerHook() {
+    val cls = mutableClassDefByOrNull("Lcom/soundcloud/android/ads/display/ui/banner/base/SmallUpsellBanner;") ?: return
+    val m = cls.methods.firstOrNull {
+        it.name == "setOnUpsellClickListener" && it.returnType == "V" && it.implementation != null
+    } ?: return
+    if (m.implementation!!.instructions.any { it.toString().contains("SoundCloudHooks;->shouldHideUpsellBanner") }) return
+    m.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldHideUpsellBanner()Z
+            move-result v0
+            if-eqz v0, :zaxor_sc_allow_upsell
+            return-void
+            :zaxor_sc_allow_upsell
+            nop
+        """.trimIndent(),
+    )
+}
+
+internal fun BytecodePatchContext.ensureSoundCloudSdkTelemetryAndAdShieldHook() {
+    val sdkTargets = listOf(
+        "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
+        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
+        "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
+    )
+    for ((clsName, methodNames) in sdkTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
+            if (m.implementation!!.instructions.any { it.toString().contains("SoundCloudHooks;->shouldSuppressTelemetry") }) continue
+            val lbl = "zaxor_sc_allow_" + m.name.hashCode().and(0xFFFF)
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
+                    move-result v0
+                    if-eqz v0, :$lbl
+                    return-void
+                    :$lbl
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

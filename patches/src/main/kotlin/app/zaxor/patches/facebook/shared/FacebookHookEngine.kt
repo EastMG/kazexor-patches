@@ -107,3 +107,23 @@ internal fun BytecodePatchContext.ensureFacebookTelemetryHook() {
         }
     }
 }
+
+internal fun BytecodePatchContext.ensureFacebookScreenshotShieldHook() {
+    val cls = mutableClassDefByOrNull("Lcom/facebook/fbreact/marketplace/FBMarketplaceScreenshotDetectorModule;") ?: return
+    for (m in cls.methods) {
+        if ((m.name == "startObserving" || m.name == "addListener") && m.returnType == "V" && m.implementation != null) {
+            if (m.implementation!!.instructions.any { it.toString().contains("FacebookHooks;->shouldBlockScreenshotDetector") }) continue
+            m.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldBlockScreenshotDetector()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_fb_allow_ss
+                    return-void
+                    :zaxor_fb_allow_ss
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}

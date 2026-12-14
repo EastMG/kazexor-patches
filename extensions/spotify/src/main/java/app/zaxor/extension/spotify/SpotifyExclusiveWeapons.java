@@ -264,6 +264,7 @@ public final class SpotifyExclusiveWeapons {
                     SpotifySettings.putString(SpotifySettings.KEY_ACCENT_PRESET, keys[which]);
                     SpotifySettings.putString(SpotifySettings.KEY_ACCENT_CUSTOM_HEX, "");
                     SpotifySettings.setFeatureToggledOn(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO, true);
+                    SpotifyProAudioSuite.refreshAccentCache();
                     SpotifyProAudioSuite.applyAccentThemeToActivity(host);
                     Toast.makeText(host, "Accent -> " + labels[which], Toast.LENGTH_SHORT).show();
                     if (onRefresh != null) onRefresh.run();

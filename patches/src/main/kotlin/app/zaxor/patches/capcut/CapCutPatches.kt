@@ -7,14 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPatches.kt
-// Kotlin / Morphe Patcher / 22 Clean-Room Modular Patches for CapCut 20.5.0
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for CapCut
 
 package app.zaxor.patches.capcut
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.capcut.shared.CapCutConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.capcut.shared.CapCutConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.capcut.shared.CapCutConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.capcut.shared.CapCutConstants.CATEGORY_SETUP
@@ -26,6 +25,8 @@ import app.zaxor.patches.capcut.shared.CapCutConstants.PACKAGE_CAPCUT
 import app.zaxor.patches.capcut.shared.CapCutConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutFeatureId
 import app.zaxor.patches.capcut.shared.ensureCapCutAppCreateHook
+import app.zaxor.patches.capcut.shared.ensureCapCutSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.capcut.shared.ensurePainterWatermarkHook
 import app.zaxor.patches.capcut.shared.ensureSplashAndAdActivityHook
 import app.zaxor.patches.capcut.shared.ensureWatermarkConfigGuardHook
 import app.zaxor.patches.capcut.shared.markCapCutFeatureApplied
@@ -62,10 +63,12 @@ private val capCutSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val capCutSettingsHubPatch = bytecodePatch(
-    name = "CapCut Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside CapCut Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val ccCommandHubSuitePatch = bytecodePatch(
+    name = "CapCut Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside CapCut Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
@@ -75,259 +78,103 @@ val capCutSettingsHubPatch = bytecodePatch(
     execute {
         ensureCapCutAppCreateHook()
         markCapCutFeatureApplied(CapCutFeatureId.SETTINGS_HUB)
-    }
-}
-
-// ── 01 · Ad-Free & Declutter (6) ─────────────────────────────────────────────
-
-@Suppress("unused")
-val ccSplashAdSkipperPatch = bytecodePatch(
-    name = "CapCut Hot-Start Splash Ad Skipper",
-    description = "Immediately finishes HotStartSplashAdActivity so CapCut opens straight to your projects without splash ads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markCapCutFeatureApplied(CapCutFeatureId.SPLASH_AD_SKIPPER)
-        ensureSplashAndAdActivityHook()
-    }
-}
-
-@Suppress("unused")
-val ccCleanEndingGuardPatch = bytecodePatch(
-    name = "CapCut Clean Ending & Watermark Guard",
-    description = "Hooks GeneratorRemoveWatermarkConfig export/use checks to keep your editing and export workflow clutter-free. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markCapCutFeatureApplied(CapCutFeatureId.CLEAN_ENDING_GUARD)
-        ensureWatermarkConfigGuardHook()
+        markCapCutFeatureApplied(CapCutFeatureId.UPSELL_DECLUTTER)
+        markCapCutFeatureApplied(CapCutFeatureId.TELEMETRY_FIREWALL)
+        markCapCutFeatureApplied(CapCutFeatureId.LINK_PHISHING_GUARD)
+        markCapCutFeatureApplied(CapCutFeatureId.STORAGE_CACHE_CLEANER)
+        markCapCutFeatureApplied(CapCutFeatureId.WATERMARK_FILTER_SUPPRESSOR)
+        markCapCutFeatureApplied(CapCutFeatureId.CLOUD_SYNC_NAG_SILENCER)
+        markCapCutFeatureApplied(CapCutFeatureId.TUTORIAL_TOOLTIP_SILENCER)
+        markCapCutFeatureApplied(CapCutFeatureId.AI_CHIP_DECLUTTER)
+        markCapCutFeatureApplied(CapCutFeatureId.HIDE_COMMERCE_STORE_UPSELLS)
+        markCapCutFeatureApplied(CapCutFeatureId.DISABLE_VIRAL_SOUND_SUGGEST)
+        markCapCutFeatureApplied(CapCutFeatureId.HIDE_CAPTION_PAID_LABELS)
     }
 }
 
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
 @Suppress("unused")
-val ccUpsellDeclutterPatch = bytecodePatch(
-    name = "CapCut Template & Upsell Banner Declutter",
-    description = "Hides intrusive promotional popups and upsell banners across the CapCut studio workspace. [Toggle in Settings: Live]",
+val ccPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "CapCut Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
+    category(CATEGORY_PRIVACY)
+    dependsOn(ccCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-        markCapCutFeatureApplied(CapCutFeatureId.UPSELL_DECLUTTER)
         ensureSplashAndAdActivityHook()
+        ensureCapCutSdkTelemetryAndAdShieldHook()
+        markCapCutFeatureApplied(CapCutFeatureId.BIOMETRIC_VAULT_LOCK)
+        markCapCutFeatureApplied(CapCutFeatureId.RECENTS_CAPTURE_SHIELD)
+        markCapCutFeatureApplied(CapCutFeatureId.FLIP_TO_HIDE_CURTAIN)
     }
 }
 
-@Suppress("unused")
-val ccTelemetryFirewallPatch = bytecodePatch(
-    name = "CapCut Telemetry & Analytics Firewall",
-    description = "Suppresses background analytics telemetry beacons and strips tracking flags from shared links. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.TELEMETRY_FIREWALL) }
-}
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
 
 @Suppress("unused")
-val ccLinkPhishingGuardPatch = bytecodePatch(
-    name = "CapCut Link Tracking & Phishing Guard",
-    description = "Strips utm_*, tt_*, and share_id tracking params from shared template links and flags Punycode/raw-IP phishing URLs offline. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.LINK_PHISHING_GUARD) }
-}
-
-@Suppress("unused")
-val ccStorageCacheCleanerPatch = bytecodePatch(
-    name = "CapCut Storage & Draft Cache Cleaner",
-    description = "Safely cleans temporary cache files on launch while strictly preserving all user video project drafts. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.STORAGE_CACHE_CLEANER) }
-}
-
-// ── 02 · Studio & Hardware (9) ───────────────────────────────────────────────
-
-@Suppress("unused")
-val ccHighRefreshTimelinePatch = bytecodePatch(
-    name = "CapCut High Refresh Rate Timeline",
-    description = "Requests the highest display refresh rate (90/120/144Hz) for ultra-smooth timeline scrubbing and preview playback. [Toggle in Settings: Live]",
+val ccMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "CapCut Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
     category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
+    dependsOn(ccCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.REFRESH_120HZ) }
+    execute {
+        ensureWatermarkConfigGuardHook()
+        ensurePainterWatermarkHook()
+        markCapCutFeatureApplied(CapCutFeatureId.AUDIO_VOLUME_CEILING)
+        markCapCutFeatureApplied(CapCutFeatureId.SAFE_ZONE_OVERLAY)
+        markCapCutFeatureApplied(CapCutFeatureId.FOCUS_TIMER)
+        markCapCutFeatureApplied(CapCutFeatureId.ENDING_CLIP_AUTO_SKIP)
+        markCapCutFeatureApplied(CapCutFeatureId.TEMPLATE_PREVIEW_MUTE)
+        markCapCutFeatureApplied(CapCutFeatureId.RENDER_CACHE_PRUNER)
+        markCapCutFeatureApplied(CapCutFeatureId.DRAFT_LOCAL_BACKUP)
+        markCapCutFeatureApplied(CapCutFeatureId.TIMELINE_LANDSCAPE_PRECISION)
+        markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_BRAND_LOGO_OVERLAY)
+        markCapCutFeatureApplied(CapCutFeatureId.ASPECT_RATIO_MULTI_GUIDE)
+        markCapCutFeatureApplied(CapCutFeatureId.AUDIO_PEAK_CLIPPING_GUARD)
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_THERMAL_GUARD)
+        markCapCutFeatureApplied(CapCutFeatureId.AUTODIM_PREVIEW_CONTROLS)
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_BITRATE_REFERENCE)
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_COMPLETE_SCREEN_SAVER)
+        markCapCutFeatureApplied(CapCutFeatureId.CLEAN_AUDIO_EXPORT_HELPER)
+        markCapCutFeatureApplied(CapCutFeatureId.LARGE_DRAFT_THUMBNAILS)
+    }
 }
 
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
 @Suppress("unused")
-val ccKeepAwakeExportPatch = bytecodePatch(
-    name = "CapCut Keep Screen Awake During Export",
-    description = "Keeps the screen awake during long 4K/60fps renders so exports never stall in the background. [Toggle in Settings: Live]",
+val ccOledHardwareStudioPatch = bytecodePatch(
+    name = "CapCut OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
     category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
+    dependsOn(ccCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.KEEP_AWAKE_EXPORT) }
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.REFRESH_120HZ)
+        markCapCutFeatureApplied(CapCutFeatureId.KEEP_AWAKE_EXPORT)
+        markCapCutFeatureApplied(CapCutFeatureId.OLED_STUDIO)
+        markCapCutFeatureApplied(CapCutFeatureId.NIGHT_DIMMER)
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_HAPTIC_ALERT)
+        markCapCutFeatureApplied(CapCutFeatureId.DOUBLE_BACK_EXIT)
+        markCapCutFeatureApplied(CapCutFeatureId.DISABLE_SCRUB_HAPTIC_SPAM)
+        markCapCutFeatureApplied(CapCutFeatureId.COMPACT_PROJECT_LIST_VIEW)
+    }
 }
 
-@Suppress("unused")
-val ccOledPureBlackStudioPatch = bytecodePatch(
-    name = "CapCut OLED Pure Black Studio",
-    description = "Applies a true #000000 OLED canvas and system bars to reduce battery drain during long edits. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.OLED_STUDIO) }
-}
-
-@Suppress("unused")
-val ccNightEditorDimmerPatch = bytecodePatch(
-    name = "CapCut Night Editor Warm Dimmer",
-    description = "Applies an adjustable warm night-editing screen filter overlay to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.NIGHT_DIMMER) }
-}
-
-@Suppress("unused")
-val ccAudioVolumeCeilingPatch = bytecodePatch(
-    name = "CapCut Audio Preview Volume Ceiling",
-    description = "Caps sudden timeline audio preview volume spikes to protect your ears during editing. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.AUDIO_VOLUME_CEILING) }
-}
-
-@Suppress("unused")
-val ccExportHapticAlertPatch = bytecodePatch(
-    name = "CapCut Export Completion Haptic & Toast",
-    description = "Triggers subtle haptic feedback when returning from long video export sessions. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.EXPORT_HAPTIC_ALERT) }
-}
-
-@Suppress("unused")
-val ccSafeZoneFramingGridPatch = bytecodePatch(
-    name = "CapCut Safe-Zone Framing Grid Overlay",
-    description = "Displays an opt-in rule-of-thirds and TikTok/Reels 9:16 safe-zone guide overlay inside the editor so captions never get covered by UI buttons. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.SAFE_ZONE_OVERLAY) }
-}
-
-@Suppress("unused")
-val ccFocusSessionTimerPatch = bytecodePatch(
-    name = "CapCut Focus Session Timer",
-    description = "Shows a gentle eye-break reminder during long video editing marathons. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.FOCUS_TIMER) }
-}
-
-@Suppress("unused")
-val ccDoubleBackExitPatch = bytecodePatch(
-    name = "CapCut Double-Back Exit Protection",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits while editing. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_STUDIO)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.DOUBLE_BACK_EXIT) }
-}
-
-// ── 03 · Privacy & Vault (3) ─────────────────────────────────────────────────
-
-@Suppress("unused")
-val ccBiometricVaultLockPatch = bytecodePatch(
-    name = "CapCut Biometric Project Vault Lock",
-    description = "Protects confidential video drafts behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_PRIVACY)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.BIOMETRIC_VAULT_LOCK) }
-}
-
-@Suppress("unused")
-val ccRecentsCaptureShieldPatch = bytecodePatch(
-    name = "CapCut Recents & Screen Capture Shield",
-    description = "Applies FLAG_SECURE to blank unreleased client edits in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_PRIVACY)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.RECENTS_CAPTURE_SHIELD) }
-}
-
-@Suppress("unused")
-val ccFlipToHideCurtainPatch = bytecodePatch(
-    name = "CapCut Flip-to-Hide Privacy Curtain",
-    description = "Placing your phone face-down instantly covers confidential active edits with an opaque black curtain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_PRIVACY)
-    dependsOn(capCutSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.FLIP_TO_HIDE_CURTAIN) }
-}
-
-// ── 04 · Setup & Coexistence (3, default = false) ────────────────────────────
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val ccCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -383,64 +230,51 @@ private val ccCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val ccClonePackagePatch = bytecodePatch(
+val ccClonePackageSuitePatch = bytecodePatch(
     name = "CapCut Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.lemon.lvoverseas.x0r ('CapCut X0R') so you can install alongside stock CapCut.",
+    description = "Renames the package and authorities so you can install a second independent CapCut instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
     category(CATEGORY_SETUP)
-    dependsOn(capCutSettingsHubPatch, ccCloneManifestPatch)
+    dependsOn(ccCommandHubSuitePatch, ccCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.CLONE_PACKAGE) }
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val ccCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val ccLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "CapCut X0R",
         title = "Custom app name",
-        description = "Launcher display name for CapCut.",
+        description = "Home screen display name for CapCut.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "CapCut X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "CapCut X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val ccCustomAppNamePatch = bytecodePatch(
-    name = "CapCut Custom Launcher Label",
-    description = "Changes CapCut's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_CAPCUT)
-    category(CATEGORY_SETUP)
-    dependsOn(capCutSettingsHubPatch, ccCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val ccPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val ccPlayStoreShieldPatch = bytecodePatch(
-    name = "CapCut Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched CapCut.",
+val ccCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "CapCut Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
     category(CATEGORY_SETUP)
-    dependsOn(capCutSettingsHubPatch, ccPlayStoreShieldManifestPatch)
+    dependsOn(ccCommandHubSuitePatch, ccLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markCapCutFeatureApplied(CapCutFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_APP_NAME)
+        markCapCutFeatureApplied(CapCutFeatureId.PLAY_STORE_SHIELD)
+    }
 }

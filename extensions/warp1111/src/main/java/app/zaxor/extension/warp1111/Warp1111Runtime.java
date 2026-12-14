@@ -19,8 +19,10 @@ import android.content.pm.ShortcutManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Icon;
+import android.widget.LinearLayout;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -55,6 +57,7 @@ public final class Warp1111Runtime {
     private static final String TAG_PILL = "zaxor_wp_floating_pill";
     private static final String TAG_DIMMER = "zaxor_wp_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_wp_panic_veil";
+    private static final String TAG_NATIVE_ROW = "zaxor_wp_native_settings_row";
 
     private static final List<String> DECLUTTER_MARKERS = Arrays.asList("warp+", "upgrade to unlimited", "refer friends");
 
@@ -116,14 +119,7 @@ public final class Warp1111Runtime {
     }
 
     public static boolean shouldInterceptBackPress(Activity activity) {
-        if (activity == null || !Warp1111Settings.isActive(Warp1111PatchFeature.DOUBLE_BACK_EXIT)) return false;
-        long now = SystemClock.elapsedRealtime();
-        if (now - lastBackPressMs < 2000L) return false;
-        lastBackPressMs = now;
-        Toast.makeText(activity,
-                Warp1111Settings.isVietnamese() ? "Bấm Quay lại lần nữa để thoát 1.1.1.1 WARP" : "Press Back again to exit 1.1.1.1 WARP",
-                Toast.LENGTH_SHORT).show();
-        return true;
+        return false;
     }
 
     public static void applyPolicies(Activity activity) {
@@ -234,6 +230,7 @@ public final class Warp1111Runtime {
     private static void attachExclusiveSettingsEntry(final Activity activity) {
         if (!Warp1111Settings.isApplied(Warp1111PatchFeature.SETTINGS_HUB)) return;
         try {
+            if (attachNativeSettingsRow(activity)) return;
             boolean vi = Warp1111Settings.isVietnamese();
             int active = 0;
             for (Warp1111PatchFeature f : Warp1111PatchFeature.values()) {
@@ -254,8 +251,107 @@ public final class Warp1111Runtime {
         } catch (Throwable ignored) {}
     }
 
+    /**
+     * Injects a flush, 1-row native Settings button matching Cloudflare's own "Account" / "Advanced"
+     * rows pixel-for-pixel (Zalo-style), with zero bulky banner chrome.
+     */
+    private static boolean attachNativeSettingsRow(final Activity activity) {
+        String pkg = activity.getPackageName();
+        int containerId = activity.getResources().getIdentifier("warpSettingsContainer", "id", pkg);
+        int anchorId = activity.getResources().getIdentifier("moreSettingsBtn", "id", pkg);
+        if (anchorId == 0) {
+            anchorId = activity.getResources().getIdentifier("manageAccountBtn", "id", pkg);
+        }
+        if (containerId == 0 || anchorId == 0) return false;
+        View containerView = activity.findViewById(containerId);
+        View anchorView = activity.findViewById(anchorId);
+        if (!(containerView instanceof LinearLayout) || !(anchorView instanceof TextView)) return false;
+
+        LinearLayout container = (LinearLayout) containerView;
+        if (container.findViewWithTag(TAG_NATIVE_ROW) != null) return true;
+
+        TextView anchor = (TextView) anchorView;
+        TextView row = new TextView(activity);
+        row.setTag(TAG_NATIVE_ROW);
+        row.setText(AuroraExclusiveSettingsEntry.CANONICAL_LABEL);
+        row.setTextSize(TypedValue.COMPLEX_UNIT_PX, anchor.getTextSize());
+        if (anchor.getTextColors() != null) row.setTextColor(anchor.getTextColors());
+        row.setTypeface(anchor.getTypeface());
+        row.setGravity(anchor.getGravity());
+        row.setPaddingRelative(
+                anchor.getPaddingStart(),
+                anchor.getPaddingTop(),
+                anchor.getPaddingEnd(),
+                anchor.getPaddingBottom()
+        );
+        row.setMinHeight(anchor.getMinimumHeight());
+        row.setCompoundDrawablePadding(anchor.getCompoundDrawablePadding());
+
+        Drawable[] relDrawables = anchor.getCompoundDrawablesRelative();
+        Drawable[] cloned = new Drawable[4];
+        for (int i = 0; i < 4; i++) {
+            Drawable d = relDrawables[i];
+            if (d != null && d.getConstantState() != null) {
+                cloned[i] = d.getConstantState().newDrawable(activity.getResources()).mutate();
+            } else {
+                cloned[i] = d;
+            }
+        }
+        row.setCompoundDrawablesRelativeWithIntrinsicBounds(cloned[0], cloned[1], cloned[2], cloned[3]);
+
+        Drawable bg = anchor.getBackground();
+        if (bg != null && bg.getConstantState() != null) {
+            row.setBackground(bg.getConstantState().newDrawable(activity.getResources()).mutate());
+        } else {
+            TypedValue outVal = new TypedValue();
+            if (activity.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, outVal, true)) {
+                row.setBackgroundResource(outVal.resourceId);
+            }
+        }
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(v -> Warp1111SettingsDialog.show(activity));
+
+        int anchorIdx = container.indexOfChild(anchor);
+        if (anchorIdx < 0) return false;
+        int insertIdx = anchorIdx + 1;
+        View refSeparator = null;
+        if (insertIdx < container.getChildCount()) {
+            View next = container.getChildAt(insertIdx);
+            if (next != null && !(next instanceof ViewGroup) && !(next instanceof TextView)) {
+                refSeparator = next;
+                insertIdx++;
+            }
+        }
+
+        ViewGroup.LayoutParams srcLp = anchor.getLayoutParams();
+        LinearLayout.LayoutParams rowLp = srcLp instanceof LinearLayout.LayoutParams
+                ? new LinearLayout.LayoutParams((LinearLayout.LayoutParams) srcLp)
+                : new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        srcLp != null ? srcLp.height : ViewGroup.LayoutParams.WRAP_CONTENT);
+        container.addView(row, insertIdx, rowLp);
+
+        if (refSeparator != null) {
+            View sep = new View(activity);
+            Drawable sepBg = refSeparator.getBackground();
+            if (sepBg != null && sepBg.getConstantState() != null) {
+                sep.setBackground(sepBg.getConstantState().newDrawable(activity.getResources()).mutate());
+            } else {
+                sep.setBackgroundColor(0x22888888);
+            }
+            ViewGroup.LayoutParams sepSrcLp = refSeparator.getLayoutParams();
+            LinearLayout.LayoutParams sepLp = sepSrcLp instanceof LinearLayout.LayoutParams
+                    ? new LinearLayout.LayoutParams((LinearLayout.LayoutParams) sepSrcLp)
+                    : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                            Math.max(1, Math.round(activity.getResources().getDisplayMetrics().density)));
+            container.addView(sep, insertIdx + 1, sepLp);
+        }
+        return true;
+    }
+
     private static void scheduleDeclutter(final Activity activity) {
-        if (!(Warp1111Settings.isActive(Warp1111PatchFeature.FAST_SPLASH_BYPASS)) || activity.getWindow() == null) return;
+        if (!(Warp1111Settings.isActive(Warp1111PatchFeature.REFERRAL_UPSELL_HIDER)) || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
         decor.postDelayed(() -> scanAndHideCards(decor), 900L);
     }

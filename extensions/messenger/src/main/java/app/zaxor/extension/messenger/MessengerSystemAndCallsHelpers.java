@@ -286,8 +286,12 @@ public final class MessengerSystemAndCallsHelpers {
                                 "Không thể tạo tệp tạm ghi âm cuộc gọi.",
                                 "Failed to open temporary call recording stream."), Toast.LENGTH_SHORT).show();
                     } else {
+                        boolean wantVideo = MessengerSettings.isCallRecordingVideo();
+                        boolean videoStarted = wantVideo && MessengerCallVideoRecorder.start(activity);
                         updateRecordPillStyle(activity, pill, true);
-                        Toast.makeText(activity, MessengerI18n.t("Đang ghi âm cuộc gọi...", "Recording call..."), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(activity, videoStarted
+                                ? MessengerI18n.t("Đang quay video + ghi âm cuộc gọi...", "Recording call video + audio...")
+                                : MessengerI18n.t("Đang ghi âm cuộc gọi...", "Recording call..."), Toast.LENGTH_SHORT).show();
                     }
                 } else if (RECORDING_ACTIVE.compareAndSet(true, false)) {
                     updateRecordPillStyle(activity, pill, false);
@@ -350,9 +354,14 @@ public final class MessengerSystemAndCallsHelpers {
         bg.setColor(active ? 0xE6D93025 : 0xCC131B2E);
         bg.setStroke(dp(ctx, 1), active ? 0xFFFF8A80 : 0x66FFFFFF);
         pill.setBackground(bg);
+        boolean videoMode = MessengerSettings.isCallRecordingVideo();
         pill.setText(active
-                ? MessengerI18n.t("⏹ Dừng ghi âm", "⏹ Stop Rec")
-                : MessengerI18n.t("⏺ Ghi âm", "⏺ Record"));
+                ? (MessengerCallVideoRecorder.isActive()
+                        ? MessengerI18n.t("⏹ Dừng quay", "⏹ Stop Video")
+                        : MessengerI18n.t("⏹ Dừng ghi âm", "⏹ Stop Rec"))
+                : (videoMode
+                        ? MessengerI18n.t("🎥 Quay Video", "🎥 Rec Video")
+                        : MessengerI18n.t("⏺ Ghi âm", "⏺ Record")));
     }
 
     private static void detachCallOverlays() {
@@ -372,6 +381,7 @@ public final class MessengerSystemAndCallsHelpers {
     }
 
     private static void flushAndSaveCallRecording() {
+        final File videoFile = MessengerCallVideoRecorder.stopAndDetachVideoFile();
         final File farFile;
         final File nearFile;
         final int rate = detectedSampleRate;
@@ -382,13 +392,18 @@ public final class MessengerSystemAndCallsHelpers {
             nearPcmFile = null;
             closeTempPcmStreamsLocked(false);
         }
-        if ((farFile == null || !farFile.isFile() || farFile.length() == 0)
-                && (nearFile == null || !nearFile.isFile() || nearFile.length() == 0)) {
+        boolean hasAudio = (farFile != null && farFile.isFile() && farFile.length() > 0)
+                || (nearFile != null && nearFile.isFile() && nearFile.length() > 0);
+        boolean hasVideo = videoFile != null && videoFile.isFile() && videoFile.length() > 0;
+        if (!hasAudio && !hasVideo) {
             if (farFile != null) { //noinspection ResultOfMethodCallIgnored
                 farFile.delete();
             }
             if (nearFile != null) { //noinspection ResultOfMethodCallIgnored
                 nearFile.delete();
+            }
+            if (videoFile != null) { //noinspection ResultOfMethodCallIgnored
+                videoFile.delete();
             }
             return;
         }
@@ -397,15 +412,32 @@ public final class MessengerSystemAndCallsHelpers {
             Context ctx = MessengerSettings.getAppContext();
             if (ctx == null) return;
             try {
-                String name = "MessengerCall_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".wav";
-                boolean saved = saveStreamedWavNonRoot(ctx, name, farFile, nearFile, rate, stereo);
-                MAIN.post(() -> Toast.makeText(ctx, saved
-                        ? MessengerI18n.t("Đã lưu ghi âm cuộc gọi: " + name, "Saved call recording: " + name)
-                        : MessengerI18n.t("Không thể lưu tệp ghi âm cuộc gọi.", "Failed to save call recording."),
-                        Toast.LENGTH_SHORT).show());
+                String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+                if (hasVideo) {
+                    String mp4Name = "MessengerCallVideo_" + stamp + ".mp4";
+                    boolean savedMp4 = MessengerCallVideoRecorder.muxAndSaveMp4NonRoot(
+                            ctx, mp4Name, videoFile, farFile, nearFile, rate, stereo);
+                    if (savedMp4) {
+                        MAIN.post(() -> Toast.makeText(ctx, MessengerI18n.t(
+                                "Đã lưu video cuộc gọi: " + mp4Name,
+                                "Saved call video: " + mp4Name), Toast.LENGTH_SHORT).show());
+                        return;
+                    }
+                }
+                if (hasAudio) {
+                    String name = "MessengerCall_" + stamp + ".wav";
+                    boolean saved = saveStreamedWavNonRoot(ctx, name, farFile, nearFile, rate, stereo);
+                    MAIN.post(() -> Toast.makeText(ctx, saved
+                            ? MessengerI18n.t("Đã lưu ghi âm cuộc gọi: " + name, "Saved call recording: " + name)
+                            : MessengerI18n.t("Không thể lưu tệp ghi âm cuộc gọi.", "Failed to save call recording."),
+                            Toast.LENGTH_SHORT).show());
+                }
             } catch (Throwable t) {
                 MessengerLogger.e("flushAndSaveCallRecording error", t);
             } finally {
+                if (videoFile != null) { //noinspection ResultOfMethodCallIgnored
+                    videoFile.delete();
+                }
                 if (farFile != null) { //noinspection ResultOfMethodCallIgnored
                     farFile.delete();
                 }

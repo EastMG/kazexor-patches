@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/hypic/HypicPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Hypic
 
 package app.zaxor.patches.hypic
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.hypic.shared.HypicConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.hypic.shared.HypicConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.hypic.shared.HypicConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.hypic.shared.HypicConstants.CATEGORY_SETUP
@@ -25,8 +25,10 @@ import app.zaxor.patches.hypic.shared.HypicConstants.PACKAGE_NAME
 import app.zaxor.patches.hypic.shared.HypicConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.hypic.shared.HypicFeatureId
 import app.zaxor.patches.hypic.shared.ensureHypicAppCreateHook
-import app.zaxor.patches.hypic.shared.markHypicFeatureApplied
 import app.zaxor.patches.hypic.shared.ensureHypicBannerAdSwitchHook
+import app.zaxor.patches.hypic.shared.ensureHypicSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.hypic.shared.ensureHypicWatermarkHook
+import app.zaxor.patches.hypic.shared.markHypicFeatureApplied
 import org.w3c.dom.Element
 
 private val hpSettingsManifestPatch = resourcePatch {
@@ -60,10 +62,12 @@ private val hpSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val hpSettingsHubPatch = bytecodePatch(
-    name = "Hypic Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Hypic Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val hyCommandHubSuitePatch = bytecodePatch(
+    name = "Hypic Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Hypic Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,189 +77,95 @@ val hpSettingsHubPatch = bytecodePatch(
     execute {
         ensureHypicAppCreateHook()
         markHypicFeatureApplied(HypicFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val hpBannerAdSwitchBlockerPatch = bytecodePatch(
-    name = "Hypic Album & Gallery Banner Ad Blocker",
-    description = "Hooks AlbumBannerAdSwitch and GalleryBannerAdSwitch getters to disable in-gallery banner ads. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.BANNER_AD_SWITCH_BLOCKER)
+        markHypicFeatureApplied(HypicFeatureId.EXPORT_WATERMARK_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.VIP_POPUP_DECLUTTER)
+        markHypicFeatureApplied(HypicFeatureId.HIDE_DISCOVER_COMMUNITY)
+        markHypicFeatureApplied(HypicFeatureId.HIDE_AI_AVATAR_PROMOS)
+        markHypicFeatureApplied(HypicFeatureId.DISABLE_GESTURE_TOOLTIPS)
+        markHypicFeatureApplied(HypicFeatureId.HIDE_TIKTOK_CAPCUT_CROSSPROMO)
+        markHypicFeatureApplied(HypicFeatureId.HIDE_TRENDING_LAUNCH_CAROUSEL)
+    }
+}
+
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
+@Suppress("unused")
+val hyPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Hypic Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(hyCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
         ensureHypicBannerAdSwitchHook()
-    }
-}
-
-@Suppress("unused")
-val hpLinkSanitizerPatch = bytecodePatch(
-    name = "Hypic Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureHypicSdkTelemetryAndAdShieldHook()
         markHypicFeatureApplied(HypicFeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val hpAntiphishingGuardPatch = bytecodePatch(
-    name = "Hypic Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val hpTelemetryShieldPatch = bytecodePatch(
-    name = "Hypic Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val hpBiometricAppLockPatch = bytecodePatch(
-    name = "Hypic Biometric Vault App Lock",
-    description = "Protects Hypic behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val hpRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Hypic Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Hypic previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val hpFlipToHidePanicPatch = bytecodePatch(
-    name = "Hypic Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Hypic with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.FLIP_TO_HIDE_PANIC)
+        markHypicFeatureApplied(HypicFeatureId.EXIF_GPS_PRIVACY_SCRUBBER)
+        markHypicFeatureApplied(HypicFeatureId.DISABLE_CLOUD_STICKER_PRELOAD)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val hpOledBlackPatch = bytecodePatch(
-    name = "Hypic OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Hypic. [Toggle in Settings: Live]",
+val hyMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Hypic Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(hpSettingsHubPatch)
+    dependsOn(hyCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureHypicWatermarkHook()
+        markHypicFeatureApplied(HypicFeatureId.EXPORT_CACHE_CLEANER)
+        markHypicFeatureApplied(HypicFeatureId.STUDIO_VOLUME_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.LOSSLESS_EXPORT_QUALITY_LOCK)
+        markHypicFeatureApplied(HypicFeatureId.SPLIT_BEFORE_AFTER_COMPARATOR)
+        markHypicFeatureApplied(HypicFeatureId.PRESERVE_ORIGINAL_TIMESTAMP)
+        markHypicFeatureApplied(HypicFeatureId.GOLDEN_RATIO_CROP_GRID)
+        markHypicFeatureApplied(HypicFeatureId.DUPLICATE_SAVE_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.CLEAN_EXPORT_FOLDER_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.LONG_EDIT_EYEBREAK_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.PORTRAIT_SHARPNESS_FOCUS)
+        markHypicFeatureApplied(HypicFeatureId.ASPECT_RATIO_EXPORT_GUARD)
+        markHypicFeatureApplied(HypicFeatureId.UNDO_STACK_RAM_HYGIENE)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val hyOledHardwareStudioPatch = bytecodePatch(
+    name = "Hypic OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hyCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markHypicFeatureApplied(HypicFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val hpBedtimeDimmerPatch = bytecodePatch(
-    name = "Hypic Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Hypic to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val hpRefresh120hzPatch = bytecodePatch(
-    name = "Hypic High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val hpKeepScreenAwakePatch = bytecodePatch(
-    name = "Hypic Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markHypicFeatureApplied(HypicFeatureId.KEEP_SCREEN_AWAKE)
+        markHypicFeatureApplied(HypicFeatureId.DOUBLE_BACK_EXIT)
+        markHypicFeatureApplied(HypicFeatureId.SRGB_COLOR_DIMMER_BYPASS)
     }
 }
 
-@Suppress("unused")
-val hpDoubleBackExitPatch = bytecodePatch(
-    name = "Hypic Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Hypic. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(hpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markHypicFeatureApplied(HypicFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val hpCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -311,64 +221,51 @@ private val hpCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val hpClonePackagePatch = bytecodePatch(
+val hyClonePackageSuitePatch = bytecodePatch(
     name = "Hypic Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.xt.retouchoversea.x0r ('Hypic X0R') so you can install alongside stock Hypic.",
+    description = "Renames the package and authorities so you can install a second independent Hypic instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(hpSettingsHubPatch, hpCloneManifestPatch)
+    dependsOn(hyCommandHubSuitePatch, hpCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markHypicFeatureApplied(HypicFeatureId.CLONE_PACKAGE) }
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val hpCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val hyLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Hypic X0R",
         title = "Custom app name",
-        description = "Launcher display name for Hypic.",
+        description = "Home screen display name for Hypic.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Hypic X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Hypic X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val hpCustomAppNamePatch = bytecodePatch(
-    name = "Hypic Custom Launcher Label",
-    description = "Changes Hypic's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(hpSettingsHubPatch, hpCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markHypicFeatureApplied(HypicFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val hpPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val hpPlayStoreShieldPatch = bytecodePatch(
-    name = "Hypic Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Hypic.",
+val hyCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Hypic Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(hpSettingsHubPatch, hpPlayStoreShieldManifestPatch)
+    dependsOn(hyCommandHubSuitePatch, hyLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markHypicFeatureApplied(HypicFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.CUSTOM_APP_NAME)
+        markHypicFeatureApplied(HypicFeatureId.PLAY_STORE_SHIELD)
+    }
 }

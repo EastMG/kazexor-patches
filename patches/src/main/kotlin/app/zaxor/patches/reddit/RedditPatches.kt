@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/reddit/RedditPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Reddit
 
 package app.zaxor.patches.reddit
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_SETUP
@@ -25,8 +25,9 @@ import app.zaxor.patches.reddit.shared.RedditConstants.PACKAGE_NAME
 import app.zaxor.patches.reddit.shared.RedditConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.reddit.shared.RedditFeatureId
 import app.zaxor.patches.reddit.shared.ensureRedditAppCreateHook
-import app.zaxor.patches.reddit.shared.markRedditFeatureApplied
 import app.zaxor.patches.reddit.shared.ensureRedditBrowserHook
+import app.zaxor.patches.reddit.shared.ensureRedditSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.reddit.shared.markRedditFeatureApplied
 import org.w3c.dom.Element
 
 private val rdSettingsManifestPatch = resourcePatch {
@@ -60,10 +61,12 @@ private val rdSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val rdSettingsHubPatch = bytecodePatch(
-    name = "Reddit Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Reddit Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val rdCommandHubSuitePatch = bytecodePatch(
+    name = "Reddit Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Reddit Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,206 +76,97 @@ val rdSettingsHubPatch = bytecodePatch(
     execute {
         ensureRedditAppCreateHook()
         markRedditFeatureApplied(RedditFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val rdExternalBrowserPatch = bytecodePatch(
-    name = "Reddit External Browser Redirect",
-    description = "Bypasses Reddit WebBrowserActivity and opens sanitized links in your default browser. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markRedditFeatureApplied(RedditFeatureId.EXTERNAL_BROWSER)
-        ensureRedditBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val rdPromotedFilterPatch = bytecodePatch(
-    name = "Reddit Promoted Post Declutter",
-    description = "Hides Promoted and sponsored feed cards across subreddits. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.PROMOTED_FILTER)
+        markRedditFeatureApplied(RedditFeatureId.AUTOMOD_COLLAPSER)
+        markRedditFeatureApplied(RedditFeatureId.RECOMMENDED_AI_HIDER)
+        markRedditFeatureApplied(RedditFeatureId.SPOILER_KEYWORD_SHIELD)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_NFT_AVATAR_FRAMES)
+        markRedditFeatureApplied(RedditFeatureId.JOIN_COMMUNITY_NAG_HIDER)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_AWARDS_GOLD_BUTTONS)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_TRENDING_SEARCH_BANNER)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_RELATED_POSTS_FOOTER)
+        markRedditFeatureApplied(RedditFeatureId.QUIET_GIF_STICKER_REPLIES)
     }
 }
 
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
 @Suppress("unused")
-val rdLinkSanitizerPatch = bytecodePatch(
-    name = "Reddit Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Reddit. [Toggle in Settings: Live]",
+val rdPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Reddit Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
+    dependsOn(rdCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
+        ensureRedditSdkTelemetryAndAdShieldHook()
+        markRedditFeatureApplied(RedditFeatureId.EXTERNAL_BROWSER)
         markRedditFeatureApplied(RedditFeatureId.LINK_SANITIZER)
-        ensureRedditBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val rdAntiphishingGuardPatch = bytecodePatch(
-    name = "Reddit Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Reddit. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.ANTIPHISHING_GUARD)
-        ensureRedditBrowserHook()
-    }
-}
-
-@Suppress("unused")
-val rdTelemetryShieldPatch = bytecodePatch(
-    name = "Reddit Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Reddit. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val rdBiometricAppLockPatch = bytecodePatch(
-    name = "Reddit Biometric Vault App Lock",
-    description = "Protects Reddit behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val rdRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Reddit Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Reddit previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val rdFlipToHidePanicPatch = bytecodePatch(
-    name = "Reddit Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Reddit with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.FLIP_TO_HIDE_PANIC)
+        markRedditFeatureApplied(RedditFeatureId.ANONYMOUS_BROWSING_TOGGLE)
+        markRedditFeatureApplied(RedditFeatureId.CLEAN_SHARE_URL_SANITIZER)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_RECENTLY_VISITED_SIDEBAR)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val rdOledBlackPatch = bytecodePatch(
-    name = "Reddit OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Reddit. [Toggle in Settings: Live]",
+val rdMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Reddit Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(rdSettingsHubPatch)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditBrowserHook()
+        markRedditFeatureApplied(RedditFeatureId.IMAGE_WATERMARK_REMOVER)
+        markRedditFeatureApplied(RedditFeatureId.SHAKE_REPORT_SILENCER)
+        markRedditFeatureApplied(RedditFeatureId.MEDIA_AUDIO_DOWNLOADER)
+        markRedditFeatureApplied(RedditFeatureId.AUTO_EXPAND_JUMP_PARENT)
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_VIDEO_AUTONEXT)
+        markRedditFeatureApplied(RedditFeatureId.SCROLL_TOP_DOUBLETAP)
+        markRedditFeatureApplied(RedditFeatureId.LONGFORM_READING_COMFORT)
+        markRedditFeatureApplied(RedditFeatureId.CELLULAR_GIF_VIDEO_MUTE)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val rdOledHardwareStudioPatch = bytecodePatch(
+    name = "Reddit OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markRedditFeatureApplied(RedditFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val rdBedtimeDimmerPatch = bytecodePatch(
-    name = "Reddit Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Reddit to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val rdRefresh120hzPatch = bytecodePatch(
-    name = "Reddit High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Reddit. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val rdKeepScreenAwakePatch = bytecodePatch(
-    name = "Reddit Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Reddit. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markRedditFeatureApplied(RedditFeatureId.KEEP_SCREEN_AWAKE)
+        markRedditFeatureApplied(RedditFeatureId.DOUBLE_BACK_EXIT)
+        markRedditFeatureApplied(RedditFeatureId.COMPACT_MONOSPACE_READER)
+        markRedditFeatureApplied(RedditFeatureId.HIGH_CONTRAST_LINKS_QUOTES)
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_VOTE_HAPTICS)
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_MIDSCROLL_REFRESH)
     }
 }
 
-@Suppress("unused")
-val rdDoubleBackExitPatch = bytecodePatch(
-    name = "Reddit Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Reddit. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(rdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markRedditFeatureApplied(RedditFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val rdCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -328,64 +222,51 @@ private val rdCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val rdClonePackagePatch = bytecodePatch(
+val rdClonePackageSuitePatch = bytecodePatch(
     name = "Reddit Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.reddit.frontpage.x0r ('Reddit X0R') so you can install alongside stock Reddit.",
+    description = "Renames the package and authorities so you can install a second independent Reddit instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(rdSettingsHubPatch, rdCloneManifestPatch)
+    dependsOn(rdCommandHubSuitePatch, rdCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markRedditFeatureApplied(RedditFeatureId.CLONE_PACKAGE) }
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val rdCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val rdLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Reddit X0R",
         title = "Custom app name",
-        description = "Launcher display name for Reddit.",
+        description = "Home screen display name for Reddit.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Reddit X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Reddit X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val rdCustomAppNamePatch = bytecodePatch(
-    name = "Reddit Custom Launcher Label",
-    description = "Changes Reddit's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(rdSettingsHubPatch, rdCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markRedditFeatureApplied(RedditFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val rdPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val rdPlayStoreShieldPatch = bytecodePatch(
-    name = "Reddit Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Reddit.",
+val rdCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Reddit Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(rdSettingsHubPatch, rdPlayStoreShieldManifestPatch)
+    dependsOn(rdCommandHubSuitePatch, rdLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markRedditFeatureApplied(RedditFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.CUSTOM_APP_NAME)
+        markRedditFeatureApplied(RedditFeatureId.PLAY_STORE_SHIELD)
+    }
 }

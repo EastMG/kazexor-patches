@@ -13,6 +13,8 @@ package app.zaxor.extension.warp1111;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +130,53 @@ public final class Warp1111SettingsDialog {
                 (sw, checked) -> {
                     Warp1111Settings.setFloatingPillEnabled(checked);
                     Warp1111Runtime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🌐 Kiểm tra nhanh IP / WARP / DNS Leak" : "🌐 Quick IP / WARP / DNS Trace Check",
+                1, v -> {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://1.1.1.1/cdn-cgi/trace"));
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trình duyệt kiểm tra" : "Unable to open trace URL", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "⚡ Chọn Giao Thức WireGuard / MASQUE" : "⚡ Switch WireGuard / MASQUE Protocol",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.settings.TunnelProtocolActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang cấu hình giao thức" : "Protocol settings screen unavailable", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🔧 Mở Cấu Hình WARP Nâng Cao" : "🔧 Open Advanced WARP Settings",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.settings.WarpSettingsActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang cấu hình WARP" : "WARP settings screen unavailable", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🏠 Ngoại Lệ Tên Miền Nội Bộ (Local Domain)" : "🏠 Local Domain Fallback Settings",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.localdomainfallback.LocalDomainFallbackActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang ngoại lệ tên miền" : "Local domain fallback unavailable", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (Warp1111PatchFeature.Section sec : Warp1111PatchFeature.Section.values()) {

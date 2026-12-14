@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Tinder
 
 package app.zaxor.patches.tinder
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.tinder.shared.TinderConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.tinder.shared.TinderConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.tinder.shared.TinderConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.tinder.shared.TinderConstants.CATEGORY_SETUP
@@ -24,9 +24,10 @@ import app.zaxor.patches.tinder.shared.TinderConstants.EXTENSION_FILE
 import app.zaxor.patches.tinder.shared.TinderConstants.PACKAGE_NAME
 import app.zaxor.patches.tinder.shared.TinderConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.tinder.shared.TinderFeatureId
-import app.zaxor.patches.tinder.shared.ensureTinderAppCreateHook
-import app.zaxor.patches.tinder.shared.markTinderFeatureApplied
 import app.zaxor.patches.tinder.shared.ensureTinderAdActivityHook
+import app.zaxor.patches.tinder.shared.ensureTinderAppCreateHook
+import app.zaxor.patches.tinder.shared.ensureTinderSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.tinder.shared.markTinderFeatureApplied
 import org.w3c.dom.Element
 
 private val tdSettingsManifestPatch = resourcePatch {
@@ -60,10 +61,12 @@ private val tdSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val tdSettingsHubPatch = bytecodePatch(
-    name = "Tinder Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside Tinder Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val tdCommandHubSuitePatch = bytecodePatch(
+    name = "Tinder Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside Tinder Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,189 +76,95 @@ val tdSettingsHubPatch = bytecodePatch(
     execute {
         ensureTinderAppCreateHook()
         markTinderFeatureApplied(TinderFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val tdAdInterstitialBlockerPatch = bytecodePatch(
-    name = "Tinder Ad SDK Interstitial Blocker",
-    description = "Hooks Meta Audience Network and Google Ad SDK activities to prevent fullscreen ad interruptions. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.AD_INTERSTITIAL_BLOCKER)
+        markTinderFeatureApplied(TinderFeatureId.GOLD_PLATINUM_UPSELL_HIDER)
+        markTinderFeatureApplied(TinderFeatureId.PROMO_NOISE_FILTER)
+        markTinderFeatureApplied(TinderFeatureId.EMPTY_SPAM_PROFILE_FILTER)
+        markTinderFeatureApplied(TinderFeatureId.HIDE_VERIFY_SOCIAL_NAGS)
+        markTinderFeatureApplied(TinderFeatureId.HIDE_EXPLORE_RED_DOTS)
+        markTinderFeatureApplied(TinderFeatureId.HIDE_EVENT_SWIPENIGHT_BANNERS)
+        markTinderFeatureApplied(TinderFeatureId.HIDE_BLURRED_LIKES_TEASER)
+        markTinderFeatureApplied(TinderFeatureId.CLEAN_SWIPE_CARD_FOCUS)
+        markTinderFeatureApplied(TinderFeatureId.HIDE_CHAT_STORE_CARDS)
+    }
+}
+
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
+@Suppress("unused")
+val tdPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "Tinder Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
         ensureTinderAdActivityHook()
-    }
-}
-
-@Suppress("unused")
-val tdLinkSanitizerPatch = bytecodePatch(
-    name = "Tinder Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureTinderSdkTelemetryAndAdShieldHook()
         markTinderFeatureApplied(TinderFeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val tdAntiphishingGuardPatch = bytecodePatch(
-    name = "Tinder Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val tdTelemetryShieldPatch = bytecodePatch(
-    name = "Tinder Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val tdBiometricAppLockPatch = bytecodePatch(
-    name = "Tinder Biometric Vault App Lock",
-    description = "Protects Tinder behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val tdRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "Tinder Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank Tinder previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val tdFlipToHidePanicPatch = bytecodePatch(
-    name = "Tinder Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers Tinder with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.FLIP_TO_HIDE_PANIC)
+        markTinderFeatureApplied(TinderFeatureId.CHAT_SCAM_LINK_GUARD)
+        markTinderFeatureApplied(TinderFeatureId.STEALTH_LAUNCHER_ALIAS)
+        markTinderFeatureApplied(TinderFeatureId.UNMATCH_CONFIRM_SAFETY)
+        markTinderFeatureApplied(TinderFeatureId.BATTERY_GPS_POLLING_GUARD)
+        markTinderFeatureApplied(TinderFeatureId.CHAT_FLAG_SECURE_GUARD)
+        markTinderFeatureApplied(TinderFeatureId.APP_SWITCHER_QUICK_LOCK)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val tdOledBlackPatch = bytecodePatch(
-    name = "Tinder OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on Tinder. [Toggle in Settings: Live]",
+val tdMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "Tinder Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(tdSettingsHubPatch)
+    dependsOn(tdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+
+        markTinderFeatureApplied(TinderFeatureId.SUPERLIKE_ACCIDENT_GUARD)
+        markTinderFeatureApplied(TinderFeatureId.QUICK_BIO_TRANSLATOR)
+        markTinderFeatureApplied(TinderFeatureId.DISABLE_SHAKE_AUTOPLAY)
+        markTinderFeatureApplied(TinderFeatureId.MUTE_PROFILE_ANTHEMS)
+        markTinderFeatureApplied(TinderFeatureId.CHAT_COPY_TIMESTAMP)
+        markTinderFeatureApplied(TinderFeatureId.REDUCE_CONFETTI_ANIMATIONS)
+        markTinderFeatureApplied(TinderFeatureId.MUTE_PROFILE_VIDEO_AUDIO)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val tdOledHardwareStudioPatch = bytecodePatch(
+    name = "Tinder OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markTinderFeatureApplied(TinderFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val tdBedtimeDimmerPatch = bytecodePatch(
-    name = "Tinder Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside Tinder to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val tdRefresh120hzPatch = bytecodePatch(
-    name = "Tinder High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val tdKeepScreenAwakePatch = bytecodePatch(
-    name = "Tinder Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.KEEP_SCREEN_AWAKE)
-    }
-}
-
-@Suppress("unused")
-val tdDoubleBackExitPatch = bytecodePatch(
-    name = "Tinder Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in Tinder. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(tdSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markTinderFeatureApplied(TinderFeatureId.DOUBLE_BACK_EXIT)
     }
 }
+
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val tdCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -311,64 +220,51 @@ private val tdCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val tdClonePackagePatch = bytecodePatch(
+val tdClonePackageSuitePatch = bytecodePatch(
     name = "Tinder Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.tinder.x0r ('Tinder X0R') so you can install alongside stock Tinder.",
+    description = "Renames the package and authorities so you can install a second independent Tinder instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(tdSettingsHubPatch, tdCloneManifestPatch)
+    dependsOn(tdCommandHubSuitePatch, tdCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markTinderFeatureApplied(TinderFeatureId.CLONE_PACKAGE) }
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val tdCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val tdLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "Tinder X0R",
         title = "Custom app name",
-        description = "Launcher display name for Tinder.",
+        description = "Home screen display name for Tinder.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Tinder X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Tinder X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val tdCustomAppNamePatch = bytecodePatch(
-    name = "Tinder Custom Launcher Label",
-    description = "Changes Tinder's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(tdSettingsHubPatch, tdCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markTinderFeatureApplied(TinderFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val tdPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val tdPlayStoreShieldPatch = bytecodePatch(
-    name = "Tinder Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Tinder.",
+val tdCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "Tinder Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(tdSettingsHubPatch, tdPlayStoreShieldManifestPatch)
+    dependsOn(tdCommandHubSuitePatch, tdLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markTinderFeatureApplied(TinderFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CUSTOM_APP_NAME)
+        markTinderFeatureApplied(TinderFeatureId.PLAY_STORE_SHIELD)
+    }
 }

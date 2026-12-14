@@ -12,8 +12,11 @@
 package app.zaxor.extension.locket;
 
 import app.zaxor.aurora.AuroraReflectCache;
+import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
+import java.io.File;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -885,6 +888,184 @@ public final class LocketPhotoProcessor {
      * returned bitmap once so JS {@code scaleX: -1} preview and {@code ImageManipulator.flip} upload
      * both land 100% unmirrored with readable text, badges, and frames.
      */
+    private static volatile String lastGradedDraftKey;
+    private static volatile long lastNative241CompressGradedMs;
+
+    /**
+     * Structural Native 2.4.1+ draft photo hook invoked immediately after Locket writes
+     * {@code files/drafts/<uuid>/image.jpg} and BEFORE the Review screen displays it.
+     * Grades the newly captured JPEG in-place with all active filters (Wave 14 Kelvin WB, 35mm Grain,
+     * Optical Vignette, Mood Aura, Synced Lyrics, Custom EXIF Signature, GPU Film Filters, 3D LUTs,
+     * Retro Date Stamp) so Review, Save to Gallery, and Send to Friends all show the graded photo!
+     */
+    public static void gradeLatestNative241DraftImage() {
+        if (LocketPatchesSettings.isPaused()
+                || (System.currentTimeMillis() - lastNative241CompressGradedMs) < 3_000L) {
+            return;
+        }
+        Context ctx = LocketPatchesSettings.getAppContext();
+        if (ctx == null) {
+            return;
+        }
+        try {
+            File draftsDir = new File(ctx.getFilesDir(), "drafts");
+            if (!draftsDir.isDirectory()) {
+                return;
+            }
+            File[] subdirs = draftsDir.listFiles();
+            if (subdirs == null || subdirs.length == 0) {
+                return;
+            }
+            File newestImg = null;
+            long newestMod = 0L;
+            long cutoff = System.currentTimeMillis() - 15_000L;
+            for (File sub : subdirs) {
+                if (sub == null || !sub.isDirectory()) {
+                    continue;
+                }
+                File img = new File(sub, "image.jpg");
+                if (img.isFile() && img.length() > 1024L) {
+                    long lm = img.lastModified();
+                    if (lm >= cutoff && lm > newestMod) {
+                        newestMod = lm;
+                        newestImg = img;
+                    }
+                }
+            }
+            if (newestImg == null) {
+                return;
+            }
+            String key = newestImg.getAbsolutePath() + ":" + newestMod;
+            if (key.equals(lastGradedDraftKey)) {
+                return;
+            }
+            Bitmap decoded = BitmapFactory.decodeFile(newestImg.getAbsolutePath());
+            if (decoded == null || decoded.isRecycled()) {
+                return;
+            }
+            Bitmap graded = null;
+            try {
+                graded = processCameraSnapshot(decoded, newestImg.getAbsolutePath());
+                if (graded != null && graded != decoded && !graded.isRecycled()) {
+                    try (java.io.FileOutputStream fos = new java.io.FileOutputStream(newestImg, false)) {
+                        graded.compress(Bitmap.CompressFormat.JPEG, 94, fos);
+                        fos.flush();
+                    }
+                    lastGradedDraftKey = newestImg.getAbsolutePath() + ":" + newestImg.lastModified();
+                    LocketPatchesLogger.info("PhotoProcessor",
+                            "Native 2.4.1 graded draft image.jpg " + graded.getWidth() + "x" + graded.getHeight()
+                                    + " (" + (newestImg.length() / 1024L) + " KB)");
+                }
+            } finally {
+                if (graded != null && graded != decoded && !graded.isRecycled()) {
+                    graded.recycle();
+                }
+                if (!decoded.isRecycled()) {
+                    decoded.recycle();
+                }
+            }
+        } catch (Throwable t) {
+            LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 draft grade skipped: " + t.getMessage());
+        }
+    }
+
+    private static final ThreadLocal<Boolean> NATIVE241_COMPRESS_IN_FLIGHT = new ThreadLocal<>();
+    private static final java.util.Set<Bitmap> NATIVE241_GRADED_BITMAPS =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
+    /**
+     * Native 2.4.1+ structural hook on {@code Bitmap.createBitmap(Bitmap, int, int, int, int, Matrix, boolean)}
+     * used by CameraX capture crop/rotate pipelines so the on-screen Review preview IMMEDIATELY displays
+     * all active filters (Kelvin WB, 35mm Grain, Vignette, Mood Aura, EXIF Signature, GPU Film Filters).
+     */
+    public static Bitmap createNative241CapturedBitmap(
+            Bitmap source,
+            int x,
+            int y,
+            int width,
+            int height,
+            Matrix m,
+            boolean filter
+    ) {
+        Bitmap created = Bitmap.createBitmap(source, x, y, width, height, m, filter);
+        if (created == null
+                || Boolean.TRUE.equals(NATIVE241_COMPRESS_IN_FLIGHT.get())
+                || LocketPatchesSettings.isPaused()) {
+            return created;
+        }
+        int w = created.getWidth();
+        int h = created.getHeight();
+        // Grade only full-resolution square Locket captures (>=720px, aspect ~1:1).
+        if (w < 720 || h < 720 || Math.abs(w - h) > 32) {
+            return created;
+        }
+        NATIVE241_COMPRESS_IN_FLIGHT.set(Boolean.TRUE);
+        try {
+            Bitmap processed = processCameraSnapshot(created, "native241_preview");
+            if (processed != null && !processed.isRecycled()) {
+                NATIVE241_GRADED_BITMAPS.add(processed);
+                if (processed != created) {
+                    if (!created.isRecycled()) {
+                        created.recycle();
+                    }
+                    LocketPatchesLogger.info("PhotoProcessor",
+                            "Native 2.4.1 graded live capture preview " + processed.getWidth() + "x" + processed.getHeight());
+                }
+                return processed;
+            }
+            return created;
+        } catch (Throwable t) {
+            LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 createBitmap hook fallback: " + t.getMessage());
+            return created;
+        } finally {
+            NATIVE241_COMPRESS_IN_FLIGHT.remove();
+        }
+    }
+
+    /**
+     * Native 2.4.1+ structural photo capture hook replacing {@code Bitmap.compress(CompressFormat, int, OutputStream)}
+     * inside app-owned JPEG capture/upload paths. Grades full-size captured photos (>=480px) exactly once via
+     * {@link #processCameraSnapshot(Bitmap, String)} before compressing to JPEG.
+     */
+    public static boolean compressNative241CapturedPhoto(
+            Bitmap bitmap,
+            Bitmap.CompressFormat format,
+            int quality,
+            java.io.OutputStream out
+    ) {
+        if (bitmap == null || format == null || out == null) {
+            return false;
+        }
+        if (Boolean.TRUE.equals(NATIVE241_COMPRESS_IN_FLIGHT.get())
+                || NATIVE241_GRADED_BITMAPS.contains(bitmap)
+                || LocketPatchesSettings.isPaused()
+                || format != Bitmap.CompressFormat.JPEG
+                || bitmap.getWidth() < 480
+                || bitmap.getHeight() < 480) {
+            return bitmap.compress(format, quality, out);
+        }
+        NATIVE241_COMPRESS_IN_FLIGHT.set(Boolean.TRUE);
+        Bitmap processed = null;
+        try {
+            processed = processCameraSnapshot(bitmap, "native241_capture");
+            Bitmap target = (processed != null && !processed.isRecycled()) ? processed : bitmap;
+            if (target != bitmap) {
+                lastNative241CompressGradedMs = System.currentTimeMillis();
+                LocketPatchesLogger.info("PhotoProcessor",
+                        "Native 2.4.1 graded captured photo " + target.getWidth() + "x" + target.getHeight());
+            }
+            return target.compress(format, quality, out);
+        } catch (Throwable t) {
+            LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 compress hook fallback: " + t.getMessage());
+            return bitmap.compress(format, quality, out);
+        } finally {
+            if (processed != null && processed != bitmap && !processed.isRecycled()) {
+                processed.recycle();
+            }
+            NATIVE241_COMPRESS_IN_FLIGHT.remove();
+        }
+    }
+
     public static Bitmap processCameraSnapshot(Bitmap src, String outputPath) {
         if (src == null || src.isRecycled()) {
             return src;
@@ -1357,8 +1538,9 @@ public final class LocketPhotoProcessor {
                 && !LocketCinemaFxEngine.FX_OFF.equals(
                         LocketCinemaFxEngine.normalizePreset(
                                 LocketPatchesSettings.getOptionString(LocketPatchOption.CINEMA_FX_PRESET)));
+        boolean wave14Active = LocketWave14ApexEngine.hasAnyWave14PhotoEffect();
 
-        if (filterMatrix == null && !lutActive && !hasFilmEffect && !hasProMist && !cinemaFxActive && !lensFxActive) {
+        if (filterMatrix == null && !lutActive && !hasFilmEffect && !hasProMist && !cinemaFxActive && !lensFxActive && !wave14Active) {
             return src;
         }
         Bitmap readable = ensureSoftwareReadable(src);
@@ -1410,6 +1592,15 @@ public final class LocketPhotoProcessor {
 
             if (hasFilmEffect) {
                 applyAnalogFilmEffects(out, canvas, filmEffect);
+            }
+
+            if (wave14Active) {
+                Bitmap w14 = LocketWave14ApexEngine.applyWave14PhotoGradingIfEnabled(out);
+                if (w14 != null && w14 != out) {
+                    out.recycle();
+                    out = w14;
+                    canvas = new Canvas(out);
+                }
             }
 
             LocketPatchesLogger.debug("PhotoProcessor",

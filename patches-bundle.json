@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T18:36:24",
-  "description": "## [1.148.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.3...v1.148.0-dev.4) (2026-12-14)\n\n### ✨ New Features\n\n* **portfolio:** add 9 clean-room app suites, deepen Facebook/CapCut hooks & bump Locket 2.4.1 (20 apps / 1001 patches) ([45d67a3](https://github.com/k4z3x0r/kazexor-patches/commit/45d67a3ea229c4bad87770fcc3e8f146cd1d0bbb))\n* **rea:** complete 20-app Morphe cert audit, SoundCloud Vungle hook & 7 hidden debug lab launchers ([8a14e95](https://github.com/k4z3x0r/kazexor-patches/commit/8a14e953ecb93e048ede3ff1fe3119be3c9bdc06))\n\n### 🐛 Bug Fixes\n\n* **ci:** register 11 new package channels in version-sources.json & normalize self-repo NOTICE check ([0369cb0](https://github.com/k4z3x0r/kazexor-patches/commit/0369cb07651296df7d8d91a9c6a34e4e8eb21ed8))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.4/patches-1.148.0-dev.4.mpp",
+  "created_at": "2026-12-14T22:10:14",
+  "description": "## [1.148.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.7...v1.148.0-dev.8) (2026-12-14)\n\n### ✨ New Features\n\n* **locket:** wire all Wave 14 Apex patches into live photo, viewfinder, widget, video, DND, lifecycle, and Studio pipelines ([a2bde39](https://github.com/k4z3x0r/kazexor-patches/commit/a2bde3976f212ab9abb9524b0f65cc1740f7305f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.8/patches-1.148.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.148.0-dev.4"
+  "version": "1.148.0-dev.8"
 }

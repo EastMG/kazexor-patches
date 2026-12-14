@@ -26,15 +26,15 @@ internal object Warp1111Constants {
     const val CERT_2 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
 
     const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
-    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
-    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_DECLUTTER = "01 · UI & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Network, Privacy & Security"
     const val CATEGORY_UX = "03 · Appearance & Hardware UX"
     const val CATEGORY_SETUP = "04 · Setup & Coexistence"
 
     val COMPATIBILITY = Compatibility(
         name = "1.1.1.1 WARP",
         packageName = PACKAGE_NAME,
-        description = "Cloudflare 1.1.1.1 WARP with KazeXor 13-patch clean-room Aurora suite: Fast Splash Bypass, Upsell Banner Declutter, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Cloudflare 1.1.1.1 WARP 6.38.12 — 5-patch consolidated suite (18 live Hub controls): Zero-Telemetry Shield, TLS Pinning Guard, Local WARP+ Unlimited UI, Instant Launch, WireGuard/MASQUE & Local Domain Shortcuts, Pure OLED Black, 120Hz, Biometric Lock, and Clone.",
         appIconColor = 0xF38020,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
@@ -46,9 +46,12 @@ internal object Warp1111Constants {
 internal object Warp1111FeatureId {
     const val SETTINGS_HUB = "wp_settings_hub"
     const val FAST_SPLASH_BYPASS = "wp_fast_splash"
+    const val UNLIMITED_UI_PREVIEW = "wp_unlimited_ui_preview"
+    const val REFERRAL_UPSELL_HIDER = "wp_referral_upsell_hider"
+    const val SSL_PINNING_BYPASS = "wp_ssl_pinning_bypass"
+    const val TELEMETRY_SHIELD = "wp_telemetry_shield"
     const val LINK_SANITIZER = "wp_link_sanitizer"
     const val ANTIPHISHING_GUARD = "wp_antiphishing_guard"
-    const val TELEMETRY_SHIELD = "wp_telemetry_shield"
     const val BIOMETRIC_APP_LOCK = "wp_biometric_lock"
     const val RECENTS_PRIVACY_VEIL = "wp_recents_veil"
     const val FLIP_TO_HIDE_PANIC = "wp_flip_panic"
@@ -56,7 +59,6 @@ internal object Warp1111FeatureId {
     const val BEDTIME_DIMMER = "wp_bedtime_dimmer"
     const val REFRESH_120HZ = "wp_refresh_120hz"
     const val KEEP_SCREEN_AWAKE = "wp_keep_awake"
-    const val DOUBLE_BACK_EXIT = "wp_double_back_exit"
     const val CLONE_PACKAGE = "wp_clone_package"
     const val CUSTOM_APP_NAME = "wp_custom_app_name"
     const val PLAY_STORE_SHIELD = "wp_play_store_shield"

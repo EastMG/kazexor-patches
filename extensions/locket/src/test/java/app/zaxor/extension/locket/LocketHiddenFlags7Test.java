@@ -101,5 +101,18 @@ public class LocketHiddenFlags7Test {
                 "android_recaptcha_disabled_actions", "[]", allOff));
         assertEquals("false", LocketNative223ConfigBridge.resolveOverrideWithGate(
                 "android_upload_failure_notification_enabled", "false", allOff));
+
+        // Regression guard: android_overlay_items_enabled MUST be a JSON array containing review, music, weather, location, poll
+        String overlays = LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "android_overlay_items_enabled", "[\"standard\"]", allOn);
+        assertTrue(overlays.startsWith("[") && overlays.endsWith("]"));
+        assertTrue(overlays.contains("\"review\""));
+        assertTrue(overlays.contains("\"music\""));
+        assertTrue(overlays.contains("\"weather\""));
+        assertTrue(overlays.contains("\"location\""));
+        assertTrue(overlays.contains("\"poll\""));
+        assertTrue(overlays.contains("\"color_palette\""));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "music_caption_enabled", "false", allOn));
     }
 }

@@ -7,13 +7,13 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/SoundCloudPatches.kt
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for SoundCloud
 
 package app.zaxor.patches.soundcloud
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_SETUP
@@ -24,9 +24,11 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.EXTENSION_FILE
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.PACKAGE_NAME
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudFeatureId
-import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAppCreateHook
-import app.zaxor.patches.soundcloud.shared.markSoundCloudFeatureApplied
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAdActivityHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAppCreateHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudUpsellBannerHook
+import app.zaxor.patches.soundcloud.shared.markSoundCloudFeatureApplied
 import org.w3c.dom.Element
 
 private val scSettingsManifestPatch = resourcePatch {
@@ -60,10 +62,12 @@ private val scSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 6 · Command Hub & Declutter Suite ────────────────────────────────────
+
 @Suppress("unused")
-val scSettingsHubPatch = bytecodePatch(
-    name = "SoundCloud Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside SoundCloud Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.",
+val scCommandHubSuitePatch = bytecodePatch(
+    name = "SoundCloud Command Hub & Declutter Suite",
+    description = "Adds the flush native 'k4z3x0r Setting' entry inside SoundCloud Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -73,189 +77,97 @@ val scSettingsHubPatch = bytecodePatch(
     execute {
         ensureSoundCloudAppCreateHook()
         markSoundCloudFeatureApplied(SoundCloudFeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val scAdInterstitialBlockerPatch = bytecodePatch(
-    name = "SoundCloud Multi-SDK Ad Blocker",
-    description = "Hooks Amazon APS/DTB, Meta Audience Network, and Google AdMob interstitial activities. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.AD_INTERSTITIAL_BLOCKER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.GO_UPSELL_BLOCKER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.STREAM_REPOST_DECLUTTER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.AUTO_SKIP_SHORT_PREVIEWS)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_FAN_SUPPORT_PROMOS)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DUPLICATE_REPOST_DEDUP)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_MERCH_TICKET_LINKS)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_WHO_TO_FOLLOW_HOME)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_QUEUE_UPSELL_BANNER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_RELATED_UPSELL_ROWS)
+    }
+}
+
+// ── 2 / 6 · Privacy, Telemetry & Ad Shield ───────────────────────────────────
+
+@Suppress("unused")
+val scPrivacyTelemetrySuitePatch = bytecodePatch(
+    name = "SoundCloud Privacy, Telemetry & Ad Shield",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
         ensureSoundCloudAdActivityHook()
-    }
-}
-
-@Suppress("unused")
-val scLinkSanitizerPatch = bytecodePatch(
-    name = "SoundCloud Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureSoundCloudUpsellBannerHook()
+        ensureSoundCloudSdkTelemetryAndAdShieldHook()
         markSoundCloudFeatureApplied(SoundCloudFeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val scAntiphishingGuardPatch = bytecodePatch(
-    name = "SoundCloud Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val scTelemetryShieldPatch = bytecodePatch(
-    name = "SoundCloud Telemetry & Analytics Shield",
-    description = "Suppresses background advertising-ID and analytics telemetry signals in SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.TELEMETRY_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val scBiometricAppLockPatch = bytecodePatch(
-    name = "SoundCloud Biometric Vault App Lock",
-    description = "Protects SoundCloud behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val scRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "SoundCloud Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank SoundCloud previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val scFlipToHidePanicPatch = bytecodePatch(
-    name = "SoundCloud Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers SoundCloud with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.FLIP_TO_HIDE_PANIC)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.MOBILE_DATA_CACHE_GUARD)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CLEAN_TRACK_SHARE_URL)
     }
 }
 
+// ── 3 / 6 · Media, Browser & Power Tools ─────────────────────────────────────
+
 @Suppress("unused")
-val scOledBlackPatch = bytecodePatch(
-    name = "SoundCloud OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on SoundCloud. [Toggle in Settings: Live]",
+val scMediaPowerToolsSuitePatch = bytecodePatch(
+    name = "SoundCloud Media, Browser & Power Tools",
+    description = "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_UX)
-    dependsOn(scSettingsHubPatch)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.WAVEFORM_COMMENT_HIDER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.SLEEP_FADEOUT_TIMER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.AUDIO_VOLUME_CEILING)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.COVER_ART_METADATA_SAVER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DISABLE_STATION_AUTOPLAY)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DISABLE_CANVAS_VIDEO_LOOPS)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HEADPHONE_DISCONNECT_GUARD)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.BLUETOOTH_CAR_VOLUME_GUARD)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.QUEUE_END_SLEEP_STOP)
+    }
+}
+
+// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+
+@Suppress("unused")
+val scOledHardwareStudioPatch = bytecodePatch(
+    name = "SoundCloud OLED Display & Hardware Studio",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val scBedtimeDimmerPatch = bytecodePatch(
-    name = "SoundCloud Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside SoundCloud to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val scRefresh120hzPatch = bytecodePatch(
-    name = "SoundCloud High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val scKeepScreenAwakePatch = bytecodePatch(
-    name = "SoundCloud Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively using SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.KEEP_SCREEN_AWAKE)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DOUBLE_BACK_EXIT)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.BASS_NIGHT_NORMALIZER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.COMPACT_OLED_MINIPLAYER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.LOW_BRIGHTNESS_OLED_PLAYER)
     }
 }
 
-@Suppress("unused")
-val scDoubleBackExitPatch = bytecodePatch(
-    name = "SoundCloud Double-Back Exit Confirmation",
-    description = "Requires pressing Back twice within 2 seconds to prevent accidental exits in SoundCloud. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(scSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markSoundCloudFeatureApplied(SoundCloudFeatureId.DOUBLE_BACK_EXIT)
-    }
-}
+// ── 5 / 6 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val scCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -311,64 +223,51 @@ private val scCloneManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val scClonePackagePatch = bytecodePatch(
+val scClonePackageSuitePatch = bytecodePatch(
     name = "SoundCloud Side-by-Side Clone Package",
-    description = "Renames package & authorities to com.soundcloud.android.x0r ('SoundCloud X0R') so you can install alongside stock SoundCloud.",
+    description = "Renames the package and authorities so you can install a second independent SoundCloud instance beside the stock app.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(scSettingsHubPatch, scCloneManifestPatch)
+    dependsOn(scCommandHubSuitePatch, scCloneManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markSoundCloudFeatureApplied(SoundCloudFeatureId.CLONE_PACKAGE) }
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CLONE_PACKAGE)
+    }
 }
 
-private val scCustomNameManifestPatch = resourcePatch {
+// ── 6 / 6 · Custom App Label & Update Lock (default = false) ─────────────────
+
+private val scLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "SoundCloud X0R",
         title = "Custom app name",
-        description = "Launcher display name for SoundCloud.",
+        description = "Home screen display name for SoundCloud.",
     )
     execute {
-        val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "SoundCloud X0R"
+        val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "SoundCloud X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val scCustomAppNamePatch = bytecodePatch(
-    name = "SoundCloud Custom Launcher Label",
-    description = "Changes SoundCloud's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(scSettingsHubPatch, scCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markSoundCloudFeatureApplied(SoundCloudFeatureId.CUSTOM_APP_NAME) }
-}
-
-private val scPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", appLabel)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val scPlayStoreShieldPatch = bytecodePatch(
-    name = "SoundCloud Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched SoundCloud.",
+val scCustomLabelUpdateLockPatch = bytecodePatch(
+    name = "SoundCloud Custom App Label & Update Lock",
+    description = "Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(scSettingsHubPatch, scPlayStoreShieldManifestPatch)
+    dependsOn(scCommandHubSuitePatch, scLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markSoundCloudFeatureApplied(SoundCloudFeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CUSTOM_APP_NAME)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.PLAY_STORE_SHIELD)
+    }
 }
