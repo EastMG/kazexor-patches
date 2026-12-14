@@ -1,3 +1,14 @@
+## [1.138.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0...v1.138.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **portfolio:** add Facebook Lite suite and expand Instagram, Maps, Messenger, and Photos to 735 clean-room patches ([9c0cd38](https://github.com/k4z3x0r/kazexor-patches/commit/9c0cd38a39936f43f65a10ad3499d28e3fda4799))
+
+### 🐛 Bug Fixes
+
+* **ci,messenger,photos:** guard API 30+ cutout mode, ReturnVoidSafety hook, and sync FEATURE_GAP_MATRIX counts ([850968c](https://github.com/k4z3x0r/kazexor-patches/commit/850968ca1d3fb8be435e9db4258611900060ff85))
+* **compat:** register com.facebook.lite in version-sources.json ([3c809b3](https://github.com/k4z3x0r/kazexor-patches/commit/3c809b3c771e48c190bc6d7fc0d697738ed99439))
+
 ## [1.137.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.136.0...v1.137.0) (2026-12-13)
 
 ### ✨ New Features
