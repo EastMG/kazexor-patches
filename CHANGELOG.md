@@ -1,3 +1,10 @@
+## [1.147.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.6...v1.147.1-dev.7) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **messenger:** broaden Story Freeze auto-advance triggers and harden Edited Message original badge ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([c794a92](https://github.com/k4z3x0r/kazexor-patches/commit/c794a92a83ba118667daa9fd5bd8e380cab47197))
+* **spotify:** watch Settings fragment transitions so Spotify X0R row mounts reliably ([69fe860](https://github.com/k4z3x0r/kazexor-patches/commit/69fe860cdb0a7cc4fe0785f31054639ce3c1e051))
+
 ## [1.147.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.5...v1.147.1-dev.6) (2026-12-14)
 
 ### 🐛 Bug Fixes
