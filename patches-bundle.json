@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T04:47:17",
-  "description": "## [1.140.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.140.1-dev.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **spotify:** restore official APK signature trust on re-signed builds ([#179](https://github.com/k4z3x0r/kazexor-patches/issues/179), [#176](https://github.com/k4z3x0r/kazexor-patches/issues/176)) ([cce5173](https://github.com/k4z3x0r/kazexor-patches/commit/cce5173665ebe6375deebfd94fd8f299d01b9bfe))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.140.1-dev.1/patches-1.140.1-dev.1.mpp",
+  "created_at": "2026-12-14T04:56:26",
+  "description": "## [1.141.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.141.0) (2026-12-14)\n\n### ✨ New Features\n\n* **photos:** show live backed-up total photos & videos counter on Home, Hub & Settings ([59d6380](https://github.com/k4z3x0r/kazexor-patches/commit/59d63804af7d565547e8301703b75356f1add4cb))\n\n### 🐛 Bug Fixes\n\n* **spotify:** restore official APK signature trust on re-signed builds ([#179](https://github.com/k4z3x0r/kazexor-patches/issues/179), [#176](https://github.com/k4z3x0r/kazexor-patches/issues/176)) ([cce5173](https://github.com/k4z3x0r/kazexor-patches/commit/cce5173665ebe6375deebfd94fd8f299d01b9bfe))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.141.0/patches-1.141.0.mpp",
   "signature_download_url": "",
-  "version": "1.140.1-dev.1"
+  "version": "1.141.0"
 }
