@@ -273,7 +273,7 @@ public final class Warp1111Runtime {
         TextView anchor = (TextView) anchorView;
         TextView row = new TextView(activity);
         row.setTag(TAG_NATIVE_ROW);
-        row.setText("1.1.1.1 X0R");
+        row.setText(AuroraExclusiveSettingsEntry.CANONICAL_LABEL);
         row.setTextSize(TypedValue.COMPLEX_UNIT_PX, anchor.getTextSize());
         if (anchor.getTextColors() != null) row.setTextColor(anchor.getTextColors());
         row.setTypeface(anchor.getTypeface());

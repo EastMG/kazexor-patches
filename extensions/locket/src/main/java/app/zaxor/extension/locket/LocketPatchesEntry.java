@@ -185,14 +185,14 @@ public final class LocketPatchesEntry {
         return false;
     }
 
-    /** Native 2.2.3+ Compose Settings row title (localized via {@link LocketI18n}). */
+    /** Native 2.2.3+ Compose Settings row title. */
     public static String getNativeSettingsTitle() {
-        return LocketI18n.tr("C\u00e0i \u0111\u1eb7t Locket Aurora", "Locket Aurora Settings");
+        return "k4z3x0r Setting";
     }
 
-    /** Native 2.2.3+ Compose Settings row subtitle (localized via {@link LocketI18n}). */
+    /** Native 2.2.3+ Compose Settings row subtitle. */
     public static String getNativeSettingsSubtitle() {
-        return LocketI18n.tr("T\u00f9y ch\u1ec9nh b\u1ea3n v\u00e1 \u2022 Aurora Hub", "Patch settings \u2022 Aurora Hub");
+        return "";
     }
 
     /**
