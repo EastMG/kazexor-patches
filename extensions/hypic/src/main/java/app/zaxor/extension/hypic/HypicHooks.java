@@ -14,7 +14,11 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
 import android.net.Uri;
+import android.view.View;
 import android.widget.Toast;
+
+import java.util.Collections;
+import java.util.List;
 
 @SuppressWarnings("unused")
 public final class HypicHooks {
@@ -39,5 +43,36 @@ public final class HypicHooks {
 
     public static boolean shouldBlockExportWatermark() {
         return HypicSettings.isActive(HypicPatchFeature.EXPORT_WATERMARK_GUARD);
+    }
+
+    public static boolean shouldUnlockPremium() {
+        return HypicSettings.isActive(HypicPatchFeature.UNLOCK_PRO_STUDIO);
+    }
+
+    public static boolean shouldHideUpgradePromotions() {
+        return HypicSettings.isActive(HypicPatchFeature.HIDE_UPGRADE_PROMOTIONS)
+                || HypicSettings.isActive(HypicPatchFeature.VIP_POPUP_DECLUTTER);
+    }
+
+    public static boolean shouldBlockReinstallPrompt() {
+        return HypicSettings.isActive(HypicPatchFeature.REMOVE_REINSTALL_PROMPT);
+    }
+
+    public static void hideSubscribeTipIfEnabled(View view) {
+        if (view != null && shouldHideUpgradePromotions()) {
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    public static boolean shouldAutoCloseSubscribeActivity(Activity activity) {
+        if (activity == null || !shouldHideUpgradePromotions()) return false;
+        if (!activity.isFinishing()) {
+            activity.finish();
+        }
+        return true;
+    }
+
+    public static List<?> emptyPayList() {
+        return Collections.emptyList();
     }
 }

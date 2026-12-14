@@ -24,6 +24,7 @@ internal object HypicConstants {
 
     const val CERT_1 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
     const val CERT_2 = "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+    const val STOCK_SIGNING_SHA1 = "f325a8d4ed670f0441fd89906f2267427a592a55"
 
     const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
     const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
@@ -82,4 +83,8 @@ internal object HypicFeatureId {
     const val HIDE_TRENDING_LAUNCH_CAROUSEL = "hp_hide_trending_launch"
     const val ASPECT_RATIO_EXPORT_GUARD = "hp_aspect_ratio_export_guard"
     const val UNDO_STACK_RAM_HYGIENE = "hp_undo_stack_ram_hygiene"
+    const val UNLOCK_PRO_STUDIO = "hp_unlock_pro_studio"
+    const val HIDE_UPGRADE_PROMOTIONS = "hp_hide_upgrade_promos"
+    const val REMOVE_REINSTALL_PROMPT = "hp_remove_reinstall_prompt"
+    const val GMSCORE_SIGNIN_BRIDGE = "hp_gmscore_bridge"
 }

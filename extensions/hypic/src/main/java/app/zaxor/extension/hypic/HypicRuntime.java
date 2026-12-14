@@ -56,7 +56,27 @@ public final class HypicRuntime {
     private static final String TAG_DIMMER = "zaxor_hp_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_hp_panic_veil";
 
-    private static final List<String> DECLUTTER_MARKERS = Arrays.asList("sponsored", "advertisement", "vip", "upgrade");
+    private static final List<String> DECLUTTER_MARKERS = Arrays.asList(
+            "sponsored", "advertisement", "vip", "upgrade",
+            "hypic pro", "try pro", "get pro", "go pro", "upgrade to pro",
+            "free trial", "plans & billing", "plans and billing",
+            "gói & thanh toán", "dùng thử miễn phí", "nâng cấp pro"
+    );
+
+    private static final List<String> UPGRADE_RESOURCE_MARKERS = Arrays.asList(
+            "plansandbillings", "plans_and_billing", "subscribeentrance", "subscribe_entrance",
+            "subscribetip", "subscribe_tip", "vip_float", "vipfloat",
+            "pro_banner", "probanner", "vip_banner", "vipbanner",
+            "pro_btn", "btn_pro", "vip_btn", "btn_vip",
+            "free_trial", "freetrial", "upgrade_pro", "pro_entrance", "vip_entrance"
+    );
+
+    private static final List<String> SUBSCRIBE_ACTIVITY_MARKERS = Arrays.asList(
+            "HypicComposeSubscribeActivity",
+            "SubscribeActivity",
+            "PaywallActivity",
+            "VipSubscribeActivity"
+    );
 
     private static volatile boolean initialized = false;
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<>(null);
@@ -75,26 +95,31 @@ public final class HypicRuntime {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
                 currentActivity = new WeakReference<>(activity);
+                if (maybeAutoCloseSubscribePage(activity)) return;
                 applyPolicies(activity);
             }
 
             @Override
             public void onActivityStarted(Activity activity) {
                 currentActivity = new WeakReference<>(activity);
+                if (maybeAutoCloseSubscribePage(activity)) return;
                 HypicAppLock.onActivityStarted(activity);
             }
 
             @Override
             public void onActivityResumed(Activity activity) {
                 currentActivity = new WeakReference<>(activity);
+                if (maybeAutoCloseSubscribePage(activity)) return;
                 applyPolicies(activity);
                 HypicAppLock.onActivityResumed(activity);
                 registerFlipGuard(activity);
                 String cls = activity.getClass().getName();
                 if (cls.contains("SettingsActivity") && !cls.contains("HypicSettingsActivity")) {
                     attachExclusiveSettingsEntry(activity);
+                    scheduleDeclutter(activity);
                 }
-                if (cls.contains("UserHomeActivity")) {
+                if (cls.contains("UserHomeActivity") || cls.contains("MainActivity")
+                        || cls.contains("EditActivity") || cls.contains("Export")) {
                     syncFloatingPill(activity);
                     scheduleDeclutter(activity);
                 }
@@ -254,14 +279,40 @@ public final class HypicRuntime {
         } catch (Throwable ignored) {}
     }
 
-    private static void scheduleDeclutter(final Activity activity) {
-        if (!(HypicSettings.isActive(HypicPatchFeature.BANNER_AD_SWITCH_BLOCKER)) || activity.getWindow() == null) return;
-        View decor = activity.getWindow().getDecorView();
-        decor.postDelayed(() -> scanAndHideCards(decor), 900L);
+    private static boolean maybeAutoCloseSubscribePage(Activity activity) {
+        if (activity == null || activity instanceof HypicSettingsActivity) return false;
+        if (!HypicHooks.shouldHideUpgradePromotions()) return false;
+        String cls = activity.getClass().getName();
+        for (String marker : SUBSCRIBE_ACTIVITY_MARKERS) {
+            if (cls.contains(marker)) {
+                if (!activity.isFinishing()) {
+                    activity.finish();
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    private static void scanAndHideCards(View v) {
+    private static void scheduleDeclutter(final Activity activity) {
+        boolean bannerOn = HypicSettings.isActive(HypicPatchFeature.BANNER_AD_SWITCH_BLOCKER);
+        boolean promoOn = HypicHooks.shouldHideUpgradePromotions();
+        if ((!bannerOn && !promoOn) || activity == null || activity.getWindow() == null) return;
+        if (activity instanceof HypicSettingsActivity) return;
+        final View decor = activity.getWindow().getDecorView();
+        decor.post(() -> scanAndHideCards(decor, promoOn));
+        decor.postDelayed(() -> scanAndHideCards(decor, promoOn), 350L);
+        decor.postDelayed(() -> scanAndHideCards(decor, promoOn), 950L);
+    }
+
+    private static void scanAndHideCards(View v, boolean promoOn) {
         if (v == null || v.getVisibility() != View.VISIBLE) return;
+        Object tag = v.getTag();
+        if (TAG_PILL.equals(tag) || TAG_DIMMER.equals(tag) || TAG_PANIC.equals(tag)) return;
+        if (promoOn && isUpgradeResourceView(v)) {
+            v.setVisibility(View.GONE);
+            return;
+        }
         if (v instanceof TextView) {
             CharSequence cs = ((TextView) v).getText();
             if (cs != null && shouldFilterText(cs.toString())) {
@@ -272,13 +323,34 @@ public final class HypicRuntime {
         }
         if (v instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) v;
-            for (int i = 0; i < vg.getChildCount(); i++) scanAndHideCards(vg.getChildAt(i));
+            for (int i = 0; i < vg.getChildCount(); i++) scanAndHideCards(vg.getChildAt(i), promoOn);
         }
+    }
+
+    private static boolean isUpgradeResourceView(View v) {
+        int id = v.getId();
+        if (id == View.NO_ID) return false;
+        try {
+            String entry = v.getResources().getResourceEntryName(id);
+            return shouldFilterResourceName(entry);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public static boolean shouldFilterResourceName(String entryName) {
+        if (entryName == null || entryName.isEmpty()) return false;
+        String lower = entryName.toLowerCase(Locale.ROOT);
+        for (String m : UPGRADE_RESOURCE_MARKERS) {
+            if (lower.contains(m)) return true;
+        }
+        return false;
     }
 
     public static boolean shouldFilterText(String raw) {
         if (raw == null || raw.isEmpty()) return false;
-        String lower = raw.toLowerCase(Locale.ROOT);
+        String lower = raw.toLowerCase(Locale.ROOT).trim();
+        if (lower.contains("x0r") || lower.contains("k4z3x0r")) return false;
         for (String m : DECLUTTER_MARKERS) {
             if (lower.equals(m) || lower.contains(m)) return true;
         }
