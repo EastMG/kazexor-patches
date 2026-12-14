@@ -52,7 +52,14 @@ internal fun BytecodePatchContext.markSoundCloudFeatureApplied(featureId: String
 }
 
 internal fun BytecodePatchContext.ensureSoundCloudAdActivityHook() {
-    for (clsName in listOf("Lcom/amazon/aps/ads/activity/ApsInterstitialActivity;", "Lcom/amazon/device/ads/DTBInterstitialActivity;", "Lcom/facebook/ads/AudienceNetworkActivity;", "Lcom/google/android/gms/ads/AdActivity;")) {
+    for (clsName in listOf(
+        "Lcom/amazon/aps/ads/activity/ApsInterstitialActivity;",
+        "Lcom/amazon/device/ads/DTBInterstitialActivity;",
+        "Lcom/facebook/ads/AudienceNetworkActivity;",
+        "Lcom/google/android/gms/ads/AdActivity;",
+        "Lcom/vungle/ads/internal/ui/VungleActivity;",
+        "Lcom/vungle/ads/internal/embeddedbrowser/EmbeddedBrowserActivity;",
+    )) {
         val cls = mutableClassDefByOrNull(clsName) ?: continue
         val onCreate = cls.methods.firstOrNull {
             it.name == "onCreate" && it.returnType == "V" &&

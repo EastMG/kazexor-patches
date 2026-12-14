@@ -14,6 +14,7 @@ package app.zaxor.extension.facebook;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -133,6 +134,24 @@ public final class FacebookSettingsDialog {
                 (sw, checked) -> {
                     FacebookSettings.setFloatingPillEnabled(checked);
                     FacebookRuntime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🧪 Mở Menu Ẩn Gatekeeper & Quick Experiments" : "🧪 Open Hidden Gatekeeper & Quick Experiments",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.facebook.abtest.gkprefs.GkSettingsListActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable t) {
+                        try {
+                            Intent i2 = new Intent();
+                            i2.setClassName(activity.getPackageName(), "com.facebook.abtest.qe.settings.QuickExperimentListActivity");
+                            activity.startActivity(i2);
+                        } catch (Throwable ignored) {
+                            Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden lab menu restricted on this build", Toast.LENGTH_SHORT).show();
+                        }
+                    }
                 }));
 
         for (FacebookPatchFeature.Section sec : FacebookPatchFeature.Section.values()) {

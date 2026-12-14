@@ -13,6 +13,7 @@ package app.zaxor.extension.waze;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +129,18 @@ public final class WazeSettingsDialog {
                 (sw, checked) -> {
                     WazeSettings.setFloatingPillEnabled(checked);
                     WazeRuntime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🧪 Mở Menu Ẩn Waze Config & Feature Flags" : "🧪 Open Hidden Waze Debug Config List",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.waze.config.DebugConfigListActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden config menu restricted on this build", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (WazePatchFeature.Section sec : WazePatchFeature.Section.values()) {

@@ -83,6 +83,8 @@ object MessengerConstants {
         "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
     const val META_CERT_SHA256_LEGACY =
         "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    const val META_CERT_SHA256_PLAY_LINEAGE =
+        "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
 
     val COMPATIBILITY_MESSENGER = Compatibility(
         name = "Messenger",
@@ -91,7 +93,7 @@ object MessengerConstants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66FF,
         formFactor = FormFactor.MOBILE,
-        signatures = setOf(META_CERT_SHA256_API33, META_CERT_SHA256_LEGACY),
+        signatures = setOf(META_CERT_SHA256_API33, META_CERT_SHA256_LEGACY, META_CERT_SHA256_PLAY_LINEAGE),
         targets = listOf(
             // Matches official Meta Messenger 590.0.0.61.199 APK minSdkVersion = 28 (Android 9.0+)
             // across all OEMs (Samsung, Xiaomi, Pixel, Oppo, Vivo, etc.)

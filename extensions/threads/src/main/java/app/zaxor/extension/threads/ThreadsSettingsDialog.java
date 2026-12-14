@@ -13,6 +13,7 @@ package app.zaxor.extension.threads;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +129,18 @@ public final class ThreadsSettingsDialog {
                 (sw, checked) -> {
                     ThreadsSettings.setFloatingPillEnabled(checked);
                     ThreadsRuntime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🧪 Mở Menu Ẩn Threads QuickPromotion DevTool" : "🧪 Open Hidden Threads DevTool V2",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.instagram.quickpromotion.debug.devtoolv2.QuickPromotionDevToolV2Activity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden devtool restricted on this build", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (ThreadsPatchFeature.Section sec : ThreadsPatchFeature.Section.values()) {

@@ -13,6 +13,7 @@ package app.zaxor.extension.reddit;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +129,18 @@ public final class RedditSettingsDialog {
                 (sw, checked) -> {
                     RedditSettings.setFloatingPillEnabled(checked);
                     RedditRuntime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🧪 Mở Menu Ẩn Reddit Debug & Experiments" : "🧪 Open Hidden Reddit Debug & Experiments",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.reddit.debug.DebugActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden debug menu restricted on this build", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (RedditPatchFeature.Section sec : RedditPatchFeature.Section.values()) {
