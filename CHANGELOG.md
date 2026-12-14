@@ -1,3 +1,9 @@
+## [1.147.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.1...v1.147.1-dev.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **zalo:** add guaranteed frosted card background to chatlist long-press popover menu ([#204](https://github.com/k4z3x0r/kazexor-patches/issues/204)) ([348acd3](https://github.com/k4z3x0r/kazexor-patches/commit/348acd32ecbbd046c74c00bdb1c77bf4597941ea))
+
 ## [1.147.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.0...v1.147.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
