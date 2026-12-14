@@ -3,8 +3,8 @@
   "version": "1.148.0-dev.9",
   "patches": [
     {
-      "name": "1-Tap Master Ghost Mode & Private Presence",
-      "description": "Activates 1-Tap Master Ghost Mode (6 stealth shields), views stories anonymously, and browses contacts' online status privately.",
+      "name": "1-Tap Master Ghost Mode, Stealth Receipts & Peek",
+      "description": "Activates 1-Tap Master Ghost Mode (6 stealth shields), suppresses Read/Delivery/Typing receipts with per-chat stealth overrides, views stories & online status privately, and adds Read-Only Peek & Pop chat preview.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
@@ -37,8 +37,8 @@
       "options": []
     },
     {
-      "name": "1-Tap Media, Story, ZVideo Saver & Expired Access",
-      "description": "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads and keeps locally cached expired media accessible.",
+      "name": "1-Tap Media, Story Saver, File Keeper & Media Purge",
+      "description": "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads, keeps expired media accessible, auto-archives chat documents in Chat File Keeper, and adds 1-tap per-chat Delete All Media.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
@@ -465,42 +465,8 @@
       "options": []
     },
     {
-      "name": "4-Surface Wall & Comment Google Photos Picker",
-      "description": "Enables picking images directly from Google Photos across QuickCommentView, FeedDetailsView, ImageCommentView, and UpdateStatusView.",
-      "default": true,
-      "category": "02 · Calls & Media",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
-      "description": "Upgrades voice messages to crisp 44.1kHz studio audio with persistent playback speed control and 1-tap .m4a audio export.",
+      "description": "Upgrades voice messages to crisp 44.1kHz studio audio with persistent playback speed control, on-device voice-to-text transcript, and 1-tap .m4a audio export.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
@@ -3064,6 +3030,40 @@
       "options": []
     },
     {
+      "name": "CRM Contact Notes, Bookmarks, Reminders & Drafts",
+      "description": "Stores searchable offline CRM notes per contact, Group Focus Digest & VN Money Tally, unlimited local message bookmarks, per-chat local follow-up reminders, and auto-saved composer drafts.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "CapCut Command Hub & Declutter Suite",
       "description": "Adds the flush native 'k4z3x0r Setting' entry inside CapCut Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter.",
       "default": true,
@@ -3347,8 +3347,8 @@
       "options": []
     },
     {
-      "name": "Chat Ergonomics (Auto-Hide KB, Awake, 200-Select, Pin Jump)",
-      "description": "Auto-hides keyboard on scroll, keeps screen awake in chat, expands multi-select to 200 messages / 100 photos, and adds 1-tap pinned-message jump.",
+      "name": "Chat Ergonomics, External Links, Copy & Exact Time",
+      "description": "Opens links in external browser, unlocks partial substring & zero-width-free copy, shows exact HH:mm:ss timestamps, auto-hides keyboard on scroll, keeps screen awake, expands multi-select to 200/100, and adds 1-tap pin jump.",
       "default": true,
       "category": "03 · Studios & Productivity",
       "compatiblePackages": [
@@ -4175,76 +4175,8 @@
       "options": []
     },
     {
-      "name": "Configurable Backup Intervals & Unlimited Media Age",
-      "description": "Unlocks 1h/3h/6h/12h native Drive backup intervals and removes cloud media backup age cutoffs.",
-      "default": true,
-      "category": "08 · Backup & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Confirm Before Call & Hide Chat-List Call Button",
-      "description": "Adds a confirmation prompt before starting voice/video/group calls and hides accidental call-back buttons in the chat list.",
-      "default": true,
-      "category": "01 · Security & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Confirm Send, Sticker Send & Unfriend/Leave Guards",
-      "description": "Adds per-chat Confirm Send guard (with 60s grace unlock), double-tap Sticker send protection, and two-tap Unfriend / Leave-Group safety.",
+      "name": "Confirm Call, Send, Sticker & Unfriend/Leave Guards",
+      "description": "Prevents accidental taps with confirmation prompts before calling, sending messages/media/stickers (with 60s grace unlock), hiding chat-list call buttons, and two-tap Unfriend / Leave-Group safety.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
@@ -4414,7 +4346,7 @@
     },
     {
       "name": "Custom & Per-Contact Notification Ringtones",
-      "description": "Sets custom global alert sounds and distinct per-contact notification tones so you recognize VIP messages instantly.",
+      "description": "Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection.",
       "default": true,
       "category": "06 · Notifications",
       "compatiblePackages": [
@@ -4517,74 +4449,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Custom Chat Wallpaper & High-Contrast Timestamps",
-      "description": "Applies custom per-chat wallpapers with legible WCAG AAA high-contrast message timestamps.",
-      "default": true,
-      "category": "04 · Appearance",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Custom Disappearing Message TTL & E2EE Everywhere",
-      "description": "Unlocks flexible disappearing message timers (10s–7d) and enables End-to-End Encryption controls across supported chats.",
-      "default": true,
-      "category": "01 · Security & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -5058,8 +4922,8 @@
       ]
     },
     {
-      "name": "Custom Typeface & App Font Scale (89%–160%)",
-      "description": "Loads custom .ttf/.otf typefaces across Zalo and fine-tunes global interface typography scaling from 89% to 160%.",
+      "name": "Custom Wallpaper, Typeface, Font Scale & Timestamps",
+      "description": "Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%.",
       "default": true,
       "category": "04 · Appearance",
       "compatiblePackages": [
@@ -6880,40 +6744,6 @@
           "values": null
         }
       ]
-    },
-    {
-      "name": "External Browser Links, Substring Copy & Exact Time",
-      "description": "Opens chat links in your default external browser, unlocks partial substring & zero-width-free text copy, and displays exact HH:mm:ss timestamps.",
-      "default": true,
-      "category": "03 · Studios & Productivity",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Facebook Command Hub & Declutter Suite",
@@ -10639,40 +10469,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide zCloud, Birthday, Friend Cards, Tooltips & Dots",
-      "description": "Strips friend recommendation cards, chat onboarding tooltips, zCloud upsell prompts, Birthday Hub banners, and Discovery red dots.",
-      "default": true,
-      "category": "05 · Layout & Declutter",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -19129,40 +18925,6 @@
       "options": []
     },
     {
-      "name": "Live Call Network Quality HUD & Call Volume Boost",
-      "description": "Displays real-time Wi-Fi/4G/5G call signal/latency HUD during calls and boosts voice call earpiece/speaker volume cleanly.",
-      "default": true,
-      "category": "02 · Calls & Media",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Live EXIF & camera info viewer HUD",
       "description": "Adds a compact viewer EXIF chip showing resolution, megapixels, camera lens, aperture, ISO, shutter speed, GPS risk, and 1-tap Clean Share.",
       "default": true,
@@ -19280,40 +19042,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Live Media Info Inspector (EXIF, GPS & HD Verdict)",
-      "description": "Inspects resolution, file size, compression quality, EXIF camera metadata, and GPS risk directly on chat photos and videos.",
-      "default": true,
-      "category": "03 · Studios & Productivity",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -19532,40 +19260,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Local Message Reminders & Auto-Save Chat Drafts",
-      "description": "Schedules per-chat local follow-up reminders with zero cloud sync and automatically preserves unsent composer drafts.",
-      "default": true,
-      "category": "03 · Studios & Productivity",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -20036,40 +19730,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Lossless Full-Res Photos & 1080p/60fps Video Upload",
-      "description": "Sends photos in uncompressed original resolution and forces maximum 1080p/60fps video upload bitrate.",
-      "default": true,
-      "category": "02 · Calls & Media",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -21465,8 +21125,8 @@
       ]
     },
     {
-      "name": "MicroG-RE Google Drive Backup & OAuth Recovery",
-      "description": "Restores the hidden Google Drive backup UI, bridges Drive tokens & OAuth consent cleanly through MicroG-RE, and bypasses Drive Contacts permission nags.",
+      "name": "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
+      "description": "Restores Google Drive backup UI, bridges Drive tokens & OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs.",
       "default": true,
       "category": "08 · Backup & System",
       "compatiblePackages": [
@@ -22774,8 +22434,8 @@
       "options": []
     },
     {
-      "name": "On-Device Image OCR & Offline QR Scanner",
-      "description": "Extracts Vietnamese/English text and scans QR / VietQR codes directly from chat images with zero cloud upload.",
+      "name": "On-Device Image OCR, QR Scanner & Media Inspector",
+      "description": "Extracts Vietnamese/English text and scans QR/VietQR codes offline from chat images, and inspects resolution, file size, EXIF camera metadata, and GPS risk live on photos & videos.",
       "default": true,
       "category": "03 · Studios & Productivity",
       "compatiblePackages": [
@@ -23119,74 +22779,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Per-Chat Read-Only Composer Lock",
-      "description": "Locks the message input box on chosen announcement or work chats so you can read safely without accidental replies.",
-      "default": true,
-      "category": "01 · Security & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Per-Contact Notes Vault & Message Bookmarks",
-      "description": "Stores searchable offline CRM notes per contact, Group Focus Digest & VN Money Tally, and unlimited local message bookmarks.",
-      "default": true,
-      "category": "03 · Studios & Productivity",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -24209,7 +23801,7 @@
     },
     {
       "name": "PrismGlass AGSL Nav Dock, Chat & Context Menu",
-      "description": "Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode with live scrolling behind Search, Filter & Dock.",
+      "description": "Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
       "default": true,
       "category": "04 · Appearance",
       "compatiblePackages": [
@@ -24338,6 +23930,40 @@
                 "ARM64_V8A": 52801743,
                 "X86_64": 52801725
               },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pro Camera, Lossless Photos, 1080p Video & Picker",
+      "description": "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless), sends uncompressed full-res photos & 1080p/60fps videos, and enables 4-surface Wall/Comment Google Photos picking.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
               "description": null
@@ -24503,7 +24129,7 @@
     },
     {
       "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by incoming/outgoing direction and time-of-day slots.",
+      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
@@ -24734,6 +24360,40 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Read-Only Composer Lock, Custom TTL & E2EE",
+      "description": "Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -27214,40 +26874,6 @@
       "options": []
     },
     {
-      "name": "Stealth Read, Delivery & Typing Receipt Shields",
-      "description": "Suppresses outbound Read/Delivery/Typing receipts with quick Hide-Seen & Mark-Read buttons plus Read-Only Peek & Pop chat preview.",
-      "default": true,
-      "category": "01 · Security & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Stealth contact avatar privacy mask",
       "description": "Hides contact profile pictures in the inbox and chat headers for public-space privacy or clean screen recordings. [Toggle in Settings: Live]",
       "default": true,
@@ -28375,40 +28001,6 @@
       "options": []
     },
     {
-      "name": "Timeline Declutter (Stories, ZVideo, Autoplay & Precache)",
-      "description": "Hides Stories bar, Feed Video section & ZVideo tab, disables video autoplay and background precache reload, holds stories at end, and stops auto-sharing profile updates.",
-      "default": true,
-      "category": "05 · Layout & Declutter",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Timeline Region, Ultra-Clean Canvas & Smart Auto-Recenter",
       "description": "Non-root TelephonyManager SIM/network country spoof unlocking Timeline & speed limits, full-bleed map canvas hiding bottom bar/chips/Live View AR, and timed Smart Auto-Recenter.",
       "default": true,
@@ -28476,6 +28068,40 @@
                 "ARM64_V8A": 52801743,
                 "X86_64": 52801725
               },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Timeline, Stories, zCloud & UI Clutter Blocker",
+      "description": "Hides Stories bar, Feed Video & ZVideo tab, disables video autoplay & precache reload, holds stories at end, stops auto-sharing profile updates, and strips friend cards, tooltips, zCloud prompts, Birthday Hub & Discovery dots.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
               "description": null
@@ -29559,8 +29185,8 @@
       "options": []
     },
     {
-      "name": "Video Call Rotation, Beauty & Hide Ended Toast",
-      "description": "Unlocks smooth landscape video-call rotation, adds a clean-room GPU Bilateral Video Call Beauty Studio (6 presets, 5 live sliders, replaces Zalo's blotchy native blur for preview & outgoing video), and silences intrusive Call-Ended toast banners.",
+      "name": "Video Call Beauty, Rotation, Volume Boost & HUD",
+      "description": "Adds clean-room GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [

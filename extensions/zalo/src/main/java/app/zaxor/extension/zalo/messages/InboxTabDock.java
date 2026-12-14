@@ -154,7 +154,8 @@ public final class InboxTabDock extends LiquidGlassView {
             scroller.setClipToOutline(true);
         }
         scroller.setHorizontalFadingEdgeEnabled(true);
-        scroller.setFadingEdgeLength(dp(context, 22));
+        scroller.setFadingEdgeLength(dp(context, 30));
+        scroller.setPadding(0, 0, dp(context, 6), 0);
         scroller.setOverScrollMode(View.OVER_SCROLL_NEVER);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             scroller.setOnScrollChangeListener((v, sx, sy, osx, osy) -> invalidate());

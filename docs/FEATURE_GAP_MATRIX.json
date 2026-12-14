@@ -3023,7 +3023,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 61,
+      "our_patch_count": 50,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -3223,7 +3223,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "MicroG-RE Google Drive Backup & OAuth Recovery"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Equivalent Drive Contacts permission bypass already implemented"
         },
@@ -3430,7 +3430,7 @@
             "26.08.01"
           ],
           "kazexor_patch_names": [
-            "Configurable Backup Intervals & Unlimited Media Age"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Equivalent configurable native backup interval already implemented"
         },
@@ -3502,7 +3502,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Custom Typeface & App Font Scale (89%–160%)"
+            "Custom Wallpaper, Typeface, Font Scale & Timestamps"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -3673,7 +3673,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story, ZVideo Saver & Expired Access"
+            "1-Tap Media, Story Saver, File Keeper & Media Purge"
           ],
           "rationale": "Equivalent profile avatar Save to Gallery already implemented in SaveMediaPatch.kt"
         },
@@ -3711,7 +3711,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "MicroG-RE Google Drive Backup & OAuth Recovery"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Equivalent Google Drive backup restoration already implemented"
         },
@@ -3731,7 +3731,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story, ZVideo Saver & Expired Access"
+            "1-Tap Media, Story Saver, File Keeper & Media Purge"
           ],
           "rationale": "Equivalent profile cover Save to Gallery already implemented in SaveMediaPatch.kt"
         },
@@ -3824,7 +3824,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Lossless Full-Res Photos & 1080p/60fps Video Upload"
+            "Pro Camera, Lossless Photos, 1080p Video & Picker"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -3842,7 +3842,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Lossless Full-Res Photos & 1080p/60fps Video Upload"
+            "Pro Camera, Lossless Photos, 1080p Video & Picker"
           ],
           "rationale": "Equivalent original photo quality patch already implemented"
         },
@@ -3955,7 +3955,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4049,7 +4049,7 @@
             "26.11.02"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },
@@ -4088,7 +4088,7 @@
           ],
           "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
-            "Timeline Declutter (Stories, ZVideo, Autoplay & Precache)"
+            "Timeline, Stories, zCloud & UI Clutter Blocker"
           ],
           "rationale": "Equivalent newsfeed promo & ZVideo hiding already implemented"
         },
@@ -4124,7 +4124,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4142,7 +4142,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4179,7 +4179,7 @@
             "26.11.02"
           ],
           "kazexor_patch_names": [
-            "Timeline Declutter (Stories, ZVideo, Autoplay & Precache)",
+            "Timeline, Stories, zCloud & UI Clutter Blocker",
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
           ],
           "rationale": "Equivalent Timeline ZVideo & newsfeed hiding already implemented"
@@ -4276,7 +4276,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story, ZVideo Saver & Expired Access"
+            "1-Tap Media, Story Saver, File Keeper & Media Purge"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4405,7 +4405,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "MicroG-RE Google Drive Backup & OAuth Recovery"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Equivalent microG Google Drive backup support already implemented"
         },
@@ -4459,7 +4459,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "External Browser Links, Substring Copy & Exact Time"
+            "Chat Ergonomics, External Links, Copy & Exact Time"
           ],
           "rationale": "Equivalent external browser link routing already implemented"
         },
@@ -4478,7 +4478,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Configurable Backup Intervals & Unlimited Media Age"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Equivalent backup interval configuration already implemented"
         },
@@ -4552,7 +4552,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "External Browser Links, Substring Copy & Exact Time"
+            "Chat Ergonomics, External Links, Copy & Exact Time"
           ],
           "rationale": "Equivalent external browser link routing already implemented"
         },
@@ -4570,7 +4570,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "External Browser Links, Substring Copy & Exact Time"
+            "Chat Ergonomics, External Links, Copy & Exact Time"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4608,7 +4608,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Lossless Full-Res Photos & 1080p/60fps Video Upload"
+            "Pro Camera, Lossless Photos, 1080p Video & Picker"
           ],
           "rationale": "Equivalent original photo quality patch already implemented"
         },
@@ -4626,7 +4626,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Per-Chat Read-Only Composer Lock"
+            "Read-Only Composer Lock, Custom TTL & E2EE"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4705,7 +4705,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Configurable Backup Intervals & Unlimited Media Age"
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4723,7 +4723,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "MicroG-RE Google Drive Backup & OAuth Recovery",
+            "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
             "MicroG Dynamite Google Maps Location Bridge"
           ],
           "rationale": "Equivalent microG Drive & Maps support already implemented"
@@ -4760,7 +4760,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story, ZVideo Saver & Expired Access"
+            "1-Tap Media, Story Saver, File Keeper & Media Purge"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4796,7 +4796,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story, ZVideo Saver & Expired Access"
+            "1-Tap Media, Story Saver, File Keeper & Media Purge"
           ],
           "rationale": "Equivalent Zalo story & media saver already implemented"
         },
@@ -4814,7 +4814,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Lossless Full-Res Photos & 1080p/60fps Video Upload"
+            "Pro Camera, Lossless Photos, 1080p Video & Picker"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -4834,7 +4834,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },
@@ -4854,7 +4854,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Equivalent typing indicator blocker already implemented"
         },
@@ -4908,7 +4908,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode & Private Presence"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5015,7 +5015,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Equivalent typing indicator blocker already implemented"
         },
@@ -5033,7 +5033,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Stealth Read, Delivery & Typing Receipt Shields"
+            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },
@@ -5051,7 +5051,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Timeline Declutter (Stories, ZVideo, Autoplay & Precache)"
+            "Timeline, Stories, zCloud & UI Clutter Blocker"
           ],
           "rationale": "Equivalent Zalo Video recommendation hiding already implemented"
         }

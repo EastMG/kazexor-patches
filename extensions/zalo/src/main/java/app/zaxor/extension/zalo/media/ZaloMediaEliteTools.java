@@ -377,33 +377,48 @@ public final class ZaloMediaEliteTools {
     }
 
     private static void showStorageRadarDialog(Activity activity, boolean darkMode, boolean vi) {
-        List<FolderUsage> list = scanStorageRadar(activity.getCacheDir(), loadStorageWhitelist(activity));
-        StringBuilder sb = new StringBuilder();
-        if (list.isEmpty()) {
-            sb.append(vi ? "Thư mục cache đang rất gọn gàng." : "Cache directories are clean.");
-        } else {
-            for (int i = 0; i < Math.min(20, list.size()); i++) {
-                FolderUsage fu = list.get(i);
-                sb.append(i + 1).append(". ").append(fu.name)
-                    .append(fu.whitelisted ? " [VIP]" : "")
-                    .append(" — ").append(ZaloSmartCacheSweeper.formatSize(fu.totalBytes))
-                    .append(" (").append(fu.fileCount).append(" files, ").append(fu.duplicateCount).append(" dup)\n");
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        Toast.makeText(activity, vi ? "Đang quét Radar dung lượng cache..." : "Scanning cache storage radar...", Toast.LENGTH_SHORT).show();
+        final File cacheDir = activity.getCacheDir();
+        final Set<String> whitelist = loadStorageWhitelist(activity);
+        Thread t = new Thread(() -> {
+            final List<FolderUsage> list = scanStorageRadar(cacheDir, whitelist);
+            final StringBuilder sb = new StringBuilder();
+            if (list.isEmpty()) {
+                sb.append(vi ? "Thư mục cache đang rất gọn gàng." : "Cache directories are clean.");
+            } else {
+                for (int i = 0; i < Math.min(20, list.size()); i++) {
+                    FolderUsage fu = list.get(i);
+                    sb.append(i + 1).append(". ").append(fu.name)
+                        .append(fu.whitelisted ? " [VIP]" : "")
+                        .append(" — ").append(ZaloSmartCacheSweeper.formatSize(fu.totalBytes))
+                        .append(" (").append(fu.fileCount).append(" files, ").append(fu.duplicateCount).append(" dup)\n");
+                }
             }
-        }
-        ScrollView sv = new ScrollView(activity);
-        TextView tv = ZaloUi.text(activity, sb.toString().trim(), darkMode);
-        tv.setPadding(36, 24, 36, 24);
-        sv.addView(tv);
-        new AlertDialog.Builder(activity, ZaloUi.dialogTheme(darkMode))
-            .setTitle(vi ? "Radar Dung Lượng Cache Zalo" : "Zalo Cache Storage Radar")
-            .setView(sv)
-            .setPositiveButton(vi ? "Dọn file cũ >30 ngày (trừ VIP)" : "Purge >30d (Skip VIP)", (d, w) -> {
-                long freed = purgeNonWhitelistedOldMedia(list, 30, System.currentTimeMillis());
-                Toast.makeText(activity, (vi ? "Đã giải phóng: " : "Freed: ")
-                    + ZaloSmartCacheSweeper.formatSize(freed), Toast.LENGTH_LONG).show();
-            })
-            .setNegativeButton(vi ? "Đóng" : "Close", null)
-            .show();
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                ScrollView sv = new ScrollView(activity);
+                TextView tv = ZaloUi.text(activity, sb.toString().trim(), darkMode);
+                tv.setPadding(36, 24, 36, 24);
+                sv.addView(tv);
+                new AlertDialog.Builder(activity, ZaloUi.dialogTheme(darkMode))
+                    .setTitle(vi ? "Radar Dung Lượng Cache Zalo" : "Zalo Cache Storage Radar")
+                    .setView(sv)
+                    .setPositiveButton(vi ? "Dọn file cũ >30 ngày (trừ VIP)" : "Purge >30d (Skip VIP)", (d, w) -> {
+                        Thread p = new Thread(() -> {
+                            long freed = purgeNonWhitelistedOldMedia(list, 30, System.currentTimeMillis());
+                            activity.runOnUiThread(() -> Toast.makeText(activity, (vi ? "Đã giải phóng: " : "Freed: ")
+                                + ZaloSmartCacheSweeper.formatSize(freed), Toast.LENGTH_LONG).show());
+                        }, "zaxor-radar-purge");
+                        p.setDaemon(true);
+                        p.start();
+                    })
+                    .setNegativeButton(vi ? "Đóng" : "Close", null)
+                    .show();
+            });
+        }, "zaxor-radar-scan");
+        t.setDaemon(true);
+        t.start();
     }
 
     private static String sanitizePathSegment(String raw, String fallback) {

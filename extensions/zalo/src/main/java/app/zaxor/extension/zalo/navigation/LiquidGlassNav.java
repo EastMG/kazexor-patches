@@ -735,6 +735,40 @@ public final class LiquidGlassNav {
      * Re-reads the look from preferences and applies it to every live dock, floating search pill,
      * circular action button, chat glass strip, and filter bar in place (no recreate).
      */
+    public static final int DESIGN_STYLE_IOS27_GLASS = 0;
+    public static final int DESIGN_STYLE_ANDROID18_M3 = 1;
+
+    public static int normalizeDesignStyle(int raw) {
+        return raw == DESIGN_STYLE_ANDROID18_M3 ? DESIGN_STYLE_ANDROID18_M3 : DESIGN_STYLE_IOS27_GLASS;
+    }
+
+    /** Switches live between iOS 27.3 RC Liquid Glass and Android 18 Material 3 Expressive styles. */
+    public static void applyDesignStyle(Context context, int style) {
+        if (context == null) return;
+        int norm = normalizeDesignStyle(style);
+        GlassConfig cfg = GlassConfig.fromPrefs(context);
+        if (norm == DESIGN_STYLE_ANDROID18_M3) {
+            cfg.applyPreset(GlassConfig.PRESET_ANDROID18_M3);
+            cfg.drop = true;
+            cfg.drag = true;
+            cfg.press = true;
+        } else {
+            cfg.applyPreset(GlassConfig.PRESET_IOS27_RC);
+            cfg.drop = true;
+            cfg.drag = true;
+            cfg.press = true;
+        }
+        cfg.save(context);
+        ZaxorPrefs.of(context).edit().putInt(ZaxorPrefs.UI_DESIGN_STYLE, norm).apply();
+        applyConfig(context);
+        try {
+            app.zaxor.extension.zalo.messages.InboxFilter.refreshGlassTheme(context);
+        } catch (Throwable ignored) { }
+        try {
+            ChatScreenGlass.refreshAll(context);
+        } catch (Throwable ignored) { }
+    }
+
     public static void applyConfig(Context context) {
         try {
             GlassConfig config = GlassConfig.fromPrefs(context);
@@ -786,18 +820,20 @@ public final class LiquidGlassNav {
         /** Shader dispersion at 100%. */
         public static final float FULL_DISPERSION = 0.5f;
 
-        /** Look presets: Clear, Balanced, Frosted, iOS 27.3 RC, iOS 26 Float; {blur, refract, tintLight, tintDark, dispersion}. */
+        /** Look presets: Clear, Balanced, Frosted, iOS 27.3 RC, iOS 26 Float, Android 18 M3; {blur, refract, tintLight, tintDark, dispersion}. */
         public static final int PRESET_CLEAR = 0;
         public static final int PRESET_BALANCED = 1;
         public static final int PRESET_FROSTED = 2;
         public static final int PRESET_IOS27_RC = 3;
         public static final int PRESET_IOS26_FLOATING = 4;
+        public static final int PRESET_ANDROID18_M3 = 5;
         private static final int[][] PRESETS = {
             { 0, 18, 24, 18, 60 },
             { 2, 14, 38, 28, 44 },
             { 6, 6, 65, 55, 15 },
             { DEFAULT_BLUR_DP, DEFAULT_REFRACT_DP, DEFAULT_TINT_LIGHT, DEFAULT_TINT_DARK, DEFAULT_DISPERSION },
             { 3, 20, 44, 24, 85 },
+            { 2, 0, 78, 72, 0 },
         };
 
         public int blurDp = DEFAULT_BLUR_DP;

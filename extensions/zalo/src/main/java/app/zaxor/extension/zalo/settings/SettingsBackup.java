@@ -330,7 +330,10 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.STREAMER_REDACT_MODE,
             ZaxorPrefs.STREAMER_AUTO_ON_RECORD,
             ZaxorPrefs.FLIP_TO_LOCK_PANIC,
-            ZaxorPrefs.SENIOR_SAFE_MODE_ACTIVE
+            ZaxorPrefs.SENIOR_SAFE_MODE_ACTIVE,
+            ZaxorPrefs.CHAT_FILE_KEEPER_ENABLED,
+            ZaxorPrefs.CHAT_FILE_KEEPER_DOCS_ONLY,
+            ZaxorPrefs.DELETE_ALL_CHAT_MEDIA
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -380,7 +383,10 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CALL_SHIELD_START_HOUR,
             ZaxorPrefs.CALL_SHIELD_END_HOUR,
             ZaxorPrefs.CALL_HAPTIC_PACER_MIN,
-            ZaxorPrefs.CALL_SLEEP_AUTO_HANGUP_MIN
+            ZaxorPrefs.CALL_SLEEP_AUTO_HANGUP_MIN,
+            ZaxorPrefs.CAMERA_CAPTURE_QUALITY_MODE,
+            ZaxorPrefs.CHAT_FILE_KEEPER_MAX_MB,
+            ZaxorPrefs.UI_DESIGN_STYLE
         };
         for (String key : intKeys) map.put(key, "i");
 

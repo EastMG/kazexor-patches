@@ -668,6 +668,20 @@ public final class ZaxorPrefs {
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
     public static final String LANGUAGE_OVERRIDE = "zaxor_language_override";
+    /** Pro in-app camera capture quality mode: 0 = Zalo default, 1 = High (95%), 2 = Pro Lossless (100%). */
+    public static final String CAMERA_CAPTURE_QUALITY_MODE = "camera_capture_quality_mode";
+    /** Anti-expiry Chat File Keeper master toggle (auto-archives downloaded chat files locally); opt-in default off. */
+    public static final String CHAT_FILE_KEEPER_ENABLED = "chat_file_keeper_enabled";
+    /** Chat File Keeper filter: true = documents/archives/audio only (default), false = all downloaded files. */
+    public static final String CHAT_FILE_KEEPER_DOCS_ONLY = "chat_file_keeper_docs_only";
+    /** Chat File Keeper max single-file size in MB (0 = unlimited, 25/50/100/250); default 50. */
+    public static final String CHAT_FILE_KEEPER_MAX_MB = "chat_file_keeper_max_mb";
+    /** Enable 1-tap Delete All Chat Media in conversation long-press menu & Chat Info; opt-in default off. */
+    public static final String DELETE_ALL_CHAT_MEDIA = "delete_all_chat_media";
+    /** Per-account prefix storing per-chat stealth override (0=default, 1=always stealth, 2=always visible). */
+    public static final String PER_CHAT_STEALTH_PREFIX = "per_chat_stealth:";
+    /** Global UI design language: 0 = iOS 27.3 RC Liquid Glass (default), 1 = Android 18 Material 3 Expressive. */
+    public static final String UI_DESIGN_STYLE = "ui_design_style";
     public static final String SAVED_ONLINE_SHARING = "saved_online_sharing";
 
     public static SharedPreferences of(Context context) {
@@ -728,6 +742,12 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.extras.ZaloRemoteConfig.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.chat.PerChatStealthRules.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.media.CameraQualityEngine.invalidateCache();
         } catch (Throwable ignored) { }
     }
 
