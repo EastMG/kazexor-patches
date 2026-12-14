@@ -155,6 +155,31 @@ public final class LocketNative223ConfigBridge {
         rules.put("sentry_session_tracking", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
         rules.put("remotely_enabled_amplitude_events", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "[]"));
 
+        // Native 2.4.1 Feature Flags: reCAPTCHA bypass, Upload failure alerts, Groups heartbeat data saver,
+        // Birthday unlock, Friends-of-Friends suggestions, Native HQ Camera & Rear Camera settings
+        rules.put("android_recaptcha_disabled_actions",
+                new StaticRule(LocketPatchFeature.BYPASS_PLAY_INTEGRITY, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "[\"*\"]"));
+        rules.put("android_upload_failure_notification_enabled",
+                new StaticRule(LocketPatchFeature.UPLOAD_SIZE_DEBUG, LocketPatchFeature.SCHEDULED_LOCKET_QUEUE, "true"));
+        rules.put("websocket_groups_heartbeat_interval",
+                new StaticRule(LocketPatchFeature.DISABLE_TRACKING, LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "120000"));
+        rules.put("birthday_feature_config",
+                new StaticRule(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL, "{\"enabled\":true}"));
+        rules.put("fof_suggestions_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, LocketPatchFeature.SHOW_USERNAMES, "true"));
+        rules.put("android_camera_quality_setting_enabled",
+                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
+        rules.put("android_high_quality_captures",
+                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
+        rules.put("android_camera_selfie_setting_enabled",
+                new StaticRule(LocketPatchFeature.DEFAULT_BACK_CAMERA, "true"));
+        rules.put("android_open_to_selfie_camera",
+                new StaticRule(LocketPatchFeature.DEFAULT_BACK_CAMERA, "false"));
+        rules.put("android_send_debug_info",
+                new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
+        rules.put("android_history_ads_debug_mode",
+                new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
+
         // High-Clarity Media & Video CDN
         rules.put("android_upload_thumbnail_image_quality", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
         rules.put("android_upload_thumbnail_image_size", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "2160"));
@@ -228,10 +253,19 @@ public final class LocketNative223ConfigBridge {
             }
             return "{\"default\":{\"maximum_duration\":" + maxMs + "},\"gold\":{\"maximum_duration\":" + maxMs + "}}";
         }
-        if ("android_fof_config".equals(key) && gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
-            if (stockValue != null && stockValue.contains("\"max_friends_count\"")) {
-                return MAX_FRIENDS_PATTERN.matcher(stockValue).replaceAll("$1999");
+        if ("android_fof_config".equals(key)
+                && (gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD) || gate.isActive(LocketPatchFeature.SHOW_USERNAMES))) {
+            if (stockValue != null && !stockValue.trim().isEmpty()) {
+                String out = stockValue;
+                if (out.contains("\"max_friends_count\"")) {
+                    out = MAX_FRIENDS_PATTERN.matcher(out).replaceAll("$1999");
+                }
+                if (out.contains("\"enabled\":false")) {
+                    out = out.replace("\"enabled\":false", "\"enabled\":true");
+                }
+                return out;
             }
+            return "{\"enabled\":true,\"max_friends_count\":999}";
         }
         if ("overlay_items".equals(key) || "android_overlay_items".equals(key)) {
             boolean unlockAll = gate.isActive(LocketPatchFeature.UNLOCK_OVERLAYS);
