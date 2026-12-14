@@ -1,3 +1,14 @@
+## [1.146.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.145.0...v1.146.0) (2026-12-14)
+
+### ✨ New Features
+
+* **spotify:** consolidate 94 features into 48 flagship patches with 20 audiophile & cross-platform engines ([2aa8a0f](https://github.com/k4z3x0r/kazexor-patches/commit/2aa8a0fcd11d13a788ab338a65ce64b18375e58e))
+
+### 🐛 Bug Fixes
+
+* **instagram,photos,shared-ui:** fix Instagram Hub fragment watcher & launcher shortcut eviction ([#194](https://github.com/k4z3x0r/kazexor-patches/issues/194)), add Photos Storage Hygiene image previews & Select All toggle ([#195](https://github.com/k4z3x0r/kazexor-patches/issues/195)) ([ca131a3](https://github.com/k4z3x0r/kazexor-patches/commit/ca131a3648cd234b1f26f1dfec1b57f3641b0d4e))
+* **instagram:** prevent duplicate launcher icons and clean up blocked gesture cancellation ([4eba0ad](https://github.com/k4z3x0r/kazexor-patches/commit/4eba0ad34290d544d8b55a58113b5ab812c471d6))
+
 ## [1.145.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.145.0...v1.145.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
