@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T22:10:14",
-  "description": "## [1.148.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.7...v1.148.0-dev.8) (2026-12-14)\n\n### ✨ New Features\n\n* **locket:** wire all Wave 14 Apex patches into live photo, viewfinder, widget, video, DND, lifecycle, and Studio pipelines ([a2bde39](https://github.com/k4z3x0r/kazexor-patches/commit/a2bde3976f212ab9abb9524b0f65cc1740f7305f))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.8/patches-1.148.0-dev.8.mpp",
+  "created_at": "2026-12-14T22:38:27",
+  "description": "## [1.148.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.8...v1.148.0-dev.9) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **locket:** hook Native 2.4.1 CameraX photo capture pipeline & live SurfaceView viewfinder overlay ([ceae97e](https://github.com/k4z3x0r/kazexor-patches/commit/ceae97ed1e6fc6a4c1f1d8dd4b731f48d7dacc4b))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.9/patches-1.148.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "1.148.0-dev.8"
+  "version": "1.148.0-dev.9"
 }
