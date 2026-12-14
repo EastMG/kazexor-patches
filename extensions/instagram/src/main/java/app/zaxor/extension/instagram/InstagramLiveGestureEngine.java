@@ -284,37 +284,53 @@ public final class InstagramLiveGestureEngine {
                 || e.contains("ai_rewrite_button"))) {
             return true;
         }
-        // Nav Bar & Notes Tray Customizer
-        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.NAVBAR_NOTES_CUSTOMIZER)
+        // Nav Bar & Notes Tray Customizer + Atomic Notes/Instants Hiders
+        if ((InstagramSettings.isFeatureActive(InstagramPatchFeature.NAVBAR_NOTES_CUSTOMIZER)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_NOTES_TRAY_INBOX)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_INSTANTS_SHELF))
                 && (e.contains("notes_tray") || e.contains("inbox_notes") || e.contains("instants_tray"))) {
             return true;
         }
-        // Granular Surface Hider (verified 458.0.0.58.163 IDs)
-        if (InstagramDeclutterAndLayoutEngine.isSurfaceHidden("highlights") && e.contains("highlights_reel_tray")) {
+        // Granular Surface Hider + Atomic Surface Hiders (verified 458.0.0.58.163 IDs)
+        if ((InstagramDeclutterAndLayoutEngine.isSurfaceHidden("highlights")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_PROFILE_HIGHLIGHTS))
+                && e.contains("highlights_reel_tray")) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isSurfaceHidden("profile_counts")
+        if ((InstagramDeclutterAndLayoutEngine.isSurfaceHidden("profile_counts")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_PROFILE_FOLLOWER_COUNTS))
                 && (e.contains("profile_header_followers") || e.contains("profile_header_following"))) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isSurfaceHidden("stories_tray") && e.contains("reel_tray")) {
+        if ((InstagramDeclutterAndLayoutEngine.isSurfaceHidden("stories_tray")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_STORIES_TRAY_HOME))
+                && e.contains("reel_tray")) {
             return true;
         }
-        // Granular Button Hider (verified 458.0.0.58.163 IDs)
-        if (InstagramDeclutterAndLayoutEngine.isButtonHidden("story_reply_box")
+        // Granular Button Hider + Atomic Button Hiders (verified 458.0.0.58.163 IDs)
+        if ((InstagramDeclutterAndLayoutEngine.isButtonHidden("story_reply_box")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_STORY_REPLY_COMPOSER))
                 && ("reel_viewer_message_composer".equals(e) || "reel_viewer_message_composer_container".equals(e))) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isButtonHidden("like_btn") && e.contains("row_feed_button_like")) {
+        if ((InstagramDeclutterAndLayoutEngine.isButtonHidden("like_btn")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_FEED_LIKE_BUTTONS))
+                && e.contains("row_feed_button_like")) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isButtonHidden("save_btn") && e.contains("row_feed_button_save")) {
+        if ((InstagramDeclutterAndLayoutEngine.isButtonHidden("save_btn")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_FEED_SAVE_BUTTONS))
+                && e.contains("row_feed_button_save")) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isButtonHidden("share_btn") && e.contains("row_feed_button_share")) {
+        if ((InstagramDeclutterAndLayoutEngine.isButtonHidden("share_btn")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_POST_SHARE_BUTTON))
+                && e.contains("row_feed_button_share")) {
             return true;
         }
-        if (InstagramDeclutterAndLayoutEngine.isButtonHidden("repost_btn") && e.contains("row_feed_button_repost")) {
+        if ((InstagramDeclutterAndLayoutEngine.isButtonHidden("repost_btn")
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.HIDE_POST_REPOST_BUTTON))
+                && e.contains("row_feed_button_repost")) {
             return true;
         }
         return false;
@@ -399,22 +415,28 @@ public final class InstagramLiveGestureEngine {
                 }
 
                 // 2) Real Double-Tap Like Blocker & Swipe-to-Camera Guard
-                if (InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)) {
+                boolean blockDoubleTap = InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)
+                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.DISABLE_DOUBLETAP_LIKE);
+                boolean blockSwipeCam = InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)
+                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.DISABLE_SWIPE_TO_CAMERA);
+                if (blockDoubleTap || blockSwipeCam) {
                     float dp = a.getResources().getDisplayMetrics().density;
                     if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                         downX = event.getX();
                         downY = event.getY();
-                        long now = SystemClock.uptimeMillis();
-                        float dx = Math.abs(downX - lastTapX);
-                        float dy = Math.abs(downY - lastTapY);
-                        if (now - lastTapMs < 280L && dx < 48f * dp && dy < 48f * dp) {
-                            lastTapMs = 0L;
-                            return true; // Consume accidental 2nd tap (blocks double-tap like)
+                        if (blockDoubleTap) {
+                            long now = SystemClock.uptimeMillis();
+                            float dx = Math.abs(downX - lastTapX);
+                            float dy = Math.abs(downY - lastTapY);
+                            if (now - lastTapMs < 280L && dx < 48f * dp && dy < 48f * dp) {
+                                lastTapMs = 0L;
+                                return true; // Consume accidental 2nd tap (blocks double-tap like)
+                            }
+                            lastTapMs = now;
+                            lastTapX = downX;
+                            lastTapY = downY;
                         }
-                        lastTapMs = now;
-                        lastTapX = downX;
-                        lastTapY = downY;
-                    } else if (event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+                    } else if (blockSwipeCam && event.getActionMasked() == MotionEvent.ACTION_MOVE) {
                         if (downX < 36f * dp && (event.getX() - downX) > 48f * dp) {
                             return true; // Block left-edge swipe-to-camera
                         }
@@ -422,7 +444,9 @@ public final class InstagramLiveGestureEngine {
                 }
 
                 // 3) Real Reels Scroll Lock / Session Quota
-                if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REELS_SCROLL_LOCK_QUOTA)) {
+                if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REELS_SCROLL_LOCK_QUOTA)
+                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.SINGLE_REEL_SCROLL_LOCK)
+                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.SESSION_REELS_QUOTA_LIMITER)) {
                     if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                         downY = event.getY();
                     } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {

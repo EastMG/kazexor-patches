@@ -247,4 +247,29 @@ public final class NetflixWaveZTest {
         assertTrue(NetflixSettings.isPauseOnScreenOff());
         assertTrue(NetflixSettings.isPreventTapSeek());
     }
+
+    // ---- 9. Clean-Room CLCS & UMA Household/Travel Prompt Guard ----
+
+    @Test
+    public void householdPromptGuard_suppressesOnlyHouseholdTravelAndMisdetectionScreens() {
+        NetflixRuntime.markApplied("household_prompt_guard");
+        NetflixSettings.setFeatureEnabled(NetflixPatchFeature.HOUSEHOLD_PROMPT_GUARD, true);
+
+        assertTrue(NetflixRuntime.shouldSuppressClcsScreen(
+                "Screen(serverState=UpdatePrimaryHome.Screen, loggingViewName=Multihousehold.General.Modal)"));
+        assertTrue(NetflixRuntime.shouldSuppressClcsScreen(
+                "Screen(navigationMarker=VerifyTravel.Screen, componentTree=mhuVerifyTravel)"));
+        assertTrue(NetflixRuntime.shouldSuppressClcsScreen(
+                "Screen(serverState=MisdetectionResolutionScreen.Screen)"));
+        assertFalse(NetflixRuntime.shouldSuppressClcsScreen(
+                "Screen(serverState=PlanSelection, loggingViewName=CLCSOpenWebView)"));
+        assertTrue(NetflixRuntime.shouldSuppressMultihouseholdNudge(new Object()));
+        assertFalse(NetflixRuntime.shouldAllowUmaAlert(true, "UmaAlert(title=UpdatePrimaryHome, blocking=true)"));
+        assertTrue(NetflixRuntime.shouldAllowUmaAlert(true, "UmaAlert(title=BillingAlert, blocking=true)"));
+
+        NetflixSettings.setFeatureEnabled(NetflixPatchFeature.HOUSEHOLD_PROMPT_GUARD, false);
+        assertFalse(NetflixRuntime.shouldSuppressClcsScreen(
+                "Screen(serverState=UpdatePrimaryHome.Screen)"));
+        assertFalse(NetflixRuntime.shouldSuppressMultihouseholdNudge(new Object()));
+    }
 }

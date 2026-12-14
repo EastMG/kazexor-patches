@@ -4,6 +4,7 @@
 package app.zaxor.patches.netflix
 
 import app.zaxor.patches.netflix.ads.blockUmaPopupsPatch
+import app.zaxor.patches.netflix.ads.hideHouseholdPromptsPatch
 import app.zaxor.patches.netflix.ads.declutterHomeFeedPatch
 import app.zaxor.patches.netflix.ads.disableSmartDownloadsPatch
 import app.zaxor.patches.netflix.ads.hideGamesRowsPatch
@@ -119,6 +120,7 @@ class NetflixExtensionSyncTest {
         hideContentAdvisoryPatch,
         disablePostPlayShrinkPatch,
         blockUmaPopupsPatch,
+        hideHouseholdPromptsPatch,
         sanitizeShareLinksPatch,
         audioVolumeBoostPatch,
         hidePlayerButtonsPatch,
@@ -173,8 +175,8 @@ class NetflixExtensionSyncTest {
     )
 
     @Test
-    fun `all 71 Netflix Studio & Feature patches have valid defaults and target com_netflix_mediaclient`() {
-        assertEquals(71, allPatches.size)
+    fun `all 72 Netflix Studio & Feature patches have valid defaults and target com_netflix_mediaclient`() {
+        assertEquals(72, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -227,6 +229,7 @@ class NetflixExtensionSyncTest {
             NetflixFeatureId.HIDE_CONTENT_ADVISORY,
             NetflixFeatureId.DISABLE_POST_PLAY_SHRINK,
             NetflixFeatureId.BLOCK_UMA_POPUPS,
+            NetflixFeatureId.HOUSEHOLD_PROMPT_GUARD,
             NetflixFeatureId.SANITIZE_SHARE_LINKS,
             NetflixFeatureId.AUDIO_VOLUME_BOOST,
             NetflixFeatureId.HIDE_PLAYER_BUTTONS,
@@ -265,7 +268,7 @@ class NetflixExtensionSyncTest {
             NetflixFeatureId.NF_THERMAL_PLAYBACK_GOVERNOR,
             NetflixFeatureId.EXPERIMENTS_FLAG_LAB,
         )
-        assertEquals(71, kotlinIds.size)
+        assertEquals(72, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPatchFeature.java")

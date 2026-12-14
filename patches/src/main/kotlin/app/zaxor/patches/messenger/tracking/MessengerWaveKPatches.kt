@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/tracking/MessengerWaveKPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave K: Power Utilities, Contacts & Deep Telemetry Firewall (9 patches)
+// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave K: Power Utilities, Contacts & Deep Telemetry Firewall (4 curated patches covering 9 Hub toggles)
 
 package app.zaxor.patches.messenger.tracking
 
@@ -16,7 +16,6 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.messenger.media.fixPhotosPickerPatch
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
-import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_CONVERSATIONS
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_MEDIA
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_SETTINGS
@@ -30,41 +29,9 @@ import app.zaxor.patches.messenger.shared.ensureMessengerLifecycleHooked
 import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 
 @Suppress("unused")
-val x0rSendInstantsFromGalleryPatch = bytecodePatch(
-    name = "Send Instants from device Gallery",
-    description = "Adds a Gallery photo picker bridge inside Messenger X0R so you can share existing device photos into Instants. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_MEDIA)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_SEND_INSTANTS_FROM_GALLERY)
-    }
-}
-
-@Suppress("unused")
-val x0rShowRemoveContactPatch = bytecodePatch(
-    name = "Direct Remove Contact action",
-    description = "Keeps the direct Remove Contact action surfaced inside contact info menus without digging through sub-menus. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_CONVERSATIONS)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_REMOVE_CONTACT)
-    }
-}
-
-@Suppress("unused")
-val x0rUnlockSecureStorageDeletePatch = bytecodePatch(
-    name = "Unlock E2EE Secure Storage reset",
-    description = "Keeps the Turn off and delete secure storage option accessible inside end-to-end encrypted Message Storage settings. [Toggle in Settings: Live]",
+val x0rContactsSecureStorageToolkitPatch = bytecodePatch(
+    name = "Contacts & Secure Storage toolkit",
+    description = "Enables sending Instants from device Gallery, surfaces direct Remove Contact actions, and unlocks E2EE Secure Storage reset controls. [Toggle in Settings: Live/Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -73,6 +40,8 @@ val x0rUnlockSecureStorageDeletePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_SEND_INSTANTS_FROM_GALLERY)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_REMOVE_CONTACT)
         markMessengerFeatureApplied(MessengerFeatureId.X0R_UNLOCK_SECURE_STORAGE_DELETE)
     }
 }
@@ -129,65 +98,26 @@ val x0rCustomPhotosPickerPkgPatch = bytecodePatch(
 }
 
 @Suppress("unused")
-val x0rBlockAttentionLoggingPatch = bytecodePatch(
-    name = "Block attention-time telemetry",
-    description = "Drops Viewpoint and dwell-time attention tracking telemetry events before upload. [Toggle in Settings: Live]",
+val x0rDeepTelemetryDwellShieldPatch = bytecodePatch(
+    name = "Deep telemetry & dwell-time shield",
+    description = "Drops attention/dwell-time analytics, inbox ad-click telemetry, MQTT live-connection logs, and installed-app/device-ID scans via individual Hub switches. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_TRACKING)
-    dependsOn(messengerSettingsMenuPatch, blockAnalyticsUploadsPatch)
+    dependsOn(
+        messengerSettingsMenuPatch,
+        blockAnalyticsUploadsPatch,
+        stopMqttTelemetryPatch,
+        stopPhoneIdSyncPatch,
+        x0rDeepPrivacyFirewallPatch,
+    )
     extendWith(EXTENSION_FILE)
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_BLOCK_ATTENTION_LOGGING)
-    }
-}
-
-@Suppress("unused")
-val x0rBlockInboxAdLoggingPatch = bytecodePatch(
-    name = "Block inbox & ad-click logging",
-    description = "Drops inbox sponsored ad-impression and ad-click telemetry events before upload. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_TRACKING)
-    dependsOn(messengerSettingsMenuPatch, blockAnalyticsUploadsPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_BLOCK_INBOX_AD_LOGGING)
-    }
-}
-
-@Suppress("unused")
-val x0rBlockLiveConnLoggingPatch = bytecodePatch(
-    name = "Block live connection telemetry",
-    description = "Suppresses background MQTT and DGW live-connection state telemetry logs. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_TRACKING)
-    dependsOn(messengerSettingsMenuPatch, stopMqttTelemetryPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_BLOCK_LIVE_CONN_LOGGING)
-    }
-}
-
-@Suppress("unused")
-val x0rBlockApplistDeviceIdPatch = bytecodePatch(
-    name = "Block installed-app & device-ID scan",
-    description = "Filters installed-package enumeration and blocks cross-app Meta PhoneID and device-ID harvesting. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_TRACKING)
-    dependsOn(messengerSettingsMenuPatch, stopPhoneIdSyncPatch, x0rDeepPrivacyFirewallPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_BLOCK_APPLIST_DEVICE_ID)
     }
 }

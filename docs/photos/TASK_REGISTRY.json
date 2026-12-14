@@ -6,9 +6,9 @@
   "target_version": "8.3.0.1035852144",
   "target_version_code": 52801743,
   "target_apk_sha256": "97285326cde0a5d2d398f128e38603f6bb23b161afb01c74277f8b113cd6b253",
-  "patch_count": 49,
+  "patch_count": 35,
   "feature_count": 56,
-  "default_enabled_count": 46,
+  "default_enabled_count": 32,
   "status": "VERIFIED_DUAL_DEVICE_AUDITED",
   "devices_verified": [
     {

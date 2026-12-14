@@ -175,6 +175,7 @@ public final class MessengerRuntime {
                 MessengerWave7Helpers.applyFreeLandscape(activity);
                 MessengerWave14Helpers.onActivityResumed(activity);
                 MessengerWave16Helpers.registerShakeListener(activity);
+                MessengerWave17ApexHelpers.applyApexVisualPolish(activity);
                 String name = activity.getClass().getName();
                 if (name.contains("MessengerMePreferenceActivity")) {
                     attachSettingsBanner(activity);
@@ -185,6 +186,7 @@ public final class MessengerRuntime {
                     MessengerWave8Helpers.armPendingScheduledItems();
                 } else if (name.contains("InCallActivity")) {
                     MessengerCallIslandOverlay.dismiss();
+                    MessengerWave17ApexHelpers.dismissOngoingCallLiveActivity();
                     MessengerWave9Helpers.attachCallSubtitleButton(activity);
                 }
             }

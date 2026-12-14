@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/MessengerWaveIPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave I: Tab Navigation & Layout Studio (14 patches)
+// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave I: Tab Navigation & Layout Studio (3 curated suites covering 14 Hub toggles)
 
 package app.zaxor.patches.messenger.appearance
 
@@ -29,9 +29,9 @@ private val CLASSIC_EMOJI_GATES = setOf(
 )
 
 @Suppress("unused")
-val x0rHideNotificationsTabPatch = bytecodePatch(
-    name = "Hide Notifications bottom tab",
-    description = "Removes the Notifications / Highlights tab from Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
+val x0rBottomNavTabLayoutStudioPatch = bytecodePatch(
+    name = "Bottom navigation tab layout studio",
+    description = "Unlocks granular live switches in Messenger Aurora Hub to hide Notifications/People tabs or reveal Instants, Menu, People, and Settings bottom tabs. [Toggle in Settings: Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -41,111 +41,21 @@ val x0rHideNotificationsTabPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_NOTIFICATIONS_TAB)
-        if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rHideNotificationsTab: Could not locate MessengerTabConfigurationCreator")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rHidePeopleTabPatch = bytecodePatch(
-    name = "Hide People bottom tab",
-    description = "Removes the People / Contacts tab from Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_PEOPLE_TAB)
-        if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rHidePeopleTab: Could not locate MessengerTabConfigurationCreator")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rShowInstantsTabPatch = bytecodePatch(
-    name = "Reveal Instants bottom tab",
-    description = "Reveals the Instants / Quicksnap tab directly on Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_INSTANTS_TAB)
-        if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rShowInstantsTab: Could not locate MessengerTabConfigurationCreator")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rShowMenuTabPatch = bytecodePatch(
-    name = "Reveal Menu bottom tab",
-    description = "Reveals the Menu tab directly on Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_MENU_TAB)
-        if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rShowMenuTab: Could not locate MessengerTabConfigurationCreator")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rShowPeopleTabPatch = bytecodePatch(
-    name = "Reveal People bottom tab",
-    description = "Restores the People / Contacts tab onto Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_PEOPLE_TAB)
-        if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rShowPeopleTab: Could not locate MessengerTabConfigurationCreator")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rShowSettingsTabPatch = bytecodePatch(
-    name = "Reveal Settings bottom tab",
-    description = "Adds a direct Settings / Me tab onto Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_SHOW_SETTINGS_TAB)
         if (!ensureTabConfigHooked()) {
-            throw PatchException("Messenger x0rShowSettingsTab: Could not locate MessengerTabConfigurationCreator")
+            throw PatchException("Messenger x0rBottomNavTabLayoutStudio: Could not locate MessengerTabConfigurationCreator")
         }
     }
 }
 
 @Suppress("unused")
-val x0rThinStoryRingsPatch = bytecodePatch(
-    name = "Slim Story ring stroke",
-    description = "Reduces the stroke width of active Story rings around profile avatars using live percentage scaling. [Toggle in Settings: Live]",
+val x0rStoriesAvatarGeometryStudioPatch = bytecodePatch(
+    name = "Stories & avatar geometry studio",
+    description = "Bundles slim Story ring strokes, compact Stories & Notes tray height, squircle contact avatars, ghost action buttons, and custom tab icon tinting. [Toggle in Settings: Live]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -155,80 +65,20 @@ val x0rThinStoryRingsPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_THIN_STORY_RINGS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_SMALLER_STORIES_ROW)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_SQUARE_PROFILE_AVATARS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_INVISIBLE_BUTTONS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_CUSTOM_TAB_ICONS)
         if (!ensureStoryRingHooked()) {
-            throw PatchException("Messenger x0rThinStoryRings: Could not locate Story ring mount spec")
+            throw PatchException("Messenger x0rStoriesAvatarGeometryStudio: Could not locate Story ring mount spec")
         }
     }
 }
 
 @Suppress("unused")
-val x0rSmallerStoriesRowPatch = bytecodePatch(
-    name = "Compact Stories & Notes row",
-    description = "Scales down the height of the top Stories & Notes tray instead of hiding it completely. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_SMALLER_STORIES_ROW)
-    }
-}
-
-@Suppress("unused")
-val x0rSquareProfileAvatarsPatch = bytecodePatch(
-    name = "Squircle & square contact avatars",
-    description = "Shapes circular contact profile avatars into sleek rounded squares across inbox and chat headers. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_SQUARE_PROFILE_AVATARS)
-    }
-}
-
-@Suppress("unused")
-val x0rInvisibleButtonsPatch = bytecodePatch(
-    name = "Translucent ghost action buttons",
-    description = "Lowers the visual opacity of secondary chat and toolbar action buttons while preserving full tap targets. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_INVISIBLE_BUTTONS)
-    }
-}
-
-@Suppress("unused")
-val x0rCustomTabIconsPatch = bytecodePatch(
-    name = "Custom bottom tab icon studio",
-    description = "Applies your active Liquid Glass accent palette and styling to Messenger's bottom navigation tab icons. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_CUSTOM_TAB_ICONS)
-    }
-}
-
-@Suppress("unused")
-val x0rCaptionAbovePhotoPatch = bytecodePatch(
-    name = "Photo caption above media",
-    description = "Reorders media message containers so photo text captions appear cleanly above the image instead of below. [Toggle in Settings: Live]",
+val x0rClassicEmojiCaptionStudioPatch = bytecodePatch(
+    name = "Classic emoji drawer & caption studio",
+    description = "Restores the classic emoji drawer layout, pins emoji search to the Emoji tab, and supports placing photo captions above media. [Toggle in Settings: Live/Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -238,38 +88,8 @@ val x0rCaptionAbovePhotoPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_CAPTION_ABOVE_PHOTO)
-    }
-}
-
-@Suppress("unused")
-val x0rClassicEmojiDrawerPatch = bytecodePatch(
-    name = "Classic emoji drawer layout",
-    description = "Suppresses cluttered expression suggestion rows to keep Messenger's emoji drawer clean and classic. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_CLASSIC_EMOJI_DRAWER)
-        hookPluginGates(MessengerFeatureId.X0R_CLASSIC_EMOJI_DRAWER, CLASSIC_EMOJI_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rKeepEmojiSearchTabPatch = bytecodePatch(
-    name = "Pin emoji search to emoji tab",
-    description = "Keeps expression search anchored on the Emoji tab instead of automatically jumping into Stickers or GIFs. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_KEEP_EMOJI_SEARCH_TAB)
+        hookPluginGates(MessengerFeatureId.X0R_CLASSIC_EMOJI_DRAWER, CLASSIC_EMOJI_GATES, required = false)
     }
 }

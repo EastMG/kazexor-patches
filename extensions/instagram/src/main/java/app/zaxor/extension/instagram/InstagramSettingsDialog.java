@@ -42,10 +42,14 @@ import app.zaxor.aurora.AuroraChipFlowLayout;
 import app.zaxor.aurora.AuroraComponents;
 import app.zaxor.aurora.AuroraConfig;
 import app.zaxor.aurora.AuroraGeometry;
+import app.zaxor.aurora.AuroraHookHealth;
 import app.zaxor.aurora.AuroraHubChrome;
+import app.zaxor.aurora.AuroraI18n;
+import app.zaxor.aurora.AuroraLanguagePickerDialog;
 import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.aurora.AuroraSupportCenterDialog;
 import app.zaxor.aurora.AuroraTextSafety;
+import app.zaxor.aurora.AuroraThemeStudioDialog;
 import app.zaxor.aurora.AuroraTokens;
 
 public final class InstagramSettingsDialog {
@@ -205,7 +209,7 @@ public final class InstagramSettingsDialog {
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
                         "Aurora X0R v6.0 Spatial Glass Hub (100% Clean-Room, Non-Root)",
-                        "105 modular patches for Instagram 458.0.0.58.163: Full Privacy/Ghost Suite, Flip-to-Hide Panic, 9:16 Safe-Zone, Circadian OLED Shift, DM CRM Notes, Media Forensic & Liquid Glass M3"
+                        "250 modular patches for Instagram 458.0.0.58.163: Full Atomic Privacy/Ghost Suite, In-Chat Recalled DM Keeper, Flip-to-Hide Panic, 9:16 Safe-Zone, Circadian OLED Shift, DM CRM Notes & Granular UI Hiders"
                 }
         );
         AuroraSupportCenterDialog.registerDiagnosticsProvider(
@@ -238,6 +242,38 @@ public final class InstagramSettingsDialog {
                 InstagramSettings.appliedCount(),
                 vi ? "vi" : "en"));
         heroFlow.addView(supportPill);
+
+        TextView themePill = makePill(
+                activity,
+                vi ? "Giao diện (14 Theme)" : "Theme Studio (14)",
+                0xFF312E81,
+                Color.WHITE,
+                dp);
+        themePill.setMinimumHeight(Math.round(44 * dp));
+        themePill.setOnClickListener(v -> AuroraThemeStudioDialog.show(
+                activity, igBrand, vi, () -> {
+                    dialog.dismiss();
+                    show(activity, onDismiss);
+                }));
+        heroFlow.addView(themePill);
+
+        final String curLang = AuroraConfig.getLanguageMode(activity);
+        TextView langPill = makePill(
+                activity,
+                vi ? "Ngôn ngữ (248)" : "Language (248)",
+                0xFF0369A1,
+                Color.WHITE,
+                dp);
+        langPill.setMinimumHeight(Math.round(44 * dp));
+        langPill.setOnClickListener(v -> AuroraLanguagePickerDialog.show(
+                activity, igBrand, curLang, chosen -> {
+                    AuroraConfig.setLanguageMode(activity, chosen);
+                    AuroraI18n.syncActiveLanguageMode(chosen);
+                    dialog.dismiss();
+                    show(activity, onDismiss);
+                }));
+        heroFlow.addView(langPill);
+
         heroCard.addView(heroFlow);
 
         // 3) Live Glass Search Bar
@@ -283,8 +319,10 @@ public final class InstagramSettingsDialog {
         final Runnable refreshHero = () -> {
             boolean paused = InstagramSettings.isMasterPaused();
             heroStats.setText(vi
-                    ? (InstagramSettings.activeCount() + " / " + InstagramSettings.appliedCount() + " tính năng đang bật")
-                    : (InstagramSettings.activeCount() + " / " + InstagramSettings.appliedCount() + " features active"));
+                    ? (InstagramSettings.activeCount() + " / " + InstagramSettings.appliedCount()
+                            + " tính năng đang bật • Móc: " + AuroraHookHealth.totalHookHits())
+                    : (InstagramSettings.activeCount() + " / " + InstagramSettings.appliedCount()
+                            + " features active • Hits: " + AuroraHookHealth.totalHookHits()));
             pausePill.setText(paused
                     ? (vi ? "Master Pause: ĐANG TẠM DỪNG" : "Master Pause: PAUSED")
                     : (vi ? "Master Pause: Đang hoạt động" : "Master Pause: Running"));

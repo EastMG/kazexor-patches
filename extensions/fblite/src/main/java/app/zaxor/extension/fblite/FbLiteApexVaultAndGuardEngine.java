@@ -38,6 +38,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import app.zaxor.aurora.AuroraComponents;
 import app.zaxor.aurora.AuroraHookHealth;
 
 public final class FbLiteApexVaultAndGuardEngine {
@@ -146,19 +147,25 @@ public final class FbLiteApexVaultAndGuardEngine {
             }
         } catch (Throwable ignored) {
         }
-        new AlertDialog.Builder(activity)
-                .setTitle(vi ? "Kho Tin Nhắn Chống Thu Hồi" : "Recalled Message Vault")
-                .setMessage(sb.toString())
-                .setPositiveButton("OK", null)
-                .setNeutralButton(vi ? "Xóa kho" : "Clear Vault", (d, w) -> {
+        AuroraComponents.showGlassMessageModal(
+                activity,
+                FbLiteSettingsDialog.brandSpec(activity),
+                vi ? "Kho Tin Nhắn Chống Thu Hồi" : "Recalled Message Vault",
+                vi ? "Bộ đệm vòng cục bộ offline (tối đa 200 tin)" : "Offline local ring buffer (up to 200 entries)",
+                sb.toString(),
+                false,
+                "OK", null,
+                vi ? "Xóa kho" : "Clear Vault",
+                () -> {
                     try {
                         activity.getSharedPreferences(VAULT_PREFS, Context.MODE_PRIVATE)
                                 .edit().remove(KEY_ENTRIES).apply();
                         Toast.makeText(activity, vi ? "Đã xóa sạch kho tin!" : "Vault cleared!", Toast.LENGTH_SHORT).show();
                     } catch (Throwable ignored) {
                     }
-                })
-                .show();
+                },
+                null, null
+        );
     }
 
     public static void applyForceSdrAntiHdr(Activity activity) {

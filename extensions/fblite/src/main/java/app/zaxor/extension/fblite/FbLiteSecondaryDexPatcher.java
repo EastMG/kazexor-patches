@@ -50,7 +50,7 @@ public final class FbLiteSecondaryDexPatcher {
     private static final List<TokenRule> RULES = new ArrayList<>();
 
     static {
-        // 1. Tier-2 Ghost Chat Anti-Seen (MSYS protocol action)
+        // 1. Tier-2 Ghost Chat Anti-Seen & Anti-Typing (MSYS protocol actions)
         RULES.add(new TokenRule(
                 FbLitePatchFeature.TIER2_GHOST_SEEN,
                 "msg.action.msyslite.MarkThreadAsRead",
@@ -61,9 +61,8 @@ public final class FbLiteSecondaryDexPatcher {
                 "FBLiteBusinessChatDisclosureSeenQuery",
                 "FBLiteBusinessChatDisclosureSeenQuer_"
         ));
-        // 2. Tier-2 Ghost Chat Anti-Typing (MSYS protocol action)
         RULES.add(new TokenRule(
-                FbLitePatchFeature.TIER2_GHOST_TYPING,
+                FbLitePatchFeature.TIER2_GHOST_SEEN,
                 "msg.action.msyslite.SendTypingIndication",
                 "msg.action.msyslite.SendTypingIndicatio_"
         ));
@@ -116,9 +115,9 @@ public final class FbLiteSecondaryDexPatcher {
                 "FBLiteGenAIWriteConsentMutation",
                 "FBLiteGenAIWriteConsentMutatio_"
         ));
-        // 7. Tier-2 Protocol Anti-Unsend Shield (MSYS GlobalMessageDelete)
+        // 7. Tier-2 Protocol Anti-Unsend Shield (MSYS GlobalMessageDelete — paired with Recalled Message Vault)
         RULES.add(new TokenRule(
-                FbLitePatchFeature.TIER2_ANTI_UNSEND,
+                FbLitePatchFeature.RECALLED_MESSAGE_VAULT,
                 "msg.action.msyslite.GlobalMessageDelete",
                 "msg.action.msyslite.GlobalMessageDelet_"
         ));

@@ -99,13 +99,9 @@ public final class FbLiteReelsAndFontEngine {
     /** Enforces native Android system fonts by clearing downloaded Meta font caches and resetting Typeface. */
     public static void applySystemFonts(Activity activity) {
         if (activity == null || activity.isFinishing()) return;
-        boolean blockMetaFonts = FbLiteSettings.isFeatureActive(FbLitePatchFeature.SYSTEM_FONT_OVERRIDE);
-        boolean feedSystemFont = FbLiteSettings.isFeatureActive(FbLitePatchFeature.FEED_SYSTEM_TYPEFACE);
-        if (!blockMetaFonts && !feedSystemFont) return;
+        if (!FbLiteSettings.isFeatureActive(FbLitePatchFeature.SYSTEM_FONT_OVERRIDE)) return;
 
-        if (blockMetaFonts) {
-            purgeDownloadedMetaFontDirs(activity);
-        }
+        purgeDownloadedMetaFontDirs(activity);
         View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
         if (decor instanceof ViewGroup) {
             applyTypefacePass((ViewGroup) decor, 0);
@@ -191,9 +187,7 @@ public final class FbLiteReelsAndFontEngine {
     /** Handles Empty Reels Profile Redirect & Direct Creator Profile Router in the active view tree. */
     public static void runCreatorProfileRoutingPass(Activity activity) {
         if (activity == null || activity.isFinishing()) return;
-        boolean emptyRedirect = FbLiteSettings.isFeatureActive(FbLitePatchFeature.EMPTY_REELS_PROFILE);
-        boolean directRouter = FbLiteSettings.isFeatureActive(FbLitePatchFeature.DIRECT_CREATOR_PROFILE);
-        if (!emptyRedirect && !directRouter) return;
+        if (!FbLiteSettings.isFeatureActive(FbLitePatchFeature.DIRECT_CREATOR_PROFILE)) return;
 
         long now = SystemClock.uptimeMillis();
         if (now - lastProfileRedirectMs < 2500L) return;
@@ -201,8 +195,8 @@ public final class FbLiteReelsAndFontEngine {
         View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
         if (!(decor instanceof ViewGroup)) return;
 
-        boolean hasEmptyReels = emptyRedirect && containsAnyText((ViewGroup) decor, EMPTY_REELS_MARKERS, 0);
-        boolean isCreatorReelsPage = directRouter && containsAnyText((ViewGroup) decor, CREATOR_REELS_HEADER_MARKERS, 0);
+        boolean hasEmptyReels = containsAnyText((ViewGroup) decor, EMPTY_REELS_MARKERS, 0);
+        boolean isCreatorReelsPage = containsAnyText((ViewGroup) decor, CREATOR_REELS_HEADER_MARKERS, 0);
 
         if (hasEmptyReels || isCreatorReelsPage) {
             View targetBtn = findClickableByText((ViewGroup) decor, MAIN_PROFILE_BUTTON_MARKERS, 0);

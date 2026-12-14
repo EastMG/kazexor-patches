@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/privacy/FbLiteTier2SecondaryDexPatches.kt
-// Kotlin / Morphe Patcher / 4 Clean-Room Tier-2 Secondary DEX Micro-Patcher patches (Ghost Seen/Typing, Protocol Ads, C2PA)
+// Kotlin / Morphe Patcher / 6 Clean-Room Tier-2 Secondary DEX Micro-Patcher patches (Ghost Read/Typing, Protocol Ads, C2PA, PYMK, Meta AI, Impression Telemetry)
 
 package app.zaxor.patches.fblite.privacy
 
@@ -22,8 +22,8 @@ import app.zaxor.patches.fblite.shared.markFbLiteFeatureApplied
 
 @Suppress("unused")
 val fbLiteProtocolGhostReadReceiptShieldPatch = bytecodePatch(
-    name = "Facebook Lite Protocol Ghost Read-Receipt Shield",
-    description = "Reversibly neutralizes msg.action.msyslite.MarkThreadAsRead inside unpacked Superpack secondary DEX files before ART loads them (100% non-root, Android 14+ DCL read-only safe).",
+    name = "Facebook Lite Protocol Ghost Read And Typing Shield",
+    description = "Reversibly neutralizes msg.action.msyslite.MarkThreadAsRead and SendTypingIndication inside unpacked Superpack secondary DEX files before ART loads them (100% non-root, Android 14+ DCL read-only safe).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FBLITE)
@@ -31,19 +31,6 @@ val fbLiteProtocolGhostReadReceiptShieldPatch = bytecodePatch(
     dependsOn(fbLiteSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_GHOST_SEEN) }
-}
-
-@Suppress("unused")
-val fbLiteProtocolGhostTypingShieldPatch = bytecodePatch(
-    name = "Facebook Lite Protocol Ghost Typing Shield",
-    description = "Reversibly neutralizes msg.action.msyslite.SendTypingIndication inside unpacked Superpack secondary DEX files before ART loads them.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_FBLITE)
-    category(CATEGORY_PRIVACY)
-    dependsOn(fbLiteSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_GHOST_TYPING) }
 }
 
 @Suppress("unused")
@@ -96,19 +83,6 @@ val fbLiteProtocolMetaAiConsentBlockerPatch = bytecodePatch(
     dependsOn(fbLiteSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_PROTOCOL_META_AI) }
-}
-
-@Suppress("unused")
-val fbLiteProtocolAntiUnsendShieldPatch = bytecodePatch(
-    name = "Facebook Lite Protocol Anti-Unsend Shield",
-    description = "Reversibly neutralizes msg.action.msyslite.GlobalMessageDelete inside unpacked Superpack secondary DEX files to block client-side global unsend actions.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_FBLITE)
-    category(CATEGORY_PRIVACY)
-    dependsOn(fbLiteSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markFbLiteFeatureApplied(FbLiteFeatureId.TIER2_ANTI_UNSEND) }
 }
 
 @Suppress("unused")

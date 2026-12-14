@@ -140,129 +140,103 @@ val photosProactiveAiModelPrefetchPatch = bytecodePatch(
     }
 }
 
-@Suppress("unused")
-val photosFloatingDockStoryTypographyPatch = bytecodePatch(
-    name = "Floating pill dock & Story typography",
-    description = "Hooks Google Photos' native FloatingTabBarLayout and StoryViewActivity plus Story font/Memories carousel flags so Aurora Floating Pill Dock and custom Story fonts apply live. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
+internal fun applyPhotosFloatingDockAndStoryTypographyHooks() {
+    var hookedAnchors = 0
 
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.FLOATING_DOCK_STORY_TYPOGRAPHY)
-        var hookedAnchors = 0
+    for (flagKey in STORY_TYPOGRAPHY_FLAGS) {
+        if (wirePhotosOptionalBooleanSupplier(flagKey, "STORY_TYPOGRAPHY_ON_SUPPLIER")) {
+            hookedAnchors++
+        }
+    }
 
-        for (flagKey in STORY_TYPOGRAPHY_FLAGS) {
-            if (wirePhotosOptionalBooleanSupplier(flagKey, "STORY_TYPOGRAPHY_ON_SUPPLIER")) {
+    // 1. Native FloatingTabBarLayout.onLayout(ZIIII)V hook -> PhotosHooks.onFloatingTabBarLaidOut(ViewGroup)
+    val tabBarCls = classDefByOrNull(FLOATING_TAB_BAR_DESC)
+    if (tabBarCls != null) {
+        val mutTabBar = mutableClassDefBy(FLOATING_TAB_BAR_DESC)
+        val onLayout = mutTabBar.methods.firstOrNull {
+            it.name == "onLayout" && it.returnType == "V" && it.parameterTypes.size == 5
+        }
+        if (onLayout != null && onLayout.implementation != null) {
+            val inserted = insertSafeReturnVoidHook(
+                method = onLayout,
+                invokeInstruction = "invoke-static {p0}, $HOOKS_CLASS->onFloatingTabBarLaidOut(Landroid/view/ViewGroup;)V",
+                patchLabel = "Photos FloatingTabBarLayout.onLayout",
+                0,
+            )
+            if (inserted > 0) {
                 hookedAnchors++
             }
         }
+    }
 
-        // 1. Native FloatingTabBarLayout.onLayout(ZIIII)V hook -> PhotosHooks.onFloatingTabBarLaidOut(ViewGroup)
-        val tabBarCls = classDefByOrNull(FLOATING_TAB_BAR_DESC)
-        if (tabBarCls != null) {
-            val mutTabBar = mutableClassDefBy(FLOATING_TAB_BAR_DESC)
-            val onLayout = mutTabBar.methods.firstOrNull {
-                it.name == "onLayout" && it.returnType == "V" && it.parameterTypes.size == 5
-            }
-            if (onLayout != null && onLayout.implementation != null) {
-                val inserted = insertSafeReturnVoidHook(
-                    method = onLayout,
-                    invokeInstruction = "invoke-static {p0}, $HOOKS_CLASS->onFloatingTabBarLaidOut(Landroid/view/ViewGroup;)V",
-                    patchLabel = "Photos FloatingTabBarLayout.onLayout",
-                    0,
-                )
-                if (inserted > 0) {
-                    hookedAnchors++
-                }
-            }
+    // 2. Native StoryViewActivity.onStart()V hook -> PhotosHooks.onStoryActivityStarted(Activity)
+    val storyCls = classDefByOrNull(STORY_VIEW_ACTIVITY_DESC)
+    if (storyCls != null) {
+        val mutStory = mutableClassDefBy(STORY_VIEW_ACTIVITY_DESC)
+        val onStart = mutStory.methods.firstOrNull {
+            it.name == "onStart" && it.returnType == "V" && it.parameterTypes.isEmpty()
         }
+        if (onStart != null && onStart.implementation != null) {
+            val insertIdx = onStart.photosIndexAfterSuperCall("onStart")
+            onStart.addInstruction(
+                insertIdx,
+                "invoke-static {p0}, $HOOKS_CLASS->onStoryActivityStarted(Landroid/app/Activity;)V",
+            )
+            hookedAnchors++
+        }
+    }
 
-        // 2. Native StoryViewActivity.onStart()V hook -> PhotosHooks.onStoryActivityStarted(Activity)
-        val storyCls = classDefByOrNull(STORY_VIEW_ACTIVITY_DESC)
-        if (storyCls != null) {
-            val mutStory = mutableClassDefBy(STORY_VIEW_ACTIVITY_DESC)
-            val onStart = mutStory.methods.firstOrNull {
-                it.name == "onStart" && it.returnType == "V" && it.parameterTypes.isEmpty()
-            }
-            if (onStart != null && onStart.implementation != null) {
-                val insertIdx = onStart.photosIndexAfterSuperCall("onStart")
-                onStart.addInstruction(
-                    insertIdx,
-                    "invoke-static {p0}, $HOOKS_CLASS->onStoryActivityStarted(Landroid/app/Activity;)V",
-                )
-                hookedAnchors++
-            }
-        }
-
-        if (hookedAnchors == 0) {
-            throw PatchException("Photos: No FloatingTabBarLayout, StoryViewActivity, or Story font anchors found.")
-        }
+    if (hookedAnchors == 0) {
+        throw PatchException("Photos: No FloatingTabBarLayout, StoryViewActivity, or Story font anchors found.")
     }
 }
 
-@Suppress("unused")
-val photosExternalUsbOtgBridgePatch = bytecodePatch(
-    name = "External SD & USB OTG gallery bridge",
-    description = "Unlocks removable SD card and USB OTG storage volumes inside Google Photos' local volume checks and pairs with a zero-root 2-phase SAF USB OTG / SD scanner inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_MEDIA_DCIM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
+internal fun applyPhotosExternalUsbOtgHooks() {
+    var hookedSites = 0
 
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.EXTERNAL_USB_OTG_BRIDGE)
-        var hookedSites = 0
-
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            if (AccessFlags.INTERFACE.isSet(cls.accessFlags) || AccessFlags.ABSTRACT.isSet(cls.accessFlags)) {
-                return@classDefForEach
-            }
-            for (m in cls.methods) {
-                val insns = m.implementation?.instructions?.toList() ?: continue
-                val targets = mutableListOf<Pair<Int, Int>>() // (moveIdx, resReg)
-                for (i in 0 until insns.size - 1) {
-                    val insn = insns[i]
-                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
-                    val ref = insn.photosMethodRef() ?: continue
-                    if (ref.definingClass != "Landroid/os/storage/StorageVolume;" ||
-                        ref.name != "isRemovable" ||
-                        ref.returnType != "Z" ||
-                        ref.parameterTypes.isNotEmpty()
-                    ) {
-                        continue
-                    }
-                    val next = insns[i + 1]
-                    if (next.opcode != Opcode.MOVE_RESULT) continue
-                    val resReg = (next as? OneRegisterInstruction)?.registerA ?: continue
-                    if (resReg < 16) {
-                        targets.add(Pair(i + 1, resReg))
-                    }
+    classDefForEach { cls ->
+        if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        if (AccessFlags.INTERFACE.isSet(cls.accessFlags) || AccessFlags.ABSTRACT.isSet(cls.accessFlags)) {
+            return@classDefForEach
+        }
+        for (m in cls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            val targets = mutableListOf<Pair<Int, Int>>() // (moveIdx, resReg)
+            for (i in 0 until insns.size - 1) {
+                val insn = insns[i]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = insn.photosMethodRef() ?: continue
+                if (ref.definingClass != "Landroid/os/storage/StorageVolume;" ||
+                    ref.name != "isRemovable" ||
+                    ref.returnType != "Z" ||
+                    ref.parameterTypes.isNotEmpty()
+                ) {
+                    continue
                 }
-                if (targets.isEmpty()) continue
-                val mut = photosMutable(app.zaxor.patches.photos.shared.PhotosMethodHit(cls, m))
-                for ((moveIdx, resReg) in targets.asReversed()) {
-                    mut.addInstructions(
-                        moveIdx + 1,
-                        """
-                            invoke-static {v$resReg}, $HOOKS_CLASS->onStorageVolumeRemovableCheck(Z)Z
-                            move-result v$resReg
-                        """.trimIndent(),
-                    )
-                    hookedSites++
+                val next = insns[i + 1]
+                if (next.opcode != Opcode.MOVE_RESULT) continue
+                val resReg = (next as? OneRegisterInstruction)?.registerA ?: continue
+                if (resReg < 16) {
+                    targets.add(Pair(i + 1, resReg))
                 }
             }
+            if (targets.isEmpty()) continue
+            val mut = photosMutable(app.zaxor.patches.photos.shared.PhotosMethodHit(cls, m))
+            for ((moveIdx, resReg) in targets.asReversed()) {
+                mut.addInstructions(
+                    moveIdx + 1,
+                    """
+                        invoke-static {v$resReg}, $HOOKS_CLASS->onStorageVolumeRemovableCheck(Z)Z
+                        move-result v$resReg
+                    """.trimIndent(),
+                )
+                hookedSites++
+            }
         }
+    }
 
-        if (hookedSites == 0) {
-            throw PatchException("Photos: No StorageVolume.isRemovable() call sites found for External SD / USB OTG bridge.")
-        }
+    if (hookedSites == 0) {
+        throw PatchException("Photos: No StorageVolume.isRemovable() call sites found for External SD / USB OTG bridge.")
     }
 }
 

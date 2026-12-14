@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLitePatchFeature.java
-// Java / Android API 26+ / 24 Clean-Room Facebook Lite feature descriptors & strict isApplied IDs
+// Java / Android API 26+ / 50 Clean-Room Facebook Lite feature descriptors & strict isApplied IDs
 
 package app.zaxor.extension.fblite;
 
@@ -265,40 +265,22 @@ public enum FbLitePatchFeature {
             "Thêm nút tải video chọn chất lượng HD/SD và tùy chọn tự động chuyển sang Reel kế tiếp.",
             false
     ),
-    EMPTY_REELS_PROFILE(
-            "fblite_empty_reels_profile",
-            Section.FEED_ADS,
-            "Empty Reels Profile Redirect",
-            "Tự mở trang cá nhân khi chưa có Reels",
-            "Automatically opens the creator's main profile when their Reels tab shows No reels yet.",
-            "Tự động chuyển sang trang cá nhân chính khi trang Reels của tác giả báo Chưa có thước phim nào.",
-            false
-    ),
     DIRECT_CREATOR_PROFILE(
             "fblite_direct_creator_profile",
             Section.FEED_ADS,
             "Direct Creator Profile Router",
             "Mở thẳng trang cá nhân chính của tác giả",
-            "Skips the standalone creator Reels shell and routes directly to their main profile.",
-            "Bỏ qua trang Reels riêng của tác giả và nhảy thẳng vào trang cá nhân chính đầy đủ.",
+            "Skips standalone or empty creator Reels shells and routes directly to their main profile.",
+            "Bỏ qua trang Reels riêng hoặc trống của tác giả và chuyển thẳng vào trang cá nhân chính đầy đủ.",
             false
     ),
     SYSTEM_FONT_OVERRIDE(
             "fblite_system_font_override",
             Section.APPEARANCE,
             "Native System Font Override",
-            "Ép dùng font hệ thống toàn app",
-            "Blocks downloaded Meta fonts (Optimistic, Instagram Sans) and enforces your Android system font.",
-            "Chặn tải font Meta (Optimistic, Instagram Sans) và buộc ứng dụng dùng font mặc định của máy.",
-            false
-    ),
-    FEED_SYSTEM_TYPEFACE(
-            "fblite_feed_system_typeface",
-            Section.APPEARANCE,
-            "Feed System Typeface Renderer",
-            "Vẽ chữ Bảng tin bằng font hệ thống",
-            "Renders news feed posts and comments with your native system sans-serif font instead of server fonts.",
-            "Hiển thị bài viết và bình luận trên Bảng tin bằng font hệ thống thay vì font server gửi xuống.",
+            "Ép dùng font hệ thống toàn app & Bảng tin",
+            "Blocks downloaded Meta fonts (Optimistic, Instagram Sans) and renders feed posts and comments with your native Android system font.",
+            "Chặn tải font Meta (Optimistic, Instagram Sans) và vẽ toàn bộ bài viết, bình luận Bảng tin bằng font hệ thống.",
             false
     ),
     COPY_TRANSLATE_STUDIO(
@@ -385,19 +367,10 @@ public enum FbLitePatchFeature {
     TIER2_GHOST_SEEN(
             "fblite_tier2_ghost_seen",
             Section.PRIVACY,
-            "Protocol Ghost Read-Receipt Shield",
-            "Chặn Đã xem (Anti-Seen tầng MSYS)",
-            "Disables msg.action.msyslite.MarkThreadAsRead inside unpacked secondary DEXes (takes effect on next restart).",
-            "Vô hiệu hóa msg.action.msyslite.MarkThreadAsRead trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
-            false
-    ),
-    TIER2_GHOST_TYPING(
-            "fblite_tier2_ghost_typing",
-            Section.PRIVACY,
-            "Protocol Ghost Typing Shield",
-            "Chặn Đang nhập (Anti-Typing tầng MSYS)",
-            "Disables msg.action.msyslite.SendTypingIndication inside unpacked secondary DEXes (takes effect on next restart).",
-            "Vô hiệu hóa msg.action.msyslite.SendTypingIndication trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
+            "Protocol Ghost Read & Typing Shield",
+            "Chặn Đã xem & Đang nhập (tầng MSYS)",
+            "Disables msg.action.msyslite.MarkThreadAsRead and SendTypingIndication inside unpacked secondary DEXes (takes effect on next restart).",
+            "Vô hiệu hóa MarkThreadAsRead và SendTypingIndication trong secondary DEX đã bung (áp dụng từ lần mở kế tiếp).",
             false
     ),
     TIER2_PROTOCOL_ADS(
@@ -436,15 +409,6 @@ public enum FbLitePatchFeature {
             "Vô hiệu hóa FBLiteGenAINuxConsentStatusQuery và FBLiteGenAIWriteConsentMutation ngay tầng GraphQL.",
             false
     ),
-    TIER2_ANTI_UNSEND(
-            "fblite_tier2_anti_unsend",
-            Section.PRIVACY,
-            "Protocol Anti-Unsend Shield",
-            "Chống thu hồi tin nhắn tầng MSYS",
-            "Neutralizes msg.action.msyslite.GlobalMessageDelete in unpacked secondary DEXes to block client-side global delete actions.",
-            "Vô hiệu hóa msg.action.msyslite.GlobalMessageDelete trong secondary DEX để chặn hành động thu hồi/xóa toàn cục phía client.",
-            false
-    ),
     TIER2_IMPRESSION_TELEMETRY(
             "fblite_tier2_impression_telemetry",
             Section.PRIVACY,
@@ -457,10 +421,10 @@ public enum FbLitePatchFeature {
     RECALLED_MESSAGE_VAULT(
             "fblite_recalled_message_vault",
             Section.PRIVACY,
-            "Recalled Message Vault",
-            "Kho lưu tin nhắn chống thu hồi cục bộ",
-            "Captures visible chat messages into an offline 200-entry ring buffer so you can read recalled messages in the Hub.",
-            "Chụp nhanh tin nhắn vào kho cục bộ offline (200 tin) để đọc lại ngay cả khi bị đối phương thu hồi.",
+            "Anti-Unsend & Recalled Message Vault",
+            "Chống thu hồi MSYS & Kho lưu tin nhắn",
+            "Neutralizes msg.action.msyslite.GlobalMessageDelete in secondary DEXes and captures visible chat messages into an offline 200-entry ring buffer in the Hub.",
+            "Vô hiệu hóa GlobalMessageDelete tầng MSYS và chụp nhanh tin nhắn vào kho cục bộ offline (200 tin) để đọc lại dù đối phương thu hồi.",
             false
     ),
     FORCE_SDR_ANTI_HDR(

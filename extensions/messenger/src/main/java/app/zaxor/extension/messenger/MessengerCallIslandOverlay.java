@@ -16,6 +16,7 @@ import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
 import android.animation.ValueAnimator;
 import android.annotation.TargetApi;
+import android.app.ActivityOptions;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -81,6 +82,7 @@ public final class MessengerCallIslandOverlay {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final long AUTO_DISMISS_MS = 38_000L;
     private static final long DEDUP_WINDOW_MS = 4_000L;
+    private static final long ACTION_COOLDOWN_MS = 6_000L;
     private static final String MIN_ISLAND_CHANNEL_ID = "zaxor_ios_call_island_min";
 
     private static volatile View activeIslandView;
@@ -92,6 +94,7 @@ public final class MessengerCallIslandOverlay {
     private static volatile int activeNotificationId = Integer.MIN_VALUE;
     private static volatile String lastShownCaller = "";
     private static volatile long lastShownMs = 0L;
+    private static volatile long lastActionMs = 0L;
 
     private static final Runnable AUTO_DISMISS_TASK = () -> dismissAnimated(true);
 
@@ -120,6 +123,9 @@ public final class MessengerCallIslandOverlay {
         if (activeIslandView != null && (activeNotificationId == Integer.MIN_VALUE || activeNotificationId == id)) {
             MAIN.post(() -> dismissAnimated(true));
         }
+        if (id == 20002) {
+            MessengerWave17ApexHelpers.dismissOngoingCallLiveActivity();
+        }
     }
 
     /** Dismisses the island when a VoIP foreground service stops foreground. */
@@ -127,13 +133,28 @@ public final class MessengerCallIslandOverlay {
         if (activeIslandView != null && activeNotificationId != Integer.MIN_VALUE) {
             MAIN.post(() -> dismissAnimated(true));
         }
+        MessengerWave17ApexHelpers.dismissOngoingCallLiveActivity();
     }
 
     private static Notification handleIncomingNotification(Context ctx, int notifId, Notification notification) {
         if (ctx == null || notification == null) return notification;
         if (!MessengerSettings.isActive(MessengerPatchFeature.X0R_IOS_CALL_ISLAND)) return notification;
         if (MessengerSettings.isActive(MessengerPatchFeature.X0R_SILENT_INCOMING_CALLS)) return notification;
+        // If Messenger transitioned to CALL_TYPE_ONGOING (2), immediately close ringing island & trigger Live Activity pill!
+        if (notification.extras != null && notification.extras.getInt("android.callType", 0) == 2) {
+            if (activeIslandView != null) {
+                MAIN.post(() -> dismissAnimated(true));
+            }
+            PendingIntent hangPi = getExtraPendingIntent(notification.extras, "android.hangUpIntent");
+            MessengerWave17ApexHelpers.showOngoingCallLiveActivity(
+                    ctx, extractCallerName(notification), hangPi, notification.contentIntent);
+            return notification;
+        }
         if (!isIncomingCallNotification(notification)) return notification;
+        if (MessengerSettings.isActive(MessengerPatchFeature.X0R_STRANGER_CALL_SHIELD)
+                && MessengerWave17ApexHelpers.shouldShieldStrangerCall(extractCallerName(notification), "")) {
+            return buildSilentPlaceholderNotification(ctx.getApplicationContext(), notification, extractCallerName(notification));
+        }
         if (!Settings.canDrawOverlays(ctx)) {
             MessengerLogger.w("Call Island skipped (fallback to stock banner): SYSTEM_ALERT_WINDOW not granted");
             return notification;
@@ -141,6 +162,10 @@ public final class MessengerCallIslandOverlay {
 
         final String caller = extractCallerName(notification);
         final long now = System.currentTimeMillis();
+        // Suppress re-popping during the 6-second transition window right after Accept / Decline!
+        if ((now - lastActionMs) < ACTION_COOLDOWN_MS) {
+            return buildSilentPlaceholderNotification(ctx.getApplicationContext(), notification, caller);
+        }
         if (activeIslandView != null
                 && caller.equals(lastShownCaller)
                 && (now - lastShownMs) < DEDUP_WINDOW_MS) {
@@ -880,10 +905,19 @@ public final class MessengerCallIslandOverlay {
     }
 
     private static void firePendingIntent(PendingIntent pi) {
+        lastActionMs = System.currentTimeMillis();
         if (pi == null) return;
         try {
-            pi.send();
-        } catch (Throwable ignored) {}
+            if (Build.VERSION.SDK_INT >= 34) {
+                Api34PendingIntentHelper.sendAllowBal(pi);
+            } else {
+                pi.send();
+            }
+        } catch (Throwable ignored) {
+            try {
+                pi.send();
+            } catch (Throwable ignored2) {}
+        }
     }
 
     private static int getStatusBarHeight(Context ctx) {
@@ -1208,6 +1242,16 @@ public final class MessengerCallIslandOverlay {
                 lp.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
                 lp.setBlurBehindRadius(radiusPx);
             } catch (Throwable ignored) {}
+        }
+    }
+
+    @TargetApi(34)
+    private static final class Api34PendingIntentHelper {
+        static void sendAllowBal(PendingIntent pi) throws PendingIntent.CanceledException {
+            ActivityOptions opts = ActivityOptions.makeBasic();
+            opts.setPendingIntentBackgroundActivityStartMode(
+                    ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
+            pi.send(opts.toBundle());
         }
     }
 }

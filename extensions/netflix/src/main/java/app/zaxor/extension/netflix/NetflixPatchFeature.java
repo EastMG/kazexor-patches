@@ -389,6 +389,17 @@ public enum NetflixPatchFeature {
             "Chặn các hộp thoại/banner rác từ server (mời nâng cấp gói, khảo sát, thêm thành viên); vẫn chừa cảnh báo tài khoản bắt buộc trừ khi bạn chọn chặn hết.",
             "Suppresses server-pushed UMA promo/upsell modals and banners while preserving blocking account alerts unless overridden."
     ),
+    HOUSEHOLD_PROMPT_GUARD(
+            "household_prompt_guard",
+            "nf_household_prompt_guard",
+            false,
+            Section.ADS_DECLUTTER,
+            false,
+            "Ẩn thông báo xác minh Hộ Gia Đình & Du Lịch",
+            "Hide Household & travel verification prompts",
+            "Chặn hộp thoại xác minh Hộ Gia Đình (Household), nhận nhầm vị trí và mã du lịch trên cả CLCS lẫn UMA mà vẫn giữ nguyên các màn hình đăng nhập/hợp lệ khác.",
+            "Suppresses Netflix Household, misdetection, and travel verification prompts across CLCS interstitials and UMA alerts while preserving normal auth/account flows."
+    ),
     SANITIZE_SHARE_LINKS(
             "sanitize_share_links",
             "nf_sanitize_share_links",

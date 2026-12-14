@@ -24,8 +24,8 @@ import app.zaxor.patches.fblite.shared.markFbLiteFeatureApplied
 
 @Suppress("unused")
 val fbLiteRecalledMessageVaultPatch = bytecodePatch(
-    name = "Facebook Lite Recalled Message Vault",
-    description = "Captures visible chat messages into a local offline 200-entry ring buffer viewable in Aurora Hub even after server-side unsend.",
+    name = "Facebook Lite Anti-Unsend And Recalled Message Vault",
+    description = "Neutralizes msg.action.msyslite.GlobalMessageDelete inside unpacked Superpack secondary DEX files and captures visible chat messages into an offline 200-entry ring buffer viewable in Aurora Hub.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FBLITE)

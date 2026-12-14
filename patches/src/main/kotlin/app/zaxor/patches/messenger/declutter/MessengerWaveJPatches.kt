@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/declutter/MessengerWaveJPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave J: Deep Declutter & KillSwitch Surgeon (19 patches)
+// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave J: Deep Declutter & KillSwitch Surgeon (4 curated suites covering 19 Hub toggles)
 
 package app.zaxor.patches.messenger.declutter
 
@@ -15,7 +15,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_DECLUTTER
-import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.messenger.shared.MessengerConstants.COMPATIBILITY_MESSENGER
 import app.zaxor.patches.messenger.shared.MessengerConstants.EXTENSION_FILE
 import app.zaxor.patches.messenger.shared.MessengerFeatureId
@@ -93,25 +92,9 @@ private val QUICKSNAP_SURFACE_GATES = setOf(
 )
 
 @Suppress("unused")
-val x0rComposerToolsInPlusPatch = bytecodePatch(
-    name = "Collapse composer tools into + drawer",
-    description = "Tucks secondary camera, gallery, and voice buttons into the + drawer so your message input bar stays wide and uncluttered. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_COMPOSER_TOOLS_IN_PLUS)
-    }
-}
-
-@Suppress("unused")
-val x0rHideAvatarStickersPatch = bytecodePatch(
-    name = "Strip Avatar 3D sticker tray",
-    description = "Removes Meta's 3D Avatar sticker tab and Avatar sticker suggestion rows from Messenger's sticker picker. [Toggle in Settings: Restart]",
+val x0rBusinessAiClutterSurgeonPatch = bytecodePatch(
+    name = "Business & AI chat clutter surgeon",
+    description = "Strips 3D Avatar stickers, business quick-reply/typing suggestions, inline event prompts, and mini-games in calls via individual Hub switches. [Toggle in Settings: Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -121,83 +104,22 @@ val x0rHideAvatarStickersPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_AVATAR_STICKERS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_AVATAR_STICKERS, AVATAR_STICKER_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideBusinessReplySuggestionsPatch = bytecodePatch(
-    name = "Suppress business quick-reply chips",
-    description = "Hides automated quick-reply chips and icebreaker prompts inside business page conversations. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_BUSINESS_REPLY_SUGGESTIONS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_BUSINESS_REPLY_SUGGESTIONS, BUSINESS_REPLY_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideBusinessTypingSuggestionsPatch = bytecodePatch(
-    name = "Suppress business typing suggestions",
-    description = "Disables automated business typing completions and re-engagement prompts in business chats. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_BUSINESS_TYPING_SUGGESTIONS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_EVENT_PROMPTS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_GAMES_IN_CALLS)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_AVATAR_STICKERS, AVATAR_STICKER_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_BUSINESS_REPLY_SUGGESTIONS, BUSINESS_REPLY_GATES, required = false)
         hookPluginGates(MessengerFeatureId.X0R_HIDE_BUSINESS_TYPING_SUGGESTIONS, BUSINESS_TYPING_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_EVENT_PROMPTS, EVENT_PROMPT_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_GAMES_IN_CALLS, GAMES_IN_CALLS_GATES, required = false)
     }
 }
 
 @Suppress("unused")
-val x0rHideCallButtonsPatch = bytecodePatch(
-    name = "Hide header audio & video call buttons",
-    description = "Removes the audio and video call icons from the top conversation header bar to prevent accidental calls. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CALL_BUTTONS)
-        if (!ensureCallButtonsHooked()) {
-            throw PatchException("Messenger x0rHideCallButtons: Could not locate call button builders")
-        }
-    }
-}
-
-@Suppress("unused")
-val x0rHideChatMenuItemsPatch = bytecodePatch(
-    name = "Clean thread info menu rows",
-    description = "Hides cluttered secondary rows (Word Effects, Meta AI, Shared Albums) inside the conversation info screen. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CHAT_MENU_ITEMS)
-    }
-}
-
-@Suppress("unused")
-val x0rHideChatMomentsPatch = bytecodePatch(
-    name = "Hide Chat Moments cards",
-    description = "Suppresses Chat Moments jewel suggestions and Moments folder entries across Messenger. [Toggle in Settings: Restart]",
+val x0rInboxMomentsDeclutterSuitePatch = bytecodePatch(
+    name = "Inbox & Moments declutter suite",
+    description = "Removes Chat Moments cards, joined community folders, recent Reels in Search, recent photo tray cards, Your Story share targets, and Quicksnap surfaces. [Toggle in Settings: Live/Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -207,148 +129,23 @@ val x0rHideChatMomentsPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CHAT_MOMENTS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_CHAT_MOMENTS, CHAT_MOMENTS_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideCustomizeShortcutsPatch = bytecodePatch(
-    name = "Hide Customize theme shortcuts",
-    description = "Hides repetitive Customize theme and chat-style upsell prompts inside thread settings. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CUSTOMIZE_SHORTCUTS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_CUSTOMIZE_SHORTCUTS, CUSTOMIZE_SHORTCUT_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideEventPromptsPatch = bytecodePatch(
-    name = "Suppress chat event prompts",
-    description = "Blocks inline event creation banners and reminder cards inside Messenger conversations. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_EVENT_PROMPTS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_EVENT_PROMPTS, EVENT_PROMPT_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideGamesInCallsPatch = bytecodePatch(
-    name = "Disable games & challenges in calls",
-    description = "Removes mini-games, daily game challenges, and game launcher shortcuts from calls and chats. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_GAMES_IN_CALLS)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_GAMES_IN_CALLS, GAMES_IN_CALLS_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideJoinedCommunitiesPatch = bytecodePatch(
-    name = "Hide joined community folders",
-    description = "Hides joined Community chat folders from the Messenger navigation drawer and inbox sidebar. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_JOINED_COMMUNITIES)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_JOINED_COMMUNITIES, JOINED_COMMUNITIES_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rHideMarkAsReadActionPatch = bytecodePatch(
-    name = "Hide Mark as read in chat menu",
-    description = "Removes the Mark as read row from the chat list long-press menu to prevent accidentally clearing unread chats. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_MARK_AS_READ_ACTION)
-        ensureChatLongPressMenuHooked()
-    }
-}
-
-@Suppress("unused")
-val x0rHideBlockedListAvatarsPatch = bytecodePatch(
-    name = "Mask avatars on Blocked list",
-    description = "Hides contact profile pictures when viewing Messenger's Blocked Users list. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_PRIVACY)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_BLOCKED_LIST_AVATARS)
-    }
-}
-
-@Suppress("unused")
-val x0rHideProfileMenuItemsPatch = bytecodePatch(
-    name = "Clean Profile & Drawer menu rows",
-    description = "Hides promotional and unused rows (Orders, Marketplace, Meta Verified) inside Messenger's profile drawer. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_PROFILE_MENU_ITEMS)
-    }
-}
-
-@Suppress("unused")
-val x0rHideRecentReelsSearchPatch = bytecodePatch(
-    name = "Hide recent Reels in Search",
-    description = "Filters recent Reels and Watch video rows out of Messenger Search results. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_RECENT_REELS_SEARCH)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_RECENT_PHOTO_CARD)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_YOUR_STORY_SHARE)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_DISABLE_QUICKSNAP_SURFACES)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_CHAT_MOMENTS, CHAT_MOMENTS_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_JOINED_COMMUNITIES, JOINED_COMMUNITIES_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_YOUR_STORY_SHARE, YOUR_STORY_SHARE_GATES, required = false)
+        hookPluginGates(MessengerFeatureId.X0R_DISABLE_QUICKSNAP_SURFACES, QUICKSNAP_SURFACE_GATES, required = false)
         ensureSearchSectionsHooked()
     }
 }
 
 @Suppress("unused")
-val x0rHideNewMessageButtonPatch = bytecodePatch(
-    name = "Hide compose new-message button",
-    description = "Removes the compose new-message pencil button from the top inbox title bar. [Toggle in Settings: Live]",
+val x0rChatProfileMenuDeclutterSuitePatch = bytecodePatch(
+    name = "Chat & Profile menu declutter suite",
+    description = "Lets you hide header audio/video call buttons, thread info rows, Customize theme upsells, Mark as read in long-press menus, and noisy Profile drawer rows. [Toggle in Settings: Live/Restart]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
@@ -357,57 +154,34 @@ val x0rHideNewMessageButtonPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CALL_BUTTONS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CHAT_MENU_ITEMS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_CUSTOMIZE_SHORTCUTS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_MARK_AS_READ_ACTION)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_PROFILE_MENU_ITEMS)
+        if (!ensureCallButtonsHooked()) {
+            throw PatchException("Messenger x0rChatProfileMenuDeclutterSuite: Could not locate call button builders")
+        }
+        hookPluginGates(MessengerFeatureId.X0R_HIDE_CUSTOMIZE_SHORTCUTS, CUSTOMIZE_SHORTCUT_GATES, required = false)
+        ensureChatLongPressMenuHooked()
+    }
+}
+
+@Suppress("unused")
+val x0rComposerBlockedPrivacyTidyPatch = bytecodePatch(
+    name = "Composer & blocked-list privacy tidy",
+    description = "Collapses secondary composer tools into the + drawer, hides the top new-message pencil button, and masks contact avatars on the Blocked Users list. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MESSENGER)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(messengerSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_COMPOSER_TOOLS_IN_PLUS)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_BLOCKED_LIST_AVATARS)
         markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_NEW_MESSAGE_BUTTON)
         ensureTitleBarButtonsHooked()
-    }
-}
-
-@Suppress("unused")
-val x0rHideRecentPhotoCardPatch = bytecodePatch(
-    name = "Hide recent photo tray card",
-    description = "Hides the recent-photo suggestion card that pops up inside conversations after taking a screenshot or photo. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_RECENT_PHOTO_CARD)
-    }
-}
-
-@Suppress("unused")
-val x0rHideYourStorySharePatch = bytecodePatch(
-    name = "Hide Your Story in share sheet",
-    description = "Removes the Your Story target from share and forward sheets to prevent accidental public Story posts. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_HIDE_YOUR_STORY_SHARE)
-        hookPluginGates(MessengerFeatureId.X0R_HIDE_YOUR_STORY_SHARE, YOUR_STORY_SHARE_GATES, required = false)
-    }
-}
-
-@Suppress("unused")
-val x0rDisableQuicksnapSurfacesPatch = bytecodePatch(
-    name = "Disable Quicksnap & Instants surfaces",
-    description = "Disables Quicksnap toolbar buttons, Close Friends Feed tabs, and reaction prompts across Messenger. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.X0R_DISABLE_QUICKSNAP_SURFACES)
-        hookPluginGates(MessengerFeatureId.X0R_DISABLE_QUICKSNAP_SURFACES, QUICKSNAP_SURFACE_GATES, required = false)
     }
 }

@@ -12,36 +12,25 @@
 package app.zaxor.patches.photos
 
 import app.zaxor.patches.photos.feed.photosCustomizeBottomNavPatch
-import app.zaxor.patches.photos.feed.photosExternalUsbOtgBridgePatch
-import app.zaxor.patches.photos.feed.photosFilenameExifDateGpsRestorerPatch
-import app.zaxor.patches.photos.feed.photosFloatingDockStoryTypographyPatch
 import app.zaxor.patches.photos.feed.photosHideAiToolsPatch
 import app.zaxor.patches.photos.feed.photosHideMemoriesCarouselPatch
-import app.zaxor.patches.photos.feed.photosHidePrintOffersPatch
 import app.zaxor.patches.photos.feed.photosHideStoragePromosPatch
 import app.zaxor.patches.photos.feed.photosImmichWebdavNasBridgePatch
 import app.zaxor.patches.photos.feed.photosLocalFaceClusteringFiltersPatch
 import app.zaxor.patches.photos.feed.photosProVideoBoostRelightingPatch
 import app.zaxor.patches.photos.feed.photosProactiveAiModelPrefetchPatch
-import app.zaxor.patches.photos.feed.photosQuickShareProfilesPatch
 import app.zaxor.patches.photos.feed.photosRawRetentionLockedFolderGuardPatch
 import app.zaxor.patches.photos.feed.photosRemoveTelemetryPatch
 import app.zaxor.patches.photos.feed.photosRestoreCreationsArchivePatch
-import app.zaxor.patches.photos.feed.photosSmartBackupGraceWindowPatch
-import app.zaxor.patches.photos.feed.photosSmartScreenshotAutoExpiryPatch
 import app.zaxor.patches.photos.media.photosDcimBackupControlPatch
 import app.zaxor.patches.photos.media.photosIndependentMediaScannerPatch
 import app.zaxor.patches.photos.media.photosLift200MbCapPatch
-import app.zaxor.patches.photos.media.photosOnlyRealCameraDcimPatch
-import app.zaxor.patches.photos.media.photosSmartPowerNetworkBackupPatch
 import app.zaxor.patches.photos.media.photosTimelineFolderFilterPatch
 import app.zaxor.patches.photos.media.photosVideoUploadCapAndFilterPatch
 import app.zaxor.patches.photos.privacy.photosBiometricAppLockPatch
 import app.zaxor.patches.photos.privacy.photosCleanSharePrivacyPatch
 import app.zaxor.patches.photos.privacy.photosRecentsPrivacyShieldPatch
 import app.zaxor.patches.photos.privacy.photosSafeDeleteCloudGuardPatch
-import app.zaxor.patches.photos.privacy.photosSanitizeSharedLinksPatch
-import app.zaxor.patches.photos.settings.photosCacheDiagnosticsCleanerPatch
 import app.zaxor.patches.photos.settings.photosPhenotypeLabPatch
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.settings.photosStorageHygieneCleanerPatch
@@ -54,9 +43,6 @@ import app.zaxor.patches.photos.system.photosDeviceProfileSpoofPatch
 import app.zaxor.patches.photos.system.photosDisablePlayAutoUpdatesPatch
 import app.zaxor.patches.photos.system.photosGmsCoreSupportPatch
 import app.zaxor.patches.photos.viewer.photosAmoledDarkThemePatch
-import app.zaxor.patches.photos.viewer.photosDisableGridVideoAutoplayPatch
-import app.zaxor.patches.photos.viewer.photosDisableUltraHdrBoostPatch
-import app.zaxor.patches.photos.viewer.photosDoubleBackExitPatch
 import app.zaxor.patches.photos.viewer.photosHideConfirmCastButtonPatch
 import app.zaxor.patches.photos.viewer.photosHighRefreshKeepAwakePatch
 import app.zaxor.patches.photos.viewer.photosLiveExifHudPatch
@@ -76,61 +62,47 @@ import org.xml.sax.InputSource
 class PhotosExtensionSyncTest {
 
     private val allPatches = listOf(
-        // Settings & Hygiene (4)
+        // Settings & Hygiene (3)
         photosSettingsMenuPatch,
         photosStorageHygieneCleanerPatch,
-        photosCacheDiagnosticsCleanerPatch,
         photosPhenotypeLabPatch,
-        photosSmartScreenshotAutoExpiryPatch,
-        // Clean, AI, Promos & Navigation (7)
+        // Clean, AI, Promos & Navigation (6)
         photosHideAiToolsPatch,
         photosHideStoragePromosPatch,
         photosHideMemoriesCarouselPatch,
-        photosHidePrintOffersPatch,
         photosCustomizeBottomNavPatch,
         photosRemoveTelemetryPatch,
         photosRestoreCreationsArchivePatch,
-        // Camera & Local Media (8)
-        photosOnlyRealCameraDcimPatch,
+        // Camera & Local Media (6)
         photosDcimBackupControlPatch,
         photosIndependentMediaScannerPatch,
         photosLift200MbCapPatch,
         photosVideoUploadCapAndFilterPatch,
-        photosSmartPowerNetworkBackupPatch,
         photosTimelineFolderFilterPatch,
-        photosExternalUsbOtgBridgePatch,
         photosLocalFaceClusteringFiltersPatch,
-        photosSmartBackupGraceWindowPatch,
-        photosFilenameExifDateGpsRestorerPatch,
-        // Viewer & Display (12)
+        // Viewer & Display (8)
         photosAmoledDarkThemePatch,
         photosHighRefreshKeepAwakePatch,
         photosViewerBrightnessNightDimmerPatch,
-        photosDisableUltraHdrBoostPatch,
         photosHideConfirmCastButtonPatch,
-        photosDoubleBackExitPatch,
         photosViewerSwipeGesturesPatch,
         photosLiveExifHudPatch,
         photosVideoPlaybackControlsPatch,
-        photosDisableGridVideoAutoplayPatch,
-        photosFloatingDockStoryTypographyPatch,
         photosProVideoBoostRelightingPatch,
-        // Privacy & Security (6)
+        // Privacy & Security (5)
         photosCleanSharePrivacyPatch,
-        photosSanitizeSharedLinksPatch,
         photosBiometricAppLockPatch,
         photosRecentsPrivacyShieldPatch,
         photosSafeDeleteCloudGuardPatch,
         photosRawRetentionLockedFolderGuardPatch,
-        photosQuickShareProfilesPatch,
-        // MicroG & System (6)
+        // MicroG & System (7)
         photosDeviceProfileSpoofPatch,
         photosGmsCoreSupportPatch,
+        photosProactiveAiModelPrefetchPatch,
+        photosImmichWebdavNasBridgePatch,
         photosChangePackageNamePatch,
         photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
-        photosProactiveAiModelPrefetchPatch,
-        photosImmichWebdavNasBridgePatch,
     )
 
     private val optInPatches = setOf(
@@ -160,8 +132,8 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(49, allPatches.size, "Expected 49 modular Google Photos Studio & Feature patches (46 default ON + 3 opt-in OFF).")
-        assertEquals(49, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(35, allPatches.size, "Expected 35 consolidated Google Photos Studio & Feature patches (32 default ON + 3 opt-in OFF).")
+        assertEquals(35, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -356,7 +328,7 @@ class PhotosExtensionSyncTest {
         assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("hybrid_4k_ai") == true)
         assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("pixel_10_pro_xl") == true)
 
-        assertEquals("4K video upload cap & smart backup filter", photosVideoUploadCapAndFilterPatch.name)
+        assertEquals("Smart 4K upload cap, grace window & power guard", photosVideoUploadCapAndFilterPatch.name)
         assertTrue(photosVideoUploadCapAndFilterPatch.default)
         assertEquals("-1", photosVideoUploadCapAndFilterPatch.options["videoBackupCapMb"].default)
 
@@ -364,14 +336,14 @@ class PhotosExtensionSyncTest {
         assertFalse(photosCustomAppNameAndIconsPatch.default)
         assertEquals("prism", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
 
-        assertEquals("Clean share & EXIF privacy guard", photosCleanSharePrivacyPatch.name)
+        assertEquals("Clean share, EXIF scrub, link sanitizer & profiles", photosCleanSharePrivacyPatch.name)
         assertTrue(photosCleanSharePrivacyPatch.default)
 
-        assertEquals("Customize bottom navigation tabs", photosCustomizeBottomNavPatch.name)
+        assertEquals("Customize bottom nav, floating dock & Story fonts", photosCustomizeBottomNavPatch.name)
         assertTrue(photosCustomizeBottomNavPatch.default)
         assertEquals(true, photosCustomizeBottomNavPatch.options["hideAskTab"].default)
 
-        assertEquals("Video playback speed, loop & autoplay guard", photosVideoPlaybackControlsPatch.name)
+        assertEquals("Video speed, loop, autoplay & grid preview guard", photosVideoPlaybackControlsPatch.name)
         assertTrue(photosVideoPlaybackControlsPatch.default)
         assertEquals("100", photosVideoPlaybackControlsPatch.options["defaultVideoSpeedX100"].default)
     }

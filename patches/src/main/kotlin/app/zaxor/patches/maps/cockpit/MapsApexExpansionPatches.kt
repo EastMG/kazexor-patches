@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/maps/cockpit/MapsApexExpansionPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 100% Clean-Room KazeXor Google Maps 13-Patch Apex Expansion Suite
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 100% Clean-Room KazeXor Google Maps 6-Suite Apex Expansion
 
 package app.zaxor.patches.maps.cockpit
 
@@ -29,14 +29,10 @@ import app.zaxor.patches.maps.shared.MapsPatchKernel.markMapsPatched
 import app.zaxor.patches.maps.shared.mapsEl
 import org.w3c.dom.Element
 
-// -----------------------------------------------------------------------------
-// 1. Collapsed Search Sheet & Elevated Nav Controls
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsNavLayoutPolishPatch = patch(
-    name = "Collapsed Search Sheet & Elevated Nav Controls",
-    description = "Starts Maps with the bottom search sheet cleanly collapsed, elevates right-side navigation buttons for easier reach, and hides redundant Assistant triggers.",
+val mapsNavLayoutAndPoiDiscoveryPatch = patch(
+    name = "Collapsed Search, Elevated Nav Controls & Full POI Discovery",
+    description = "Starts Maps with the bottom search sheet collapsed, elevates right-side navigation controls, hides Assistant triggers, keeps 3D buildings & all POI icons visible, and adds Label chips & review badges.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -46,60 +42,14 @@ val mapsNavLayoutPolishPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
-        markMapsPatched("navLayoutPolishPatched")
+        markMapsPatched("navLayoutPolishPatched", "mapPoiDiscoveryPatched")
     }
 }
 
-// -----------------------------------------------------------------------------
-// 2. Full Map POI Icons, 3D Buildings & Search Review Badges
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsPoiDiscoveryPatch = patch(
-    name = "Full Map POI Icons, 3D Buildings & Search Review Badges",
-    description = "Keeps 3D buildings and map POI icons visible during navigation, surfaces saved Label quick-suggestion chips, and formats navigation search review badges.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_DISPLAY)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        markMapsPatched("mapPoiDiscoveryPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 3. Universal Nav Vehicle Avatar & Smooth Tunnel Arrow
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsUniversalVehicleAvatarPatch = patch(
-    name = "Universal Nav Vehicle Avatar & Smooth Tunnel Arrow",
-    description = "Unlocks custom navigation vehicle avatars (Smooth Arrow, Coupe, Moto GP, Ditto) across all travel modes with 60/120Hz heading smoothing and tunnel rhythm pulse.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_COCKPIT)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        markMapsPatched("vehicleAvatarPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 4. Hybrid Dark-Menu Light-Map Theme, Freeform & Status Strip
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsHybridThemeAndFreeformPatch = patch(
-    name = "Hybrid Dark-Menu Light-Map Theme, Freeform & Status Strip",
-    description = "Adds Hybrid Theme (AMOLED dark menus with crisp daylight map), 1-tap Floating Freeform Maps Window launcher, live Battery % icon, and Speed-Limit sign badge.",
+val mapsVehicleAvatarHybridFreeformPatch = patch(
+    name = "Universal Nav Vehicle Avatar, Hybrid Theme & Freeform Status",
+    description = "Unlocks Smooth Arrow, Coupe, Moto GP & Ditto avatars across all travel modes with tunnel rhythm pulse, Hybrid Dark-Menu/Light-Map theme, Floating Freeform window, battery icon, and speed-limit sign.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -110,22 +60,18 @@ val mapsHybridThemeAndFreeformPatch = patch(
     execute {
         ensureMapsLifecycleHooked()
         ensureMapsMaterial3ThemeBridged()
-        markMapsPatched("hybridAndStatusPatched")
+        markMapsPatched("vehicleAvatarPatched", "hybridAndStatusPatched")
     }
 }
 
-// -----------------------------------------------------------------------------
-// 5. Native Media Panel Unlocker & Morphe YTM Bridge
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsUniversalMediaPanelPatch = patch(
-    name = "Native Media Panel Unlocker & Morphe YTM Bridge",
-    description = "Adds package visibility for Morphe/ReVanced YouTube Music & third-party music apps and renders a closable Live Now-Playing media card inside Maps.",
+val mapsMediaPanelAccountVaultPatch = patch(
+    name = "Native Media Panel, Morphe YTM, Account Vault & Send to Car",
+    description = "Unlocks Morphe/ReVanced YouTube Music & third-party media visibility with a closable Live Now-Playing card, deeply trims Google account sheet bloat, adds Account Switcher, Map Data Vault, and Send-to-Car.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_COCKPIT)
+    category(CATEGORY_PRIVACY)
     dependsOn(mapsAuroraHubSuitePatch)
     extendWith(EXTENSION_FILE)
 
@@ -159,49 +105,25 @@ val mapsUniversalMediaPanelPatch = patch(
                 }
             }
         }
-        markMapsPatched("universalMediaPanelPatched")
+        markMapsPatched("universalMediaPanelPatched", "accountVaultPatched")
     }
 }
 
-// -----------------------------------------------------------------------------
-// 6. Account Sheet Trimmer, Multi-Account & Map Data Vault
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsAccountVaultAndSendToCarPatch = patch(
-    name = "Account Sheet Trimmer, Multi-Account & Map Data Vault",
-    description = "Deeply trims Google account sheet bloat, adds a 1-tap Google/MicroG Account Switcher, offline Map Data Backup/Restore Vault, and Send-to-Car location handoff.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        markMapsPatched("accountVaultPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 7. Manifest Permission Trimmer & Background Position Priority
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsPermissionTrimmerAndPriorityPatch = patch(
-    name = "Manifest Permission Trimmer & Background Position Priority",
-    description = "Opt-in static Manifest trimmer removing non-essential Ad-ID/activity-recognition permissions plus live GPS Position Priority & background location keep-alive.",
+val mapsPermissionTrimmerAndLegacyBackportPatch = patch(
+    name = "Manifest Permission Trimmer & Android 9/10 Cert Backport",
+    description = "Opt-in static Manifest trimmer removing non-essential Ad-ID/activity-recognition permissions, GPS Position Priority, standalone Play Protect Uncertified bypass, and Android 9/10 (minSdk 28) backport.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_PRIVACY)
+    category(CATEGORY_SYSTEM)
     dependsOn(mapsAuroraHubSuitePatch)
     extendWith(EXTENSION_FILE)
 
     execute {
         ensureMapsLifecycleHooked()
         ensureMapsLocationManagerHooked()
+        ensureDeviceCertificationGuardInstalled()
         val trimPermissions = setOf(
             "com.google.android.gms.permission.AD_ID",
             "android.permission.ACCESS_ADSERVICES_AD_ID",
@@ -222,30 +144,6 @@ val mapsPermissionTrimmerAndPriorityPatch = patch(
             for (el in toRemove) {
                 el.parentNode?.removeChild(el)
             }
-        }
-        markMapsPatched("permissionPriorityPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 8. Device Certification Bypass & Android 9/10 Legacy Backport
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsLegacyCertBackportPatch = patch(
-    name = "Device Certification Bypass & Android 9/10 Legacy Backport",
-    description = "Installs standalone Play Protect / UncertifiedDeviceActivity bypass for uncertified head-units & custom ROMs and relaxes manifest minSdk down to Android 9 (API 28).",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        ensureDeviceCertificationGuardInstalled()
-        document("AndroidManifest.xml").use { manifest ->
             val usesSdkNodes = manifest.getElementsByTagName("uses-sdk")
             if (usesSdkNodes.length > 0) {
                 val sdkEl = usesSdkNodes.item(0) as? Element
@@ -255,61 +153,32 @@ val mapsLegacyCertBackportPatch = patch(
                 }
             }
         }
-        markMapsPatched("legacyCertBackportPatched")
+        markMapsPatched("permissionPriorityPatched", "legacyCertBackportPatched")
     }
 }
 
-// -----------------------------------------------------------------------------
-// 9. Live Online Speed & Red-Light Cameras (OSM & Blitzer)
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsOnlineCameraFeedsPatch = patch(
-    name = "Live Online Speed & Red-Light Cameras (OSM & Blitzer)",
-    description = "Fetches nearby OpenStreetMap Overpass fixed speed/red-light cameras and Blitzer-format radar feeds asynchronously with 15-minute spatial caching.",
+val mapsOnlineCamerasAndElevenLabsVoicePatch = patch(
+    name = "Live Online Speed Cameras (OSM/Blitzer) & ElevenLabs AI Voice",
+    description = "Fetches nearby OpenStreetMap Overpass fixed speed/red-light cameras & Blitzer feeds into the radar and bridges native TextToSpeech.speak to BYOK ElevenLabs neural navigation voices with MP3 caching.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
     category(CATEGORY_COCKPIT)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        markMapsPatched("onlineCameraFeedsPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 10. ElevenLabs AI Navigation Voice Synthesizer
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsElevenLabsVoicePatch = patch(
-    name = "ElevenLabs AI Navigation Voice Synthesizer",
-    description = "Clean-room BYOK ElevenLabs neural TTS navigation voice engine with local MP3 LRU cache and automatic system TTS fallback when offline.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_DISPLAY)
     dependsOn(mapsAuroraHubSuitePatch)
     extendWith(EXTENSION_FILE)
 
     execute {
         ensureMapsLifecycleHooked()
         ensureMapsTtsSpeechBridged()
-        markMapsPatched("elevenLabsVoicePatched")
+        markMapsPatched("onlineCameraFeedsPatched", "elevenLabsVoicePatched")
     }
 }
 
-// -----------------------------------------------------------------------------
-// 11. C5 External Display TBT Bridge & Auto-Catcher Telemetry
-// -----------------------------------------------------------------------------
-
 @Suppress("unused")
-val mapsC5AndAutoCatcherPatch = patch(
-    name = "C5 External Display TBT Bridge & Auto-Catcher Telemetry",
-    description = "Broadcasts live Turn-by-Turn maneuvers & ETA for C5 external displays/head-units and adds an optional Pokémon GO Auto-Catcher session counter pill.",
+val mapsAndroidAutoC5BydAutomotivePatch = patch(
+    name = "Android Auto Two-Wheeler, C5 Display & BYD DiLink EV Suite",
+    description = "Declares Car App Library metadata, unlocks Two-Wheeler & all travel modes on Android Auto, broadcasts live Turn-by-Turn to C5 displays, tracks Auto-Catcher stats, and embeds BYD EV range, GPS anti-flicker & nav voice volume.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -319,27 +188,8 @@ val mapsC5AndAutoCatcherPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
-        markMapsPatched("c5AndAutoCatcherPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 12. Android Auto Two-Wheeler, Any Travel Mode & Car Library
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsAndroidAutoProPatch = patch(
-    name = "Android Auto Two-Wheeler, Any Travel Mode & Car Library",
-    description = "Declares Android Auto Car App Library template metadata and unlocks Two-Wheeler/all travel modes, private car prompt bypass, and Find Hub people on AA.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_COCKPIT)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
+        ensureMapsLocationManagerHooked()
+        ensureMapsTtsSpeechBridged()
         document("AndroidManifest.xml").use { manifest ->
             val app = manifest.getElementsByTagName("application").item(0) as? Element ?: return@use
             val metas = app.getElementsByTagName("meta-data")
@@ -361,29 +211,6 @@ val mapsAndroidAutoProPatch = patch(
                 )
             }
         }
-        markMapsPatched("androidAutoProPatched")
-    }
-}
-
-// -----------------------------------------------------------------------------
-// 13. BYD DiLink EV Navigation Card, GPS Stability & Audio
-// -----------------------------------------------------------------------------
-
-@Suppress("unused")
-val mapsBydAutomotiveSuitePatch = patch(
-    name = "BYD DiLink EV Navigation Card, GPS Stability & Audio",
-    description = "Embeds live BYD/AAOS EV battery % & range pill onto the navigation card, adds BYD GPS anti-flicker & interval stabilizer, and scales BYD nav voice volume.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MAPS)
-    category(CATEGORY_COCKPIT)
-    dependsOn(mapsAuroraHubSuitePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        ensureMapsLifecycleHooked()
-        ensureMapsLocationManagerHooked()
-        ensureMapsTtsSpeechBridged()
-        markMapsPatched("bydAutomotivePatched")
+        markMapsPatched("c5AndAutoCatcherPatched", "androidAutoProPatched", "bydAutomotivePatched")
     }
 }

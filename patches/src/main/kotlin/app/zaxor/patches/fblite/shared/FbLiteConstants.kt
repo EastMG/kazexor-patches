@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/shared/FbLiteConstants.kt
-// Kotlin / Morphe Patcher / Clean-Room Facebook Lite Aurora constants & 24 feature IDs
+// Kotlin / Morphe Patcher / Clean-Room Facebook Lite Aurora constants & 50 feature IDs
 
 package app.zaxor.patches.fblite.shared
 
@@ -24,13 +24,13 @@ internal object FbLiteConstants {
     const val APP_SHELL_TYPE = "Lcom/facebook/lite/ClientApplicationSplittedShell;"
     const val COMPONENT_FACTORY_TYPE = "Lcom/facebook/lite/splitdex/StartupAppComponentFactory;"
 
-    const val CATEGORY_SETTINGS = "Settings"
-    const val CATEGORY_PRIVACY = "Privacy"
-    const val CATEGORY_ADS_FEED = "Ads & Feed"
-    const val CATEGORY_APPEARANCE = "Appearance"
-    const val CATEGORY_MEDIA_UX = "Media & UX"
-    const val CATEGORY_SECURITY = "Security"
-    const val CATEGORY_SETUP = "Setup"
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_PRIVACY = "01 · Privacy & Ghost Mode"
+    const val CATEGORY_ADS_FEED = "02 · Ads & Feed Declutter"
+    const val CATEGORY_MEDIA_UX = "03 · Media & UX Tools"
+    const val CATEGORY_APPEARANCE = "04 · Appearance & Themes"
+    const val CATEGORY_SECURITY = "05 · Security & Vault"
+    const val CATEGORY_SETUP = "06 · Setup & Coexistence"
 
     val COMPATIBILITY_FBLITE = Compatibility(
         name = "Facebook Lite",
@@ -71,10 +71,8 @@ internal object FbLiteFeatureId {
     const val REELS_DOUBLE_TAP_SEEK = "fblite_reels_double_tap_seek"
     const val SHORT_VIDEO_SCRUBBER = "fblite_short_video_scrubber"
     const val MEDIA_DOWNLOAD_AUTONEXT = "fblite_media_download_autonext"
-    const val EMPTY_REELS_PROFILE = "fblite_empty_reels_profile"
     const val DIRECT_CREATOR_PROFILE = "fblite_direct_creator_profile"
     const val SYSTEM_FONT_OVERRIDE = "fblite_system_font_override"
-    const val FEED_SYSTEM_TYPEFACE = "fblite_feed_system_typeface"
     const val COPY_TRANSLATE_STUDIO = "fblite_copy_translate_studio"
     const val DOOMSCROLL_GUARD = "fblite_doomscroll_guard"
     const val CALL_CONFIRM_SHIELD = "fblite_call_confirm_shield"
@@ -85,12 +83,10 @@ internal object FbLiteFeatureId {
     const val SCREENCAST_GUARD = "fblite_screencast_guard"
     const val STRICT_PERMISSION_STRIPPER = "fblite_strict_permission_stripper"
     const val TIER2_GHOST_SEEN = "fblite_tier2_ghost_seen"
-    const val TIER2_GHOST_TYPING = "fblite_tier2_ghost_typing"
     const val TIER2_PROTOCOL_ADS = "fblite_tier2_protocol_ads"
     const val TIER2_C2PA_STRIPPER = "fblite_tier2_c2pa_stripper"
     const val TIER2_PROTOCOL_PYMK = "fblite_tier2_protocol_pymk"
     const val TIER2_PROTOCOL_META_AI = "fblite_tier2_protocol_meta_ai"
-    const val TIER2_ANTI_UNSEND = "fblite_tier2_anti_unsend"
     const val TIER2_IMPRESSION_TELEMETRY = "fblite_tier2_impression_telemetry"
     const val RECALLED_MESSAGE_VAULT = "fblite_recalled_message_vault"
     const val FORCE_SDR_ANTI_HDR = "fblite_force_sdr_anti_hdr"
@@ -127,10 +123,8 @@ internal object FbLiteFeatureId {
         REELS_DOUBLE_TAP_SEEK,
         SHORT_VIDEO_SCRUBBER,
         MEDIA_DOWNLOAD_AUTONEXT,
-        EMPTY_REELS_PROFILE,
         DIRECT_CREATOR_PROFILE,
         SYSTEM_FONT_OVERRIDE,
-        FEED_SYSTEM_TYPEFACE,
         COPY_TRANSLATE_STUDIO,
         DOOMSCROLL_GUARD,
         CALL_CONFIRM_SHIELD,
@@ -141,12 +135,10 @@ internal object FbLiteFeatureId {
         SCREENCAST_GUARD,
         STRICT_PERMISSION_STRIPPER,
         TIER2_GHOST_SEEN,
-        TIER2_GHOST_TYPING,
         TIER2_PROTOCOL_ADS,
         TIER2_C2PA_STRIPPER,
         TIER2_PROTOCOL_PYMK,
         TIER2_PROTOCOL_META_AI,
-        TIER2_ANTI_UNSEND,
         TIER2_IMPRESSION_TELEMETRY,
         RECALLED_MESSAGE_VAULT,
         FORCE_SDR_ANTI_HDR,

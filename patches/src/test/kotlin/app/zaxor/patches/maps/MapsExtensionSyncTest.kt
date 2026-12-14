@@ -240,7 +240,7 @@ class MapsExtensionSyncTest {
     }
 
     @Test
-    fun `Maps X0R exports exactly 69 clean-room modular Studio and Feature patches`() {
+    fun `Maps X0R exports exactly 49 clean-room modular Studio and Feature patches`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val mapsDir = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/maps")
         val namedRe = Regex("""val\s+[a-zA-Z0-9_]+\s*=\s*patch\s*\(\s*name\s*=\s*"([^"]+)"""", RegexOption.DOT_MATCHES_ALL)
@@ -248,7 +248,7 @@ class MapsExtensionSyncTest {
             .filter { it.isFile && it.extension == "kt" }
             .flatMap { namedRe.findAll(it.readText()).map { m -> m.groupValues[1].trim() } }
             .toList()
-        assertEquals(69, names.size, "Expected 69 clean-room Google Maps Studio & Feature patches, found ${names.size}: $names")
+        assertEquals(49, names.size, "Expected 49 clean-room Google Maps Studio & Feature patches, found ${names.size}: $names")
     }
 
     @Test

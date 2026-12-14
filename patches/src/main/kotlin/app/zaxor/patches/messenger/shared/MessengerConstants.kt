@@ -345,6 +345,20 @@ internal object MessengerFeatureId {
     const val X0R_DISGUISED_CHAT_SHORTCUT = "x0r_disguised_chat_shortcut"
     const val X0R_IOS_CALL_ISLAND = "x0r_ios_call_island"
 
+    // Wave O: FULL APEX iOS 27.3 RC + Daily Utility Suite (12 -> 237 total)
+    const val X0R_IOS_ONGOING_CALL_PILL = "x0r_ios_ongoing_call_pill"
+    const val X0R_LIQUID_GLASS_CHAT_BUBBLES = "x0r_liquid_glass_chat_bubbles"
+    const val X0R_LIQUID_GLASS_REACTION_PILL = "x0r_liquid_glass_reaction_pill"
+    const val X0R_IOS_GLASS_PIN_LOCK = "x0r_ios_glass_pin_lock"
+    const val X0R_AURORA_STORY_RINGS = "x0r_aurora_story_rings"
+    const val X0R_IOS_MESSAGE_ISLAND = "x0r_ios_message_island"
+    const val X0R_VIP_GROUP_KEYWORD_FILTER = "x0r_vip_group_keyword_filter"
+    const val X0R_STRANGER_CALL_SHIELD = "x0r_stranger_call_shield"
+    const val X0R_DRIVING_GAMING_RESPONDER = "x0r_driving_gaming_responder"
+    const val X0R_CROSS_APP_REF_PIN = "x0r_cross_app_ref_pin"
+    const val X0R_SENSITIVE_RECALL_TIMER = "x0r_sensitive_recall_timer"
+    const val X0R_STORAGE_CHAT_INSIGHTS = "x0r_storage_chat_insights"
+
     // 7. Media & Voice (9)
     const val ORIGINAL_PHOTO_QUALITY = "original_photo_quality"
     const val ORIGINAL_VIDEO_PASSTHROUGH = "original_video_passthrough"
