@@ -438,9 +438,12 @@ public final class AuroraExclusiveSettingsEntry {
             if (sm == null) {
                 return;
             }
-            for (ShortcutInfo existing : sm.getDynamicShortcuts()) {
-                if (shortcutId.equals(existing.getId())) {
-                    return;
+            java.util.List<ShortcutInfo> current = sm.getDynamicShortcuts();
+            if (current != null) {
+                for (ShortcutInfo existing : current) {
+                    if (shortcutId.equals(existing.getId())) {
+                        return;
+                    }
                 }
             }
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(deepLinkUri));
@@ -449,14 +452,39 @@ public final class AuroraExclusiveSettingsEntry {
             ShortcutInfo.Builder builder = new ShortcutInfo.Builder(context, shortcutId)
                     .setShortLabel(shortLabel)
                     .setLongLabel(longLabel)
+                    .setRank(0)
                     .setIntent(intent);
             int appIcon = context.getApplicationInfo().icon;
             if (appIcon != 0) {
                 builder.setIcon(Icon.createWithResource(context, appIcon));
             }
-            sm.addDynamicShortcuts(Collections.singletonList(builder.build()));
+            ShortcutInfo info = builder.build();
+            int max = sm.getMaxShortcutCountPerActivity();
+            if (Build.VERSION.SDK_INT >= 30) {
+                // pushDynamicShortcut automatically evicts the lowest-ranked shortcut when at capacity
+                // (e.g. Instagram already registers 4/4 dynamic shortcuts).
+                Api30ShortcutPusher.push(sm, info);
+            } else if (max > 0 && current != null && current.size() >= max) {
+                java.util.ArrayList<ShortcutInfo> updated = new java.util.ArrayList<>(max);
+                updated.add(info);
+                for (int i = 0; i < current.size() && updated.size() < max; i++) {
+                    ShortcutInfo item = current.get(i);
+                    if (item != null && !shortcutId.equals(item.getId())) {
+                        updated.add(item);
+                    }
+                }
+                sm.setDynamicShortcuts(updated);
+            } else {
+                sm.addDynamicShortcuts(Collections.singletonList(info));
+            }
         } catch (Throwable ignored) {
             // Best-effort shortcut registration.
+        }
+    }
+
+    private static final class Api30ShortcutPusher {
+        static void push(ShortcutManager sm, ShortcutInfo info) {
+            sm.pushDynamicShortcut(info);
         }
     }
 

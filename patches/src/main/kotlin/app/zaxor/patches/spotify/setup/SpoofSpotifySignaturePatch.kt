@@ -46,8 +46,8 @@ private fun isSigningInfoSignersCall(ref: MethodReference?): Boolean =
 
 @Suppress("unused")
 val spoofSpotifySignaturePatch = patch(
-    name = "Restore Spotify APK signature trust",
-    description = "Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and authentication errors.",
+    name = "Restore Spotify APK Signature & Update Guard",
+    description = "Restores Spotify's official signing certificate for self-package signature checks on re-signed builds (fixing blank Home & auth errors) and adds update nag guard.",
     default = true,
 ) {
     category(CATEGORY_SETUP)
@@ -57,6 +57,7 @@ val spoofSpotifySignaturePatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.SPOOF_APK_SIGNATURE)
+        markSpotifyFeatureApplied(SpotifyFeatureId.UPDATE_NAG_VERSION_SHIELD)
         var pkgInfoPatched = 0
         var signingInfoPatched = 0
 

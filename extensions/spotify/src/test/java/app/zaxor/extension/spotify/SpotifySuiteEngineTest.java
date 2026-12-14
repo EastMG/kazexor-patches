@@ -213,4 +213,26 @@ public class SpotifySuiteEngineTest {
         String json = SpotifyExclusiveWeapons.buildTrackMetadataJson("spotify:track:4cOdK2wGLETKBW3PvgPWqT", "Track", "Artist", "Album");
         assertTrue(json.contains("\"songlink\":\"https://song.link/s/4cOdK2wGLETKBW3PvgPWqT\""));
     }
+
+    @Test
+    public void audiophileApexSuiteSkipperLoopAnkiLrclibAndDayNight() {
+        assertTrue(SpotifyAudiophileApexSuite.shouldAutoSkipTrack("Song (Sped Up)", "Artist", "sped up, remix"));
+        assertFalse(SpotifyAudiophileApexSuite.shouldAutoSkipTrack("Original Song", "Artist", "sped up, remix"));
+
+        SpotifyAudiophileApexSuite.clearLoopPoints();
+        assertFalse(SpotifyAudiophileApexSuite.isLoopConfigured());
+        SpotifyAudiophileApexSuite.markLoopPointA(10_000L);
+        SpotifyAudiophileApexSuite.markLoopPointB(25_000L);
+        assertTrue(SpotifyAudiophileApexSuite.isLoopConfigured());
+        assertEquals(15_000L, SpotifyAudiophileApexSuite.getLoopDurationMs());
+        SpotifyAudiophileApexSuite.clearLoopPoints();
+
+        assertTrue(SpotifyAudiophileApexSuite.isNightWindowHour(23));
+        assertTrue(SpotifyAudiophileApexSuite.isNightWindowHour(3));
+        assertFalse(SpotifyAudiophileApexSuite.isNightWindowHour(14));
+
+        assertEquals("\"hello\",\"xin chao\",\"Track\"\n",
+                SpotifyAudiophileApexSuite.formatAnkiCsvLine("hello", "xin chao", "Track"));
+        assertTrue(SpotifyAudiophileApexSuite.buildLrclibApiUrl("The Weeknd", "Blinding Lights").contains("lrclib.net/api/get"));
+    }
 }

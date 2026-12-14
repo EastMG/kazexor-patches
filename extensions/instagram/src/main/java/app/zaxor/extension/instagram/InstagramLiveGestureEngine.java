@@ -39,6 +39,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -336,19 +337,54 @@ public final class InstagramLiveGestureEngine {
         return false;
     }
 
-    /** Switches Instagram's real built-in launcher icon alias (verified in 458.0.0.58.163 AndroidManifest.xml). */
+    private static final String MAIN_LAUNCHER_ACTIVITY = "com.instagram.android.activity.MainTabActivity";
+    private static final String[] BUILTIN_ICON_ALIASES = {
+            "kpop", "floral", "flame", "slime", "neon", "metal", "haruko", "felipe"
+    };
+
+    /** Switches Instagram's real built-in launcher icon alias without duplicating the default launcher icon. */
     public static boolean switchBuiltInLauncherIcon(Context ctx, String aliasSuffix) {
         if (ctx == null || aliasSuffix == null) return false;
-        String[] aliases = {"kpop", "floral", "flame", "slime", "neon", "metal", "haruko", "felipe"};
+        String target = aliasSuffix.trim().toLowerCase(Locale.ROOT);
+        boolean restoreDefault = target.isEmpty() || "default".equals(target);
+        String matchedAlias = null;
+        if (!restoreDefault) {
+            for (String a : BUILTIN_ICON_ALIASES) {
+                if (a.equals(target)) {
+                    matchedAlias = a;
+                    break;
+                }
+            }
+            if (matchedAlias == null) return false;
+        }
         try {
             PackageManager pm = ctx.getPackageManager();
             String pkg = ctx.getPackageName();
-            for (String a : aliases) {
-                ComponentName cn = new ComponentName(pkg, "com.instagram.android.activity.MainTabActivity." + a);
-                int state = a.equalsIgnoreCase(aliasSuffix)
-                        ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
-                pm.setComponentEnabledSetting(cn, state, PackageManager.DONT_KILL_APP);
+            ComponentName mainCn = new ComponentName(pkg, MAIN_LAUNCHER_ACTIVITY);
+            if (restoreDefault) {
+                // Enable default launcher first so the app icon never disappears if a subsequent call throws.
+                pm.setComponentEnabledSetting(mainCn, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+                for (String a : BUILTIN_ICON_ALIASES) {
+                    pm.setComponentEnabledSetting(
+                            new ComponentName(pkg, MAIN_LAUNCHER_ACTIVITY + "." + a),
+                            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                            PackageManager.DONT_KILL_APP);
+                }
+            } else {
+                // Enable chosen alias first, then disable MainTabActivity and other aliases to prevent duplicate icons.
+                pm.setComponentEnabledSetting(
+                        new ComponentName(pkg, MAIN_LAUNCHER_ACTIVITY + "." + matchedAlias),
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                        PackageManager.DONT_KILL_APP);
+                pm.setComponentEnabledSetting(mainCn, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+                for (String a : BUILTIN_ICON_ALIASES) {
+                    if (!a.equals(matchedAlias)) {
+                        pm.setComponentEnabledSetting(
+                                new ComponentName(pkg, MAIN_LAUNCHER_ACTIVITY + "." + a),
+                                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                                PackageManager.DONT_KILL_APP);
+                    }
+                }
             }
             return true;
         } catch (Throwable ignored) {
@@ -358,8 +394,9 @@ public final class InstagramLiveGestureEngine {
 
     public static void openLauncherIconSwitcherDialog(final Activity activity, final boolean vi) {
         if (activity == null || activity.isFinishing()) return;
-        final String[] aliases = {"neon", "flame", "floral", "kpop", "metal", "slime", "haruko", "felipe"};
+        final String[] aliases = {"default", "neon", "flame", "floral", "kpop", "metal", "slime", "haruko", "felipe"};
         final String[] labels = {
+            vi ? "Mặc Định (Gốc)" : "Default (Classic)",
             "Neon Glow", "Flame Gradient", "Floral Bloom", "Kpop Prism",
             "Chrome Metal", "Slime Acid", "Haruko Artist", "Felipe Artist"
         };
@@ -394,6 +431,17 @@ public final class InstagramLiveGestureEngine {
         private float lastTapY = 0f;
         private float downX = 0f;
         private float downY = 0f;
+        private boolean suppressCurrentGesture = false;
+
+        private void cancelDelegateGesture(MotionEvent source) {
+            MotionEvent cancel = MotionEvent.obtain(source);
+            try {
+                cancel.setAction(MotionEvent.ACTION_CANCEL);
+                delegate.dispatchTouchEvent(cancel);
+            } finally {
+                cancel.recycle();
+            }
+        }
 
         GestureCallbackProxy(Activity activity, Window.Callback delegate) {
             this.actRef = new WeakReference<>(activity);
@@ -420,10 +468,20 @@ public final class InstagramLiveGestureEngine {
         public boolean dispatchTouchEvent(MotionEvent event) {
             Activity a = actRef.get();
             if (a != null && event != null) {
+                int action = event.getActionMasked();
+                if (action == MotionEvent.ACTION_DOWN) {
+                    suppressCurrentGesture = false;
+                } else if (suppressCurrentGesture) {
+                    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                        suppressCurrentGesture = false;
+                    }
+                    return true;
+                }
+
                 // 1) Real Pinch-to-Zoom
                 if (InstagramSettings.isFeatureActive(InstagramPatchFeature.PINCH_ZOOM_FULLRES_VIEWER)) {
                     scaleDetector.onTouchEvent(event);
-                    if (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                         if (currentScale > 1.01f) {
                             currentScale = 1.0f;
                             View content = a.findViewById(android.R.id.content);
@@ -435,13 +493,14 @@ public final class InstagramLiveGestureEngine {
                 }
 
                 // 2) Real Double-Tap Like Blocker & Swipe-to-Camera Guard
-                boolean blockDoubleTap = InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)
-                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.DISABLE_DOUBLETAP_LIKE);
+                boolean blockDoubleTap = (InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)
+                        || InstagramSettings.isFeatureActive(InstagramPatchFeature.DISABLE_DOUBLETAP_LIKE))
+                        && !(a.getCurrentFocus() instanceof EditText);
                 boolean blockSwipeCam = InstagramSettings.isFeatureActive(InstagramPatchFeature.GESTURE_GUARDS_NO_DOUBLETAP)
                         || InstagramSettings.isFeatureActive(InstagramPatchFeature.DISABLE_SWIPE_TO_CAMERA);
                 if (blockDoubleTap || blockSwipeCam) {
                     float dp = a.getResources().getDisplayMetrics().density;
-                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    if (action == MotionEvent.ACTION_DOWN) {
                         downX = event.getX();
                         downY = event.getY();
                         if (blockDoubleTap) {
@@ -450,15 +509,18 @@ public final class InstagramLiveGestureEngine {
                             float dy = Math.abs(downY - lastTapY);
                             if (now - lastTapMs < 280L && dx < 48f * dp && dy < 48f * dp) {
                                 lastTapMs = 0L;
-                                return true; // Consume accidental 2nd tap (blocks double-tap like)
+                                suppressCurrentGesture = true;
+                                return true; // Consume entire 2nd tap gesture cleanly (blocks double-tap like)
                             }
                             lastTapMs = now;
                             lastTapX = downX;
                             lastTapY = downY;
                         }
-                    } else if (blockSwipeCam && event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+                    } else if (blockSwipeCam && action == MotionEvent.ACTION_MOVE) {
                         if (downX < 36f * dp && (event.getX() - downX) > 48f * dp) {
-                            return true; // Block left-edge swipe-to-camera
+                            suppressCurrentGesture = true;
+                            cancelDelegateGesture(event);
+                            return true; // Cancel & block left-edge swipe-to-camera cleanly
                         }
                     }
                 }
@@ -467,9 +529,9 @@ public final class InstagramLiveGestureEngine {
                 if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REELS_SCROLL_LOCK_QUOTA)
                         || InstagramSettings.isFeatureActive(InstagramPatchFeature.SINGLE_REEL_SCROLL_LOCK)
                         || InstagramSettings.isFeatureActive(InstagramPatchFeature.SESSION_REELS_QUOTA_LIMITER)) {
-                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    if (action == MotionEvent.ACTION_DOWN) {
                         downY = event.getY();
-                    } else if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+                    } else if (action == MotionEvent.ACTION_UP) {
                         float dy = downY - event.getY();
                         float dp = a.getResources().getDisplayMetrics().density;
                         String actName = a.getClass().getName().toLowerCase(Locale.ROOT);
@@ -480,6 +542,7 @@ public final class InstagramLiveGestureEngine {
                                                 ? "Đã đạt hạn mức Reels phiên này (Conscious Gate)"
                                                 : "Reels session quota reached (Conscious Gate)",
                                         Toast.LENGTH_SHORT).show();
+                                cancelDelegateGesture(event);
                                 return true;
                             }
                         }
