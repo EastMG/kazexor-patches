@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.147.1** (`main`) · **809 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.148.0-dev.1** (`dev`) · **809 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -437,7 +437,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.2.3`
+**Supported versions:** `2.4.1` `2.2.3`
 
 | Patch | Details |
 |---|---|

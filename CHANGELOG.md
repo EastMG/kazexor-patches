@@ -1,3 +1,9 @@
+## [1.148.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1...v1.148.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** add Play Store 2.4.1 primary target and verify all 9 fresh stock APKs ([fadd7e1](https://github.com/k4z3x0r/kazexor-patches/commit/fadd7e1065da2a5e2a521e20522006d1b75cbe6c))
+
 ## [1.147.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.0...v1.147.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
