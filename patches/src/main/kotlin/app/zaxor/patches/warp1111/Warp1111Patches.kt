@@ -7,6 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/warp1111/Warp1111Patches.kt
+// Kotlin / Morphe Patcher / 5 Consolidated Full-Featured Clean-Room Patches for 1.1.1.1 WARP 6.38.12
 
 package app.zaxor.patches.warp1111
 
@@ -63,10 +64,12 @@ private val wpSettingsManifestPatch = resourcePatch {
     }
 }
 
+// ── 1 / 5 · Aurora Control Hub, Fast Splash & Banner Declutter ───────────────
+
 @Suppress("unused")
 val wpSettingsHubPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Aurora Control Hub",
-    description = "Installs the exclusive Aurora v6.0 Control Hub inside 1.1.1.1 Settings, direct WireGuard/MASQUE & Local Domain launchers, dynamic shortcut, and opt-in floating pill (default OFF).",
+    name = "1.1.1.1 WARP Aurora Control Hub & Declutter Suite",
+    description = "Installs Aurora v6.0 Control Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings & Local Domain shortcuts, floating pill default OFF), hooks SplashActivity for fast launch, and hides WARP+/Zero Trust upsell banners.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -75,77 +78,19 @@ val wpSettingsHubPatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureWarp1111AppCreateHook()
-        markWarp1111FeatureApplied(Warp1111FeatureId.SETTINGS_HUB)
-    }
-}
-
-@Suppress("unused")
-val wpFastSplashBypassPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Fast Splash Trim",
-    description = "Hooks SplashActivity.onCreate to remove splash transition animations on launch. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWarp1111FeatureApplied(Warp1111FeatureId.FAST_SPLASH_BYPASS)
         ensureWarp1111SplashHook()
-    }
-}
-
-@Suppress("unused")
-val wpUnlimitedUiPreviewPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Unlimited UI Preview Mode",
-    description = "Hooks AccountData state locally to render the clean WARP+ Unlimited UI without upgrade banners (local UI only; server-side bandwidth is unchanged). [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWarp1111FeatureApplied(Warp1111FeatureId.UNLIMITED_UI_PREVIEW)
-        ensureWarp1111UnlimitedUiHook()
-    }
-}
-
-@Suppress("unused")
-val wpReferralUpsellHiderPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Referral & Upsell Banner Hider",
-    description = "Hides WARP+ upgrade cards, Zero Trust enterprise prompts, and friend referral banners on the home screen. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.SETTINGS_HUB)
+        markWarp1111FeatureApplied(Warp1111FeatureId.FAST_SPLASH_BYPASS)
         markWarp1111FeatureApplied(Warp1111FeatureId.REFERRAL_UPSELL_HIDER)
     }
 }
 
-@Suppress("unused")
-val wpSslPinningBypassPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Network Certificate Pinning Guard",
-    description = "Hooks OkHttp CertificatePinner checks so developers can inspect HTTPS traffic via local debugging proxies. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markWarp1111FeatureApplied(Warp1111FeatureId.SSL_PINNING_BYPASS)
-        ensureWarp1111SslPinningHook()
-    }
-}
+// ── 2 / 5 · Privacy, Telemetry, SSL Pinning & Biometric Security Suite ───────
 
 @Suppress("unused")
-val wpTelemetryShieldPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Telemetry & Analytics Shield",
-    description = "Hooks FirebaseAnalytics to suppress background analytics and telemetry tracking signals. [Toggle in Settings: Live]",
+val wpPrivacySecuritySuitePatch = bytecodePatch(
+    name = "1.1.1.1 WARP Privacy, Telemetry & SSL Security Suite",
+    description = "Hooks FirebaseAnalytics telemetry shield & OkHttp CertificatePinner SSL guard, plus live toggles for Link Sanitizer, Anti-Phishing, Biometric App Lock, Recents FLAG_SECURE Veil, and Flip-to-Hide Panic Shield. [All live in Hub]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -153,90 +98,24 @@ val wpTelemetryShieldPatch = bytecodePatch(
     dependsOn(wpSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute {
-        markWarp1111FeatureApplied(Warp1111FeatureId.TELEMETRY_SHIELD)
         ensureWarp1111TelemetryHook()
-    }
-}
-
-@Suppress("unused")
-val wpLinkSanitizerPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Tracking Link Sanitizer",
-    description = "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
+        ensureWarp1111SslPinningHook()
+        markWarp1111FeatureApplied(Warp1111FeatureId.TELEMETRY_SHIELD)
+        markWarp1111FeatureApplied(Warp1111FeatureId.SSL_PINNING_BYPASS)
         markWarp1111FeatureApplied(Warp1111FeatureId.LINK_SANITIZER)
-    }
-}
-
-@Suppress("unused")
-val wpAntiphishingGuardPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Anti-Phishing & Punycode Guard",
-    description = "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.ANTIPHISHING_GUARD)
-    }
-}
-
-@Suppress("unused")
-val wpBiometricAppLockPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Biometric Vault App Lock",
-    description = "Protects 1.1.1.1 WARP behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-@Suppress("unused")
-val wpRecentsPrivacyVeilPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Recents & Screenshot Privacy Veil",
-    description = "Applies FLAG_SECURE to blank 1.1.1.1 WARP previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.RECENTS_PRIVACY_VEIL)
-    }
-}
-
-@Suppress("unused")
-val wpFlipToHidePanicPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Flip-to-Hide Panic Shield",
-    description = "Placing your phone face-down instantly covers 1.1.1.1 WARP with an opaque black privacy veil. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_PRIVACY)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.FLIP_TO_HIDE_PANIC)
     }
 }
 
+// ── 3 / 5 · Local WARP+ Unlimited UI & Hardware Display Studio ───────────────
+
 @Suppress("unused")
-val wpOledBlackPatch = bytecodePatch(
-    name = "1.1.1.1 WARP OLED Pure Black Canvas",
-    description = "Applies a true #000000 pure black canvas and system bars in dark mode on 1.1.1.1 WARP. [Toggle in Settings: Live]",
+val wpUnlimitedUiDisplaySuitePatch = bytecodePatch(
+    name = "1.1.1.1 WARP Unlimited UI & OLED Display Studio",
+    description = "Hooks AccountData for opt-in local WARP+ Unlimited UI mode (UI only; server bandwidth unchanged), plus OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, and Keep Screen Awake. [All live in Hub]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -244,54 +123,16 @@ val wpOledBlackPatch = bytecodePatch(
     dependsOn(wpSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute {
+        ensureWarp1111UnlimitedUiHook()
+        markWarp1111FeatureApplied(Warp1111FeatureId.UNLIMITED_UI_PREVIEW)
         markWarp1111FeatureApplied(Warp1111FeatureId.OLED_BLACK)
-    }
-}
-
-@Suppress("unused")
-val wpBedtimeDimmerPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Bedtime Warm Dimmer",
-    description = "Applies an adjustable warm night screen overlay inside 1.1.1.1 WARP to reduce eye strain. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.BEDTIME_DIMMER)
-    }
-}
-
-@Suppress("unused")
-val wpRefresh120hzPatch = bytecodePatch(
-    name = "1.1.1.1 WARP High Refresh Rate Unlocker",
-    description = "Requests the highest supported display refresh rate (90/120/144Hz). [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.REFRESH_120HZ)
-    }
-}
-
-@Suppress("unused")
-val wpKeepScreenAwakePatch = bytecodePatch(
-    name = "1.1.1.1 WARP Keep Screen Awake Guard",
-    description = "Prevents the display from sleeping while actively configuring 1.1.1.1 WARP. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_UX)
-    dependsOn(wpSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
         markWarp1111FeatureApplied(Warp1111FeatureId.KEEP_SCREEN_AWAKE)
     }
 }
+
+// ── 4 / 5 · Side-by-Side Clone Package (default = false) ─────────────────────
 
 private val wpCloneManifestPatch = resourcePatch {
     val clonePkgOpt = stringOption(
@@ -359,7 +200,9 @@ val wpClonePackagePatch = bytecodePatch(
     execute { markWarp1111FeatureApplied(Warp1111FeatureId.CLONE_PACKAGE) }
 }
 
-private val wpCustomNameManifestPatch = resourcePatch {
+// ── 5 / 5 · Custom Launcher Label & Play Store Update Shield (default = false)
+
+private val wpLabelAndShieldManifestPatch = resourcePatch {
     val labelOpt = stringOption(
         key = "appName",
         default = "1.1.1.1 X0R",
@@ -369,42 +212,25 @@ private val wpCustomNameManifestPatch = resourcePatch {
     execute {
         val label = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "1.1.1.1 X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-        }
-    }
-}
-
-@Suppress("unused")
-val wpCustomAppNamePatch = bytecodePatch(
-    name = "1.1.1.1 WARP Custom Launcher Label",
-    description = "Changes 1.1.1.1 WARP's launcher display name to a custom label.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY)
-    category(CATEGORY_SETUP)
-    dependsOn(wpSettingsHubPatch, wpCustomNameManifestPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markWarp1111FeatureApplied(Warp1111FeatureId.CUSTOM_APP_NAME) }
-}
-
-private val wpPlayStoreShieldManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { doc ->
+            val app = doc.getElementsByTagName("application").item(0) as? Element
+            app?.setAttribute("android:label", label)
             doc.documentElement.setAttribute("android:versionCode", "2147483647")
         }
     }
 }
 
 @Suppress("unused")
-val wpPlayStoreShieldPatch = bytecodePatch(
-    name = "1.1.1.1 WARP Play Store Update Shield",
-    description = "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP.",
+val wpLabelAndPlayShieldPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Custom Label & Play Store Shield",
+    description = "Customizes the launcher display name and sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY)
     category(CATEGORY_SETUP)
-    dependsOn(wpSettingsHubPatch, wpPlayStoreShieldManifestPatch)
+    dependsOn(wpSettingsHubPatch, wpLabelAndShieldManifestPatch)
     extendWith(EXTENSION_FILE)
-    execute { markWarp1111FeatureApplied(Warp1111FeatureId.PLAY_STORE_SHIELD) }
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.CUSTOM_APP_NAME)
+        markWarp1111FeatureApplied(Warp1111FeatureId.PLAY_STORE_SHIELD)
+    }
 }

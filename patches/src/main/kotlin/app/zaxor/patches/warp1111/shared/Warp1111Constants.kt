@@ -34,7 +34,7 @@ internal object Warp1111Constants {
     val COMPATIBILITY = Compatibility(
         name = "1.1.1.1 WARP",
         packageName = PACKAGE_NAME,
-        description = "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 18-patch lean 100%-real-hook Aurora suite: Firebase/Crashlytics Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Cloudflare 1.1.1.1 WARP 6.38.12 with KazeXor 5-patch consolidated Aurora suite (all 18 live Hub controls): Firebase Telemetry Shield, OkHttp SSL Pinning Guard, Local WARP+ Unlimited UI Mode, Fast Splash Trim, WireGuard/MASQUE & Local Domain Shortcuts, OLED Pure Black, 120Hz, Biometric App Lock, and Clone.",
         appIconColor = 0xF38020,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
