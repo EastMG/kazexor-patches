@@ -1,3 +1,9 @@
+## [1.141.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.1-dev.1...v1.141.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **photos:** show live backed-up total photos & videos counter on Home, Hub & Settings ([59d6380](https://github.com/k4z3x0r/kazexor-patches/commit/59d63804af7d565547e8301703b75356f1add4cb))
+
 ## [1.140.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.140.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
