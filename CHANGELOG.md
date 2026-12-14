@@ -1,3 +1,41 @@
+## [1.148.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1...v1.148.0) (2026-12-14)
+
+### ✨ New Features
+
+* **hub:** add hidden internal debug & config lab launchers to Spotify, Photos, Messenger, CapCut, SoundCloud & Netflix ([0177e00](https://github.com/k4z3x0r/kazexor-patches/commit/0177e00ddb3bd92139ab629ee0587a189eb492e1))
+* **locket:** add interactive LocketApexCreativeStudioDialog UI right in Aurora Hub ([1365eb6](https://github.com/k4z3x0r/kazexor-patches/commit/1365eb60134ef9c0f0969c4c532da22b6ce722ff))
+* **locket:** add LocketApexCreativeSuite (Color Pop HSL, Black Mist/KiraKira, Golden Hour/Prism, 4 Skin Tones, Polaroid + 7 VIP Frames, Now-Playing Card, Cache Pruner, Friend EXIF, Night Guard) ([66069e1](https://github.com/k4z3x0r/kazexor-patches/commit/66069e10ed86e37804ae8419f16e4a3a4fcec26f))
+* **locket:** add Play Store 2.4.1 primary target and verify all 9 fresh stock APKs ([fadd7e1](https://github.com/k4z3x0r/kazexor-patches/commit/fadd7e1065da2a5e2a521e20522006d1b75cbe6c))
+* **locket:** expand Locket 2.4.1 to 100 clean-room Morphe patches (+35 Wave 14 Apex patches) ([1cc69a1](https://github.com/k4z3x0r/kazexor-patches/commit/1cc69a1e9cff6726ddc9a98998749222064fff39))
+* **locket:** harden biometric App Lock with AndroidKeyStore AES-256-GCM CryptoObject verification ([00fc16c](https://github.com/k4z3x0r/kazexor-patches/commit/00fc16cfe5a12f34f218790cc3618159b615b1bc))
+* **locket:** hook Native 2.4.1 getSpotifyCurrentlyPlayingTrack to Apple Music, YouTube Music & Universal LiveMusicReader ([d347842](https://github.com/k4z3x0r/kazexor-patches/commit/d34784279307c6b2bbaeea750be08e7f54019cde))
+* **locket:** hook Native 2.4.1 Media3 long-video bitrate with <=5.0 MiB adaptive budget so 15s-60s clips pass Firebase 6 MiB server rule ([97f5533](https://github.com/k4z3x0r/kazexor-patches/commit/97f553300b3ee0ef436fbab40df1de9abb320655))
+* **locket:** lift 2.4.1 video duration bytecode cap to 60s, wire all 18 Gold perks, Custom Widget Frame Upload & Private Posting ([3c64ace](https://github.com/k4z3x0r/kazexor-patches/commit/3c64acec74a8092081b35380c7357671a6b7b5b0))
+* **locket:** wire all Locket 2.4.1 native Remote Config flags (reCAPTCHA, upload alerts, heartbeat, birthday, FoF, HQ camera) ([61289cf](https://github.com/k4z3x0r/kazexor-patches/commit/61289cfa841d115e19b81cfaaf0ae67cb6a67ef9))
+* **locket:** wire all Wave 14 Apex patches into live photo, viewfinder, widget, video, DND, lifecycle, and Studio pipelines ([a2bde39](https://github.com/k4z3x0r/kazexor-patches/commit/a2bde3976f212ab9abb9524b0f65cc1740f7305f))
+* **portfolio:** 20/20 Morphe --validate pass, SDK DEX hooks & 6-Suite consolidation ([b4cbe58](https://github.com/k4z3x0r/kazexor-patches/commit/b4cbe5831cddb00e7c8a9f07fc4fbd9ac7b25fc3))
+* **portfolio:** add 9 clean-room app suites, deepen Facebook/CapCut hooks & bump Locket 2.4.1 (20 apps / 1001 patches) ([45d67a3](https://github.com/k4z3x0r/kazexor-patches/commit/45d67a3ea229c4bad87770fcc3e8f146cd1d0bbb))
+* **rea:** complete 20-app Morphe cert audit, SoundCloud Vungle hook & 7 hidden debug lab launchers ([8a14e95](https://github.com/k4z3x0r/kazexor-patches/commit/8a14e953ecb93e048ede3ff1fe3119be3c9bdc06))
+* **ui:** unify all 20 apps to sleek Zalo-style 'k4z3x0r Setting' native row ([e59014e](https://github.com/k4z3x0r/kazexor-patches/commit/e59014e3d547127e6b346ec7dae25646382a16b4))
+* **warp1111:** replace Settings banner with native 1-row Zalo-style button ([e88ecfa](https://github.com/k4z3x0r/kazexor-patches/commit/e88ecfaef58f2f40aa83786b79623fea54bb1dd1))
+* **wave2:** add 50 app-specific flagship patches & 6 verified DEX hooks across 11 apps (20 apps / 1051 patches) ([f411e96](https://github.com/k4z3x0r/kazexor-patches/commit/f411e96510ca3ed4def4fde4a7a3040e21bf9402))
+* **wave3:** complete all 36 remaining flagship patches across 11 apps & 1.1.1.1 DNS trace check (20 apps / 1087 patches) ([ea245e2](https://github.com/k4z3x0r/kazexor-patches/commit/ea245e262a47f3d662054b2a08c04996b6737ac8))
+* **wave4:** add 52 original clean-room power-user patches & WireGuard/MASQUE shortcut (20 apps / 1139 patches) ([878db93](https://github.com/k4z3x0r/kazexor-patches/commit/878db9360dfbcc4bd92ce004a259bb56c71fd883))
+* **wave5:** add 44 clean-room QoL, data-saver & accessibility patches + WarpSettings launcher (20 apps / 1183 patches) ([cebcdb0](https://github.com/k4z3x0r/kazexor-patches/commit/cebcdb0af14e266098ee3c152217647c73204123))
+* **wave6-7:** add 66 clean-room practicality, privacy & OLED longevity patches + LocalDomainFallback shortcut (20 apps / 1249 patches) ([0b480b5](https://github.com/k4z3x0r/kazexor-patches/commit/0b480b558ce7c49d1781079188f77757fbbe4b87))
+
+### 🐛 Bug Fixes
+
+* **ci:** register 11 new package channels in version-sources.json & normalize self-repo NOTICE check ([0369cb0](https://github.com/k4z3x0r/kazexor-patches/commit/0369cb07651296df7d8d91a9c6a34e4e8eb21ed8))
+* **ci:** sync renamed Locket Endless Caption Studio patch in FEATURE_GAP_MATRIX.json ([eb866fd](https://github.com/k4z3x0r/kazexor-patches/commit/eb866fdeba7aa6b8aa745a60eb9cdf757270aaf5))
+* **locket:** hook Native 2.4.1 CameraX photo capture pipeline & live SurfaceView viewfinder overlay ([ceae97e](https://github.com/k4z3x0r/kazexor-patches/commit/ceae97ed1e6fc6a4c1f1d8dd4b731f48d7dacc4b))
+* **locket:** lift 6 MiB (0x600000) video upload file-size cap to 32 MiB (0x2000000) so 15s-60s videos preview and upload cleanly on 2.4.1 ([1654c9c](https://github.com/k4z3x0r/kazexor-patches/commit/1654c9c9be32fd6d82a75109779eae003d3eeb4d))
+* **locket:** preserve stock streak_config schema, measure real clip duration for adaptive bitrate, and wire final 2.4.1 flags ([ba50a58](https://github.com/k4z3x0r/kazexor-patches/commit/ba50a58af1334eb07393d0e630a66058cec0a71b))
+* **locket:** return valid JSON array for android_overlay_items_enabled so Review/Music/Weather/Location/Poll captions show on 2.4.1 ([e41edeb](https://github.com/k4z3x0r/kazexor-patches/commit/e41edeb6ae3ab0ddb840987dead5043fd996d2e6))
+* **locket:** structurally lift all 500..10001ms video duration guards to 60001ms so 60s recording runs crash-free on 2.4.1 ([8ee60bc](https://github.com/k4z3x0r/kazexor-patches/commit/8ee60bc204e9703723c817030713e7f8fe77a2a1))
+* **multi-app:** resolve GitHub issues [#210](https://github.com/k4z3x0r/kazexor-patches/issues/210), [#209](https://github.com/k4z3x0r/kazexor-patches/issues/209), [#208](https://github.com/k4z3x0r/kazexor-patches/issues/208), [#205](https://github.com/k4z3x0r/kazexor-patches/issues/205), [#204](https://github.com/k4z3x0r/kazexor-patches/issues/204), [#174](https://github.com/k4z3x0r/kazexor-patches/issues/174), [#169](https://github.com/k4z3x0r/kazexor-patches/issues/169) ([d978b79](https://github.com/k4z3x0r/kazexor-patches/commit/d978b79dc3d108c5de7eac699a67721901e7014b))
+* **spotify:** intercept Compose & XML color rendering for live Material You & Accent Studio ([#199](https://github.com/k4z3x0r/kazexor-patches/issues/199)) ([33e7415](https://github.com/k4z3x0r/kazexor-patches/commit/33e7415385ed40245938a9b214b32b897edcedd5))
+
 ## [1.148.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.8...v1.148.0-dev.9) (2026-12-14)
 
 ### 🐛 Bug Fixes
