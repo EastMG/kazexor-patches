@@ -12,10 +12,18 @@
 
 package app.zaxor.extension.spotify;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.media.audiofx.PresetReverb;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.ProgressBar;
 
 import java.net.URI;
 import java.security.SecureRandom;
@@ -142,7 +150,66 @@ public final class SpotifyProAudioSuite {
         if (custom != null && custom.trim().startsWith("#")) {
             return resolveAccentColor(custom);
         }
-        return resolveAccentColor(SpotifySettings.getString(SpotifySettings.KEY_ACCENT_PRESET, "EMERALD"));
+        String preset = SpotifySettings.getString(SpotifySettings.KEY_ACCENT_PRESET, "EMERALD");
+        if ("MATERIAL_YOU".equalsIgnoreCase(preset)) {
+            return resolveMaterialYouAccentColor(SpotifySettings.getAppContext());
+        }
+        return resolveAccentColor(preset);
+    }
+
+    public static int resolveMaterialYouAccentColor(Context ctx) {
+        if (ctx != null && Build.VERSION.SDK_INT >= 31) {
+            return Api31MaterialYouHelper.getSystemAccent1(ctx);
+        }
+        return 0xFF1DB954;
+    }
+
+    public static void applyAccentThemeToActivity(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) return;
+        int accent = getActiveAccentColor();
+        if (accent == 0xFF1DB954) return;
+        try {
+            Window w = activity.getWindow();
+            if (w == null) return;
+            int surfaceTint = Color.argb(
+                    255,
+                    (Color.red(accent) * 22) / 255,
+                    (Color.green(accent) * 22) / 255,
+                    (Color.blue(accent) * 22) / 255);
+            w.setNavigationBarColor(surfaceTint);
+            View decor = w.getDecorView();
+            if (decor instanceof ViewGroup) {
+                tintProgressBars((ViewGroup) decor, ColorStateList.valueOf(accent), 0);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void tintProgressBars(ViewGroup root, ColorStateList tint, int depth) {
+        if (root == null || depth > 7) return;
+        int count = Math.min(root.getChildCount(), 40);
+        for (int i = 0; i < count; i++) {
+            View child = root.getChildAt(i);
+            if (child instanceof ProgressBar) {
+                ((ProgressBar) child).setProgressTintList(tint);
+            } else if (child instanceof ViewGroup) {
+                tintProgressBars((ViewGroup) child, tint, depth + 1);
+            }
+        }
+    }
+
+    private static final class Api31MaterialYouHelper {
+        private Api31MaterialYouHelper() {
+        }
+
+        static int getSystemAccent1(Context ctx) {
+            try {
+                return ctx.getColor(android.R.color.system_accent1_500);
+            } catch (Throwable ignored) {
+                return 0xFF1DB954;
+            }
+        }
     }
 
     // ---- 4. LAN & Personal Server Audio Streamer ----

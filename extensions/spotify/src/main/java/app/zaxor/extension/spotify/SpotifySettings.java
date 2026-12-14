@@ -204,6 +204,16 @@ public final class SpotifySettings {
         return isFeatureActive(feature);
     }
 
+    /**
+     * Infrastructure-level predicate for APK survival hooks (e.g. signature trust restoration)
+     * that must remain active even when the user enables Master Pause (Safe Mode) to isolate UI bugs.
+     */
+    public static boolean isStandaloneOrEnabledIgnoringPause(SpotifyPatchFeature feature) {
+        if (feature == null) return false;
+        if (!APPLIED_FEATURES.isEmpty() && !isApplied(feature)) return false;
+        return feature.prefKey == null || getBoolean(feature.prefKey, feature.defaultEnabled);
+    }
+
     public static boolean isFeatureToggledOn(SpotifyPatchFeature feature) {
         if (feature == null) return false;
         if (feature.prefKey == null) return true;

@@ -235,4 +235,20 @@ public class SpotifySuiteEngineTest {
                 SpotifyAudiophileApexSuite.formatAnkiCsvLine("hello", "xin chao", "Track"));
         assertTrue(SpotifyAudiophileApexSuite.buildLrclibApiUrl("The Weeknd", "Blinding Lights").contains("lrclib.net/api/get"));
     }
+
+    @Test
+    public void signatureTrustSurvivesSafeModeAndHasSigningCertificate() {
+        SpotifySettings.markApplied(SpotifyPatchFeature.SPOOF_APK_SIGNATURE.id);
+        SpotifySettings.setMasterPaused(true);
+        try {
+            assertTrue(SpotifySignatureTrust.isSpoofEnabled());
+            byte[] cert = SpotifySignatureTrust.getSpotifyCertBytes();
+            assertTrue(SpotifySignatureTrust.spoofHasSigningCertificate(false, "com.spotify.music", cert, 0));
+            assertFalse(SpotifySignatureTrust.spoofHasSigningCertificate(false, "com.other.app", cert, 0));
+            assertFalse(SpotifySignatureTrust.spoofHasSigningCertificate(false, "com.spotify.music", new byte[]{1, 2, 3}, 0));
+        } finally {
+            SpotifySettings.setMasterPaused(false);
+        }
+        assertEquals(0xFF1DB954, SpotifyProAudioSuite.resolveMaterialYouAccentColor(null));
+    }
 }
