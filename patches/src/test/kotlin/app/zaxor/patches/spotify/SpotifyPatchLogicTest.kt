@@ -40,6 +40,7 @@ import app.zaxor.patches.spotify.settings.spotifyPlaybackUxLabPatch
 import app.zaxor.patches.spotify.settings.spotifySettingsMenuPatch
 import app.zaxor.patches.spotify.settings.spotifyTranscriptVideoPipLabPatch
 import app.zaxor.patches.spotify.setup.WIDGET_ACCESS_FLAG_KEYS
+import app.zaxor.patches.spotify.setup.spoofSpotifySignaturePatch
 import app.zaxor.patches.spotify.setup.authorityToClone
 import app.zaxor.patches.spotify.setup.customSpotifyAppNamePatch
 import app.zaxor.patches.spotify.setup.isValidClonePackage
@@ -107,6 +108,7 @@ class SpotifyPatchLogicTest {
         assertTrue(raisePinLimitPatch.default)
         assertTrue(sanitizeShareLinksPatch.default)
         assertTrue(esperantoGetAdsPatch.default)
+        assertTrue(spoofSpotifySignaturePatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
         assertTrue(!customSpotifyAppNamePatch.default)
@@ -120,7 +122,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(47, ktIds.size, "Expected 47 Spotify feature IDs")
+        assertEquals(48, ktIds.size, "Expected 48 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -138,8 +140,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(47, names.size, "Expected 47 Spotify patches")
-        assertEquals(47, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(48, names.size, "Expected 48 Spotify patches")
+        assertEquals(48, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify
