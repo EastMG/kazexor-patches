@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.142.0** (`main`) · **838 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.143.0-dev.1** (`dev`) · **824 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -728,8 +728,7 @@
 
 | Patch | Details |
 |---|---|
-| **1-Tap Child Player Touch Lock** | Adds a 1-tap touch lock overlay to prevent accidental screen taps during playback. |
-| **120Hz Refresh Rate Lock** | Locks 60Hz, 90Hz, or 120Hz display refresh rate for smoother browse scrolling.<br><sub>Options: Default refresh rate mode</sub> |
+| **120Hz Refresh, Thermal Governor &amp; Browse Typography** | Locks 120Hz refresh rate with thermal throttling governor, late-night grayscale browse filter, and custom browse typography scale. |
 | **382 Hidden Genre Codes &amp; IMDb/TMDB** | Explores 382 secret Netflix micro-genre category codes offline with Surprise Me randomizer and 1-tap IMDb/TMDB/SubDL lookup. |
 | **AV1, HDR10 &amp; Dolby Vision Unlocker** | Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ profiles, plus 1-tap Force SDR and Cinema Stats HUD.<br><sub>Options: Enable AV1 codec, Enable HDR10, Enable Dolby Vision, +2 more</sub> |
 | **Ad-Free Video &amp; Ad Break Skipper** | Skips pre-roll, mid-roll, and post-roll video ad breaks cleanly. |
@@ -740,64 +739,42 @@
 | **Block Promotional Push Alerts** | Blocks promotional push notifications and notification permission nag dialogs. |
 | **Block UMA Promo &amp; Upsell Popups** | Suppresses server-pushed UMA promotional dialogs and subscription upsell popups.<br><sub>Options: Also block critical/blocking UMAs</sub> |
 | **Bypass Forced Version Updates** | Bypasses forced version-upgrade walls and app expiration lockouts on patched builds. |
-| **Cinema Loudness Boost &amp; 5-Band EQ** | Hardware LoudnessEnhancer dialogue boost (+3 to +15 dB), 5-Band Cinema EQ (API 28+), and Night DRC.<br><sub>Options: Default volume boost gain (dB), Default Cinema Audio DSP preset</sub> |
-| **Cinema Night Filter &amp; Dark-Scene Lift** | Warm blue-light night filter, Dark-Scene Brightness Lift (+15/+30/+45%), and Extra-Dim OLED blackout.<br><sub>Options: Default Extra-Dim strength, Default blue-light tint</sub> |
-| **Custom Browse Typography Scale** | Adjusts browse UI typography scale cleanly (85%–125%) without breaking Widevine L1. |
-| **Custom Double-Tap Seek Duration** | Sets exact double-tap forward and backward seek intervals (5s–30s).<br><sub>Options: Default double-tap seek step</sub> |
-| **Custom Player Controls Timeout** | Customizes how long player HUD controls remain visible before auto-hiding.<br><sub>Options: Default controls auto-hide timeout</sub> |
-| **Custom Player Orientation Lock** | Lets you lock player orientation (landscape, reverse-landscape, or sensor).<br><sub>Options: Default player orientation lock</sub> |
-| **Custom Press-and-Hold Speed** | Customizes the temporary press-and-hold playback speedup rate (1.5x–3.0x).<br><sub>Options: Default press-and-hold speed</sub> |
+| **Cinema Loudness Boost, 5-Band EQ &amp; Channel Balance** | Hardware LoudnessEnhancer (+3..+15 dB), 5-Band Cinema EQ, Night DRC, stereo L/R balance, per-device DSP profiles, and Ear Health Guard.<br><sub>Options: Default volume boost gain (dB), Default Cinema DSP preset, Default stereo balance (%)</sub> |
 | **Custom Subtitle Studio &amp; Dual Subs** | External .srt/.vtt and Dual Subtitles studio, [CC/SDH] noise cleaner, HyperOS anti-dim guard, and custom font/size/opacity.<br><sub>Options: Default subtitle color, Default subtitle font size (%), Default subtitle vertical bottom margin (%), +1 more</sub> |
 | **Declutter Home Feed &amp; Anti-Spoiler Blur** | Filters noisy Home feed rows (Podcasts, Vertical Clips, Top 10/Coming Soon), deduplicates rows, applies local keyword blacklists, and adds Anti-Spoiler episode blur.<br><sub>Options: Hide top Billboard hero banner, Hide Coming Soon / Reminders / Trailers, Hide Top 10 rows, +2 more</sub> |
 | **Default Fill-Screen Video Zoom** | Sets granular default video zoom (100%–135% and Fill-Screen crop-to-fill). |
-| **Disable Haptic &amp; Vibration Feedback** | Silences View, Compose, and Vibrator haptic feedback across the Netflix UI. |
 | **Disable Player Pause Timeout** | Prevents the player from exiting back to browse after being paused for a long time. |
-| **Disable Smart Downloads** | Prevents unrequested Smart Downloads and Downloads For You background downloads. |
 | **Disable Trailer &amp; Episode Autoplay** | Prevents automatic trailer and next-episode autoplay across browse and playback.<br><sub>Options: Stop preview autoplay, Stop next-episode autoplay</sub> |
-| **Double-Back to Exit App** | Requires pressing Back twice on the root screen to avoid accidental app exits. |
-| **Enable Split-Screen Multi-Window** | Allows Netflix to run in Android split-screen and freeform multi-window modes. |
 | **Fail-Closed Biometric &amp; PIN Lock** | Secures Netflix profiles and watch history behind fail-closed BiometricPrompt and device PIN.<br><sub>Options: App Lock re-lock timeout</sub> |
 | **Headphone Disconnect Auto-Pause** | Automatically pauses playback cleanly when wired or Bluetooth headphones disconnect. |
 | **Hide Cluttered Player Buttons** | Selectively hides player overlay buttons (Moments, Cast, Lock, Report, Next Episode, Key Plays).<br><sub>Options: Hide Moments button, Hide Cast / Altcast button, Hide Lock button, +1 more</sub> |
-| **Hide Content Advisory Overlays** | Hides age rating and content advisory banners at the start of playback. |
 | **Hide Household Verification Prompts** | Suppresses Netflix Household, misdetection, and travel verification prompts across CLCS interstitials and UMA alerts. |
 | **Hide Netflix Games Rows** | Removes Netflix Games promotional shelves and cards from the Home feed. |
 | **Hide Pause-Screen Ads** | Suppresses advertisements displayed when video playback is paused. |
 | **Hide Play Store Rating Prompts** | Suppresses in-app Play Store review and rating prompt dialogs. |
-| **Horizontal Swipe-to-Seek Scrubbing** | Adds MX-Player-style horizontal drag-to-seek scrubbing with accidental-tap guard. |
-| **Keep End Credits Full-Screen** | Stops end-credits from shrinking into tiny post-play boxes. |
-| **Keep Screen Awake &amp; Sleep Timer** | Keeps the screen awake during playback and adds an end-of-episode sleep timer. |
-| **Late-Night Grayscale Browse Filter** | Applies a Widevine-L1-safe grayscale filter to the browse UI for late-night viewing. |
-| **MX Vertical Brightness &amp; Volume Swipes** | Adds MX-Player-style vertical edge swipes for brightness and volume with tunable sensitivity (50%–180%).<br><sub>Options: Left-side brightness swipe, Right-side volume swipe</sub> |
+| **Keep Screen Awake, Brightness &amp; Controls Timeout** | Sleep timer &amp; keep-awake, preserve system brightness, cinema night filter, custom controls timeout, and hide content advisory. |
+| **MX Brightness/Volume Swipes, Seek &amp; Touch Lock** | Vertical brightness/volume swipes, horizontal swipe-to-seek, custom double-tap &amp; volume-key seek, and 1-tap child touch lock. |
 | **Mask Device IDs, VPN &amp; Bluetooth** | Masks Android ID, WiFi MAC/SSID, carrier identifiers, VPN flags, and Bluetooth scan results.<br><sub>Options: Spoof Android ID, Zero Google Advertising ID (GAID), Minimize local network fingerprint, +6 more</sub> |
 | **Mute Browse &amp; Home Trailers** | Keeps autoplaying browse and Home preview trailers muted by default. |
 | **Netflix A/B Experiments &amp; Flag Lab** | Adds a Widevine-L1-safe, privacy-guarded FastProperty / A/B test in-memory hook bridge, flag scanner, override studio, curated playback/UI experiment presets, and internal Activity launcher inside Netflix X0R Hub. [Off by default, toggle live in Aurora X0R] |
 | **Netflix Aurora Settings Hub** | Injects the Aurora v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health &amp; .kxprof Backup).<br><sub>Options: Default settings language</sub> |
 | **Netflix Play Store update shield** | [Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK<br><sub>Options: versionCode offset</sub> |
 | **Netflix custom app name** | [Opt-In] • Changes Netflix's launcher display label (default: Netflix Aurora) at patch time<br><sub>Options: App name</sub> |
-| **Offline Download &amp; Surround Tweaks** | Unlocks multi-channel surround audio for offline downloads and keeps download features enabled.<br><sub>Options: Enable multi-channel offline audio, Ignore server offline-disabled flag</sub> |
-| **Offline Watchlist &amp; Episode Notes** | Saves personal watchlists, ratings, and episode notes completely offline with TXT/JSON export. |
-| **On-Device Scene Timestamp Bookmarks** | Saves up to 32 timestamped scene bookmarks per title locally on device. |
-| **Per-Device Audio DSP Profiles** | Remembers separate audio boost and EQ profiles for Headphones, Speaker, and Bluetooth. |
 | **Per-app SOCKS5 / HTTP proxy** | [1 Feature] • Routes Netflix OkHttp &amp; HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN<br><sub>Options: Proxy protocol, Proxy host (optional), Proxy port (optional)</sub> |
 | **Persistent 3.0x Playback Speed** | Expands playback speed range up to 3.0x and remembers your speed across episodes.<br><sub>Options: Default persistent playback speed</sub> |
-| **Player Studio Toolbox, A-B Loop &amp; Anki** | Draggable Spatial Glass in-player toolbox with precision A-B dialogue loop, -3s @ 0.75x quote study lab, Anki .csv export, and Watch Wrapped.<br><sub>Options: Show draggable Studio pill inside player</sub> |
+| **Player Orientation &amp; System Rotation Lock** | Customizes player orientation lock (landscape/portrait/sensor) and respects Android system auto-rotate lock. |
+| **Player Toolbox, A-B Loop, Bookmarks &amp; Downloads** | In-player Studio Toolbox with A-B loop, Anki export, scene timestamp bookmarks, surround offline downloads, and Smart Downloads blocker. |
 | **Preferred Audio &amp; Clean Non-SDH Subs** | Persists your preferred audio and subtitle languages with automatic Clean Non-SDH track selection.<br><sub>Options: Preferred audio language, Preferred subtitle language</sub> |
-| **Preserve System Screen Brightness** | Prevents Netflix from overriding your system brightness level. |
 | **Remove Unwanted Bottom Nav Tabs** | Hides unwanted bottom navigation bar tabs for a cleaner browse layout.<br><sub>Options: Hide Clips / Fast Laughs tab, Hide New &amp; Hot / Up Next tab, Hide Search tab, +2 more</sub> |
-| **Respect System Rotation Lock** | Forces the player to respect Android's system auto-rotation lock setting. |
-| **Safe-Listening Ear Health Guard** | Protects hearing with configurable maximum volume limits and safe-listening alerts.<br><sub>Options: High-volume exposure threshold (minutes), Auto gentle volume step-down (-15%)</sub> |
 | **Sanitize Shared Tracking Links** | Strips trkid, shareUuid, and vlang tracking parameters from shared Netflix URLs.<br><sub>Options: Strip 2-letter locale path prefix</sub> |
+| **Side-by-Side Netflix Clone Package** | [Opt-In] • Renames package ID (default: com.netflix.mediaclient.x0r) so patched Netflix installs beside stock Netflix.<br><sub>Options: Clone package name</sub> |
 | **Skip 'Are You Still Watching?'** | Automatically dismisses 'Are you still watching?' idle prompts during binge sessions. |
 | **Skip Startup Splash &amp; Tudum** | Skips the loud Netflix startup splash animation and Tudum intro sound. |
 | **Smart Auto-Skip Intros &amp; Recaps** | Automatically taps Skip Intro, Skip Recap, and Skip Credits buttons during playback.<br><sub>Options: Skip intros, Skip recaps, Auto-play Next Episode immediately</sub> |
-| **Stereo Left/Right Channel Balance** | Adjusts live left/right stereo channel balance (-100% to +100%) on ExoPlayer AudioTrack.<br><sub>Options: Default stereo balance (%)</sub> |
-| **Thermal Playback Refresh Governor** | Dynamically paces UI refresh rates during playback to reduce heat and battery drain. |
+| **Split-Screen, Double-Back Exit &amp; Watchlist Notes** | Enables split-screen multi-window, double-back exit guard, haptic feedback silencer, and offline watchlist/episode notes. |
 | **True-Black OLED Cinema Theme** | Remaps Netflix surfaces to true-black #000000 OLED backgrounds to save battery and eliminate gray glow.<br><sub>Options: Keep subtle elevated card contrast</sub> |
 | **Uncapped Cellular Streaming Bitrate** | Removes the restrictive 600 kbps cellular bitrate ceiling with an optional manual cap (0.5–15 Mbps). |
 | **Unlock Regional Catalog Languages** | Unlocks hidden regional audio and subtitle catalog tracks without requiring a VPN.<br><sub>Options: Default catalog locale</sub> |
-| **Volume-Key Long-Press Seeking** | Use hardware volume-up/down long-presses to seek forward and backward (even under Touch Lock).<br><sub>Options: Long-press hold duration (ms)</sub> |
-| **WCAG AA Subtitle Backdrop Box** | Adds a high-contrast WCAG AA semi-transparent backdrop box behind subtitles. |
 | **Watch-Time Binge Guard &amp; Sparkline** | Tracks local 7-day watch-time sparklines and provides gentle binge-session and bedtime pacer alerts.<br><sub>Options: Watch-time reminder interval</sub> |
 | **Zero-Telemetry &amp; Analytics Blocker** | Blocks Netflix telemetry beacons, AD_ID tracking, and background analytics.<br><sub>Options: Strip AD_ID &amp; Install Referrer permissions</sub> |
 | **libkxguard.so Native Launch Guard** | Widevine-L1-safe clean-room native tamper bypass and 16 KB BTI/PAC launch guard. |
@@ -817,10 +794,15 @@
 | **AI DJ Persona v2 &amp; Car Lossless Badge Lab** | Unlocks Spotify's hidden AI DJ Persona v2, DJ voice commentary setting, and Car Lossless audio signifier client flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Audio Clarity EQ &amp; Loudness Studio** | Provides non-root 5-band Android AudioEffect presets (Bass Boost, Vocal Clarity, Late Night, Acoustic Hi-Fi) and loudness enhancement. |
 | **Auto-pause on disconnect &amp; car auto-play shield** | Instantly pauses playback on headphone/Bluetooth disconnect and suppresses unwanted auto-resume immediately after reconnecting. |
+| **Beat-Matched Repeat &amp; Pro Queue Lab** | Unlocks 6 hidden Spotify playback flags (Beat-Matched Repeat, swipe-to-play-next, persistent Queue Peek, floating skip-ahead, Reshuffle, remote downloads) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Block playlist display ads &amp; ad telemetry** | Disables 19 verified Spotify flags for playlist display/HTML/sponsored-video ads, Premium upsell dialogs, and ComScore ad telemetry (live-toggleable in Aurora Hub). |
 | **Block video ad pre-caching** | Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub). |
 | **Clean Spotify tracking share URLs** | Removes tracking parameters (si, utm_*, context) from Spotify links you share or copy. |
+| **Cover Art Snake Game &amp; Power Gestures Lab** | Unlocks Spotify's hidden Cover Art Snake mini-game, swipe-to-queue, tap-to-mute, multitap cover seek, and quick-settings grid with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Curator Stats, Listening Party &amp; Comments Lab** | Unlocks 9 hidden Spotify social &amp; analytics flags (Playlist Curator Stats, live follower count, Listening Party, Social Handle, comments, clip notes) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Custom Icons, Dynamic Colors &amp; Widget Lab** | Unlocks 6 hidden Spotify appearance flags (official Custom App Icons, Dynamic Daylist icon, Material You Dynamic Colors, customizable widget, stacked folder artwork) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Custom Spotify app name** | Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.<br><sub>Options: Custom app display name</sub> |
+| **DJ Mixing Transitions &amp; AI Playlist Lab** | Unlocks 10 hidden Spotify DJ transition editor &amp; AI Prompted Playlist flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Disable Canvas video loops** | Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in Aurora Hub). |
 | **Disable Smart Shuffle defaults &amp; upsells** | Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in Aurora Hub). |
 | **Double-Back exit guard** | Requires pressing Back twice within 2 seconds on the root Spotify screen to prevent accidental exits. |
@@ -834,6 +816,7 @@
 | **Hide Watch Feed, Stories &amp; video carousels** | Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub). |
 | **Hide audiobooks upsell &amp; podcast hero shelves** | Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in Aurora Hub). |
 | **Hide concerts, merch &amp; live-event clutter** | Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in Aurora Hub). |
+| **Import Music, Group Blends &amp; Smart Filters Lab** | Unlocks 10 hidden Spotify library flags (official Import Music tool, Group Blends, hide-from-Blend, Daylist snapshots, stacked content filters) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Karaoke Vocal Isolation Lab** | Unlocks Spotify's hidden vocal-removal &amp; Karaoke mask v2 client flags with a live toggle and 1-tap Restart inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Keep screen awake on Lyrics &amp; enhanced lyrics flags** | Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags. |
 | **Local Quick-Pins launcher dock** | Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap. |
@@ -851,11 +834,14 @@
 | **Podcast Transcript &amp; Video PiP Lab** | Unlocks Spotify's hidden podcast transcripts, transcript translation, chapter transcripts, Video PiP and video quality picker flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Recents thumbnail privacy shield** | Applies FLAG_SECURE dynamically so the Android Recents switcher hides your active Spotify screen. |
 | **Restore Spotify APK signature trust** | Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and authentication errors. |
+| **Smart Glasses &amp; WearOS Companion Lab** | Unlocks 3 hidden Spotify wearable flags (Smart Glasses detection, projected glasses mode, WearOS watch companion notifications) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Smart Sleep Timer Pro with fade-out &amp; shake extend** | Adds a countdown sleep timer with smooth 20s volume fade-out, automatic volume restoration and accelerometer shake-to-extend (+5 min). |
 | **Smart audio-ad automatic volume mute** | Automatically mutes media volume whenever a server-injected audio ad plays and restores volume immediately when real music resumes (live-toggleable in Aurora Hub). |
 | **Spotify Aurora Settings Hub** | Installs the in-app Aurora v6.0 Spatial Glass Control Hub, 1-tap Restart Spotify button, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.<br><sub>Options: Default settings language</sub> |
 | **Spotify Biometric &amp; PBKDF2 PIN lock** | Protects Spotify and your listening taste profile behind a PBKDF2-HMAC-SHA256 hashed PIN lock with configurable grace timeout. |
 | **Spotify Custom Music &amp; Podcast Speed Studio** | Adds live playback speed presets (0.5x–3.0x) with vocal pitch-lock option directly inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R] |
+| **Spotify Direct Chat &amp; AI MiniChat Lab** | Unlocks 11 hidden Spotify chat &amp; AI assistant flags (Direct Chat, Group Chat, floating NPV chat, AI MiniChat playlist generation, realtime voice) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Spotify Internal Developer &amp; Debug Tools Lab** | Unlocks 7 hidden Spotify internal developer flags (Debug Tools, Debug View overlay, metrics, network quality &amp; traffic stats, remote debugging) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Spotify Lyrics Copy &amp; Timed .LRC Exporter** | Adds 1-tap full lyrics copy and timed .lrc file export into Documents/SpotifyX0R directly inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R] |
 | **Spotify Remote Config &amp; Flag Explorer** | Adds a live privacy-guarded Remote Config / Properties in-memory hook bridge, flag scanner, override studio, curated client experiment presets, and internal Activity launcher inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R] |
 | **Spotify clone package** | Installs the patched Spotify beside the stock app under a different package name. |

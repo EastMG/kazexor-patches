@@ -6,31 +6,35 @@
  * Any redistribution, fork, or derivative work MUST preserve this notice
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
-// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/HorizontalSwipeSeekPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / MX-Player-style horizontal drag-to-seek gesture
+// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/PlayerScreenAndBrightnessPatch.kt
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Consolidated screen awake, brightness, night filter & controls
 
 package app.zaxor.patches.netflix.playback
 
+import app.morphe.patcher.patch.patch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
-import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val horizontalSwipeSeekPatch = patch(
-    name = "Horizontal Swipe-to-Seek Scrubbing",
-    description = "Adds MX-Player-style horizontal drag-to-seek scrubbing with accidental-tap guard.",
+val playerScreenAndBrightnessPatch = patch(
+    name = "Keep Screen Awake, Brightness & Controls Timeout",
+    description = "Sleep timer & keep-awake, preserve system brightness, cinema night filter, custom controls timeout, and hide content advisory.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
-    dependsOn(netflixSettingsMenuPatch, playerSwipeGesturesPatch, playerABLoopPatch)
+    dependsOn(netflixSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
 
     execute {
-        markNetflixFeatureApplied(NetflixFeatureId.HORIZONTAL_SWIPE_SEEK)
+        markNetflixFeatureApplied(NetflixFeatureId.KEEP_SCREEN_AWAKE)
+        applyKeepBrightness()
+        markNetflixFeatureApplied(NetflixFeatureId.CINEMA_NIGHT_FILTER)
+        applyCustomControlsTimeout(3000)
+        applyHideContentAdvisory()
     }
 }

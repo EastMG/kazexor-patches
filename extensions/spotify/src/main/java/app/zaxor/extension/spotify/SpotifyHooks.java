@@ -222,6 +222,60 @@ public final class SpotifyHooks {
         return on;
     }
 
+    public static boolean isLabDirectChatMinichatEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_DIRECT_CHAT_MINICHAT);
+        if (on) hit("lab_chat");
+        return on;
+    }
+
+    public static boolean isLabDjMixingAiPlaylistEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_DJ_MIXING_AI_PLAYLIST);
+        if (on) hit("lab_dj_mix");
+        return on;
+    }
+
+    public static boolean isLabSnakePowerGesturesEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_SNAKE_POWER_GESTURES);
+        if (on) hit("lab_snake");
+        return on;
+    }
+
+    public static boolean isLabSocialCuratorCommentsEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_SOCIAL_CURATOR_COMMENTS);
+        if (on) hit("lab_curator");
+        return on;
+    }
+
+    public static boolean isLabVisualIconsColorsEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_VISUAL_ICONS_COLORS);
+        if (on) hit("lab_icons");
+        return on;
+    }
+
+    public static boolean isLabBeatRepeatProQueueEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_BEAT_REPEAT_PRO_QUEUE);
+        if (on) hit("lab_beat");
+        return on;
+    }
+
+    public static boolean isLabImportBlendsFiltersEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_IMPORT_BLENDS_FILTERS);
+        if (on) hit("lab_import");
+        return on;
+    }
+
+    public static boolean isLabSmartGlassesWearEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_SMART_GLASSES_WEAR);
+        if (on) hit("lab_glasses");
+        return on;
+    }
+
+    public static boolean isLabInternalDebugSuiteEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.LAB_INTERNAL_DEBUG_SUITE);
+        if (on) hit("lab_debug");
+        return on;
+    }
+
     public static boolean isEnableThirdPartyWidgetsEnabled() {
         boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ENABLE_THIRD_PARTY_WIDGETS);
         if (on) hit("widgets");

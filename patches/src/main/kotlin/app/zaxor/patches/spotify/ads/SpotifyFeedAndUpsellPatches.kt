@@ -62,6 +62,11 @@ internal val PLAYLIST_AD_AND_TRACKER_FLAG_KEYS = listOf(
     "kodiak_medium_promo_carousel_enabled",
 )
 
+internal val AD_DISMISS_AND_STOP_FLAG_KEYS = listOf(
+    "stop_ad_player_on_transition_enabled",
+    "ad_auto_dismiss",
+)
+
 @Suppress("unused")
 val hideHomeBrandAdsAndPromosPatch = patch(
     name = "Hide Home & Browse brand ads and promo shelves",
@@ -163,6 +168,13 @@ val blockPlaylistAdsAndTrackersPatch = patch(
             forceTrue = false,
             requireAtLeast = 10,
             labelPrefix = "zx_plads",
+        )
+        hookRemoteConfigBooleanFlags(
+            flagKeys = AD_DISMISS_AND_STOP_FLAG_KEYS,
+            predicateMethod = "isBlockPlaylistAdsTrackersEnabled",
+            forceTrue = true,
+            requireAtLeast = 1,
+            labelPrefix = "zx_adstop",
         )
     }
 }

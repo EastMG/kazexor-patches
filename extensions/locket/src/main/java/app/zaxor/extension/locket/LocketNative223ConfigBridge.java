@@ -125,6 +125,8 @@ public final class LocketNative223ConfigBridge {
                 new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "true"));
         rules.put("android_location_caption_enabled",
                 new StaticRule(LocketPatchFeature.UNLOCK_OVERLAYS, LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "true"));
+        rules.put("android_location_caption_recaptcha_enabled",
+                new StaticRule(LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS, "false"));
         rules.put("android_orientation_rotation_enabled", new StaticRule(LocketPatchFeature.CAMERA_ORIENTATION_ROTATION, "true"));
         rules.put("android_standalone_ultrawide_enabled",
                 new StaticRule(LocketPatchFeature.ALWAYS_SHOW_ZOOM_BUTTON, LocketPatchFeature.INTERACTIVE_ZOOM_PICKER, "true"));

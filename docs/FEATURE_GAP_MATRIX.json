@@ -2838,7 +2838,7 @@
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",
-      "our_patch_count": 73,
+      "our_patch_count": 50,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -3013,7 +3013,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Preserve System Screen Brightness"
+            "Keep Screen Awake, Brightness & Controls Timeout"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -3073,7 +3073,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Respect System Rotation Lock"
+            "Player Orientation & System Rotation Lock"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },

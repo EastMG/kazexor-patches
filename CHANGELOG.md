@@ -1,3 +1,15 @@
+## [1.143.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.1-dev.1...v1.143.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **spotify:** unlock all 9 remaining hidden feature labs (+70 flags, 63 patches) & ad auto-dismiss ([f22e45d](https://github.com/k4z3x0r/kazexor-patches/commit/f22e45da336e7c8fda58ea507973e8be11b36fa6))
+
+## [1.142.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.0...v1.142.1-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **security,ci,photos,netflix,instagram:** harden feedback gateway & release gates, fix SQLite/Trakt/AI-Sub/icon bugs, and sync 9-app 815-patch metadata ([6c1b69c](https://github.com/k4z3x0r/kazexor-patches/commit/6c1b69ce5ebaebcee3b2c3e235649da3f9c934b7))
+
 ## [1.142.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0) (2026-12-14)
 
 ### ✨ New Features

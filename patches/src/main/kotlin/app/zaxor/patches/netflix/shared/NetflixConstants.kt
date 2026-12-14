@@ -136,4 +136,14 @@ internal object NetflixFeatureId {
     const val NF_HIGH_CONTRAST_SUBTITLE_BOX = "nf_high_contrast_subtitle_box"
     const val NF_THERMAL_PLAYBACK_GOVERNOR = "nf_thermal_playback_governor"
     const val EXPERIMENTS_FLAG_LAB = "experiments_flag_lab"
+
+    // 8 New Clean-Room Features (Consolidated 50-Patch Architecture)
+    const val CLONE_PACKAGE = "clone_package"
+    const val TRAKT_SCROBBLER = "trakt_scrobbler"
+    const val AI_SUB_TRANSLATOR = "ai_sub_translator"
+    const val RANDOM_EPISODE_PICKER = "random_episode_picker"
+    const val CUSTOM_ASPECT_ZOOM = "custom_aspect_zoom"
+    const val STUDY_AUTO_PAUSE = "study_auto_pause"
+    const val PIN_MY_LIST_TOP = "pin_my_list_top"
+    const val INLINE_WORD_LOOKUP = "inline_word_lookup"
 }

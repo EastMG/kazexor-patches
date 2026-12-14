@@ -212,20 +212,91 @@ private val presetIconOpt = stringOption(
     description = "Choose: default, throwback, neon, flame, floral, kpop, metal, slime, felipe, haruko, humberto, ricky, uzo, or zipeng.",
 )
 
+private fun detectImageFormat(bytes: ByteArray): String? {
+    if (bytes.size >= 8 &&
+        bytes[0] == 0x89.toByte() &&
+        bytes[1] == 0x50.toByte() &&
+        bytes[2] == 0x4E.toByte() &&
+        bytes[3] == 0x47.toByte() &&
+        bytes[4] == 0x0D.toByte() &&
+        bytes[5] == 0x0A.toByte() &&
+        bytes[6] == 0x1A.toByte() &&
+        bytes[7] == 0x0A.toByte()
+    ) {
+        return "png"
+    }
+    if (bytes.size >= 12 &&
+        bytes[0] == 0x52.toByte() &&
+        bytes[1] == 0x49.toByte() &&
+        bytes[2] == 0x46.toByte() &&
+        bytes[3] == 0x46.toByte() &&
+        bytes[8] == 0x57.toByte() &&
+        bytes[9] == 0x45.toByte() &&
+        bytes[10] == 0x42.toByte() &&
+        bytes[11] == 0x50.toByte()
+    ) {
+        return "webp"
+    }
+    return null
+}
+
+private fun readPngDimensions(bytes: ByteArray): Pair<Int, Int>? {
+    // PNG IHDR chunk starts at byte 8: [len:4][type="IHDR":4][width:4][height:4]
+    if (bytes.size < 24) return null
+    if (bytes[12] != 0x49.toByte() || bytes[13] != 0x48.toByte() ||
+        bytes[14] != 0x44.toByte() || bytes[15] != 0x52.toByte()
+    ) {
+        return null
+    }
+    val w = ((bytes[16].toInt() and 0xFF) shl 24) or
+        ((bytes[17].toInt() and 0xFF) shl 16) or
+        ((bytes[18].toInt() and 0xFF) shl 8) or
+        (bytes[19].toInt() and 0xFF)
+    val h = ((bytes[20].toInt() and 0xFF) shl 24) or
+        ((bytes[21].toInt() and 0xFF) shl 16) or
+        ((bytes[22].toInt() and 0xFF) shl 8) or
+        (bytes[23].toInt() and 0xFF)
+    return w to h
+}
+
 private val customLauncherIconResourcePatch = resourcePatch {
     execute {
         val customPath = customIconPathOpt.value?.trim().orEmpty()
         if (customPath.isNotEmpty()) {
             val src = File(customPath)
             if (src.isFile && src.length() in 128L..(4L * 1024L * 1024L)) {
-                val resDir = get("res")
-                resDir.listFiles { f -> f.isDirectory && f.name.startsWith("mipmap") }?.forEach { mipDir ->
-                    mipDir.listFiles { f ->
-                        f.isFile &&
-                            (f.name.startsWith("icon.") || f.name.startsWith("ig_launcher_foreground") || f.name.startsWith("ic_launcher")) &&
-                            (f.name.endsWith(".png") || f.name.endsWith(".webp"))
-                    }?.forEach { target ->
-                        src.copyTo(target, overwrite = true)
+                val rawBytes = src.readBytes()
+                val srcFormat = detectImageFormat(rawBytes)
+                if (srcFormat != null) {
+                    val dimensionsValid = if (srcFormat == "png") {
+                        val dims = readPngDimensions(rawBytes)
+                        dims != null && dims.first in 48..4096 && dims.second in 48..4096
+                    } else {
+                        // Verified RIFF/WEBP header within size bounds
+                        rawBytes.size >= 16
+                    }
+                    if (dimensionsValid) {
+                        val resDir = get("res")
+                        resDir.listFiles { f -> f.isDirectory && f.name.startsWith("mipmap") }?.forEach { mipDir ->
+                            mipDir.listFiles { f ->
+                                f.isFile &&
+                                    (f.name.startsWith("icon.") || f.name.startsWith("ig_launcher_foreground") || f.name.startsWith("ic_launcher")) &&
+                                    (f.name.endsWith(".png") || f.name.endsWith(".webp"))
+                            }?.forEach { target ->
+                                val targetExt = target.extension.lowercase()
+                                if (targetExt == srcFormat) {
+                                    target.writeBytes(rawBytes)
+                                } else {
+                                    // Never write mismatched format bytes into a .png or .webp target;
+                                    // replace with the matching extension so AAPT2 compiles cleanly.
+                                    val replacement = File(target.parentFile, "${target.nameWithoutExtension}.$srcFormat")
+                                    replacement.writeBytes(rawBytes)
+                                    if (target != replacement) {
+                                        target.delete()
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
