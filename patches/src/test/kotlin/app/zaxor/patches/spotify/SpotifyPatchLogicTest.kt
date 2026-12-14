@@ -36,10 +36,14 @@ import app.zaxor.patches.spotify.premium.isPremiumConfigClass
 import app.zaxor.patches.spotify.privacy.AD_ID_INFO_CLASS
 import app.zaxor.patches.spotify.pro.COIL_IMAGE_VIEW_TARGET
 import app.zaxor.patches.spotify.pro.androidAutoCarBridgePatch
+import app.zaxor.patches.spotify.pro.crossPlatformSonglinkPatch
 import app.zaxor.patches.spotify.pro.customAccentThemeStudioPatch
+import app.zaxor.patches.spotify.pro.focusPomodoroTimerPatch
+import app.zaxor.patches.spotify.pro.hdArtworkMetadataSaverPatch
 import app.zaxor.patches.spotify.pro.isAndroidAutoAllowlistMethod
 import app.zaxor.patches.spotify.pro.lanServerAudioStreamerPatch
 import app.zaxor.patches.spotify.pro.nowPlayingScrollLockPatch
+import app.zaxor.patches.spotify.pro.stereoBalanceMonoStudioPatch
 import app.zaxor.patches.spotify.pro.trueRandomShufflePlusPatch
 import app.zaxor.patches.spotify.pro.ultraLiteImageBlockerPatch
 import app.zaxor.patches.spotify.pro.vinylPitchReverbDspPatch
@@ -152,6 +156,10 @@ class SpotifyPatchLogicTest {
         assertTrue(customAccentThemeStudioPatch.default)
         assertTrue(vinylPitchReverbDspPatch.default)
         assertTrue(lanServerAudioStreamerPatch.default)
+        assertTrue(stereoBalanceMonoStudioPatch.default)
+        assertTrue(crossPlatformSonglinkPatch.default)
+        assertTrue(focusPomodoroTimerPatch.default)
+        assertTrue(hdArtworkMetadataSaverPatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
         assertTrue(!customSpotifyAppNamePatch.default)
@@ -165,7 +173,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(70, ktIds.size, "Expected 70 Spotify feature IDs")
+        assertEquals(74, ktIds.size, "Expected 74 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -183,8 +191,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(70, names.size, "Expected 70 Spotify patches")
-        assertEquals(70, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(74, names.size, "Expected 74 Spotify patches")
+        assertEquals(74, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify

@@ -397,6 +397,50 @@ public final class SpotifySettingsDialog extends Dialog {
                     v -> SpotifyLyricsAndSpeedLab.openSpeedDialog(host, isVi())));
             count++;
         }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) {
+            strip.addView(makeStudioChip(t("Accent Studio", "Màu Accent"),
+                    v -> SpotifyExclusiveWeapons.openAccentStudioDialog(host, isVi(), this::renderFeatures)));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.VINYL_PITCH_REVERB_DSP)) {
+            strip.addView(makeStudioChip(t("Vinyl DSP", "Vinyl Reverb"),
+                    v -> SpotifyExclusiveWeapons.openVinylDspDialog(host, isVi(), this::renderFeatures)));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.LAN_SERVER_AUDIO_STREAMER)) {
+            strip.addView(makeStudioChip(t("LAN Streamer", "Nhạc LAN/NAS"),
+                    v -> SpotifyExclusiveWeapons.openLanStreamerDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.TRUE_RANDOM_SHUFFLE_PLUS)) {
+            strip.addView(makeStudioChip(t("Shuffle+ Pins", "Trộn Shuffle+"),
+                    v -> SpotifyExclusiveWeapons.triggerFisherYatesShuffleDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.STEREO_BALANCE_MONO_STUDIO)) {
+            strip.addView(makeStudioChip(t("Balance / Mono", "Loa / Mono"),
+                    v -> SpotifyExclusiveWeapons.openBalanceMonoDialog(host, isVi(), this::renderFeatures)));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.CROSS_PLATFORM_SONGLINK)) {
+            strip.addView(makeStudioChip(t("Songlink", "Đổi Songlink"),
+                    v -> SpotifyExclusiveWeapons.openSonglinkDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.FOCUS_POMODORO_TIMER)) {
+            String pLbl = SpotifyExclusiveWeapons.isPomodoroActive()
+                    ? t("Pomodoro: " + SpotifyExclusiveWeapons.getPomodoroRemainingMinutes() + "m",
+                        "Pomodoro: " + SpotifyExclusiveWeapons.getPomodoroRemainingMinutes() + "p")
+                    : t("Focus Pomodoro", "Focus Pomodoro");
+            strip.addView(makeStudioChip(pLbl,
+                    v -> SpotifyExclusiveWeapons.openPomodoroDialog(host, isVi(), this::renderFeatures)));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.HD_ARTWORK_METADATA_SAVER)) {
+            strip.addView(makeStudioChip(t("HD Track Saver", "Lưu Bìa HD"),
+                    v -> SpotifyExclusiveWeapons.openArtworkSaverDialog(host, isVi())));
+            count++;
+        }
 
         if (count == 0) return null;
         hsv.addView(strip);

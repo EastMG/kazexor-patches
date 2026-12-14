@@ -193,4 +193,24 @@ public class SpotifySuiteEngineTest {
         assertTrue(SpotifyHooks.isAndroidAutoCallerAllowed("gb.xxy.hr"));
         assertFalse(SpotifyHooks.isAndroidAutoCallerAllowed("com.unknown.random.app"));
     }
+
+    @Test
+    public void exclusiveWeaponsBalanceSonglinkAndSnapshotJson() {
+        float[] mono = SpotifyExclusiveWeapons.computeLeftRightGains(-50, true);
+        assertEquals(1.0f, mono[0], 0.001f);
+        assertEquals(1.0f, mono[1], 0.001f);
+
+        float[] leftBias = SpotifyExclusiveWeapons.computeLeftRightGains(-40, false);
+        assertEquals(1.0f, leftBias[0], 0.001f);
+        assertEquals(0.6f, leftBias[1], 0.001f);
+
+        assertEquals("https://song.link/s/4cOdK2wGLETKBW3PvgPWqT",
+                SpotifyExclusiveWeapons.toSonglinkUrl("https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=abc"));
+        assertEquals("https://song.link/s/4cOdK2wGLETKBW3PvgPWqT",
+                SpotifyExclusiveWeapons.toSonglinkUrl("spotify:track:4cOdK2wGLETKBW3PvgPWqT"));
+        assertTrue(SpotifyExclusiveWeapons.toYouTubeMusicSearchUrl("Blinding Lights", "The Weeknd").contains("music.youtube.com"));
+
+        String json = SpotifyExclusiveWeapons.buildTrackMetadataJson("spotify:track:4cOdK2wGLETKBW3PvgPWqT", "Track", "Artist", "Album");
+        assertTrue(json.contains("\"songlink\":\"https://song.link/s/4cOdK2wGLETKBW3PvgPWqT\""));
+    }
 }

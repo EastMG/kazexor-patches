@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.144.0",
+  "version": "1.145.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Private Presence",
@@ -3663,6 +3663,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Cross-Platform Songlink Track Converter",
+      "description": "Adds 1-tap conversion of Spotify track links into universal Songlink (odesli.co) and YouTube Music search URLs inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "04 · Lyrics, Car & Vault",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -7436,6 +7472,42 @@
       "options": []
     },
     {
+      "name": "Focus Pomodoro Music Session Timer",
+      "description": "Adds a 25/5 and 50/10 Focus Pomodoro timer inside Aurora Hub that auto-pauses Spotify at focus end and resumes after break. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "04 · Lyrics, Car & Vault",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Force internal audio capture policy (DSP / EQ)",
       "description": "Clamps Spotify's AudioAttributes capture policy to ALLOW_CAPTURE_BY_ALL so RootlessJamesDSP and external EQ apps can process playback non-root.",
       "default": true,
@@ -8253,6 +8325,42 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "HD Album Artwork & Metadata Saver",
+      "description": "Captures active track metadata and saves clean HD Songlink track snapshots to Documents/SpotifyX0R inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "04 · Lyrics, Car & Vault",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -24836,6 +24944,42 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stereo Balance & Single-Ear Mono Studio",
+      "description": "Adds left/right stereo balance calibration and single-ear Mono downmix comfort controls inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "02 · Playback & Audio DSP",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]

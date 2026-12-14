@@ -205,3 +205,67 @@ val lanServerAudioStreamerPatch = patch(
         markSpotifyFeatureApplied(SpotifyFeatureId.LAN_SERVER_AUDIO_STREAMER)
     }
 }
+
+@Suppress("unused")
+val stereoBalanceMonoStudioPatch = patch(
+    name = "Stereo Balance & Single-Ear Mono Studio",
+    description = "Adds left/right stereo balance calibration and single-ear Mono downmix comfort controls inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_AUDIO)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.STEREO_BALANCE_MONO_STUDIO)
+    }
+}
+
+@Suppress("unused")
+val crossPlatformSonglinkPatch = patch(
+    name = "Cross-Platform Songlink Track Converter",
+    description = "Adds 1-tap conversion of Spotify track links into universal Songlink (odesli.co) and YouTube Music search URLs inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_LYRICS_VAULT)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.CROSS_PLATFORM_SONGLINK)
+    }
+}
+
+@Suppress("unused")
+val focusPomodoroTimerPatch = patch(
+    name = "Focus Pomodoro Music Session Timer",
+    description = "Adds a 25/5 and 50/10 Focus Pomodoro timer inside Aurora Hub that auto-pauses Spotify at focus end and resumes after break. [Off by default, toggle live in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_LYRICS_VAULT)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.FOCUS_POMODORO_TIMER)
+    }
+}
+
+@Suppress("unused")
+val hdArtworkMetadataSaverPatch = patch(
+    name = "HD Album Artwork & Metadata Saver",
+    description = "Captures active track metadata and saves clean HD Songlink track snapshots to Documents/SpotifyX0R inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_LYRICS_VAULT)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.HD_ARTWORK_METADATA_SAVER)
+    }
+}
