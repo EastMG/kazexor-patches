@@ -1,3 +1,9 @@
+## [1.147.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.2...v1.147.1-dev.3) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **photos,spotify:** fix [#202](https://github.com/k4z3x0r/kazexor-patches/issues/202) playback speed/seek bar and [#199](https://github.com/k4z3x0r/kazexor-patches/issues/199) accent studio tinting ([475c3a0](https://github.com/k4z3x0r/kazexor-patches/commit/475c3a024c27569e5cf9cda2bfad59a2dee48b56))
+
 ## [1.147.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.1...v1.147.1-dev.2) (2026-12-14)
 
 ### 🐛 Bug Fixes
