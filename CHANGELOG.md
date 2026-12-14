@@ -1,3 +1,9 @@
+## [1.148.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.8...v1.148.0-dev.9) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **locket:** hook Native 2.4.1 CameraX photo capture pipeline & live SurfaceView viewfinder overlay ([ceae97e](https://github.com/k4z3x0r/kazexor-patches/commit/ceae97ed1e6fc6a4c1f1d8dd4b731f48d7dacc4b))
+
 ## [1.148.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.7...v1.148.0-dev.8) (2026-12-14)
 
 ### ✨ New Features
