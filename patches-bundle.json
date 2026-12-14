@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T05:21:38",
-  "description": "## [1.142.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0) (2026-12-14)\n\n### ✨ New Features\n\n* **instagram:** add Custom Launcher Icon, 26 MobileConfig presets, and exact 250-patch consolidation ([43e2010](https://github.com/k4z3x0r/kazexor-patches/commit/43e201094990a9fbb11d2dbc111a843c6b247193))\n* **spotify:** add 4-layer clean-room ad blocker and 4 hidden labs (54 patches) ([95a0f49](https://github.com/k4z3x0r/kazexor-patches/commit/95a0f491076e18e068880a1b6690c2c4ca9c2601))\n\n### 🐛 Bug Fixes\n\n* **photos:** preserve official Google Photos icon and use Stock Pinwheel as default launcher preset ([ff1d854](https://github.com/k4z3x0r/kazexor-patches/commit/ff1d854e553acf8b13259753be85817be10346f5))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.142.0/patches-1.142.0.mpp",
+  "created_at": "2026-12-14T05:28:24",
+  "description": "## [1.142.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.0...v1.142.1-dev.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **security,ci,photos,netflix,instagram:** harden feedback gateway & release gates, fix SQLite/Trakt/AI-Sub/icon bugs, and sync 9-app 815-patch metadata ([6c1b69c](https://github.com/k4z3x0r/kazexor-patches/commit/6c1b69ce5ebaebcee3b2c3e235649da3f9c934b7))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.142.1-dev.1/patches-1.142.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.142.0"
+  "version": "1.142.1-dev.1"
 }
