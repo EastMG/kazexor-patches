@@ -109,4 +109,13 @@ object SpotifyFeatureId {
     const val LAB_MUSIC_VIDEOS_SUITE = "lab_music_videos_suite"
     const val LAB_LYRICS_PRO_SUITE = "lab_lyrics_pro_suite"
     const val LAB_JAM_SOCIAL_SUITE = "lab_jam_social_suite"
+    const val LAB_DIRECT_CHAT_MINICHAT = "lab_direct_chat_minichat"
+    const val LAB_DJ_MIXING_AI_PLAYLIST = "lab_dj_mixing_ai_playlist"
+    const val LAB_SNAKE_POWER_GESTURES = "lab_snake_power_gestures"
+    const val LAB_SOCIAL_CURATOR_COMMENTS = "lab_social_curator_comments"
+    const val LAB_VISUAL_ICONS_COLORS = "lab_visual_icons_colors"
+    const val LAB_BEAT_REPEAT_PRO_QUEUE = "lab_beat_repeat_pro_queue"
+    const val LAB_IMPORT_BLENDS_FILTERS = "lab_import_blends_filters"
+    const val LAB_SMART_GLASSES_WEAR = "lab_smart_glasses_wear"
+    const val LAB_INTERNAL_DEBUG_SUITE = "lab_internal_debug_suite"
 }

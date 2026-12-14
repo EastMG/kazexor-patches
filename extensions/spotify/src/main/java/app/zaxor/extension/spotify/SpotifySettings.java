@@ -69,6 +69,15 @@ public final class SpotifySettings {
     public static final String KEY_LAB_MUSIC_VIDEOS = "sp_lab_music_videos";
     public static final String KEY_LAB_LYRICS_PRO = "sp_lab_lyrics_pro";
     public static final String KEY_LAB_JAM_SOCIAL = "sp_lab_jam_social";
+    public static final String KEY_LAB_DIRECT_CHAT_MINICHAT = "sp_lab_direct_chat_minichat";
+    public static final String KEY_LAB_DJ_MIXING_AI_PLAYLIST = "sp_lab_dj_mixing_ai_playlist";
+    public static final String KEY_LAB_SNAKE_POWER_GESTURES = "sp_lab_snake_power_gestures";
+    public static final String KEY_LAB_SOCIAL_CURATOR_COMMENTS = "sp_lab_social_curator_comments";
+    public static final String KEY_LAB_VISUAL_ICONS_COLORS = "sp_lab_visual_icons_colors";
+    public static final String KEY_LAB_BEAT_REPEAT_PRO_QUEUE = "sp_lab_beat_repeat_pro_queue";
+    public static final String KEY_LAB_IMPORT_BLENDS_FILTERS = "sp_lab_import_blends_filters";
+    public static final String KEY_LAB_SMART_GLASSES_WEAR = "sp_lab_smart_glasses_wear";
+    public static final String KEY_LAB_INTERNAL_DEBUG_SUITE = "sp_lab_internal_debug_suite";
 
     private static volatile SharedPreferences prefs;
     private static volatile Context appContext;

@@ -600,6 +600,105 @@ public enum SpotifyPatchFeature {
             "Bật cụm 6 cờ ẩn tạo phòng nghe chung Jam cho tài khoản thường, Listen-Along, mời Jam trên ô tô và Blend nâng cao.",
             "Unlocks 6 hidden social flags: Free Jam hosting, Listen-Along lists, in-car Jam invites, Blend add-to, and advanced curation."
     ),
+    LAB_DIRECT_CHAT_MINICHAT(
+            "lab_direct_chat_minichat",
+            SpotifySettings.KEY_LAB_DIRECT_CHAT_MINICHAT,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Chat nội bộ, Group Chat & AI Voice MiniChat (11 cờ ẩn)",
+            "Spotify Direct Chat & AI MiniChat Lab (11 flags)",
+            "Bật cụm 11 cờ ẩn nhắn tin trực tiếp, Group Chat, bong bóng chat nổi, AI MiniChat tạo playlist và giọng nói thời gian thực.",
+            "Unlocks 11 hidden chat flags: Direct Chat, Group Chat, floating NPV chat, AI MiniChat playlist generation, and realtime voice."
+    ),
+    LAB_DJ_MIXING_AI_PLAYLIST(
+            "lab_dj_mixing_ai_playlist",
+            SpotifySettings.KEY_LAB_DJ_MIXING_AI_PLAYLIST,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Bàn DJ trộn chuyển bài & AI Prompted Playlist (10 cờ ẩn)",
+            "DJ Mixing Transitions & AI Playlist Lab (10 flags)",
+            "Bật cụm 10 cờ ẩn trình chỉnh chuyển bài DJ thủ công trong Playlist và tạo/sửa Playlist bằng câu lệnh AI.",
+            "Unlocks 10 hidden flags: manual DJ mixing transition editor in playlists and AI Prompted Playlist creation/editing."
+    ),
+    LAB_SNAKE_POWER_GESTURES(
+            "lab_snake_power_gestures",
+            SpotifySettings.KEY_LAB_SNAKE_POWER_GESTURES,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Game Rắn ăn bìa nhạc & Cử chỉ nhanh (8 cờ ẩn)",
+            "Cover Art Snake Game & Power Gestures Lab (8 flags)",
+            "Bật game ẩn Rắn săn mồi ăn bìa đĩa (Cover Art Snake), vuốt xếp hàng đợi, chạm tắt tiếng, chạm đúp bìa để tua & lưới nhanh.",
+            "Unlocks Cover Art Snake mini-game, swipe-to-queue, tap-to-mute, multitap cover seek, and quick-settings grid."
+    ),
+    LAB_SOCIAL_CURATOR_COMMENTS(
+            "lab_social_curator_comments",
+            SpotifySettings.KEY_LAB_SOCIAL_CURATOR_COMMENTS,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Thống kê chủ Playlist, Listening Party & Bình luận (9 cờ ẩn)",
+            "Curator Stats, Listening Party & Comments Lab (9 flags)",
+            "Bật thống kê lượt nghe cho chủ Playlist, follower nhảy trực tiếp, Listening Party, Social Handle, bình luận & ghi chú clip.",
+            "Unlocks Playlist Curator Stats, live follower counts, Listening Party cards, Social Handles, comments, and clip notes."
+    ),
+    LAB_VISUAL_ICONS_COLORS(
+            "lab_visual_icons_colors",
+            SpotifySettings.KEY_LAB_VISUAL_ICONS_COLORS,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Đổi Icon chính chủ, Dynamic Colors & Widget mới (6 cờ ẩn)",
+            "Custom Icons, Dynamic Colors & Widget Lab (6 flags)",
+            "Bật đổi icon app Spotify chính chủ, icon động theo Daylist, màu Material You Dynamic Colors, Widget tùy biến & bìa thư mục xếp chồng.",
+            "Unlocks official Custom App Icons, Dynamic Daylist icon, Material You Dynamic Colors, customizable widgets, and stacked folder artwork."
+    ),
+    LAB_BEAT_REPEAT_PRO_QUEUE(
+            "lab_beat_repeat_pro_queue",
+            SpotifySettings.KEY_LAB_BEAT_REPEAT_PRO_QUEUE,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Lặp nhạc khớp nhịp BPM, Play-Next & Tải từ xa (6 cờ ẩn)",
+            "Beat-Matched Repeat & Pro Queue Lab (6 flags)",
+            "Bật lặp bài khớp nhịp BPM (Beat-Matched Repeat), vuốt Play-Next, Queue Peek cố định, nút tua nổi, Reshuffle & tải từ xa.",
+            "Unlocks Beat-Matched Repeat, swipe-to-play-next, persistent Queue Peek, floating skip-ahead, Reshuffle, and remote downloads."
+    ),
+    LAB_IMPORT_BLENDS_FILTERS(
+            "lab_import_blends_filters",
+            SpotifySettings.KEY_LAB_IMPORT_BLENDS_FILTERS,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Nhập nhạc Import Music, Group Blends & Bộ lọc (10 cờ ẩn)",
+            "Import Music, Group Blends & Smart Filters Lab (10 flags)",
+            "Bật công cụ Import Music chính chủ, Group Blends, ẩn bài khỏi Blend, chụp nhanh Daylist và bộ lọc chồng nhiều lớp.",
+            "Unlocks official Import Music tool, Group Blends, hide-from-Blend, Daylist snapshots, and stacked content filters."
+    ),
+    LAB_SMART_GLASSES_WEAR(
+            "lab_smart_glasses_wear",
+            SpotifySettings.KEY_LAB_SMART_GLASSES_WEAR,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Chế độ Kính thông minh & WearOS (3 cờ ẩn)",
+            "Smart Glasses & WearOS Companion Lab (3 flags)",
+            "Bật nhận diện & giao diện chiếu cho kính thông minh Smart Glasses cùng thông báo đồng bộ đồng hồ WearOS.",
+            "Unlocks Smart Glasses detection, projected glasses experience, and WearOS watch companion notifications."
+    ),
+    LAB_INTERNAL_DEBUG_SUITE(
+            "lab_internal_debug_suite",
+            SpotifySettings.KEY_LAB_INTERNAL_DEBUG_SUITE,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Bộ đồ nghề Developer & Debug nội bộ (7 cờ ẩn)",
+            "Spotify Internal Developer & Debug Tools Lab (7 flags)",
+            "Bật menu Debug nội bộ, lớp phủ Debug View, chỉ số chất lượng mạng/lưu lượng và remote debugging cho lập trình viên.",
+            "Unlocks internal Spotify Debug Tools, Debug View overlay, network/traffic quality reports, and remote debugging."
+    ),
     LYRICS_LRC_EXPORTER(
             "lyrics_lrc_exporter",
             "sp_lyrics_lrc_exporter",
