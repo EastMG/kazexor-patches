@@ -52,13 +52,35 @@ public enum SpotifyPatchFeature {
     EMPTY_ESPERANTO_AD_QUEUE(
             "empty_esperanto_ad_queue",
             "sp_empty_esperanto_ads",
-            false,
+            true,
             Section.ADS_DECLUTTER,
             false,
-            "Làm rỗng hàng đợi Esperanto GetAds (Thử nghiệm)",
-            "Empty Esperanto ad queue (Experimental)",
-            "Trả phản hồi GetAdsResponse rỗng cho truy vấn Esperanto (opt-in; không cam kết chặn audio ad phía server).",
-            "Returns an empty GetAdsResponse for Esperanto GetAds queries (opt-in; does not claim to block server audio ads)."
+            "Chặn toàn bộ khe quảng cáo Esperanto (GetAds + Create/Prepare/TriggerSlot)",
+            "Zero-wait Esperanto ad slot interceptor",
+            "Chặn toàn bộ 4 RPC Esperanto tạo/chuẩn bị/kích hoạt khe quảng cáo (GetAds, CreateSlot, PrepareSlot, TriggerSlot).",
+            "Intercepts all 4 Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses."
+    ),
+    BLOCK_PLAYLIST_ADS_TRACKERS(
+            "block_playlist_ads_trackers",
+            "sp_block_playlist_ads_trackers",
+            true,
+            Section.ADS_DECLUTTER,
+            true,
+            "Chặn Banner quảng cáo Playlist & Bộ theo dõi ComScore",
+            "Block playlist display ads & ad telemetry",
+            "Tắt 19 cờ hiển thị banner/HTML/video tài trợ trong Playlist, popup Premium, giới hạn skip upsell và tracker ComScore.",
+            "Disables 19 verified flags for playlist display/HTML/sponsored-video ads, Premium upsell dialogs, and ComScore ad telemetry."
+    ),
+    SMART_AUDIO_AD_AUTO_MUTE(
+            "smart_audio_ad_auto_mute",
+            "sp_smart_audio_ad_auto_mute",
+            true,
+            Section.ADS_DECLUTTER,
+            false,
+            "Tự động tắt tiếng khi lọt quảng cáo Audio",
+            "Smart audio-ad automatic volume mute",
+            "Tự động mute âm lượng STREAM_MUSIC ngay khi phát hiện luồng spotify:ad:* từ server và khôi phục tiếng ngay khi vào nhạc thật.",
+            "Automatically mutes STREAM_MUSIC when a server-injected audio ad (spotify:ad:*) plays and restores volume when music resumes."
     ),
     HIDE_HOME_BRAND_ADS_PROMOS(
             "hide_home_brand_ads_promos",
@@ -533,6 +555,50 @@ public enum SpotifyPatchFeature {
             "AI DJ Persona v2 & Car Lossless Badge (3 flags)",
             "Bật cờ ẩn AI DJ Persona v2, tùy chọn lời bình DJ và hiển thị nhãn chất lượng Lossless khi kết nối ô tô.",
             "Enables hidden AI DJ Persona v2, DJ voice commentary setting, and Car Lossless audio signifiers."
+    ),
+    LAB_AUTOMIX_CROSSFADE(
+            "lab_automix_crossfade",
+            SpotifySettings.KEY_LAB_AUTOMIX_CROSSFADE,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "AI AutoMix, Crossfade & EQ điều khiển từ xa (6 cờ ẩn)",
+            "AI AutoMix, Crossfade & Remote EQ Lab (6 flags)",
+            "Mở khóa cụm 6 cờ ẩn chuyển bài mượt AutoMix, Crossfade, Always-On Equalizer và chỉnh EQ thiết bị từ xa.",
+            "Unlocks 6 hidden flags: AutoMix transitions, DJ AutoMix, Crossfade, Always-On Equalizer, and remote-device EQ control."
+    ),
+    LAB_MUSIC_VIDEOS_SUITE(
+            "lab_music_videos_suite",
+            SpotifySettings.KEY_LAB_MUSIC_VIDEOS,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Chuyển đổi Music Video & MV đầy đủ (7 cờ ẩn)",
+            "Music Videos & Full-Length Switch Lab (7 flags)",
+            "Bật cụm 7 cờ ẩn nút chuyển Audio/Music Video, hiển thị MV đầy đủ, cài đặt MV và lời bài hát trên MV.",
+            "Unlocks 7 hidden Music Video flags: animated audio/video switcher, full-length MVs, settings toggle, and MV lyrics."
+    ),
+    LAB_LYRICS_PRO_SUITE(
+            "lab_lyrics_pro_suite",
+            SpotifySettings.KEY_LAB_LYRICS_PRO,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Lời đa ngôn ngữ, Sticker & Lyrics trên ô tô (8 cờ ẩn)",
+            "Multi-Language Lyrics, Stickers & Car Lab (8 flags)",
+            "Bật cụm 8 cờ ẩn dịch lời đa ngôn ngữ, mở toàn màn hình mọi nơi, lưu lời offline, sticker lời bài hát và Lyrics trên Car Player.",
+            "Unlocks 8 hidden Lyrics flags: multi-language translation, fullscreen anywhere, offline cache, lyric stickers, and Car Player lyrics."
+    ),
+    LAB_JAM_SOCIAL_SUITE(
+            "lab_jam_social_suite",
+            SpotifySettings.KEY_LAB_JAM_SOCIAL,
+            false,
+            Section.HIDDEN_LAB,
+            true,
+            "Tạo phòng Jam, Nghe chung & Blend nâng cao (6 cờ ẩn)",
+            "Free Jam Hosting & Listen-Along Lab (6 flags)",
+            "Bật cụm 6 cờ ẩn tạo phòng nghe chung Jam cho tài khoản thường, Listen-Along, mời Jam trên ô tô và Blend nâng cao.",
+            "Unlocks 6 hidden social flags: Free Jam hosting, Listen-Along lists, in-car Jam invites, Blend add-to, and advanced curation."
     ),
     LYRICS_LRC_EXPORTER(
             "lyrics_lrc_exporter",

@@ -59,6 +59,8 @@ object SpotifyFeatureId {
     const val HIDE_PREMIUM_TAB = "hide_premium_tab"
     const val BLOCK_IN_APP_MESSAGES = "block_in_app_messages"
     const val EMPTY_ESPERANTO_AD_QUEUE = "empty_esperanto_ad_queue"
+    const val BLOCK_PLAYLIST_ADS_TRACKERS = "block_playlist_ads_trackers"
+    const val SMART_AUDIO_AD_AUTO_MUTE = "smart_audio_ad_auto_mute"
     const val HIDE_HOME_BRAND_ADS_PROMOS = "hide_home_brand_ads_promos"
     const val HIDE_WATCH_FEED_STORIES = "hide_watch_feed_stories"
     const val SUPPRESS_PLAYER_UPSELLS = "suppress_player_upsells"
@@ -103,4 +105,8 @@ object SpotifyFeatureId {
     const val LAB_TRANSCRIPT_VIDEO_PIP = "lab_transcript_video_pip"
     const val LAB_PLAYBACK_UX_SUITE = "lab_playback_ux_suite"
     const val LAB_DJ_CAR_SIGNIFIERS = "lab_dj_car_signifiers"
+    const val LAB_AUTOMIX_CROSSFADE = "lab_automix_crossfade"
+    const val LAB_MUSIC_VIDEOS_SUITE = "lab_music_videos_suite"
+    const val LAB_LYRICS_PRO_SUITE = "lab_lyrics_pro_suite"
+    const val LAB_JAM_SOCIAL_SUITE = "lab_jam_social_suite"
 }

@@ -439,18 +439,3 @@ val instagramHideDmInboxSearchBarPatch = bytecodePatch(
         markInstagramFeatureApplied(InstagramFeatureId.HIDE_DM_INBOX_SEARCH_BAR)
     }
 }
-
-@Suppress("unused")
-val instagramPinSavedOnTabBarPatch = bytecodePatch(
-    name = "Instagram Pin Saved Shortcut on Tab Bar",
-    description = "Adds a quick Saved collections shortcut directly onto the bottom navigation bar. [Off by default, toggle live in Aurora Hub]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.PIN_SAVED_ON_TAB_BAR)
-    }
-}
