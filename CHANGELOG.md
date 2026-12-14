@@ -1,3 +1,15 @@
+## [1.140.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.1...v1.140.0) (2026-12-14)
+
+### ✨ New Features
+
+* **zalo:** add Hide tab titles (icons only) toggle in Liquid Glass Navigation Bar ([c2e13d4](https://github.com/k4z3x0r/kazexor-patches/commit/c2e13d4f59b993004dddcb71281f9680b391c4bd))
+
+### 🐛 Bug Fixes
+
+* **locket,zalo,maps:** native 2.2.3 camera color control (LOCKET-NEW-01), rounded bar overflow guard (ZALO-NEW-09), and 10-20km Route Weather HUD (MAP-FR-NEW-01) ([94de3e0](https://github.com/k4z3x0r/kazexor-patches/commit/94de3e0b14a017488c60a194c62050e5d64a8213))
+* **maps:** declare maps.app.goo.gl and app.goo.gl https hosts on clone intent-filters ([#182](https://github.com/k4z3x0r/kazexor-patches/issues/182)) ([32145de](https://github.com/k4z3x0r/kazexor-patches/commit/32145deb39d98d16e4bf9f7a0c0266b3e0188fc9))
+* **spotify:** bundle EsperantoGetAdsPatch in Recommended (default=true, in-app OFF) and align clone category ([#178](https://github.com/k4z3x0r/kazexor-patches/issues/178)) ([e228006](https://github.com/k4z3x0r/kazexor-patches/commit/e228006c43c890608a721bb51afcbf38f0653f63))
+
 ## [1.140.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.1-dev.2...v1.140.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
