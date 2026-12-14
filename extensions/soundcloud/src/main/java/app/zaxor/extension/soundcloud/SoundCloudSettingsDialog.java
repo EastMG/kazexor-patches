@@ -13,6 +13,7 @@ package app.zaxor.extension.soundcloud;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -128,6 +129,18 @@ public final class SoundCloudSettingsDialog {
                 (sw, checked) -> {
                     SoundCloudSettings.setFloatingPillEnabled(checked);
                     SoundCloudRuntime.syncFloatingPill(activity);
+                }));
+
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🧪 Mở Menu Ẩn SoundCloud SDK Debugger" : "🧪 Open Hidden SoundCloud SDK Debugger",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.moengage.sdk.debugger.MoEDebuggerActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden debugger restricted on this build", Toast.LENGTH_SHORT).show();
+                    }
                 }));
 
         for (SoundCloudPatchFeature.Section sec : SoundCloudPatchFeature.Section.values()) {
