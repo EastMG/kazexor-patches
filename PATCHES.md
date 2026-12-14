@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.146.0** (`main`) · **809 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.147.0-dev.1** (`dev`) · **809 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -715,7 +715,7 @@
 | **Wrong-chat send warning guard** | Highlights sensitive work or family group chats with a warning accent and prompts before sending photos or files. [Toggle in Settings: Live] |
 | **iOS 27 Dynamic Island Live Activity suite** | Adds a live ticking MM:SS ongoing-call island pill while multitasking plus an incoming Message Dynamic Island with inline RemoteInput ghost quick reply. [Toggle in Settings: Live] |
 | **iOS 27 Liquid Glass PIN &amp; recall guard** | Provides a translucent circular iPhone-style Liquid Glass passcode keypad plus a local countdown reminder to unsend sensitive messages. [Toggle in Settings: Live] |
-| **iOS 27 Liquid Glass bubbles &amp; reactions** | Upgrades chat message bubbles, long-press emoji reaction trays, and inbox Story rings with translucent optical Liquid Glass borders and Aurora halos. [Toggle in Settings: Live] |
+| **iOS 27 Liquid Glass bubbles &amp; reactions** | Upgrades chat message bubbles, long-press emoji reaction trays, inbox Story rings, and iOS 27 Taptic micro-haptics with translucent optical Liquid Glass polish. [Toggle in Settings: Live] |
 | **iOS Liquid Glass incoming call island** | Renders a sleek frosted Dynamic Island pill below the display cutout for incoming Messenger calls with real caller avatar, spring entrance, and iOS Accept / Decline buttons. [Toggle in Settings: Live] |
 
 ---

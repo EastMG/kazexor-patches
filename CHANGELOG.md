@@ -1,3 +1,14 @@
+## [1.147.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.0...v1.147.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **zalo,messenger:** add Zalo Apex Elite Wave (17 features), Messenger Quicksnap replay vault & iOS 27 Taptic Liquid Glass ([5428f1a](https://github.com/k4z3x0r/kazexor-patches/commit/5428f1a6670cac043441897ab2c37aa48ce65537))
+
+### 🐛 Bug Fixes
+
+* **netflix:** expand relative manifest component names and rewrite custom permissions in ClonePackagePatch ([b39e4c8](https://github.com/k4z3x0r/kazexor-patches/commit/b39e4c8bbf6889aaaa05b4ac7c40ca67de6e297e))
+* **spotify:** hook Android 13+ PackageInfoFlags & hasSigningCertificate, keep signature trust in Safe Mode, add Material You Accent Studio ([9767041](https://github.com/k4z3x0r/kazexor-patches/commit/9767041b8e0cc0b6340f0c58126c1b4abf65772f))
+
 ## [1.146.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.145.0...v1.146.0) (2026-12-14)
 
 ### ✨ New Features
