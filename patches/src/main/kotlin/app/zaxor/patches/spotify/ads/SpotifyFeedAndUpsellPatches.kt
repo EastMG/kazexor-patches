@@ -68,9 +68,9 @@ internal val AD_DISMISS_AND_STOP_FLAG_KEYS = listOf(
 )
 
 @Suppress("unused")
-val hideHomeBrandAdsAndPromosPatch = patch(
-    name = "Hide Home & Browse brand ads and promo shelves",
-    description = "Filters ImageBrandAd, VideoBrandAd, BrandAds, PromotionV1/V3, Banner and CTA sections out of Home and Browse using a zero-reflection ProtobufList filter.",
+val hideHomeBrandAdsAndWatchFeedPatch = patch(
+    name = "Hide Home/Browse Brand Ads, Promos & Watch Feed",
+    description = "Filters BrandAds, PromotionV1/V3, Banners, CTAs, WatchFeed, Stories & video carousels out of Home and Browse via zero-reflection ProtobufList filter.",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -80,23 +80,6 @@ val hideHomeBrandAdsAndPromosPatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.HIDE_HOME_BRAND_ADS_PROMOS)
-        ensureHomeSectionsFiltered()
-        ensureBrowseSectionsFiltered()
-    }
-}
-
-@Suppress("unused")
-val hideWatchFeedStoriesPatch = patch(
-    name = "Hide Watch Feed, Stories & video carousels",
-    description = "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub).",
-    default = true,
-) {
-    category(CATEGORY_ADS)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.HIDE_WATCH_FEED_STORIES)
         ensureHomeSectionsFiltered()
         ensureBrowseSectionsFiltered()
@@ -104,9 +87,9 @@ val hideWatchFeedStoriesPatch = patch(
 }
 
 @Suppress("unused")
-val suppressPlayerUpsellsPatch = patch(
-    name = "Suppress player & context upsell indicators",
-    description = "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in Aurora Hub).",
+val suppressPlayerUpsellsAndVideoAdCachePatch = patch(
+    name = "Suppress Player Upsells & Block Video Ad Pre-Cache",
+    description = "Turns off Now Playing promo badges, membership/paid-podcast banners, contextual upsells, and background video ad pre-caching — each toggleable inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -116,6 +99,7 @@ val suppressPlayerUpsellsPatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.SUPPRESS_PLAYER_UPSELLS)
+        markSpotifyFeatureApplied(SpotifyFeatureId.BLOCK_VIDEO_AD_CACHING)
         hookRemoteConfigBooleanFlags(
             flagKeys = PLAYER_UPSELL_FLAG_KEYS,
             predicateMethod = "isSuppressPlayerUpsellsEnabled",
@@ -123,22 +107,6 @@ val suppressPlayerUpsellsPatch = patch(
             requireAtLeast = 5,
             labelPrefix = "zx_upsell",
         )
-    }
-}
-
-@Suppress("unused")
-val blockVideoAdCachingPatch = patch(
-    name = "Block video ad pre-caching",
-    description = "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub).",
-    default = true,
-) {
-    category(CATEGORY_ADS)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markSpotifyFeatureApplied(SpotifyFeatureId.BLOCK_VIDEO_AD_CACHING)
         hookRemoteConfigBooleanFlags(
             flagKeys = VIDEO_AD_CACHE_FLAG_KEYS,
             predicateMethod = "isBlockVideoAdCachingEnabled",

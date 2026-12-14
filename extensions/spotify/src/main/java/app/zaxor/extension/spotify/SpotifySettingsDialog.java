@@ -441,6 +441,36 @@ public final class SpotifySettingsDialog extends Dialog {
                     v -> SpotifyExclusiveWeapons.openArtworkSaverDialog(host, isVi())));
             count++;
         }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.AUDIOPHILE_DAC_TELEMETRY)) {
+            strip.addView(makeStudioChip(t("DAC Telemetry", "Thông số DAC"),
+                    v -> SpotifyAudiophileApexSuite.openAudiophileTelemetryDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.DEDICATED_BASS_BOOST_DSP)) {
+            strip.addView(makeStudioChip(t("Sub-Bass Boost", "Sub-Bass"),
+                    v -> SpotifyAudiophileApexSuite.openBassBoostDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.OFFLINE_MINI_WRAPPED)) {
+            strip.addView(makeStudioChip(t("Mini Wrapped", "Mini Wrapped"),
+                    v -> SpotifyAudiophileApexSuite.openMiniWrappedAndM3uDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.SAFE_OFFLINE_CACHE_CLEANER)) {
+            strip.addView(makeStudioChip(t("Safe Cache Clean", "Dọn Cache"),
+                    v -> SpotifyAudiophileApexSuite.openSafeCacheCleanerDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.SMART_TRACK_AUTO_SKIPPER)) {
+            strip.addView(makeStudioChip(t("Auto-Skip Rules", "Sổ đen Skip"),
+                    v -> SpotifyAudiophileApexSuite.openAutoSkipBlacklistDialog(host, isVi())));
+            count++;
+        }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.LRCLIB_SYNCED_LYRICS_FETCHER)) {
+            strip.addView(makeStudioChip(t("LRCLIB Lyrics", "Tải LRCLIB"),
+                    v -> SpotifyAudiophileApexSuite.openLrclibDialog(host, isVi())));
+            count++;
+        }
 
         if (count == 0) return null;
         hsv.addView(strip);

@@ -65,6 +65,8 @@ public final class SpotifySettings {
     public static final String KEY_LAN_SERVER_URL = "sp_lan_server_url";
     public static final String KEY_SINGLE_EAR_MONO = "sp_single_ear_mono";
     public static final String KEY_STEREO_BALANCE_PCT = "sp_stereo_balance_pct";
+    public static final String KEY_SKIP_BLACKLIST_CSV = "sp_skip_blacklist_csv";
+    public static final String KEY_BASS_BOOST_PCT = "sp_bass_boost_pct";
 
     // Hidden Features Lab (bytecode-verified RemoteConfig boolean groups; opt-in live toggles)
     public static final String KEY_LAB_KARAOKE = "sp_lab_karaoke_vocal_removal";

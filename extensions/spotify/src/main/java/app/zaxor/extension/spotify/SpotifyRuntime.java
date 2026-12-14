@@ -99,6 +99,7 @@ public final class SpotifyRuntime {
         SpotifyLogger.installCrashHandler(context.getApplicationContext());
         SpotifyAudioGuard.init(context.getApplicationContext());
         SpotifyProAudioSuite.applyVinylReverbFromSettings();
+        SpotifyAudiophileApexSuite.init(context.getApplicationContext());
         SpotifyProxyRouter.applyFromSettings();
         if (context instanceof Application) {
             registerLifecycle((Application) context);

@@ -7,11 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/pro/SpotifyProEcosystemPatches.kt
-// Kotlin / Morphe Patcher 2.7 / 7 Clean-room Ecosystem Patches:
-//   - Android Auto & Car Head Unit Bridge (MediaBrowserService caller allowlist)
-//   - Ultra-Lite Data Saver Image Blocker (Coil3 ImageViewTarget hook)
-//   - Now Playing Vertical Scroll Lock, Fisher-Yates Shuffle+, Custom Accent Studio,
-//     Vinyl Pitch & Reverb DSP, and LAN Personal Server Audio Streamer.
+// Kotlin / Morphe Patcher 2.7 / 6 Cohesive Clean-Room Ecosystem & Audiophile Flagship Suites
 
 package app.zaxor.patches.spotify.pro
 
@@ -98,8 +94,8 @@ val androidAutoCarBridgePatch = patch(
 
 @Suppress("unused")
 val ultraLiteImageBlockerPatch = patch(
-    name = "Ultra-Lite Data Saver Image Blocker",
-    description = "Skips remote artwork and avatar rendering in Coil3 ImageViewTarget when toggled on in Aurora Hub for maximum mobile-data savings and low-RAM performance. [Off by default, toggle live in Aurora X0R]",
+    name = "Ultra-Lite Image Blocker & Safe Cache Cleaner",
+    description = "Combines Coil3 Data Saver image blocking with a 1-tap safe offline cache cleaner (keeps downloaded Premium music intact) — each toggleable inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_PRIVACY)
@@ -109,6 +105,7 @@ val ultraLiteImageBlockerPatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.ULTRA_LITE_IMAGE_BLOCKER)
+        markSpotifyFeatureApplied(SpotifyFeatureId.SAFE_OFFLINE_CACHE_CLEANER)
         val cls = mutableClassDefByOrNull(COIL_IMAGE_VIEW_TARGET)
             ?: throw PatchException("Coil3 ImageViewTarget not found: $COIL_IMAGE_VIEW_TARGET")
         val setDrawable = cls.methods.firstOrNull {
@@ -127,9 +124,9 @@ val ultraLiteImageBlockerPatch = patch(
 }
 
 @Suppress("unused")
-val nowPlayingScrollLockPatch = patch(
-    name = "Now Playing Vertical Scroll Lock",
-    description = "Prevents accidental vertical scrolling into Lyrics or About Artist cards while tapping or swiping Now Playing controls. [Off by default, toggle live in Aurora X0R]",
+val nowPlayingControlGesturesSuitePatch = patch(
+    name = "Now Playing Touch Lock, Scroll Lock & Shake Gestures",
+    description = "Combines Now Playing Touch Lock & volume-key skip, Vertical Scroll Lock, and pocket-safe Shake-to-Skip accelerometer gestures — each toggleable inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_AUDIO)
@@ -138,14 +135,16 @@ val nowPlayingScrollLockPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.TOUCH_LOCK_VOL_SKIP)
         markSpotifyFeatureApplied(SpotifyFeatureId.NOW_PLAYING_SCROLL_LOCK)
+        markSpotifyFeatureApplied(SpotifyFeatureId.SHAKE_TO_SKIP_GESTURE)
     }
 }
 
 @Suppress("unused")
-val trueRandomShufflePlusPatch = patch(
-    name = "True Random Fisher-Yates Queue Shuffler",
-    description = "Adds an unbiased SecureRandom Fisher-Yates permutation engine inside Aurora Hub to break repetitive queue shuffle patterns. [Off by default, toggle live in Aurora X0R]",
+val audiophileDacLoopShuffleSkipperSuitePatch = patch(
+    name = "Audiophile DAC, A-B Loop, Shuffle+ & Auto-Skipper",
+    description = "Bundles Audiophile DAC/BT kHz telemetry, Track A-B Section Repeater, Fisher-Yates Queue Shuffler, Smart Track Auto-Skipper, and 1-tap Instant Blacklist inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_AUDIO)
@@ -154,14 +153,18 @@ val trueRandomShufflePlusPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.AUDIOPHILE_DAC_TELEMETRY)
+        markSpotifyFeatureApplied(SpotifyFeatureId.TRACK_AB_LOOP_REPEATER)
         markSpotifyFeatureApplied(SpotifyFeatureId.TRUE_RANDOM_SHUFFLE_PLUS)
+        markSpotifyFeatureApplied(SpotifyFeatureId.SMART_TRACK_AUTO_SKIPPER)
+        markSpotifyFeatureApplied(SpotifyFeatureId.INSTANT_BLACKLIST_BUTTON)
     }
 }
 
 @Suppress("unused")
-val customAccentThemeStudioPatch = patch(
-    name = "Custom Accent & Theme Color Studio",
-    description = "Unlocks live-switchable accent color presets (Cyber Cyan, Sakura Rose, Violet, Amber Gold, Catppuccin) and custom #RRGGBB HEX tinting inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+val customAccentVinylRoundySuitePatch = patch(
+    name = "Custom Accent Studio, Vinyl DSP & RoundyUI",
+    description = "Bundles live Custom Accent Color Studio, Vinyl Pitch & Slowed+Reverb DSP, and RoundyUI soft-corner outline polish — each toggleable inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
@@ -171,29 +174,15 @@ val customAccentThemeStudioPatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.CUSTOM_ACCENT_THEME_STUDIO)
-    }
-}
-
-@Suppress("unused")
-val vinylPitchReverbDspPatch = patch(
-    name = "Vinyl Pitch, Nightcore & Slowed+Reverb DSP",
-    description = "Adds non-root Android PresetReverb DSP with Slowed+Reverb, Vaporwave, Deep Vinyl, and Nightcore speed/pitch profiles inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    category(CATEGORY_AUDIO)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.VINYL_PITCH_REVERB_DSP)
+        markSpotifyFeatureApplied(SpotifyFeatureId.ROUNDY_UI_SOFT_CORNERS)
     }
 }
 
 @Suppress("unused")
-val lanServerAudioStreamerPatch = patch(
-    name = "LAN & Personal Server Audio Streamer",
-    description = "Streams self-hosted HTTP/HTTPS personal audio servers (LAN NAS, Navidrome, Subsonic, WebDAV) directly inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+val lanSonglinkPomodoroSaverSuitePatch = patch(
+    name = "LAN Streamer, Songlink, Pomodoro & HD Saver",
+    description = "Bundles LAN/NAS personal audio server streaming, Cross-Platform Songlink/YouTube Music converter, Focus Pomodoro timer, and HD track metadata snapshot saver inside Aurora Hub.",
     default = true,
 ) {
     category(CATEGORY_LYRICS_VAULT)
@@ -203,69 +192,8 @@ val lanServerAudioStreamerPatch = patch(
 
     execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.LAN_SERVER_AUDIO_STREAMER)
-    }
-}
-
-@Suppress("unused")
-val stereoBalanceMonoStudioPatch = patch(
-    name = "Stereo Balance & Single-Ear Mono Studio",
-    description = "Adds left/right stereo balance calibration and single-ear Mono downmix comfort controls inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    category(CATEGORY_AUDIO)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markSpotifyFeatureApplied(SpotifyFeatureId.STEREO_BALANCE_MONO_STUDIO)
-    }
-}
-
-@Suppress("unused")
-val crossPlatformSonglinkPatch = patch(
-    name = "Cross-Platform Songlink Track Converter",
-    description = "Adds 1-tap conversion of Spotify track links into universal Songlink (odesli.co) and YouTube Music search URLs inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    category(CATEGORY_LYRICS_VAULT)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.CROSS_PLATFORM_SONGLINK)
-    }
-}
-
-@Suppress("unused")
-val focusPomodoroTimerPatch = patch(
-    name = "Focus Pomodoro Music Session Timer",
-    description = "Adds a 25/5 and 50/10 Focus Pomodoro timer inside Aurora Hub that auto-pauses Spotify at focus end and resumes after break. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    category(CATEGORY_LYRICS_VAULT)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.FOCUS_POMODORO_TIMER)
-    }
-}
-
-@Suppress("unused")
-val hdArtworkMetadataSaverPatch = patch(
-    name = "HD Album Artwork & Metadata Saver",
-    description = "Captures active track metadata and saves clean HD Songlink track snapshots to Documents/SpotifyX0R inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
-    default = true,
-) {
-    category(CATEGORY_LYRICS_VAULT)
-    compatibleWith(COMPATIBILITY_SPOTIFY)
-    dependsOn(spotifySettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markSpotifyFeatureApplied(SpotifyFeatureId.HD_ARTWORK_METADATA_SAVER)
     }
 }

@@ -290,6 +290,7 @@ public final class SpotifyAudioGuard {
                     String artist = intent.getStringExtra("artist");
                     String album = intent.getStringExtra("album");
                     SpotifyExclusiveWeapons.onTrackMetadataBroadcast(id, track, artist, album);
+                    SpotifyAudiophileApexSuite.onMetadataForApexEngines(appCtx, id, track, artist, album);
                     boolean isAd = isAdTrackMetadata(id, track, artist);
                     if (isAd && !adMutedActive) {
                         setStreamMuted(appCtx, true);

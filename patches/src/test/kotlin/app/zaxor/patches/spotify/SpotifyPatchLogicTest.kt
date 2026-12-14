@@ -36,17 +36,12 @@ import app.zaxor.patches.spotify.premium.isPremiumConfigClass
 import app.zaxor.patches.spotify.privacy.AD_ID_INFO_CLASS
 import app.zaxor.patches.spotify.pro.COIL_IMAGE_VIEW_TARGET
 import app.zaxor.patches.spotify.pro.androidAutoCarBridgePatch
-import app.zaxor.patches.spotify.pro.crossPlatformSonglinkPatch
-import app.zaxor.patches.spotify.pro.customAccentThemeStudioPatch
-import app.zaxor.patches.spotify.pro.focusPomodoroTimerPatch
-import app.zaxor.patches.spotify.pro.hdArtworkMetadataSaverPatch
+import app.zaxor.patches.spotify.pro.audiophileDacLoopShuffleSkipperSuitePatch
+import app.zaxor.patches.spotify.pro.customAccentVinylRoundySuitePatch
 import app.zaxor.patches.spotify.pro.isAndroidAutoAllowlistMethod
-import app.zaxor.patches.spotify.pro.lanServerAudioStreamerPatch
-import app.zaxor.patches.spotify.pro.nowPlayingScrollLockPatch
-import app.zaxor.patches.spotify.pro.stereoBalanceMonoStudioPatch
-import app.zaxor.patches.spotify.pro.trueRandomShufflePlusPatch
+import app.zaxor.patches.spotify.pro.lanSonglinkPomodoroSaverSuitePatch
+import app.zaxor.patches.spotify.pro.nowPlayingControlGesturesSuitePatch
 import app.zaxor.patches.spotify.pro.ultraLiteImageBlockerPatch
-import app.zaxor.patches.spotify.pro.vinylPitchReverbDspPatch
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_AUTOMIX_CROSSFADE_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_BEAT_QUEUE_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_CURATOR_COMMENTS_FLAGS
@@ -64,15 +59,11 @@ import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_SMART_GLASSES_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_SNAKE_GESTURES_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_TRANSCRIPT_PIP_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_VISUAL_ICONS_FLAGS
-import app.zaxor.patches.spotify.settings.spotifyAutomixCrossfadeLabPatch
-import app.zaxor.patches.spotify.settings.spotifyDjCarSignifiersLabPatch
-import app.zaxor.patches.spotify.settings.spotifyJamSocialLabPatch
-import app.zaxor.patches.spotify.settings.spotifyKaraokeVocalLabPatch
-import app.zaxor.patches.spotify.settings.spotifyLyricsProLabPatch
-import app.zaxor.patches.spotify.settings.spotifyMusicVideosLabPatch
-import app.zaxor.patches.spotify.settings.spotifyPlaybackUxLabPatch
+import app.zaxor.patches.spotify.settings.spotifyPlaybackAutoMixHiddenLabSuite
 import app.zaxor.patches.spotify.settings.spotifySettingsMenuPatch
-import app.zaxor.patches.spotify.settings.spotifyTranscriptVideoPipLabPatch
+import app.zaxor.patches.spotify.settings.spotifySocialChatAiHiddenLabSuite
+import app.zaxor.patches.spotify.settings.spotifyVideoLyricsHiddenLabSuite
+import app.zaxor.patches.spotify.settings.spotifyVisualSnakeImportDebugHiddenLabSuite
 import app.zaxor.patches.spotify.setup.WIDGET_ACCESS_FLAG_KEYS
 import app.zaxor.patches.spotify.setup.spoofSpotifySignaturePatch
 import app.zaxor.patches.spotify.setup.authorityToClone
@@ -133,10 +124,10 @@ class SpotifyPatchLogicTest {
     @Test fun repoRuleDefaults() {
         // Runtime-toggleable patches default true; packaging/static-irreversible/experimental stay opt-in (false).
         assertTrue(spotifySettingsMenuPatch.default)
-        assertTrue(spotifyKaraokeVocalLabPatch.default)
-        assertTrue(spotifyTranscriptVideoPipLabPatch.default)
-        assertTrue(spotifyPlaybackUxLabPatch.default)
-        assertTrue(spotifyDjCarSignifiersLabPatch.default)
+        assertTrue(spotifyPlaybackAutoMixHiddenLabSuite.default)
+        assertTrue(spotifyVideoLyricsHiddenLabSuite.default)
+        assertTrue(spotifySocialChatAiHiddenLabSuite.default)
+        assertTrue(spotifyVisualSnakeImportDebugHiddenLabSuite.default)
         assertTrue(hidePremiumTabPatch.default)
         assertTrue(blockInAppMessagesPatch.default)
         assertTrue(raisePinLimitPatch.default)
@@ -144,22 +135,13 @@ class SpotifyPatchLogicTest {
         assertTrue(esperantoGetAdsPatch.default)
         assertTrue(blockPlaylistAdsAndTrackersPatch.default)
         assertTrue(smartAudioAdAutoMutePatch.default)
-        assertTrue(spotifyAutomixCrossfadeLabPatch.default)
-        assertTrue(spotifyMusicVideosLabPatch.default)
-        assertTrue(spotifyLyricsProLabPatch.default)
-        assertTrue(spotifyJamSocialLabPatch.default)
         assertTrue(spoofSpotifySignaturePatch.default)
         assertTrue(androidAutoCarBridgePatch.default)
         assertTrue(ultraLiteImageBlockerPatch.default)
-        assertTrue(nowPlayingScrollLockPatch.default)
-        assertTrue(trueRandomShufflePlusPatch.default)
-        assertTrue(customAccentThemeStudioPatch.default)
-        assertTrue(vinylPitchReverbDspPatch.default)
-        assertTrue(lanServerAudioStreamerPatch.default)
-        assertTrue(stereoBalanceMonoStudioPatch.default)
-        assertTrue(crossPlatformSonglinkPatch.default)
-        assertTrue(focusPomodoroTimerPatch.default)
-        assertTrue(hdArtworkMetadataSaverPatch.default)
+        assertTrue(nowPlayingControlGesturesSuitePatch.default)
+        assertTrue(audiophileDacLoopShuffleSkipperSuitePatch.default)
+        assertTrue(customAccentVinylRoundySuitePatch.default)
+        assertTrue(lanSonglinkPomodoroSaverSuitePatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
         assertTrue(!customSpotifyAppNamePatch.default)
@@ -173,7 +155,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(74, ktIds.size, "Expected 74 Spotify feature IDs")
+        assertEquals(94, ktIds.size, "Expected 94 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -191,8 +173,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(74, names.size, "Expected 74 Spotify patches")
-        assertEquals(74, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(48, names.size, "Expected 48 consolidated Spotify patches")
+        assertEquals(48, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify
