@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.140.0** (`main`) · **831 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.140.1-dev.1** (`dev`) · **832 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -845,6 +845,7 @@
 | **Playback Speed v2, Queue Peek &amp; Fade Lab** | Unlocks Spotify's hidden Speed Control v2 page/shortcuts, Sleep Timer fade-out, Queue Peek/Badge, and native Equalizer client flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Podcast Transcript &amp; Video PiP Lab** | Unlocks Spotify's hidden podcast transcripts, transcript translation, chapter transcripts, Video PiP and video quality picker flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Recents thumbnail privacy shield** | Applies FLAG_SECURE dynamically so the Android Recents switcher hides your active Spotify screen. |
+| **Restore Spotify APK signature trust** | Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and authentication errors. |
 | **Smart Sleep Timer Pro with fade-out &amp; shake extend** | Adds a countdown sleep timer with smooth 20s volume fade-out, automatic volume restoration and accelerometer shake-to-extend (+5 min). |
 | **Spotify Aurora Settings Hub** | Installs the in-app Aurora v6.0 Spatial Glass Control Hub, 1-tap Restart Spotify button, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.<br><sub>Options: Default settings language</sub> |
 | **Spotify Biometric &amp; PBKDF2 PIN lock** | Protects Spotify and your listening taste profile behind a PBKDF2-HMAC-SHA256 hashed PIN lock with configurable grace timeout. |
