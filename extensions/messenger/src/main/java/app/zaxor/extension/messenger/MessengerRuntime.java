@@ -345,6 +345,10 @@ public final class MessengerRuntime {
         decor.post(() -> {
             try {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
+                if (MessengerSettings.isHideInAppSettingsEntry()) {
+                    app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+                    return;
+                }
                 boolean vi = MessengerI18n.isVietnamese();
                 int active = 0;
                 for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
