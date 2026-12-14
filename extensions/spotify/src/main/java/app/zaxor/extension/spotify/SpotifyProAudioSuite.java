@@ -141,6 +141,28 @@ public final class SpotifyProAudioSuite {
 
     // ---- 3. Custom Accent & Theme Color Studio ----
 
+    private static volatile int cachedActiveAccent = 0xFF1DB954;
+    private static volatile boolean accentRemapEnabled = false;
+
+    public static void refreshAccentCache() {
+        boolean active = SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO);
+        int color = active ? getActiveAccentColor() : 0xFF1DB954;
+        cachedActiveAccent = color;
+        accentRemapEnabled = active && color != 0xFF1DB954;
+    }
+
+    /**
+     * Ultra-fast (~1ns fast-path) color remapper invoked from hooked Paint.setColor,
+     * BlendModeColorFilter, PorterDuffColorFilter, Drawable.setTint, Resources.getColor,
+     * and Context.getColor call sites — recoloring BOTH Jetpack Compose and XML Spotify UI live.
+     */
+    public static int remapSpotifyAccentColor(int color) {
+        if (!accentRemapEnabled) return color;
+        int target = cachedActiveAccent;
+        if (target == 0xFF1DB954 || !isSpotifyGreen(color)) return color;
+        return (color & 0xFF000000) | (target & 0x00FFFFFF);
+    }
+
     public static int resolveAccentColor(String presetOrHex) {
         if (presetOrHex == null || presetOrHex.trim().isEmpty()) return 0xFF1DB954;
         String s = presetOrHex.trim().toUpperCase(Locale.US);
@@ -185,15 +207,16 @@ public final class SpotifyProAudioSuite {
 
     /** True if {@code color} belongs to Spotify's signature green accent palette (#1DB954, #1ED760, #169C46, etc.). */
     public static boolean isSpotifyGreen(int color) {
-        int a = Color.alpha(color);
-        if (a < 128) return false;
-        int r = Color.red(color);
-        int g = Color.green(color);
-        int b = Color.blue(color);
+        int a = (color >>> 24) & 0xFF;
+        if (a < 64) return false;
+        int r = (color >>> 16) & 0xFF;
+        int g = (color >>> 8) & 0xFF;
+        int b = color & 0xFF;
         return g >= 120 && (g - r) >= 45 && (g - b) >= 35 && r <= 115 && b <= 155;
     }
 
     public static void applyAccentThemeToActivity(Activity activity) {
+        refreshAccentCache();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         if (activity instanceof SpotifySettingsActivity) return;
         if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO)) return;
