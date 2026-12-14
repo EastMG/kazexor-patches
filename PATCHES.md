@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.148.0-dev.4** (`dev`) · **1001 patches** across **20 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.148.0-dev.5** (`dev`) · **1216 patches** across **20 apps** · back to [README](README.md)
 
 ---
 
@@ -12,22 +12,11 @@
 
 | Patch | Details |
 |---|---|
-| **1.1.1.1 WARP Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside 1.1.1.1 WARP Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
-| **1.1.1.1 WARP Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside 1.1.1.1 WARP to reduce eye strain. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Biometric Vault App Lock** | Protects 1.1.1.1 WARP behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Custom Launcher Label** | Changes 1.1.1.1 WARP's launcher display name to a custom label. |
-| **1.1.1.1 WARP Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Fast Splash Trim** | Reduces splash screen wait time and cleans up upsell banners on launch. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers 1.1.1.1 WARP with an opaque black privacy veil. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Keep Screen Awake Guard** | Prevents the display from sleeping while actively using 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched 1.1.1.1 WARP. |
-| **1.1.1.1 WARP Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank 1.1.1.1 WARP previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Side-by-Side Clone Package** | Renames package &amp; authorities to com.cloudflare.onedotonedotonedotone.x0r ('1.1.1.1 X0R') so you can install alongside stock 1.1.1.1 WARP. |
-| **1.1.1.1 WARP Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in 1.1.1.1 WARP. [Toggle in Settings: Live] |
-| **1.1.1.1 WARP Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in 1.1.1.1 WARP. [Toggle in Settings: Live] |
+| **WARP Command Hub &amp; Instant Launch** | Adds an in-app Command Hub (IP/DNS Trace, WireGuard/MASQUE, WarpSettings &amp; Local Domain shortcuts, floating pill default OFF), trims SplashActivity launch animations, and hides WARP+/Zero Trust upsell banners. |
+| **WARP Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **WARP Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent 1.1.1.1 WARP instance beside the stock app. |
+| **WARP Unlimited UI &amp; Pure OLED Studio** | Enables an opt-in local WARP+ Unlimited interface mode (UI preview only; server quota unchanged), paired with Pure Black OLED Canvas, Bedtime Warm Dimmer, 120Hz Refresh Rate, and Keep Screen Awake. |
+| **WARP Zero-Telemetry &amp; TLS Security Shield** | Blocks FirebaseAnalytics background telemetry and adds an opt-in OkHttp CertificatePinner bypass for local proxy inspection, plus live switches for Link Sanitizer, Anti-Phishing, Biometric Lock, Recents Privacy Veil, and Flip-to-Hide Panic. |
 
 ---
 
@@ -39,22 +28,44 @@
 
 | Patch | Details |
 |---|---|
+| **Booking 1-Tap Hotel Address Copy Helper** | Makes property addresses easy to copy straight into Google Maps, Waze, or Grab. [Toggle in Settings: Live] |
 | **Booking Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Booking. [Toggle in Settings: Live] |
+| **Booking App Rating &amp; Feedback Nag Silencer** | Suppresses repetitive app rating and survey prompts after browsing. [Toggle in Settings: Live] |
+| **Booking Attractions &amp; Bundle Tab Noise Filter** | Hides extra attractions and bundle upsell shelves so hotel search stays clean. [Toggle in Settings: Live] |
 | **Booking Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Booking Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **Booking Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Booking to reduce eye strain. [Toggle in Settings: Live] |
 | **Booking Biometric Vault App Lock** | Protects Booking behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Booking Check-In Screen-Awake &amp; Copy Guard** | Keeps booking confirmation details awake and readable at hotel reception desks. [Toggle in Settings: Live] |
+| **Booking Checkout Accidental-Back Protection** | Protects multi-step booking checkout forms from accidental Back exits. [Toggle in Settings: Live] |
+| **Booking Clean Hotel Share Link Sanitizer** | Strips long aid, label, and sid tracking parameters from shared property URLs. [Toggle in Settings: Live] |
 | **Booking Custom Launcher Label** | Changes Booking's launcher display name to a custom label. |
 | **Booking Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Booking. [Toggle in Settings: Live] |
+| **Booking Flights &amp; Rental Car Top Chip Declutter** | Trims extra vertical service chips so hotel search takes center stage. [Toggle in Settings: Live] |
 | **Booking Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Booking with an opaque black privacy veil. [Toggle in Settings: Live] |
+| **Booking Free-Cancellation Clarity Guard** | Keeps policy and cancellation terms readable without overlapping promo banners. [Toggle in Settings: Live] |
+| **Booking Genius &amp; Car/Taxi Cross-Sell Declutter** | Removes Genius onboarding banners and airport taxi/car rental cross-sell cards. [Toggle in Settings: Live] |
 | **Booking High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Booking. [Toggle in Settings: Live] |
+| **Booking High-Contrast Check-In Date Clarity** | Improves date readability on dark OLED themes when booking trips quickly. [Toggle in Settings: Live] |
+| **Booking Inline Search Promo Banner Cleaner** | Clears promotional info banners inserted between hotel search results. [Toggle in Settings: Live] |
 | **Booking Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Booking. [Toggle in Settings: Live] |
+| **Booking Last-Chance &amp; Price-Drop Nag Silencer** | Suppresses high-pressure price-drop notification opt-in banners. [Toggle in Settings: Live] |
 | **Booking OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Booking. [Toggle in Settings: Live] |
+| **Booking Offline Confirmation Privacy Vault** | Secures itinerary and booking code views behind Biometric Lock &amp; FLAG_SECURE. [Toggle in Settings: Live] |
 | **Booking Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Booking. |
+| **Booking Price-Match &amp; Loyalty Popup Hider** | Clears promotional loyalty-tier and price-match popups over hotel listings. [Toggle in Settings: Live] |
+| **Booking Recently Viewed Hotels Privacy Hider** | Hides recently viewed accommodation cards from the home screen for privacy. [Toggle in Settings: Live] |
 | **Booking Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Booking previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **Booking Screenshot Detector Silencer** | Hooks com.booking.debug.screenshot.ScreenshotDetector.start() to stop screenshot reporting. [Toggle in Settings: Live] |
 | **Booking Side-by-Side Clone Package** | Renames package &amp; authorities to com.booking.x0r ('Booking X0R') so you can install alongside stock Booking. |
+| **Booking Sign-In Secret Deals Sticky Footer Hider** | Removes the sticky Sign-In for Secret Deals bar blocking filter controls. [Toggle in Settings: Live] |
+| **Booking Smooth Search List Scroll Ergonomics** | Keeps rapid scrolling through large hotel lists responsive at peak refresh rate. [Toggle in Settings: Live] |
+| **Booking Sponsored &amp; Preferred Partner Filter** | Filters sponsored and paid preferred-partner badges in accommodation search. [Toggle in Settings: Live] |
 | **Booking Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Booking. [Toggle in Settings: Live] |
+| **Booking Total-Price-First Focus Guard** | Keeps comparison screens clean and awake so taxes and hidden fees stay clear. [Toggle in Settings: Live] |
 | **Booking Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Booking. [Toggle in Settings: Live] |
 | **Booking Travel Promo &amp; Ad Declutter** | Hides sponsored travel banners and intrusive promotional cards during search. [Toggle in Settings: Live] |
+| **Booking Travel-Credit &amp; Survey Popup Silencer** | Blocks distracting survey sheets while inspecting room photos and reviews. [Toggle in Settings: Live] |
+| **Booking Urgency &amp; Scarcity Dark-Pattern Hider** | Hides artificial scarcity badges like Only 1 room left and people viewing now. [Toggle in Settings: Live] |
 
 ---
 
@@ -66,28 +77,51 @@
 
 | Patch | Details |
 |---|---|
+| **CapCut 4K Export Battery &amp; Thermal Monitor** | Passively monitors device temperature during long 4K renders to prevent thermal drops. [Toggle in Settings: Live] |
+| **CapCut Audio Preview Peak &amp; Clipping Guard** | Maintains balanced timeline preview loudness when layering multiple audio tracks. [Toggle in Settings: Live] |
 | **CapCut Audio Preview Volume Ceiling** | Caps sudden timeline audio preview volume spikes to protect your ears during editing. [Toggle in Settings: Live] |
 | **CapCut Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside CapCut Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
+| **CapCut Auto Viral Sound Suggestion Hider** | Stops viral sound and effect recommendation popups when importing new clips. [Toggle in Settings: Live] |
 | **CapCut Biometric Project Vault Lock** | Protects confidential video drafts behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live] |
+| **CapCut Caption Style Upsell Label Hider** | Declutters the caption styling bar by hiding paid template upsell badges. [Toggle in Settings: Live] |
+| **CapCut Clean Compact Project List Focus** | Keeps the local project list tidy when managing dozens of active edits. [Toggle in Settings: Live] |
 | **CapCut Clean Ending &amp; Watermark Guard** | Hooks GeneratorRemoveWatermarkConfig export/use checks to keep your editing and export workflow clutter-free. [Toggle in Settings: Live] |
+| **CapCut Clean Fullscreen Preview Auto-Dim** | Keeps fullscreen timeline playback unobstructed for distraction-free review. [Toggle in Settings: Live] |
+| **CapCut Clear Draft Thumbnail Focus** | Improves visual clarity across the draft gallery so similar edits stand out. [Toggle in Settings: Live] |
+| **CapCut Cloud Draft Upload Nag Silencer** | Hides repetitive cloud storage full and draft upload upsell banners. [Toggle in Settings: Live] |
+| **CapCut Commerce &amp; Stock Store Upsell Hider** | Removes CapCut Commerce, Business, and paid stock store banners from the workspace. [Toggle in Settings: Live] |
+| **CapCut Custom Channel Watermark Guide** | Displays an opt-in corner placement guide for consistent personal channel branding. [Toggle in Settings: Live] |
 | **CapCut Custom Launcher Label** | Changes CapCut's launcher display name to a custom label. |
+| **CapCut Default Ending Clip Auto-Skip** | Suppresses default outro ending clip reminders inside new project timelines. [Toggle in Settings: Live] |
 | **CapCut Double-Back Exit Protection** | Requires pressing Back twice within 2 seconds to prevent accidental exits while editing. [Toggle in Settings: Live] |
 | **CapCut Export Completion Haptic &amp; Toast** | Triggers subtle haptic feedback when returning from long video export sessions. [Toggle in Settings: Live] |
 | **CapCut Flip-to-Hide Privacy Curtain** | Placing your phone face-down instantly covers confidential active edits with an opaque black curtain. [Toggle in Settings: Live] |
+| **CapCut Floating AI Effect &amp; Auto-Cut Chip Hider** | Clears floating Try AI Effect and Auto-Cut prompt chips from the editing workspace. [Toggle in Settings: Live] |
 | **CapCut Focus Session Timer** | Shows a gentle eye-break reminder during long video editing marathons. [Toggle in Settings: Live] |
+| **CapCut Fullscreen Watermark Filter Suppressor** | Structurally hooks PainterLayerImpl WaterMarkConfig application to suppress intrusive watermark filters. [Toggle in Settings: Live] |
 | **CapCut High Refresh Rate Timeline** | Requests the highest display refresh rate (90/120/144Hz) for ultra-smooth timeline scrubbing and preview playback. [Toggle in Settings: Live] |
 | **CapCut Hot-Start Splash Ad Skipper** | Immediately finishes HotStartSplashAdActivity so CapCut opens straight to your projects without splash ads. [Toggle in Settings: Live] |
 | **CapCut Keep Screen Awake During Export** | Keeps the screen awake during long 4K/60fps renders so exports never stall in the background. [Toggle in Settings: Live] |
+| **CapCut Keyframe &amp; Onboarding Tooltip Silencer** | Hides repetitive keyframe and beat-sync tutorial bubbles after updates. [Toggle in Settings: Live] |
 | **CapCut Link Tracking &amp; Phishing Guard** | Strips utm_*, tt_*, and share_id tracking params from shared template links and flags Punycode/raw-IP phishing URLs offline. [Toggle in Settings: Live] |
+| **CapCut Local Project Draft Backup Utility** | Provides safe local project draft backup &amp; export helpers to Download/CapCutBackup. [Toggle in Settings: Live] |
+| **CapCut Long Audio Extraction Stability Guard** | Maintains steady screen-awake focus during long audio-only extractions. [Toggle in Settings: Live] |
+| **CapCut Multi-Aspect Ratio Framing Guide** | Adds a clean framing guide reference for YouTube, TikTok, and Instagram exports. [Toggle in Settings: Live] |
 | **CapCut Night Editor Warm Dimmer** | Applies an adjustable warm night-editing screen filter overlay to reduce eye strain. [Toggle in Settings: Live] |
 | **CapCut OLED Pure Black Studio** | Applies a true #000000 OLED canvas and system bars to reduce battery drain during long edits. [Toggle in Settings: Live] |
+| **CapCut Platform Bitrate &amp; FPS Reference Guard** | Preserves crisp high-framerate timeline playback and export readiness for social platforms. [Toggle in Settings: Live] |
 | **CapCut Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched CapCut. |
+| **CapCut Post-Export Screen-Off Battery Saver** | Releases keep-awake comfort once you leave the export screen to save overnight battery. [Toggle in Settings: Live] |
 | **CapCut Recents &amp; Screen Capture Shield** | Applies FLAG_SECURE to blank unreleased client edits in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **CapCut Render Cache Auto-Pruner** | Prunes temporary render cache files on exit while keeping every project draft intact. [Toggle in Settings: Live] |
 | **CapCut Safe-Zone Framing Grid Overlay** | Displays an opt-in rule-of-thirds and TikTok/Reels 9:16 safe-zone guide overlay inside the editor so captions never get covered by UI buttons. [Toggle in Settings: Live] |
 | **CapCut Side-by-Side Clone Package** | Renames package &amp; authorities to com.lemon.lvoverseas.x0r ('CapCut X0R') so you can install alongside stock CapCut. |
 | **CapCut Storage &amp; Draft Cache Cleaner** | Safely cleans temporary cache files on launch while strictly preserving all user video project drafts. [Toggle in Settings: Live] |
 | **CapCut Telemetry &amp; Analytics Firewall** | Suppresses background analytics telemetry beacons and strips tracking flags from shared links. [Toggle in Settings: Live] |
 | **CapCut Template &amp; Upsell Banner Declutter** | Hides intrusive promotional popups and upsell banners across the CapCut studio workspace. [Toggle in Settings: Live] |
+| **CapCut Template Preview Auto-Mute** | Keeps template browser previews quiet so loud music does not blast unexpectedly. [Toggle in Settings: Live] |
+| **CapCut Timeline Precision &amp; Landscape Lock** | Enhances long timeline editing with high-refresh landscape stability. [Toggle in Settings: Live] |
+| **CapCut Timeline Scrubbing Haptic Spam Guard** | Prevents repetitive haptic ticks during long timeline scrubbing to save battery. [Toggle in Settings: Live] |
 
 ---
 
@@ -99,20 +133,42 @@
 
 | Patch | Details |
 |---|---|
+| **Duolingo Active Typing &amp; Keyboard Study Guard** | Supports distraction-free keyboard typing drills with steady screen focus. [Toggle in Settings: Live] |
+| **Duolingo Adjust Attribution Telemetry Blocker** | Suppresses Adjust attribution tracking activity overhead during study sessions. [Toggle in Settings: Live] |
 | **Duolingo Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Duolingo. [Toggle in Settings: Live] |
 | **Duolingo Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Duolingo Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **Duolingo Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Duolingo to reduce eye strain. [Toggle in Settings: Live] |
 | **Duolingo Biometric Vault App Lock** | Protects Duolingo behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Duolingo Calm Unhurried Practice Mode** | Supports focused, low-stress study sessions without visual distraction. [Toggle in Settings: Live] |
+| **Duolingo Compact Answer-Card Ergonomics** | Keeps question cards crisp and responsive across compact phone displays. [Toggle in Settings: Live] |
 | **Duolingo Custom Launcher Label** | Changes Duolingo's launcher display name to a custom label. |
 | **Duolingo Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Duolingo. [Toggle in Settings: Live] |
+| **Duolingo Family Plan &amp; Invite Friends Banner Hider** | Removes repetitive Family Plan and referral banners from the learning path. [Toggle in Settings: Live] |
 | **Duolingo Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Duolingo with an opaque black privacy veil. [Toggle in Settings: Live] |
+| **Duolingo Focus Study Zen Mode** | Hides distracting League leaderboards, Friend Quests, and Shop upsell banners. [Toggle in Settings: Live] |
+| **Duolingo Friend Clash &amp; Feed Tab Declutter** | Keeps bottom navigation focused on core language lessons without social noise. [Toggle in Settings: Live] |
+| **Duolingo Gems Shop &amp; Streak Society Declutter** | Cleans up gamified shop promos and streak-society upsells for pure learning. [Toggle in Settings: Live] |
+| **Duolingo Guidebook &amp; Grammar Screen-Awake Guard** | Prevents screen timeout while reading unit grammar notes and vocabulary lists. [Toggle in Settings: Live] |
 | **Duolingo High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Duolingo. [Toggle in Settings: Live] |
+| **Duolingo High-Contrast Foreign Script Readability** | Improves character legibility for Japanese, Korean, Chinese, and Arabic lessons. [Toggle in Settings: Live] |
 | **Duolingo Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Duolingo. [Toggle in Settings: Live] |
+| **Duolingo Listening Replay &amp; Clarity Guard** | Keeps listening exercises clear with balanced headphone volume protection. [Toggle in Settings: Live] |
+| **Duolingo Listening Volume Ceiling Guard** | Caps sudden audio volume spikes during listening exercises on headphones. [Toggle in Settings: Live] |
+| **Duolingo Night Victory Fanfare Volume Guard** | Prevents loud celebration jingles from startling you during late-night study. [Toggle in Settings: Live] |
+| **Duolingo Night-Study OLED &amp; Warm Dimmer Sync** | Pairs pure black OLED canvas with warm eye-care dimming for evening lessons. [Toggle in Settings: Live] |
 | **Duolingo OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Duolingo. [Toggle in Settings: Live] |
 | **Duolingo Pangle Video Ad Blocker** | Hooks Pangle TTAdActivity and TTFullScreenVideoActivity to skip post-lesson video ad interruptions. [Toggle in Settings: Live] |
+| **Duolingo Path Chest &amp; Early Bird Popup Hider** | Clears XP Ramp-Up and Early Bird chest interruption cards between lessons. [Toggle in Settings: Live] |
 | **Duolingo Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Duolingo. |
+| **Duolingo Post-Lesson Super &amp; Max Nag Hider** | Hides Super Duolingo and Max promotional cards after finishing lessons. [Toggle in Settings: Live] |
+| **Duolingo Public-Space Quiet Study Guard** | Supports quiet listening and typing sessions without loud speaker surprises. [Toggle in Settings: Live] |
+| **Duolingo Quiet Daily-Goal &amp; Freeze Nag Silencer** | Silences repetitive Streak Freeze reminder banners on launch. [Toggle in Settings: Live] |
 | **Duolingo Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Duolingo previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **Duolingo Review-Mistakes Upsell Gate Hider** | Suppresses repetitive Super upsell cards on post-lesson mistake review prompts. [Toggle in Settings: Live] |
 | **Duolingo Side-by-Side Clone Package** | Renames package &amp; authorities to com.duolingo.x0r ('Duolingo X0R') so you can install alongside stock Duolingo. |
+| **Duolingo Smooth Lesson Transition &amp; Battery Saver** | Keeps lesson transitions snappy and lightweight on mid-range devices. [Toggle in Settings: Live] |
+| **Duolingo Streak Wager &amp; Amulet Upsell Hider** | Hides Streak Wager and Weekend Amulet gem spending prompts. [Toggle in Settings: Live] |
+| **Duolingo Study Session Pomodoro Timer** | Shows a gentle break reminder after 20 minutes of continuous language study. [Toggle in Settings: Live] |
 | **Duolingo Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Duolingo. [Toggle in Settings: Live] |
 | **Duolingo Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Duolingo. [Toggle in Settings: Live] |
 
@@ -126,27 +182,51 @@
 
 | Patch | Details |
 |---|---|
+| **Facebook Active Now Bar &amp; Green Dot Hider** | Hides distracting Active Now presence bars and green online indicator dots. [Toggle in Settings: Live] |
 | **Facebook Anti-Phishing &amp; Punycode Guard** | Inspects outbound links offline and blocks Punycode (xn--), raw IP hosts, and bank/Meta lookalike phishing URLs. [Toggle in Settings: Live] |
 | **Facebook Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Facebook Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
+| **Facebook Auto-Refresh Resume Guard** | Preserves your reading scroll position when returning to Facebook from background apps. [Toggle in Settings: Live] |
 | **Facebook Bedtime Warm Dimmer** | Applies an adjustable warm night-reading screen filter overlay to reduce eye strain. [Toggle in Settings: Live] |
 | **Facebook Biometric Vault App Lock** | Protects Facebook behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection (immune to Safe Mode). [Toggle in Settings: Live] |
+| **Facebook Boost Post &amp; Marketplace Seller Nag Hider** | Hides repetitive Boost Post buttons and Marketplace shipping upsell cards. [Toggle in Settings: Live] |
+| **Facebook Clean Outbound Domain Preview Toast** | Displays the unwrapped target domain before handing external URLs to your browser. [Toggle in Settings: Live] |
+| **Facebook Comment &amp; Live Link Phishing Shield** | Protects against suspicious shortened and Punycode scam URLs posted in comments. [Toggle in Settings: Live] |
+| **Facebook Comment &amp; Post Quick Copy** | Enables native text selection across comments and posts for effortless copying. [Toggle in Settings: Live] |
+| **Facebook Compact Story &amp; Composer Bar Declutter** | Trims Create Room, Live, and extra composer shortcuts for a cleaner feed header. [Toggle in Settings: Live] |
 | **Facebook Custom Feed Keyword Filter** | Hides feed posts containing user-configured muted keywords. [Toggle in Settings: Live] |
 | **Facebook Custom Launcher Label** | Changes Facebook's launcher display name to a custom label. |
+| **Facebook Default Newest Comment Sort** | Prioritizes chronological newest comments instead of filtered Most Relevant sorting. [Toggle in Settings: Live] |
+| **Facebook Disable Accidental Swipe-to-Camera &amp; Reels** | Prevents accidental horizontal swipes from opening Camera or Reels unexpectedly. [Toggle in Settings: Live] |
 | **Facebook Doomscroll Break Guard** | Shows a gentle focus break reminder when continuous browsing exceeds your configured threshold. [Toggle in Settings: Live] |
 | **Facebook Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental app exits. [Toggle in Settings: Live] |
 | **Facebook External Browser Redirect** | Bypasses Facebook's in-app BrowserLite and opens sanitized external URLs directly in your default system browser. [Toggle in Settings: Live] |
 | **Facebook Flip-to-Hide Panic Shield** | Placing your phone face-down instantly triggers an opaque black privacy veil over Facebook. [Toggle in Settings: Live] |
+| **Facebook Force HD Photo &amp; Upload Quality** | Prefers high-resolution photo viewing and crisp upload quality on Wi-Fi and mobile data. [Toggle in Settings: Live] |
 | **Facebook High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smooth feed scrolling. [Toggle in Settings: Live] |
+| **Facebook In-App Notification Sound &amp; Buzz Guard** | Keeps browsing quiet by reducing jarring in-app notification chimes and buzzes. [Toggle in Settings: Live] |
+| **Facebook Inline Video Watch-Feed Guard** | Keeps video viewing focused in place instead of pulling you into endless Watch loops. [Toggle in Settings: Live] |
 | **Facebook Keep Screen Awake Reader** | Prevents the screen from turning off while reading long posts or watching video. [Toggle in Settings: Live] |
+| **Facebook Live Video Scroll Audio Mute** | Keeps live videos silent while scrolling past them in the main feed. [Toggle in Settings: Live] |
+| **Facebook Low-Data Cellular Feed Ergonomics** | Helps reduce heavy background media prefetch bursts when browsing on mobile data. [Toggle in Settings: Live] |
+| **Facebook Marketplace &amp; Ads Screenshot Shield** | Hooks FBMarketplaceScreenshotDetectorModule.startObserving and addListener to prevent screenshot reporting. [Toggle in Settings: Live] |
+| **Facebook Memories &amp; Suggested Events Card Hider** | Hides On This Day memory cards and suggested event insertions from the top of the feed. [Toggle in Settings: Live] |
 | **Facebook Meta AI Surface Purge** | Hides Meta AI search prompts, floating rings, and AI summary cards across Facebook. [Toggle in Settings: Live] |
 | **Facebook Notification Badge &amp; Promo Silencer** | Suppresses red notification dots and promotional upsell banners on navigation tabs. [Toggle in Settings: Live] |
 | **Facebook OLED Pure Black Canvas** | Applies a true #000000 pure black dark theme surface and system bars to save AMOLED battery. [Toggle in Settings: Live] |
+| **Facebook People You May Follow Creator Hider** | Removes People You May Follow creator carousels from the timeline. [Toggle in Settings: Live] |
 | **Facebook People You May Know Hider** | Hides People You May Know friend recommendation carousels in the main feed. [Toggle in Settings: Live] |
 | **Facebook Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Facebook. |
 | **Facebook Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Facebook previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
 | **Facebook Reels &amp; Stories Shelf Hider** | Hides Reels and Stories carousels inside the feed for distraction-free reading. [Toggle in Settings: Live] |
+| **Facebook Reels Sponsored Overlay Cleaner** | Clears sponsored and shopping badge overlays on the lower corner of Reels playback. [Toggle in Settings: Live] |
+| **Facebook Search Auto-Suggest &amp; History Cleaner** | Reduces People Also Search For prompts and keeps the search surface clutter-free. [Toggle in Settings: Live] |
+| **Facebook Search Results Video Auto-Play Saver** | Prevents video previews in search results from auto-playing and causing scroll lag. [Toggle in Settings: Live] |
+| **Facebook Share Link Tracking Guard** | Ensures copied and shared Facebook links stay free of fbclid and mibextid trackers. [Toggle in Settings: Live] |
 | **Facebook Side-by-Side Clone Package** | Renames package &amp; authorities to com.facebook.katana.x0r ('Facebook X0R') so you can install alongside stock Facebook. |
 | **Facebook Sponsored Post &amp; Ad Filter** | Automatically hides Sponsored and Paid Partnership feed cards for a cleaner timeline. [Toggle in Settings: Live] |
+| **Facebook Story &amp; Comment Stealth Guard** | Minimizes seen and typing presence leaks while viewing Stories and browsing comments. [Toggle in Settings: Live] |
+| **Facebook Story &amp; Reels Auto-Mute Guard** | Keeps sudden Reels and Story audio tame when scrolling in quiet environments. [Toggle in Settings: Live] |
+| **Facebook Suggested Feed &amp; Groups Declutter** | Filters Suggested for you and Groups you might like algorithmic cards from the timeline. [Toggle in Settings: Live] |
 | **Facebook Telemetry &amp; Beacon Shield** | Reduces background analytics telemetry and strips referral tracking flags across outbound actions. [Toggle in Settings: Live] |
 | **Facebook Tracking Link Sanitizer** | Unwraps l.facebook.com link shims and strips fbclid, utm_*, and mibextid tracking parameters before opening external links. [Toggle in Settings: Live] |
 | **Facebook Video Auto-Mute &amp; Volume Ceiling** | Caps sudden media volume spikes while scrolling auto-playing feed videos. [Toggle in Settings: Live] |
@@ -329,22 +409,44 @@
 
 | Patch | Details |
 |---|---|
+| **Hypic 30-Minute Eye-Break &amp; OLED Border Saver** | Reminds you to rest your eyes during detailed retouching sessions. [Toggle in Settings: Live] |
+| **Hypic AI Filter Cache Auto-Cleaner** | Safely trims stale temporary AI filter cache while preserving all user photos. [Toggle in Settings: Live] |
 | **Hypic Album &amp; Gallery Banner Ad Blocker** | Hooks AlbumBannerAdSwitch and GalleryBannerAdSwitch getters to disable in-gallery banner ads. [Toggle in Settings: Live] |
 | **Hypic Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Hypic. [Toggle in Settings: Live] |
 | **Hypic Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Hypic Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **Hypic Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Hypic to reduce eye strain. [Toggle in Settings: Live] |
 | **Hypic Biometric Vault App Lock** | Protects Hypic behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Hypic Color-Accurate sRGB Night Dimmer Bypass** | Temporarily pauses warm screen tint during color grading so tones stay accurate. [Toggle in Settings: Live] |
 | **Hypic Custom Launcher Label** | Changes Hypic's launcher display name to a custom label. |
+| **Hypic Discover &amp; Community Feed Tab Hider** | Keeps Hypic focused 100% on photo editing by hiding distracting community feeds. [Toggle in Settings: Live] |
 | **Hypic Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Hypic. [Toggle in Settings: Live] |
+| **Hypic Duplicate Export Copy Guard** | Prevents gallery clutter from accidental repeated saves of the same edit. [Toggle in Settings: Live] |
+| **Hypic Editor Gesture Hint &amp; Tooltip Silencer** | Hides repetitive pinch-and-drag onboarding tooltips inside the photo editor. [Toggle in Settings: Live] |
+| **Hypic Export EXIF &amp; GPS Privacy Scrubber** | Protects location privacy by scrubbing sensitive GPS and device tags from exported photos. [Toggle in Settings: Live] |
+| **Hypic Export TikTok &amp; CapCut Cross-Promo Hider** | Removes post-export cross-promotion banners so saved photos finish cleanly. [Toggle in Settings: Live] |
+| **Hypic Export Watermark Guard** | Hooks VEWatermarkParam entities getter/setter to keep exported photos clean. [Toggle in Settings: Live] |
 | **Hypic Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Hypic with an opaque black privacy veil. [Toggle in Settings: Live] |
 | **Hypic High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Hypic. [Toggle in Settings: Live] |
+| **Hypic High-Quality Export Preset Guard** | Prioritizes maximum sharpness and minimal compression when saving portraits. [Toggle in Settings: Live] |
+| **Hypic High-Res Multi-Layer Memory Hygiene** | Pairs cache hygiene with smooth high-refresh responsiveness on large photos. [Toggle in Settings: Live] |
 | **Hypic Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Hypic. [Toggle in Settings: Live] |
+| **Hypic Launch Trending Templates Carousel Hider** | Trims trending template carousels on launch so you reach your gallery faster. [Toggle in Settings: Live] |
 | **Hypic OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Hypic. [Toggle in Settings: Live] |
+| **Hypic Organized Export Gallery Hygiene** | Keeps edited exports tidy alongside cache pruning for a clean gallery. [Toggle in Settings: Live] |
+| **Hypic Original Aspect-Ratio Export Guard** | Supports clean framing without accidental social auto-crop surprises. [Toggle in Settings: Live] |
+| **Hypic Paid AI Avatar &amp; Yearbook Banner Hider** | Removes intrusive AI Avatar and Yearbook upsell cards from the launch hub. [Toggle in Settings: Live] |
 | **Hypic Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Hypic. |
+| **Hypic Portrait 1:1 Sharpness Canvas Focus** | Keeps the photo canvas crisp at maximum display refresh rate during fine retouching. [Toggle in Settings: Live] |
+| **Hypic Preserve Original Photo Timestamp** | Helps maintain chronological gallery ordering for edited photos. [Toggle in Settings: Live] |
 | **Hypic Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Hypic previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **Hypic Rule-of-Thirds &amp; Golden-Ratio Guide** | Adds an opt-in composition overlay to align portraits with studio precision. [Toggle in Settings: Live] |
 | **Hypic Side-by-Side Clone Package** | Renames package &amp; authorities to com.xt.retouchoversea.x0r ('Hypic X0R') so you can install alongside stock Hypic. |
+| **Hypic Smooth 120Hz Before/After Comparator** | Keeps the editor canvas locked at peak display refresh rate for crisp comparisons. [Toggle in Settings: Live] |
+| **Hypic Studio Night Volume Guard** | Keeps preview sound effects capped while editing photos at night. [Toggle in Settings: Live] |
 | **Hypic Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Hypic. [Toggle in Settings: Live] |
 | **Hypic Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Hypic. [Toggle in Settings: Live] |
+| **Hypic Unused Cloud Sticker Preload Saver** | Helps minimize unnecessary background asset bloat and keeps storage lean. [Toggle in Settings: Live] |
+| **Hypic VIP &amp; Template Popup Declutter** | Hides intrusive VIP subscription and template promo banners in the editor. [Toggle in Settings: Live] |
 
 ---
 
@@ -965,23 +1067,47 @@
 
 | Patch | Details |
 |---|---|
+| **Reddit Accidental Pull-to-Refresh Guard** | Helps protect your reading position during long subreddit browsing sessions. [Toggle in Settings: Live] |
+| **Reddit Anonymous Browsing Quick-Toggle** | Provides one-tap privacy focus and history minimization while browsing subreddits. [Toggle in Settings: Live] |
 | **Reddit Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Reddit. [Toggle in Settings: Live] |
 | **Reddit Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Reddit Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
+| **Reddit Auto-Expand &amp; Next-Parent Comment Jump** | Speeds up reading deep comment chains with quick parent-thread navigation. [Toggle in Settings: Live] |
+| **Reddit AutoModerator Comment Collapser** | Automatically collapses pinned AutoModerator bot replies at the top of threads. [Toggle in Settings: Live] |
+| **Reddit Awards &amp; Give Gold Button Declutter** | Cleans comment action bars by hiding extraneous Award and Give Gold prompts. [Toggle in Settings: Live] |
 | **Reddit Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Reddit to reduce eye strain. [Toggle in Settings: Live] |
 | **Reddit Biometric Vault App Lock** | Protects Reddit behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Reddit Cellular Data GIF &amp; Video Auto-Mute** | Keeps feed videos quiet and light on data when browsing away from Wi-Fi. [Toggle in Settings: Live] |
+| **Reddit Clean Media &amp; DASH Video Saver Helper** | Streamlines saving Reddit photos and audio-merged video clips cleanly. [Toggle in Settings: Live] |
+| **Reddit Clean Share Link Tracker Remover** | Strips utm_source=share and user attribution tokens from shared Reddit URLs. [Toggle in Settings: Live] |
+| **Reddit Collectible Avatar &amp; Hexagon Frame Declutter** | Streamlines comment threads by hiding distracting collectible hexagon frames. [Toggle in Settings: Live] |
+| **Reddit Compact Card &amp; Monospace Code Reader** | Improves technical subreddit readability with cleaner spacing and high-contrast text. [Toggle in Settings: Live] |
+| **Reddit Compact GIF &amp; Sticker Reply Declutter** | Keeps discussion threads scannable by reducing oversized GIF reply noise. [Toggle in Settings: Live] |
 | **Reddit Custom Launcher Label** | Changes Reddit's launcher display name to a custom label. |
 | **Reddit Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Reddit. [Toggle in Settings: Live] |
 | **Reddit External Browser Redirect** | Bypasses Reddit WebBrowserActivity and opens sanitized links in your default browser. [Toggle in Settings: Live] |
 | **Reddit Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Reddit with an opaque black privacy veil. [Toggle in Settings: Live] |
 | **Reddit High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Reddit. [Toggle in Settings: Live] |
+| **Reddit High-Contrast Link &amp; Quote OLED Readability** | Improves readability of web links and quoted blocks on pure black OLED displays. [Toggle in Settings: Live] |
+| **Reddit Image Attribution Watermark Remover** | Strips saved image attribution banners so downloaded photos stay clean. [Toggle in Settings: Live] |
+| **Reddit Join Community &amp; Crosspost Nag Hider** | Suppresses repetitive Join Community popups when opening shared links. [Toggle in Settings: Live] |
 | **Reddit Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Reddit. [Toggle in Settings: Live] |
+| **Reddit Long-Form Post Reading Comfort Guard** | Pairs screen-awake comfort with high-contrast OLED readability for deep essays. [Toggle in Settings: Live] |
 | **Reddit OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Reddit. [Toggle in Settings: Live] |
 | **Reddit Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Reddit. |
 | **Reddit Promoted Post Declutter** | Hides Promoted and sponsored feed cards across subreddits. [Toggle in Settings: Live] |
+| **Reddit Quick Scroll-to-Top Ergonomics** | Enhances long-thread navigation ergonomics for fast return to the top post. [Toggle in Settings: Live] |
+| **Reddit Recently Visited Sidebar Privacy Hider** | Keeps your navigation drawer private by hiding recently visited community trails. [Toggle in Settings: Live] |
 | **Reddit Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Reddit previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **Reddit Recommended Subreddit &amp; AI Answers Hider** | Hides Because you visited recommendations and Reddit Answers AI cards. [Toggle in Settings: Live] |
+| **Reddit Related Posts &amp; More-From-Community Hider** | Removes lengthy Related Posts and More From This Community footers under comments. [Toggle in Settings: Live] |
+| **Reddit Shake-to-Report &amp; Rate-App Silencer** | Suppresses accidental shake-to-report prompts and app rating popups. [Toggle in Settings: Live] |
 | **Reddit Side-by-Side Clone Package** | Renames package &amp; authorities to com.reddit.frontpage.x0r ('Reddit X0R') so you can install alongside stock Reddit. |
+| **Reddit Spoiler &amp; Keyword Mute Shield** | Hides feed cards matching muted spoiler or unwanted topic keywords. [Toggle in Settings: Live] |
 | **Reddit Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Reddit. [Toggle in Settings: Live] |
 | **Reddit Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Reddit. [Toggle in Settings: Live] |
+| **Reddit Trending Today &amp; Live Chat Search Cleaner** | Removes distracting Trending Today carousels from the search page. [Toggle in Settings: Live] |
+| **Reddit Upvote &amp; Comment Haptic Guard** | Provides quieter, battery-friendly interaction without repetitive vote vibrations. [Toggle in Settings: Live] |
+| **Reddit Video Auto-Next &amp; Endless Watch Guard** | Stops video feeds from jumping into unrelated clips when you want to read comments. [Toggle in Settings: Live] |
 
 ---
 
@@ -994,21 +1120,44 @@
 | Patch | Details |
 |---|---|
 | **SoundCloud Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in SoundCloud. [Toggle in Settings: Live] |
+| **SoundCloud Audio Volume Ceiling Guard** | Caps sudden loudness spikes between remixes and DJ sets to protect your ears. [Toggle in Settings: Live] |
 | **SoundCloud Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside SoundCloud Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **SoundCloud Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside SoundCloud to reduce eye strain. [Toggle in Settings: Live] |
 | **SoundCloud Biometric Vault App Lock** | Protects SoundCloud behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **SoundCloud Bluetooth &amp; Car Audio Stability Guard** | Maintains safe, consistent audio levels when connecting to Bluetooth or car stereos. [Toggle in Settings: Live] |
+| **SoundCloud Canvas Loop &amp; OLED Battery Saver** | Prefers static artwork over looping background animations to save OLED battery. [Toggle in Settings: Live] |
+| **SoundCloud Clean Track Share Link Sanitizer** | Strips si and ref tracking tokens from shared SoundCloud track links. [Toggle in Settings: Live] |
+| **SoundCloud Consecutive Repost Noise Filter** | Reduces feed clutter when multiple accounts repost the same track back-to-back. [Toggle in Settings: Live] |
+| **SoundCloud Cover Art &amp; Clean Track Metadata Copy** | Helps copy clean Artist - Title strings and high-res artwork without tracking params. [Toggle in Settings: Live] |
 | **SoundCloud Custom Launcher Label** | Changes SoundCloud's launcher display name to a custom label. |
+| **SoundCloud Dark-Room OLED Night Player** | Combines pure black player bars with gentle night dimmer comfort in dark rooms. [Toggle in Settings: Live] |
 | **SoundCloud Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in SoundCloud. [Toggle in Settings: Live] |
+| **SoundCloud End-of-Playlist Station Guard** | Keeps listening focused on your chosen queue without unrelated auto-station jumps. [Toggle in Settings: Live] |
+| **SoundCloud Fan-Powered Promo Banner Hider** | Clears promotional artist-support cards interrupting the playback screen. [Toggle in Settings: Live] |
 | **SoundCloud Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers SoundCloud with an opaque black privacy veil. [Toggle in Settings: Live] |
+| **SoundCloud Go+ &amp; Next Pro Banner Blocker** | Hooks SmallUpsellBanner to suppress Go+ and Next Pro checkout upsell banners. [Toggle in Settings: Live] |
+| **SoundCloud Headphone Unplug Volume Safety Guard** | Caps sudden speaker output levels if headphones unplug unexpectedly. [Toggle in Settings: Live] |
 | **SoundCloud High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in SoundCloud. [Toggle in Settings: Live] |
 | **SoundCloud Keep Screen Awake Guard** | Prevents the display from sleeping while actively using SoundCloud. [Toggle in Settings: Live] |
+| **SoundCloud Merch &amp; Concert Ticket Banner Hider** | Hides promotional merch and ticket links inserted beneath track titles. [Toggle in Settings: Live] |
+| **SoundCloud Mobile Data Preload Guard** | Helps prevent unnecessary background preload spikes while streaming on cellular data. [Toggle in Settings: Live] |
 | **SoundCloud Multi-SDK Ad Blocker** | Hooks Amazon APS/DTB, Meta Audience Network, and Google AdMob interstitial activities. [Toggle in Settings: Live] |
+| **SoundCloud OLED Mini-Player Battery Guard** | Pairs pure black player chrome with low-glare styling for extended listening sessions. [Toggle in Settings: Live] |
 | **SoundCloud OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on SoundCloud. [Toggle in Settings: Live] |
 | **SoundCloud Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched SoundCloud. |
+| **SoundCloud Queue-End Quiet Sleep Stop** | Supports distraction-free bedtime listening without unexpected autoplay switches. [Toggle in Settings: Live] |
 | **SoundCloud Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank SoundCloud previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **SoundCloud Related Tracks &amp; Fans-Also-Like Cleaner** | Reduces promotional related-track shelves below the active song screen. [Toggle in Settings: Live] |
+| **SoundCloud Short Preview Snippet Guard** | Flags and helps skip 30-second Go+ preview snippets during playlist playback. [Toggle in Settings: Live] |
 | **SoundCloud Side-by-Side Clone Package** | Renames package &amp; authorities to com.soundcloud.android.x0r ('SoundCloud X0R') so you can install alongside stock SoundCloud. |
+| **SoundCloud Sleep Fade-Out Timer** | Provides a gentle sleep reminder and volume ceiling for late-night listening. [Toggle in Settings: Live] |
+| **SoundCloud Stream Repost &amp; Station Declutter** | Hides repetitive repost cards and station upsell shelves in your Stream. [Toggle in Settings: Live] |
 | **SoundCloud Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in SoundCloud. [Toggle in Settings: Live] |
 | **SoundCloud Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in SoundCloud. [Toggle in Settings: Live] |
+| **SoundCloud Up-Next Queue Go+ Upsell Hider** | Keeps the Up Next playback queue clean without Go+ upgrade banners. [Toggle in Settings: Live] |
+| **SoundCloud Warm Night Audio Normalizer** | Smooths loudness jumps across user-uploaded remixes and DJ mixes. [Toggle in Settings: Live] |
+| **SoundCloud Waveform Comment Overlay Hider** | Keeps the player waveform clean by hiding floating timed comment bubbles. [Toggle in Settings: Live] |
+| **SoundCloud Who-to-Follow &amp; Trending Home Cleaner** | Keeps the home feed focused on your saved library and followed artists. [Toggle in Settings: Live] |
 
 ---
 
@@ -1079,23 +1228,45 @@
 
 | Patch | Details |
 |---|---|
+| **Threads Accidental Double-Tap Like Guard** | Helps avoid accidental likes while scrolling one-handed through busy threads. [Toggle in Settings: Live] |
+| **Threads Accidental Profile Swipe Guard** | Prevents stray horizontal gestures from jumping away from your active reading feed. [Toggle in Settings: Live] |
 | **Threads Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Threads. [Toggle in Settings: Live] |
 | **Threads Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Threads Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **Threads Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Threads to reduce eye strain. [Toggle in Settings: Live] |
 | **Threads Biometric Vault App Lock** | Protects Threads behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Threads Composer &amp; Topic Starter Prompt Cleaner** | Trims inline topic-starter prompt cards for a cleaner chronological reading flow. [Toggle in Settings: Live] |
+| **Threads Cross-App Promo &amp; Install Banner Hider** | Hooks XavFbInstallVariantActivity to block intrusive cross-app install promo screens. [Toggle in Settings: Live] |
 | **Threads Custom Launcher Label** | Changes Threads's launcher display name to a custom label. |
 | **Threads Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Threads. [Toggle in Settings: Live] |
 | **Threads External Browser Redirect** | Bypasses ThreadsBrowserLiteActivity and CustomTabsActivity to open clean URLs in your default browser. [Toggle in Settings: Live] |
+| **Threads Fediverse Onboarding Banner Hider** | Dismisses repetitive ActivityPub and Fediverse onboarding notices in the feed. [Toggle in Settings: Live] |
+| **Threads Feed GIF &amp; Audio-On Clip Data Saver** | Reduces background data usage and prevents sudden sound from auto-playing feed clips. [Toggle in Settings: Live] |
 | **Threads Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Threads with an opaque black privacy veil. [Toggle in Settings: Live] |
 | **Threads High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Threads. [Toggle in Settings: Live] |
+| **Threads High-Contrast Timestamp Readability** | Improves visibility of post timestamps and thread dates on dark OLED surfaces. [Toggle in Settings: Live] |
+| **Threads High-Res Media, Carousel &amp; Voice Saver** | Provides clean high-resolution media and voice-note saving helpers in Threads. [Toggle in Settings: Live] |
+| **Threads Home Tab Re-Tap Refresh Guard** | Helps preserve your reading spot when accidentally tapping the Home icon. [Toggle in Settings: Live] |
+| **Threads In-App Instagram Redirect Guard** | Keeps browsing inside Threads instead of unexpectedly launching Instagram promos. [Toggle in Settings: Live] |
+| **Threads Instagram Cross-Post Composer Banner Hider** | Hides repetitive Instagram cross-posting banners while composing new posts. [Toggle in Settings: Live] |
 | **Threads Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Threads. [Toggle in Settings: Live] |
+| **Threads Meta Link Shim Unwrapper** | Unwraps l.threads.net and l.instagram.com redirect shims before opening links. [Toggle in Settings: Live] |
 | **Threads OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Threads. [Toggle in Settings: Live] |
+| **Threads One-Tap Thread Unroll &amp; Full Copy** | Enables effortless text selection and copying across multi-reply author threads. [Toggle in Settings: Live] |
 | **Threads Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Threads. |
+| **Threads Profile Bio Outbound Link Sanitizer** | Strips referral and attribution trackers from external profile bio links. [Toggle in Settings: Live] |
+| **Threads Quiet Mentions &amp; Quote Badge Silencer** | Suppresses non-essential red notification dots on secondary navigation tabs. [Toggle in Settings: Live] |
+| **Threads Quiet Reader Vanity Counter Hider** | Offers a calm reading experience without distracting like and repost counter noise. [Toggle in Settings: Live] |
 | **Threads Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Threads previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
+| **Threads Repost &amp; Quote Spam Declutter** | Cleans repetitive repost banners and follow-suggestion cards in the feed. [Toggle in Settings: Live] |
 | **Threads Side-by-Side Clone Package** | Renames package &amp; authorities to com.instagram.barcelona.x0r ('Threads X0R') so you can install alongside stock Threads. |
+| **Threads Similar Accounts Carousel Hider** | Removes Similar Accounts to Follow carousels inserted between timeline posts. [Toggle in Settings: Live] |
+| **Threads Spam &amp; Recommended Reply Declutter** | Trims off-topic engagement-bait replies pushed under popular Threads posts. [Toggle in Settings: Live] |
+| **Threads Spoiler &amp; Muted Keyword Shield** | Hides Threads posts containing muted spoiler or unwanted keywords. [Toggle in Settings: Live] |
 | **Threads Sponsored &amp; Meta AI Declutter** | Hides sponsored feed insertions and Meta AI prompts across Threads. [Toggle in Settings: Live] |
+| **Threads Suggested &amp; Engagement Bait Filter** | Filters algorithmic Suggested for you insertions to keep your feed focused. [Toggle in Settings: Live] |
 | **Threads Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Threads. [Toggle in Settings: Live] |
 | **Threads Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Threads. [Toggle in Settings: Live] |
+| **Threads xmt Tracking Parameter Sanitizer** | Removes xmt and igshid tracking parameters from outgoing and shared Threads URLs. [Toggle in Settings: Live] |
 
 ---
 
@@ -1107,22 +1278,44 @@
 
 | Patch | Details |
 |---|---|
+| **Tinder Active Status &amp; Promo Banner Filter** | Hides repetitive active-status and boost notification banners. [Toggle in Settings: Live] |
 | **Tinder Ad SDK Interstitial Blocker** | Hooks Meta Audience Network and Google Ad SDK activities to prevent fullscreen ad interruptions. [Toggle in Settings: Live] |
 | **Tinder Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Tinder. [Toggle in Settings: Live] |
 | **Tinder Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Tinder Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
+| **Tinder Battery-Friendly Foreground Refresh Guard** | Pairs OLED dark canvas with conservative foreground power ergonomics. [Toggle in Settings: Live] |
 | **Tinder Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Tinder to reduce eye strain. [Toggle in Settings: Live] |
 | **Tinder Biometric Vault App Lock** | Protects Tinder behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Tinder Chat Crypto-Scam &amp; Link Guard** | Flags suspicious crypto, shortener, and Punycode phishing URLs offline. [Toggle in Settings: Live] |
+| **Tinder Chat Super-Boost &amp; Read-Receipt Store Hider** | Clears Super Boost and Read Receipt purchase banners from the chat header. [Toggle in Settings: Live] |
+| **Tinder Chat Text Copy &amp; Timestamp Clarity** | Improves text selection and message readability inside active match conversations. [Toggle in Settings: Live] |
+| **Tinder Clean Swipe Card Badge Declutter** | Removes promotional overlay badges that obscure profile photos while swiping. [Toggle in Settings: Live] |
 | **Tinder Custom Launcher Label** | Changes Tinder's launcher display name to a custom label. |
+| **Tinder Disable Shake Feedback &amp; Loop Auto-Play** | Reduces background data and audio noise from auto-playing profile Loops. [Toggle in Settings: Live] |
+| **Tinder Discreet Privacy App Title Guard** | Masks sensitive app titles in Recents alongside the privacy veil for discretion. [Toggle in Settings: Live] |
 | **Tinder Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Tinder. [Toggle in Settings: Live] |
+| **Tinder Empty Bio &amp; Spam Profile Filter** | Flags low-effort empty-bio profiles and spam external handle promotions. [Toggle in Settings: Live] |
 | **Tinder Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Tinder with an opaque black privacy veil. [Toggle in Settings: Live] |
+| **Tinder Gold &amp; Platinum Upsell Card Hider** | Hides promotional Gold, Platinum, and Select upsell cards in the discovery stack. [Toggle in Settings: Live] |
 | **Tinder High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Tinder. [Toggle in Settings: Live] |
+| **Tinder Instant App-Switcher Privacy Lock** | Tightens biometric privacy veil responsiveness when leaving Tinder. [Toggle in Settings: Live] |
 | **Tinder Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Tinder. [Toggle in Settings: Live] |
+| **Tinder Match Confetti &amp; Heavy Animation Saver** | Keeps swiping fluid and cool by trimming heavy particle animations. [Toggle in Settings: Live] |
 | **Tinder OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Tinder. [Toggle in Settings: Live] |
+| **Tinder Passport &amp; Swipe Night Event Banner Hider** | Clears promotional Tinder U, Passport, and Swipe Night event cards from home. [Toggle in Settings: Live] |
+| **Tinder Photo Verify &amp; Social Link Nag Hider** | Hides repetitive prompts asking to link Spotify, Instagram, or verify again. [Toggle in Settings: Live] |
 | **Tinder Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Tinder. |
+| **Tinder Private Chat Screen-Capture Guard** | Reinforces FLAG_SECURE privacy protection across sensitive match conversations. [Toggle in Settings: Live] |
+| **Tinder Profile Anthem &amp; Audio Clip Auto-Mute** | Keeps browsing silent by preventing sudden profile anthem audio playback. [Toggle in Settings: Live] |
+| **Tinder Quick Bio &amp; Chat Text Helper** | Makes profile bios and chat text selectable for instant one-tap translation. [Toggle in Settings: Live] |
 | **Tinder Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Tinder previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
 | **Tinder Side-by-Side Clone Package** | Renames package &amp; authorities to com.tinder.x0r ('Tinder X0R') so you can install alongside stock Tinder. |
+| **Tinder Super-Like &amp; Boost Accidental Guard** | Helps prevent accidental taps on paid Boost and Super Like upsell prompts. [Toggle in Settings: Live] |
 | **Tinder Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Tinder. [Toggle in Settings: Live] |
+| **Tinder Top Picks &amp; Explore Red Dot Silencer** | Suppresses distracting red badge dots on Top Picks and Explore navigation tabs. [Toggle in Settings: Live] |
 | **Tinder Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Tinder. [Toggle in Settings: Live] |
+| **Tinder Unmatch &amp; Accidental Action Guard** | Adds extra care around destructive chat and accidental exit gestures. [Toggle in Settings: Live] |
+| **Tinder Video Profile Audio Silence Guard** | Ensures short video clips inside user profiles stay muted by default. [Toggle in Settings: Live] |
+| **Tinder Who-Likes-You Blurred Teaser Hider** | Cleans the top of the match list by hiding blurred paywall teaser banners. [Toggle in Settings: Live] |
 
 ---
 
@@ -1134,22 +1327,44 @@
 
 | Patch | Details |
 |---|---|
+| **Waze 120Hz Map Panning &amp; Pinch-Zoom Smoothness** | Locks peak display refresh rate while panning routes and inspecting junctions. [Toggle in Settings: Live] |
 | **Waze Anti-Phishing &amp; Punycode Guard** | Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Waze. [Toggle in Settings: Live] |
 | **Waze Aurora Control Hub** | Installs the exclusive Aurora v6.0 Control Hub inside Waze Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating. |
 | **Waze Bedtime Warm Dimmer** | Applies an adjustable warm night screen overlay inside Waze to reduce eye strain. [Toggle in Settings: Live] |
 | **Waze Biometric Vault App Lock** | Protects Waze behind an API 29+ BiometricPrompt &amp; device PIN curtain with fail-closed FLAG_SECURE protection. [Toggle in Settings: Live] |
+| **Waze Charging &amp; Sun-Exposure Heat Alert** | Monitors battery heat during long daytime drives to protect phone health. [Toggle in Settings: Live] |
+| **Waze Clean ETA Share Link Sanitizer** | Strips unnecessary tracking query parameters when sharing ETA links with family. [Toggle in Settings: Live] |
+| **Waze Cockpit Speedometer &amp; Windshield HUD Mode** | Enhances night driving readability with high-contrast OLED cockpit ergonomics. [Toggle in Settings: Live] |
 | **Waze Custom Launcher Label** | Changes Waze's launcher display name to a custom label. |
+| **Waze Dashboard Thermal Safety Monitor** | Passively monitors battery temperature and warns if dashboard heat exceeds 43°C. [Toggle in Settings: Live] |
+| **Waze Day/Night Auto-Brightness Comfort Boost** | Balances crisp daytime visibility with glare-free nighttime OLED dimming. [Toggle in Settings: Live] |
 | **Waze Double-Back Exit Confirmation** | Requires pressing Back twice within 2 seconds to prevent accidental exits in Waze. [Toggle in Settings: Live] |
 | **Waze External Browser Redirect** | Bypasses Waze InternalWebBrowser and opens sanitized links in your default browser. [Toggle in Settings: Live] |
 | **Waze Flip-to-Hide Panic Shield** | Placing your phone face-down instantly covers Waze with an opaque black privacy veil. [Toggle in Settings: Live] |
+| **Waze Floating Audio App Banner Cleaner** | Keeps the map viewport clean if you prefer controlling music from your car. [Toggle in Settings: Live] |
 | **Waze High Refresh Rate Unlocker** | Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Waze. [Toggle in Settings: Live] |
+| **Waze High-Visibility Night Route Ergonomics** | Combines OLED dark chrome with crisp contrast to reduce eye fatigue on highways. [Toggle in Settings: Live] |
+| **Waze Highway Long-Drive OLED Anti-Burn-In Dimmer** | Applies subtle low-glare dimming to protect OLED screens during multi-hour trips. [Toggle in Settings: Live] |
+| **Waze Inbox Offers &amp; Promo Badge Silencer** | Suppresses unread promotional offer badges inside the Waze side menu. [Toggle in Settings: Live] |
 | **Waze Keep Screen Awake Guard** | Prevents the display from sleeping while actively using Waze. [Toggle in Settings: Live] |
+| **Waze Low-Battery Auto-OLED Saver (&lt;20%)** | Protects remaining battery on long drives by prioritizing dark OLED power saving. [Toggle in Settings: Live] |
+| **Waze Map Mood-Avatar &amp; Report Nag Cleaner** | Reduces non-essential map popups so hazards, police, and traffic stay front and center. [Toggle in Settings: Live] |
+| **Waze Navigation Voice Clarity &amp; Music Guard** | Helps keep turn-by-turn voice prompts audible alongside music apps. [Toggle in Settings: Live] |
 | **Waze OLED Pure Black Canvas** | Applies a true #000000 pure black canvas and system bars in dark mode on Waze. [Toggle in Settings: Live] |
+| **Waze Partner Brand &amp; Gas Promo Popup Hider** | Removes partner brand takeover banners and gas-station promotional popups. [Toggle in Settings: Live] |
+| **Waze Passenger Input Convenience Guard** | Reduces UI friction when a passenger updates route destinations. [Toggle in Settings: Live] |
+| **Waze Plan-a-Drive &amp; Calendar Sync Nag Hider** | Clears repetitive Plan a Drive and calendar sync reminder cards. [Toggle in Settings: Live] |
 | **Waze Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Waze. |
+| **Waze Rating &amp; Feedback Nag Silencer** | Suppresses non-essential rating and feedback banners during active navigation. [Toggle in Settings: Live] |
+| **Waze Recent Destinations Privacy Cleaner** | Reduces visual clutter and recent destination exposure on the search screen. [Toggle in Settings: Live] |
 | **Waze Recents &amp; Screenshot Privacy Veil** | Applies FLAG_SECURE to blank Waze previews in Android Recents and prevent unauthorized screen capture. [Toggle in Settings: Live] |
 | **Waze Side-by-Side Clone Package** | Renames package &amp; authorities to com.waze.x0r ('Waze X0R') so you can install alongside stock Waze. |
+| **Waze Suggested Destination Popup Cleaner** | Prevents automatic suggested-destination cards from covering the search bar. [Toggle in Settings: Live] |
 | **Waze Telemetry &amp; Analytics Shield** | Suppresses background advertising-ID and analytics telemetry signals in Waze. [Toggle in Settings: Live] |
 | **Waze Tracking Link Sanitizer** | Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Waze. [Toggle in Settings: Live] |
+| **Waze Tunnel &amp; Weak-GPS Overlay Clarity Guard** | Keeps the map unobstructed and awake when passing through tunnels with weak signal. [Toggle in Settings: Live] |
+| **Waze Windshield Night Comfort Guard** | Applies anti-glare OLED dark chrome and warm night comfort for night driving. [Toggle in Settings: Live] |
+| **Waze Zero-Speed Stop Ad &amp; Promoted Pin Hider** | Hides stop-light banner ads and sponsored promoted pin cards on the map. [Toggle in Settings: Live] |
 
 ---
 
