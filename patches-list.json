@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.144.0-dev.1",
+  "version": "1.144.0-dev.2",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Private Presence",
@@ -1171,6 +1171,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Android Auto & Car Head Unit Bridge",
+      "description": "Expands SpotifyMediaBrowserService caller verification so patched and cloned Spotify builds work seamlessly on Android Auto, DHU, and Headunit Reloaded.",
+      "default": true,
+      "category": "07 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3761,6 +3797,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom Accent & Theme Color Studio",
+      "description": "Unlocks live-switchable accent color presets (Cyber Cyan, Sakura Rose, Violet, Amber Gold, Catppuccin) and custom #RRGGBB HEX tinting inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "05 · Appearance & OLED",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -17160,6 +17232,42 @@
       "options": []
     },
     {
+      "name": "LAN & Personal Server Audio Streamer",
+      "description": "Streams self-hosted HTTP/HTTPS personal audio servers (LAN NAS, Navidrome, Subsonic, WebDAV) directly inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "04 · Lyrics, Car & Vault",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Landscape Viewfinder & Home Gallery Preview",
       "description": "Unlocks smooth landscape camera orientation rotation and shows your latest camera-roll thumbnail directly on the home viewfinder.",
       "default": true,
@@ -20381,6 +20489,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Now Playing Vertical Scroll Lock",
+      "description": "Prevents accidental vertical scrolling into Lyrics or About Artist cards while tapping or swiping Now Playing controls. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "02 · Playback & Audio DSP",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -25698,6 +25842,42 @@
       "options": []
     },
     {
+      "name": "True Random Fisher-Yates Queue Shuffler",
+      "description": "Adds an unbiased SecureRandom Fisher-Yates permutation engine inside Aurora Hub to break repetitive queue shuffle patterns. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "02 · Playback & Audio DSP",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "True-Black OLED Cinema Theme",
       "description": "Remaps Netflix surfaces to true-black #000000 OLED backgrounds to save battery and eliminate gray glow.",
       "default": true,
@@ -25853,6 +26033,42 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Ultra-Lite Data Saver Image Blocker",
+      "description": "Skips remote artwork and avatar rendering in Coil3 ImageViewTarget when toggled on in Aurora Hub for maximum mobile-data savings and low-RAM performance. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "06 · Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -26662,6 +26878,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Vinyl Pitch, Nightcore & Slowed+Reverb DSP",
+      "description": "Adds non-root Android PresetReverb DSP with Slowed+Reverb, Vaporwave, Deep Vinyl, and Nightcore speed/pitch profiles inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "02 · Playback & Audio DSP",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]

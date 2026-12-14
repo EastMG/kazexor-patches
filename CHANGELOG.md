@@ -1,3 +1,9 @@
+## [1.144.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.144.0-dev.1...v1.144.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **spotify:** add 7 clean-room ecosystem patches (70 total: Auto/DHU, Coil3 Data Saver, Scroll Lock, Shuffle+, Accent Studio, Vinyl DSP, LAN Streamer) ([a17ace5](https://github.com/k4z3x0r/kazexor-patches/commit/a17ace568cc19c1f6d5177ef471a97bac1a258d2))
+
 ## [1.144.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.143.0...v1.144.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
