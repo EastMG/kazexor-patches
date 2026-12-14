@@ -297,7 +297,7 @@ internal object InstagramFeatureId {
     const val HIDE_REELS_COMMENT_BAR = "ig_hide_reels_comment_bar"
     const val HIDE_STORY_REPLY_COMPOSER = "ig_hide_story_reply_composer"
     const val HIDE_DM_INBOX_SEARCH_BAR = "ig_hide_dm_inbox_search_bar"
-    const val PIN_SAVED_ON_TAB_BAR = "ig_pin_saved_on_tab_bar"
+    const val CUSTOM_LAUNCHER_ICON = "ig_custom_launcher_icon"
 
     val ALL: List<String> = listOf(
         SETTINGS_HUB,
@@ -549,6 +549,6 @@ internal object InstagramFeatureId {
         HIDE_REELS_COMMENT_BAR,
         HIDE_STORY_REPLY_COMPOSER,
         HIDE_DM_INBOX_SEARCH_BAR,
-        PIN_SAVED_ON_TAB_BAR,
+        CUSTOM_LAUNCHER_ICON,
     )
 }

@@ -356,6 +356,26 @@ public final class InstagramLiveGestureEngine {
         }
     }
 
+    public static void openLauncherIconSwitcherDialog(final Activity activity, final boolean vi) {
+        if (activity == null || activity.isFinishing()) return;
+        final String[] aliases = {"neon", "flame", "floral", "kpop", "metal", "slime", "haruko", "felipe"};
+        final String[] labels = {
+            "Neon Glow", "Flame Gradient", "Floral Bloom", "Kpop Prism",
+            "Chrome Metal", "Slime Acid", "Haruko Artist", "Felipe Artist"
+        };
+        new android.app.AlertDialog.Builder(activity)
+                .setTitle(vi ? "Đổi Logo Ứng Dụng Instagram" : "Switch Instagram App Logo")
+                .setItems(labels, (d, which) -> {
+                    boolean ok = switchBuiltInLauncherIcon(activity, aliases[which]);
+                    Toast.makeText(activity,
+                            ok ? (vi ? "Đã đổi logo: " + labels[which] : "Switched logo: " + labels[which])
+                                    : (vi ? "Không thể đổi logo trên launcher này" : "Could not switch logo on this launcher"),
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(vi ? "Đóng" : "Close", null)
+                .show();
+    }
+
     private static String resolveEntryName(Context ctx, int resId) {
         try {
             return ctx.getResources().getResourceEntryName(resId);

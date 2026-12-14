@@ -551,6 +551,11 @@ public final class InstagramSettingsDialog {
             tiles.add(makeStudioTile(activity, vi ? "Soi CDN Media" : "Media Forensic",
                     vi ? "URL gốc & CDN host" : "CDN & Clean Links", dp, () -> InstagramSignatureExclusiveEngine.openMediaForensicDialog(activity, vi)));
         }
+        if (InstagramSettings.isApplied(InstagramPatchFeature.CUSTOM_LAUNCHER_ICON)
+                || InstagramSettings.isApplied(InstagramPatchFeature.CUSTOM_BRANDING_LIKE_FX_IOS)) {
+            tiles.add(makeStudioTile(activity, vi ? "Đổi Logo App" : "App Logo Studio",
+                    vi ? "8 biểu tượng sẵn" : "Built-in Designer Icons", dp, () -> InstagramLiveGestureEngine.openLauncherIconSwitcherDialog(activity, vi)));
+        }
         if (tiles.isEmpty()) return;
 
         TextView heading = new TextView(activity);
