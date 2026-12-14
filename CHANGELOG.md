@@ -1,3 +1,9 @@
+## [1.148.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.2...v1.148.0-dev.3) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** harden biometric App Lock with AndroidKeyStore AES-256-GCM CryptoObject verification ([00fc16c](https://github.com/k4z3x0r/kazexor-patches/commit/00fc16cfe5a12f34f218790cc3618159b615b1bc))
+
 ## [1.148.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.1...v1.148.0-dev.2) (2026-12-14)
 
 ### ✨ New Features
