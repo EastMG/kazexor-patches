@@ -556,6 +556,50 @@ public enum SpotifyPatchFeature {
             "Trình phát trực tiếp luồng nhạc tự host qua HTTP/HTTPS (NAS, Navidrome, Subsonic, WebDAV LAN) ngay trong Spotify Aurora Hub.",
             "Streams self-hosted HTTP/HTTPS personal audio servers (LAN NAS, Navidrome, Subsonic, WebDAV) directly inside Aurora Hub."
     ),
+    STEREO_BALANCE_MONO_STUDIO(
+            "stereo_balance_mono_studio",
+            "sp_stereo_balance_mono",
+            false,
+            Section.PLAYBACK_AUDIO,
+            false,
+            "Cân bằng Loa Trái/Phải & Mono 1 bên tai",
+            "Stereo Balance & Single-Ear Mono Studio",
+            "Hiệu chỉnh cân bằng âm thanh trái/phải cho tai nghe lệch loa và chế độ Mono thoải mái khi đeo 1 bên tai.",
+            "Left/right stereo balance calibration and single-ear Mono downmix comfort mode inside Aurora Hub."
+    ),
+    CROSS_PLATFORM_SONGLINK(
+            "cross_platform_songlink",
+            "sp_cross_platform_songlink",
+            false,
+            Section.LYRICS_VAULT,
+            false,
+            "Chuyển link Spotify sang Songlink & YouTube Music",
+            "Cross-Platform Songlink Track Converter",
+            "Chuyển đổi 1 chạm link bài hát Spotify sang Songlink (odesli.co) hoặc tìm nhanh trên YouTube Music để chia sẻ đa nền tảng.",
+            "1-tap conversion of Spotify track links into universal Songlink (odesli.co) or YouTube Music search URLs."
+    ),
+    FOCUS_POMODORO_TIMER(
+            "focus_pomodoro_timer",
+            "sp_focus_pomodoro_timer",
+            false,
+            Section.LYRICS_VAULT,
+            false,
+            "Hẹn giờ tập trung Focus Pomodoro (25/5 · 50/10)",
+            "Focus Pomodoro Music Session Timer",
+            "Bộ đếm giờ tập trung Pomodoro tự động tạm dừng nhạc khi hết phiên làm việc và phát lại khi hết giờ nghỉ.",
+            "Focus Pomodoro session timer that auto-pauses Spotify at focus end and resumes music after break."
+    ),
+    HD_ARTWORK_METADATA_SAVER(
+            "hd_artwork_metadata_saver",
+            "sp_hd_artwork_metadata_saver",
+            false,
+            Section.LYRICS_VAULT,
+            false,
+            "Lưu Snapshot bài đang phát & Bìa HD (.jsonl)",
+            "HD Album Artwork & Metadata Saver",
+            "Ghi lại tức thì thông tin bài đang phát kèm link Songlink & bìa HD vào Documents/SpotifyX0R/track_snapshots.jsonl.",
+            "Saves live playing track metadata and HD Songlink lookup snapshots to Documents/SpotifyX0R/track_snapshots.jsonl."
+    ),
     CLONE_PACKAGE(
             "clone_package",
             null,

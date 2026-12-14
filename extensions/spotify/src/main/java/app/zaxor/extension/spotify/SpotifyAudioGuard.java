@@ -288,6 +288,8 @@ public final class SpotifyAudioGuard {
                     String id = intent.getStringExtra("id");
                     String track = intent.getStringExtra("track");
                     String artist = intent.getStringExtra("artist");
+                    String album = intent.getStringExtra("album");
+                    SpotifyExclusiveWeapons.onTrackMetadataBroadcast(id, track, artist, album);
                     boolean isAd = isAdTrackMetadata(id, track, artist);
                     if (isAd && !adMutedActive) {
                         setStreamMuted(appCtx, true);
