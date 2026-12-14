@@ -1,3 +1,9 @@
+## [1.148.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.9...v1.148.0-dev.10) (2026-12-14)
+
+### ✨ New Features
+
+* **zalo:** consolidate to 50 clean-room patches, add Pro Camera/File Keeper/Media Purge/Per-Chat Stealth & live iOS 27 / Android 18 Dual UI ([3acb20d](https://github.com/k4z3x0r/kazexor-patches/commit/3acb20d29afcf55777dd1b359b89e73f11f46e4b))
+
 ## [1.148.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.8...v1.148.0-dev.9) (2026-12-14)
 
 ### 🐛 Bug Fixes
