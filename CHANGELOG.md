@@ -1,3 +1,9 @@
+## [1.143.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.1-dev.1...v1.143.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* **spotify:** unlock all 9 remaining hidden feature labs (+70 flags, 63 patches) & ad auto-dismiss ([f22e45d](https://github.com/k4z3x0r/kazexor-patches/commit/f22e45da336e7c8fda58ea507973e8be11b36fa6))
+
 ## [1.142.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.0...v1.142.1-dev.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
