@@ -44,6 +44,7 @@ public final class InstagramRuntime {
 
     private static final String TAG_PILL = "kazexor_ig_x0r_pill";
     private static final String TAG_VEIL = "kazexor_ig_oled_veil";
+    private static final int TAG_SETTINGS_WATCHER_KEY = 0x5A584947;
 
     private static volatile boolean installed;
     private static volatile long lastBackPressMs = 0L;
@@ -248,30 +249,51 @@ public final class InstagramRuntime {
         if (activity == null || activity instanceof InstagramSettingsActivity) return;
         if (!InstagramSettings.isApplied(InstagramPatchFeature.SETTINGS_HUB)) return;
         try {
-            boolean explicitSettings = app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(
-                    activity, "settings", "preferences");
-            boolean isModal = activity.getClass().getName().toLowerCase(Locale.US).contains("modalactivity");
-            if (explicitSettings || (isModal && hasVisibleInstagramSettingsHeader(activity))) {
-                attachInstagramExclusiveEntry(activity);
-            } else {
-                app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
-                if (isModal) {
-                    Window w = activity.getWindow();
-                    View decor = w != null ? w.getDecorView() : null;
-                    if (decor != null) {
-                        decor.postDelayed(() -> {
-                            try {
-                                if (!activity.isFinishing() && hasVisibleInstagramSettingsHeader(activity)) {
-                                    attachInstagramExclusiveEntry(activity);
-                                }
-                            } catch (Throwable ignored) {
-                            }
-                        }, 600L);
-                    }
-                }
-            }
+            evaluateExclusiveSettingsEntry(activity);
+            installSettingsFragmentWatcher(activity);
         } catch (Throwable ignored) {
         }
+    }
+
+    private static void evaluateExclusiveSettingsEntry(final Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        boolean explicitSettings = app.zaxor.aurora.AuroraExclusiveSettingsEntry.isLikelySettingsScreen(
+                activity, "settings", "preferences");
+        if (explicitSettings || hasVisibleInstagramSettingsHeader(activity)) {
+            attachInstagramExclusiveEntry(activity);
+        } else {
+            app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
+        }
+    }
+
+    /**
+     * Instagram hosts "Settings and activity" inside a Fragment on both InstagramMainActivity and
+     * ModalActivity, so fragment pushes happen after onActivityResumed. A throttled layout watcher
+     * attaches the exclusive Settings row as soon as the Settings fragment becomes visible and
+     * detaches it cleanly when navigating back.
+     */
+    private static void installSettingsFragmentWatcher(final Activity activity) {
+        Window w = activity.getWindow();
+        final View decor = w != null ? w.getDecorView() : null;
+        if (decor == null) return;
+        if (Boolean.TRUE.equals(decor.getTag(TAG_SETTINGS_WATCHER_KEY))) return;
+        decor.setTag(TAG_SETTINGS_WATCHER_KEY, Boolean.TRUE);
+        final long[] lastCheckMs = new long[] { 0L };
+        final WeakReference<Activity> actRef = new WeakReference<>(activity);
+        decor.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                long now = SystemClock.uptimeMillis();
+                if (now - lastCheckMs[0] < 450L) return;
+                lastCheckMs[0] = now;
+                Activity act = actRef.get();
+                if (act == null || act.isFinishing() || act.isDestroyed()) return;
+                try {
+                    evaluateExclusiveSettingsEntry(act);
+                } catch (Throwable ignored) {
+                }
+            }
+        });
     }
 
     private static void attachInstagramExclusiveEntry(final Activity activity) {
@@ -307,29 +329,30 @@ public final class InstagramRuntime {
     }
 
     private static void scanInstagramHeaders(ViewGroup group, int depth, boolean[] foundSettings, boolean[] foundLogin) {
-        if (group == null || depth > 10 || foundLogin[0]) return;
+        if (group == null || depth > 18 || foundLogin[0]) return;
         int n = Math.min(group.getChildCount(), 40);
         for (int i = 0; i < n; i++) {
             View child = group.getChildAt(i);
             if (child == null || child.getVisibility() != View.VISIBLE) continue;
-            if (child instanceof TextView) {
-                CharSequence cs = ((TextView) child).getText();
-                if (cs != null) {
-                    String t = cs.toString().trim().toLowerCase(Locale.US);
-                    if (t.equals("log in") || t.equals("đăng nhập")
-                            || t.equals("create new account") || t.equals("tạo tài khoản mới")) {
-                        foundLogin[0] = true;
-                        return;
-                    }
-                    if (t.equals("settings") || t.equals("settings and privacy")
-                            || t.equals("settings and activity")
-                            || t.equals("cài đặt") || t.equals("cài đặt và quyền riêng tư")
-                            || t.equals("cài đặt và hoạt động")
-                            || t.equals("preferences")) {
-                        foundSettings[0] = true;
-                    }
+            CharSequence rawLabel = (child instanceof TextView)
+                    ? ((TextView) child).getText()
+                    : child.getContentDescription();
+            if (rawLabel != null) {
+                String t = rawLabel.toString().trim().toLowerCase(Locale.US);
+                if (t.equals("log in") || t.equals("đăng nhập")
+                        || t.equals("create new account") || t.equals("tạo tài khoản mới")) {
+                    foundLogin[0] = true;
+                    return;
                 }
-            } else if (child instanceof ViewGroup) {
+                if (t.equals("settings") || t.equals("settings and privacy")
+                        || t.equals("settings and activity")
+                        || t.equals("cài đặt") || t.equals("cài đặt và quyền riêng tư")
+                        || t.equals("cài đặt và hoạt động")
+                        || t.equals("preferences")) {
+                    foundSettings[0] = true;
+                }
+            }
+            if (child instanceof ViewGroup) {
                 scanInstagramHeaders((ViewGroup) child, depth + 1, foundSettings, foundLogin);
             }
         }

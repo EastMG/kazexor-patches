@@ -677,6 +677,21 @@ public final class PhotosSettings {
         }
     }
 
+    private static final String KEY_HYGIENE_VISUAL_PREVIEW = "ph_hygiene_visual_preview";
+
+    /** Whether Storage Hygiene review dialogs display image thumbnails + Select All controls (#195). */
+    public static boolean isHygieneVisualPreviewEnabled() {
+        SharedPreferences sp = prefs;
+        return sp == null || sp.getBoolean(KEY_HYGIENE_VISUAL_PREVIEW, true);
+    }
+
+    public static void setHygieneVisualPreviewEnabled(boolean enabled) {
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putBoolean(KEY_HYGIENE_VISUAL_PREVIEW, enabled).apply();
+        }
+    }
+
     /** Screenshot auto-expire reminder threshold in days (0 = disabled, otherwise 7/14/30/60..365). */
     public static int getScreenshotExpireDays() {
         SharedPreferences sp = prefs;
