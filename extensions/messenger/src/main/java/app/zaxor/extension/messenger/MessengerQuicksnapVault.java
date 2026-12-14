@@ -93,10 +93,62 @@ public final class MessengerQuicksnapVault {
     private static volatile WeakReference<View> lastViewerRoot = new WeakReference<>(null);
     private static volatile String lastCapturedUrl;
 
+    private static volatile String lastPrunedDateKey = "";
+
     private MessengerQuicksnapVault() {}
+
+    /**
+     * Automatically wipes every prior day's temporary Quicksnap replay folder as soon as the
+     * local clock rolls past 00:00 (24h reset), keeping only today's replay cache fresh.
+     * Photos the user manually saved via the Save button stay safely in the device Gallery.
+     */
+    public static void pruneExpiredDays(final Context ctx) {
+        if (ctx == null) return;
+        final String today = todayDateKey();
+        if (today.equals(lastPrunedDateKey)) return;
+        lastPrunedDateKey = today;
+        RECENT_CAPTURE_KEYS.clear();
+        IO_EXEC.execute(() -> {
+            try {
+                File root = new File(ctx.getFilesDir(), VAULT_DIR_NAME);
+                if (!root.isDirectory()) return;
+                File[] children = root.listFiles();
+                if (children == null) return;
+                for (File child : children) {
+                    if (child != null && !today.equals(child.getName())) {
+                        deleteRecursive(child);
+                    }
+                }
+            } catch (Throwable ignored) {}
+        });
+    }
+
+    private static void deleteRecursive(File target) {
+        if (target == null || !target.exists()) return;
+        if (target.isDirectory()) {
+            File[] kids = target.listFiles();
+            if (kids != null) {
+                for (File k : kids) deleteRecursive(k);
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        target.delete();
+    }
 
     public static boolean isVaultActive() {
         return MessengerSettings.isActive(MessengerPatchFeature.X0R_QUICKSNAP_DAILY_VAULT);
+    }
+
+    /** Returns true when Quicksnap mark-as-seen should be blocked so viewed snaps never vanish and can be replayed. */
+    public static boolean shouldBlockMarkSeen() {
+        return isVaultActive();
+    }
+
+    /** Strips volatile Facebook CDN signature query params (?oh=...&_nc_gid=...) for stable deduplication. */
+    static String canonicalUrlKey(String uriStr) {
+        if (uriStr == null) return "";
+        int q = uriStr.indexOf('?');
+        return q > 0 ? uriStr.substring(0, q) : uriStr;
     }
 
     public static String todayDateKey() {
@@ -113,6 +165,7 @@ public final class MessengerQuicksnapVault {
         if (media == null || !isVaultActive()) return;
         final Context ctx = MessengerSettings.getAppContext();
         if (ctx == null) return;
+        pruneExpiredDays(ctx);
 
         try {
             Field[] fields = cachedMediaFields;
@@ -144,7 +197,7 @@ public final class MessengerQuicksnapVault {
 
             final String bestUrl = selectBestUrl(candidateUrls);
             lastCapturedUrl = bestUrl;
-            final String dedupKey = sha256Short(bestUrl);
+            final String dedupKey = sha256Short(canonicalUrlKey(bestUrl));
             if (!RECENT_CAPTURE_KEYS.add(dedupKey)) return;
             if (RECENT_CAPTURE_KEYS.size() > MAX_CACHED_KEYS) RECENT_CAPTURE_KEYS.clear();
 
@@ -173,18 +226,18 @@ public final class MessengerQuicksnapVault {
 
     private static void archiveImageFromUri(Context ctx, String uriStr, long timestampMs, String key) {
         try {
+            pruneExpiredDays(ctx);
             byte[] bytes = readBytesFromUri(ctx, uriStr);
             if (bytes == null || bytes.length < 256) return;
             Bitmap bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
             if (bmp == null) return;
             bmp.recycle();
 
-            String dateKey = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(timestampMs));
+            // Cache only into today's internal replay buffer (reset at 00:00) so the user can
+            // revisit snaps from the first swipe; NEVER auto-save to device Gallery until user taps Save.
+            String dateKey = todayDateKey();
             String timeStr = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(timestampMs));
-            File saved = saveBytesToDailyVault(ctx, dateKey, timeStr, key, bytes, uriStr);
-            if (saved != null && MessengerSettings.isQuicksnapAutoSaveGallery()) {
-                exportFileToGallery(ctx, saved, dateKey);
-            }
+            saveBytesToDailyVault(ctx, dateKey, timeStr, key, bytes, uriStr);
         } catch (Throwable ignored) {}
     }
 
@@ -238,6 +291,7 @@ public final class MessengerQuicksnapVault {
 
     public static void attachViewerOverlay(Object fragmentObj, View rootView) {
         if (rootView == null || !isVaultActive()) return;
+        pruneExpiredDays(rootView.getContext());
         lastViewerRoot = new WeakReference<>(rootView);
         if (!(rootView instanceof ViewGroup)) return;
         final ViewGroup container = (ViewGroup) rootView;
@@ -264,7 +318,7 @@ public final class MessengerQuicksnapVault {
         });
         bar.addView(btnSave);
 
-        TextView btnVault = makeOverlayPill(ctx, MessengerI18n.t("📅 Kho ngày", "📅 Daily"), false);
+        TextView btnVault = makeOverlayPill(ctx, MessengerI18n.t("◀ Xem lại hôm nay", "◀ Replay Today"), false);
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         vlp.leftMargin = dp(ctx, 6);
@@ -521,6 +575,7 @@ public final class MessengerQuicksnapVault {
 
     public static void showQuicksnapDailyVaultSheet(final Activity act) {
         if (act == null || act.isFinishing()) return;
+        pruneExpiredDays(act);
         final int accent = MessengerWave13Helpers.getCustomAccentColorInt();
         final List<String> dates = listAvailableDates(act);
         final String[] selectedDate = new String[]{dates.get(0)};
@@ -581,36 +636,28 @@ public final class MessengerQuicksnapVault {
             galleryList.removeAllViews();
             final List<VaultEntry> entries = listEntriesForDate(act, selectedDate[0]);
 
-            // Auto-save toggle row + Export all button
-            boolean autoSave = MessengerSettings.isQuicksnapAutoSaveGallery();
-            TextView autoToggle = new TextView(act);
-            autoToggle.setText(autoSave
-                    ? MessengerI18n.t("🟢 Tự động lưu ảnh Quicksnap ra Thư viện: ĐANG BẬT (Bấm để tắt)",
-                                      "🟢 Auto-save Quicksnap to Gallery: ON (Tap to disable)")
-                    : MessengerI18n.t("⚪ Tự động lưu ảnh Quicksnap ra Thư viện: ĐANG TẮT (Bấm để bật)",
-                                      "⚪ Auto-save Quicksnap to Gallery: OFF (Tap to enable)"));
-            autoToggle.setTextColor(0xFFE2E8F0);
-            autoToggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-            autoToggle.setPadding(dp(act, 12), dp(act, 10), dp(act, 12), dp(act, 10));
+            // Manual-only save & 00:00 daily auto-reset policy badge
+            TextView policyBadge = new TextView(act);
+            policyBadge.setText(MessengerI18n.t(
+                    "🔒 Chỉ lưu Thư viện khi bấm Lưu • Tự xóa sạch lúc 00:00 cho ngày mới",
+                    "🔒 Manual Gallery Save Only • Auto-wipes at 00:00 for a fresh day"));
+            policyBadge.setTextColor(0xFFE2E8F0);
+            policyBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            policyBadge.setPadding(dp(act, 12), dp(act, 10), dp(act, 12), dp(act, 10));
             GradientDrawable atBg = new GradientDrawable();
             atBg.setColor(0x551E293B);
             atBg.setCornerRadius(dp(act, 12));
-            autoToggle.setBackground(atBg);
-            autoToggle.setOnClickListener(v -> {
-                haptic(v);
-                MessengerSettings.setQuicksnapAutoSaveGallery(!MessengerSettings.isQuicksnapAutoSaveGallery());
-                refreshRef[0].run();
-            });
+            policyBadge.setBackground(atBg);
             LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             alp.bottomMargin = dp(act, 10);
-            galleryList.addView(autoToggle, alp);
+            galleryList.addView(policyBadge, alp);
 
             if (entries.isEmpty()) {
                 TextView empty = new TextView(act);
                 empty.setText(MessengerI18n.t(
-                        "Chưa có ảnh Quicksnap nào được lưu trong ngày " + selectedDate[0] + ".\nKhi bạn mở xem Quicksnap trong ngày, ảnh sẽ tự động được lưu vào đây để xem lại bất cứ lúc nào!",
-                        "No Quicksnap photos archived for " + selectedDate[0] + " yet.\nWhenever you receive or view Quicksnaps today, they are archived here for full-day replay!"));
+                        "Chưa có Quicksnap nào trong ngày " + selectedDate[0] + ".\nKhi bạn lướt xem Quicksnap hôm nay, ảnh sẽ giữ tạm ở đây để quay lại từ ảnh đầu tiên (không tự lưu Thư viện) và tự xóa lúc 00:00!",
+                        "No Quicksnaps for " + selectedDate[0] + " yet.\nSwiped Quicksnaps stay here temporarily so you can revisit from the first swipe (never auto-saved to Gallery) and reset at 00:00!"));
                 empty.setTextColor(0xFF94A3B8);
                 empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
                 empty.setPadding(dp(act, 10), dp(act, 24), dp(act, 10), dp(act, 24));
@@ -712,9 +759,9 @@ public final class MessengerQuicksnapVault {
 
         refreshRef[0].run();
         MessengerWave13Helpers.showGlassSheetPublic(act,
-                MessengerI18n.t("📸 Kho Quicksnap Theo Ngày", "📸 Quicksnap Daily Replay Vault"),
-                MessengerI18n.t("Xem lại toàn bộ ảnh Quicksnap của ngày hôm nay & các ngày trước",
-                        "Replay every Quicksnap photo from today and past days"),
+                MessengerI18n.t("◀ Xem Lại Quicksnap Hôm Nay", "◀ Replay Today's Quicksnaps"),
+                MessengerI18n.t("Quay lại từ lúc lướt lần đầu • Chỉ lưu Thư viện khi bấm Lưu • Reset 00:00",
+                        "Revisit from your first swipe • Manual Gallery save only • Resets at 00:00"),
                 accent, root);
     }
 

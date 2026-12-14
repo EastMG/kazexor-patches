@@ -2330,6 +2330,14 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
+        if (f == MessengerPatchFeature.X0R_IOS_TAPTIC_HAPTICS) {
+            LinearLayout box = ui.column();
+            Button hBtn = ui.tonalButton(MessengerI18n.t("📳 Thử nhịp rung Taptic iOS 27 ngay", "📳 Test iOS 27 Taptic pulse now"));
+            hBtn.setOnClickListener(v -> MessengerWave17ApexHelpers.playTapticPreview(activity));
+            ui.add(box, hBtn, 4);
+            return box;
+        }
+
         if (f == MessengerPatchFeature.X0R_SEND_ANY_FILE) {
             LinearLayout box = ui.column();
             Button pickBtn = ui.tonalButton(MessengerI18n.t("📎 Chọn tệp bất kỳ để gửi", "📎 Pick any file to send"));
