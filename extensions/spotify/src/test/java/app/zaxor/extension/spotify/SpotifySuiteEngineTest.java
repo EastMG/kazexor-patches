@@ -153,4 +153,16 @@ public class SpotifySuiteEngineTest {
         assertEquals(75L, SpotifyAudioGuard.getTodayListeningSeconds());
         assertEquals(75L, SpotifyAudioGuard.getTotalListeningSeconds());
     }
+
+    @Test
+    public void signatureTrustCertMatchesOfficialSpotifySha256() throws Exception {
+        byte[] cert = SpotifySignatureTrust.getSpotifyCertBytes();
+        assertEquals(891, cert.length);
+        byte[] sha256 = java.security.MessageDigest.getInstance("SHA-256").digest(cert);
+        StringBuilder hex = new StringBuilder();
+        for (byte b : sha256) hex.append(String.format("%02x", b));
+        assertEquals("6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd", hex.toString());
+        assertTrue(SpotifySignatureTrust.isSelfPackage("com.spotify.music"));
+        assertFalse(SpotifySignatureTrust.isSelfPackage("com.android.vending"));
+    }
 }

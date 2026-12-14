@@ -1,3 +1,9 @@
+## [1.140.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.140.0...v1.140.1-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **spotify:** restore official APK signature trust on re-signed builds ([#179](https://github.com/k4z3x0r/kazexor-patches/issues/179), [#176](https://github.com/k4z3x0r/kazexor-patches/issues/176)) ([cce5173](https://github.com/k4z3x0r/kazexor-patches/commit/cce5173665ebe6375deebfd94fd8f299d01b9bfe))
+
 ## [1.140.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.139.1...v1.140.0) (2026-12-14)
 
 ### ✨ New Features

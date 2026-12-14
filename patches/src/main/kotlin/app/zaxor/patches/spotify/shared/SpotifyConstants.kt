@@ -93,6 +93,7 @@ object SpotifyFeatureId {
     const val RECENTS_PRIVACY_SHIELD = "recents_privacy_shield"
     const val PER_APP_PROXY_ROUTER = "per_app_proxy_router"
     const val ENABLE_THIRD_PARTY_WIDGETS = "enable_third_party_widgets"
+    const val SPOOF_APK_SIGNATURE = "spoof_apk_signature"
     const val CLONE_PACKAGE = "clone_package"
     const val CUSTOM_APP_NAME = "custom_app_name"
     const val REMOTE_CONFIG_FLAG_LAB = "remote_config_flag_lab"

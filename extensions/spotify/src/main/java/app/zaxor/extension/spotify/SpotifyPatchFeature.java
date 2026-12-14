@@ -446,6 +446,17 @@ public enum SpotifyPatchFeature {
             "Bật cờ allow_widget_providers_media_provider_access & is_miui_widget_enabled để sửa lỗi widget trắng.",
             "Enables media-provider access for third-party launcher widgets and MIUI dynamic widgets."
     ),
+    SPOOF_APK_SIGNATURE(
+            "spoof_apk_signature",
+            "sp_spoof_apk_signature",
+            true,
+            Section.SETUP,
+            true,
+            "Khôi phục chữ ký gốc Spotify (Sửa lỗi màn hình trắng)",
+            "Restore Spotify APK signature trust",
+            "Giả lập chữ ký chứng chỉ gốc của Spotify cho các bước kiểm tra nội bộ (AdaptiveAuth, ClientIdentity, GMS), sửa lỗi Home trắng / thử lại.",
+            "Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and auth errors."
+    ),
     CLONE_PACKAGE(
             "clone_package",
             null,
