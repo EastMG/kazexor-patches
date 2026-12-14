@@ -334,7 +334,7 @@ class PhotosExtensionSyncTest {
 
         assertEquals("Custom app name & launcher icons", photosCustomAppNameAndIconsPatch.name)
         assertFalse(photosCustomAppNameAndIconsPatch.default)
-        assertEquals("prism", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
+        assertEquals("stock", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
 
         assertEquals("Clean share, EXIF scrub, link sanitizer & profiles", photosCleanSharePrivacyPatch.name)
         assertTrue(photosCleanSharePrivacyPatch.default)
