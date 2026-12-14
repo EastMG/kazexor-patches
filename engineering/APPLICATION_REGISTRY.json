@@ -23,8 +23,8 @@
     {
       "app_name": "Google Photos",
       "package_name": "com.google.android.apps.photos",
-      "declared_version": "8.4.0.1038368332, 8.3.0.1035852144",
-      "patch_count": 36,
+      "declared_version": "8.3.0.1035852144",
+      "patch_count": 49,
       "extension_module": "extensions/photos",
       "mpe_artifact": "extensions/photos.mpe",
       "policy_kernel": "PhotosPatchKernel + PhotosDeviceProfileEngine + PhotosMicroGMddBridge + PhotosTimelineSqlRewriter",
@@ -75,6 +75,20 @@
       "upstream_modified_files": 0,
       "morphe_validate_status": "PASS (55 applied + 5 opt-in, 8 DEXes, 0 errors)",
       "physical_device_status": "SIGNED_DEXDUMP_VERIFIED_AND_PREVIOUSLY_ANDROID15_CLONE_PASS",
+      "distribution_eligibility": "ELIGIBLE"
+    },
+    {
+      "app_name": "Facebook Lite",
+      "package_name": "com.facebook.lite",
+      "declared_version": "542.0.0.7.103",
+      "patch_count": 41,
+      "extension_module": "extensions/fblite",
+      "mpe_artifact": "extensions/fblite.mpe",
+      "policy_kernel": "FbLiteHooks + FbLiteSurfaceEngine + FbLiteReelsAndFontEngine + FbLiteLinkSanitizer + FbLiteRuntime (StartupAppComponentFactory + ClientApplicationSplittedShell)",
+      "hardcoded_r8_pins": 0,
+      "upstream_modified_files": 0,
+      "morphe_validate_status": "PASS (37 applied [36 default + Meta Ecosystem Coexistence], 0 errors, 3.4s)",
+      "physical_device_status": "ANDROID15_COEXIST_AND_CLONE_SMOKE_PASS (device 49d8c506 arm64-v8a alongside com.facebook.katana/instagram/orca; com.facebook.lite PID 22373 alive across MainActivity + zaxor-fblite://settings, 0 AndroidRuntime:E crashes)",
       "distribution_eligibility": "ELIGIBLE"
     }
   ]

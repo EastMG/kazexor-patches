@@ -58,6 +58,7 @@ public final class MessengerAutoReplyEngine {
     public static void onNotificationPosted(String tag, int id, Notification notification) {
         if (notification == null) return;
         MessengerWave7Helpers.maybeSilenceIncomingCallNotification(notification);
+        MessengerCallIslandOverlay.onNotificationPosted(MessengerSettings.getAppContext(), notification);
         if (!MessengerSettings.isActive(MessengerPatchFeature.SMART_AUTO_REPLY)) return;
         try {
             if ((notification.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;

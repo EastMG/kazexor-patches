@@ -327,12 +327,24 @@ public final class MapsX0RRuntime {
             android.location.LocationListener listener) {
         if (lm == null || listener == null) return;
         String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
-        android.location.LocationListener effective = MapsVirtualLocation.wrapListener(listener);
+        long effTimeMs = minTimeMs;
+        float effDistM = minDistanceM;
+        if (!ZaxorMapsPrefs.isMasterPaused() && ZaxorMapsPrefs.permissionPriorityPatched()
+                && ZaxorMapsPrefs.POSITION_PRIORITY_MODE != MapsUniversalMediaAndAccountEngine.PRIORITY_AUTO) {
+            effTimeMs = MapsUniversalMediaAndAccountEngine.resolveUpdateIntervalMs(ZaxorMapsPrefs.POSITION_PRIORITY_MODE);
+            effDistM = MapsUniversalMediaAndAccountEngine.resolveMinDistanceM(ZaxorMapsPrefs.POSITION_PRIORITY_MODE);
+            ZaxorMapsPrefs.recordHit("location.position_priority");
+        } else if (!ZaxorMapsPrefs.isMasterPaused() && ZaxorMapsPrefs.bydAutomotivePatched()
+                && ZaxorMapsPrefs.BYD_GPS_ANTI_FLICKER) {
+            effTimeMs = Math.max(effTimeMs, ZaxorMapsPrefs.BYD_GPS_INTERVAL_MS);
+        }
+        android.location.LocationListener effective = MapsBydAutomotiveEngine.wrapLocationListener(
+                MapsVirtualLocation.wrapListener(listener));
         try {
-            lm.requestLocationUpdates(resolved, minTimeMs, minDistanceM, effective);
+            lm.requestLocationUpdates(resolved, effTimeMs, effDistM, effective);
         } catch (IllegalArgumentException | SecurityException fallbackErr) {
             if (provider != null && !provider.equals(resolved)) {
-                lm.requestLocationUpdates(provider, minTimeMs, minDistanceM, effective);
+                lm.requestLocationUpdates(provider, effTimeMs, effDistM, effective);
             } else {
                 throw fallbackErr;
             }
@@ -345,12 +357,24 @@ public final class MapsX0RRuntime {
             android.location.LocationListener listener, android.os.Looper looper) {
         if (lm == null || listener == null) return;
         String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
-        android.location.LocationListener effective = MapsVirtualLocation.wrapListener(listener);
+        long effTimeMs = minTimeMs;
+        float effDistM = minDistanceM;
+        if (!ZaxorMapsPrefs.isMasterPaused() && ZaxorMapsPrefs.permissionPriorityPatched()
+                && ZaxorMapsPrefs.POSITION_PRIORITY_MODE != MapsUniversalMediaAndAccountEngine.PRIORITY_AUTO) {
+            effTimeMs = MapsUniversalMediaAndAccountEngine.resolveUpdateIntervalMs(ZaxorMapsPrefs.POSITION_PRIORITY_MODE);
+            effDistM = MapsUniversalMediaAndAccountEngine.resolveMinDistanceM(ZaxorMapsPrefs.POSITION_PRIORITY_MODE);
+            ZaxorMapsPrefs.recordHit("location.position_priority");
+        } else if (!ZaxorMapsPrefs.isMasterPaused() && ZaxorMapsPrefs.bydAutomotivePatched()
+                && ZaxorMapsPrefs.BYD_GPS_ANTI_FLICKER) {
+            effTimeMs = Math.max(effTimeMs, ZaxorMapsPrefs.BYD_GPS_INTERVAL_MS);
+        }
+        android.location.LocationListener effective = MapsBydAutomotiveEngine.wrapLocationListener(
+                MapsVirtualLocation.wrapListener(listener));
         try {
-            lm.requestLocationUpdates(resolved, minTimeMs, minDistanceM, effective, looper);
+            lm.requestLocationUpdates(resolved, effTimeMs, effDistM, effective, looper);
         } catch (IllegalArgumentException | SecurityException fallbackErr) {
             if (provider != null && !provider.equals(resolved)) {
-                lm.requestLocationUpdates(provider, minTimeMs, minDistanceM, effective, looper);
+                lm.requestLocationUpdates(provider, effTimeMs, effDistM, effective, looper);
             } else {
                 throw fallbackErr;
             }
@@ -837,6 +861,15 @@ public final class MapsX0RRuntime {
             MapsWindshieldHudProjector.syncOverlay(activity, MapsLiveHud.getLastLocation());
             MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
             MapsThemeAndShapeEngine.apply(activity);
+            MapsNavLayoutPolishAndPoiEngine.onActivityResume(activity);
+            MapsVehicleAvatarAndFreeformEngine.onActivityResume(activity);
+            MapsUniversalMediaAndAccountEngine.onActivityResume(activity);
+            MapsExternalDisplayAndAutoProEngine.onActivityResume(activity);
+            MapsBydAutomotiveEngine.onActivityResume(activity);
+            MapsRegionAndChromeUltraEngine.onActivityResume(activity);
+            MapsJoystickAndEphemeralEngine.onActivityResume(activity);
+            MapsSectionControlAndWeatherEngine.onActivityResume(activity);
+            MapsGloveLockAndHardwareEngine.onActivityResume(activity);
             MapsDoubleBackExit.syncPredictiveBack(activity);
             MapsCarHostAndEvBridge.initialize(activity);
             attachFloatingPill(activity);
@@ -895,6 +928,15 @@ public final class MapsX0RRuntime {
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityResume(activity);
                 MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
                 MapsThemeAndShapeEngine.apply(activity);
+                MapsNavLayoutPolishAndPoiEngine.onActivityResume(activity);
+                MapsVehicleAvatarAndFreeformEngine.onActivityResume(activity);
+                MapsUniversalMediaAndAccountEngine.onActivityResume(activity);
+                MapsExternalDisplayAndAutoProEngine.onActivityResume(activity);
+                MapsBydAutomotiveEngine.onActivityResume(activity);
+                MapsRegionAndChromeUltraEngine.onActivityResume(activity);
+                MapsJoystickAndEphemeralEngine.onActivityResume(activity);
+                MapsSectionControlAndWeatherEngine.onActivityResume(activity);
+                MapsGloveLockAndHardwareEngine.onActivityResume(activity);
                 MapsDoubleBackExit.syncPredictiveBack(activity);
                 MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
@@ -937,6 +979,15 @@ public final class MapsX0RRuntime {
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityPause();
                 MapsViewDeclutterAndZoomEngine.onActivityPause(activity);
                 MapsThemeAndShapeEngine.onActivityPause(activity);
+                MapsNavLayoutPolishAndPoiEngine.onActivityPause(activity);
+                MapsVehicleAvatarAndFreeformEngine.onActivityPause(activity);
+                MapsUniversalMediaAndAccountEngine.onActivityPause(activity);
+                MapsExternalDisplayAndAutoProEngine.onActivityPause(activity);
+                MapsBydAutomotiveEngine.onActivityPause(activity);
+                MapsRegionAndChromeUltraEngine.onActivityPause(activity);
+                MapsJoystickAndEphemeralEngine.onActivityPause(activity);
+                MapsSectionControlAndWeatherEngine.onActivityPause(activity);
+                MapsGloveLockAndHardwareEngine.onActivityPause(activity);
             } catch (Throwable ignored) {}
         }
 
@@ -964,6 +1015,7 @@ public final class MapsX0RRuntime {
                 MapsAppLock.onActivityDestroyed(activity);
                 MapsDoubleBackExit.unregisterPredictiveBack(activity);
                 MapsWaveVController.onActivityDestroyed(activity);
+                MapsJoystickAndEphemeralEngine.onActivityDestroyed(activity);
             } catch (Throwable ignored) {}
         }
     }

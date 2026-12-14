@@ -42,6 +42,7 @@ public final class InstagramHooks {
         }
         InstagramProxyRouter.applyIfConfigured();
         InstagramAudioStudio.init(ctx);
+        InstagramSystemAndChatEngine.applyNotificationChannelCustomization(ctx);
         InstagramRuntime.install(ctx);
     }
 
@@ -53,6 +54,10 @@ public final class InstagramHooks {
     public static boolean shouldBlockRequestPath(String rawPath) {
         if (rawPath == null || rawPath.isEmpty()) return false;
         String path = rawPath.toLowerCase(Locale.ROOT);
+        if (InstagramPrivacyAndDmEngine.shouldBlockExtendedPath(path)
+                || InstagramSystemAndChatEngine.shouldBlockWave4SystemPath(path)) {
+            return true;
+        }
         // Never interfere with Live broadcasts (prevents Live-mode crashes)
         if (path.contains("/live/") || path.contains("broadcast/")) {
             return false;
@@ -97,29 +102,38 @@ public final class InstagramHooks {
      */
     public static String filterTigonUrl(String rawUrl) {
         if (rawUrl == null || rawUrl.isEmpty()) return rawUrl;
+        InstagramSignatureExclusiveEngine.observeMediaUrl(rawUrl);
         if (shouldBlockRequestPath(rawUrl)) {
             return "https://127.0.0.1:9/x0r-blocked";
         }
         return rawUrl;
     }
 
-    /** Sanitizes copied Instagram URLs when Clipboard Auto-Sanitizer or Clean Share URLs is active. */
+    /** Sanitizes copied Instagram URLs when Clipboard Auto-Sanitizer, Clean Share URLs, or Share Domain is active. */
     public static String sanitizeClipboardText(String input) {
         if (input == null || input.isEmpty()) return input;
-        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.CLIPBOARD_LINK_SANITIZER)
-                && !InstagramSettings.isFeatureActive(InstagramPatchFeature.CLEAN_SHARE_URLS)) {
-            return input;
+        String out = input;
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.CLIPBOARD_LINK_SANITIZER)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.CLEAN_SHARE_URLS)) {
+            out = stripTrackingParams(out);
         }
-        return stripTrackingParams(input);
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.EXTERNAL_BROWSER_SHARE_DOMAIN)) {
+            out = InstagramFeedAndUiApexEngine.rewriteShareDomain(out);
+        }
+        return out;
     }
 
-    /** Strips tracking query parameters (igsh, igshid, utm_*, fbclid, etc.) from shared Instagram links. */
+    /** Strips tracking query parameters (igsh, igshid, utm_*, fbclid, etc.) and applies custom share domain if active. */
     public static String sanitizeShareUrl(String input) {
         if (input == null || input.isEmpty()) return input;
-        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.CLEAN_SHARE_URLS)) {
-            return input;
+        String out = input;
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.CLEAN_SHARE_URLS)) {
+            out = stripTrackingParams(out);
         }
-        return stripTrackingParams(input);
+        if (InstagramSettings.isFeatureActive(InstagramPatchFeature.EXTERNAL_BROWSER_SHARE_DOMAIN)) {
+            out = InstagramFeedAndUiApexEngine.rewriteShareDomain(out);
+        }
+        return out;
     }
 
     /** Pure deterministic URL sanitizer (exposed for unit tests). */

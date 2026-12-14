@@ -12,11 +12,23 @@
 package app.zaxor.patches.photos
 
 import app.zaxor.patches.photos.feed.photosCustomizeBottomNavPatch
+import app.zaxor.patches.photos.feed.photosExternalUsbOtgBridgePatch
+import app.zaxor.patches.photos.feed.photosFilenameExifDateGpsRestorerPatch
+import app.zaxor.patches.photos.feed.photosFloatingDockStoryTypographyPatch
 import app.zaxor.patches.photos.feed.photosHideAiToolsPatch
 import app.zaxor.patches.photos.feed.photosHideMemoriesCarouselPatch
 import app.zaxor.patches.photos.feed.photosHidePrintOffersPatch
 import app.zaxor.patches.photos.feed.photosHideStoragePromosPatch
+import app.zaxor.patches.photos.feed.photosImmichWebdavNasBridgePatch
+import app.zaxor.patches.photos.feed.photosLocalFaceClusteringFiltersPatch
+import app.zaxor.patches.photos.feed.photosProVideoBoostRelightingPatch
+import app.zaxor.patches.photos.feed.photosProactiveAiModelPrefetchPatch
+import app.zaxor.patches.photos.feed.photosQuickShareProfilesPatch
+import app.zaxor.patches.photos.feed.photosRawRetentionLockedFolderGuardPatch
 import app.zaxor.patches.photos.feed.photosRemoveTelemetryPatch
+import app.zaxor.patches.photos.feed.photosRestoreCreationsArchivePatch
+import app.zaxor.patches.photos.feed.photosSmartBackupGraceWindowPatch
+import app.zaxor.patches.photos.feed.photosSmartScreenshotAutoExpiryPatch
 import app.zaxor.patches.photos.media.photosDcimBackupControlPatch
 import app.zaxor.patches.photos.media.photosIndependentMediaScannerPatch
 import app.zaxor.patches.photos.media.photosLift200MbCapPatch
@@ -30,6 +42,7 @@ import app.zaxor.patches.photos.privacy.photosRecentsPrivacyShieldPatch
 import app.zaxor.patches.photos.privacy.photosSafeDeleteCloudGuardPatch
 import app.zaxor.patches.photos.privacy.photosSanitizeSharedLinksPatch
 import app.zaxor.patches.photos.settings.photosCacheDiagnosticsCleanerPatch
+import app.zaxor.patches.photos.settings.photosPhenotypeLabPatch
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.settings.photosStorageHygieneCleanerPatch
 import app.zaxor.patches.photos.shared.PhotosConstants
@@ -63,18 +76,21 @@ import org.xml.sax.InputSource
 class PhotosExtensionSyncTest {
 
     private val allPatches = listOf(
-        // Settings & Hygiene (3)
+        // Settings & Hygiene (4)
         photosSettingsMenuPatch,
         photosStorageHygieneCleanerPatch,
         photosCacheDiagnosticsCleanerPatch,
-        // Clean, AI, Promos & Navigation (6)
+        photosPhenotypeLabPatch,
+        photosSmartScreenshotAutoExpiryPatch,
+        // Clean, AI, Promos & Navigation (7)
         photosHideAiToolsPatch,
         photosHideStoragePromosPatch,
         photosHideMemoriesCarouselPatch,
         photosHidePrintOffersPatch,
         photosCustomizeBottomNavPatch,
         photosRemoveTelemetryPatch,
-        // Camera & Local Media (7)
+        photosRestoreCreationsArchivePatch,
+        // Camera & Local Media (8)
         photosOnlyRealCameraDcimPatch,
         photosDcimBackupControlPatch,
         photosIndependentMediaScannerPatch,
@@ -82,7 +98,11 @@ class PhotosExtensionSyncTest {
         photosVideoUploadCapAndFilterPatch,
         photosSmartPowerNetworkBackupPatch,
         photosTimelineFolderFilterPatch,
-        // Viewer & Display (10)
+        photosExternalUsbOtgBridgePatch,
+        photosLocalFaceClusteringFiltersPatch,
+        photosSmartBackupGraceWindowPatch,
+        photosFilenameExifDateGpsRestorerPatch,
+        // Viewer & Display (12)
         photosAmoledDarkThemePatch,
         photosHighRefreshKeepAwakePatch,
         photosViewerBrightnessNightDimmerPatch,
@@ -93,18 +113,24 @@ class PhotosExtensionSyncTest {
         photosLiveExifHudPatch,
         photosVideoPlaybackControlsPatch,
         photosDisableGridVideoAutoplayPatch,
-        // Privacy & Security (5)
+        photosFloatingDockStoryTypographyPatch,
+        photosProVideoBoostRelightingPatch,
+        // Privacy & Security (6)
         photosCleanSharePrivacyPatch,
         photosSanitizeSharedLinksPatch,
         photosBiometricAppLockPatch,
         photosRecentsPrivacyShieldPatch,
         photosSafeDeleteCloudGuardPatch,
-        // MicroG & System (5)
+        photosRawRetentionLockedFolderGuardPatch,
+        photosQuickShareProfilesPatch,
+        // MicroG & System (6)
         photosDeviceProfileSpoofPatch,
         photosGmsCoreSupportPatch,
         photosChangePackageNamePatch,
         photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
+        photosProactiveAiModelPrefetchPatch,
+        photosImmichWebdavNasBridgePatch,
     )
 
     private val optInPatches = setOf(
@@ -134,11 +160,12 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(36, allPatches.size, "Expected 36 modular Google Photos Studio & Feature patches (33 default ON + 3 opt-in OFF).")
-        assertEquals(36, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(49, allPatches.size, "Expected 49 modular Google Photos Studio & Feature patches (46 default ON + 3 opt-in OFF).")
+        assertEquals(49, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
+            assertFalse(patch.name!!.contains("X0R", ignoreCase = true), "Patch name must not contain X0R prefix: ${patch.name}")
             assertFalse(patch.description.isNullOrBlank(), "Patch ${patch.name} missing description.")
             assertTrue(
                 patch.category in allowedCategories,
@@ -171,7 +198,7 @@ class PhotosExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(44, javaFeatureIds.size, "Expected 44 enum entries in PhotosPatchFeature.java.")
+        assertEquals(56, javaFeatureIds.size, "Expected 56 enum entries in PhotosPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
             // Clean, AI, Promos & Navigation (7)
@@ -223,6 +250,18 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.CUSTOM_APP_NAME,
             PhotosFeatureId.DISABLE_PLAY_AUTO_UPDATES,
             PhotosFeatureId.PHENOTYPE_FLAG_LAB,
+            PhotosFeatureId.RESTORE_MADE_FOR_YOU_CREATIONS,
+            PhotosFeatureId.PROACTIVE_AI_MODEL_PREFETCH,
+            PhotosFeatureId.FLOATING_DOCK_STORY_TYPOGRAPHY,
+            PhotosFeatureId.EXTERNAL_USB_OTG_BRIDGE,
+            PhotosFeatureId.PRO_VIDEO_BOOST_RELIGHTING,
+            PhotosFeatureId.LOCAL_FACE_CLUSTERING_FILTERS,
+            PhotosFeatureId.RAW_RETENTION_LOCKED_FOLDER_GUARD,
+            PhotosFeatureId.SMART_BACKUP_GRACE_WINDOW,
+            PhotosFeatureId.QUICK_SHARE_PROFILES,
+            PhotosFeatureId.FILENAME_EXIF_DATE_GPS_RESTORER,
+            PhotosFeatureId.IMMICH_WEBDAV_NAS_BRIDGE,
+            PhotosFeatureId.SMART_SCREENSHOT_AUTO_EXPIRY,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin PhotosFeatureId must match Java PhotosPatchFeature 1:1.")
 
@@ -231,7 +270,7 @@ class PhotosExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markPhotosFeatureApplied\(PhotosFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(44, markedConsts.size, "All 44 feature IDs must be marked via markPhotosFeatureApplied(...).")
+        assertEquals(56, markedConsts.size, "All 56 feature IDs must be marked via markPhotosFeatureApplied(...).")
     }
 
     @Test

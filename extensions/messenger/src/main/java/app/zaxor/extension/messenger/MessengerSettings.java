@@ -789,7 +789,9 @@ public final class MessengerSettings {
                 || KEY_LOCAL_READ_HELD.equals(key)
                 || KEY_SPECIAL_CONTACT_IDS.equals(key)
                 || KEY_RECALLED_VAULT_LOCK.equals(key)
-                || MessengerPatchFeature.MESSENGER_APP_LOCK.prefKey.equals(key)) {
+                || MessengerPatchFeature.MESSENGER_APP_LOCK.prefKey.equals(key)
+                || MessengerPatchFeature.X0R_PER_CHAT_LOCK.prefKey.equals(key)
+                || MessengerPatchFeature.X0R_DECOY_PIN_PANIC_MODE.prefKey.equals(key)) {
             return false;
         }
         if (KEY_LANGUAGE.equals(key)
@@ -821,7 +823,9 @@ public final class MessengerSettings {
                 || KEY_RECALLED_FONT_STYLE.equals(key) || KEY_RECALLED_BADGE_SCALE.equals(key)
                 || KEY_RECALLED_STRIKE_BODY.equals(key) || KEY_RECALLED_UNDERLINE_BADGE.equals(key)
                 || KEY_TRANSLATE_TARGET_LANG.equals(key) || KEY_TRANSLATE_PIN_BADGE.equals(key)
-                || KEY_TIMESTAMP_TIMEZONE_ID.equals(key)) {
+                || KEY_TIMESTAMP_TIMEZONE_ID.equals(key)
+                || "msg_x0r_hide_incoming_typing".equals(key)
+                || "msg_x0r_custom_picker_pkg".equals(key)) {
             return true;
         }
         for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
@@ -889,9 +893,11 @@ public final class MessengerSettings {
             settings.put(KEY_RECALLED_UNDERLINE_BADGE, isRecalledUnderlineBadgeEnabled());
             settings.put(KEY_TRANSLATE_TARGET_LANG, getTranslateTargetLang());
             settings.put(KEY_TRANSLATE_PIN_BADGE, isTranslatePinBadgeEnabled());
+            settings.put("msg_x0r_hide_incoming_typing", isHideIncomingTypingEnabled() ? 1 : 0);
+            settings.put("msg_x0r_custom_picker_pkg", getWave14CustomPickerPkg());
             settings.put(KEY_TIMESTAMP_TIMEZONE_ID, getTimestampDefaultTimezone());
             for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
-                if (f.isToggleable() && f != MessengerPatchFeature.MESSENGER_APP_LOCK) {
+                if (f.isToggleable() && isAllowedBackupKey(f.prefKey)) {
                     settings.put(f.prefKey, getFeatureEnabled(f));
                 }
             }
@@ -1325,6 +1331,24 @@ public final class MessengerSettings {
 
     public static int getWave13VaultRetentionDays() {
         return getInt("msg_x0r_vault_retention_days", 0);
+    }
+
+    // ── Wave I / J / K (Wave 14) Settings ───────────────────────────────────
+
+    public static String getWave14CustomPickerPkg() {
+        return getString("msg_x0r_custom_picker_pkg", "");
+    }
+
+    public static void setWave14CustomPickerPkg(String pkg) {
+        putString("msg_x0r_custom_picker_pkg", pkg != null ? pkg.trim() : "");
+    }
+
+    public static boolean isHideIncomingTypingEnabled() {
+        return getInt("msg_x0r_hide_incoming_typing", 0) != 0;
+    }
+
+    public static void setHideIncomingTypingEnabled(boolean enabled) {
+        putInt("msg_x0r_hide_incoming_typing", enabled ? 1 : 0);
     }
 
     public static void setWave13VaultRetentionDays(int days) {
