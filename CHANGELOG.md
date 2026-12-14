@@ -1,3 +1,9 @@
+## [1.147.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.0...v1.147.1-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **photos:** hide speed/loop mini-bar on static images and harden Media3 playback speed hook ([#202](https://github.com/k4z3x0r/kazexor-patches/issues/202)) ([a436e4c](https://github.com/k4z3x0r/kazexor-patches/commit/a436e4c5c3f2977e15c4f6b864c38b37f1cc2d54))
+
 ## [1.147.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.146.1...v1.147.0) (2026-12-14)
 
 ### ✨ New Features
