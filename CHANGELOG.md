@@ -1,3 +1,9 @@
+## [1.142.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.142.0...v1.142.1-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **security,ci,photos,netflix,instagram:** harden feedback gateway & release gates, fix SQLite/Trakt/AI-Sub/icon bugs, and sync 9-app 815-patch metadata ([6c1b69c](https://github.com/k4z3x0r/kazexor-patches/commit/6c1b69ce5ebaebcee3b2c3e235649da3f9c934b7))
+
 ## [1.142.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.141.0...v1.142.0) (2026-12-14)
 
 ### ✨ New Features
