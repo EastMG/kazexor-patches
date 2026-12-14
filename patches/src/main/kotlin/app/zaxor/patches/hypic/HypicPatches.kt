@@ -30,6 +30,7 @@ import app.zaxor.patches.hypic.shared.HypicConstants.STOCK_SIGNING_SHA1
 import app.zaxor.patches.hypic.shared.HypicFeatureId
 import app.zaxor.patches.hypic.shared.ensureHypicAppCreateHook
 import app.zaxor.patches.hypic.shared.ensureHypicBannerAdSwitchHook
+import app.zaxor.patches.hypic.shared.ensureHypicCloneFacebookProviderGuard
 import app.zaxor.patches.hypic.shared.ensureHypicGmsCoreBytecodeHook
 import app.zaxor.patches.hypic.shared.ensureHypicReinstallPromptRemoverHook
 import app.zaxor.patches.hypic.shared.ensureHypicSdkTelemetryAndAdShieldHook
@@ -240,6 +241,7 @@ val hyClonePackageSuitePatch = bytecodePatch(
     dependsOn(hyCommandHubSuitePatch, hpCloneManifestPatch)
     extendWith(EXTENSION_FILE)
     execute {
+        ensureHypicCloneFacebookProviderGuard()
         markHypicFeatureApplied(HypicFeatureId.CLONE_PACKAGE)
     }
 }

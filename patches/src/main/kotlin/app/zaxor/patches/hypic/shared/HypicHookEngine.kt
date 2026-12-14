@@ -700,3 +700,16 @@ internal fun ensureHypicGmsCoreBytecodeHook(routeTable: PhotosPatchKernel.MicroG
         }
     }
 }
+
+internal fun BytecodePatchContext.ensureHypicCloneFacebookProviderGuard() {
+    val fbInitCls = mutableClassDefByOrNull("Lcom/bytedance/vega/ug_share_facebook/impl/FacebookShareModuleInitializer;")
+    if (fbInitCls != null) {
+        for (m in fbInitCls.methods) {
+            if (m.name == "validateFacebookContentProvider" && m.returnType == "V" && m.implementation != null) {
+                if (m.implementation!!.instructions.firstOrNull()?.opcode != Opcode.RETURN_VOID) {
+                    m.addInstructions(0, "return-void")
+                }
+            }
+        }
+    }
+}
