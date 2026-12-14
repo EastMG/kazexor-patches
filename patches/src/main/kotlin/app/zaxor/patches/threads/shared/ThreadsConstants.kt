@@ -69,4 +69,9 @@ internal object ThreadsFeatureId {
     const val REPOST_SPAM_DECLUTTER = "th_repost_spam_declutter"
     const val THREAD_UNROLL_COPY = "th_thread_unroll_copy"
     const val MEDIA_CAROUSEL_VOICE_SAVER = "th_media_carousel_voice_saver"
+    const val SIMILAR_ACCOUNTS_HIDER = "th_similar_accounts_hider"
+    const val HIDE_VANITY_COUNTERS = "th_hide_vanity_counters"
+    const val DISABLE_PROFILE_SWIPE = "th_disable_profile_swipe"
+    const val EXACT_TIMESTAMP_CLARITY = "th_exact_timestamp_clarity"
+    const val DISABLE_AUTOPLAY_CLIPS = "th_disable_autoplay_clips"
 }

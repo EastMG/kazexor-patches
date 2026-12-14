@@ -68,4 +68,8 @@ internal object Warp1111FeatureId {
     const val LIVE_LATENCY_REGION_PILL = "wp_live_latency_region_pill"
     const val SPLIT_TUNNEL_VN_PRESET = "wp_split_tunnel_vn_preset"
     const val DNS_LEAK_QUICK_CHECK = "wp_dns_leak_quick_check"
+    const val HIDE_ZERO_TRUST_UPSELL = "wp_hide_zero_trust_upsell"
+    const val PROTOCOL_SWITCH_SHORTCUT = "wp_protocol_switch_shortcut"
+    const val CAPTIVE_PORTAL_REMINDER = "wp_captive_portal_reminder"
+    const val NETWORK_HANDOFF_STABILITY = "wp_network_handoff_stability"
 }

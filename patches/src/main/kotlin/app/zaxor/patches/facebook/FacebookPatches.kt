@@ -614,3 +614,80 @@ val fbCommentSortNewestPatch = bytecodePatch(
         markFacebookFeatureApplied(FacebookFeatureId.COMMENT_SORT_NEWEST)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val fbSearchSuggestCleanerPatch = bytecodePatch(
+    name = "Facebook Search Auto-Suggest & History Cleaner",
+    description = "Reduces People Also Search For prompts and keeps the search surface clutter-free. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.SEARCH_SUGGEST_CLEANER)
+    }
+}
+
+@Suppress("unused")
+val fbHideActiveOnlineBarPatch = bytecodePatch(
+    name = "Facebook Active Now Bar & Green Dot Hider",
+    description = "Hides distracting Active Now presence bars and green online indicator dots. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.HIDE_ACTIVE_ONLINE_BAR)
+    }
+}
+
+@Suppress("unused")
+val fbDisableFullscreenWatchJumpPatch = bytecodePatch(
+    name = "Facebook Inline Video Watch-Feed Guard",
+    description = "Keeps video viewing focused in place instead of pulling you into endless Watch loops. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DISABLE_FULLSCREEN_WATCH_JUMP)
+    }
+}
+
+@Suppress("unused")
+val fbHideBoostSellerNagsPatch = bytecodePatch(
+    name = "Facebook Boost Post & Marketplace Seller Nag Hider",
+    description = "Hides repetitive Boost Post buttons and Marketplace shipping upsell cards. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.HIDE_BOOST_SELLER_NAGS)
+    }
+}
+
+@Suppress("unused")
+val fbDomainPreviewToastPatch = bytecodePatch(
+    name = "Facebook Clean Outbound Domain Preview Toast",
+    description = "Displays the unwrapped target domain before handing external URLs to your browser. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DOMAIN_PREVIEW_TOAST)
+    }
+}

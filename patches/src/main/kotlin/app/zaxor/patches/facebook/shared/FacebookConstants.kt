@@ -82,4 +82,9 @@ internal object FacebookFeatureId {
     const val STEALTH_TYPING_STORY_SEEN = "fb_stealth_typing_story_seen"
     const val DISABLE_SWIPE_CAMERA_REELS = "fb_disable_swipe_camera_reels"
     const val COMMENT_SORT_NEWEST = "fb_comment_sort_newest"
+    const val SEARCH_SUGGEST_CLEANER = "fb_search_suggest_cleaner"
+    const val HIDE_ACTIVE_ONLINE_BAR = "fb_hide_active_online_bar"
+    const val DISABLE_FULLSCREEN_WATCH_JUMP = "fb_disable_watch_jump"
+    const val HIDE_BOOST_SELLER_NAGS = "fb_hide_boost_seller_nags"
+    const val DOMAIN_PREVIEW_TOAST = "fb_domain_preview_toast"
 }

@@ -70,4 +70,9 @@ internal object RedditFeatureId {
     const val COMPACT_MONOSPACE_READER = "rd_compact_monospace_reader"
     const val AUTO_EXPAND_JUMP_PARENT = "rd_auto_expand_jump_parent"
     const val ANONYMOUS_BROWSING_TOGGLE = "rd_anonymous_browsing_toggle"
+    const val HIDE_NFT_AVATAR_FRAMES = "rd_hide_nft_avatar_frames"
+    const val JOIN_COMMUNITY_NAG_HIDER = "rd_join_community_nag_hider"
+    const val DISABLE_VIDEO_AUTONEXT = "rd_disable_video_autonext"
+    const val HIGH_CONTRAST_LINKS_QUOTES = "rd_high_contrast_links"
+    const val SCROLL_TOP_DOUBLETAP = "rd_scroll_top_doubletap"
 }

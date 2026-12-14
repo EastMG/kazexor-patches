@@ -67,4 +67,9 @@ internal object BookingFeatureId {
     const val RATING_NAG_SILENCER = "bk_rating_nag_silencer"
     const val TOTAL_PRICE_FIRST_HIGHLIGHT = "bk_total_price_highlight"
     const val OFFLINE_CONFIRMATION_VAULT = "bk_offline_confirmation_vault"
+    const val HOME_TAB_NOISE_FILTER = "bk_home_tab_noise_filter"
+    const val PRICE_DROP_PUSH_SILENCER = "bk_price_drop_push_silencer"
+    const val QUICK_ADDRESS_MAPS_COPY = "bk_quick_address_maps_copy"
+    const val FREE_CANCEL_FOCUS_GUARD = "bk_free_cancel_focus_guard"
+    const val INAPP_SURVEY_SILENCER = "bk_inapp_survey_silencer"
 }

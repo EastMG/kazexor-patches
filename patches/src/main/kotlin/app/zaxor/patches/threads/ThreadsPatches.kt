@@ -500,3 +500,80 @@ val thMediaCarouselVoiceSaverPatch = bytecodePatch(
         markThreadsFeatureApplied(ThreadsFeatureId.MEDIA_CAROUSEL_VOICE_SAVER)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val thSimilarAccountsHiderPatch = bytecodePatch(
+    name = "Threads Similar Accounts Carousel Hider",
+    description = "Removes Similar Accounts to Follow carousels inserted between timeline posts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.SIMILAR_ACCOUNTS_HIDER)
+    }
+}
+
+@Suppress("unused")
+val thHideVanityCountersPatch = bytecodePatch(
+    name = "Threads Quiet Reader Vanity Counter Hider",
+    description = "Offers a calm reading experience without distracting like and repost counter noise. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_VANITY_COUNTERS)
+    }
+}
+
+@Suppress("unused")
+val thDisableProfileSwipePatch = bytecodePatch(
+    name = "Threads Accidental Profile Swipe Guard",
+    description = "Prevents stray horizontal gestures from jumping away from your active reading feed. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_PROFILE_SWIPE)
+    }
+}
+
+@Suppress("unused")
+val thExactTimestampClarityPatch = bytecodePatch(
+    name = "Threads High-Contrast Timestamp Readability",
+    description = "Improves visibility of post timestamps and thread dates on dark OLED surfaces. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.EXACT_TIMESTAMP_CLARITY)
+    }
+}
+
+@Suppress("unused")
+val thDisableAutoplayClipsPatch = bytecodePatch(
+    name = "Threads Feed GIF & Audio-On Clip Data Saver",
+    description = "Reduces background data usage and prevents sudden sound from auto-playing feed clips. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_AUTOPLAY_CLIPS)
+    }
+}

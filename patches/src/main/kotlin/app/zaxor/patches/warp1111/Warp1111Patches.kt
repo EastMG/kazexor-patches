@@ -497,3 +497,65 @@ val wpDnsLeakQuickCheckPatch = bytecodePatch(
         markWarp1111FeatureApplied(Warp1111FeatureId.DNS_LEAK_QUICK_CHECK)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val wpHideZeroTrustUpsellPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Zero Trust Enterprise Row Hider",
+    description = "Hides enterprise Zero Trust / Teams prompts for a cleaner personal VPN experience. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.HIDE_ZERO_TRUST_UPSELL)
+    }
+}
+
+@Suppress("unused")
+val wpProtocolSwitchShortcutPatch = bytecodePatch(
+    name = "1.1.1.1 WARP WireGuard & MASQUE Protocol Shortcut",
+    description = "Adds a direct launcher to TunnelProtocolActivity right inside the Aurora Control Hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.PROTOCOL_SWITCH_SHORTCUT)
+    }
+}
+
+@Suppress("unused")
+val wpCaptivePortalReminderPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Public Wi-Fi Captive Portal Helper",
+    description = "Assists with quick pause/resume when connecting to hotel or cafe login portals. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.CAPTIVE_PORTAL_REMINDER)
+    }
+}
+
+@Suppress("unused")
+val wpNetworkHandoffStabilityPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Wi-Fi to 5G Handoff UI Guard",
+    description = "Reduces transient error toast spam when roaming between Wi-Fi and cellular networks. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.NETWORK_HANDOFF_STABILITY)
+    }
+}

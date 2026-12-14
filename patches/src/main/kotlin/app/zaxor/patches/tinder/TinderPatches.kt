@@ -496,3 +496,65 @@ val tdStealthLauncherAliasPatch = bytecodePatch(
         markTinderFeatureApplied(TinderFeatureId.STEALTH_LAUNCHER_ALIAS)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val tdHideVerifySocialNagsPatch = bytecodePatch(
+    name = "Tinder Photo Verify & Social Link Nag Hider",
+    description = "Hides repetitive prompts asking to link Spotify, Instagram, or verify again. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.HIDE_VERIFY_SOCIAL_NAGS)
+    }
+}
+
+@Suppress("unused")
+val tdMuteProfileAnthemsPatch = bytecodePatch(
+    name = "Tinder Profile Anthem & Audio Clip Auto-Mute",
+    description = "Keeps browsing silent by preventing sudden profile anthem audio playback. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.MUTE_PROFILE_ANTHEMS)
+    }
+}
+
+@Suppress("unused")
+val tdChatCopyTimestampPatch = bytecodePatch(
+    name = "Tinder Chat Text Copy & Timestamp Clarity",
+    description = "Improves text selection and message readability inside active match conversations. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CHAT_COPY_TIMESTAMP)
+    }
+}
+
+@Suppress("unused")
+val tdHideExploreRedDotsPatch = bytecodePatch(
+    name = "Tinder Top Picks & Explore Red Dot Silencer",
+    description = "Suppresses distracting red badge dots on Top Picks and Explore navigation tabs. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.HIDE_EXPLORE_RED_DOTS)
+    }
+}

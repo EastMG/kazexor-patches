@@ -131,7 +131,27 @@ public enum CapCutPatchFeature {
     CUSTOM_BRAND_LOGO_OVERLAY("cc_custom_brand_logo_overlay", "cc_custom_brand_logo_overlay_on", false, Section.STUDIO,
             "Khung căn lề chữ ký kênh cá nhân", "CapCut Custom Channel Watermark Guide",
             "Hiển thị khung căn góc nhất quán khi chèn logo/chữ ký kênh cá nhân.",
-            "Displays an opt-in corner placement guide for consistent personal channel branding.");
+            "Displays an opt-in corner placement guide for consistent personal channel branding."),
+    ASPECT_RATIO_MULTI_GUIDE("cc_aspect_ratio_multi_guide", "cc_aspect_ratio_multi_guide_on", false, Section.STUDIO,
+            "Khung lưới tỷ lệ 16:9 / 9:16 / 4:5 / 1:1", "CapCut Multi-Aspect Ratio Framing Guide",
+            "Hiển thị khung căn bố cục chuẩn cho YouTube, TikTok và Instagram.",
+            "Adds a clean framing guide reference for YouTube, TikTok, and Instagram exports."),
+    TUTORIAL_TOOLTIP_SILENCER("cc_tutorial_tooltip_silencer", "cc_tutorial_tooltip_silencer_on", true, Section.DECLUTTER,
+            "Tắt bong bóng hướng dẫn lặp lại", "CapCut Keyframe & Onboarding Tooltip Silencer",
+            "Tắt các bong bóng hướng dẫn người mới hiện đi hiện lại.",
+            "Hides repetitive keyframe and beat-sync tutorial bubbles after updates."),
+    AUDIO_PEAK_CLIPPING_GUARD("cc_audio_peak_clipping_guard", "cc_audio_peak_clipping_guard_on", false, Section.STUDIO,
+            "Chống vỡ tiếng khi ghép nhiều track âm", "CapCut Audio Preview Peak & Clipping Guard",
+            "Giữ âm lượng preview ổn định tránh vỡ tiếng khi ghép nhiều lớp âm.",
+            "Maintains balanced timeline preview loudness when layering multiple audio tracks."),
+    AI_CHIP_DECLUTTER("cc_ai_chip_declutter", "cc_ai_chip_declutter_on", true, Section.DECLUTTER,
+            "Ẩn nút gợi ý AI nổi che timeline", "CapCut Floating AI Effect & Auto-Cut Chip Hider",
+            "Ẩn các thẻ gợi ý hiệu ứng AI nổi gây che khuất vùng dựng.",
+            "Clears floating Try AI Effect and Auto-Cut prompt chips from the editing workspace."),
+    EXPORT_THERMAL_GUARD("cc_export_thermal_guard", "cc_export_thermal_guard_on", true, Section.STUDIO,
+            "Cảnh báo quá nhiệt khi render 4K", "CapCut 4K Export Battery & Thermal Monitor",
+            "Theo dõi nhiệt độ máy thụ động khi xuất video 4K dài.",
+            "Passively monitors device temperature during long 4K renders to prevent thermal drops.");
 
     public enum Section {
         DECLUTTER("Chặn quảng cáo & Gọn sạch", "Ad-Free & Declutter"),

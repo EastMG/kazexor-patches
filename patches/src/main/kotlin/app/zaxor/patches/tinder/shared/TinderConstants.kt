@@ -68,4 +68,8 @@ internal object TinderFeatureId {
     const val QUICK_BIO_TRANSLATOR = "td_quick_bio_translator"
     const val DISABLE_SHAKE_AUTOPLAY = "td_disable_shake_autoplay"
     const val STEALTH_LAUNCHER_ALIAS = "td_stealth_launcher_alias"
+    const val HIDE_VERIFY_SOCIAL_NAGS = "td_hide_verify_social_nags"
+    const val MUTE_PROFILE_ANTHEMS = "td_mute_profile_anthems"
+    const val CHAT_COPY_TIMESTAMP = "td_chat_copy_timestamp"
+    const val HIDE_EXPLORE_RED_DOTS = "td_hide_explore_red_dots"
 }

@@ -68,4 +68,8 @@ internal object HypicFeatureId {
     const val LOSSLESS_EXPORT_QUALITY_LOCK = "hp_lossless_export_lock"
     const val SPLIT_BEFORE_AFTER_COMPARATOR = "hp_split_before_after"
     const val PRESERVE_ORIGINAL_TIMESTAMP = "hp_preserve_timestamp"
+    const val HIDE_DISCOVER_COMMUNITY = "hp_hide_discover_community"
+    const val GOLDEN_RATIO_CROP_GRID = "hp_golden_ratio_crop_grid"
+    const val DUPLICATE_SAVE_GUARD = "hp_duplicate_save_guard"
+    const val SRGB_COLOR_DIMMER_BYPASS = "hp_srgb_color_dimmer_bypass"
 }

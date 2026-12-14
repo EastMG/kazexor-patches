@@ -22,7 +22,7 @@ public class CapCutExtensionTest {
 
     @Test
     public void catalogHas22UniqueFeaturesAndStrictIsAppliedGating() {
-        assertEquals(30, CapCutPatchFeature.values().length);
+        assertEquals(35, CapCutPatchFeature.values().length);
         assertFalse(CapCutHooks.shouldSkipSplashAd());
         CapCutSettings.markApplied(CapCutPatchFeature.SPLASH_AD_SKIPPER.id);
         assertTrue(CapCutHooks.shouldSkipSplashAd());

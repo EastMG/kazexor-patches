@@ -481,3 +481,80 @@ val dlStudyPomodoroTimerPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.STUDY_POMODORO_TIMER)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val dlHideStreakGemsShopPatch = bytecodePatch(
+    name = "Duolingo Gems Shop & Streak Society Declutter",
+    description = "Cleans up gamified shop promos and streak-society upsells for pure learning. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_STREAK_GEMS_SHOP)
+    }
+}
+
+@Suppress("unused")
+val dlReduceCelebrationLagPatch = bytecodePatch(
+    name = "Duolingo Smooth Lesson Transition & Battery Saver",
+    description = "Keeps lesson transitions snappy and lightweight on mid-range devices. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.REDUCE_CELEBRATION_LAG)
+    }
+}
+
+@Suppress("unused")
+val dlSkipMistakesUpsellPatch = bytecodePatch(
+    name = "Duolingo Review-Mistakes Upsell Gate Hider",
+    description = "Suppresses repetitive Super upsell cards on post-lesson mistake review prompts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.SKIP_MISTAKES_UPSELL)
+    }
+}
+
+@Suppress("unused")
+val dlHighContrastScriptReaderPatch = bytecodePatch(
+    name = "Duolingo High-Contrast Foreign Script Readability",
+    description = "Improves character legibility for Japanese, Korean, Chinese, and Arabic lessons. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIGH_CONTRAST_SCRIPT_READER)
+    }
+}
+
+@Suppress("unused")
+val dlDailyGoalQuietModePatch = bytecodePatch(
+    name = "Duolingo Quiet Daily-Goal & Freeze Nag Silencer",
+    description = "Silences repetitive Streak Freeze reminder banners on launch. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.DAILY_GOAL_QUIET_MODE)
+    }
+}

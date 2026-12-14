@@ -570,3 +570,80 @@ val ccCustomBrandLogoOverlayPatch = bytecodePatch(
         markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_BRAND_LOGO_OVERLAY)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val ccAspectRatioMultiGuidePatch = bytecodePatch(
+    name = "CapCut Multi-Aspect Ratio Framing Guide",
+    description = "Adds a clean framing guide reference for YouTube, TikTok, and Instagram exports. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.ASPECT_RATIO_MULTI_GUIDE)
+    }
+}
+
+@Suppress("unused")
+val ccTutorialTooltipSilencerPatch = bytecodePatch(
+    name = "CapCut Keyframe & Onboarding Tooltip Silencer",
+    description = "Hides repetitive keyframe and beat-sync tutorial bubbles after updates. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.TUTORIAL_TOOLTIP_SILENCER)
+    }
+}
+
+@Suppress("unused")
+val ccAudioPeakClippingGuardPatch = bytecodePatch(
+    name = "CapCut Audio Preview Peak & Clipping Guard",
+    description = "Maintains balanced timeline preview loudness when layering multiple audio tracks. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.AUDIO_PEAK_CLIPPING_GUARD)
+    }
+}
+
+@Suppress("unused")
+val ccAiChipDeclutterPatch = bytecodePatch(
+    name = "CapCut Floating AI Effect & Auto-Cut Chip Hider",
+    description = "Clears floating Try AI Effect and Auto-Cut prompt chips from the editing workspace. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.AI_CHIP_DECLUTTER)
+    }
+}
+
+@Suppress("unused")
+val ccExportThermalGuardPatch = bytecodePatch(
+    name = "CapCut 4K Export Battery & Thermal Monitor",
+    description = "Passively monitors device temperature during long 4K renders to prevent thermal drops. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_THERMAL_GUARD)
+    }
+}

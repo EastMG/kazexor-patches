@@ -67,4 +67,9 @@ internal object DuolingoFeatureId {
     const val AUTO_FOCUS_KEYBOARD_STUDY = "dl_auto_focus_keyboard"
     const val SLOW_AUDIO_REPLAY_ERGONOMICS = "dl_slow_audio_replay"
     const val STUDY_POMODORO_TIMER = "dl_study_pomodoro_timer"
+    const val HIDE_STREAK_GEMS_SHOP = "dl_hide_streak_gems_shop"
+    const val REDUCE_CELEBRATION_LAG = "dl_reduce_celebration_lag"
+    const val SKIP_MISTAKES_UPSELL = "dl_skip_mistakes_upsell"
+    const val HIGH_CONTRAST_SCRIPT_READER = "dl_high_contrast_script"
+    const val DAILY_GOAL_QUIET_MODE = "dl_daily_goal_quiet_mode"
 }

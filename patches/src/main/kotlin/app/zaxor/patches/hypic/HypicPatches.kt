@@ -498,3 +498,65 @@ val hpPreserveOriginalTimestampPatch = bytecodePatch(
         markHypicFeatureApplied(HypicFeatureId.PRESERVE_ORIGINAL_TIMESTAMP)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val hpHideDiscoverCommunityPatch = bytecodePatch(
+    name = "Hypic Discover & Community Feed Tab Hider",
+    description = "Keeps Hypic focused 100% on photo editing by hiding distracting community feeds. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.HIDE_DISCOVER_COMMUNITY)
+    }
+}
+
+@Suppress("unused")
+val hpGoldenRatioCropGridPatch = bytecodePatch(
+    name = "Hypic Rule-of-Thirds & Golden-Ratio Guide",
+    description = "Adds an opt-in composition overlay to align portraits with studio precision. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.GOLDEN_RATIO_CROP_GRID)
+    }
+}
+
+@Suppress("unused")
+val hpDuplicateSaveGuardPatch = bytecodePatch(
+    name = "Hypic Duplicate Export Copy Guard",
+    description = "Prevents gallery clutter from accidental repeated saves of the same edit. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.DUPLICATE_SAVE_GUARD)
+    }
+}
+
+@Suppress("unused")
+val hpSrgbColorDimmerBypassPatch = bytecodePatch(
+    name = "Hypic Color-Accurate sRGB Night Dimmer Bypass",
+    description = "Temporarily pauses warm screen tint during color grading so tones stay accurate. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.SRGB_COLOR_DIMMER_BYPASS)
+    }
+}

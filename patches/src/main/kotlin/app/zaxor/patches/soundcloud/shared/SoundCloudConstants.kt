@@ -68,4 +68,9 @@ internal object SoundCloudFeatureId {
     const val AUTO_SKIP_SHORT_PREVIEWS = "sc_auto_skip_short_previews"
     const val BASS_NIGHT_NORMALIZER = "sc_bass_night_normalizer"
     const val COVER_ART_METADATA_SAVER = "sc_cover_art_metadata_saver"
+    const val DISABLE_STATION_AUTOPLAY = "sc_disable_station_autoplay"
+    const val HIDE_FAN_SUPPORT_PROMOS = "sc_hide_fan_support_promos"
+    const val COMPACT_OLED_MINIPLAYER = "sc_compact_oled_miniplayer"
+    const val DUPLICATE_REPOST_DEDUP = "sc_duplicate_repost_dedup"
+    const val MOBILE_DATA_CACHE_GUARD = "sc_mobile_data_cache_guard"
 }

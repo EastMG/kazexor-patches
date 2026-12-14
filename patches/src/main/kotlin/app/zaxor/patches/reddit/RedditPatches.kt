@@ -528,3 +528,80 @@ val rdAnonymousBrowsingTogglePatch = bytecodePatch(
         markRedditFeatureApplied(RedditFeatureId.ANONYMOUS_BROWSING_TOGGLE)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val rdHideNftAvatarFramesPatch = bytecodePatch(
+    name = "Reddit Collectible Avatar & Hexagon Frame Declutter",
+    description = "Streamlines comment threads by hiding distracting collectible hexagon frames. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIDE_NFT_AVATAR_FRAMES)
+    }
+}
+
+@Suppress("unused")
+val rdJoinCommunityNagHiderPatch = bytecodePatch(
+    name = "Reddit Join Community & Crosspost Nag Hider",
+    description = "Suppresses repetitive Join Community popups when opening shared links. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.JOIN_COMMUNITY_NAG_HIDER)
+    }
+}
+
+@Suppress("unused")
+val rdDisableVideoAutonextPatch = bytecodePatch(
+    name = "Reddit Video Auto-Next & Endless Watch Guard",
+    description = "Stops video feeds from jumping into unrelated clips when you want to read comments. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_VIDEO_AUTONEXT)
+    }
+}
+
+@Suppress("unused")
+val rdHighContrastLinksQuotesPatch = bytecodePatch(
+    name = "Reddit High-Contrast Link & Quote OLED Readability",
+    description = "Improves readability of web links and quoted blocks on pure black OLED displays. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIGH_CONTRAST_LINKS_QUOTES)
+    }
+}
+
+@Suppress("unused")
+val rdScrollTopDoubletapPatch = bytecodePatch(
+    name = "Reddit Quick Scroll-to-Top Ergonomics",
+    description = "Enhances long-thread navigation ergonomics for fast return to the top post. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.SCROLL_TOP_DOUBLETAP)
+    }
+}

@@ -484,3 +484,80 @@ val bkOfflineConfirmationVaultPatch = bytecodePatch(
         markBookingFeatureApplied(BookingFeatureId.OFFLINE_CONFIRMATION_VAULT)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val bkHomeTabNoiseFilterPatch = bytecodePatch(
+    name = "Booking Attractions & Bundle Tab Noise Filter",
+    description = "Hides extra attractions and bundle upsell shelves so hotel search stays clean. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HOME_TAB_NOISE_FILTER)
+    }
+}
+
+@Suppress("unused")
+val bkPriceDropPushSilencerPatch = bytecodePatch(
+    name = "Booking Last-Chance & Price-Drop Nag Silencer",
+    description = "Suppresses high-pressure price-drop notification opt-in banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.PRICE_DROP_PUSH_SILENCER)
+    }
+}
+
+@Suppress("unused")
+val bkQuickAddressMapsCopyPatch = bytecodePatch(
+    name = "Booking 1-Tap Hotel Address Copy Helper",
+    description = "Makes property addresses easy to copy straight into Google Maps, Waze, or Grab. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.QUICK_ADDRESS_MAPS_COPY)
+    }
+}
+
+@Suppress("unused")
+val bkFreeCancelFocusGuardPatch = bytecodePatch(
+    name = "Booking Free-Cancellation Clarity Guard",
+    description = "Keeps policy and cancellation terms readable without overlapping promo banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.FREE_CANCEL_FOCUS_GUARD)
+    }
+}
+
+@Suppress("unused")
+val bkInappSurveySilencerPatch = bytecodePatch(
+    name = "Booking Travel-Credit & Survey Popup Silencer",
+    description = "Blocks distracting survey sheets while inspecting room photos and reviews. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.INAPP_SURVEY_SILENCER)
+    }
+}

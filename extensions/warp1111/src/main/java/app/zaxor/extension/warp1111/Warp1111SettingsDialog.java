@@ -143,6 +143,18 @@ public final class Warp1111SettingsDialog {
                     }
                 }));
 
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "⚡ Chọn Giao Thức WireGuard / MASQUE" : "⚡ Switch WireGuard / MASQUE Protocol",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.settings.TunnelProtocolActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang cấu hình giao thức" : "Protocol settings screen unavailable", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
         for (Warp1111PatchFeature.Section sec : Warp1111PatchFeature.Section.values()) {
             List<Warp1111PatchFeature> secFeatures = new ArrayList<>();
             for (Warp1111PatchFeature f : Warp1111PatchFeature.values()) {

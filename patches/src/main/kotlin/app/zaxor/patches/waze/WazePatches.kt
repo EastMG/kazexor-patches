@@ -485,3 +485,80 @@ val wzAutoBrightnessDayNightPatch = bytecodePatch(
         markWazeFeatureApplied(WazeFeatureId.AUTO_BRIGHTNESS_DAY_NIGHT)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val wzHidePartnerPromoPopupsPatch = bytecodePatch(
+    name = "Waze Partner Brand & Gas Promo Popup Hider",
+    description = "Removes partner brand takeover banners and gas-station promotional popups. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIDE_PARTNER_PROMO_POPUPS)
+    }
+}
+
+@Suppress("unused")
+val wzHighVisibilityNightRoutePatch = bytecodePatch(
+    name = "Waze High-Visibility Night Route Ergonomics",
+    description = "Combines OLED dark chrome with crisp contrast to reduce eye fatigue on highways. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIGH_VISIBILITY_NIGHT_ROUTE)
+    }
+}
+
+@Suppress("unused")
+val wzReportMoodClutterHiderPatch = bytecodePatch(
+    name = "Waze Map Mood-Avatar & Report Nag Cleaner",
+    description = "Reduces non-essential map popups so hazards, police, and traffic stay front and center. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.REPORT_MOOD_CLUTTER_HIDER)
+    }
+}
+
+@Suppress("unused")
+val wzVoiceClarityAudioDuckPatch = bytecodePatch(
+    name = "Waze Navigation Voice Clarity & Music Guard",
+    description = "Helps keep turn-by-turn voice prompts audible alongside music apps. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.VOICE_CLARITY_AUDIO_DUCK)
+    }
+}
+
+@Suppress("unused")
+val wzLowBatteryOledSaverPatch = bytecodePatch(
+    name = "Waze Low-Battery Auto-OLED Saver (<20%)",
+    description = "Protects remaining battery on long drives by prioritizing dark OLED power saving. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.LOW_BATTERY_OLED_SAVER)
+    }
+}

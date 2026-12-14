@@ -143,7 +143,27 @@ public enum FacebookPatchFeature {
     COMMENT_SORT_NEWEST("fb_comment_sort_newest", "fb_comment_sort_newest_on", true, Section.FEED,
             "Mặc định sắp xếp bình luận mới nhất", "Facebook Default Newest Comment Sort",
             "Ưu tiên hiển thị bình luận mới nhất thay vì lọc Phù hợp nhất.",
-            "Prioritizes chronological newest comments instead of filtered Most Relevant sorting.");
+            "Prioritizes chronological newest comments instead of filtered Most Relevant sorting."),
+    SEARCH_SUGGEST_CLEANER("fb_search_suggest_cleaner", "fb_search_suggest_cleaner_on", true, Section.FEED,
+            "Ẩn gợi ý tìm kiếm thừa thãi", "Facebook Search Auto-Suggest & History Cleaner",
+            "Giảm gợi ý tìm kiếm thừa và giữ giao diện tìm kiếm gọn sạch.",
+            "Reduces People Also Search For prompts and keeps the search surface clutter-free."),
+    HIDE_ACTIVE_ONLINE_BAR("fb_hide_active_online_bar", "fb_hide_active_online_bar_on", false, Section.PRIVACY,
+            "Ẩn thanh bạn bè đang Online", "Facebook Active Now Bar & Green Dot Hider",
+            "Ẩn thanh trạng thái đang hoạt động và chấm xanh gây rối mắt.",
+            "Hides distracting Active Now presence bars and green online indicator dots."),
+    DISABLE_FULLSCREEN_WATCH_JUMP("fb_disable_watch_jump", "fb_disable_watch_jump_on", false, Section.MEDIA_UX,
+            "Chặn tự nhảy sang chuỗi Watch", "Facebook Inline Video Watch-Feed Guard",
+            "Giữ xem video tại chỗ, hạn chế bị kéo sang chuỗi Watch/Reels vô tận.",
+            "Keeps video viewing focused in place instead of pulling you into endless Watch loops."),
+    HIDE_BOOST_SELLER_NAGS("fb_hide_boost_seller_nags", "fb_hide_boost_seller_nags_on", true, Section.FEED,
+            "Ẩn nút Quảng cáo bài viết & nhắc bán hàng", "Facebook Boost Post & Marketplace Seller Nag Hider",
+            "Dọn sạch nút Boost Post và thẻ nhắc quảng bá Marketplace.",
+            "Hides repetitive Boost Post buttons and Marketplace shipping upsell cards."),
+    DOMAIN_PREVIEW_TOAST("fb_domain_preview_toast", "fb_domain_preview_toast_on", true, Section.PRIVACY,
+            "Hiển thị tên miền thật trước khi mở link", "Facebook Clean Outbound Domain Preview Toast",
+            "Hiển thị rõ tên miền đích sạch sau khi gỡ l.facebook.com.",
+            "Displays the unwrapped target domain before handing external URLs to your browser.");
 
     public enum Section {
         PRIVACY("Quyền riêng tư & Bảo mật", "Privacy & Security"),

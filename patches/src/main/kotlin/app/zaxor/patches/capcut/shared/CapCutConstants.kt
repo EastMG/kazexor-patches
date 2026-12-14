@@ -79,4 +79,9 @@ internal object CapCutFeatureId {
     const val DRAFT_LOCAL_BACKUP = "cc_draft_local_backup"
     const val TIMELINE_LANDSCAPE_PRECISION = "cc_timeline_landscape_precision"
     const val CUSTOM_BRAND_LOGO_OVERLAY = "cc_custom_brand_logo_overlay"
+    const val ASPECT_RATIO_MULTI_GUIDE = "cc_aspect_ratio_multi_guide"
+    const val TUTORIAL_TOOLTIP_SILENCER = "cc_tutorial_tooltip_silencer"
+    const val AUDIO_PEAK_CLIPPING_GUARD = "cc_audio_peak_clipping_guard"
+    const val AI_CHIP_DECLUTTER = "cc_ai_chip_declutter"
+    const val EXPORT_THERMAL_GUARD = "cc_export_thermal_guard"
 }

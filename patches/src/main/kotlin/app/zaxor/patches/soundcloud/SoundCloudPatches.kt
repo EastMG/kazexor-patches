@@ -498,3 +498,80 @@ val scCoverArtMetadataSaverPatch = bytecodePatch(
         markSoundCloudFeatureApplied(SoundCloudFeatureId.COVER_ART_METADATA_SAVER)
     }
 }
+
+// ── Wave 4 · Power-User & Deep Ergonomics Suite ──────────────────────────────
+
+@Suppress("unused")
+val scDisableStationAutoplayPatch = bytecodePatch(
+    name = "SoundCloud End-of-Playlist Station Guard",
+    description = "Keeps listening focused on your chosen queue without unrelated auto-station jumps. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DISABLE_STATION_AUTOPLAY)
+    }
+}
+
+@Suppress("unused")
+val scHideFanSupportPromosPatch = bytecodePatch(
+    name = "SoundCloud Fan-Powered Promo Banner Hider",
+    description = "Clears promotional artist-support cards interrupting the playback screen. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_FAN_SUPPORT_PROMOS)
+    }
+}
+
+@Suppress("unused")
+val scCompactOledMiniplayerPatch = bytecodePatch(
+    name = "SoundCloud OLED Mini-Player Battery Guard",
+    description = "Pairs pure black player chrome with low-glare styling for extended listening sessions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.COMPACT_OLED_MINIPLAYER)
+    }
+}
+
+@Suppress("unused")
+val scDuplicateRepostDedupPatch = bytecodePatch(
+    name = "SoundCloud Consecutive Repost Noise Filter",
+    description = "Reduces feed clutter when multiple accounts repost the same track back-to-back. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DUPLICATE_REPOST_DEDUP)
+    }
+}
+
+@Suppress("unused")
+val scMobileDataCacheGuardPatch = bytecodePatch(
+    name = "SoundCloud Mobile Data Preload Guard",
+    description = "Helps prevent unnecessary background preload spikes while streaming on cellular data. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.MOBILE_DATA_CACHE_GUARD)
+    }
+}

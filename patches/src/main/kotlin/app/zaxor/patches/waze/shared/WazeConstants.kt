@@ -67,4 +67,9 @@ internal object WazeFeatureId {
     const val HUD_COCKPIT_SPEEDOMETER = "wz_hud_cockpit_speedometer"
     const val PASSENGER_TYPING_GUARD = "wz_passenger_typing_guard"
     const val AUTO_BRIGHTNESS_DAY_NIGHT = "wz_auto_brightness_day_night"
+    const val HIDE_PARTNER_PROMO_POPUPS = "wz_hide_partner_promos"
+    const val HIGH_VISIBILITY_NIGHT_ROUTE = "wz_high_vis_night_route"
+    const val REPORT_MOOD_CLUTTER_HIDER = "wz_report_mood_clutter"
+    const val VOICE_CLARITY_AUDIO_DUCK = "wz_voice_clarity_duck"
+    const val LOW_BATTERY_OLED_SAVER = "wz_low_battery_oled_saver"
 }
