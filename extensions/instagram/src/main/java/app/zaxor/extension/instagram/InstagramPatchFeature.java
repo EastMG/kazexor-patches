@@ -261,7 +261,7 @@ public enum InstagramPatchFeature {
     HIDE_REELS_COMMENT_BAR("ig_hide_reels_comment_bar", "Ads & Feed", "Hide Reels Comment Input Bar", "Hide Reels Comment Input Bar", false),
     HIDE_STORY_REPLY_COMPOSER("ig_hide_story_reply_composer", "Ads & Feed", "Hide Story Reply Composer", "Hide Story Reply Composer", false),
     HIDE_DM_INBOX_SEARCH_BAR("ig_hide_dm_inbox_search_bar", "Ads & Feed", "Hide DM Inbox Search Bar", "Hide DM Inbox Search Bar", false),
-    PIN_SAVED_ON_TAB_BAR("ig_pin_saved_on_tab_bar", "Appearance", "Pin Saved Shortcut on Tab Bar", "Pin Saved Shortcut on Tab Bar", false);
+    CUSTOM_LAUNCHER_ICON("ig_custom_launcher_icon", "Setup", "Custom Launcher Icon", "Đổi Logo ứng dụng (PNG / 13 biểu tượng sẵn)", false);
 
     public final String id;
     public final String category;

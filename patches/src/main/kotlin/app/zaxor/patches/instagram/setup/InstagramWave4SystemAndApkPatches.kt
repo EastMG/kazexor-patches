@@ -26,6 +26,7 @@ import app.zaxor.patches.instagram.shared.ensureInstagramLocationSpoofHook
 import app.zaxor.patches.instagram.shared.ensureInstagramTigonFilterHook
 import app.zaxor.patches.instagram.shared.markInstagramFeatureApplied
 import org.w3c.dom.Element
+import java.io.File
 
 private val STRIPPABLE_PERMISSIONS = setOf(
     "com.google.android.gms.permission.AD_ID",
@@ -178,5 +179,81 @@ val instagramArEffectsAssetSlimmerPatch = bytecodePatch(
     execute {
         markInstagramFeatureApplied(InstagramFeatureId.AR_EFFECTS_ASSET_SLIMMER)
         ensureInstagramTigonFilterHook()
+    }
+}
+
+private val PRESET_ICON_MAP = mapOf(
+    "throwback" to "@mipmap/aura_throwback_icon",
+    "neon" to "@mipmap/cannes_neon_icon",
+    "flame" to "@mipmap/cannes_flame_icon",
+    "floral" to "@mipmap/cannes_floral_icon",
+    "kpop" to "@mipmap/cannes_kpop_icon",
+    "metal" to "@mipmap/cannes_metal_icon",
+    "slime" to "@mipmap/cannes_slime_icon",
+    "felipe" to "@mipmap/aura_felipe_icon",
+    "haruko" to "@mipmap/aura_haruko_icon",
+    "humberto" to "@mipmap/aura_humberto_icon",
+    "ricky" to "@mipmap/aura_ricky_icon",
+    "uzo" to "@mipmap/aura_uzo_icon",
+    "zipeng" to "@mipmap/aura_zipeng_icon",
+)
+
+private val customIconPathOpt = stringOption(
+    key = "customIconPath",
+    default = "",
+    title = "Custom PNG/WebP icon path (optional)",
+    description = "Absolute path to a square 192x192+ PNG/WebP file to replace Instagram's mipmap launcher icons.",
+)
+
+private val presetIconOpt = stringOption(
+    key = "presetIcon",
+    default = "default",
+    title = "Built-in Instagram Designer Icon Preset",
+    description = "Choose: default, throwback, neon, flame, floral, kpop, metal, slime, felipe, haruko, humberto, ricky, uzo, or zipeng.",
+)
+
+private val customLauncherIconResourcePatch = resourcePatch {
+    execute {
+        val customPath = customIconPathOpt.value?.trim().orEmpty()
+        if (customPath.isNotEmpty()) {
+            val src = File(customPath)
+            if (src.isFile && src.length() in 128L..(4L * 1024L * 1024L)) {
+                val resDir = get("res")
+                resDir.listFiles { f -> f.isDirectory && f.name.startsWith("mipmap") }?.forEach { mipDir ->
+                    mipDir.listFiles { f ->
+                        f.isFile &&
+                            (f.name.startsWith("icon.") || f.name.startsWith("ig_launcher_foreground") || f.name.startsWith("ic_launcher")) &&
+                            (f.name.endsWith(".png") || f.name.endsWith(".webp"))
+                    }?.forEach { target ->
+                        src.copyTo(target, overwrite = true)
+                    }
+                }
+            }
+        }
+        val preset = presetIconOpt.value?.trim()?.lowercase().orEmpty()
+        val mapped = PRESET_ICON_MAP[preset]
+        if (mapped != null) {
+            document("AndroidManifest.xml").use { doc ->
+                val appEl = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
+                appEl.setAttribute("android:icon", mapped)
+            }
+        }
+    }
+}
+
+@Suppress("unused")
+val instagramCustomLauncherIconPatch = bytecodePatch(
+    name = "Instagram Custom Launcher Icon",
+    description = "Replaces Instagram's launcher logo with any custom PNG/WebP icon path or switches to one of 13 built-in designer icons (Throwback, Neon, Flame, Floral, Kpop, Metal, Slime, etc.). [Packaging option: static + live switcher]",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_INSTAGRAM)
+    category(CATEGORY_SETUP)
+    dependsOn(instagramSettingsHubPatch, customLauncherIconResourcePatch)
+    extendWith(EXTENSION_FILE)
+    customIconPathOpt()
+    presetIconOpt()
+    execute {
+        markInstagramFeatureApplied(InstagramFeatureId.CUSTOM_LAUNCHER_ICON)
     }
 }
