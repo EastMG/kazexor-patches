@@ -1,3 +1,9 @@
+## [1.148.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.1...v1.148.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **locket:** wire all Locket 2.4.1 native Remote Config flags (reCAPTCHA, upload alerts, heartbeat, birthday, FoF, HQ camera) ([61289cf](https://github.com/k4z3x0r/kazexor-patches/commit/61289cfa841d115e19b81cfaaf0ae67cb6a67ef9))
+
 ## [1.148.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1...v1.148.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
