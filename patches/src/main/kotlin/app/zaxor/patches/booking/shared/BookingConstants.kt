@@ -76,4 +76,10 @@ internal object BookingFeatureId {
     const val HIDE_FILTER_PROMO_BANNERS = "bk_hide_filter_promos"
     const val DISABLE_MAP_SCROLL_LAG = "bk_disable_map_scroll_lag"
     const val CHECKOUT_ACCIDENTAL_BACK = "bk_checkout_accidental_back"
+    const val HIDE_LOYALTY_PRICE_POPUPS = "bk_hide_loyalty_popups"
+    const val CLEAN_HOTEL_SHARE_URL = "bk_clean_hotel_share_url"
+    const val CHECKIN_AWAKE_COPY_GUARD = "bk_checkin_awake_copy_guard"
+    const val HIDE_SECRET_DEALS_FOOTER = "bk_hide_secret_deals_footer"
+    const val HIDE_RECENTLY_VIEWED_TRAIL = "bk_hide_recently_viewed"
+    const val CHECKIN_DATE_CLARITY_FOCUS = "bk_checkin_date_clarity"
 }

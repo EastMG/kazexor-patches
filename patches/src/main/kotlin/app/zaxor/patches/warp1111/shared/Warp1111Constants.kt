@@ -76,4 +76,10 @@ internal object Warp1111FeatureId {
     const val WARP_ADVANCED_SETTINGS_JUMP = "wp_advanced_settings_jump"
     const val MINIMAL_SINGLE_SWITCH_UI = "wp_minimal_single_switch"
     const val DISABLE_DISCONNECT_SURVEY = "wp_disable_disconnect_survey"
+    const val LOCAL_DOMAIN_FALLBACK_JUMP = "wp_local_domain_fallback"
+    const val CLEAN_STATUS_NOTIFICATION = "wp_clean_status_notif"
+    const val IPV6_EDGE_POP_VERIFY = "wp_ipv6_edge_pop_verify"
+    const val LEGAL_DIAGNOSTICS_SHORTCUT = "wp_legal_diagnostics_shortcut"
+    const val DISABLE_PROMO_NOTIF_NAGS = "wp_disable_promo_notifs"
+    const val AIRPLANE_RECONNECT_GUARD = "wp_airplane_reconnect_guard"
 }

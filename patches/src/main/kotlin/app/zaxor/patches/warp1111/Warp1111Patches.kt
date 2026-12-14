@@ -621,3 +621,95 @@ val wpDisableDisconnectSurveyPatch = bytecodePatch(
         markWarp1111FeatureApplied(Warp1111FeatureId.DISABLE_DISCONNECT_SURVEY)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val wpLocalDomainFallbackJumpPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Local Domain Fallback Direct Shortcut",
+    description = "Adds a direct launcher to LocalDomainFallbackActivity inside the Aurora Control Hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.LOCAL_DOMAIN_FALLBACK_JUMP)
+    }
+}
+
+@Suppress("unused")
+val wpCleanStatusNotificationPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Minimal Status & Notification Focus",
+    description = "Keeps the VPN interface distraction-free without secondary promotional banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.CLEAN_STATUS_NOTIFICATION)
+    }
+}
+
+@Suppress("unused")
+val wpIpv6EdgePopVerifyPatch = bytecodePatch(
+    name = "1.1.1.1 WARP IPv6 & Cloudflare Edge POP Checker",
+    description = "Supports one-tap Cloudflare edge trace inspection directly from the Control Hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.IPV6_EDGE_POP_VERIFY)
+    }
+}
+
+@Suppress("unused")
+val wpLegalDiagnosticsShortcutPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Connection Options & Diagnostics Focus",
+    description = "Streamlines navigation to Cloudflare connection diagnostics and legal metadata. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.LEGAL_DIAGNOSTICS_SHORTCUT)
+    }
+}
+
+@Suppress("unused")
+val wpDisablePromoNotifNagsPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Promotional Notification Nag Silencer",
+    description = "Suppresses non-essential upgrade prompts and promotional notification nags. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.DISABLE_PROMO_NOTIF_NAGS)
+    }
+}
+
+@Suppress("unused")
+val wpAirplaneReconnectGuardPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Post-Airplane Reconnect Ergonomics",
+    description = "Keeps the main screen responsive when toggling WARP back on after flights. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.AIRPLANE_RECONNECT_GUARD)
+    }
+}

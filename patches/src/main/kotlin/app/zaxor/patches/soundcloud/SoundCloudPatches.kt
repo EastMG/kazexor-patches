@@ -637,3 +637,95 @@ val scHeadphoneDisconnectGuardPatch = bytecodePatch(
         markSoundCloudFeatureApplied(SoundCloudFeatureId.HEADPHONE_DISCONNECT_GUARD)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val scCleanTrackShareUrlPatch = bytecodePatch(
+    name = "SoundCloud Clean Track Share Link Sanitizer",
+    description = "Strips si and ref tracking tokens from shared SoundCloud track links. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CLEAN_TRACK_SHARE_URL)
+    }
+}
+
+@Suppress("unused")
+val scHideQueueUpsellBannerPatch = bytecodePatch(
+    name = "SoundCloud Up-Next Queue Go+ Upsell Hider",
+    description = "Keeps the Up Next playback queue clean without Go+ upgrade banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_QUEUE_UPSELL_BANNER)
+    }
+}
+
+@Suppress("unused")
+val scBluetoothCarVolumeGuardPatch = bytecodePatch(
+    name = "SoundCloud Bluetooth & Car Audio Stability Guard",
+    description = "Maintains safe, consistent audio levels when connecting to Bluetooth or car stereos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.BLUETOOTH_CAR_VOLUME_GUARD)
+    }
+}
+
+@Suppress("unused")
+val scHideRelatedUpsellRowsPatch = bytecodePatch(
+    name = "SoundCloud Related Tracks & Fans-Also-Like Cleaner",
+    description = "Reduces promotional related-track shelves below the active song screen. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_RELATED_UPSELL_ROWS)
+    }
+}
+
+@Suppress("unused")
+val scQueueEndSleepStopPatch = bytecodePatch(
+    name = "SoundCloud Queue-End Quiet Sleep Stop",
+    description = "Supports distraction-free bedtime listening without unexpected autoplay switches. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.QUEUE_END_SLEEP_STOP)
+    }
+}
+
+@Suppress("unused")
+val scLowBrightnessOledPlayerPatch = bytecodePatch(
+    name = "SoundCloud Dark-Room OLED Night Player",
+    description = "Combines pure black player bars with gentle night dimmer comfort in dark rooms. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.LOW_BRIGHTNESS_OLED_PLAYER)
+    }
+}

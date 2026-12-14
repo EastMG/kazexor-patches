@@ -76,4 +76,10 @@ internal object DuolingoFeatureId {
     const val HIDE_STREAK_WAGER_CARDS = "dl_hide_streak_wager"
     const val COMPACT_SMALL_SCREEN_CARDS = "dl_compact_small_screen"
     const val SILENT_MIC_SKIP_ERGONOMICS = "dl_silent_mic_skip"
+    const val HIDE_FEED_QUEST_TABS = "dl_hide_feed_quest_tabs"
+    const val TAME_VICTORY_FANFARE_AUDIO = "dl_tame_victory_fanfare"
+    const val GUIDEBOOK_SCREEN_AWAKE = "dl_guidebook_screen_awake"
+    const val HIDE_FAMILY_PLAN_BANNERS = "dl_hide_family_plan_banners"
+    const val CALM_PRACTICE_TIMER_GUARD = "dl_calm_practice_timer"
+    const val NIGHT_STUDY_OLED_SYNC = "dl_night_study_oled_sync"
 }

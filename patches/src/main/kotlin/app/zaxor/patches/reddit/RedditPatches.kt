@@ -667,3 +667,95 @@ val rdLongformReadingComfortPatch = bytecodePatch(
         markRedditFeatureApplied(RedditFeatureId.LONGFORM_READING_COMFORT)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val rdCleanShareUrlSanitizerPatch = bytecodePatch(
+    name = "Reddit Clean Share Link Tracker Remover",
+    description = "Strips utm_source=share and user attribution tokens from shared Reddit URLs. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.CLEAN_SHARE_URL_SANITIZER)
+    }
+}
+
+@Suppress("unused")
+val rdHideRelatedPostsFooterPatch = bytecodePatch(
+    name = "Reddit Related Posts & More-From-Community Hider",
+    description = "Removes lengthy Related Posts and More From This Community footers under comments. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIDE_RELATED_POSTS_FOOTER)
+    }
+}
+
+@Suppress("unused")
+val rdQuietGifStickerRepliesPatch = bytecodePatch(
+    name = "Reddit Compact GIF & Sticker Reply Declutter",
+    description = "Keeps discussion threads scannable by reducing oversized GIF reply noise. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.QUIET_GIF_STICKER_REPLIES)
+    }
+}
+
+@Suppress("unused")
+val rdHideRecentlyVisitedSidebarPatch = bytecodePatch(
+    name = "Reddit Recently Visited Sidebar Privacy Hider",
+    description = "Keeps your navigation drawer private by hiding recently visited community trails. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIDE_RECENTLY_VISITED_SIDEBAR)
+    }
+}
+
+@Suppress("unused")
+val rdDisableMidscrollRefreshPatch = bytecodePatch(
+    name = "Reddit Accidental Pull-to-Refresh Guard",
+    description = "Helps protect your reading position during long subreddit browsing sessions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_MIDSCROLL_REFRESH)
+    }
+}
+
+@Suppress("unused")
+val rdCellularGifVideoMutePatch = bytecodePatch(
+    name = "Reddit Cellular Data GIF & Video Auto-Mute",
+    description = "Keeps feed videos quiet and light on data when browsing away from Wi-Fi. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.CELLULAR_GIF_VIDEO_MUTE)
+    }
+}

@@ -709,3 +709,95 @@ val ccDisableScrubHapticSpamPatch = bytecodePatch(
         markCapCutFeatureApplied(CapCutFeatureId.DISABLE_SCRUB_HAPTIC_SPAM)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val ccDisableViralSoundSuggestPatch = bytecodePatch(
+    name = "CapCut Auto Viral Sound Suggestion Hider",
+    description = "Stops viral sound and effect recommendation popups when importing new clips. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.DISABLE_VIRAL_SOUND_SUGGEST)
+    }
+}
+
+@Suppress("unused")
+val ccExportCompleteScreenSaverPatch = bytecodePatch(
+    name = "CapCut Post-Export Screen-Off Battery Saver",
+    description = "Releases keep-awake comfort once you leave the export screen to save overnight battery. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_COMPLETE_SCREEN_SAVER)
+    }
+}
+
+@Suppress("unused")
+val ccCompactProjectListViewPatch = bytecodePatch(
+    name = "CapCut Clean Compact Project List Focus",
+    description = "Keeps the local project list tidy when managing dozens of active edits. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.COMPACT_PROJECT_LIST_VIEW)
+    }
+}
+
+@Suppress("unused")
+val ccHideCaptionPaidLabelsPatch = bytecodePatch(
+    name = "CapCut Caption Style Upsell Label Hider",
+    description = "Declutters the caption styling bar by hiding paid template upsell badges. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.HIDE_CAPTION_PAID_LABELS)
+    }
+}
+
+@Suppress("unused")
+val ccCleanAudioExportHelperPatch = bytecodePatch(
+    name = "CapCut Long Audio Extraction Stability Guard",
+    description = "Maintains steady screen-awake focus during long audio-only extractions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.CLEAN_AUDIO_EXPORT_HELPER)
+    }
+}
+
+@Suppress("unused")
+val ccLargeDraftThumbnailsPatch = bytecodePatch(
+    name = "CapCut Clear Draft Thumbnail Focus",
+    description = "Improves visual clarity across the draft gallery so similar edits stand out. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.LARGE_DRAFT_THUMBNAILS)
+    }
+}

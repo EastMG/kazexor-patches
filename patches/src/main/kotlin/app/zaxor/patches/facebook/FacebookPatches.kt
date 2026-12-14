@@ -753,3 +753,95 @@ val fbLowDataCellularSaverPatch = bytecodePatch(
         markFacebookFeatureApplied(FacebookFeatureId.LOW_DATA_CELLULAR_SAVER)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val fbHideReelsSponsoredOverlayPatch = bytecodePatch(
+    name = "Facebook Reels Sponsored Overlay Cleaner",
+    description = "Clears sponsored and shopping badge overlays on the lower corner of Reels playback. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.HIDE_REELS_SPONSORED_OVERLAY)
+    }
+}
+
+@Suppress("unused")
+val fbDisableLiveScrollAudioPatch = bytecodePatch(
+    name = "Facebook Live Video Scroll Audio Mute",
+    description = "Keeps live videos silent while scrolling past them in the main feed. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DISABLE_LIVE_SCROLL_AUDIO)
+    }
+}
+
+@Suppress("unused")
+val fbClipboardLinkCleanerPatch = bytecodePatch(
+    name = "Facebook Share Link Tracking Guard",
+    description = "Ensures copied and shared Facebook links stay free of fbclid and mibextid trackers. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.CLIPBOARD_LINK_CLEANER)
+    }
+}
+
+@Suppress("unused")
+val fbDisableSearchVideoAutoplayPatch = bytecodePatch(
+    name = "Facebook Search Results Video Auto-Play Saver",
+    description = "Prevents video previews in search results from auto-playing and causing scroll lag. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DISABLE_SEARCH_VIDEO_AUTOPLAY)
+    }
+}
+
+@Suppress("unused")
+val fbHideCreatorFollowCardsPatch = bytecodePatch(
+    name = "Facebook People You May Follow Creator Hider",
+    description = "Removes People You May Follow creator carousels from the timeline. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.HIDE_CREATOR_FOLLOW_CARDS)
+    }
+}
+
+@Suppress("unused")
+val fbCommentPhishingLinkGuardPatch = bytecodePatch(
+    name = "Facebook Comment & Live Link Phishing Shield",
+    description = "Protects against suspicious shortened and Punycode scam URLs posted in comments. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.COMMENT_PHISHING_LINK_GUARD)
+    }
+}

@@ -91,4 +91,10 @@ internal object FacebookFeatureId {
     const val DISABLE_INAPP_NOTIFY_SOUND = "fb_disable_inapp_sound"
     const val COMPACT_COMPOSER_BAR = "fb_compact_composer_bar"
     const val LOW_DATA_CELLULAR_SAVER = "fb_low_data_cellular"
+    const val HIDE_REELS_SPONSORED_OVERLAY = "fb_hide_reels_sponsored_overlay"
+    const val DISABLE_LIVE_SCROLL_AUDIO = "fb_disable_live_scroll_audio"
+    const val CLIPBOARD_LINK_CLEANER = "fb_clipboard_link_cleaner"
+    const val DISABLE_SEARCH_VIDEO_AUTOPLAY = "fb_disable_search_video_autoplay"
+    const val HIDE_CREATOR_FOLLOW_CARDS = "fb_hide_creator_follow_cards"
+    const val COMMENT_PHISHING_LINK_GUARD = "fb_comment_phishing_guard"
 }

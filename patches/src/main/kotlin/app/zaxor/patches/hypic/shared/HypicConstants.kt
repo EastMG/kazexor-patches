@@ -76,4 +76,10 @@ internal object HypicFeatureId {
     const val DISABLE_GESTURE_TOOLTIPS = "hp_disable_gesture_tooltips"
     const val CLEAN_EXPORT_FOLDER_GUARD = "hp_clean_export_folder"
     const val LONG_EDIT_EYEBREAK_GUARD = "hp_long_edit_eyebreak"
+    const val DISABLE_CLOUD_STICKER_PRELOAD = "hp_disable_sticker_preload"
+    const val PORTRAIT_SHARPNESS_FOCUS = "hp_portrait_sharpness_focus"
+    const val HIDE_TIKTOK_CAPCUT_CROSSPROMO = "hp_hide_crosspromo_export"
+    const val HIDE_TRENDING_LAUNCH_CAROUSEL = "hp_hide_trending_launch"
+    const val ASPECT_RATIO_EXPORT_GUARD = "hp_aspect_ratio_export_guard"
+    const val UNDO_STACK_RAM_HYGIENE = "hp_undo_stack_ram_hygiene"
 }

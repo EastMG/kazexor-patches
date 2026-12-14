@@ -76,4 +76,10 @@ internal object WazeFeatureId {
     const val DISABLE_SUGGESTED_DEST_POPUP = "wz_disable_suggested_dest"
     const val SMOOTH_120HZ_MAP_PANNING = "wz_smooth_120hz_map"
     const val TUNNEL_LOW_SIGNAL_UI_GUARD = "wz_tunnel_low_signal_guard"
+    const val HIDE_CALENDAR_PLAN_NAGS = "wz_hide_calendar_plan_nags"
+    const val CLEAN_ETA_SHARE_URL = "wz_clean_eta_share_url"
+    const val LONG_TRIP_HEAT_ALERT = "wz_long_trip_heat_alert"
+    const val HIDE_AUDIO_BANNER_OVERLAP = "wz_hide_audio_banner_overlap"
+    const val HIDE_RECENT_SEARCH_CLUTTER = "wz_hide_recent_search"
+    const val HIGHWAY_OLED_ANTIBURNIN = "wz_highway_oled_antiburnin"
 }

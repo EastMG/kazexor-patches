@@ -167,6 +167,18 @@ public final class Warp1111SettingsDialog {
                     }
                 }));
 
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🏠 Ngoại Lệ Tên Miền Nội Bộ (Local Domain)" : "🏠 Local Domain Fallback Settings",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.localdomainfallback.LocalDomainFallbackActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang ngoại lệ tên miền" : "Local domain fallback unavailable", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
         for (Warp1111PatchFeature.Section sec : Warp1111PatchFeature.Section.values()) {
             List<Warp1111PatchFeature> secFeatures = new ArrayList<>();
             for (Warp1111PatchFeature f : Warp1111PatchFeature.values()) {

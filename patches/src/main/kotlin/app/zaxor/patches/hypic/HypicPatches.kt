@@ -622,3 +622,95 @@ val hpLongEditEyebreakGuardPatch = bytecodePatch(
         markHypicFeatureApplied(HypicFeatureId.LONG_EDIT_EYEBREAK_GUARD)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val hpDisableCloudStickerPreloadPatch = bytecodePatch(
+    name = "Hypic Unused Cloud Sticker Preload Saver",
+    description = "Helps minimize unnecessary background asset bloat and keeps storage lean. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.DISABLE_CLOUD_STICKER_PRELOAD)
+    }
+}
+
+@Suppress("unused")
+val hpPortraitSharpnessFocusPatch = bytecodePatch(
+    name = "Hypic Portrait 1:1 Sharpness Canvas Focus",
+    description = "Keeps the photo canvas crisp at maximum display refresh rate during fine retouching. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.PORTRAIT_SHARPNESS_FOCUS)
+    }
+}
+
+@Suppress("unused")
+val hpHideTiktokCapcutCrosspromoPatch = bytecodePatch(
+    name = "Hypic Export TikTok & CapCut Cross-Promo Hider",
+    description = "Removes post-export cross-promotion banners so saved photos finish cleanly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.HIDE_TIKTOK_CAPCUT_CROSSPROMO)
+    }
+}
+
+@Suppress("unused")
+val hpHideTrendingLaunchCarouselPatch = bytecodePatch(
+    name = "Hypic Launch Trending Templates Carousel Hider",
+    description = "Trims trending template carousels on launch so you reach your gallery faster. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.HIDE_TRENDING_LAUNCH_CAROUSEL)
+    }
+}
+
+@Suppress("unused")
+val hpAspectRatioExportGuardPatch = bytecodePatch(
+    name = "Hypic Original Aspect-Ratio Export Guard",
+    description = "Supports clean framing without accidental social auto-crop surprises. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.ASPECT_RATIO_EXPORT_GUARD)
+    }
+}
+
+@Suppress("unused")
+val hpUndoStackRamHygienePatch = bytecodePatch(
+    name = "Hypic High-Res Multi-Layer Memory Hygiene",
+    description = "Pairs cache hygiene with smooth high-refresh responsiveness on large photos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.UNDO_STACK_RAM_HYGIENE)
+    }
+}

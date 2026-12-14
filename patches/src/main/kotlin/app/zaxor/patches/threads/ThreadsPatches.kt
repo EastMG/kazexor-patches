@@ -639,3 +639,95 @@ val thQuietQuoteNotificationsPatch = bytecodePatch(
         markThreadsFeatureApplied(ThreadsFeatureId.QUIET_QUOTE_NOTIFICATIONS)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val thHideRecommendedRepliesPatch = bytecodePatch(
+    name = "Threads Spam & Recommended Reply Declutter",
+    description = "Trims off-topic engagement-bait replies pushed under popular Threads posts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_RECOMMENDED_REPLIES)
+    }
+}
+
+@Suppress("unused")
+val thCleanXmtShareUrlPatch = bytecodePatch(
+    name = "Threads xmt Tracking Parameter Sanitizer",
+    description = "Removes xmt and igshid tracking parameters from outgoing and shared Threads URLs. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.CLEAN_XMT_SHARE_URL)
+    }
+}
+
+@Suppress("unused")
+val thDisableIgAppRedirectPatch = bytecodePatch(
+    name = "Threads In-App Instagram Redirect Guard",
+    description = "Keeps browsing inside Threads instead of unexpectedly launching Instagram promos. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_IG_APP_REDIRECT)
+    }
+}
+
+@Suppress("unused")
+val thHideIgCrosspostPromptPatch = bytecodePatch(
+    name = "Threads Instagram Cross-Post Composer Banner Hider",
+    description = "Hides repetitive Instagram cross-posting banners while composing new posts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_IG_CROSSPOST_PROMPT)
+    }
+}
+
+@Suppress("unused")
+val thDisableTabRetapRefreshPatch = bytecodePatch(
+    name = "Threads Home Tab Re-Tap Refresh Guard",
+    description = "Helps preserve your reading spot when accidentally tapping the Home icon. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_TAB_RETAP_REFRESH)
+    }
+}
+
+@Suppress("unused")
+val thCleanProfileBioLinksPatch = bytecodePatch(
+    name = "Threads Profile Bio Outbound Link Sanitizer",
+    description = "Strips referral and attribution trackers from external profile bio links. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.CLEAN_PROFILE_BIO_LINKS)
+    }
+}

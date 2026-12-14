@@ -620,3 +620,95 @@ val dlSilentMicSkipErgonomicsPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.SILENT_MIC_SKIP_ERGONOMICS)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val dlHideFeedQuestTabsPatch = bytecodePatch(
+    name = "Duolingo Friend Clash & Feed Tab Declutter",
+    description = "Keeps bottom navigation focused on core language lessons without social noise. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_FEED_QUEST_TABS)
+    }
+}
+
+@Suppress("unused")
+val dlTameVictoryFanfareAudioPatch = bytecodePatch(
+    name = "Duolingo Night Victory Fanfare Volume Guard",
+    description = "Prevents loud celebration jingles from startling you during late-night study. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.TAME_VICTORY_FANFARE_AUDIO)
+    }
+}
+
+@Suppress("unused")
+val dlGuidebookScreenAwakePatch = bytecodePatch(
+    name = "Duolingo Guidebook & Grammar Screen-Awake Guard",
+    description = "Prevents screen timeout while reading unit grammar notes and vocabulary lists. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.GUIDEBOOK_SCREEN_AWAKE)
+    }
+}
+
+@Suppress("unused")
+val dlHideFamilyPlanBannersPatch = bytecodePatch(
+    name = "Duolingo Family Plan & Invite Friends Banner Hider",
+    description = "Removes repetitive Family Plan and referral banners from the learning path. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_FAMILY_PLAN_BANNERS)
+    }
+}
+
+@Suppress("unused")
+val dlCalmPracticeTimerGuardPatch = bytecodePatch(
+    name = "Duolingo Calm Unhurried Practice Mode",
+    description = "Supports focused, low-stress study sessions without visual distraction. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.CALM_PRACTICE_TIMER_GUARD)
+    }
+}
+
+@Suppress("unused")
+val dlNightStudyOledSyncPatch = bytecodePatch(
+    name = "Duolingo Night-Study OLED & Warm Dimmer Sync",
+    description = "Pairs pure black OLED canvas with warm eye-care dimming for evening lessons. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.NIGHT_STUDY_OLED_SYNC)
+    }
+}

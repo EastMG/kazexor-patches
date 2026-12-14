@@ -78,4 +78,10 @@ internal object ThreadsFeatureId {
     const val HIDE_THREAD_STARTER_PROMPTS = "th_hide_starter_prompts"
     const val DISABLE_DOUBLETAP_LIKE = "th_disable_doubletap_like"
     const val QUIET_QUOTE_NOTIFICATIONS = "th_quiet_quote_notifs"
+    const val HIDE_RECOMMENDED_REPLIES = "th_hide_recommended_replies"
+    const val CLEAN_XMT_SHARE_URL = "th_clean_xmt_share_url"
+    const val DISABLE_IG_APP_REDIRECT = "th_disable_ig_app_redirect"
+    const val HIDE_IG_CROSSPOST_PROMPT = "th_hide_ig_crosspost_prompt"
+    const val DISABLE_TAB_RETAP_REFRESH = "th_disable_tab_retap_refresh"
+    const val CLEAN_PROFILE_BIO_LINKS = "th_clean_profile_bio_links"
 }

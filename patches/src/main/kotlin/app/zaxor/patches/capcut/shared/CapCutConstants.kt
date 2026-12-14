@@ -88,4 +88,10 @@ internal object CapCutFeatureId {
     const val AUTODIM_PREVIEW_CONTROLS = "cc_autodim_preview_controls"
     const val EXPORT_BITRATE_REFERENCE = "cc_export_bitrate_reference"
     const val DISABLE_SCRUB_HAPTIC_SPAM = "cc_disable_scrub_haptic"
+    const val DISABLE_VIRAL_SOUND_SUGGEST = "cc_disable_viral_sound_suggest"
+    const val EXPORT_COMPLETE_SCREEN_SAVER = "cc_export_complete_screen_saver"
+    const val COMPACT_PROJECT_LIST_VIEW = "cc_compact_project_list"
+    const val HIDE_CAPTION_PAID_LABELS = "cc_hide_caption_paid_labels"
+    const val CLEAN_AUDIO_EXPORT_HELPER = "cc_clean_audio_export_helper"
+    const val LARGE_DRAFT_THUMBNAILS = "cc_large_draft_thumbnails"
 }

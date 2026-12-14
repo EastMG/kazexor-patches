@@ -77,4 +77,10 @@ internal object SoundCloudFeatureId {
     const val DISABLE_CANVAS_VIDEO_LOOPS = "sc_disable_canvas_loops"
     const val HIDE_WHO_TO_FOLLOW_HOME = "sc_hide_who_to_follow"
     const val HEADPHONE_DISCONNECT_GUARD = "sc_headphone_disconnect_guard"
+    const val CLEAN_TRACK_SHARE_URL = "sc_clean_track_share_url"
+    const val HIDE_QUEUE_UPSELL_BANNER = "sc_hide_queue_upsell_banner"
+    const val BLUETOOTH_CAR_VOLUME_GUARD = "sc_bluetooth_car_volume_guard"
+    const val HIDE_RELATED_UPSELL_ROWS = "sc_hide_related_upsell_rows"
+    const val QUEUE_END_SLEEP_STOP = "sc_queue_end_sleep_stop"
+    const val LOW_BRIGHTNESS_OLED_PLAYER = "sc_low_brightness_oled_player"
 }

@@ -79,4 +79,10 @@ internal object RedditFeatureId {
     const val HIDE_TRENDING_SEARCH_BANNER = "rd_hide_trending_search"
     const val DISABLE_VOTE_HAPTICS = "rd_disable_vote_haptics"
     const val LONGFORM_READING_COMFORT = "rd_longform_reading"
+    const val CLEAN_SHARE_URL_SANITIZER = "rd_clean_share_url"
+    const val HIDE_RELATED_POSTS_FOOTER = "rd_hide_related_posts_footer"
+    const val QUIET_GIF_STICKER_REPLIES = "rd_quiet_gif_sticker_replies"
+    const val HIDE_RECENTLY_VISITED_SIDEBAR = "rd_hide_recently_visited"
+    const val DISABLE_MIDSCROLL_REFRESH = "rd_disable_midscroll_refresh"
+    const val CELLULAR_GIF_VIDEO_MUTE = "rd_cellular_gif_video_mute"
 }

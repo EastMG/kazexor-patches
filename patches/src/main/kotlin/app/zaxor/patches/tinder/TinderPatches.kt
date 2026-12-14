@@ -620,3 +620,95 @@ val tdBatteryGpsPollingGuardPatch = bytecodePatch(
         markTinderFeatureApplied(TinderFeatureId.BATTERY_GPS_POLLING_GUARD)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val tdHideBlurredLikesTeaserPatch = bytecodePatch(
+    name = "Tinder Who-Likes-You Blurred Teaser Hider",
+    description = "Cleans the top of the match list by hiding blurred paywall teaser banners. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.HIDE_BLURRED_LIKES_TEASER)
+    }
+}
+
+@Suppress("unused")
+val tdChatFlagSecureGuardPatch = bytecodePatch(
+    name = "Tinder Private Chat Screen-Capture Guard",
+    description = "Reinforces FLAG_SECURE privacy protection across sensitive match conversations. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CHAT_FLAG_SECURE_GUARD)
+    }
+}
+
+@Suppress("unused")
+val tdCleanSwipeCardFocusPatch = bytecodePatch(
+    name = "Tinder Clean Swipe Card Badge Declutter",
+    description = "Removes promotional overlay badges that obscure profile photos while swiping. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.CLEAN_SWIPE_CARD_FOCUS)
+    }
+}
+
+@Suppress("unused")
+val tdHideChatStoreCardsPatch = bytecodePatch(
+    name = "Tinder Chat Super-Boost & Read-Receipt Store Hider",
+    description = "Clears Super Boost and Read Receipt purchase banners from the chat header. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.HIDE_CHAT_STORE_CARDS)
+    }
+}
+
+@Suppress("unused")
+val tdMuteProfileVideoAudioPatch = bytecodePatch(
+    name = "Tinder Video Profile Audio Silence Guard",
+    description = "Ensures short video clips inside user profiles stay muted by default. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.MUTE_PROFILE_VIDEO_AUDIO)
+    }
+}
+
+@Suppress("unused")
+val tdAppSwitcherQuickLockPatch = bytecodePatch(
+    name = "Tinder Instant App-Switcher Privacy Lock",
+    description = "Tightens biometric privacy veil responsiveness when leaving Tinder. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.APP_SWITCHER_QUICK_LOCK)
+    }
+}

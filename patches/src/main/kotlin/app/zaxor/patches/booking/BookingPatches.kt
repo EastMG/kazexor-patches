@@ -623,3 +623,95 @@ val bkCheckoutAccidentalBackPatch = bytecodePatch(
         markBookingFeatureApplied(BookingFeatureId.CHECKOUT_ACCIDENTAL_BACK)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val bkHideLoyaltyPricePopupsPatch = bytecodePatch(
+    name = "Booking Price-Match & Loyalty Popup Hider",
+    description = "Clears promotional loyalty-tier and price-match popups over hotel listings. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HIDE_LOYALTY_PRICE_POPUPS)
+    }
+}
+
+@Suppress("unused")
+val bkCleanHotelShareUrlPatch = bytecodePatch(
+    name = "Booking Clean Hotel Share Link Sanitizer",
+    description = "Strips long aid, label, and sid tracking parameters from shared property URLs. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CLEAN_HOTEL_SHARE_URL)
+    }
+}
+
+@Suppress("unused")
+val bkCheckinAwakeCopyGuardPatch = bytecodePatch(
+    name = "Booking Check-In Screen-Awake & Copy Guard",
+    description = "Keeps booking confirmation details awake and readable at hotel reception desks. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CHECKIN_AWAKE_COPY_GUARD)
+    }
+}
+
+@Suppress("unused")
+val bkHideSecretDealsFooterPatch = bytecodePatch(
+    name = "Booking Sign-In Secret Deals Sticky Footer Hider",
+    description = "Removes the sticky Sign-In for Secret Deals bar blocking filter controls. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HIDE_SECRET_DEALS_FOOTER)
+    }
+}
+
+@Suppress("unused")
+val bkHideRecentlyViewedTrailPatch = bytecodePatch(
+    name = "Booking Recently Viewed Hotels Privacy Hider",
+    description = "Hides recently viewed accommodation cards from the home screen for privacy. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HIDE_RECENTLY_VIEWED_TRAIL)
+    }
+}
+
+@Suppress("unused")
+val bkCheckinDateClarityFocusPatch = bytecodePatch(
+    name = "Booking High-Contrast Check-In Date Clarity",
+    description = "Improves date readability on dark OLED themes when booking trips quickly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CHECKIN_DATE_CLARITY_FOCUS)
+    }
+}

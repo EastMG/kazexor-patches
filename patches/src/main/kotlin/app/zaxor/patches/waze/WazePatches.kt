@@ -624,3 +624,95 @@ val wzTunnelLowSignalUiGuardPatch = bytecodePatch(
         markWazeFeatureApplied(WazeFeatureId.TUNNEL_LOW_SIGNAL_UI_GUARD)
     }
 }
+
+// ── Wave 6 & 7 · Daily Practicality, Privacy & OLED Longevity ─────────────────
+
+@Suppress("unused")
+val wzHideCalendarPlanNagsPatch = bytecodePatch(
+    name = "Waze Plan-a-Drive & Calendar Sync Nag Hider",
+    description = "Clears repetitive Plan a Drive and calendar sync reminder cards. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIDE_CALENDAR_PLAN_NAGS)
+    }
+}
+
+@Suppress("unused")
+val wzCleanEtaShareUrlPatch = bytecodePatch(
+    name = "Waze Clean ETA Share Link Sanitizer",
+    description = "Strips unnecessary tracking query parameters when sharing ETA links with family. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.CLEAN_ETA_SHARE_URL)
+    }
+}
+
+@Suppress("unused")
+val wzLongTripHeatAlertPatch = bytecodePatch(
+    name = "Waze Charging & Sun-Exposure Heat Alert",
+    description = "Monitors battery heat during long daytime drives to protect phone health. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.LONG_TRIP_HEAT_ALERT)
+    }
+}
+
+@Suppress("unused")
+val wzHideAudioBannerOverlapPatch = bytecodePatch(
+    name = "Waze Floating Audio App Banner Cleaner",
+    description = "Keeps the map viewport clean if you prefer controlling music from your car. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIDE_AUDIO_BANNER_OVERLAP)
+    }
+}
+
+@Suppress("unused")
+val wzHideRecentSearchClutterPatch = bytecodePatch(
+    name = "Waze Recent Destinations Privacy Cleaner",
+    description = "Reduces visual clutter and recent destination exposure on the search screen. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIDE_RECENT_SEARCH_CLUTTER)
+    }
+}
+
+@Suppress("unused")
+val wzHighwayOledAntiburninPatch = bytecodePatch(
+    name = "Waze Highway Long-Drive OLED Anti-Burn-In Dimmer",
+    description = "Applies subtle low-glare dimming to protect OLED screens during multi-hour trips. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIGHWAY_OLED_ANTIBURNIN)
+    }
+}

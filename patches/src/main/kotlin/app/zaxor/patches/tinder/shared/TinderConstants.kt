@@ -76,4 +76,10 @@ internal object TinderFeatureId {
     const val REDUCE_CONFETTI_ANIMATIONS = "td_reduce_confetti_lag"
     const val UNMATCH_CONFIRM_SAFETY = "td_unmatch_confirm_safety"
     const val BATTERY_GPS_POLLING_GUARD = "td_battery_gps_guard"
+    const val HIDE_BLURRED_LIKES_TEASER = "td_hide_blurred_likes_teaser"
+    const val CHAT_FLAG_SECURE_GUARD = "td_chat_flag_secure_guard"
+    const val CLEAN_SWIPE_CARD_FOCUS = "td_clean_swipe_card_focus"
+    const val HIDE_CHAT_STORE_CARDS = "td_hide_chat_store_cards"
+    const val MUTE_PROFILE_VIDEO_AUDIO = "td_mute_profile_video_audio"
+    const val APP_SWITCHER_QUICK_LOCK = "td_app_switcher_quick_lock"
 }
