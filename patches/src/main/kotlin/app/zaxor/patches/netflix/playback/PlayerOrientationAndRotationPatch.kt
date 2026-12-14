@@ -6,24 +6,23 @@
  * Any redistribution, fork, or derivative work MUST preserve this notice
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
-// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/HighContrastSubtitleBoxPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / High-contrast WCAG AA subtitle backdrop enhancer (Wave V)
+// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/PlayerOrientationAndRotationPatch.kt
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Consolidated player orientation & rotation lock
 
 package app.zaxor.patches.netflix.playback
 
+import app.morphe.patcher.patch.patch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
-import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
-import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val highContrastSubtitleBoxPatch = patch(
-    name = "WCAG AA Subtitle Backdrop Box",
-    description = "Adds a high-contrast WCAG AA semi-transparent backdrop box behind subtitles.",
+val playerOrientationAndRotationPatch = patch(
+    name = "Player Orientation & System Rotation Lock",
+    description = "Customizes player orientation lock (landscape/portrait/sensor) and respects Android system auto-rotate lock.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -32,7 +31,7 @@ val highContrastSubtitleBoxPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
-        markNetflixFeatureApplied(NetflixFeatureId.NF_HIGH_CONTRAST_SUBTITLE_BOX)
-        ensureApplicationOnCreateHooked()
+        markNetflixFeatureApplied(NetflixFeatureId.PLAYER_ORIENTATION)
+        markNetflixFeatureApplied(NetflixFeatureId.RESPECT_ROTATION_LOCK)
     }
 }

@@ -3,43 +3,6 @@
   "version": "1.141.0",
   "patches": [
     {
-      "name": "1-Tap Child Player Touch Lock",
-      "description": "Adds a 1-tap touch lock overlay to prevent accidental screen taps during playback.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "1-Tap Master Ghost Mode & Private Presence",
       "description": "Activates 1-Tap Master Ghost Mode (6 stealth shields), views stories anonymously, and browses contacts' online status privately.",
       "default": true,
@@ -169,59 +132,6 @@
       ]
     },
     {
-      "name": "120Hz Refresh Rate Lock",
-      "description": "Locks 60Hz, 90Hz, or 120Hz display refresh rate for smoother browse scrolling.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultRefreshRateMode",
-          "title": "Default refresh rate mode",
-          "description": "Initial refresh rate profile when enabled in Settings.",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "smart",
-          "values": {
-            "Smart Cinema (120Hz Browse + 60Hz Player)": "smart",
-            "System Auto": "auto",
-            "120Hz (Max Smooth)": "120",
-            "90Hz (Balanced)": "90",
-            "60Hz (Battery Saver)": "60"
-          }
-        }
-      ]
-    },
-    {
       "name": "120Hz Refresh Rate, Keep Awake & Cockpit Night-Vision",
       "description": "Unlocks 120Hz/144Hz panning smoothness, keeps display awake while driving, and adds scheduled night dimmer, cockpit red/amber tint, tunnel auto-dimmer, and OLED glare veil.",
       "default": true,
@@ -256,6 +166,43 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "120Hz Refresh, Thermal Governor & Browse Typography",
+      "description": "Locks 120Hz refresh rate with thermal throttling governor, late-night grayscale browse filter, and custom browse typography scale.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.95.0 build 3 74836",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -650,6 +597,42 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AI AutoMix, Crossfade & Remote EQ Lab",
+      "description": "Unlocks 6 hidden Spotify audio transition & EQ flags (AutoMix, DJ AutoMix, Crossfade, Always-On Equalizer, Remote Device EQ) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2306,6 +2289,42 @@
       ]
     },
     {
+      "name": "Block playlist display ads & ad telemetry",
+      "description": "Disables 19 verified Spotify flags for playlist display/HTML/sponsored-video ads, Premium upsell dialogs, and ComScore ad telemetry (live-toggleable in Aurora Hub).",
+      "default": true,
+      "category": "01 · Ads & Upsell Blocker",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Block video ad pre-caching",
       "description": "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub).",
       "default": true,
@@ -2789,8 +2808,8 @@
       "options": []
     },
     {
-      "name": "Cinema Loudness Boost & 5-Band EQ",
-      "description": "Hardware LoudnessEnhancer dialogue boost (+3 to +15 dB), 5-Band Cinema EQ (API 28+), and Night DRC.",
+      "name": "Cinema Loudness Boost, 5-Band EQ & Channel Balance",
+      "description": "Hardware LoudnessEnhancer (+3..+15 dB), 5-Band Cinema EQ, Night DRC, stereo L/R balance, per-device DSP profiles, and Ear Health Guard.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -2827,99 +2846,29 @@
         {
           "key": "defaultAudioBoostDb",
           "title": "Default volume boost gain (dB)",
-          "description": "Initial LoudnessEnhancer boost level when enabled in Settings.",
+          "description": "Initial LoudnessEnhancer boost level (0–15 dB).",
           "required": true,
           "type": "int (Kotlin reflection is not available)",
           "default": 6,
-          "values": {
-            "0 dB (DSP only)": 0,
-            "+3 dB": 3,
-            "+6 dB": 6,
-            "+9 dB": 9,
-            "+12 dB": 12,
-            "+15 dB": 15
-          }
+          "values": null
         },
         {
           "key": "defaultAudioDspPreset",
-          "title": "Default Cinema Audio DSP preset",
-          "description": "Initial DynamicsProcessing compressor/EQ preset (Android 9+).",
+          "title": "Default Cinema DSP preset",
+          "description": "Initial EQ/DRC preset (off, night, dialogue, bass).",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "off",
-          "values": {
-            "Off (Loudness boost only)": "off",
-            "Night Mode (DRC — boost whispers, tame explosions)": "night",
-            "Dialogue Clarity (Vocal boost)": "dialogue",
-            "Cinema Bass": "bass"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Cinema Night Filter & Dark-Scene Lift",
-      "description": "Warm blue-light night filter, Dark-Scene Brightness Lift (+15/+30/+45%), and Extra-Dim OLED blackout.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultNightDimPercent",
-          "title": "Default Extra-Dim strength",
-          "description": "Initial dark dimming intensity layered over the player.",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 20,
-          "values": {
-            "0% (Tint only)": 0,
-            "20% Extra-Dim": 20,
-            "40% Extra-Dim": 40,
-            "60% Extra-Dim": 60,
-            "75% Deep Dim": 75
-          }
+          "values": null
         },
         {
-          "key": "defaultNightTintMode",
-          "title": "Default blue-light tint",
-          "description": "Initial warm color filter for comfortable late-night watching.",
+          "key": "defaultAudioBalancePct",
+          "title": "Default stereo balance (%)",
+          "description": "Initial Left/Right channel bias (-100 to +100).",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "warm",
-          "values": {
-            "No Tint (Dim only)": "off",
-            "Warm 3400K": "warm",
-            "Candle 2700K": "candle",
-            "Deep Amber": "amber"
-          }
+          "type": "int (Kotlin reflection is not available)",
+          "default": 0,
+          "values": null
         }
       ]
     },
@@ -3712,43 +3661,6 @@
       "options": []
     },
     {
-      "name": "Custom Browse Typography Scale",
-      "description": "Adjusts browse UI typography scale cleanly (85%–125%) without breaking Widevine L1.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Custom Chat Wallpaper & High-Contrast Timestamps",
       "description": "Applies custom per-chat wallpapers with legible WCAG AAA high-contrast message timestamps.",
       "default": true,
@@ -3815,59 +3727,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Custom Double-Tap Seek Duration",
-      "description": "Sets exact double-tap forward and backward seek intervals (5s–30s).",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultSeekStepSeconds",
-          "title": "Default double-tap seek step",
-          "description": "Initial double-tap skip duration in seconds (changeable live in Settings).",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 15,
-          "values": {
-            "5 seconds": 5,
-            "10 seconds (Stock)": 10,
-            "15 seconds": 15,
-            "20 seconds": 20,
-            "30 seconds": 30
-          }
-        }
-      ]
     },
     {
       "name": "Custom Gallery picker package",
@@ -3986,165 +3845,6 @@
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "",
           "values": null
-        }
-      ]
-    },
-    {
-      "name": "Custom Player Controls Timeout",
-      "description": "Customizes how long player HUD controls remain visible before auto-hiding.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultControlsTimeoutMs",
-          "title": "Default controls auto-hide timeout",
-          "description": "Initial player controls auto-hide duration when enabled in Settings.",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 3000,
-          "values": {
-            "1.5 seconds (Fast)": 1500,
-            "3 seconds (Default)": 3000,
-            "5 seconds": 5000,
-            "10 seconds": 10000,
-            "Never auto-hide": 0
-          }
-        }
-      ]
-    },
-    {
-      "name": "Custom Player Orientation Lock",
-      "description": "Lets you lock player orientation (landscape, reverse-landscape, or sensor).",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultPlayerOrientation",
-          "title": "Default player orientation lock",
-          "description": "Initial player orientation when enabled in Settings.",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "default",
-          "values": {
-            "Default (Follow Netflix / Rotation Lock)": "default",
-            "Auto-Sensor (All rotations)": "auto_sensor",
-            "Landscape": "landscape",
-            "Reverse Landscape": "reverse_landscape",
-            "Sensor Landscape (2-way)": "sensor_landscape",
-            "Portrait (One-handed)": "portrait"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Custom Press-and-Hold Speed",
-      "description": "Customizes the temporary press-and-hold playback speedup rate (1.5x–3.0x).",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultHoldSpeedX10",
-          "title": "Default press-and-hold speed",
-          "description": "Initial playback speed when pressing and holding the player screen (changeable live in Settings).",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 20,
-          "values": {
-            "1.5x (Stock)": 15,
-            "2.0x": 20,
-            "2.5x": 25,
-            "3.0x": 30
-          }
         }
       ]
     },
@@ -4409,13 +4109,13 @@
         {
           "key": "iconPreset",
           "title": "Initial launcher icon preset",
-          "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora).",
+          "description": "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "prism",
+          "default": "stock",
           "values": {
-            "Stock Pinwheel": "stock",
-            "KazeXor Prism Aperture (Default)": "prism",
+            "Stock Pinwheel (Default)": "stock",
+            "KazeXor Prism Aperture": "prism",
             "AMOLED Pure Black": "amoled",
             "Emerald Optical": "emerald",
             "Cyber Indigo": "indigo",
@@ -5121,84 +4821,10 @@
       "options": []
     },
     {
-      "name": "Disable Haptic & Vibration Feedback",
-      "description": "Silences View, Compose, and Vibrator haptic feedback across the Netflix UI.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Disable Player Pause Timeout",
       "description": "Prevents the player from exiting back to browse after being paused for a long time.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable Smart Downloads",
-      "description": "Prevents unrequested Smart Downloads and Downloads For You background downloads.",
-      "default": true,
-      "category": "02 · Ads & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.netflix.mediaclient",
@@ -5480,43 +5106,6 @@
       "options": []
     },
     {
-      "name": "Double-Back to Exit App",
-      "description": "Requires pressing Back twice on the root screen to avoid accidental app exits.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Double-Back to Exit Navigation Guard",
       "description": "Requires pressing Back twice on MapsActivity so accidental back gestures never abort active navigation.",
       "default": true,
@@ -5755,43 +5344,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Enable Split-Screen Multi-Window",
-      "description": "Allows Netflix to run in Android split-screen and freeform multi-window modes.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -7702,6 +7254,42 @@
       "options": []
     },
     {
+      "name": "Free Jam Hosting & Listen-Along Lab",
+      "description": "Unlocks 6 hidden Spotify Jam & social listening flags (Free Jam hosting, Listen-Along lists, in-car Jam invites, Blend add-to, advanced curation) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Free voice playback speed (0.75x-3.0x)",
       "description": "Unlocks custom voice note playback speeds from 0.75x up to 3.0x via Android MediaPlayer PlaybackParams with a Liquid Glass speed picker. [Toggle in Settings: Live]",
       "default": true,
@@ -8802,43 +8390,6 @@
       ]
     },
     {
-      "name": "Hide Content Advisory Overlays",
-      "description": "Hides age rating and content advisory banners at the start of playback.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hide Create (+) navigation entry",
       "description": "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in Aurora Hub).",
       "default": true,
@@ -9833,43 +9384,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "Horizontal Swipe-to-Seek Scrubbing",
-      "description": "Adds MX-Player-style horizontal drag-to-seek scrubbing with accidental-tap guard.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Icon-only bottom navigation bar",
@@ -11325,6 +10839,52 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Instagram Custom Launcher Icon",
+      "description": "Replaces Instagram's launcher logo with any custom PNG/WebP icon path or switches to one of 13 built-in designer icons (Throwback, Neon, Flame, Floral, Kpop, Metal, Slime, etc.). [Packaging option: static + live switcher]",
+      "default": false,
+      "category": "08 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.android",
+          "name": "Instagram",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#E1306C",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.58.163",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "customIconPath",
+          "title": "Custom PNG/WebP icon path (optional)",
+          "description": "Absolute path to a square 192x192+ PNG/WebP file to replace Instagram's mipmap launcher icons.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "presetIcon",
+          "title": "Built-in Instagram Designer Icon Preset",
+          "description": "Choose: default, throwback, neon, flame, floral, kpop, metal, slime, felipe, haruko, humberto, ricky, uzo, or zipeng.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "default",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Instagram Custom Typeface & Apple Emoji Pack",
@@ -14766,33 +14326,6 @@
       "options": []
     },
     {
-      "name": "Instagram Pin Saved Shortcut on Tab Bar",
-      "description": "Adds a quick Saved collections shortcut directly onto the bottom navigation bar. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
-      "category": "04 · Appearance & Layout",
-      "compatiblePackages": [
-        {
-          "packageName": "com.instagram.android",
-          "name": "Instagram",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#E1306C",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Instagram Pinch-to-Zoom & Full-Res Photo Viewer",
       "description": "Unlocks full-resolution image display, pinch/long-press zoom on feed, comments, and Reels, plus full-screen profile avatar inspection. [Off by default, toggle live in Aurora Hub]",
       "default": true,
@@ -17248,45 +16781,8 @@
       "options": []
     },
     {
-      "name": "Keep End Credits Full-Screen",
-      "description": "Stops end-credits from shrinking into tiny post-play boxes.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep Screen Awake & Sleep Timer",
-      "description": "Keeps the screen awake during playback and adds an end-of-episode sleep timer.",
+      "name": "Keep Screen Awake, Brightness & Controls Timeout",
+      "description": "Sleep timer & keep-awake, preserve system brightness, cinema night filter, custom controls timeout, and hide content advisory.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -17474,43 +16970,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Late-Night Grayscale Browse Filter",
-      "description": "Applies a Widevine-L1-safe grayscale filter to the browse UI for late-night viewing.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -18581,8 +18040,8 @@
       "options": []
     },
     {
-      "name": "MX Vertical Brightness & Volume Swipes",
-      "description": "Adds MX-Player-style vertical edge swipes for brightness and volume with tunable sensitivity (50%–180%).",
+      "name": "MX Brightness/Volume Swipes, Seek & Touch Lock",
+      "description": "Vertical brightness/volume swipes, horizontal swipe-to-seek, custom double-tap & volume-key seek, and 1-tap child touch lock.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -18615,26 +18074,7 @@
           ]
         }
       ],
-      "options": [
-        {
-          "key": "swipeBrightness",
-          "title": "Left-side brightness swipe",
-          "description": "Vertical drag on the left half of the player adjusts screen brightness.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "swipeVolume",
-          "title": "Right-side volume swipe",
-          "description": "Vertical drag on the right half of the player adjusts media volume.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
-        }
-      ]
+      "options": []
     },
     {
       "name": "MX-style edge brightness & volume viewer gestures",
@@ -19877,6 +19317,42 @@
       "options": []
     },
     {
+      "name": "Multi-Language Lyrics, Stickers & Car Lab",
+      "description": "Unlocks 8 hidden Spotify Lyrics client flags (multi-language translation, fullscreen anywhere, offline lyrics, stickers, Car Player lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Multi-Touch Navigation Zoom Controls (+/-)",
       "description": "Adds a clean-room floating +/- zoom cluster synthesizing smooth two-finger pinch gestures across all Google Maps versions.",
       "default": true,
@@ -19971,6 +19447,42 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Music Videos & Full-Length Switch Lab",
+      "description": "Unlocks 7 hidden Spotify Music Video client flags (animated Audio/MV switch, full-length MVs, settings toggle, MV lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -20767,62 +20279,6 @@
       "options": []
     },
     {
-      "name": "Offline Download & Surround Tweaks",
-      "description": "Unlocks multi-channel surround audio for offline downloads and keeps download features enabled.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "multiChannelAudio",
-          "title": "Enable multi-channel offline audio",
-          "description": "Force DeviceConfigData.multiChannelOffline to true.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "forceEnableOffline",
-          "title": "Ignore server offline-disabled flag",
-          "description": "Override OfflineConfig.isOfflineFeatureDisabled to false.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
-        }
-      ]
-    },
-    {
       "name": "Offline GPX Recorder, Importer & Waypoint Notes Vault",
       "description": "Records GPS tracks to GPX 1.1 offline, imports external GPX waypoints, and stores private categorized waypoint & route stop notes completely offline.",
       "default": true,
@@ -21059,43 +20515,6 @@
       "options": []
     },
     {
-      "name": "Offline Watchlist & Episode Notes",
-      "description": "Saves personal watchlists, ratings, and episode notes completely offline with TXT/JSON export.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "On-Device Image OCR & Offline QR Scanner",
       "description": "Extracts Vietnamese/English text and scans QR / VietQR codes directly from chat images with zero cloud upload.",
       "default": true,
@@ -21122,43 +20541,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "On-Device Scene Timestamp Bookmarks",
-      "description": "Saves up to 32 timestamped scene bookmarks per title locally on device.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -21447,43 +20829,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Per-Device Audio DSP Profiles",
-      "description": "Remembers separate audio boost and EQ profiles for Headphones, Speaker, and Bluetooth.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -22156,8 +21501,8 @@
       "options": []
     },
     {
-      "name": "Player Studio Toolbox, A-B Loop & Anki",
-      "description": "Draggable Spatial Glass in-player toolbox with precision A-B dialogue loop, -3s @ 0.75x quote study lab, Anki .csv export, and Watch Wrapped.",
+      "name": "Player Orientation & System Rotation Lock",
+      "description": "Customizes player orientation lock (landscape/portrait/sensor) and respects Android system auto-rotate lock.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -22190,17 +21535,44 @@
           ]
         }
       ],
-      "options": [
+      "options": []
+    },
+    {
+      "name": "Player Toolbox, A-B Loop, Bookmarks & Downloads",
+      "description": "In-player Studio Toolbox with A-B loop, Anki export, scene timestamp bookmarks, surround offline downloads, and Smart Downloads blocker.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
         {
-          "key": "showPlayerToolboxPill",
-          "title": "Show draggable Studio pill inside player",
-          "description": "Displays a subtle translucent floating pill inside PlayerActivity for 1-tap A-B Loop and quick settings.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.95.0 build 3 74836",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
         }
-      ]
+      ],
+      "options": []
     },
     {
       "name": "Podcast Transcript & Video PiP Lab",
@@ -22373,43 +21745,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "Preserve System Screen Brightness",
-      "description": "Prevents Netflix from overriding your system brightness level.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Preserve classic floating chat heads",
@@ -23304,43 +22639,6 @@
       "options": []
     },
     {
-      "name": "Respect System Rotation Lock",
-      "description": "Forces the player to respect Android's system auto-rotation lock setting.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Restore Creations & Made-for-You archive",
       "description": "Re-enables classic Made-for-You Creations cards, saved creations buttons, and raw creation downloads, paired with an offline Creations Archive exporter inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
       "default": true,
@@ -23567,69 +22865,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Safe-Listening Ear Health Guard",
-      "description": "Protects hearing with configurable maximum volume limits and safe-listening alerts.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "earHealthThresholdMin",
-          "title": "High-volume exposure threshold (minutes)",
-          "description": "Continuous headphone/Bluetooth playback minutes at >= 80% volume before alerting.",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 45,
-          "values": {
-            "15 min": 15,
-            "30 min": 30,
-            "45 min": 45,
-            "60 min": 60,
-            "90 min": 90,
-            "120 min": 120
-          }
-        },
-        {
-          "key": "earHealthAutoStepDown",
-          "title": "Auto gentle volume step-down (-15%)",
-          "description": "When threshold is reached, gently reduce STREAM_MUSIC by 15% if the output volume is adjustable.",
-          "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": false,
-          "values": null
-        }
-      ]
     },
     {
       "name": "Sanitize Shared Tracking Links",
@@ -24011,6 +23246,53 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Side-by-Side Netflix Clone Package",
+      "description": "[Opt-In] • Renames package ID (default: com.netflix.mediaclient.x0r) so patched Netflix installs beside stock Netflix.",
+      "default": false,
+      "category": "05 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.95.0 build 3 74836",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "clonePackageName",
+          "title": "Clone package name",
+          "description": "Target Android applicationId for side-by-side installation.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.netflix.mediaclient.x0r",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Side-by-side app clone",
@@ -24451,6 +23733,42 @@
       "options": []
     },
     {
+      "name": "Smart audio-ad automatic volume mute",
+      "description": "Automatically mutes media volume whenever a server-injected audio ad plays and restores volume immediately when real music resumes (live-toggleable in Aurora Hub).",
+      "default": true,
+      "category": "01 · Ads & Upsell Blocker",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Smart auto-reply & quiet mode",
       "description": "Automatically replies to incoming messages matching your keyword rules or active Quiet Mode schedule via standard Android RemoteInput direct-reply with per-thread cooldown and anti-loop protection. [Toggle in Settings: Live]",
       "default": true,
@@ -24597,6 +23915,43 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Split-Screen, Double-Back Exit & Watchlist Notes",
+      "description": "Enables split-screen multi-window, double-back exit guard, haptic feedback silencer, and offline watchlist/episode notes.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.95.0 build 3 74836",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -25019,59 +24374,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Stereo Left/Right Channel Balance",
-      "description": "Adjusts live left/right stereo channel balance (-100% to +100%) on ExoPlayer AudioTrack.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "defaultAudioBalancePct",
-          "title": "Default stereo balance (%)",
-          "description": "Initial Left/Right channel bias (-100 = full left, 0 = balanced, +100 = full right).",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 0,
-          "values": {
-            "100% Left": -100,
-            "50% Left": -50,
-            "Center (0%)": 0,
-            "50% Right": 50,
-            "100% Right": 100
-          }
-        }
-      ]
     },
     {
       "name": "Sticker/GIF Saver, Hidden Packs & Compact Tray",
@@ -25768,43 +25070,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Thermal Playback Refresh Governor",
-      "description": "Dynamically paces UI refresh rates during playback to reduce heat and battery drain.",
-      "default": true,
-      "category": "03 · Appearance & Categories",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
               "description": null
             }
           ]
@@ -27213,57 +26478,6 @@
       "options": []
     },
     {
-      "name": "Volume-Key Long-Press Seeking",
-      "description": "Use hardware volume-up/down long-presses to seek forward and backward (even under Touch Lock).",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "volumeKeyHoldMs",
-          "title": "Long-press hold duration (ms)",
-          "description": "How long to hold Volume Up/Down before triggering a relative seek.",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 450,
-          "values": {
-            "350 ms (Fast)": 350,
-            "450 ms (Balanced)": 450,
-            "600 ms (Relaxed)": 600
-          }
-        }
-      ]
-    },
-    {
       "name": "Volume-Key Zoom, Self-Timer & Remote Shutter",
       "description": "Binds hardware volume buttons to optical zoom or capture, adds a 1–60s self-timer, Bluetooth headset remote shutter, and shake gestures.",
       "default": true,
@@ -27326,43 +26540,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "WCAG AA Subtitle Backdrop Box",
-      "description": "Adds a high-contrast WCAG AA semi-transparent backdrop box behind subtitles.",
-      "default": true,
-      "category": "01 · Playback & Cinema Controls",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Watch-Time Binge Guard & Sparkline",
@@ -27840,7 +27017,7 @@
     },
     {
       "name": "Zero-wait Esperanto ad slot interceptor",
-      "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "description": "Intercepts all 4 Spotify Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses (live-toggleable in Aurora Hub).",
       "default": true,
       "category": "01 · Ads & Upsell Blocker",
       "compatiblePackages": [

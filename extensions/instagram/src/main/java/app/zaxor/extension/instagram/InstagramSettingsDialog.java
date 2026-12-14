@@ -105,6 +105,7 @@ public final class InstagramSettingsDialog {
 
         final LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
+        app.zaxor.aurora.AuroraI18n.applyLayoutDirection(root, app.zaxor.aurora.AuroraI18n.getActiveLanguageMode());
         int padH = Math.round(16 * dp);
         int padV = Math.round(16 * dp);
         AuroraGeometry.applySafeAreaInsets(root, padH, padV, padH, Math.round(24 * dp));

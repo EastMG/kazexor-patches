@@ -151,6 +151,7 @@ public final class FbLiteSettingsDialog {
 
         final LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
+        app.zaxor.aurora.AuroraI18n.applyLayoutDirection(root, app.zaxor.aurora.AuroraI18n.getActiveLanguageMode());
         int padH = AuroraMotion.dp(activity, 16);
         AuroraGeometry.applySafeAreaInsets(
                 root,

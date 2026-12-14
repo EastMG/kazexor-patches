@@ -6,14 +6,13 @@
  * Any redistribution, fork, or derivative work MUST preserve this notice
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
-// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/KeepScreenAwakePatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Keep screen awake + Sleep Timer lifecycle
+// patches/src/main/kotlin/app/zaxor/patches/netflix/playback/PlayerToolboxAndDownloadsPatch.kt
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Consolidated Player Toolbox, A-B Loop, Bookmarks & Downloads
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.zaxor.patches.netflix.ads.applyDisableSmartDownloads
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -21,15 +20,10 @@ import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 
-internal object PlayerActivityFingerprint : Fingerprint(
-    definingClass = "Lcom/netflix/mediaclient/ui/player/PlayerActivity;",
-    name = "onCreate",
-)
-
 @Suppress("unused")
-val keepScreenAwakePatch = patch(
-    name = "Keep Screen Awake & Sleep Timer",
-    description = "Keeps the screen awake during playback and adds an end-of-episode sleep timer.",
+val playerToolboxAndDownloadsPatch = patch(
+    name = "Player Toolbox, A-B Loop, Bookmarks & Downloads",
+    description = "In-player Studio Toolbox with A-B loop, Anki export, scene timestamp bookmarks, surround offline downloads, and Smart Downloads blocker.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -38,10 +32,9 @@ val keepScreenAwakePatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
-        markNetflixFeatureApplied(NetflixFeatureId.KEEP_SCREEN_AWAKE)
-        // Verify PlayerActivity exists in target APK; NetflixLifecycleController already dispatches
-        // onPlayerResume/onPlayerDestroy cleanly via Application.ActivityLifecycleCallbacks (zero double-calls).
-        PlayerActivityFingerprint.methodOrNull
-            ?: throw PatchException("Netflix PlayerActivity not found")
+        applyPlayerABLoop(true)
+        markNetflixFeatureApplied(NetflixFeatureId.SCENE_BOOKMARKS)
+        applyOfflineDownloadTweaks(multiChannelAudio = true, forceEnableOffline = true)
+        applyDisableSmartDownloads()
     }
 }
