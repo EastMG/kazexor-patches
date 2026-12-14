@@ -1,16 +1,20 @@
 <div align="center">
 
-# KazeXor Patches
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kazexor-banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/kazexor-banner-light.svg">
+  <img alt="KazeXor Patches — Aurora X0R v5.1 Spatial Glass" src=".github/assets/kazexor-banner-dark.svg" width="100%">
+</picture>
 
-**Nghiên Cứu Độc Lập & Bộ Bản Vá Android 100% Không Cần Root Cho Hệ Sinh Thái Morphe**
+<br/>
 
 [![Thêm vào Morphe](https://img.shields.io/badge/%E2%9E%95_TH%C3%8AM_V%C3%80O_MORPHE_(1_CH%E1%BA%A0M)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![815 Patches · 9 Apps](https://img.shields.io/badge/815_B%E1%BA%A3n_V%C3%A1-9_%E1%BB%A8ng_D%E1%BB%A5ng-10B981?style=for-the-badge)
+![1216 Patches · 20 Apps](https://img.shields.io/badge/1%2C216_B%E1%BA%A3n_V%C3%A1-20_%E1%BB%A8ng_D%E1%BB%A5ng-10B981?style=for-the-badge)
 ![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
 ![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Ng%C3%B4n_Ng%E1%BB%AF-0EA5E9?style=for-the-badge)
 
-[**➕ Thêm vào Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [**🔬 Nghiên Cứu Nổi Bật**](#nghien-cuu-noi-bat) · [**📱 Ứng Dụng Hỗ Trợ**](#ung-dung-ho-tro) · [**📦 Cài Đặt**](#huong-dan-cai-dat) · [**⚖️ Bản Quyền & Luật Sao Chép**](#giay-phep) · [**🇬🇧 English**](#english)
+[**➕ Thêm vào Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [**🔬 Nghiên Cứu Nổi Bật**](#nghien-cuu-noi-bat) · [**📱 20 Ứng Dụng**](#ung-dung-ho-tro) · [**📦 Cài Đặt**](#huong-dan-cai-dat) · [**💬 Thảo Luận**](https://github.com/k4z3x0r/kazexor-patches/discussions) · [**⚖️ Bản Quyền**](#giay-phep) · [**🇬🇧 English**](#english)
 
 </div>
 
@@ -137,7 +141,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/%E2%9E%95_ADD_TO_MORPHE_(1--TAP)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![815 Patches · 9 Apps](https://img.shields.io/badge/815_Patches-9_Apps-10B981?style=for-the-badge)
+![1216 Patches · 20 Apps](https://img.shields.io/badge/1%2C216_Patches-20_Apps-10B981?style=for-the-badge)
 ![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
 ![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Languages-0EA5E9?style=for-the-badge)
 
