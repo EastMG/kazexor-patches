@@ -89,6 +89,103 @@ internal val SPOTIFY_LAB_JAM_SOCIAL_FLAGS = listOf(
     "advanced_curation_enabled",
 )
 
+internal val SPOTIFY_LAB_DIRECT_CHAT_FLAGS = listOf(
+    "chat_enabled",
+    "can_send_message",
+    "creator_element_group_chat",
+    "npv_floating_chat_enabled",
+    "tabbed_chat_header_enabled",
+    "sticker_chat_preview_enabled",
+    "chat_playlist_header_enabled",
+    "minichat_enabled",
+    "minichat_thinking_glow_enabled",
+    "use_chat_playlist_generation",
+    "realtime_voice_enabled",
+)
+
+internal val SPOTIFY_LAB_DJ_MIXING_FLAGS = listOf(
+    "mixing_transition_enabled",
+    "add_to_playlist_in_transition_edit_sheet_enabled",
+    "copy_selected_speeds_and_transitions_enabled",
+    "curate_transitions_in_ac",
+    "share_button_in_transition_edit_sheet_enabled",
+    "transition_save_to_non_mixed_enabled",
+    "enable_prompted_playlist_provider_registration",
+    "enable_prompt_suggestions",
+    "modify_prompt_enabled",
+    "mixing_shimmer_for_prompted_playlists_enabled",
+)
+
+internal val SPOTIFY_LAB_SNAKE_GESTURES_FLAGS = listOf(
+    "cover_art_snake_enabled",
+    "swipe_to_queue_enabled",
+    "tap_to_mute_gesture_enabled",
+    "enable_multitap_seek_square_cover_art",
+    "enable_playlist_episode_swipe_actions",
+    "use_quick_settings_grid",
+    "recently_played_grid_enabled",
+    "one_click_clip_creation_enabled",
+)
+
+internal val SPOTIFY_LAB_CURATOR_COMMENTS_FLAGS = listOf(
+    "playlist_curator_stats_enabled",
+    "enable_live_follower_count",
+    "listening_party_card_enabled",
+    "social_handle_enabled",
+    "settings_username_social_handle_enabled",
+    "show_social_radar_status_indicator",
+    "enable_comments_card",
+    "enable_comments_npv_widget",
+    "clip_notes_enabled",
+)
+
+internal val SPOTIFY_LAB_VISUAL_ICONS_FLAGS = listOf(
+    "custom_app_icons_enabled",
+    "dynamic_daylist_app_icon_enabled",
+    "enable_dynamic_colors",
+    "customizable_widget",
+    "folder_stacked_artwork_enabled",
+    "home_condensed_shortcuts_enabled",
+)
+
+internal val SPOTIFY_LAB_BEAT_QUEUE_FLAGS = listOf(
+    "beat_matched_repeat_enabled",
+    "is_swipe_to_play_next_in_queue_enabled",
+    "is_queue_peek_persistent_enabled",
+    "floating_skip_ahead_button",
+    "enable_reshuffle",
+    "enable_remote_downloads",
+)
+
+internal val SPOTIFY_LAB_IMPORT_BLENDS_FLAGS = listOf(
+    "import_music_entry_point_enabled",
+    "import_progress_enabled",
+    "import_notifications_enabled",
+    "group_blends_enabled",
+    "hide_from_blend_enabled",
+    "daylist_snapshot_enabled",
+    "enable_auto_create_playlist",
+    "content_filter_stacking_enabled",
+    "filter_reordering_enabled",
+    "embedded_sort_bottom_sheet_enabled",
+)
+
+internal val SPOTIFY_LAB_SMART_GLASSES_FLAGS = listOf(
+    "glasses_detection_enabled",
+    "glasses_projected_experience_enabled",
+    "enable_notifying_wearos_watch",
+)
+
+internal val SPOTIFY_LAB_INTERNAL_DEBUG_FLAGS = listOf(
+    "enable_debug_tools",
+    "enable_debug_view_overlay",
+    "enable_debug_metrics",
+    "show_debug_info",
+    "connection_quality_report_enabled",
+    "traffic_stats_enabled",
+    "remote_debugging_enabled",
+)
+
 @Suppress("unused")
 val spotifyKaraokeVocalLabPatch = patch(
     name = "Karaoke Vocal Isolation Lab",
@@ -269,6 +366,213 @@ val spotifyJamSocialLabPatch = patch(
             forceTrue = true,
             requireAtLeast = 4,
             labelPrefix = "zx_lab_jam",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyDirectChatMinichatLabPatch = patch(
+    name = "Spotify Direct Chat & AI MiniChat Lab",
+    description = "Unlocks 11 hidden Spotify chat & AI assistant flags (Direct Chat, Group Chat, floating NPV chat, AI MiniChat playlist generation, realtime voice) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_DIRECT_CHAT_MINICHAT)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_DIRECT_CHAT_FLAGS,
+            predicateMethod = "isLabDirectChatMinichatEnabled",
+            forceTrue = true,
+            requireAtLeast = 6,
+            labelPrefix = "zx_lab_chat",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyDjMixingAiPlaylistLabPatch = patch(
+    name = "DJ Mixing Transitions & AI Playlist Lab",
+    description = "Unlocks 10 hidden Spotify DJ transition editor & AI Prompted Playlist flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_DJ_MIXING_AI_PLAYLIST)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_DJ_MIXING_FLAGS,
+            predicateMethod = "isLabDjMixingAiPlaylistEnabled",
+            forceTrue = true,
+            requireAtLeast = 6,
+            labelPrefix = "zx_lab_djmix",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifySnakePowerGesturesLabPatch = patch(
+    name = "Cover Art Snake Game & Power Gestures Lab",
+    description = "Unlocks Spotify's hidden Cover Art Snake mini-game, swipe-to-queue, tap-to-mute, multitap cover seek, and quick-settings grid with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_SNAKE_POWER_GESTURES)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_SNAKE_GESTURES_FLAGS,
+            predicateMethod = "isLabSnakePowerGesturesEnabled",
+            forceTrue = true,
+            requireAtLeast = 5,
+            labelPrefix = "zx_lab_snake",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifySocialCuratorCommentsLabPatch = patch(
+    name = "Curator Stats, Listening Party & Comments Lab",
+    description = "Unlocks 9 hidden Spotify social & analytics flags (Playlist Curator Stats, live follower count, Listening Party, Social Handle, comments, clip notes) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_SOCIAL_CURATOR_COMMENTS)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_CURATOR_COMMENTS_FLAGS,
+            predicateMethod = "isLabSocialCuratorCommentsEnabled",
+            forceTrue = true,
+            requireAtLeast = 6,
+            labelPrefix = "zx_lab_curator",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyVisualIconsColorsLabPatch = patch(
+    name = "Custom Icons, Dynamic Colors & Widget Lab",
+    description = "Unlocks 6 hidden Spotify appearance flags (official Custom App Icons, Dynamic Daylist icon, Material You Dynamic Colors, customizable widget, stacked folder artwork) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_VISUAL_ICONS_COLORS)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_VISUAL_ICONS_FLAGS,
+            predicateMethod = "isLabVisualIconsColorsEnabled",
+            forceTrue = true,
+            requireAtLeast = 4,
+            labelPrefix = "zx_lab_icons",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyBeatRepeatProQueueLabPatch = patch(
+    name = "Beat-Matched Repeat & Pro Queue Lab",
+    description = "Unlocks 6 hidden Spotify playback flags (Beat-Matched Repeat, swipe-to-play-next, persistent Queue Peek, floating skip-ahead, Reshuffle, remote downloads) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_BEAT_REPEAT_PRO_QUEUE)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_BEAT_QUEUE_FLAGS,
+            predicateMethod = "isLabBeatRepeatProQueueEnabled",
+            forceTrue = true,
+            requireAtLeast = 4,
+            labelPrefix = "zx_lab_beat",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyImportBlendsFiltersLabPatch = patch(
+    name = "Import Music, Group Blends & Smart Filters Lab",
+    description = "Unlocks 10 hidden Spotify library flags (official Import Music tool, Group Blends, hide-from-Blend, Daylist snapshots, stacked content filters) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_IMPORT_BLENDS_FILTERS)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_IMPORT_BLENDS_FLAGS,
+            predicateMethod = "isLabImportBlendsFiltersEnabled",
+            forceTrue = true,
+            requireAtLeast = 6,
+            labelPrefix = "zx_lab_import",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifySmartGlassesWearLabPatch = patch(
+    name = "Smart Glasses & WearOS Companion Lab",
+    description = "Unlocks 3 hidden Spotify wearable flags (Smart Glasses detection, projected glasses mode, WearOS watch companion notifications) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_SMART_GLASSES_WEAR)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_SMART_GLASSES_FLAGS,
+            predicateMethod = "isLabSmartGlassesWearEnabled",
+            forceTrue = true,
+            requireAtLeast = 2,
+            labelPrefix = "zx_lab_glasses",
+        )
+    }
+}
+
+@Suppress("unused")
+val spotifyInternalDebugSuiteLabPatch = patch(
+    name = "Spotify Internal Developer & Debug Tools Lab",
+    description = "Unlocks 7 hidden Spotify internal developer flags (Debug Tools, Debug View overlay, metrics, network quality & traffic stats, remote debugging) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R]",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_SPOTIFY)
+    dependsOn(spotifySettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markSpotifyFeatureApplied(SpotifyFeatureId.LAB_INTERNAL_DEBUG_SUITE)
+        hookRemoteConfigBooleanFlags(
+            flagKeys = SPOTIFY_LAB_INTERNAL_DEBUG_FLAGS,
+            predicateMethod = "isLabInternalDebugSuiteEnabled",
+            forceTrue = true,
+            requireAtLeast = 4,
+            labelPrefix = "zx_lab_debug",
         )
     }
 }
