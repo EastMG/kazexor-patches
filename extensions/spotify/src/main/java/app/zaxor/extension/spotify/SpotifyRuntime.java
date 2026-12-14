@@ -69,6 +69,8 @@ public final class SpotifyRuntime {
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
     private static final AtomicInteger STARTED_COUNT = new AtomicInteger(0);
+    private static final java.util.WeakHashMap<Activity, android.view.ViewTreeObserver.OnGlobalLayoutListener> SETTINGS_WATCHERS =
+            new java.util.WeakHashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final Set<Window> OWNED_KEEP_AWAKE =
             Collections.newSetFromMap(new WeakHashMap<Window, Boolean>());
@@ -152,6 +154,7 @@ public final class SpotifyRuntime {
                         applyWindowEnhancements(activity);
                         SpotifyProAudioSuite.applyAccentThemeToActivity(activity);
                         syncExclusiveSettingsEntry(activity);
+                        installSettingsFragmentWatcher(activity);
                         maybeShowFirstHubDiscoveryHint(activity);
                         if (activity.getWindow() != null) {
                             activity.getWindow().getDecorView().postDelayed(
@@ -540,12 +543,16 @@ public final class SpotifyRuntime {
     }
 
     private static boolean hasVisibleSettingsHeader(View root, int depth, int maxY) {
-        if (root == null || depth > 14 || root.getVisibility() != View.VISIBLE) return false;
+        if (root == null || depth > 18 || root.getVisibility() != View.VISIBLE) return false;
         if (root instanceof android.widget.TextView) {
             CharSequence cs = ((android.widget.TextView) root).getText();
             if (cs != null) {
                 String t = cs.toString().trim();
-                if ("Settings".equalsIgnoreCase(t) || "Cài đặt".equalsIgnoreCase(t) || "Preferences".equalsIgnoreCase(t)) {
+                if ("Settings".equalsIgnoreCase(t)
+                        || "Cài đặt".equalsIgnoreCase(t)
+                        || "Settings and privacy".equalsIgnoreCase(t)
+                        || "Cài đặt và quyền riêng tư".equalsIgnoreCase(t)
+                        || "Preferences".equalsIgnoreCase(t)) {
                     int[] loc = new int[2];
                     root.getLocationInWindow(loc);
                     if (loc[1] >= 0 && loc[1] <= maxY) return true;
@@ -559,6 +566,39 @@ public final class SpotifyRuntime {
             }
         }
         return false;
+    }
+
+    /**
+     * Spotify renders its Settings screen as a Fragment inside MainActivity (without firing a new
+     * onActivityResumed). This throttled layout watcher mounts the exclusive "Spotify X0R" row as
+     * soon as Settings becomes visible and detaches it cleanly when navigating back.
+     */
+    private static void installSettingsFragmentWatcher(final Activity activity) {
+        if (activity == null || activity instanceof SpotifySettingsActivity) return;
+        Window w = activity.getWindow();
+        final View decor = w != null ? w.getDecorView() : null;
+        if (decor == null) return;
+        synchronized (SETTINGS_WATCHERS) {
+            if (SETTINGS_WATCHERS.containsKey(activity)) return;
+            final long[] lastCheckMs = new long[] { 0L };
+            final WeakReference<Activity> actRef = new WeakReference<>(activity);
+            android.view.ViewTreeObserver.OnGlobalLayoutListener listener = () -> {
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - lastCheckMs[0] < 450L) return;
+                lastCheckMs[0] = now;
+                Activity act = actRef.get();
+                if (act == null || act.isFinishing() || act.isDestroyed()) return;
+                syncExclusiveSettingsEntry(act);
+            };
+            try {
+                android.view.ViewTreeObserver vto = decor.getViewTreeObserver();
+                if (vto != null && vto.isAlive()) {
+                    vto.addOnGlobalLayoutListener(listener);
+                    SETTINGS_WATCHERS.put(activity, listener);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     private static void syncExclusiveSettingsEntry(final Activity activity) {
