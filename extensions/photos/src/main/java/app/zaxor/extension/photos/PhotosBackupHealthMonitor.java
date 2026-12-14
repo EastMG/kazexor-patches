@@ -473,6 +473,19 @@ public final class PhotosBackupHealthMonitor {
             if (!dbFound && totalBackedUp() == 0) return "";
             return vi ? (totalBackedUp() + " đã sao lưu") : (totalBackedUp() + " backed up");
         }
+
+        public String formatCompactCloudSummary(boolean vi) {
+            if (!dbFound && totalBackedUp() == 0) return "";
+            return vi
+                    ? ("\u2601\uFE0F Tổng " + totalBackedUp() + " (" + backedUpPhotos + " ảnh · " + backedUpVideos + " video)")
+                    : ("\u2601\uFE0F Total " + totalBackedUp() + " (" + backedUpPhotos + " photos · " + backedUpVideos + " videos)");
+        }
+    }
+
+    private static volatile CloudBackupCount sLastCloudBackupCount = null;
+
+    public static CloudBackupCount getCachedCloudBackupCount() {
+        return sLastCloudBackupCount;
     }
 
     public static final class LocalCloudDeltaReport {
@@ -536,7 +549,11 @@ public final class PhotosBackupHealthMonitor {
                 }
             }
         }
-        return new CloudBackupCount(photos, videos, found);
+        CloudBackupCount result = new CloudBackupCount(photos, videos, found);
+        if (found || result.totalBackedUp() > 0) {
+            sLastCloudBackupCount = result;
+        }
+        return result;
     }
 
     private static int[] queryRemoteMediaCounts(SQLiteDatabase db) {
