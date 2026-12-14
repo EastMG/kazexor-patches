@@ -12,6 +12,7 @@
 package app.zaxor.extension.spotify;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 
 import java.util.Collections;
 import java.util.Set;
@@ -286,6 +287,40 @@ public final class SpotifyHooks {
         boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ZERO_AD_ID_PRIVACY);
         if (on) hit("zero_ad_id");
         return on;
+    }
+
+    public static boolean isBlockImagesEnabled() {
+        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ULTRA_LITE_IMAGE_BLOCKER);
+        if (on) hit("block_images");
+        return on;
+    }
+
+    public static Drawable filterImageDrawable(Drawable original) {
+        if (original != null && isBlockImagesEnabled()) {
+            return null;
+        }
+        return original;
+    }
+
+    public static boolean isAndroidAutoCallerAllowed(String callerPkg) {
+        return isAndroidAutoCallerAllowed(callerPkg, false);
+    }
+
+    public static boolean isAndroidAutoCallerAllowed(String callerPkg, boolean originalAllowed) {
+        if (originalAllowed) return true;
+        if (callerPkg == null || !SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ANDROID_AUTO_CAR_BRIDGE)) {
+            return false;
+        }
+        String p = callerPkg.trim();
+        boolean allowed = "com.google.android.projection.gearhead".equals(p)
+                || "com.google.android.apps.auto.dhu".equals(p)
+                || "com.google.android.embedded.projection".equals(p)
+                || "gb.xxy.hr".equals(p)
+                || "com.spotify.auto.mediatest".equals(p)
+                || p.startsWith("com.google.android.gms")
+                || p.startsWith("com.android.car");
+        if (allowed) hit("android_auto");
+        return allowed;
     }
 
     public static boolean shouldBlockInAppMessages(Context ctx) {

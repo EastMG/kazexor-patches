@@ -173,4 +173,24 @@ public class SpotifySuiteEngineTest {
         assertFalse(SpotifyAudioGuard.isAdTrackMetadata("spotify:track:4cOdK2wGLETKBW3PvgPWqT", "Never Gonna Give You Up", "Rick Astley"));
         assertFalse(SpotifyAudioGuard.isAdTrackMetadata("spotify:episode:123", "Podcast Ep 1", "Host"));
     }
+
+    @Test
+    public void proEcosystemSuiteFisherYatesVinylAccentLanAndAuto() {
+        List<String> src = java.util.Arrays.asList("a", "b", "c", "d", "e", "f");
+        List<String> shuf = SpotifyProAudioSuite.shuffleFisherYates(src, new java.util.Random(42L));
+        assertEquals(src.size(), shuf.size());
+        assertTrue(shuf.containsAll(src));
+
+        assertEquals(0.82f, SpotifyProAudioSuite.resolveVinylSpeedMultiplier("SLOWED_REVERB"), 0.001f);
+        assertEquals(1.25f, SpotifyProAudioSuite.resolveVinylSpeedMultiplier("NIGHTCORE"), 0.001f);
+        assertEquals(0xFF00E5FF, SpotifyProAudioSuite.resolveAccentColor("CYBER_CYAN"));
+        assertEquals(0xFFFF6600, SpotifyProAudioSuite.resolveAccentColor("#FF6600"));
+        assertTrue(SpotifyProAudioSuite.isValidLanStreamUrl("http://192.168.1.10:4533/rest/stream?id=1"));
+        assertFalse(SpotifyProAudioSuite.isValidLanStreamUrl("ftp://bad.host/file.mp3"));
+
+        SpotifySettings.markApplied(SpotifyPatchFeature.ANDROID_AUTO_CAR_BRIDGE.id);
+        assertTrue(SpotifyHooks.isAndroidAutoCallerAllowed("com.google.android.apps.auto.dhu"));
+        assertTrue(SpotifyHooks.isAndroidAutoCallerAllowed("gb.xxy.hr"));
+        assertFalse(SpotifyHooks.isAndroidAutoCallerAllowed("com.unknown.random.app"));
+    }
 }

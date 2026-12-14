@@ -34,6 +34,15 @@ import app.zaxor.patches.spotify.lyrics.ENHANCED_LYRICS_FLAG_KEYS
 import app.zaxor.patches.spotify.premium.hidePremiumTabPatch
 import app.zaxor.patches.spotify.premium.isPremiumConfigClass
 import app.zaxor.patches.spotify.privacy.AD_ID_INFO_CLASS
+import app.zaxor.patches.spotify.pro.COIL_IMAGE_VIEW_TARGET
+import app.zaxor.patches.spotify.pro.androidAutoCarBridgePatch
+import app.zaxor.patches.spotify.pro.customAccentThemeStudioPatch
+import app.zaxor.patches.spotify.pro.isAndroidAutoAllowlistMethod
+import app.zaxor.patches.spotify.pro.lanServerAudioStreamerPatch
+import app.zaxor.patches.spotify.pro.nowPlayingScrollLockPatch
+import app.zaxor.patches.spotify.pro.trueRandomShufflePlusPatch
+import app.zaxor.patches.spotify.pro.ultraLiteImageBlockerPatch
+import app.zaxor.patches.spotify.pro.vinylPitchReverbDspPatch
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_AUTOMIX_CROSSFADE_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_BEAT_QUEUE_FLAGS
 import app.zaxor.patches.spotify.settings.SPOTIFY_LAB_CURATOR_COMMENTS_FLAGS
@@ -136,6 +145,13 @@ class SpotifyPatchLogicTest {
         assertTrue(spotifyLyricsProLabPatch.default)
         assertTrue(spotifyJamSocialLabPatch.default)
         assertTrue(spoofSpotifySignaturePatch.default)
+        assertTrue(androidAutoCarBridgePatch.default)
+        assertTrue(ultraLiteImageBlockerPatch.default)
+        assertTrue(nowPlayingScrollLockPatch.default)
+        assertTrue(trueRandomShufflePlusPatch.default)
+        assertTrue(customAccentThemeStudioPatch.default)
+        assertTrue(vinylPitchReverbDspPatch.default)
+        assertTrue(lanServerAudioStreamerPatch.default)
         assertTrue(!oledThemePatch.default)
         assertTrue(!spotifyClonePackagePatch.default)
         assertTrue(!customSpotifyAppNamePatch.default)
@@ -149,7 +165,7 @@ class SpotifyPatchLogicTest {
             .filter { it.type == String::class.java }
             .map { it.get(null) as String }
             .toSet()
-        assertEquals(63, ktIds.size, "Expected 63 Spotify feature IDs")
+        assertEquals(70, ktIds.size, "Expected 70 Spotify feature IDs")
         assertEquals(ktIds, javaIds, "SpotifyFeatureId and SpotifyPatchFeature enum must match 1:1")
 
         val matrixText = File(root, "docs/FEATURE_GAP_MATRIX.json").readText(Charsets.UTF_8)
@@ -167,8 +183,8 @@ class SpotifyPatchLogicTest {
                 if (n.lowercase() in externalNames) collisions += "$n (${f.name})"
             }
         }
-        assertEquals(63, names.size, "Expected 63 Spotify patches")
-        assertEquals(63, names.toSet().size, "Duplicate Spotify patch names found")
+        assertEquals(70, names.size, "Expected 70 Spotify patches")
+        assertEquals(70, names.toSet().size, "Duplicate Spotify patch names found")
         assertEquals(emptyList(), collisions, "Spotify patch name collision with external matrix: $collisions")
 
         // Also confirm ZERO raw reflection in extensions/spotify
@@ -194,6 +210,8 @@ class SpotifyPatchLogicTest {
         assertEquals(1, classes.count { cd -> cd.methods.any(::isCapturePolicyHelper) }, "Capture policy helper must match uniquely")
 
         assertNotNull(classes.firstOrNull { it.type == AD_ID_INFO_CLASS })
+        assertNotNull(classes.firstOrNull { it.type == COIL_IMAGE_VIEW_TARGET })
+        assertTrue(classes.any { cd -> cd.methods.any(::isAndroidAutoAllowlistMethod) }, "Android Auto allowlist method must match in real DEX")
         assertNotNull(classes.firstOrNull { it.type == "Lcom/spotify/casita/v1/resolved/HomeStructure;" })
         assertNotNull(classes.firstOrNull { it.type == "Lcom/spotify/browsita/v1/resolved/BrowseStructure;" })
 

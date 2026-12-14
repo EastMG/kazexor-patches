@@ -59,6 +59,10 @@ public final class SpotifySettings {
     public static final String KEY_QUICK_PINS_JSON = "sp_quick_pins_json";
     public static final String KEY_PILL_X_FRAC = "sp_pill_x_frac";
     public static final String KEY_PILL_Y_FRAC = "sp_pill_y_frac";
+    public static final String KEY_ACCENT_PRESET = "sp_accent_preset";
+    public static final String KEY_ACCENT_CUSTOM_HEX = "sp_accent_custom_hex";
+    public static final String KEY_VINYL_PRESET = "sp_vinyl_preset";
+    public static final String KEY_LAN_SERVER_URL = "sp_lan_server_url";
 
     // Hidden Features Lab (bytecode-verified RemoteConfig boolean groups; opt-in live toggles)
     public static final String KEY_LAB_KARAOKE = "sp_lab_karaoke_vocal_removal";

@@ -479,6 +479,83 @@ public enum SpotifyPatchFeature {
             "Giả lập chữ ký chứng chỉ gốc của Spotify cho các bước kiểm tra nội bộ (AdaptiveAuth, ClientIdentity, GMS), sửa lỗi Home trắng / thử lại.",
             "Restores Spotify's official signing certificate for self-package signature checks on re-signed builds, fixing blank Home and auth errors."
     ),
+    ANDROID_AUTO_CAR_BRIDGE(
+            "android_auto_car_bridge",
+            "sp_android_auto_car_bridge",
+            true,
+            Section.SETUP,
+            true,
+            "Tương thích Android Auto & Màn hình ô tô (DHU)",
+            "Android Auto & Car Head Unit Bridge",
+            "Mở khóa danh sách caller Android Auto, DHU và Headunit Reloaded trên SpotifyMediaBrowserService để hiển thị và điều khiển ngon lành trên xe hơi.",
+            "Expands SpotifyMediaBrowserService caller allowlist for Android Auto, DHU, and Headunit Reloaded on patched/cloned builds."
+    ),
+    NOW_PLAYING_SCROLL_LOCK(
+            "now_playing_scroll_lock",
+            "sp_now_playing_scroll_lock",
+            false,
+            Section.PLAYBACK_AUDIO,
+            false,
+            "Khóa cuộn dọc màn hình Đang phát (Now Playing)",
+            "Now Playing Vertical Scroll Lock",
+            "Chặn thao tác trượt dọc vô ý trên màn hình Đang phát để không bị kéo xuống Lyrics/About Artist khi đang bấm nút điều khiển.",
+            "Absorbs accidental vertical scroll drags on Now Playing so taps and horizontal track swipes stay rock-solid."
+    ),
+    TRUE_RANDOM_SHUFFLE_PLUS(
+            "true_random_shuffle_plus",
+            "sp_true_random_shuffle_plus",
+            false,
+            Section.PLAYBACK_AUDIO,
+            false,
+            "Trộn nhạc ngẫu nhiên chuẩn Fisher-Yates (Shuffle+)",
+            "True Random Fisher-Yates Queue Shuffler",
+            "Cung cấp bộ trộn ngẫu nhiên không thiên vị chuẩn Fisher-Yates (SecureRandom) cho hàng đợi và ghim nhanh, tránh lặp lại các bài quen mặt.",
+            "Provides unbiased SecureRandom Fisher-Yates queue permutation to break Spotify's repetitive shuffle bias."
+    ),
+    CUSTOM_ACCENT_THEME_STUDIO(
+            "custom_accent_theme_studio",
+            "sp_custom_accent_theme",
+            false,
+            Section.APPEARANCE,
+            false,
+            "Bảng màu chủ đạo & Accent HEX tùy biến",
+            "Custom Accent & Theme Color Studio",
+            "Đổi màu chủ đạo trực tiếp (Cyber Cyan, Sakura Rose, Violet, Amber Gold, Catppuccin hoặc mã HEX riêng) mà không cần vá lại APK.",
+            "Live-switchable accent palette presets (Cyber Cyan, Sakura Rose, Violet, Gold, Catppuccin, or custom #RRGGBB) without re-patching."
+    ),
+    ULTRA_LITE_IMAGE_BLOCKER(
+            "ultra_lite_image_blocker",
+            "sp_ultra_lite_image_blocker",
+            false,
+            Section.PRIVACY_NETWORK,
+            false,
+            "Chế độ Siêu Nhẹ tiết kiệm 4G/5G (Chặn tải ảnh)",
+            "Ultra-Lite Data Saver Image Blocker",
+            "Tắt hiển thị ảnh bìa album/avatar qua Coil3 ImageViewTarget giúp siêu tiết kiệm dung lượng mạng và mượt cho máy yếu.",
+            "Skips remote artwork/avatar rendering in Coil3 ImageViewTarget for maximum mobile-data savings and ultra-light memory use."
+    ),
+    VINYL_PITCH_REVERB_DSP(
+            "vinyl_pitch_reverb_dsp",
+            "sp_vinyl_pitch_reverb_dsp",
+            false,
+            Section.PLAYBACK_AUDIO,
+            false,
+            "Hiệu ứng Vinyl Pitch, Nightcore & Slowed+Reverb",
+            "Vinyl Pitch, Nightcore & Slowed+Reverb DSP",
+            "Hiệu ứng âm thanh không gian PresetReverb chuẩn Android kết hợp cấu hình Slowed+Reverb, Vaporwave, Deep Vinyl & Nightcore.",
+            "Non-root Android PresetReverb DSP with Slowed+Reverb, Vaporwave, Deep Vinyl, and Nightcore speed/pitch profiles."
+    ),
+    LAN_SERVER_AUDIO_STREAMER(
+            "lan_server_audio_streamer",
+            "sp_lan_server_audio_streamer",
+            false,
+            Section.LYRICS_VAULT,
+            false,
+            "Phát nhạc từ Server LAN / NAS cá nhân",
+            "LAN & Personal Server Audio Streamer",
+            "Trình phát trực tiếp luồng nhạc tự host qua HTTP/HTTPS (NAS, Navidrome, Subsonic, WebDAV LAN) ngay trong Spotify Aurora Hub.",
+            "Streams self-hosted HTTP/HTTPS personal audio servers (LAN NAS, Navidrome, Subsonic, WebDAV) directly inside Aurora Hub."
+    ),
     CLONE_PACKAGE(
             "clone_package",
             null,

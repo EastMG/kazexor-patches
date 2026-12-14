@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.143.0** (`main`) · **824 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.144.0-dev.2** (`dev`) · **831 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -792,6 +792,7 @@
 | **120Hz smooth scroll refresh lock** | Requests the highest available display refresh mode (90Hz/120Hz+) on Spotify windows for fluid library scrolling. |
 | **AI AutoMix, Crossfade &amp; Remote EQ Lab** | Unlocks 6 hidden Spotify audio transition &amp; EQ flags (AutoMix, DJ AutoMix, Crossfade, Always-On Equalizer, Remote Device EQ) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **AI DJ Persona v2 &amp; Car Lossless Badge Lab** | Unlocks Spotify's hidden AI DJ Persona v2, DJ voice commentary setting, and Car Lossless audio signifier client flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Android Auto &amp; Car Head Unit Bridge** | Expands SpotifyMediaBrowserService caller verification so patched and cloned Spotify builds work seamlessly on Android Auto, DHU, and Headunit Reloaded. |
 | **Audio Clarity EQ &amp; Loudness Studio** | Provides non-root 5-band Android AudioEffect presets (Bass Boost, Vocal Clarity, Late Night, Acoustic Hi-Fi) and loudness enhancement. |
 | **Auto-pause on disconnect &amp; car auto-play shield** | Instantly pauses playback on headphone/Bluetooth disconnect and suppresses unwanted auto-resume immediately after reconnecting. |
 | **Beat-Matched Repeat &amp; Pro Queue Lab** | Unlocks 6 hidden Spotify playback flags (Beat-Matched Repeat, swipe-to-play-next, persistent Queue Peek, floating skip-ahead, Reshuffle, remote downloads) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
@@ -800,6 +801,7 @@
 | **Clean Spotify tracking share URLs** | Removes tracking parameters (si, utm_*, context) from Spotify links you share or copy. |
 | **Cover Art Snake Game &amp; Power Gestures Lab** | Unlocks Spotify's hidden Cover Art Snake mini-game, swipe-to-queue, tap-to-mute, multitap cover seek, and quick-settings grid with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Curator Stats, Listening Party &amp; Comments Lab** | Unlocks 9 hidden Spotify social &amp; analytics flags (Playlist Curator Stats, live follower count, Listening Party, Social Handle, comments, clip notes) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
+| **Custom Accent &amp; Theme Color Studio** | Unlocks live-switchable accent color presets (Cyber Cyan, Sakura Rose, Violet, Amber Gold, Catppuccin) and custom #RRGGBB HEX tinting inside Aurora Hub. [Off by default, toggle live in Aurora X0R] |
 | **Custom Icons, Dynamic Colors &amp; Widget Lab** | Unlocks 6 hidden Spotify appearance flags (official Custom App Icons, Dynamic Daylist icon, Material You Dynamic Colors, customizable widget, stacked folder artwork) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Custom Spotify app name** | Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.<br><sub>Options: Custom app display name</sub> |
 | **DJ Mixing Transitions &amp; AI Playlist Lab** | Unlocks 10 hidden Spotify DJ transition editor &amp; AI Prompted Playlist flags with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
@@ -819,11 +821,13 @@
 | **Import Music, Group Blends &amp; Smart Filters Lab** | Unlocks 10 hidden Spotify library flags (official Import Music tool, Group Blends, hide-from-Blend, Daylist snapshots, stacked content filters) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Karaoke Vocal Isolation Lab** | Unlocks Spotify's hidden vocal-removal &amp; Karaoke mask v2 client flags with a live toggle and 1-tap Restart inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Keep screen awake on Lyrics &amp; enhanced lyrics flags** | Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags. |
+| **LAN &amp; Personal Server Audio Streamer** | Streams self-hosted HTTP/HTTPS personal audio servers (LAN NAS, Navidrome, Subsonic, WebDAV) directly inside Spotify Aurora Hub. [Off by default, toggle live in Aurora X0R] |
 | **Local Quick-Pins launcher dock** | Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap. |
 | **Multi-Language Lyrics, Stickers &amp; Car Lab** | Unlocks 8 hidden Spotify Lyrics client flags (multi-language translation, fullscreen anywhere, offline lyrics, stickers, Car Player lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Music Videos &amp; Full-Length Switch Lab** | Unlocks 7 hidden Spotify Music Video client flags (animated Audio/MV switch, full-length MVs, settings toggle, MV lyrics) with a live toggle inside Aurora Hub. [Off by default, toggle in Aurora X0R] |
 | **Mute heart &amp; UI touch haptics** | Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in Aurora Hub). |
 | **Native Home feed pull-to-refresh** | Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in Aurora Hub). |
+| **Now Playing Vertical Scroll Lock** | Prevents accidental vertical scrolling into Lyrics or About Artist cards while tapping or swiping Now Playing controls. [Off by default, toggle live in Aurora X0R] |
 | **Now Playing touch lock &amp; volume-key track skip** | Adds a 1-tap screen touch lock overlay to prevent pocket taps plus long-press Volume Up/Down to skip Next/Previous tracks. |
 | **OLED bedtime comfort veil &amp; extra-dim filter** | Applies a hardware-accelerated warm blue-light tint and extra-dim night overlay on Spotify windows for comfortable bedtime listening. |
 | **On-device listening time stats &amp; bedtime curfew** | Tracks daily and total listening time purely on-device (zero telemetry) and reminds you when listening past your bedtime curfew hour. |
@@ -849,7 +853,10 @@
 | **Suppress Spotify in-app promo modals** | Stops Spotify's in-app message platform (upsell/promo popups, banners, bottom sheets) from showing. |
 | **Suppress player &amp; context upsell indicators** | Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in Aurora Hub). |
 | **True Black OLED Audio Surface** | Replaces Spotify's #121212 dark backgrounds with true black. |
+| **True Random Fisher-Yates Queue Shuffler** | Adds an unbiased SecureRandom Fisher-Yates permutation engine inside Aurora Hub to break repetitive queue shuffle patterns. [Off by default, toggle live in Aurora X0R] |
+| **Ultra-Lite Data Saver Image Blocker** | Skips remote artwork and avatar rendering in Coil3 ImageViewTarget when toggled on in Aurora Hub for maximum mobile-data savings and low-RAM performance. [Off by default, toggle live in Aurora X0R] |
 | **Unlock Library 20-pin capacity** | Lets Your Library show and accept more pinned items than Spotify's default limit. |
+| **Vinyl Pitch, Nightcore &amp; Slowed+Reverb DSP** | Adds non-root Android PresetReverb DSP with Slowed+Reverb, Vaporwave, Deep Vinyl, and Nightcore speed/pitch profiles inside Aurora Hub. [Off by default, toggle live in Aurora X0R] |
 | **Zero Advertising ID &amp; telemetry hygiene** | Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub. |
 | **Zero-wait Esperanto ad slot interceptor** | Intercepts all 4 Spotify Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses (live-toggleable in Aurora Hub). |
 

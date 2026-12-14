@@ -108,6 +108,7 @@ public final class LiquidGlassDialog {
     private Dialog dialog;
     private PreviewBackdrop backdrop;
     private LiquidGlassView pill;
+    private FakeTabBar previewBar;
     private GlassTabIndicator indicator;
     private final TextView[] bgChips = new TextView[3];
     private TextView runChip;
@@ -223,6 +224,8 @@ public final class LiquidGlassDialog {
         LiquidGlassNav.applyDockPrismLook(pill, context, draft, dark);
 
         FakeTabBar bar = new FakeTabBar(context, s.tabs, textColor, accent);
+        bar.setHideLabels(draft.hideTabLabels);
+        previewBar = bar;
         pill.addView(bar, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         try {
@@ -405,6 +408,7 @@ public final class LiquidGlassDialog {
         binding = true;
         try {
             LiquidGlassNav.applyDockPrismLook(pill, context, draft, dark);
+            if (previewBar != null) previewBar.setHideLabels(draft.hideTabLabels);
             if (indicator != null) indicator.applyConfig(draft, true);
             int preset = draft.preset();
             styleHeader.setText(preset >= 0 && preset < s.presets.length ? s.style : s.style + " · " + s.custom);
@@ -1030,6 +1034,10 @@ public final class LiquidGlassDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
 
+        void setHideLabels(boolean hide) {
+            for (FakeTab tab : tabs) tab.setHideLabel(hide);
+        }
+
         void select(int index) {
             if (index == selected) return;
             selected = index;
@@ -1066,6 +1074,7 @@ public final class LiquidGlassDialog {
         private final Path path = new Path();
         private final RectF rect = new RectF();
         float progress;
+        boolean hideLabel;
 
         FakeTab(Context context, int kind, String label, int textColor, int accent) {
             super(context);
@@ -1089,6 +1098,12 @@ public final class LiquidGlassDialog {
             invalidate();
         }
 
+        void setHideLabel(boolean hide) {
+            if (hideLabel == hide) return;
+            hideLabel = hide;
+            invalidate();
+        }
+
         @Override
         protected void onDraw(Canvas canvas) {
             float density = getResources().getDisplayMetrics().density;
@@ -1097,7 +1112,8 @@ public final class LiquidGlassDialog {
             Paint.FontMetrics metrics = labelPaint.getFontMetrics();
             float labelHeight = metrics.descent - metrics.ascent;
             float cx = getWidth() / 2f;
-            float iconTop = (getHeight() - icon) / 2f - (labelHeight + density) / 2f * progress;
+            float effectiveProgress = hideLabel ? 0f : progress;
+            float iconTop = (getHeight() - icon) / 2f - (labelHeight + density) / 2f * effectiveProgress;
             int save = canvas.save();
             canvas.translate(cx - icon / 2f, iconTop);
             float scale = icon / 24f;
@@ -1106,7 +1122,7 @@ public final class LiquidGlassDialog {
             stroke.setStrokeWidth(1.6f);
             drawIcon(canvas);
             canvas.restoreToCount(save);
-            if (progress > 0.01f) {
+            if (!hideLabel && progress > 0.01f) {
                 labelPaint.setColor(color);
                 labelPaint.setAlpha(Math.round(255 * progress));
                 CharSequence text = TextUtils.ellipsize(label, labelPaint, Math.max(0f, getWidth() - 4f * density),
