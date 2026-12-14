@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.138.0-dev.1** (`dev`) · **739 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.138.0-dev.2** (`dev`) · **748 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -12,6 +12,7 @@
 
 | Patch | Details |
 |---|---|
+| **Facebook Lite Anti-Phishing Punycode Guard** | Detects xn-- Punycode homograph and lookalike phishing domains before opening external links. |
 | **Facebook Lite Aurora Control Hub** | Installs the exclusive Aurora v6.0 Settings Hub entry, dynamic launcher shortcut, and opt-in floating quick-access pill (default OFF) with Safe Mode and strictly isApplied-gated controls. |
 | **Facebook Lite Auto Cache Eco Cleaner** | Automatically trims temporary cache files on background when exceeding your MB threshold and adds 1-tap cache cleanup in the Hub. |
 | **Facebook Lite Badge And Promo Notif Killer** | Disables launcher badge presence, empty-app reminders, balance simulation notifications, and campaign promo receivers. |
@@ -29,6 +30,8 @@
 | **Facebook Lite Exclusive Text Copy Studio** | Unlocks native text selection and clipboard copying across news feed posts and comment threads. |
 | **Facebook Lite External Browser Redirect** | Intercepts BrowserLiteProxyActivity and FBLiteBrowserLiteActivity to open external links directly in your default browser. |
 | **Facebook Lite Feed System Typeface Renderer** | Renders news feed posts and comments using Android's native system sans-serif font instead of server-pushed fonts. |
+| **Facebook Lite Flip-to-Hide Panic Shield** | Detects placing your phone face-down and immediately hides Facebook Lite to Home while engaging App Lock. |
+| **Facebook Lite Force SDR Anti-HDR Brightness** | Locks window color mode to SDR and prevents HDR Reels videos from spiking screen brightness at night. |
 | **Facebook Lite High Refresh Rate Lock** | Requests the highest supported display refresh rate mode (90Hz/120Hz/144Hz) for fluid scrolling. |
 | **Facebook Lite Keep Screen Awake** | Prevents the screen from dimming or sleeping while browsing media, Reels, or active calls. |
 | **Facebook Lite Keyword Content Filter** | Filters out feed cards matching custom comma-separated keywords configured inside the Aurora Hub. |
@@ -41,10 +44,15 @@
 | **Facebook Lite Night Bedtime Dimmer** | Overlays a touch-transparent dimming veil (5%-70%) for comfortable low-light reading. |
 | **Facebook Lite PYMK And Suggestions Hider** | Hides People You May Know and Suggested for you shelves from the active view tree. |
 | **Facebook Lite Play Store Update Shield** | Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Facebook Lite. |
+| **Facebook Lite Protocol Anti-Unsend Shield** | Reversibly neutralizes msg.action.msyslite.GlobalMessageDelete inside unpacked Superpack secondary DEX files to block client-side global unsend actions. |
 | **Facebook Lite Protocol Ghost Read-Receipt Shield** | Reversibly neutralizes msg.action.msyslite.MarkThreadAsRead inside unpacked Superpack secondary DEX files before ART loads them (100% non-root, Android 14+ DCL read-only safe). |
 | **Facebook Lite Protocol Ghost Typing Shield** | Reversibly neutralizes msg.action.msyslite.SendTypingIndication inside unpacked Superpack secondary DEX files before ART loads them. |
+| **Facebook Lite Protocol Impression Telemetry Shield** | Reversibly neutralizes FBLiteSafetyNoticeImpressionReportMutation and UpdateSharedLinkMetaDataMutation inside unpacked Superpack secondary DEX files. |
+| **Facebook Lite Protocol Meta AI Consent Blocker** | Reversibly neutralizes FBLiteGenAINuxConsentStatusQuery and FBLiteGenAIWriteConsentMutation inside unpacked Superpack secondary DEX files. |
+| **Facebook Lite Protocol PYMK And Upsell Blocker** | Reversibly neutralizes FBLitePYMKQuery and FBLiteEncryptedBackupsAutoEBUpsellQuery inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Protocol Reels And Feed Ad Shield** | Reversibly neutralizes FB_FEED_ADS_DELIVERY and Reels VPV ad actions inside unpacked Superpack secondary DEX files. |
 | **Facebook Lite Pure Black OLED Surface** | Applies true #000000 OLED black decor, status bar, and navigation bar colors. |
+| **Facebook Lite Recalled Message Vault** | Captures visible chat messages into a local offline 200-entry ring buffer viewable in Aurora Hub even after server-side unsend. |
 | **Facebook Lite Recents Privacy Veil** | Applies FLAG_SECURE to mask Facebook Lite previews in Android Recent Apps and prevent background screen capture. |
 | **Facebook Lite Reels And Video Auto-Mute** | Mutes media volume once at session entry so Reels and autoplay videos never blare unexpectedly. |
 | **Facebook Lite Reels Double-Tap Time Skip** | Double-tap the left or right half of any video or Reel to seek backward or forward by 5s/10s/15s with an on-screen HUD. |
@@ -52,6 +60,7 @@
 | **Facebook Lite Short Video Scrubber Bar** | Overlays a compact seek bar and quick skip buttons on Reels and short videos whenever native playback controls are hidden. |
 | **Facebook Lite Side-by-Side Clone Package** | Renames package &amp; authorities to com.facebook.lite.x0r ('Facebook Lite X0R') so you can install alongside stock Facebook Lite. |
 | **Facebook Lite Sponsored Surface Filter** | Live-toggleable view-tree filter that hides Sponsored, Paid partnership, and Promoted cards. |
+| **Facebook Lite Stories And Reels Shelf Hider** | Hides top Stories and Reels shelves from the news feed for a distraction-free reading layout. |
 | **Facebook Lite Strict Permission Stripper** | Strips Contacts, Calendar, Fine/Coarse Location, Phone State, and Call-Answer permissions from AndroidManifest.xml for minimal-footprint browsing. |
 | **Facebook Lite Telemetry And Oxygen Shield** | Disables Analytics2, MemoryDump, GraphQLExposeWorker, FirstPartyMessagingAppsDetectionService, Oxygen updater services, LastUsedTimestampProvider, and strips AD_ID/GET_TASKS/READ_CALL_LOG permissions. |
 | **Facebook Lite Update And Consent Silencer** | Disables PlayCore update prompts, age-consent wrappers, and background app-update download receivers. |
