@@ -1,3 +1,17 @@
+## [1.147.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.0...v1.147.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **fblite:** hide X0R Settings banner on Reels/Home and show only on Settings screens ([3e71221](https://github.com/k4z3x0r/kazexor-patches/commit/3e712219d34e291058c1993ddb8b29775c73fa75))
+* **instagram:** wire Flag-Secure unlocker bytecode hooks and live DM/View-Once vault ([#205](https://github.com/k4z3x0r/kazexor-patches/issues/205)) ([9fc09a2](https://github.com/k4z3x0r/kazexor-patches/commit/9fc09a227bb2898366a3b16f799aac7929e2e84e))
+* **messenger:** broaden Story Freeze auto-advance triggers and harden Edited Message original badge ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([c794a92](https://github.com/k4z3x0r/kazexor-patches/commit/c794a92a83ba118667daa9fd5bd8e380cab47197))
+* **messenger:** unlock in-chat screenshots across all Window/Recents hooks & fix Quicksnap LithoView auto-save ([a163390](https://github.com/k4z3x0r/kazexor-patches/commit/a163390d3422d9ff6c4eff59c217cf4ecc5acce3))
+* **photos,spotify:** fix [#202](https://github.com/k4z3x0r/kazexor-patches/issues/202) playback speed/seek bar and [#199](https://github.com/k4z3x0r/kazexor-patches/issues/199) accent studio tinting ([475c3a0](https://github.com/k4z3x0r/kazexor-patches/commit/475c3a024c27569e5cf9cda2bfad59a2dee48b56))
+* **photos:** fall back to inline PhotosSettingsDialog on root-mount installs ([#206](https://github.com/k4z3x0r/kazexor-patches/issues/206)) ([95fa72c](https://github.com/k4z3x0r/kazexor-patches/commit/95fa72c8a42dc5c42e3aac4a177363be92e0cf24))
+* **photos:** hide speed/loop mini-bar on static images and harden Media3 playback speed hook ([#202](https://github.com/k4z3x0r/kazexor-patches/issues/202)) ([a436e4c](https://github.com/k4z3x0r/kazexor-patches/commit/a436e4c5c3f2977e15c4f6b864c38b37f1cc2d54))
+* **spotify:** watch Settings fragment transitions so Spotify X0R row mounts reliably ([69fe860](https://github.com/k4z3x0r/kazexor-patches/commit/69fe860cdb0a7cc4fe0785f31054639ce3c1e051))
+* **zalo:** add guaranteed frosted card background to chatlist long-press popover menu ([#204](https://github.com/k4z3x0r/kazexor-patches/issues/204)) ([348acd3](https://github.com/k4z3x0r/kazexor-patches/commit/348acd32ecbbd046c74c00bdb1c77bf4597941ea))
+
 ## [1.147.1-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.147.1-dev.7...v1.147.1-dev.8) (2026-12-14)
 
 ### 🐛 Bug Fixes
