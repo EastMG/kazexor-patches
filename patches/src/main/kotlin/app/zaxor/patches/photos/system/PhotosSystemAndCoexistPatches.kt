@@ -1085,11 +1085,12 @@ private data class VectorIconPreset(
 )
 
 private val CUSTOM_VECTOR_PRESETS = listOf(
-    VectorIconPreset("prism", "Prism", "#FF0B1020", "#FF38BDF8", "#FF4285F4", "#FF34A853", "#FFFBBC04", "#FFA855F7", "#FFFFFFFF"),
-    VectorIconPreset("amoled", "Amoled", "#FF000000", "#FF334155", "#FFFFFFFF", "#FF38BDF8", "#FFE2E8F0", "#FF0EA5E9", "#FF000000"),
-    VectorIconPreset("emerald", "Emerald", "#FF06211B", "#FF10B981", "#FF34D399", "#FF059669", "#FF6EE7B7", "#FF047857", "#FFECFDF5"),
-    VectorIconPreset("indigo", "Indigo", "#FF12102B", "#FF818CF8", "#FF6366F1", "#FFC084FC", "#FF38BDF8", "#FFEC4899", "#FFF8FAFC"),
-    VectorIconPreset("stealth", "Stealth", "#FF1E2430", "#FF475569", "#FF94A3B8", "#FF64748B", "#FFCBD5E1", "#FF475569", "#FF0F172A"),
+    // Order: bladeA=Top(Red/Coral), bladeB=Right(Blue), bladeC=Bottom(Green), bladeD=Left(Yellow/Amber)
+    VectorIconPreset("prism", "Prism", "#FF0B1020", "#FF38BDF8", "#FFFF4D6D", "#FF3B82F6", "#FF10B981", "#FFFBBF24", "#FFFFFFFF"),
+    VectorIconPreset("amoled", "Amoled", "#FF000000", "#FF38BDF8", "#FFF8FAFC", "#FF38BDF8", "#FFCBD5E1", "#FF60A5FA", "#FFFFFFFF"),
+    VectorIconPreset("emerald", "Emerald", "#FF051F19", "#FF34D399", "#FF6EE7B7", "#FF10B981", "#FF059669", "#FF34D399", "#FFECFDF5"),
+    VectorIconPreset("indigo", "Indigo", "#FF110D29", "#FF818CF8", "#FFF472B6", "#FF6366F1", "#FF38BDF8", "#FFA78BFA", "#FFF8FAFC"),
+    VectorIconPreset("stealth", "Stealth", "#FF18181B", "#FF71717A", "#FFFAFAFA", "#FFD4D4D8", "#FFA1A1AA", "#FFE4E4E7", "#FFFFFFFF"),
 )
 
 private val photosAppNameOption = stringOption(
@@ -1134,18 +1135,18 @@ private fun buildVectorFgXml(p: VectorIconPreset) = """
         android:height="108dp"
         android:viewportWidth="108"
         android:viewportHeight="108">
-        <path android:fillColor="${p.ringColor}" android:fillAlpha="0.28"
-            android:pathData="M54,22A32,32 0 1,0 54,86A32,32 0 1,0 54,22Z" />
+        <path android:fillColor="${p.ringColor}" android:fillAlpha="0.14"
+            android:pathData="M54,20A34,34 0 1,0 54,88A34,34 0 1,0 54,20Z" />
         <path android:fillColor="${p.bladeA}"
-            android:pathData="M54,27L71,44L54,54L44,37Z" />
+            android:pathData="M54,54L54,25A14.5,14.5 0 0,1 68.5,39.5A14.5,14.5 0 0,1 54,54Z" />
         <path android:fillColor="${p.bladeB}"
-            android:pathData="M81,54L64,71L54,54L71,44Z" />
+            android:pathData="M54,54L83,54A14.5,14.5 0 0,1 68.5,68.5A14.5,14.5 0 0,1 54,54Z" />
         <path android:fillColor="${p.bladeC}"
-            android:pathData="M54,81L37,64L54,54L64,71Z" />
+            android:pathData="M54,54L54,83A14.5,14.5 0 0,1 39.5,68.5A14.5,14.5 0 0,1 54,54Z" />
         <path android:fillColor="${p.bladeD}"
-            android:pathData="M27,54L44,37L54,54L37,64Z" />
-        <path android:fillColor="${p.coreColor}"
-            android:pathData="M54,46A8,8 0 1,0 54,62A8,8 0 1,0 54,46Z" />
+            android:pathData="M54,54L25,54A14.5,14.5 0 0,1 39.5,39.5A14.5,14.5 0 0,1 54,54Z" />
+        <path android:fillColor="${p.coreColor}" android:fillAlpha="0.22"
+            android:pathData="M54,50.5A3.5,3.5 0 1,0 54,57.5A3.5,3.5 0 1,0 54,50.5Z" />
     </vector>
 """.trimIndent() + "\n"
 
@@ -1157,7 +1158,7 @@ private fun buildVectorMonoXml() = """
         android:viewportWidth="108"
         android:viewportHeight="108">
         <path android:fillColor="#FFFFFFFF"
-            android:pathData="M54,27L71,44L54,54L44,37Z M81,54L64,71L54,54L71,44Z M54,81L37,64L54,54L64,71Z M27,54L44,37L54,54L37,64Z" />
+            android:pathData="M54,54L54,25A14.5,14.5 0 0,1 68.5,39.5A14.5,14.5 0 0,1 54,54Z M54,54L83,54A14.5,14.5 0 0,1 68.5,68.5A14.5,14.5 0 0,1 54,54Z M54,54L54,83A14.5,14.5 0 0,1 39.5,68.5A14.5,14.5 0 0,1 54,54Z M54,54L25,54A14.5,14.5 0 0,1 39.5,39.5A14.5,14.5 0 0,1 54,54Z" />
     </vector>
 """.trimIndent() + "\n"
 
