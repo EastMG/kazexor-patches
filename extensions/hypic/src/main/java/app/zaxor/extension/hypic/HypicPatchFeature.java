@@ -1,0 +1,70 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// extensions/hypic/src/main/java/app/zaxor/extension/hypic/HypicPatchFeature.java
+
+package app.zaxor.extension.hypic;
+
+public enum HypicPatchFeature {
+    SETTINGS_HUB("hp_settings_hub", "hp_settings_hub_on", Section.SETTINGS, "Hypic Aurora Control Hub", "Trung tâm điều khiển Hypic X0R", "Installs the exclusive Aurora v6.0 Control Hub inside Hypic Settings, dynamic launcher shortcut, and opt-in floating pill (default OFF) with strict isApplied gating.", "Cài đặt trung tâm điều khiển Aurora v6.0 độc quyền cho Hypic.", true),
+    BANNER_AD_SWITCH_BLOCKER("hp_banner_ad_blocker", "hp_banner_ad_blocker_on", Section.DECLUTTER, "Hypic Album & Gallery Banner Ad Blocker", "Chặn banner quảng cáo Album/Thư viện", "Hooks AlbumBannerAdSwitch and GalleryBannerAdSwitch getters to disable in-gallery banner ads.", "Hook trực tiếp công tắc AlbumBannerAdSwitch và GalleryBannerAdSwitch để tắt banner quảng cáo.", true),
+    LINK_SANITIZER("hp_link_sanitizer", "hp_link_sanitizer_on", Section.PRIVACY, "Hypic Tracking Link Sanitizer", "Gỡ tham số theo dõi liên kết", "Strips utm_*, fbclid, gclid, and attribution tracking parameters from outbound links in Hypic.", "Tự động gỡ bỏ tham số theo dõi khỏi các liên kết chia sẻ.", true),
+    ANTIPHISHING_GUARD("hp_antiphishing_guard", "hp_antiphishing_guard_on", Section.PRIVACY, "Hypic Anti-Phishing & Punycode Guard", "Chống liên kết giả mạo & Punycode", "Inspects outbound URLs offline and flags Punycode (xn--) and raw-IP phishing links in Hypic.", "Cảnh báo ngoại tuyến các đường dẫn giả mạo hoặc dùng tên miền Punycode.", true),
+    TELEMETRY_SHIELD("hp_telemetry_shield", "hp_telemetry_shield_on", Section.PRIVACY, "Hypic Telemetry & Analytics Shield", "Khiên chặn Telemetry & Analytics", "Suppresses background advertising-ID and analytics telemetry signals in Hypic.", "Giảm thiểu gửi tín hiệu theo dõi và phân tích nền.", true),
+    BIOMETRIC_APP_LOCK("hp_biometric_lock", "hp_biometric_lock_on", Section.PRIVACY, "Hypic Biometric Vault App Lock", "Khóa ứng dụng sinh trắc học", "Protects Hypic behind an API 29+ BiometricPrompt & device PIN curtain with fail-closed FLAG_SECURE protection.", "Bảo vệ ứng dụng bằng vân tay/khuôn mặt hoặc mã PIN hệ thống.", false),
+    RECENTS_PRIVACY_VEIL("hp_recents_veil", "hp_recents_veil_on", Section.PRIVACY, "Hypic Recents & Screenshot Privacy Veil", "Che màn hình đa nhiệm & chống chụp", "Applies FLAG_SECURE to blank Hypic previews in Android Recents and prevent unauthorized screen capture.", "Làm đen màn hình ứng dụng trong trình đa nhiệm và ngăn chụp màn hình trái phép.", false),
+    FLIP_TO_HIDE_PANIC("hp_flip_panic", "hp_flip_panic_on", Section.PRIVACY, "Hypic Flip-to-Hide Panic Shield", "Úp máy che màn hình tức thì", "Placing your phone face-down instantly covers Hypic with an opaque black privacy veil.", "Úp màn hình điện thoại xuống để che đen ứng dụng ngay lập tức.", false),
+    OLED_BLACK("hp_oled_black", "hp_oled_black_on", Section.UX, "Hypic OLED Pure Black Canvas", "Nền đen thuần OLED tiết kiệm pin", "Applies a true #000000 pure black canvas and system bars in dark mode on Hypic.", "Ép nền đen tuyệt đối #000000 và thanh hệ thống khi bật chế độ tối.", false),
+    BEDTIME_DIMMER("hp_bedtime_dimmer", "hp_bedtime_dimmer_on", Section.UX, "Hypic Bedtime Warm Dimmer", "Màng lọc ánh sáng ấm ban đêm", "Applies an adjustable warm night screen overlay inside Hypic to reduce eye strain.", "Phủ lớp lọc ánh sáng ấm dịu mắt khi dùng ban đêm.", false),
+    REFRESH_120HZ("hp_refresh_120hz", "hp_refresh_120hz_on", Section.UX, "Hypic High Refresh Rate Unlocker", "Mở khóa tần số quét cao 90/120Hz", "Requests the highest supported display refresh rate (90/120/144Hz) for smoother scrolling in Hypic.", "Yêu cầu màn hình chạy tần số quét cao nhất giúp cuộn mượt hơn.", false),
+    KEEP_SCREEN_AWAKE("hp_keep_awake", "hp_keep_awake_on", Section.UX, "Hypic Keep Screen Awake Guard", "Giữ màn hình luôn sáng", "Prevents the display from sleeping while actively using Hypic.", "Ngăn màn hình tự tắt khi đang sử dụng ứng dụng.", false),
+    DOUBLE_BACK_EXIT("hp_double_back_exit", "hp_double_back_exit_on", Section.UX, "Hypic Double-Back Exit Confirmation", "Nhấn Quay lại 2 lần để thoát", "Requires pressing Back twice within 2 seconds to prevent accidental exits in Hypic.", "Yêu cầu bấm nút Quay lại 2 lần trong 2 giây để tránh thoát nhầm.", false),
+    CLONE_PACKAGE("hp_clone_package", "hp_clone_package_on", Section.SETUP, "Hypic Side-by-Side Clone Package", "Cài đặt song song (Clone)", "Renames package & authorities to com.xt.retouchoversea.x0r ('Hypic X0R') so you can install alongside stock Hypic.", "Đổi tên gói sang com.xt.retouchoversea.x0r để cài song song với bản gốc.", false),
+    CUSTOM_APP_NAME("hp_custom_app_name", "hp_custom_app_name_on", Section.SETUP, "Hypic Custom Launcher Label", "Đổi tên hiển thị ứng dụng", "Changes Hypic's launcher display name to a custom label.", "Tùy biến tên ứng dụng trên màn hình chính.", false),
+    PLAY_STORE_SHIELD("hp_play_store_shield", "hp_play_store_shield_on", Section.SETUP, "Hypic Play Store Update Shield", "Chặn CH Play tự ghi đè bản vá", "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Hypic.", "Khóa versionCode tối đa để CH Play không tự cập nhật đè bản đã vá.", false);
+
+    public enum Section {
+        SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
+        DECLUTTER("Ad-Free & Declutter", "Chặn quảng cáo & Dọn giao diện"),
+        PRIVACY("Privacy & Stealth", "Quyền riêng tư & Bảo mật"),
+        UX("Appearance & Hardware UX", "Hiển thị & Phần cứng"),
+        SETUP("Setup & Coexistence", "Cài đặt & Tương thích");
+
+        public final String en;
+        public final String vi;
+
+        Section(String en, String vi) {
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    public final String id;
+    public final String prefKey;
+    public final Section section;
+    private final String titleEn;
+    private final String titleVi;
+    private final String descEn;
+    private final String descVi;
+    public final boolean defaultEnabled;
+
+    HypicPatchFeature(String id, String prefKey, Section section,
+            String titleEn, String titleVi, String descEn, String descVi, boolean defaultEnabled) {
+        this.id = id;
+        this.prefKey = prefKey;
+        this.section = section;
+        this.titleEn = titleEn;
+        this.titleVi = titleVi;
+        this.descEn = descEn;
+        this.descVi = descVi;
+        this.defaultEnabled = defaultEnabled;
+    }
+
+    public String title(boolean vi) { return vi ? titleVi : titleEn; }
+    public String description(boolean vi) { return vi ? descVi : descEn; }
+}

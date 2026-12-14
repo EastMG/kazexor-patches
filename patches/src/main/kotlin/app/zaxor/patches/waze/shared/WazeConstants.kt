@@ -1,0 +1,63 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// patches/src/main/kotlin/app/zaxor/patches/waze/shared/WazeConstants.kt
+
+package app.zaxor.patches.waze.shared
+
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+internal object WazeConstants {
+    const val PACKAGE_NAME = "com.waze"
+    const val CLONE_PACKAGE_NAME = "com.waze.x0r"
+    const val EXTENSION_FILE = "extensions/waze.mpe"
+    const val EXTENSION_PREFIX = "Lapp/zaxor/extension/waze/"
+    const val HOOKS_CLASS = "${EXTENSION_PREFIX}WazeHooks;"
+    const val SETTINGS_ACTIVITY_CLASS = "app.zaxor.extension.waze.WazeSettingsActivity"
+    const val APP_CLASS = "Lcom/waze/mobile/WazeMobileApplication;"
+
+    const val CERT_1 = "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7"
+    const val CERT_2 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_UX = "03 · Appearance & Hardware UX"
+    const val CATEGORY_SETUP = "04 · Setup & Coexistence"
+
+    val COMPATIBILITY = Compatibility(
+        name = "Waze",
+        packageName = PACKAGE_NAME,
+        description = "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        appIconColor = 0x33CCFF,
+        signatures = setOf(CERT_1, CERT_2),
+        targets = listOf(
+            AppTarget(version = "5.29.5.0", minSdk = 32),
+        ),
+    )
+}
+
+internal object WazeFeatureId {
+    const val SETTINGS_HUB = "wz_settings_hub"
+    const val EXTERNAL_BROWSER = "wz_external_browser"
+    const val LINK_SANITIZER = "wz_link_sanitizer"
+    const val ANTIPHISHING_GUARD = "wz_antiphishing_guard"
+    const val TELEMETRY_SHIELD = "wz_telemetry_shield"
+    const val BIOMETRIC_APP_LOCK = "wz_biometric_lock"
+    const val RECENTS_PRIVACY_VEIL = "wz_recents_veil"
+    const val FLIP_TO_HIDE_PANIC = "wz_flip_panic"
+    const val OLED_BLACK = "wz_oled_black"
+    const val BEDTIME_DIMMER = "wz_bedtime_dimmer"
+    const val REFRESH_120HZ = "wz_refresh_120hz"
+    const val KEEP_SCREEN_AWAKE = "wz_keep_awake"
+    const val DOUBLE_BACK_EXIT = "wz_double_back_exit"
+    const val CLONE_PACKAGE = "wz_clone_package"
+    const val CUSTOM_APP_NAME = "wz_custom_app_name"
+    const val PLAY_STORE_SHIELD = "wz_play_store_shield"
+}

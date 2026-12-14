@@ -1,0 +1,63 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// patches/src/main/kotlin/app/zaxor/patches/hypic/shared/HypicConstants.kt
+
+package app.zaxor.patches.hypic.shared
+
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+internal object HypicConstants {
+    const val PACKAGE_NAME = "com.xt.retouchoversea"
+    const val CLONE_PACKAGE_NAME = "com.xt.retouchoversea.x0r"
+    const val EXTENSION_FILE = "extensions/hypic.mpe"
+    const val EXTENSION_PREFIX = "Lapp/zaxor/extension/hypic/"
+    const val HOOKS_CLASS = "${EXTENSION_PREFIX}HypicHooks;"
+    const val SETTINGS_ACTIVITY_CLASS = "app.zaxor.extension.hypic.HypicSettingsActivity"
+    const val APP_CLASS = "Lcom/xt/retouch/MainApplication;"
+
+    const val CERT_1 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+    const val CERT_2 = "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c"
+
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_UX = "03 · Appearance & Hardware UX"
+    const val CATEGORY_SETUP = "04 · Setup & Coexistence"
+
+    val COMPATIBILITY = Compatibility(
+        name = "Hypic",
+        packageName = PACKAGE_NAME,
+        description = "Hypic Photo Editor with KazeXor 14-patch clean-room Aurora suite: Album & Gallery Banner Ad Switch Blocker, OLED Pure Black Studio, 120Hz, Keep Screen Awake, Biometric Vault Lock, and Aurora v6.0 Control Hub.",
+        appIconColor = 0xFF2D87,
+        signatures = setOf(CERT_1, CERT_2),
+        targets = listOf(
+            AppTarget(version = "10.4.0", minSdk = 23),
+        ),
+    )
+}
+
+internal object HypicFeatureId {
+    const val SETTINGS_HUB = "hp_settings_hub"
+    const val BANNER_AD_SWITCH_BLOCKER = "hp_banner_ad_blocker"
+    const val LINK_SANITIZER = "hp_link_sanitizer"
+    const val ANTIPHISHING_GUARD = "hp_antiphishing_guard"
+    const val TELEMETRY_SHIELD = "hp_telemetry_shield"
+    const val BIOMETRIC_APP_LOCK = "hp_biometric_lock"
+    const val RECENTS_PRIVACY_VEIL = "hp_recents_veil"
+    const val FLIP_TO_HIDE_PANIC = "hp_flip_panic"
+    const val OLED_BLACK = "hp_oled_black"
+    const val BEDTIME_DIMMER = "hp_bedtime_dimmer"
+    const val REFRESH_120HZ = "hp_refresh_120hz"
+    const val KEEP_SCREEN_AWAKE = "hp_keep_awake"
+    const val DOUBLE_BACK_EXIT = "hp_double_back_exit"
+    const val CLONE_PACKAGE = "hp_clone_package"
+    const val CUSTOM_APP_NAME = "hp_custom_app_name"
+    const val PLAY_STORE_SHIELD = "hp_play_store_shield"
+}

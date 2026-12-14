@@ -1,0 +1,63 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// patches/src/main/kotlin/app/zaxor/patches/duolingo/shared/DuolingoConstants.kt
+
+package app.zaxor.patches.duolingo.shared
+
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+internal object DuolingoConstants {
+    const val PACKAGE_NAME = "com.duolingo"
+    const val CLONE_PACKAGE_NAME = "com.duolingo.x0r"
+    const val EXTENSION_FILE = "extensions/duolingo.mpe"
+    const val EXTENSION_PREFIX = "Lapp/zaxor/extension/duolingo/"
+    const val HOOKS_CLASS = "${EXTENSION_PREFIX}DuolingoHooks;"
+    const val SETTINGS_ACTIVITY_CLASS = "app.zaxor.extension.duolingo.DuolingoSettingsActivity"
+    const val APP_CLASS = "Lcom/duolingo/core/DuoApp;"
+
+    const val CERT_1 = "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+    const val CERT_2 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_UX = "03 · Appearance & Hardware UX"
+    const val CATEGORY_SETUP = "04 · Setup & Coexistence"
+
+    val COMPATIBILITY = Compatibility(
+        name = "Duolingo",
+        packageName = PACKAGE_NAME,
+        description = "Duolingo with KazeXor 14-patch clean-room Aurora suite: Pangle Fullscreen Video Ad Blocker, Upsell Banner Declutter, OLED Pure Black, 120Hz, Focus Screen Awake, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        appIconColor = 0x58CC02,
+        signatures = setOf(CERT_1, CERT_2),
+        targets = listOf(
+            AppTarget(version = "6.108.3", minSdk = 32),
+        ),
+    )
+}
+
+internal object DuolingoFeatureId {
+    const val SETTINGS_HUB = "dl_settings_hub"
+    const val PANGLE_AD_BLOCKER = "dl_pangle_ad_blocker"
+    const val LINK_SANITIZER = "dl_link_sanitizer"
+    const val ANTIPHISHING_GUARD = "dl_antiphishing_guard"
+    const val TELEMETRY_SHIELD = "dl_telemetry_shield"
+    const val BIOMETRIC_APP_LOCK = "dl_biometric_lock"
+    const val RECENTS_PRIVACY_VEIL = "dl_recents_veil"
+    const val FLIP_TO_HIDE_PANIC = "dl_flip_panic"
+    const val OLED_BLACK = "dl_oled_black"
+    const val BEDTIME_DIMMER = "dl_bedtime_dimmer"
+    const val REFRESH_120HZ = "dl_refresh_120hz"
+    const val KEEP_SCREEN_AWAKE = "dl_keep_awake"
+    const val DOUBLE_BACK_EXIT = "dl_double_back_exit"
+    const val CLONE_PACKAGE = "dl_clone_package"
+    const val CUSTOM_APP_NAME = "dl_custom_app_name"
+    const val PLAY_STORE_SHIELD = "dl_play_store_shield"
+}

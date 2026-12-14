@@ -1,0 +1,63 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
+// patches/src/main/kotlin/app/zaxor/patches/tinder/shared/TinderConstants.kt
+
+package app.zaxor.patches.tinder.shared
+
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+
+internal object TinderConstants {
+    const val PACKAGE_NAME = "com.tinder"
+    const val CLONE_PACKAGE_NAME = "com.tinder.x0r"
+    const val EXTENSION_FILE = "extensions/tinder.mpe"
+    const val EXTENSION_PREFIX = "Lapp/zaxor/extension/tinder/"
+    const val HOOKS_CLASS = "${EXTENSION_PREFIX}TinderHooks;"
+    const val SETTINGS_ACTIVITY_CLASS = "app.zaxor.extension.tinder.TinderSettingsActivity"
+    const val APP_CLASS = "Lcom/tinder/application/ReleaseTinderApplication;"
+
+    const val CERT_1 = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+    const val CERT_2 = "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+
+    const val CATEGORY_SETTINGS = "00 · Core Settings Hub"
+    const val CATEGORY_DECLUTTER = "01 · Ad-Free & Declutter"
+    const val CATEGORY_PRIVACY = "02 · Privacy & Stealth"
+    const val CATEGORY_UX = "03 · Appearance & Hardware UX"
+    const val CATEGORY_SETUP = "04 · Setup & Coexistence"
+
+    val COMPATIBILITY = Compatibility(
+        name = "Tinder",
+        packageName = PACKAGE_NAME,
+        description = "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        appIconColor = 0xFE3C72,
+        signatures = setOf(CERT_1, CERT_2),
+        targets = listOf(
+            AppTarget(version = "17.46.1", minSdk = 32),
+        ),
+    )
+}
+
+internal object TinderFeatureId {
+    const val SETTINGS_HUB = "td_settings_hub"
+    const val AD_INTERSTITIAL_BLOCKER = "td_ad_blocker"
+    const val LINK_SANITIZER = "td_link_sanitizer"
+    const val ANTIPHISHING_GUARD = "td_antiphishing_guard"
+    const val TELEMETRY_SHIELD = "td_telemetry_shield"
+    const val BIOMETRIC_APP_LOCK = "td_biometric_lock"
+    const val RECENTS_PRIVACY_VEIL = "td_recents_veil"
+    const val FLIP_TO_HIDE_PANIC = "td_flip_panic"
+    const val OLED_BLACK = "td_oled_black"
+    const val BEDTIME_DIMMER = "td_bedtime_dimmer"
+    const val REFRESH_120HZ = "td_refresh_120hz"
+    const val KEEP_SCREEN_AWAKE = "td_keep_awake"
+    const val DOUBLE_BACK_EXIT = "td_double_back_exit"
+    const val CLONE_PACKAGE = "td_clone_package"
+    const val CUSTOM_APP_NAME = "td_custom_app_name"
+    const val PLAY_STORE_SHIELD = "td_play_store_shield"
+}
