@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T17:10:53",
-  "description": "## [1.148.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.1...v1.148.0-dev.2) (2026-12-14)\n\n### ✨ New Features\n\n* **locket:** wire all Locket 2.4.1 native Remote Config flags (reCAPTCHA, upload alerts, heartbeat, birthday, FoF, HQ camera) ([61289cf](https://github.com/k4z3x0r/kazexor-patches/commit/61289cfa841d115e19b81cfaaf0ae67cb6a67ef9))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.2/patches-1.148.0-dev.2.mpp",
+  "created_at": "2026-12-14T17:48:23",
+  "description": "## [1.148.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.2...v1.148.0-dev.3) (2026-12-14)\n\n### ✨ New Features\n\n* **locket:** harden biometric App Lock with AndroidKeyStore AES-256-GCM CryptoObject verification ([00fc16c](https://github.com/k4z3x0r/kazexor-patches/commit/00fc16cfe5a12f34f218790cc3618159b615b1bc))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.148.0-dev.3/patches-1.148.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.148.0-dev.2"
+  "version": "1.148.0-dev.3"
 }
