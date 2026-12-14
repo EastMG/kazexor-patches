@@ -275,6 +275,78 @@ internal val unlockLocketGoldPatch = patch {
             }
         }
 
+        // Native 2.4.1+ video upload file-size cap lift (1 <= file.length() < 6 MiB [0x600000] -> < 32 MiB [0x2000000]):
+        // Structurally scans app classes for every (const-wide 1L + cmp-long + const-wide/32 0x600000 + cmp-long)
+        // validator so 15s-60s HD videos pass post-transcode preview & Firebase Storage upload cleanly.
+        classDefForEach { cls ->
+            if (cls.type.startsWith("Lapp/zaxor/") || cls.type.startsWith("Landroidx/") ||
+                cls.type.startsWith("Landroid/") || cls.type.startsWith("Ljava/") ||
+                cls.type.startsWith("Lkotlin/")
+            ) {
+                return@classDefForEach
+            }
+            var needsSizeLift = false
+            for (m in cls.methods) {
+                val insns = m.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices) {
+                    val insn = insns[i]
+                    if ((insn.opcode == Opcode.CONST_WIDE_32 || insn.opcode == Opcode.CONST_WIDE) &&
+                        insn is WideLiteralInstruction &&
+                        insn.wideLiteral == 0x600000L
+                    ) {
+                        val has1Before = (maxOf(0, i - 10) until i).any { j ->
+                            val prev = insns[j]
+                            (prev.opcode == Opcode.CONST_WIDE_16 ||
+                                prev.opcode == Opcode.CONST_WIDE_32 ||
+                                prev.opcode == Opcode.CONST_WIDE) &&
+                                prev is WideLiteralInstruction &&
+                                prev.wideLiteral == 1L
+                        }
+                        val hasCmpAfter = (i + 1 until minOf(insns.size, i + 4)).any { j ->
+                            insns[j].opcode == Opcode.CMP_LONG
+                        }
+                        if (has1Before && hasCmpAfter) {
+                            needsSizeLift = true
+                            break
+                        }
+                    }
+                }
+                if (needsSizeLift) break
+            }
+            if (!needsSizeLift) return@classDefForEach
+            val mutableCls = mutableClassDefBy(cls.type)
+            for (m in mutableCls.methods) {
+                val insns = m.implementation?.instructions?.toList() ?: continue
+                val indicesToLift = mutableListOf<Pair<Int, Int>>()
+                for (i in insns.indices) {
+                    val insn = insns[i]
+                    if ((insn.opcode == Opcode.CONST_WIDE_32 || insn.opcode == Opcode.CONST_WIDE) &&
+                        insn is WideLiteralInstruction &&
+                        insn is OneRegisterInstruction &&
+                        insn.wideLiteral == 0x600000L
+                    ) {
+                        val has1Before = (maxOf(0, i - 10) until i).any { j ->
+                            val prev = insns[j]
+                            (prev.opcode == Opcode.CONST_WIDE_16 ||
+                                prev.opcode == Opcode.CONST_WIDE_32 ||
+                                prev.opcode == Opcode.CONST_WIDE) &&
+                                prev is WideLiteralInstruction &&
+                                prev.wideLiteral == 1L
+                        }
+                        val hasCmpAfter = (i + 1 until minOf(insns.size, i + 4)).any { j ->
+                            insns[j].opcode == Opcode.CMP_LONG
+                        }
+                        if (has1Before && hasCmpAfter) {
+                            indicesToLift.add(i to insn.registerA)
+                        }
+                    }
+                }
+                for ((idx, reg) in indicesToLift) {
+                    m.replaceInstruction(idx, "const-wide/32 v$reg, 0x2000000")
+                }
+            }
+        }
+
         // Native 2.2.3+ Gold Badge switch persistence (Issue #116):
         // (1) Resolve GoldBadgeRequest via its kotlinx.serialization descriptor, trace the suspend
         //     lambda instantiating it and its enclosing repository toggle method, and short-circuit
