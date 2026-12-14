@@ -72,4 +72,8 @@ internal object HypicFeatureId {
     const val GOLDEN_RATIO_CROP_GRID = "hp_golden_ratio_crop_grid"
     const val DUPLICATE_SAVE_GUARD = "hp_duplicate_save_guard"
     const val SRGB_COLOR_DIMMER_BYPASS = "hp_srgb_color_dimmer_bypass"
+    const val HIDE_AI_AVATAR_PROMOS = "hp_hide_ai_avatar_promos"
+    const val DISABLE_GESTURE_TOOLTIPS = "hp_disable_gesture_tooltips"
+    const val CLEAN_EXPORT_FOLDER_GUARD = "hp_clean_export_folder"
+    const val LONG_EDIT_EYEBREAK_GUARD = "hp_long_edit_eyebreak"
 }

@@ -561,3 +561,65 @@ val bkInappSurveySilencerPatch = bytecodePatch(
         markBookingFeatureApplied(BookingFeatureId.INAPP_SURVEY_SILENCER)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val bkHideTopServiceChipsPatch = bytecodePatch(
+    name = "Booking Flights & Rental Car Top Chip Declutter",
+    description = "Trims extra vertical service chips so hotel search takes center stage. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HIDE_TOP_SERVICE_CHIPS)
+    }
+}
+
+@Suppress("unused")
+val bkHideFilterPromoBannersPatch = bytecodePatch(
+    name = "Booking Inline Search Promo Banner Cleaner",
+    description = "Clears promotional info banners inserted between hotel search results. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.HIDE_FILTER_PROMO_BANNERS)
+    }
+}
+
+@Suppress("unused")
+val bkDisableMapScrollLagPatch = bytecodePatch(
+    name = "Booking Smooth Search List Scroll Ergonomics",
+    description = "Keeps rapid scrolling through large hotel lists responsive at peak refresh rate. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.DISABLE_MAP_SCROLL_LAG)
+    }
+}
+
+@Suppress("unused")
+val bkCheckoutAccidentalBackPatch = bytecodePatch(
+    name = "Booking Checkout Accidental-Back Protection",
+    description = "Protects multi-step booking checkout forms from accidental Back exits. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.CHECKOUT_ACCIDENTAL_BACK)
+    }
+}

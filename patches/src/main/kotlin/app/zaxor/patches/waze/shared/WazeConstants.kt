@@ -72,4 +72,8 @@ internal object WazeFeatureId {
     const val REPORT_MOOD_CLUTTER_HIDER = "wz_report_mood_clutter"
     const val VOICE_CLARITY_AUDIO_DUCK = "wz_voice_clarity_duck"
     const val LOW_BATTERY_OLED_SAVER = "wz_low_battery_oled_saver"
+    const val HIDE_INBOX_OFFERS_BADGE = "wz_hide_inbox_offers_badge"
+    const val DISABLE_SUGGESTED_DEST_POPUP = "wz_disable_suggested_dest"
+    const val SMOOTH_120HZ_MAP_PANNING = "wz_smooth_120hz_map"
+    const val TUNNEL_LOW_SIGNAL_UI_GUARD = "wz_tunnel_low_signal_guard"
 }

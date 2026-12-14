@@ -72,4 +72,8 @@ internal object TinderFeatureId {
     const val MUTE_PROFILE_ANTHEMS = "td_mute_profile_anthems"
     const val CHAT_COPY_TIMESTAMP = "td_chat_copy_timestamp"
     const val HIDE_EXPLORE_RED_DOTS = "td_hide_explore_red_dots"
+    const val HIDE_EVENT_SWIPENIGHT_BANNERS = "td_hide_event_banners"
+    const val REDUCE_CONFETTI_ANIMATIONS = "td_reduce_confetti_lag"
+    const val UNMATCH_CONFIRM_SAFETY = "td_unmatch_confirm_safety"
+    const val BATTERY_GPS_POLLING_GUARD = "td_battery_gps_guard"
 }

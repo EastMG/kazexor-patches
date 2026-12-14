@@ -87,4 +87,8 @@ internal object FacebookFeatureId {
     const val DISABLE_FULLSCREEN_WATCH_JUMP = "fb_disable_watch_jump"
     const val HIDE_BOOST_SELLER_NAGS = "fb_hide_boost_seller_nags"
     const val DOMAIN_PREVIEW_TOAST = "fb_domain_preview_toast"
+    const val HIDE_MEMORIES_EVENTS_CARDS = "fb_hide_memories_events"
+    const val DISABLE_INAPP_NOTIFY_SOUND = "fb_disable_inapp_sound"
+    const val COMPACT_COMPOSER_BAR = "fb_compact_composer_bar"
+    const val LOW_DATA_CELLULAR_SAVER = "fb_low_data_cellular"
 }

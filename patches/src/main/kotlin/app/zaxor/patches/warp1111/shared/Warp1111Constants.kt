@@ -72,4 +72,8 @@ internal object Warp1111FeatureId {
     const val PROTOCOL_SWITCH_SHORTCUT = "wp_protocol_switch_shortcut"
     const val CAPTIVE_PORTAL_REMINDER = "wp_captive_portal_reminder"
     const val NETWORK_HANDOFF_STABILITY = "wp_network_handoff_stability"
+    const val HIDE_EARN_GB_SHARE_CARDS = "wp_hide_earn_gb_cards"
+    const val WARP_ADVANCED_SETTINGS_JUMP = "wp_advanced_settings_jump"
+    const val MINIMAL_SINGLE_SWITCH_UI = "wp_minimal_single_switch"
+    const val DISABLE_DISCONNECT_SURVEY = "wp_disable_disconnect_survey"
 }

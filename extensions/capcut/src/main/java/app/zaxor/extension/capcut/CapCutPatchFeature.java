@@ -151,7 +151,23 @@ public enum CapCutPatchFeature {
     EXPORT_THERMAL_GUARD("cc_export_thermal_guard", "cc_export_thermal_guard_on", true, Section.STUDIO,
             "Cảnh báo quá nhiệt khi render 4K", "CapCut 4K Export Battery & Thermal Monitor",
             "Theo dõi nhiệt độ máy thụ động khi xuất video 4K dài.",
-            "Passively monitors device temperature during long 4K renders to prevent thermal drops.");
+            "Passively monitors device temperature during long 4K renders to prevent thermal drops."),
+    HIDE_COMMERCE_STORE_UPSELLS("cc_hide_commerce_upsells", "cc_hide_commerce_upsells_on", true, Section.DECLUTTER,
+            "Ẩn quảng bá gói Doanh nghiệp & Stock", "CapCut Commerce & Stock Store Upsell Hider",
+            "Xóa sạch mục quảng bá gói doanh nghiệp và kho tài nguyên trả phí.",
+            "Removes CapCut Commerce, Business, and paid stock store banners from the workspace."),
+    AUTODIM_PREVIEW_CONTROLS("cc_autodim_preview_controls", "cc_autodim_preview_controls_on", true, Section.STUDIO,
+            "Tự ẩn nút điều khiển khi xem toàn màn", "CapCut Clean Fullscreen Preview Auto-Dim",
+            "Giữ khung xem trước toàn màn hình sạch thoáng không bị nút che.",
+            "Keeps fullscreen timeline playback unobstructed for distraction-free review."),
+    EXPORT_BITRATE_REFERENCE("cc_export_bitrate_reference", "cc_export_bitrate_reference_on", true, Section.STUDIO,
+            "Gợi ý thông số Bitrate/FPS chống bóp nét", "CapCut Platform Bitrate & FPS Reference Guard",
+            "Giữ chuẩn thông số FPS/Bitrate tối ưu cho TikTok, Reels và Shorts.",
+            "Preserves crisp high-framerate timeline playback and export readiness for social platforms."),
+    DISABLE_SCRUB_HAPTIC_SPAM("cc_disable_scrub_haptic", "cc_disable_scrub_haptic_on", false, Section.STUDIO,
+            "Tắt rung liên hồi khi kéo timeline", "CapCut Timeline Scrubbing Haptic Spam Guard",
+            "Giảm rung liên tục gây mỏi tay và tốn pin khi kéo timeline dài.",
+            "Prevents repetitive haptic ticks during long timeline scrubbing to save battery.");
 
     public enum Section {
         DECLUTTER("Chặn quảng cáo & Gọn sạch", "Ad-Free & Declutter"),

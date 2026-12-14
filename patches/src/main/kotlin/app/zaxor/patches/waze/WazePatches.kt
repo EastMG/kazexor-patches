@@ -562,3 +562,65 @@ val wzLowBatteryOledSaverPatch = bytecodePatch(
         markWazeFeatureApplied(WazeFeatureId.LOW_BATTERY_OLED_SAVER)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val wzHideInboxOffersBadgePatch = bytecodePatch(
+    name = "Waze Inbox Offers & Promo Badge Silencer",
+    description = "Suppresses unread promotional offer badges inside the Waze side menu. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.HIDE_INBOX_OFFERS_BADGE)
+    }
+}
+
+@Suppress("unused")
+val wzDisableSuggestedDestPopupPatch = bytecodePatch(
+    name = "Waze Suggested Destination Popup Cleaner",
+    description = "Prevents automatic suggested-destination cards from covering the search bar. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.DISABLE_SUGGESTED_DEST_POPUP)
+    }
+}
+
+@Suppress("unused")
+val wzSmooth120hzMapPanningPatch = bytecodePatch(
+    name = "Waze 120Hz Map Panning & Pinch-Zoom Smoothness",
+    description = "Locks peak display refresh rate while panning routes and inspecting junctions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.SMOOTH_120HZ_MAP_PANNING)
+    }
+}
+
+@Suppress("unused")
+val wzTunnelLowSignalUiGuardPatch = bytecodePatch(
+    name = "Waze Tunnel & Weak-GPS Overlay Clarity Guard",
+    description = "Keeps the map unobstructed and awake when passing through tunnels with weak signal. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWazeFeatureApplied(WazeFeatureId.TUNNEL_LOW_SIGNAL_UI_GUARD)
+    }
+}

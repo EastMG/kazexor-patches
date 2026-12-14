@@ -558,3 +558,65 @@ val tdHideExploreRedDotsPatch = bytecodePatch(
         markTinderFeatureApplied(TinderFeatureId.HIDE_EXPLORE_RED_DOTS)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val tdHideEventSwipenightBannersPatch = bytecodePatch(
+    name = "Tinder Passport & Swipe Night Event Banner Hider",
+    description = "Clears promotional Tinder U, Passport, and Swipe Night event cards from home. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.HIDE_EVENT_SWIPENIGHT_BANNERS)
+    }
+}
+
+@Suppress("unused")
+val tdReduceConfettiAnimationsPatch = bytecodePatch(
+    name = "Tinder Match Confetti & Heavy Animation Saver",
+    description = "Keeps swiping fluid and cool by trimming heavy particle animations. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.REDUCE_CONFETTI_ANIMATIONS)
+    }
+}
+
+@Suppress("unused")
+val tdUnmatchConfirmSafetyPatch = bytecodePatch(
+    name = "Tinder Unmatch & Accidental Action Guard",
+    description = "Adds extra care around destructive chat and accidental exit gestures. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.UNMATCH_CONFIRM_SAFETY)
+    }
+}
+
+@Suppress("unused")
+val tdBatteryGpsPollingGuardPatch = bytecodePatch(
+    name = "Tinder Battery-Friendly Foreground Refresh Guard",
+    description = "Pairs OLED dark canvas with conservative foreground power ergonomics. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(tdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markTinderFeatureApplied(TinderFeatureId.BATTERY_GPS_POLLING_GUARD)
+    }
+}

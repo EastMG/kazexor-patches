@@ -74,4 +74,8 @@ internal object ThreadsFeatureId {
     const val DISABLE_PROFILE_SWIPE = "th_disable_profile_swipe"
     const val EXACT_TIMESTAMP_CLARITY = "th_exact_timestamp_clarity"
     const val DISABLE_AUTOPLAY_CLIPS = "th_disable_autoplay_clips"
+    const val HIDE_FEDIVERSE_BANNERS = "th_hide_fediverse_banners"
+    const val HIDE_THREAD_STARTER_PROMPTS = "th_hide_starter_prompts"
+    const val DISABLE_DOUBLETAP_LIKE = "th_disable_doubletap_like"
+    const val QUIET_QUOTE_NOTIFICATIONS = "th_quiet_quote_notifs"
 }

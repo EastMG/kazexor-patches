@@ -575,3 +575,65 @@ val scMobileDataCacheGuardPatch = bytecodePatch(
         markSoundCloudFeatureApplied(SoundCloudFeatureId.MOBILE_DATA_CACHE_GUARD)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val scHideMerchTicketLinksPatch = bytecodePatch(
+    name = "SoundCloud Merch & Concert Ticket Banner Hider",
+    description = "Hides promotional merch and ticket links inserted beneath track titles. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_MERCH_TICKET_LINKS)
+    }
+}
+
+@Suppress("unused")
+val scDisableCanvasVideoLoopsPatch = bytecodePatch(
+    name = "SoundCloud Canvas Loop & OLED Battery Saver",
+    description = "Prefers static artwork over looping background animations to save OLED battery. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DISABLE_CANVAS_VIDEO_LOOPS)
+    }
+}
+
+@Suppress("unused")
+val scHideWhoToFollowHomePatch = bytecodePatch(
+    name = "SoundCloud Who-to-Follow & Trending Home Cleaner",
+    description = "Keeps the home feed focused on your saved library and followed artists. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_WHO_TO_FOLLOW_HOME)
+    }
+}
+
+@Suppress("unused")
+val scHeadphoneDisconnectGuardPatch = bytecodePatch(
+    name = "SoundCloud Headphone Unplug Volume Safety Guard",
+    description = "Caps sudden speaker output levels if headphones unplug unexpectedly. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HEADPHONE_DISCONNECT_GUARD)
+    }
+}

@@ -560,3 +560,65 @@ val hpSrgbColorDimmerBypassPatch = bytecodePatch(
         markHypicFeatureApplied(HypicFeatureId.SRGB_COLOR_DIMMER_BYPASS)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val hpHideAiAvatarPromosPatch = bytecodePatch(
+    name = "Hypic Paid AI Avatar & Yearbook Banner Hider",
+    description = "Removes intrusive AI Avatar and Yearbook upsell cards from the launch hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.HIDE_AI_AVATAR_PROMOS)
+    }
+}
+
+@Suppress("unused")
+val hpDisableGestureTooltipsPatch = bytecodePatch(
+    name = "Hypic Editor Gesture Hint & Tooltip Silencer",
+    description = "Hides repetitive pinch-and-drag onboarding tooltips inside the photo editor. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.DISABLE_GESTURE_TOOLTIPS)
+    }
+}
+
+@Suppress("unused")
+val hpCleanExportFolderGuardPatch = bytecodePatch(
+    name = "Hypic Organized Export Gallery Hygiene",
+    description = "Keeps edited exports tidy alongside cache pruning for a clean gallery. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.CLEAN_EXPORT_FOLDER_GUARD)
+    }
+}
+
+@Suppress("unused")
+val hpLongEditEyebreakGuardPatch = bytecodePatch(
+    name = "Hypic 30-Minute Eye-Break & OLED Border Saver",
+    description = "Reminds you to rest your eyes during detailed retouching sessions. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(hpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markHypicFeatureApplied(HypicFeatureId.LONG_EDIT_EYEBREAK_GUARD)
+    }
+}

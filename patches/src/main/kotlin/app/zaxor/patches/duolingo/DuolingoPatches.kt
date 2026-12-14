@@ -558,3 +558,65 @@ val dlDailyGoalQuietModePatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.DAILY_GOAL_QUIET_MODE)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val dlHideXpChestPopupsPatch = bytecodePatch(
+    name = "Duolingo Path Chest & Early Bird Popup Hider",
+    description = "Clears XP Ramp-Up and Early Bird chest interruption cards between lessons. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_XP_CHEST_POPUPS)
+    }
+}
+
+@Suppress("unused")
+val dlHideStreakWagerCardsPatch = bytecodePatch(
+    name = "Duolingo Streak Wager & Amulet Upsell Hider",
+    description = "Hides Streak Wager and Weekend Amulet gem spending prompts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_STREAK_WAGER_CARDS)
+    }
+}
+
+@Suppress("unused")
+val dlCompactSmallScreenCardsPatch = bytecodePatch(
+    name = "Duolingo Compact Answer-Card Ergonomics",
+    description = "Keeps question cards crisp and responsive across compact phone displays. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.COMPACT_SMALL_SCREEN_CARDS)
+    }
+}
+
+@Suppress("unused")
+val dlSilentMicSkipErgonomicsPatch = bytecodePatch(
+    name = "Duolingo Public-Space Quiet Study Guard",
+    description = "Supports quiet listening and typing sessions without loud speaker surprises. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markDuolingoFeatureApplied(DuolingoFeatureId.SILENT_MIC_SKIP_ERGONOMICS)
+    }
+}

@@ -691,3 +691,65 @@ val fbDomainPreviewToastPatch = bytecodePatch(
         markFacebookFeatureApplied(FacebookFeatureId.DOMAIN_PREVIEW_TOAST)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val fbHideMemoriesEventsCardsPatch = bytecodePatch(
+    name = "Facebook Memories & Suggested Events Card Hider",
+    description = "Hides On This Day memory cards and suggested event insertions from the top of the feed. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.HIDE_MEMORIES_EVENTS_CARDS)
+    }
+}
+
+@Suppress("unused")
+val fbDisableInappNotifySoundPatch = bytecodePatch(
+    name = "Facebook In-App Notification Sound & Buzz Guard",
+    description = "Keeps browsing quiet by reducing jarring in-app notification chimes and buzzes. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_MEDIA_UX)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.DISABLE_INAPP_NOTIFY_SOUND)
+    }
+}
+
+@Suppress("unused")
+val fbCompactComposerBarPatch = bytecodePatch(
+    name = "Facebook Compact Story & Composer Bar Declutter",
+    description = "Trims Create Room, Live, and extra composer shortcuts for a cleaner feed header. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_FEED)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.COMPACT_COMPOSER_BAR)
+    }
+}
+
+@Suppress("unused")
+val fbLowDataCellularSaverPatch = bytecodePatch(
+    name = "Facebook Low-Data Cellular Feed Ergonomics",
+    description = "Helps reduce heavy background media prefetch bursts when browsing on mobile data. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_FACEBOOK)
+    category(CATEGORY_PRIVACY)
+    dependsOn(facebookSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markFacebookFeatureApplied(FacebookFeatureId.LOW_DATA_CELLULAR_SAVER)
+    }
+}

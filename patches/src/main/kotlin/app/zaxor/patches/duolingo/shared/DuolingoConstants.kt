@@ -72,4 +72,8 @@ internal object DuolingoFeatureId {
     const val SKIP_MISTAKES_UPSELL = "dl_skip_mistakes_upsell"
     const val HIGH_CONTRAST_SCRIPT_READER = "dl_high_contrast_script"
     const val DAILY_GOAL_QUIET_MODE = "dl_daily_goal_quiet_mode"
+    const val HIDE_XP_CHEST_POPUPS = "dl_hide_xp_chest_popups"
+    const val HIDE_STREAK_WAGER_CARDS = "dl_hide_streak_wager"
+    const val COMPACT_SMALL_SCREEN_CARDS = "dl_compact_small_screen"
+    const val SILENT_MIC_SKIP_ERGONOMICS = "dl_silent_mic_skip"
 }

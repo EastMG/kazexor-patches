@@ -577,3 +577,65 @@ val thDisableAutoplayClipsPatch = bytecodePatch(
         markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_AUTOPLAY_CLIPS)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val thHideFediverseBannersPatch = bytecodePatch(
+    name = "Threads Fediverse Onboarding Banner Hider",
+    description = "Dismisses repetitive ActivityPub and Fediverse onboarding notices in the feed. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_FEDIVERSE_BANNERS)
+    }
+}
+
+@Suppress("unused")
+val thHideThreadStarterPromptsPatch = bytecodePatch(
+    name = "Threads Composer & Topic Starter Prompt Cleaner",
+    description = "Trims inline topic-starter prompt cards for a cleaner chronological reading flow. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.HIDE_THREAD_STARTER_PROMPTS)
+    }
+}
+
+@Suppress("unused")
+val thDisableDoubletapLikePatch = bytecodePatch(
+    name = "Threads Accidental Double-Tap Like Guard",
+    description = "Helps avoid accidental likes while scrolling one-handed through busy threads. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_DOUBLETAP_LIKE)
+    }
+}
+
+@Suppress("unused")
+val thQuietQuoteNotificationsPatch = bytecodePatch(
+    name = "Threads Quiet Mentions & Quote Badge Silencer",
+    description = "Suppresses non-essential red notification dots on secondary navigation tabs. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(thSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markThreadsFeatureApplied(ThreadsFeatureId.QUIET_QUOTE_NOTIFICATIONS)
+    }
+}

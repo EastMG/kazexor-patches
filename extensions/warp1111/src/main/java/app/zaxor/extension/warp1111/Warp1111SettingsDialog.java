@@ -155,6 +155,18 @@ public final class Warp1111SettingsDialog {
                     }
                 }));
 
+        content.addView(AuroraComponents.makeButton(activity, p,
+                vi ? "🔧 Mở Cấu Hình WARP Nâng Cao" : "🔧 Open Advanced WARP Settings",
+                1, v -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(activity.getPackageName(), "com.cloudflare.app.presentation.settings.WarpSettingsActivity");
+                        activity.startActivity(i);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(activity, vi ? "Không mở được trang cấu hình WARP" : "WARP settings screen unavailable", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
         for (Warp1111PatchFeature.Section sec : Warp1111PatchFeature.Section.values()) {
             List<Warp1111PatchFeature> secFeatures = new ArrayList<>();
             for (Warp1111PatchFeature f : Warp1111PatchFeature.values()) {

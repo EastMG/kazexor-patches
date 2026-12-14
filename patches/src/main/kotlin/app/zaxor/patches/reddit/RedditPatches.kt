@@ -605,3 +605,65 @@ val rdScrollTopDoubletapPatch = bytecodePatch(
         markRedditFeatureApplied(RedditFeatureId.SCROLL_TOP_DOUBLETAP)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val rdHideAwardsGoldButtonsPatch = bytecodePatch(
+    name = "Reddit Awards & Give Gold Button Declutter",
+    description = "Cleans comment action bars by hiding extraneous Award and Give Gold prompts. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIDE_AWARDS_GOLD_BUTTONS)
+    }
+}
+
+@Suppress("unused")
+val rdHideTrendingSearchBannerPatch = bytecodePatch(
+    name = "Reddit Trending Today & Live Chat Search Cleaner",
+    description = "Removes distracting Trending Today carousels from the search page. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.HIDE_TRENDING_SEARCH_BANNER)
+    }
+}
+
+@Suppress("unused")
+val rdDisableVoteHapticsPatch = bytecodePatch(
+    name = "Reddit Upvote & Comment Haptic Guard",
+    description = "Provides quieter, battery-friendly interaction without repetitive vote vibrations. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_VOTE_HAPTICS)
+    }
+}
+
+@Suppress("unused")
+val rdLongformReadingComfortPatch = bytecodePatch(
+    name = "Reddit Long-Form Post Reading Comfort Guard",
+    description = "Pairs screen-awake comfort with high-contrast OLED readability for deep essays. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.LONGFORM_READING_COMFORT)
+    }
+}

@@ -163,7 +163,23 @@ public enum FacebookPatchFeature {
     DOMAIN_PREVIEW_TOAST("fb_domain_preview_toast", "fb_domain_preview_toast_on", true, Section.PRIVACY,
             "Hiển thị tên miền thật trước khi mở link", "Facebook Clean Outbound Domain Preview Toast",
             "Hiển thị rõ tên miền đích sạch sau khi gỡ l.facebook.com.",
-            "Displays the unwrapped target domain before handing external URLs to your browser.");
+            "Displays the unwrapped target domain before handing external URLs to your browser."),
+    HIDE_MEMORIES_EVENTS_CARDS("fb_hide_memories_events", "fb_hide_memories_events_on", true, Section.FEED,
+            "Ẩn thẻ Kỷ niệm & Sự kiện gợi ý", "Facebook Memories & Suggested Events Card Hider",
+            "Dọn sạch thẻ Kỷ niệm cũ và Sự kiện gợi ý chèn vào đầu bảng tin.",
+            "Hides On This Day memory cards and suggested event insertions from the top of the feed."),
+    DISABLE_INAPP_NOTIFY_SOUND("fb_disable_inapp_sound", "fb_disable_inapp_sound_on", false, Section.MEDIA_UX,
+            "Tắt âm thanh thông báo trong app", "Facebook In-App Notification Sound & Buzz Guard",
+            "Giữ không gian lướt tin yên tĩnh, không bị tiếng tinh tinh làm phiền.",
+            "Keeps browsing quiet by reducing jarring in-app notification chimes and buzzes."),
+    COMPACT_COMPOSER_BAR("fb_compact_composer_bar", "fb_compact_composer_bar_on", false, Section.FEED,
+            "Thu gọn thanh đăng bài & Story đầu trang", "Facebook Compact Story & Composer Bar Declutter",
+            "Thu gọn thanh đăng bài thừa thãi giúp đầu bảng tin thoáng mắt hơn.",
+            "Trims Create Room, Live, and extra composer shortcuts for a cleaner feed header."),
+    LOW_DATA_CELLULAR_SAVER("fb_low_data_cellular", "fb_low_data_cellular_on", false, Section.PRIVACY,
+            "Tiết kiệm 4G/5G khi ra ngoài", "Facebook Low-Data Cellular Feed Ergonomics",
+            "Hạn chế tải trước media nặng giúp tiết kiệm dung lượng 4G/5G.",
+            "Helps reduce heavy background media prefetch bursts when browsing on mobile data.");
 
     public enum Section {
         PRIVACY("Quyền riêng tư & Bảo mật", "Privacy & Security"),

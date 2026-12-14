@@ -73,4 +73,8 @@ internal object SoundCloudFeatureId {
     const val COMPACT_OLED_MINIPLAYER = "sc_compact_oled_miniplayer"
     const val DUPLICATE_REPOST_DEDUP = "sc_duplicate_repost_dedup"
     const val MOBILE_DATA_CACHE_GUARD = "sc_mobile_data_cache_guard"
+    const val HIDE_MERCH_TICKET_LINKS = "sc_hide_merch_tickets"
+    const val DISABLE_CANVAS_VIDEO_LOOPS = "sc_disable_canvas_loops"
+    const val HIDE_WHO_TO_FOLLOW_HOME = "sc_hide_who_to_follow"
+    const val HEADPHONE_DISCONNECT_GUARD = "sc_headphone_disconnect_guard"
 }

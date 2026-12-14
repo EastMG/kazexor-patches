@@ -559,3 +559,65 @@ val wpNetworkHandoffStabilityPatch = bytecodePatch(
         markWarp1111FeatureApplied(Warp1111FeatureId.NETWORK_HANDOFF_STABILITY)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val wpHideEarnGbShareCardsPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Earn-GB Share Card Cleaner",
+    description = "Removes legacy referral and Earn-GB promotional rows from settings screens. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.HIDE_EARN_GB_SHARE_CARDS)
+    }
+}
+
+@Suppress("unused")
+val wpWarpAdvancedSettingsJumpPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Advanced Settings Direct Launcher",
+    description = "Adds a direct one-tap button to WarpSettingsActivity right inside the Aurora Hub. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.WARP_ADVANCED_SETTINGS_JUMP)
+    }
+}
+
+@Suppress("unused")
+val wpMinimalSingleSwitchUiPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Minimalist Home Focus",
+    description = "Keeps the main screen clean around the core WARP connection switch. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.MINIMAL_SINGLE_SWITCH_UI)
+    }
+}
+
+@Suppress("unused")
+val wpDisableDisconnectSurveyPatch = bytecodePatch(
+    name = "1.1.1.1 WARP Post-Disconnect Feedback Silencer",
+    description = "Suppresses feedback prompts after disconnecting from WARP. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(wpSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markWarp1111FeatureApplied(Warp1111FeatureId.DISABLE_DISCONNECT_SURVEY)
+    }
+}

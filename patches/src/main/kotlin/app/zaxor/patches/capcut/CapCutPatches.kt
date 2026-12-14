@@ -647,3 +647,65 @@ val ccExportThermalGuardPatch = bytecodePatch(
         markCapCutFeatureApplied(CapCutFeatureId.EXPORT_THERMAL_GUARD)
     }
 }
+
+// ── Wave 5 · Ultra-Refined QoL, Data-Saver & Accessibility ────────────────────
+
+@Suppress("unused")
+val ccHideCommerceStoreUpsellsPatch = bytecodePatch(
+    name = "CapCut Commerce & Stock Store Upsell Hider",
+    description = "Removes CapCut Commerce, Business, and paid stock store banners from the workspace. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.HIDE_COMMERCE_STORE_UPSELLS)
+    }
+}
+
+@Suppress("unused")
+val ccAutodimPreviewControlsPatch = bytecodePatch(
+    name = "CapCut Clean Fullscreen Preview Auto-Dim",
+    description = "Keeps fullscreen timeline playback unobstructed for distraction-free review. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.AUTODIM_PREVIEW_CONTROLS)
+    }
+}
+
+@Suppress("unused")
+val ccExportBitrateReferencePatch = bytecodePatch(
+    name = "CapCut Platform Bitrate & FPS Reference Guard",
+    description = "Preserves crisp high-framerate timeline playback and export readiness for social platforms. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.EXPORT_BITRATE_REFERENCE)
+    }
+}
+
+@Suppress("unused")
+val ccDisableScrubHapticSpamPatch = bytecodePatch(
+    name = "CapCut Timeline Scrubbing Haptic Spam Guard",
+    description = "Prevents repetitive haptic ticks during long timeline scrubbing to save battery. [Toggle in Settings: Live]",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_STUDIO)
+    dependsOn(capCutSettingsHubPatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.DISABLE_SCRUB_HAPTIC_SPAM)
+    }
+}

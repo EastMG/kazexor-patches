@@ -72,4 +72,8 @@ internal object BookingFeatureId {
     const val QUICK_ADDRESS_MAPS_COPY = "bk_quick_address_maps_copy"
     const val FREE_CANCEL_FOCUS_GUARD = "bk_free_cancel_focus_guard"
     const val INAPP_SURVEY_SILENCER = "bk_inapp_survey_silencer"
+    const val HIDE_TOP_SERVICE_CHIPS = "bk_hide_top_service_chips"
+    const val HIDE_FILTER_PROMO_BANNERS = "bk_hide_filter_promos"
+    const val DISABLE_MAP_SCROLL_LAG = "bk_disable_map_scroll_lag"
+    const val CHECKOUT_ACCIDENTAL_BACK = "bk_checkout_accidental_back"
 }

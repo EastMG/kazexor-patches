@@ -84,4 +84,8 @@ internal object CapCutFeatureId {
     const val AUDIO_PEAK_CLIPPING_GUARD = "cc_audio_peak_clipping_guard"
     const val AI_CHIP_DECLUTTER = "cc_ai_chip_declutter"
     const val EXPORT_THERMAL_GUARD = "cc_export_thermal_guard"
+    const val HIDE_COMMERCE_STORE_UPSELLS = "cc_hide_commerce_upsells"
+    const val AUTODIM_PREVIEW_CONTROLS = "cc_autodim_preview_controls"
+    const val EXPORT_BITRATE_REFERENCE = "cc_export_bitrate_reference"
+    const val DISABLE_SCRUB_HAPTIC_SPAM = "cc_disable_scrub_haptic"
 }

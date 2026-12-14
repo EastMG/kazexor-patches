@@ -75,4 +75,8 @@ internal object RedditFeatureId {
     const val DISABLE_VIDEO_AUTONEXT = "rd_disable_video_autonext"
     const val HIGH_CONTRAST_LINKS_QUOTES = "rd_high_contrast_links"
     const val SCROLL_TOP_DOUBLETAP = "rd_scroll_top_doubletap"
+    const val HIDE_AWARDS_GOLD_BUTTONS = "rd_hide_awards_gold"
+    const val HIDE_TRENDING_SEARCH_BANNER = "rd_hide_trending_search"
+    const val DISABLE_VOTE_HAPTICS = "rd_disable_vote_haptics"
+    const val LONGFORM_READING_COMFORT = "rd_longform_reading"
 }
