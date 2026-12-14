@@ -1103,17 +1103,17 @@ private val photosAppNameOption = stringOption(
 
 private val photosIconPresetOption = stringOption(
     key = "iconPreset",
-    default = "prism",
+    default = "stock",
     values = mapOf(
-        "Stock Pinwheel" to "stock",
-        "KazeXor Prism Aperture (Default)" to "prism",
+        "Stock Pinwheel (Default)" to "stock",
+        "KazeXor Prism Aperture" to "prism",
         "AMOLED Pure Black" to "amoled",
         "Emerald Optical" to "emerald",
         "Cyber Indigo" to "indigo",
         "Stealth Gallery" to "stealth",
     ),
     title = "Initial launcher icon preset",
-    description = "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora).",
+    description = "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
     required = true,
 ) { it in setOf("stock", "prism", "amoled", "emerald", "indigo", "stealth") }
 
@@ -1194,7 +1194,7 @@ val photosCustomAppNameAndIconsPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.CUSTOM_APP_NAME)
-        val presetKey = photosIconPresetOption.value ?: "prism"
+        val presetKey = photosIconPresetOption.value ?: "stock"
         applyPhotosDefault("photos_icon_preset", presetKey)
 
         // 4a. Write clean-room vector adaptive icon resources (zero binary bloat, crisp at all DPIs)
@@ -1222,6 +1222,10 @@ val photosCustomAppNameAndIconsPatch = patch(
                     el.setAttribute("android:label", label)
                 }
             }
+
+            // Preserve the genuine official Google Photos icon refs BEFORE applying any custom preset to <application>
+            val origAppIcon = application.getAttribute("android:icon")
+            val origAppRoundIcon = application.getAttribute("android:roundIcon").ifEmpty { origAppIcon }
 
             if (presetKey != "stock") {
                 val chosenDrawable = "@drawable/zaxor_photos_icon_$presetKey"
@@ -1259,9 +1263,9 @@ val photosCustomAppNameAndIconsPatch = patch(
                     qualifyClassName(stockLauncherEl.getAttribute("android:name"))
                 }
                 val stockIcon = stockLauncherEl.getAttribute("android:icon")
-                    .ifEmpty { application.getAttribute("android:icon") }
+                    .ifEmpty { origAppIcon }
                 val stockRoundIcon = stockLauncherEl.getAttribute("android:roundIcon")
-                    .ifEmpty { application.getAttribute("android:roundIcon").ifEmpty { stockIcon } }
+                    .ifEmpty { origAppRoundIcon.ifEmpty { stockIcon } }
                 val shortcutsMeta = stockLauncherEl.directChildren("meta-data")
                     .firstOrNull { it.getAttribute("android:name") == "android.app.shortcuts" }
 
