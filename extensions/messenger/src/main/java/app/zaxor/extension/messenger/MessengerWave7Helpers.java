@@ -435,6 +435,14 @@ public final class MessengerWave7Helpers {
                 }
                 original.onAnimationEnd(animation);
             }
+
+            @Override
+            public void onAnimationEnd(Animator animation, boolean isReverse) {
+                if (!wasCancelled && isStoryFreezeEnabled()) {
+                    return;
+                }
+                original.onAnimationEnd(animation);
+            }
         });
     }
 
