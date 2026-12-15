@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import release from '@semantic-release/core';
 import { loadRelease, requireReleaseJob } from './release.mjs';
-import { success } from './release-bundle.mjs';
+import { success, SupersededRelease, verifyReleaseHead } from './release-bundle.mjs';
 
 test('reject PR, tag and local publishing attempts', () => {
   const env = {
@@ -64,6 +64,23 @@ function fixture(t) {
   git('switch', '-q', 'main');
   return { cwd, remote, env, git, dev };
 }
+
+test('stop before publication if dev moves during preparation, but fail on invalid inputs', t => {
+  const { cwd, env, git, dev } = fixture(t);
+  git('switch', '-q', 'dev');
+  const ctx = { cwd, branch: { name: 'dev' }, env: { ...env, GITHUB_REF: 'refs/heads/dev', GITHUB_SHA: dev } };
+  verifyReleaseHead(ctx);
+  assert.throws(() => verifyReleaseHead({ ...ctx, env: {} }), /mismatched/);
+  assert.throws(() => verifyReleaseHead({ ...ctx, branch: { name: 'main' } }), /mismatched/);
+  git('commit', '--allow-empty', '-m', 'concurrent dev change');
+  assert.throws(() => verifyReleaseHead(ctx), /checkout differs/);
+  git('push', '-q', 'origin', 'dev');
+  git('switch', '-q', '--detach', dev);
+  assert.throws(() => verifyReleaseHead(ctx), SupersededRelease);
+  git('push', '-q', 'origin', '--delete', 'dev');
+  assert.throws(() => verifyReleaseHead(ctx), error => !(error instanceof SupersededRelease));
+  assert.equal(git('tag', '--list'), '');
+});
 
 test('publish the manifest after success and backmerge without losing dev work', t => {
   const { cwd, env, git, dev } = fixture(t);

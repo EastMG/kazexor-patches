@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static regression checks for manually dispatched build workflows."""
 
+import json
 from pathlib import Path
 import re
 import unittest
@@ -22,6 +23,15 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
         self.assertLess(gate, publish)
         self.assertIn('"$remote" == "$GITHUB_SHA"', release[gate:publish])
         self.assertIn("if: steps.head.outputs.current == 'true'", release[gate:publish])
+        self.assertIn("steps.release.outputs.superseded != 'true'", release[publish:])
+
+    def test_release_head_is_rechecked_before_the_git_plugin(self):
+        plugins = json.loads((ROOT / ".releaserc").read_text(encoding="utf-8"))["plugins"]
+        names = [p[0] if isinstance(p, list) else p for p in plugins]
+        self.assertEqual(names[names.index("./scripts/release-bundle.mjs") + 1], "@semantic-release/git")
+        bundle = (ROOT / "scripts/release-bundle.mjs").read_text(encoding="utf-8")
+        prepare = bundle.split("export function prepare(", 1)[1].split("export function publish(", 1)[0]
+        self.assertLess(prepare.index("Missing or empty release bundle"), prepare.index("verifyReleaseHead("))
 
     def test_release_tooling_uses_the_locked_node_and_audit_gate(self):
         for name in ("ci", "release", "upstream-version-watch"):
@@ -30,6 +40,7 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
             self.assertNotIn("node-version:", workflow)
             self.assertIn("npm ci --ignore-scripts --include=dev", workflow)
             if name in ("ci", "release"):
+                self.assertIn("python3 scripts/bytecode_safety_gate.py --strict", workflow)
                 self.assertIn("python3 scripts/npm_security_gate.py", workflow)
                 self.assertIn("npm test", workflow)
 

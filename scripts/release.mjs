@@ -1,5 +1,6 @@
 import { appendFileSync } from 'node:fs';
 import release, { getLogger, resolveConfig, resolveEnvCi } from '@semantic-release/core';
+import { SupersededRelease } from './release-bundle.mjs';
 
 export function requireReleaseJob(env) {
   if (env.GITHUB_ACTIONS !== 'true' || !['push', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME)
@@ -23,7 +24,11 @@ if (import.meta.main) {
   if (envCi.isPr || 'refs/heads/' + envCi.branch !== env.GITHUB_REF) {
     throw new Error('Release branch does not match the workflow ref');
   }
-  const result = await release(await loadRelease({ cwd, env, stdout, stderr, envCi }));
+  const result = await release(await loadRelease({ cwd, env, stdout, stderr, envCi })).catch(error => {
+    if (!(error instanceof SupersededRelease)) throw error;
+    stdout.write('::notice::' + error.message + '\n');
+    appendFileSync(env.GITHUB_OUTPUT, 'superseded=true\n');
+  });
   if (result?.nextRelease) {
     const { version, gitTag } = result.nextRelease;
     appendFileSync(env.GITHUB_OUTPUT,

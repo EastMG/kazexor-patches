@@ -2,6 +2,26 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+export class SupersededRelease extends Error {}
+
+export function verifyReleaseHead({ cwd, env, branch }) {
+  const ref = 'refs/heads/' + branch.name;
+  if (env.GITHUB_REF !== ref || !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA ?? '')) {
+    throw new Error('Missing or mismatched release ref and SHA');
+  }
+  const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
+  if (git('rev-parse', 'HEAD') !== env.GITHUB_SHA) {
+    throw new Error('The checkout differs from the tested commit');
+  }
+  const [remote, remoteRef] = git('ls-remote', '--exit-code', '--refs', 'origin', ref).split('\t');
+  if (remoteRef !== ref || !/^[a-f0-9]{40}$/.test(remote)) {
+    throw new Error('Invalid response from the release remote');
+  }
+  if (remote !== env.GITHUB_SHA) {
+    throw new SupersededRelease(`Skipping ${env.GITHUB_SHA}. ${ref} now points to ${remote}.`);
+  }
+}
+
 export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
   const propertiesPath = join(cwd, 'gradle.properties');
   const properties = readFileSync(propertiesPath, 'utf8');
@@ -20,6 +40,8 @@ export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
   execFileSync('python3', ['scripts/check_docs.py'], opts);
   const bundle = statSync(join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp'));
   if (!bundle.isFile() || !bundle.size) throw new Error('Missing or empty release bundle');
+  // Check again after Gradle, immediately before the git plugin commits release files.
+  verifyReleaseHead({ cwd, env, branch });
 }
 
 export function publish(_, { cwd, env }) {
