@@ -52,7 +52,10 @@ public final class FbLiteSurfaceEngine {
     private static volatile long lastConfirmedCallMs = 0L;
 
     private static final String[] SPONSORED_TOKENS = {
-            "sponsored", "được tài trợ", "paid partnership", "quan hệ đối tác trả phí", "promoted"
+            "sponsored", "được tài trợ", "paid partnership", "quan hệ đối tác trả phí", "promoted",
+            "bersponsor", "disponsori", "iklan", "publicidad", "sponsorisé", "patrocinado",
+            "gesponsert", "sponsorlu", "ได้รับการสนับสนุน", "広告", "赞助内容", "贊助", "스폰서",
+            "реклама", "спонсировано", "sponsorizzato", "gesponsord"
     };
 
     private static final String[] META_AI_TOKENS = {
@@ -190,6 +193,31 @@ public final class FbLiteSurfaceEngine {
         scanViewGroup((ViewGroup) decor, sponsored, metaAi, pymk, upsell, keywords, 0);
     }
 
+    /** Strips zero-width / soft-hyphen anti-adblock obfuscation characters and lowercases text. */
+    public static String normalizeSurfaceText(CharSequence raw) {
+        if (raw == null || raw.length() == 0) return "";
+        StringBuilder sb = new StringBuilder(raw.length());
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if ((c >= '\u200B' && c <= '\u200F')
+                    || c == '\u00AD'
+                    || c == '\uFEFF'
+                    || c == '\u2060'
+                    || c == '\u034F') {
+                continue;
+            }
+            sb.append(c);
+        }
+        return sb.toString().toLowerCase(Locale.ROOT).trim();
+    }
+
+    /** Pure-JVM matcher for sponsored labels (including zero-width obfuscated & localized labels). */
+    public static boolean isSponsoredSurfaceText(CharSequence raw) {
+        String norm = normalizeSurfaceText(raw);
+        if (norm.isEmpty() || norm.length() > 160) return false;
+        return containsToken(norm, SPONSORED_TOKENS);
+    }
+
     private static void scanViewGroup(
             ViewGroup vg,
             boolean sponsored,
@@ -199,21 +227,35 @@ public final class FbLiteSurfaceEngine {
             List<String> keywords,
             int depth
     ) {
-        if (vg == null || depth > 14) return;
+        if (vg == null || depth > 20) return;
         int count = vg.getChildCount();
         for (int i = 0; i < count; i++) {
             View child = vg.getChildAt(i);
             if (child == null || child.getVisibility() == View.GONE) continue;
+
+            boolean matched = false;
             if (child instanceof TextView) {
                 CharSequence txt = ((TextView) child).getText();
                 if (txt != null && txt.length() > 0 && txt.length() <= 160) {
-                    String lower = txt.toString().toLowerCase(Locale.ROOT).trim();
-                    if (matchesAny(lower, sponsored, metaAi, pymk, upsell, keywords)) {
-                        hideContainer(child);
-                        AuroraHookHealth.recordHookHit("fblite.declutter");
-                        continue;
+                    String lower = normalizeSurfaceText(txt);
+                    if (!lower.isEmpty() && matchesAny(lower, sponsored, metaAi, pymk, upsell, keywords)) {
+                        matched = true;
                     }
                 }
+            }
+            if (!matched) {
+                CharSequence desc = child.getContentDescription();
+                if (desc != null && desc.length() > 0 && desc.length() <= 160) {
+                    String lowerDesc = normalizeSurfaceText(desc);
+                    if (!lowerDesc.isEmpty() && matchesAny(lowerDesc, sponsored, metaAi, pymk, upsell, keywords)) {
+                        matched = true;
+                    }
+                }
+            }
+            if (matched) {
+                hideContainer(child);
+                AuroraHookHealth.recordHookHit("fblite.declutter");
+                continue;
             }
             if (child instanceof ViewGroup) {
                 scanViewGroup((ViewGroup) child, sponsored, metaAi, pymk, upsell, keywords, depth + 1);
@@ -248,13 +290,43 @@ public final class FbLiteSurfaceEngine {
         return false;
     }
 
+    private static boolean isFeedListHost(View v) {
+        if (v == null) return false;
+        String cls = v.getClass().getName();
+        return cls.contains("RecyclerView")
+                || cls.contains("ListView")
+                || cls.contains("ViewPager")
+                || cls.contains("ScrollView");
+    }
+
     private static void hideContainer(View leaf) {
         View target = leaf;
-        View parent = leaf.getParent() instanceof View ? (View) leaf.getParent() : null;
-        if (parent instanceof ViewGroup && ((ViewGroup) parent).getChildCount() <= 6) {
+        int screenH = leaf.getResources() != null && leaf.getResources().getDisplayMetrics() != null
+                ? leaf.getResources().getDisplayMetrics().heightPixels : 2400;
+        View cur = leaf;
+        for (int step = 0; step < 6; step++) {
+            if (!(cur.getParent() instanceof ViewGroup)) break;
+            ViewGroup parent = (ViewGroup) cur.getParent();
+            if (parent.getId() == android.R.id.content) break;
+            String pName = parent.getClass().getName();
+            if (pName.contains("DecorView")) break;
+            if (isFeedListHost(parent)) {
+                // `cur` is the direct Feed/Reel card item inside RecyclerView/ListView/ViewPager
+                target = cur;
+                break;
+            }
+            if (parent.getHeight() > 0 && parent.getHeight() > (screenH * 92) / 100) {
+                break;
+            }
             target = parent;
+            cur = parent;
         }
         target.setVisibility(View.GONE);
+        ViewGroup.LayoutParams lp = target.getLayoutParams();
+        if (lp != null && target.getParent() instanceof View && isFeedListHost((View) target.getParent())) {
+            lp.height = 0;
+            target.setLayoutParams(lp);
+        }
     }
 
     public static List<String> parseKeywords(String csv) {
