@@ -17,7 +17,12 @@ import android.content.Intent;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Icon;
@@ -118,9 +123,9 @@ public final class AuroraExclusiveSettingsEntry {
         row.setContentDescription(CANONICAL_LABEL);
         AuroraComponents.setButtonRole(row);
         int padH = dp(dm, 16f);
-        int padV = dp(dm, 13f);
+        int padV = dp(dm, 10f);
         row.setPadding(padH, padV, padH, padV);
-        row.setMinimumHeight(dp(dm, 52f));
+        row.setMinimumHeight(dp(dm, 56f));
 
         TypedValue rippleOut = new TypedValue();
         if (context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, rippleOut, true)) {
@@ -129,29 +134,143 @@ public final class AuroraExclusiveSettingsEntry {
             row.setBackgroundColor(Color.TRANSPARENT);
         }
 
-        // Subtle monochrome gear glyph aligned with native Settings icon column
-        TextView iconView = new TextView(context);
-        iconView.setText("\u2699");
-        iconView.setTextColor(dark ? Color.parseColor("#B8C0CC") : Color.parseColor("#1C1E21"));
-        iconView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        iconView.setGravity(Gravity.CENTER);
-        iconView.setIncludeFontPadding(false);
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(dm, 24f), dp(dm, 24f));
-        iconLp.setMarginEnd(dp(dm, 24f));
-        row.addView(iconView, iconLp);
+        // Signature KazeXor Aurora Squircle Emblem (34x34dp, 16+34+14 = 64dp -> exact 192px text column!)
+        final int accentA = spec.accentPrimary != 0 ? spec.accentPrimary : Color.parseColor("#2563EB");
+        final int accentB = spec.accentSecondary != 0 ? spec.accentSecondary : Color.parseColor("#7C3AED");
+        final int accentC = Color.parseColor("#06B6D4");
+        View emblem = new View(context) {
+            private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Path starPath = new Path();
 
-        // Single-line native Settings label ("k4z3x0r Setting") aligned at 64dp with native Settings text
-        TextView titleView = new TextView(context);
+            @Override
+            protected void onDraw(Canvas canvas) {
+                super.onDraw(canvas);
+                float w = getWidth();
+                float h = getHeight();
+                if (w <= 0f || h <= 0f) return;
+                float cx = w * 0.5f;
+                float cy = h * 0.5f;
+                float r = Math.min(w, h) * 0.30f;
+
+                // Subtle orbital halo ring
+                ringPaint.setStyle(Paint.Style.STROKE);
+                ringPaint.setStrokeWidth(Math.max(1.5f, w * 0.048f));
+                ringPaint.setColor(Color.argb(120, 255, 255, 255));
+                canvas.drawCircle(cx, cy, r * 1.05f, ringPaint);
+
+                // Crisp 4-point Aurora Sparkle Star
+                starPaint.setStyle(Paint.Style.FILL);
+                starPaint.setColor(Color.WHITE);
+                float inner = r * 0.30f;
+                starPath.reset();
+                starPath.moveTo(cx, cy - r);
+                starPath.quadTo(cx + inner * 0.45f, cy - inner * 0.45f, cx + r, cy);
+                starPath.quadTo(cx + inner * 0.45f, cy + inner * 0.45f, cx, cy + r);
+                starPath.quadTo(cx - inner * 0.45f, cy + inner * 0.45f, cx - r, cy);
+                starPath.quadTo(cx - inner * 0.45f, cy - inner * 0.45f, cx, cy - r);
+                starPath.close();
+                canvas.drawPath(starPath, starPaint);
+            }
+        };
+        GradientDrawable emblemBg = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[]{accentA, accentB, accentC});
+        emblemBg.setCornerRadius(dp(dm, 11f));
+        emblemBg.setStroke(Math.max(1, dp(dm, 0.75f)), Color.argb(95, 255, 255, 255));
+        emblem.setBackground(emblemBg);
+        if (Build.VERSION.SDK_INT >= 21) {
+            emblem.setElevation(dp(dm, 2.5f));
+        }
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(dm, 34f), dp(dm, 34f));
+        iconLp.setMarginEnd(dp(dm, 14f));
+        row.addView(emblem, iconLp);
+
+        // Two-line refined typography stack aligned at exact 64dp (192px) with native Settings text
+        LinearLayout textCol = new LinearLayout(context);
+        textCol.setOrientation(LinearLayout.VERTICAL);
+
+        final TextView titleView = new TextView(context);
         titleView.setText(CANONICAL_LABEL);
-        titleView.setTextColor(dark ? Color.parseColor("#F2F4F8") : Color.parseColor("#111827"));
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
-        titleView.setTypeface(Typeface.DEFAULT);
+        titleView.setTextColor(dark ? Color.parseColor("#F8FAFC") : Color.parseColor("#1D4ED8"));
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        titleView.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        titleView.setLetterSpacing(-0.015f);
         titleView.setSingleLine(true);
         titleView.setEllipsize(TextUtils.TruncateAt.END);
+        titleView.setIncludeFontPadding(false);
+        // Apply crisp signature Aurora gradient shader once measured
+        titleView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            int w = r - l;
+            if (w > 0 && titleView.getPaint().getShader() == null) {
+                int[] gradColors = dark
+                        ? new int[]{Color.parseColor("#38BDF8"), Color.parseColor("#A78BFA"), Color.parseColor("#F8FAFC")}
+                        : new int[]{Color.parseColor("#1D4ED8"), Color.parseColor("#6D28D9"), Color.parseColor("#0284C7")};
+                titleView.getPaint().setShader(new LinearGradient(
+                        0f, 0f, Math.min(w, dp(dm, 175f)), 0f, gradColors, null, Shader.TileMode.CLAMP));
+                titleView.invalidate();
+            }
+        });
+        textCol.addView(titleView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Sleek compact subtitle with live status dot
+        LinearLayout subRow = new LinearLayout(context);
+        subRow.setOrientation(LinearLayout.HORIZONTAL);
+        subRow.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(context);
+        dot.setTag(DOT_TAG);
+        GradientDrawable dotBg = new GradientDrawable();
+        dotBg.setShape(GradientDrawable.OVAL);
+        dotBg.setColor(spec.paused ? Color.parseColor("#F59E0B") : Color.parseColor("#10B981"));
+        dot.setBackground(dotBg);
+        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(dm, 6f), dp(dm, 6f));
+        dotLp.setMarginEnd(dp(dm, 5f));
+        subRow.addView(dot, dotLp);
+
+        TextView subView = new TextView(context);
+        subView.setTag(SUBTITLE_TAG);
+        String subText = (spec.subtitle != null && !spec.subtitle.trim().isEmpty())
+                ? spec.subtitle
+                : "Aurora Studio · Non-Root";
+        subView.setText(subText);
+        subView.setTextColor(dark ? Color.parseColor("#94A3B8") : Color.parseColor("#64748B"));
+        subView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        subView.setSingleLine(true);
+        subView.setEllipsize(TextUtils.TruncateAt.END);
+        subView.setIncludeFontPadding(false);
+        subRow.addView(subView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.topMargin = dp(dm, 3f);
+        textCol.addView(subRow, subLp);
+
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         titleLp.setMarginEnd(dp(dm, 8f));
-        row.addView(titleView, titleLp);
+        row.addView(textCol, titleLp);
+
+        // Signature sleek X0R micro-pill badge
+        TextView badge = new TextView(context);
+        badge.setText(spec.badgeText != null && !spec.badgeText.isEmpty() ? spec.badgeText : "X0R");
+        badge.setTextColor(dark ? Color.parseColor("#BAE6FD") : Color.parseColor("#1D4ED8"));
+        badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
+        badge.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        badge.setLetterSpacing(0.08f);
+        badge.setIncludeFontPadding(false);
+        badge.setPadding(dp(dm, 8f), dp(dm, 4f), dp(dm, 8f), dp(dm, 4f));
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setCornerRadius(dp(dm, 10f));
+        badgeBg.setColor(dark ? Color.argb(46, 56, 189, 248) : Color.argb(24, 37, 99, 235));
+        badgeBg.setStroke(Math.max(1, dp(dm, 0.75f)),
+                dark ? Color.argb(95, 125, 211, 252) : Color.argb(70, 37, 99, 235));
+        badge.setBackground(badgeBg);
+        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bLp.setMarginEnd(dp(dm, 8f));
+        row.addView(badge, bLp);
 
         // Subtle native right chevron
         TextView chevron = new TextView(context);

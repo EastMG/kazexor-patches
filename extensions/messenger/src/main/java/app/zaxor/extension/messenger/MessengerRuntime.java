@@ -471,13 +471,16 @@ public final class MessengerRuntime {
 
             if (existingRow == null) {
                 boolean vi = MessengerI18n.isVietnamese();
+                int active = MessengerSettings.getActiveFeatureCount();
+                String sub = app.zaxor.aurora.AuroraExclusiveSettingsEntry.formatLiveSubtitle(
+                        vi, active, MessengerSettings.isPaused());
                 app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
                         new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
                                 "Messenger X0R",
-                                "",
+                                sub,
                                 "STUDIO",
                                 0xFF0866FF,
-                                0xFF6366F1,
+                                0xFF7C3AED,
                                 MessengerSettings.isPaused(),
                                 () -> MessengerSettingsDialog.show(activity)
                         );
