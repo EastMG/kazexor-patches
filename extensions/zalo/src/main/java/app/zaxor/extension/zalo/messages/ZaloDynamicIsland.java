@@ -84,9 +84,20 @@ public final class ZaloDynamicIsland {
     public static boolean isEnabled(Context context) {
         if (context == null) return false;
         try {
-            return ZaxorPrefs.of(context).getBoolean(PREF_KEY, false);
+            return ZaxorPrefs.bool(context, PREF_KEY, false);
         } catch (Throwable ignored) {
             return false;
+        }
+    }
+
+    /** Dismisses any active in-app Dynamic Island capsule immediately when Master Pause is enabled. */
+    public static void onMasterPauseChanged(boolean paused) {
+        if (paused) {
+            try {
+                lastCapsuleKey = "";
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
+            } catch (Throwable ignored) {
+            }
         }
     }
 
@@ -231,7 +242,7 @@ public final class ZaloDynamicIsland {
         }
     }
 
-    private static void showInAppCapsule(
+    static void showInAppCapsule(
             final Activity activity,
             final String title,
             final String body,
@@ -239,7 +250,8 @@ public final class ZaloDynamicIsland {
             final PendingIntent contentIntent
     ) {
         try {
-            if (activity == null || activity.isFinishing() || activity.isDestroyed() || activity.getWindow() == null) {
+            if (activity == null || activity.isFinishing() || activity.isDestroyed() || activity.getWindow() == null
+                    || !isEnabled(activity)) {
                 return;
             }
             View decor = activity.getWindow().getDecorView();
