@@ -1966,7 +1966,7 @@ public final class ZaxorSettingsPage {
             String liquidGlassLabel = vietnamese ? "Thanh điều hướng kính lỏng" : "Liquid glass navigation bar";
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
-            View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null };
+            View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null, null };
             boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true);
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
@@ -2027,7 +2027,7 @@ public final class ZaxorSettingsPage {
             ZaloUi.setRowNote(ZaloUi.rowTitle(uiStyleRow), uiStyleTitle, uiStyleNote, darkMode);
             SettingsSearch.tagKeywords(uiStyleRow, "ui style theme ios 27 android 18 material 3 expressive liquid glass giao dien");
             uiStyleRow.setVisibility(glassOn ? View.VISIBLE : View.GONE);
-            screenGlassChildren[8] = uiStyleRow;
+            screenGlassChildren[9] = uiStyleRow;
 
             String fullBleedLabel = vietnamese ? "Kính lỏng tràn viền nổi (iOS 26)" : "Full-bleed floating glass (iOS 26)";
             String fullBleedNote = vietnamese
@@ -2643,6 +2643,17 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_NOTIFICATION_PRIVACY_SHIELD) != 0) {
             addNotificationPrivacyRow(list, context, prefs, darkMode, vietnamese);
+            String islandLabel = vietnamese
+                ? "Thông báo trên Đảo Động (Dynamic Island / Magic Capsule)"
+                : "Dynamic Island & Magic Capsule notifications";
+            String islandNote = vietnamese
+                ? "Hiển thị tin nhắn mới & cuộc gọi đến dạng viên thuốc Đảo Động (Android 16 Live Updates, Magic Capsule, Now Bar, HyperIsland & viên thuốc kính mờ trong app)"
+                : "Surfaces incoming Zalo messages & calls on Dynamic Island / Magic Capsule / Now Bar (Android 16 Live Updates) plus a frosted in-app capsule pill";
+            View islandRow = ZaloUi.toggleRow(list, context, islandLabel, "notif",
+                app.zaxor.extension.zalo.messages.ZaloDynamicIsland.isEnabled(context), darkMode,
+                (button, checked) -> app.zaxor.extension.zalo.messages.ZaloDynamicIsland.setEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(islandRow), islandLabel, islandNote, darkMode);
+            SettingsSearch.tagKeywords(islandRow, "dynamic island magic capsule now bar hyperisland dao dong thong bao cuoc goi");
         }
         if ((features2 & FEATURE2_NOTIFICATION_RULES) != 0) {
             try {

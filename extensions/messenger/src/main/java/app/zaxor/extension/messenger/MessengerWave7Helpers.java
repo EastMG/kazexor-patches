@@ -388,11 +388,20 @@ public final class MessengerWave7Helpers {
     // ── 4. Story Freeze At End ──────────────────────────────────────────────
 
     /**
+     * Returns {@code true} when Story Freeze At End is active (used by
+     * {@code MontageProgressIndicatorView}'s {@code AnimatorListenerAdapter.onAnimationEnd}
+     * hook so Stories hold at 100% instead of auto-advancing — Issue #169).
+     */
+    public static boolean isStoryFreezeEnabled() {
+        return MessengerSettings.isActive(MessengerPatchFeature.X0R_STORY_FREEZE_END);
+    }
+
+    /**
      * Returns {@code true} to hold the current Story on screen when auto-advance fires
      * ({@code AUTO_PLAY} / {@code AUTO_EXIT}), while allowing all manual user taps/swipes.
      */
     public static boolean shouldFreezeStoryAdvance(String triggerReason) {
-        if (!MessengerSettings.isActive(MessengerPatchFeature.X0R_STORY_FREEZE_END)) {
+        if (!isStoryFreezeEnabled()) {
             return false;
         }
         return isAutoAdvanceTrigger(triggerReason);

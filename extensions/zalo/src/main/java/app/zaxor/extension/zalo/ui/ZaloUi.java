@@ -1064,7 +1064,8 @@ public final class ZaloUi {
         screen.setOrientation(LinearLayout.VERTICAL);
         String effLang = app.zaxor.aurora.AuroraI18n.resolveForAurora(context, ZaloEnv.isVietnamese(Patch.CORE, context));
         app.zaxor.aurora.AuroraI18n.applyLayoutDirection(screen, effLang);
-        screen.setBackground(AuroraGraphics.makeCanvasBackground(p));
+        int calmCanvas = p.dark ? 0xFF000000 : 0xFFF2F2F7;
+        screen.setBackgroundColor(calmCanvas);
         screen.setOnApplyWindowInsetsListener((view, insets) -> {
             view.setPadding(0, insets.getSystemWindowInsetTop(), 0, insets.getSystemWindowInsetBottom());
             return insets;
@@ -1072,43 +1073,28 @@ public final class ZaloUi {
 
         LinearLayout bar = new LinearLayout(context);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPaddingRelative(dp(context, 8), dp(context, 4), dp(context, 12), dp(context, 4));
-        bar.setBackgroundColor(AuroraTokens.withAlpha(p.dockBg, p.dark ? 220 : 235));
+        bar.setPaddingRelative(dp(context, 8), dp(context, 6), dp(context, 14), dp(context, 6));
+        bar.setBackgroundColor(calmCanvas);
 
         View backBtn = AuroraComponents.makeIconButton(context, p, AuroraGraphics.Icon.BACK,
             p.textPrimary, app.zaxor.aurora.AuroraI18n.s(effLang, app.zaxor.aurora.AuroraGlobalStrings.K_BACK),
             v -> page.dismiss());
-        LinearLayout.LayoutParams backLp = new LinearLayout.LayoutParams(dp(context, 48), dp(context, 48));
-        backLp.setMarginEnd(dp(context, 10));
+        backBtn.setBackground(null);
+        LinearLayout.LayoutParams backLp = new LinearLayout.LayoutParams(dp(context, 42), dp(context, 42));
+        backLp.setMarginEnd(dp(context, 4));
         bar.addView(backBtn, backLp);
 
         TextView pageTitle = label(context, title, darkMode);
-        pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
-        pageTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f);
+        pageTitle.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        if (Build.VERSION.SDK_INT >= 21) pageTitle.setLetterSpacing(-0.02f);
         pageTitle.setTextColor(p.textPrimary);
         pageTitle.setSingleLine(true);
         pageTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         pageTitle.setTag(PAGE_TITLE_TAG);
         bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
-        TextView badge = new TextView(context);
-        badge.setText("Aurora v5");
-        badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
-        badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        badge.setTextColor(p.accentInk);
-        badge.setPadding(dp(context, 9), dp(context, 3), dp(context, 9), dp(context, 3));
-        GradientDrawable badgeBg = new GradientDrawable();
-        badgeBg.setColor(AuroraTokens.withAlpha(p.accent, p.dark ? 40 : 26));
-        badgeBg.setCornerRadius(dp(context, 10));
-        badgeBg.setStroke(Math.max(1, px(context, 0.8f)), AuroraTokens.withAlpha(p.accent, 115));
-        badge.setBackground(badgeBg);
-        bar.addView(badge);
-
         screen.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 56)));
-
-        View topHairline = new View(context);
-        topHairline.setBackgroundColor(p.divider);
-        screen.addView(topHairline, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, px(context, 0.75f))));
 
         ScrollView scroll = new ScrollView(context);
         scroll.setBackgroundColor(0x00000000);

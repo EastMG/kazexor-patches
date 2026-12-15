@@ -137,7 +137,7 @@ public final class LocketWave14ApexEngine {
 
     public static int getKelvinPreset(Context ctx) {
         SharedPreferences p = prefs(ctx);
-        int raw = p != null ? p.getInt(KEY_KELVIN, 4600) : 4600;
+        int raw = p != null ? p.getInt(KEY_KELVIN, 5500) : 5500;
         return Math.max(2500, Math.min(8500, raw));
     }
 
@@ -245,8 +245,10 @@ public final class LocketWave14ApexEngine {
         try {
             if (isWave14FeatureActive(LocketPatchFeature.KELVIN_WHITE_BALANCE)) {
                 int kelvin = getKelvinPreset(ctx);
-                Bitmap next = applyColorMatrixCopy(cur, buildKelvinWhiteBalanceMatrix(kelvin));
-                cur = swapBitmap(src, cur, next);
+                if (kelvin != 5500) {
+                    Bitmap next = applyColorMatrixCopy(cur, buildKelvinWhiteBalanceMatrix(kelvin));
+                    cur = swapBitmap(src, cur, next);
+                }
             }
             if (isWave14FeatureActive(LocketPatchFeature.AUTO_APPLY_APEX_FX)) {
                 Bitmap toned = LocketApexCreativeSuite.applySkinTonePreset(cur, LocketApexCreativeSuite.TONE_K_BEAUTY, 0.55f);

@@ -222,6 +222,8 @@ public final class SpotifyRuntime {
                     ? Intent.makeRestartActivityTask(launch.getComponent())
                     : new Intent(launch).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             restartIntent.setPackage(ctx.getPackageName());
+            // Issue #199: Start the fresh task and exit synchronously via AuroraMotion.killProcessCleanly()
+            // instead of a 150ms delayed killProcess (which kills the newly relaunched Activity on Android 14–17).
             ctx.startActivity(restartIntent);
             if (activity != null && !activity.isFinishing()) {
                 try {
@@ -229,16 +231,7 @@ public final class SpotifyRuntime {
                 } catch (Throwable ignored) {
                 }
             }
-            MAIN.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        android.os.Process.killProcess(android.os.Process.myPid());
-                    } catch (Throwable ignored) {
-                    }
-                    System.exit(0);
-                }
-            }, 150L);
+            app.zaxor.aurora.AuroraMotion.killProcessCleanly();
             return true;
         } catch (Throwable t) {
             SpotifyLogger.error("restartApp failed", t);

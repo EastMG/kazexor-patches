@@ -900,7 +900,7 @@ public final class LocketPhotoProcessor {
      */
     public static void gradeLatestNative241DraftImage() {
         if (LocketPatchesSettings.isPaused()
-                || (System.currentTimeMillis() - lastNative241CompressGradedMs) < 3_000L) {
+                || (System.currentTimeMillis() - lastNative241CompressGradedMs) < 5_000L) {
             return;
         }
         Context ctx = LocketPatchesSettings.getAppContext();
@@ -1005,6 +1005,7 @@ public final class LocketPhotoProcessor {
             if (processed != null && !processed.isRecycled()) {
                 NATIVE241_GRADED_BITMAPS.add(processed);
                 if (processed != created) {
+                    lastNative241CompressGradedMs = System.currentTimeMillis();
                     if (!created.isRecycled()) {
                         created.recycle();
                     }
@@ -1038,6 +1039,7 @@ public final class LocketPhotoProcessor {
         }
         if (Boolean.TRUE.equals(NATIVE241_COMPRESS_IN_FLIGHT.get())
                 || NATIVE241_GRADED_BITMAPS.contains(bitmap)
+                || (System.currentTimeMillis() - lastNative241CompressGradedMs) < 5_000L
                 || LocketPatchesSettings.isPaused()
                 || format != Bitmap.CompressFormat.JPEG
                 || bitmap.getWidth() < 480
