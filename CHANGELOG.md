@@ -1,3 +1,9 @@
+## [1.152.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0-dev.2...v1.152.0-dev.3) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **messenger:** harden call video recording lifecycle, PixelCopy fallback, and diagnostics (Refs [#235](https://github.com/k4z3x0r/kazexor-patches/issues/235)) ([7568e57](https://github.com/k4z3x0r/kazexor-patches/commit/7568e578c671acada785995ced32f13a394d04da))
+
 ## [1.152.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0-dev.1...v1.152.0-dev.2) (2026-12-15)
 
 ### 🐛 Bug Fixes
