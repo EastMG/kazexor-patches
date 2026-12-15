@@ -184,6 +184,16 @@ public final class ZaloDynamicIsland {
                 return notification;
             }
 
+            // #242: Never request promoted-ongoing or render an in-app capsule during an incoming
+            // ringing full-screen call, because MagicOS pops a system Capsule consent dialog over
+            // the ringing screen whose buttons get blocked by Android's obscured-touch protection.
+            boolean isRingingCall = isCall && (notification.fullScreenIntent != null
+                    || !isOngoingCallStatus(notification, title, body));
+            if (isRingingCall) {
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
+                return notification;
+            }
+
             // #242: MagicOS can hide inline reply on promoted messages. Keep the native
             // popup intact while still allowing the separate in-app capsule below.
             if (isCall || !hasInlineReply(notification)) {
