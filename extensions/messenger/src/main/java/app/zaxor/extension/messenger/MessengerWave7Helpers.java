@@ -667,15 +667,17 @@ public final class MessengerWave7Helpers {
         try {
             KeyguardManager km = (KeyguardManager) activity.getSystemService(Context.KEYGUARD_SERVICE);
             if (km != null && !km.isDeviceSecure()) {
-                new android.app.AlertDialog.Builder(activity)
-                        .setTitle(MessengerI18n.t("🔒 Đoạn chat đã khóa (X0R)", "🔒 Private Chat Locked (X0R)"))
-                        .setMessage(MessengerI18n.t(
+                MessengerSettingsDialog.showAuroraConfirmSheet(
+                        activity,
+                        MessengerI18n.t("🔒 Đoạn chat đã khóa", "🔒 Private Chat Locked"),
+                        MessengerI18n.t(
                                 "Thiết bị chưa cài vân tay hoặc mã PIN. Bạn có muốn mở khóa đoạn chat này không?",
-                                "Device has no biometric or PIN lock configured. Unlock this private chat?"))
-                        .setCancelable(false)
-                        .setPositiveButton(MessengerI18n.t("Mở khóa", "Unlock"), (d, w) -> onSuccess.run())
-                        .setNegativeButton(MessengerI18n.t("Quay lại", "Go back"), (d, w) -> onDenied.run())
-                        .show();
+                                "Device has no biometric or PIN lock configured. Unlock this private chat?"),
+                        true, false,
+                        MessengerI18n.t("Mở khóa", "Unlock"),
+                        onSuccess,
+                        MessengerI18n.t("Quay lại", "Go back"),
+                        onDenied);
                 return;
             }
             if (Build.VERSION.SDK_INT >= 29) {

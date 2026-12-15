@@ -332,12 +332,15 @@ public final class MessengerInboxAndChatHelpers {
                 }
                 Activity act = unwrapActivity(ctx);
                 if (act == null || act.isFinishing() || act.isDestroyed()) return true;
-                new AlertDialog.Builder(act, android.R.style.Theme_Material_Dialog_Alert)
-                        .setTitle(MessengerI18n.t("Gửi báo Đã xem?", "Send Seen receipt?"))
-                        .setMessage(MessengerI18n.t(
+                MessengerSettingsDialog.showAuroraConfirmSheet(
+                        act,
+                        MessengerI18n.t("✓ Gửi báo Đã xem?", "✓ Send Seen receipt?"),
+                        MessengerI18n.t(
                                 "Xác nhận gửi trạng thái Đã xem lên máy chủ cho đoạn chat này?",
-                                "Send a remote Seen receipt to the sender for this chat?"))
-                        .setPositiveButton(MessengerI18n.t("Gửi Đã xem", "Send Seen"), (d, w) -> {
+                                "Send a remote Seen receipt to the sender for this chat?"),
+                        false, true,
+                        MessengerI18n.t("Gửi Đã xem", "Send Seen"),
+                        () -> {
                             boolean sent = MessengerPrivacyAndContactsHelpers.triggerManualMarkAsRead(key);
                             if (sent) {
                                 styleMarkReadButton(btn, ctx, true);
@@ -345,9 +348,9 @@ public final class MessengerInboxAndChatHelpers {
                                         "Đã gửi trạng thái Đã xem cho đoạn chat này!",
                                         "Sent Seen receipt for this chat!"), Toast.LENGTH_SHORT).show();
                             }
-                        })
-                        .setNegativeButton(MessengerI18n.t("Hủy", "Cancel"), null)
-                        .show();
+                        },
+                        MessengerI18n.t("Hủy", "Cancel"),
+                        null);
                 return true;
             });
 

@@ -410,19 +410,21 @@ final class MessengerRecalledVaultStudio {
                 Toast.makeText(activity, MessengerI18n.t("Kho đang trống.", "Vault is already empty."), Toast.LENGTH_SHORT).show();
                 return;
             }
-            new AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(MessengerI18n.t("Xóa toàn bộ Kho tin nhắn thu hồi?", "Clear entire Recalled Vault?"))
-                    .setMessage(MessengerI18n.t(
+            MessengerSettingsDialog.showAuroraConfirmSheet(
+                    activity,
+                    MessengerI18n.t("🗑️ Xóa toàn bộ Kho tin nhắn thu hồi?", "🗑️ Clear entire Recalled Vault?"),
+                    MessengerI18n.t(
                             "Thao tác này sẽ xóa toàn bộ lịch sử tin nhắn và media thu hồi đã lưu trên máy.",
-                            "This permanently removes all saved recalled messages and archived media on this device."))
-                    .setPositiveButton(MessengerI18n.t("Xóa sạch", "Clear all"), (d, w) -> {
+                            "This permanently removes all saved recalled messages and archived media on this device."),
+                    true, true,
+                    MessengerI18n.t("Xóa sạch", "Clear all"),
+                    () -> {
                         stopPlayer.run();
                         MessengerRecalledVaultStore.clearAll();
                         renderRef[0].run();
-                    })
-                    .setNegativeButton(MessengerI18n.t("Hủy", "Cancel"), null)
-                    .show();
+                    },
+                    MessengerI18n.t("Hủy", "Cancel"),
+                    null);
         });
 
         renderRef[0].run();

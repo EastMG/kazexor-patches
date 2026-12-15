@@ -412,22 +412,32 @@ public final class MessengerWave8Helpers {
                 close.setOnClickListener(v -> decor.removeView(bar));
                 bar.addView(close);
 
-                bar.setOnClickListener(v -> new AlertDialog.Builder(act)
-                        .setTitle(MessengerI18n.t("📌 Tin nhắn đã ghim (X0R)", "📌 Pinned Message (X0R)"))
-                        .setMessage(pinned)
-                        .setPositiveButton(MessengerI18n.t("Sao chép", "Copy"), (dlg, w) -> {
-                            try {
-                                ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
-                                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("X0R Pin", pinned));
-                                Toast.makeText(act, MessengerI18n.t("Đã sao chép!", "Copied!"), Toast.LENGTH_SHORT).show();
-                            } catch (Throwable ignored) {}
-                        })
-                        .setNeutralButton(MessengerI18n.t("Bỏ ghim", "Unpin"), (dlg, w) -> {
-                            setPinnedMessageForThread(threadKey, "");
-                            decor.removeView(bar);
-                        })
-                        .setNegativeButton(MessengerI18n.t("Đóng", "Close"), null)
-                        .show());
+                bar.setOnClickListener(v -> {
+                    MessengerSettingsUi ui = new MessengerSettingsUi(act, MessengerSettings.resolveUiLight(act));
+                    android.widget.LinearLayout col = ui.column();
+                    ui.add(col, ui.notice(pinned, false), 0);
+                    final android.app.Dialog[] dlgRef = new android.app.Dialog[1];
+                    android.widget.Button unpinBtn = ui.destructiveButton(MessengerI18n.t("Bỏ ghim tin này", "Unpin message"));
+                    unpinBtn.setOnClickListener(uv -> {
+                        if (dlgRef[0] != null) dlgRef[0].dismiss();
+                        setPinnedMessageForThread(threadKey, "");
+                        decor.removeView(bar);
+                    });
+                    ui.add(col, unpinBtn, 10);
+                    dlgRef[0] = MessengerSettingsDialog.showAuroraSheetDialog(
+                            act, ui,
+                            MessengerI18n.t("📌 Tin nhắn đã ghim", "📌 Pinned Message"),
+                            null, col,
+                            MessengerI18n.t("Sao chép", "Copy"),
+                            () -> {
+                                try {
+                                    ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
+                                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("X0R Pin", pinned));
+                                    Toast.makeText(act, MessengerI18n.t("Đã sao chép!", "Copied!"), Toast.LENGTH_SHORT).show();
+                                } catch (Throwable ignored) {}
+                            },
+                            MessengerI18n.t("Đóng", "Close"));
+                });
 
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP);

@@ -481,18 +481,18 @@ public final class MessengerPrivacySafetyHelpers {
                                     "Start this video call?")
                             : MessengerI18n.t("Bạn có chắc muốn bắt đầu cuộc gọi thoại này không?",
                                     "Start this audio call?");
-                    new AlertDialog.Builder(act, android.R.style.Theme_Material_Dialog_Alert)
-                            .setTitle(title)
-                            .setMessage(msg)
-                            .setPositiveButton(MessengerI18n.t("Gọi ngay", "Call"), (d, w) -> {
+                    MessengerSettingsDialog.showAuroraConfirmSheet(
+                            act, title, msg, false, true,
+                            MessengerI18n.t("Gọi ngay", "Call"),
+                            () -> {
                                 try {
                                     invokeUnwrapped(method, target, args);
                                 } catch (Throwable err) {
                                     MessengerLogger.e("Call confirm invoke error", err);
                                 }
-                            })
-                            .setNegativeButton(MessengerI18n.t("Hủy", "Cancel"), null)
-                            .show();
+                            },
+                            MessengerI18n.t("Hủy", "Cancel"),
+                            null);
                 } catch (Throwable err) {
                     MessengerLogger.w("Call confirm dialog error: " + err.getMessage());
                 }

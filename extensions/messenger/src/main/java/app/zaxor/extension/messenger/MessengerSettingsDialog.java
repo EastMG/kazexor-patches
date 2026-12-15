@@ -3094,6 +3094,54 @@ public final class MessengerSettingsDialog {
         return dlg;
     }
 
+    /**
+     * Convenience Aurora Liquid Glass confirm/warning/info sheet replacing legacy stock AlertDialogs
+     * across all Messenger runtime helpers (100% Dark/Light/AMOLED + Aurora Theme parity).
+     */
+    static Dialog showAuroraConfirmSheet(
+            final Activity activity,
+            final String title,
+            final String message,
+            final boolean caution,
+            final boolean cancelable,
+            final String primaryLabel,
+            final Runnable onPrimary,
+            final String secondaryLabel,
+            final Runnable onSecondary
+    ) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return null;
+        final MessengerSettingsUi ui = new MessengerSettingsUi(activity, MessengerSettings.resolveUiLight(activity));
+        ScrollView scroller = new ScrollView(activity);
+        scroller.setVerticalScrollBarEnabled(false);
+        LinearLayout body = ui.column();
+        ui.add(body, ui.notice(message != null ? message : "", caution), 0);
+        scroller.addView(body, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final boolean[] acted = {false};
+        final Dialog dlg = showAuroraSheetDialog(
+                activity, ui, title, null, scroller,
+                primaryLabel,
+                () -> {
+                    acted[0] = true;
+                    if (onPrimary != null) onPrimary.run();
+                },
+                secondaryLabel);
+        if (dlg != null) {
+            dlg.setCancelable(cancelable);
+            dlg.setCanceledOnTouchOutside(cancelable);
+            if (onSecondary != null) {
+                dlg.setOnDismissListener(d -> {
+                    if (!acted[0]) {
+                        acted[0] = true;
+                        onSecondary.run();
+                    }
+                });
+            }
+        }
+        return dlg;
+    }
+
     // ── TAB 3: SYSTEM (Theme, Language, Vault, Backup, About) ───────────────
 
     private static void populateSystemPage(
