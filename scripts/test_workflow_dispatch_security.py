@@ -7,7 +7,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-GRADLE_ACTION_SHA = "3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+GRADLE_ACTION_SHA = "e8fca55a592a1b6a1217db26eec54c8faaf5aceb"
 
 
 class WorkflowDispatchSecurityTests(unittest.TestCase):
