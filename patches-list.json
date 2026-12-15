@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.152.0",
+  "version": "1.153.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode, Stealth Receipts & Peek",
@@ -21365,7 +21365,7 @@
     },
     {
       "name": "Meta One custom app icons switcher",
-      "description": "Unlocks all 7 built-in Meta One custom launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy) plus Default, blocks background auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live]",
+      "description": "Unlocks all 7 built-in Meta One icons plus 5 KazeXor original Adaptive Vector icons (Aurora Cyan, AMOLED Black, Liquid Glass, Royal Violet, Stealth) with Material You monochrome, blocks auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live]",
       "default": true,
       "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
@@ -24007,6 +24007,43 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Podcast Sponsor Chapters",
+      "description": "Opt in to skip sponsored sections of matching Spotify podcast episodes via SponsorBlock. Off by default.",
+      "default": true,
+      "category": "02 · Playback & Audio DSP",
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": [
+            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.2.8.2987",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
               "description": null
             }
           ]

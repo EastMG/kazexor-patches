@@ -1,3 +1,11 @@
+## [1.153.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0...v1.153.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **messenger:** bundle 5 KazeXor original Adaptive Vector launcher icons in live switcher ([4e70292](https://github.com/k4z3x0r/kazexor-patches/commit/4e70292015956ddfd83c34bc204e1e8a46b2fe88))
+* **messenger:** redesign Slash Commands & Settings dialogs to Aurora Glass and add 200-patch A-to-Z tests ([8d6bd4a](https://github.com/k4z3x0r/kazexor-patches/commit/8d6bd4a9194913a3a6071e11c300f92b48bc6731))
+* **spotify:** add Podcast Sponsor Chapters as a separate opt-in preview ([68f4947](https://github.com/k4z3x0r/kazexor-patches/commit/68f4947eec2a541a380e6ce87f4de0f12c2f0a0f)), references [#234](https://github.com/k4z3x0r/kazexor-patches/issues/234)
+
 ## [1.152.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.151.0...v1.152.0) (2026-12-15)
 
 ### ✨ New Features
