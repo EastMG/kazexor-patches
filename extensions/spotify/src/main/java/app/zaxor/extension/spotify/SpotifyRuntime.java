@@ -97,6 +97,7 @@ public final class SpotifyRuntime {
     public static void onApplicationCreate(Context context) {
         if (context == null || !INITIALIZED.compareAndSet(false, true)) return;
         SpotifySettings.init(context);
+        PodcastSponsors.sync();
         SpotifyProAudioSuite.refreshAccentCache();
         SpotifyLogger.init(context);
         SpotifyLogger.installCrashHandler(context.getApplicationContext());
