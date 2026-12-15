@@ -535,20 +535,19 @@ public class MessengerExtensionTest {
         assertEquals("Mark chats read locally when opened", MessengerPatchFeature.MARK_CHATS_READ_LOCALLY.titleEn);
 
         // 2. Token-aware search must reliably find local-read settings across English, Vietnamese, and IDs
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_CHATS_READ_LOCALLY, "Mark chat read locally when opened"));
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_CHATS_READ_LOCALLY, "read locally"));
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_CHATS_READ_LOCALLY, "mark_chats_read_locally"));
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_CHATS_READ_LOCALLY, "da doc cuc bo"));
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_READ_BUTTON, "blue checkmark"));
-        assertTrue(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_READ_BUTTON, "tich xanh"));
-        assertFalse(MessengerSettingsDialog.matchesFeatureSearch(
-                MessengerPatchFeature.MARK_CHATS_READ_LOCALLY, "video call recorder"));
+        assertTrue(new MessengerFeatureSearch("Mark chat read locally when opened").matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+        assertTrue(new MessengerFeatureSearch("read locally").matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+        assertTrue(new MessengerFeatureSearch("mark_chats_read_locally").matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+        assertTrue(new MessengerFeatureSearch("da doc cuc bo").matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+        assertTrue(new MessengerFeatureSearch("blue checkmark").matches(MessengerPatchFeature.MARK_READ_BUTTON));
+        assertTrue(new MessengerFeatureSearch("tich xanh").matches(MessengerPatchFeature.MARK_READ_BUTTON));
+        assertFalse(new MessengerFeatureSearch("video call recorder").matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+
+        MessengerFeatureSearch query = new MessengerFeatureSearch("  MARK-chats_read  ");
+        assertTrue(query.matches(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY));
+        assertFalse(query.matches(null));
+        assertTrue(new MessengerFeatureSearch(null).matches(MessengerPatchFeature.MARK_READ_BUTTON));
+        assertTrue(new MessengerFeatureSearch(" --_ ").isEmpty());
 
         // 3. Local read maps must NEVER leak into JSON backups or be overwritten by crafted imports
         MessengerSettings.putString(MessengerSettings.KEY_LOCAL_READ_MAP, "{\"ONE_TO_ONE:1:2\":1700000000000}");
