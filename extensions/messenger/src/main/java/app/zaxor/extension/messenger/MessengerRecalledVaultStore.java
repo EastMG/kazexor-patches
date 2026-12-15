@@ -81,6 +81,9 @@ public final class MessengerRecalledVaultStore {
     public static final String CAT_TEXT = "text";
     public static final String CAT_EDITED = "edited";
     public static final String CAT_PHOTO_VIDEO = "photo_video";
+    public static final String CAT_PHOTO = "photo";
+    public static final String CAT_VIDEO = "video";
+    public static final String CAT_VIEW_ONCE = "view_once";
     public static final String CAT_VOICE = "voice";
     public static final String CAT_STICKER_FILE = "sticker_file";
 
@@ -270,14 +273,28 @@ public final class MessengerRecalledVaultStore {
                     (layer != null && !layer.isEmpty()) ? layer : sourceLayer, editHistory);
         }
 
+        public boolean isViewOnce() {
+            return "viewonce".equalsIgnoreCase(sourceLayer)
+                    || MessengerRecalledMessageKeeper.isViewOnceEntry(this);
+        }
+
         public boolean matchesCategory(String category) {
             if (category == null || category.isEmpty() || CAT_ALL.equals(category)) return true;
+            if (CAT_VIEW_ONCE.equals(category)) {
+                return isViewOnce();
+            }
             if (CAT_EDITED.equals(category)) {
                 return isEdited();
             }
             if (CAT_TEXT.equals(category)) {
                 return TYPE_TEXT.equals(contentType) || TYPE_LINK.equals(contentType)
                         || TYPE_EDITED.equals(contentType);
+            }
+            if (CAT_PHOTO.equals(category)) {
+                return TYPE_PHOTO.equals(contentType);
+            }
+            if (CAT_VIDEO.equals(category)) {
+                return TYPE_VIDEO.equals(contentType);
             }
             if (CAT_PHOTO_VIDEO.equals(category)) {
                 return TYPE_PHOTO.equals(contentType) || TYPE_VIDEO.equals(contentType);
@@ -678,6 +695,14 @@ public final class MessengerRecalledVaultStore {
         List<VaultEntry> out = new ArrayList<>();
         synchronized (LOCK) {
             List<VaultEntry> all = new ArrayList<>(VAULT_BY_ID.values());
+            if (CAT_VIEW_ONCE.equals(category)) {
+                for (VaultEntry snap : SNAPSHOT_BY_ID.values()) {
+                    if (snap != null && snap.isViewOnce() && !snap.archivedPath.isEmpty()
+                            && !VAULT_BY_ID.containsKey(snap.primaryKey())) {
+                        all.add(snap);
+                    }
+                }
+            }
             for (int i = all.size() - 1; i >= 0; i--) {
                 VaultEntry e = all.get(i);
                 if (!e.matchesCategory(category)) continue;

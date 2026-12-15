@@ -485,19 +485,24 @@ public final class MessengerRecalledMessageKeeper {
                         || snap.mediaUrl.startsWith("content://");
                 boolean isRemotePhoto = MessengerRecalledVaultStore.TYPE_PHOTO.equals(snap.contentType)
                         && (snap.mediaUrl.startsWith("https://") || snap.mediaUrl.startsWith("http://"));
-                if (isLocal || isRemotePhoto) {
-                    MessengerRecalledVaultStore.archiveMediaAsync(snap, isRemotePhoto);
+                boolean isRemoteViewOnceVideo = MessengerRecalledVaultStore.TYPE_VIDEO.equals(snap.contentType)
+                        && isViewOnceEntry(snap)
+                        && (snap.mediaUrl.startsWith("https://") || snap.mediaUrl.startsWith("http://"));
+                if (isLocal || isRemotePhoto || isRemoteViewOnceVideo) {
+                    MessengerRecalledVaultStore.archiveMediaAsync(snap, isRemotePhoto || isRemoteViewOnceVideo);
                 }
             }
         }
 
-        // Resurrect View-Once ("Đã xem" / "Viewed" or ephemeral) bubbles from our archived photo
-        // when Unlimited View-Once Replay is active, turning them into permanently viewable photos!
+        // Resurrect View-Once ("Đã xem" / "Viewed" or ephemeral) photo & video bubbles from our archived copy
+        // when Unlimited View-Once Replay is active, turning them into permanently viewable media!
         if (!isText && MessengerSettings.isActive(MessengerPatchFeature.X0R_EPHEMERAL_CAPTURE)) {
             MessengerRecalledVaultStore.VaultEntry storedVo =
                     MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
             if (storedVo != null && isViewOnceEntry(storedVo) && hasSurvivingFile(storedVo.archivedPath)) {
-                Object restoredVo = buildArchivedPhotoVsb(vsb, storedVo, formatViewOnceReplayBadge(storedVo));
+                Object restoredVo = MessengerRecalledVaultStore.TYPE_VIDEO.equals(storedVo.contentType)
+                        ? buildArchivedVideoVsb(vsb, storedVo, formatViewOnceReplayBadge(storedVo))
+                        : buildArchivedPhotoVsb(vsb, storedVo, formatViewOnceReplayBadge(storedVo));
                 if (restoredVo != null) {
                     RESTORED_INSTANCES.put(restoredVo, Boolean.TRUE);
                     return restoredVo;
@@ -1164,6 +1169,11 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static Object buildArchivedVideoVsb(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        return buildArchivedVideoVsb(tombstoneVsb, entry, null);
+    }
+
+    private static Object buildArchivedVideoVsb(
+            Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry, String customMustache) {
         if (ctorVideoBuilderEmpty == null || fVideoBuilderAttachment == null || ctorVideoAttachment == null
                 || ctorVdsBuilderEmpty == null || ctorVdsFromBuilder == null || fVdsUri == null
                 || mImmutableListOfOne == null || mT6mBuild == null) {
@@ -1280,7 +1290,11 @@ public final class MessengerRecalledMessageKeeper {
             Object msgBuilder = ctorVideoBuilderEmpty.newInstance();
             copyT6nFieldsToBuilder(tombstoneVsb, msgBuilder);
             fVideoBuilderAttachment.set(msgBuilder, videoAttachment);
-            attachRecalledMustache(msgBuilder, entry);
+            if (customMustache != null && !customMustache.isEmpty()) {
+                attachCustomMustacheToBuilder(msgBuilder, customMustache);
+            } else {
+                attachRecalledMustache(msgBuilder, entry);
+            }
             return mT6mBuild.invoke(msgBuilder);
         } catch (Throwable t) {
             MessengerLogger.w("buildArchivedVideoVsb failed: " + t.getMessage());
@@ -1408,7 +1422,10 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static String formatViewOnceReplayBadge(MessengerRecalledVaultStore.VaultEntry entry) {
-        String base = MessengerI18n.t("Ảnh xem 1 lần · Đã mở khóa xem lại", "View-Once · Unlimited Replay");
+        boolean isVid = entry != null && MessengerRecalledVaultStore.TYPE_VIDEO.equals(entry.contentType);
+        String base = isVid
+                ? MessengerI18n.t("Video xem 1 lần · Đã mở khóa xem lại", "View-Once Video · Unlimited Replay")
+                : MessengerI18n.t("Ảnh xem 1 lần · Đã mở khóa xem lại", "View-Once · Unlimited Replay");
         if (entry != null && entry.sentTimestampMs > 0L
                 && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
             String ts = MessengerTimestampHelper.formatSingleExactTime(entry.sentTimestampMs, entry.threadId);
@@ -1421,7 +1438,10 @@ public final class MessengerRecalledMessageKeeper {
 
     static boolean containsViewOnceReplayBadge(String s) {
         if (s == null || s.isEmpty()) return false;
-        return s.contains("Ảnh xem 1 lần · Đã mở khóa") || s.contains("View-Once · Unlimited Replay");
+        return s.contains("Ảnh xem 1 lần · Đã mở khóa")
+                || s.contains("Video xem 1 lần · Đã mở khóa")
+                || s.contains("View-Once · Unlimited Replay")
+                || s.contains("View-Once Video · Unlimited Replay");
     }
 
     /**
