@@ -216,10 +216,8 @@ public final class LocketNative223ConfigBridge {
                 new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
 
         // High-Clarity Media & Video CDN
-        rules.put("android_upload_thumbnail_image_quality", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
-        rules.put("android_upload_thumbnail_image_size", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "2160"));
         rules.put("android_upload_use_webp_thumbnail",
-                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, LocketPatchFeature.FORCE_JPEG_UPLOADS, "false"));
+                new StaticRule(LocketPatchFeature.FORCE_JPEG_UPLOADS, "false"));
         rules.put("android_video_player_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_video_cdn_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_cdn_in_app_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
@@ -267,6 +265,30 @@ public final class LocketNative223ConfigBridge {
             return rule.overrideValue;
         }
 
+        if ("android_upload_thumbnail_image_size".equals(key)
+                && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
+            int px = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_SIZE_PX);
+            if (px < 1020 || px > 2160) {
+                px = 1920;
+            }
+            // When pure JPEG is forced, cap upload size to 1920px so Firebase Storage upload limits never reject the moment (#219).
+            if (gate.isActive(LocketPatchFeature.FORCE_JPEG_UPLOADS) && px > 1920) {
+                px = 1920;
+            }
+            return Integer.toString(px);
+        }
+        if ("android_upload_thumbnail_image_quality".equals(key)
+                && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
+            int pct = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_QUALITY_PCT);
+            if (pct < 80 || pct > 100) {
+                pct = 92;
+            }
+            int px = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_SIZE_PX);
+            if ((px >= 1920 || gate.isActive(LocketPatchFeature.FORCE_JPEG_UPLOADS)) && pct > 92) {
+                pct = 92;
+            }
+            return String.format(java.util.Locale.US, "%.2f", pct / 100.0);
+        }
         if ("android_rollcall_enabled".equals(key)) {
             if (gate.isActive(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL)) {
                 return "true";

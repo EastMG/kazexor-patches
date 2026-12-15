@@ -376,6 +376,12 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE3_HIDDEN_ZALO_FEATURES = 1L << 13;
 
+    static final long FEATURE3_IMPROVE_CAMERA_QUALITY = 1L << 14;
+
+    static final long FEATURE3_CHAT_FILE_KEEPER = 1L << 15;
+
+    static final long FEATURE3_DELETE_ALL_CHAT_MEDIA = 1L << 16;
+
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
     private static final String PREF_MASK_3 = "_x0r_cached_mask_3";
@@ -587,7 +593,8 @@ public final class ZaxorSettingsPage {
                 | FEATURE3_IMAGE_OCR | FEATURE3_RECALLED_MESSAGE_VAULT
                 | FEATURE3_CHAT_HEADS | FEATURE3_CHAT_PEEK_PREVIEW
                 | FEATURE3_PROTECTED_CHAT_FREEDOM | FEATURE3_SHARE_SHEET_PINNED
-                | FEATURE3_HIDE_QUICK_MEDIA_BUTTONS)) != 0;
+                | FEATURE3_HIDE_QUICK_MEDIA_BUTTONS | FEATURE3_IMPROVE_CAMERA_QUALITY
+                | FEATURE3_CHAT_FILE_KEEPER | FEATURE3_DELETE_ALL_CHAT_MEDIA)) != 0;
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
@@ -972,6 +979,129 @@ public final class ZaxorSettingsPage {
         }
         if ((features & FEATURE_ORIGINAL_PHOTOS) != 0) {
             addDefaultPhotoQualityRow(list, context, darkMode, vietnamese);
+        }
+        if ((features3 & FEATURE3_IMPROVE_CAMERA_QUALITY) != 0) {
+            int camMode = app.zaxor.extension.zalo.media.CameraQualityEngine.normalizeMode(
+                prefs.getInt(ZaxorPrefs.CAMERA_CAPTURE_QUALITY_MODE, 0));
+            String camTitle = vietnamese ? "Chất lượng chụp Camera Zalo (Pro)" : "In-app Camera capture quality (Pro)";
+            String camVal = camMode == 2
+                ? "Pro Lossless (100% JPEG)"
+                : (camMode == 1 ? (vietnamese ? "Cao (95% JPEG)" : "High (95% JPEG)")
+                    : (vietnamese ? "Mặc định Zalo (Tắt)" : "Zalo default (Off)"));
+            String camNote = vietnamese
+                ? "Nâng chất lượng JPEG cảm biến Camera2/CameraX và tắt nén mờ ảnh chụp trong Zalo • Hiện tại: " + camVal
+                : "Upgrades Camera2/CameraX sensor JPEG quality and lifts in-app photo compression • Current: " + camVal;
+            View camRow = ZaloUi.row(context, camTitle, ZaloUi.zdsIcon(context, "camera", darkMode), true, darkMode, null);
+            list.addView(camRow);
+            camRow.setOnClickListener(v -> {
+                String[] choices = new String[] {
+                    vietnamese ? "Mặc định Zalo (Tắt)" : "Zalo default (Off)",
+                    vietnamese ? "Cao — 95% JPEG + HD Camera" : "High — 95% JPEG + HD Camera",
+                    vietnamese ? "Pro Lossless — 100% JPEG + HD Camera" : "Pro Lossless — 100% JPEG + HD Camera"
+                };
+                int cur = app.zaxor.extension.zalo.media.CameraQualityEngine.normalizeMode(
+                    prefs.getInt(ZaxorPrefs.CAMERA_CAPTURE_QUALITY_MODE, 0));
+                new android.app.AlertDialog.Builder(context, ZaloUi.dialogTheme(darkMode))
+                    .setTitle(camTitle)
+                    .setSingleChoiceItems(choices, cur, (dlg, which) -> {
+                        app.zaxor.extension.zalo.media.CameraQualityEngine.setMode(context, which);
+                        String chosenVal = which == 2
+                            ? "Pro Lossless (100% JPEG)"
+                            : (which == 1 ? (vietnamese ? "Cao (95% JPEG)" : "High (95% JPEG)")
+                                : (vietnamese ? "Mặc định Zalo (Tắt)" : "Zalo default (Off)"));
+                        String updatedNote = vietnamese
+                            ? "Nâng chất lượng JPEG cảm biến Camera2/CameraX và tắt nén mờ ảnh chụp trong Zalo • Hiện tại: " + chosenVal
+                            : "Upgrades Camera2/CameraX sensor JPEG quality and lifts in-app photo compression • Current: " + chosenVal;
+                        ZaloUi.setRowNote(ZaloUi.rowTitle(camRow), camTitle, updatedNote, darkMode);
+                        dlg.dismiss();
+                    })
+                    .setNegativeButton(vietnamese ? "Đóng" : "Close", null)
+                    .show();
+            });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(camRow), camTitle, camNote, darkMode);
+            SettingsSearch.tagKeywords(camRow, "camera capture quality jpeg lossless pro chup anh net trong app");
+        }
+        if ((features3 & FEATURE3_CHAT_FILE_KEEPER) != 0) {
+            LinearLayout keeperGroup = ZaloUi.linkedRows(list, context, darkMode);
+            String keeperLabel = vietnamese ? "Tự lưu file chat chống hết hạn (Chat File Keeper)" : "Chat File Keeper (Anti-Expiry Vault)";
+            String keeperNote = vietnamese
+                ? "Tự động sao lưu tài liệu tải trong Zalo vào két cục bộ chống trùng SHA-256 trước khi server xóa hết hạn"
+                : "Automatically archives downloaded Zalo documents locally with SHA-256 dedup before server expiration";
+            View keeperRow = ZaloUi.toggleRow(keeperGroup, context, keeperLabel, "my_documents",
+                prefs.getBoolean(ZaxorPrefs.CHAT_FILE_KEEPER_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CHAT_FILE_KEEPER_ENABLED, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(keeperRow), keeperLabel, keeperNote, darkMode);
+            SettingsSearch.tagKeywords(keeperRow, "chat file keeper archive vault document pdf expired luu file chong het han");
+
+            String docsOnlyLabel = vietnamese ? "Chỉ giữ file tài liệu (PDF, Office, ZIP, Audio...)" : "Documents & archives only (skip temp media)";
+            View docsOnlyRow = ZaloUi.toggleRow(keeperGroup, context, docsOnlyLabel, "my_documents",
+                prefs.getBoolean(ZaxorPrefs.CHAT_FILE_KEEPER_DOCS_ONLY, true), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CHAT_FILE_KEEPER_DOCS_ONLY, checked).apply());
+            SettingsSearch.tagKeywords(docsOnlyRow, "file keeper docs filter pdf office zip");
+
+            int maxMb = app.zaxor.extension.zalo.media.ChatFileKeeper.maxFileSizeMb(context);
+            String capLabel = vietnamese ? "Giới hạn kích thước mỗi file lưu" : "Max archived file size";
+            String capVal = maxMb == 0 ? (vietnamese ? "Không giới hạn" : "Unlimited") : (maxMb + " MB");
+            View capRow = ZaloUi.row(context, capLabel, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
+            keeperGroup.addView(capRow);
+            capRow.setOnClickListener(v -> {
+                final int[] vals = new int[] { 25, 50, 100, 250, 0 };
+                String[] opts = new String[] {
+                    "25 MB", "50 MB", "100 MB", "250 MB", vietnamese ? "Không giới hạn" : "Unlimited"
+                };
+                int curVal = app.zaxor.extension.zalo.media.ChatFileKeeper.maxFileSizeMb(context);
+                int sel = 1;
+                for (int i = 0; i < vals.length; i++) if (vals[i] == curVal) sel = i;
+                new android.app.AlertDialog.Builder(context, ZaloUi.dialogTheme(darkMode))
+                    .setTitle(capLabel)
+                    .setSingleChoiceItems(opts, sel, (dlg, which) -> {
+                        prefs.edit().putInt(ZaxorPrefs.CHAT_FILE_KEEPER_MAX_MB, vals[which]).apply();
+                        ZaloUi.setRowNote(ZaloUi.rowTitle(capRow), capLabel, opts[which], darkMode);
+                        dlg.dismiss();
+                    })
+                    .setNegativeButton(vietnamese ? "Đóng" : "Close", null)
+                    .show();
+            });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(capRow), capLabel, capVal, darkMode);
+
+            String vaultLabel = vietnamese ? "Mở Két Lưu File Đã Giữ" : "Open Chat File Keeper Vault";
+            String vaultLoading = vietnamese ? "Đang tính dung lượng két..." : "Calculating vault size...";
+            View vaultRow = ZaloUi.row(context, vaultLabel, ZaloUi.zdsIcon(context, "my_documents", darkMode), true, darkMode, null);
+            keeperGroup.addView(vaultRow);
+            vaultRow.setOnClickListener(v -> {
+                android.app.Activity act = ZaloEnv.topActivity(context);
+                if (act != null) app.zaxor.extension.zalo.media.ChatFileKeeper.openVaultStudio(act, darkMode);
+            });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(vaultRow), vaultLabel, vaultLoading, darkMode);
+            app.zaxor.extension.zalo.media.ChatFileKeeper.loadVaultStatsAsync(context, stats -> {
+                String resolved = stats.fileCount + " files • "
+                    + app.zaxor.extension.zalo.media.ZaloSmartCacheSweeper.formatSize(stats.totalBytes);
+                vaultRow.post(() -> ZaloUi.setRowNote(ZaloUi.rowTitle(vaultRow), vaultLabel, resolved, darkMode));
+            });
+            SettingsSearch.tagKeywords(vaultRow, "open vault file keeper ket luu file");
+        }
+        if ((features3 & FEATURE3_DELETE_ALL_CHAT_MEDIA) != 0) {
+            LinearLayout purgeGroup = ZaloUi.linkedRows(list, context, darkMode);
+            String purgeLabel = vietnamese ? "Xóa toàn bộ media chat 1 chạm (Delete All Media)" : "1-Tap Delete All Chat Media";
+            String purgeNote = vietnamese
+                ? "Thêm mục 'Xóa toàn bộ media chat' vào menu nhấn giữ hội thoại và Thông tin chat (bảo vệ tuyệt đối tin nhắn, DB & Két file)"
+                : "Adds 'Delete all chat media' to conversation long-press menu & Chat Info (strictly protects messages, DBs & vaults)";
+            View purgeRow = ZaloUi.toggleRow(purgeGroup, context, purgeLabel, "delete",
+                prefs.getBoolean(ZaxorPrefs.DELETE_ALL_CHAT_MEDIA, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.DELETE_ALL_CHAT_MEDIA, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(purgeRow), purgeLabel, purgeNote, darkMode);
+            SettingsSearch.tagKeywords(purgeRow, "delete all media purge clear storage xoa toan bo anh video file chat");
+
+            String quickPurgeLabel = vietnamese ? "Quét & Dọn Media Tất Cả Cuộc Trò Chuyện" : "Scan & Purge All Chats Media Now";
+            View quickPurgeRow = ZaloUi.row(context, quickPurgeLabel, ZaloUi.zdsIcon(context, "delete", darkMode), true, darkMode, null);
+            purgeGroup.addView(quickPurgeRow);
+            quickPurgeRow.setOnClickListener(v -> {
+                android.app.Activity act = ZaloEnv.topActivity(context);
+                if (act != null) {
+                    app.zaxor.extension.zalo.media.ChatMediaPurger.openPerChatPurgeDialog(act, null, null, darkMode);
+                }
+            });
+            SettingsSearch.tagKeywords(quickPurgeRow, "scan purge all chats media xoa media tat ca");
         }
         if ((features2 & FEATURE2_STRIP_PHOTO_EXIF) != 0) {
             String exifLabel = vietnamese ? "Cạo sạch GPS / EXIF ảnh trước khi gửi" : "Strip photo EXIF & GPS metadata";
@@ -1836,7 +1966,7 @@ public final class ZaxorSettingsPage {
             String liquidGlassLabel = vietnamese ? "Thanh điều hướng kính lỏng" : "Liquid glass navigation bar";
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
-            View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null };
+            View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null, null };
             boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true);
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
@@ -1861,6 +1991,43 @@ public final class ZaxorSettingsPage {
                 }
             });
             customizeItem[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+
+            int curUiStyle = LiquidGlassNav.normalizeDesignStyle(prefs.getInt(ZaxorPrefs.UI_DESIGN_STYLE, 0));
+            String uiStyleTitle = vietnamese ? "Phong cách giao diện (iOS 27 / Android 18)" : "UI Design Style (iOS 27 / Android 18)";
+            String uiStyleVal = curUiStyle == LiquidGlassNav.DESIGN_STYLE_ANDROID18_M3
+                ? "Android 18 · Material 3 Expressive"
+                : "iOS 27.3 RC · Liquid Glass";
+            String uiStyleNote = vietnamese
+                ? "Chuyển đổi tức thì giữa kính lỏng iOS 27.3 RC (tán sắc quang học) và Android 18 Material 3 Expressive (bề mặt tonal sạch) • Đang dùng: " + uiStyleVal
+                : "Switch live between iOS 27.3 RC Liquid Glass (optical refraction) and Android 18 Material 3 Expressive (clean tonal pill) • Current: " + uiStyleVal;
+            View uiStyleRow = ZaloUi.row(context, uiStyleTitle, ZaloUi.zdsIcon(context, "magic_stick", darkMode), true, darkMode, null);
+            glassGroup.addView(uiStyleRow);
+            uiStyleRow.setOnClickListener(v -> {
+                String[] choices = new String[] {
+                    vietnamese ? "iOS 27.3 RC · Kính lỏng quang học (Liquid Glass)" : "iOS 27.3 RC · Liquid Glass (Optical Refraction)",
+                    vietnamese ? "Android 18 · Material 3 Expressive (Tonal Pill)" : "Android 18 · Material 3 Expressive (Clean Tonal Pill)"
+                };
+                int cur = LiquidGlassNav.normalizeDesignStyle(prefs.getInt(ZaxorPrefs.UI_DESIGN_STYLE, 0));
+                new android.app.AlertDialog.Builder(context, ZaloUi.dialogTheme(darkMode))
+                    .setTitle(uiStyleTitle)
+                    .setSingleChoiceItems(choices, cur, (dlg, which) -> {
+                        LiquidGlassNav.applyDesignStyle(context, which);
+                        String nextVal = which == LiquidGlassNav.DESIGN_STYLE_ANDROID18_M3
+                            ? "Android 18 · Material 3 Expressive"
+                            : "iOS 27.3 RC · Liquid Glass";
+                        String nextNote = vietnamese
+                            ? "Chuyển đổi tức thì giữa kính lỏng iOS 27.3 RC (tán sắc quang học) và Android 18 Material 3 Expressive (bề mặt tonal sạch) • Đang dùng: " + nextVal
+                            : "Switch live between iOS 27.3 RC Liquid Glass (optical refraction) and Android 18 Material 3 Expressive (clean tonal pill) • Current: " + nextVal;
+                        ZaloUi.setRowNote(ZaloUi.rowTitle(uiStyleRow), uiStyleTitle, nextNote, darkMode);
+                        dlg.dismiss();
+                    })
+                    .setNegativeButton(vietnamese ? "Đóng" : "Close", null)
+                    .show();
+            });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(uiStyleRow), uiStyleTitle, uiStyleNote, darkMode);
+            SettingsSearch.tagKeywords(uiStyleRow, "ui style theme ios 27 android 18 material 3 expressive liquid glass giao dien");
+            uiStyleRow.setVisibility(glassOn ? View.VISIBLE : View.GONE);
+            screenGlassChildren[9] = uiStyleRow;
 
             String fullBleedLabel = vietnamese ? "Kính lỏng tràn viền nổi (iOS 26)" : "Full-bleed floating glass (iOS 26)";
             String fullBleedNote = vietnamese
@@ -2476,6 +2643,17 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_NOTIFICATION_PRIVACY_SHIELD) != 0) {
             addNotificationPrivacyRow(list, context, prefs, darkMode, vietnamese);
+            String islandLabel = vietnamese
+                ? "Thông báo trên Đảo Động (Dynamic Island / Magic Capsule)"
+                : "Dynamic Island & Magic Capsule notifications";
+            String islandNote = vietnamese
+                ? "Hiển thị tin nhắn mới & cuộc gọi đến dạng viên thuốc Đảo Động (Android 16 Live Updates, Magic Capsule, Now Bar, HyperIsland & viên thuốc kính mờ trong app)"
+                : "Surfaces incoming Zalo messages & calls on Dynamic Island / Magic Capsule / Now Bar (Android 16 Live Updates) plus a frosted in-app capsule pill";
+            View islandRow = ZaloUi.toggleRow(list, context, islandLabel, "notif",
+                app.zaxor.extension.zalo.messages.ZaloDynamicIsland.isEnabled(context), darkMode,
+                (button, checked) -> app.zaxor.extension.zalo.messages.ZaloDynamicIsland.setEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(islandRow), islandLabel, islandNote, darkMode);
+            SettingsSearch.tagKeywords(islandRow, "dynamic island magic capsule now bar hyperisland dao dong thong bao cuoc goi");
         }
         if ((features2 & FEATURE2_NOTIFICATION_RULES) != 0) {
             try {

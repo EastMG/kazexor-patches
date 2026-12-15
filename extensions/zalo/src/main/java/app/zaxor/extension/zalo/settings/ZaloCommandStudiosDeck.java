@@ -161,13 +161,13 @@ final class ZaloCommandStudiosDeck {
             pill.setTypeface(Typeface.DEFAULT_BOLD);
             pill.setPadding(dp(activity, 13), dp(activity, 7), dp(activity, 13), dp(activity, 7));
             GradientDrawable bg = new GradientDrawable();
-            bg.setCornerRadius(dp(activity, 14));
+            bg.setCornerRadius(dp(activity, 18));
             if (sel) {
-                bg.setColor(aurora.accent);
-                pill.setTextColor(AuroraTokens.pickOnAccent(aurora.accent));
+                int sigBlue = aurora.dark ? 0xFF0A84FF : 0xFF007AFF;
+                bg.setColor(sigBlue);
+                pill.setTextColor(0xFFFFFFFF);
             } else {
-                bg.setColor(aurora.cardElevated);
-                bg.setStroke(Math.max(1, dp(activity, 1)), aurora.cardBorder);
+                bg.setColor(aurora.dark ? 0xFF1C1C1E : 0xFFE5E5EA);
                 pill.setTextColor(aurora.textSecondary);
             }
             pill.setBackground(bg);
@@ -211,9 +211,12 @@ final class ZaloCommandStudiosDeck {
                 LinearLayout tile = new LinearLayout(activity);
                 tile.setOrientation(LinearLayout.VERTICAL);
                 tile.setGravity(Gravity.CENTER_VERTICAL);
-                tile.setMinimumHeight(dp(activity, 90));
-                tile.setBackground(AuroraGraphics.makeRoundedSurface(activity, aurora, 18f, true, true, dotColor));
-                tile.setPaddingRelative(dp(activity, 12), dp(activity, 11), dp(activity, 12), dp(activity, 11));
+                tile.setMinimumHeight(dp(activity, 88));
+                GradientDrawable tileBg = new GradientDrawable();
+                tileBg.setColor(aurora.dark ? 0xFF1C1C1E : 0xFFFFFFFF);
+                tileBg.setCornerRadius(dp(activity, 16));
+                tile.setBackground(tileBg);
+                tile.setPaddingRelative(dp(activity, 13), dp(activity, 12), dp(activity, 13), dp(activity, 12));
                 tile.setClickable(true);
                 tile.setFocusable(true);
                 AuroraComponents.setButtonRole(tile);
@@ -223,16 +226,19 @@ final class ZaloCommandStudiosDeck {
                 iconHdr.setOrientation(LinearLayout.HORIZONTAL);
                 iconHdr.setGravity(Gravity.CENTER_VERTICAL);
                 AuroraGraphics.IconMedallionView med = new AuroraGraphics.IconMedallionView(activity, item.icon, dotColor, aurora);
-                int medSz = dp(activity, 32);
+                int medSz = dp(activity, 34);
                 iconHdr.addView(med, new LinearLayout.LayoutParams(medSz, medSz));
                 iconHdr.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
-                AuroraGraphics.IconMedallionView chev = new AuroraGraphics.IconMedallionView(
-                    activity, AuroraGraphics.Icon.CHEVRON, aurora.textMuted, aurora);
-                chev.setAlpha(0.75f);
-                iconHdr.addView(chev, new LinearLayout.LayoutParams(dp(activity, 20), dp(activity, 20)));
+                TextView arrow = new TextView(activity);
+                arrow.setText("\u203A");
+                arrow.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
+                arrow.setTextColor(aurora.textMuted);
+                arrow.setAlpha(0.55f);
+                arrow.setIncludeFontPadding(false);
+                iconHdr.addView(arrow);
                 LinearLayout.LayoutParams ihLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                ihLp.bottomMargin = dp(activity, 8);
+                ihLp.bottomMargin = dp(activity, 9);
                 tile.addView(iconHdr, ihLp);
 
                 TextView t = new TextView(activity);
@@ -248,7 +254,7 @@ final class ZaloCommandStudiosDeck {
 
                 TextView s = new TextView(activity);
                 s.setText(item.subtitle);
-                s.setTextColor(AuroraTokens.ensureReadableInk(dotColor, aurora.cardElevated, 4.8));
+                s.setTextColor(aurora.textSecondary);
                 s.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
                 s.setIncludeFontPadding(false);
                 s.setMaxLines(1);

@@ -49,32 +49,49 @@ public final class ConversationGlass {
             if (parent instanceof LiquidGlassView) return;
 
             float density = popup.getResources().getDisplayMetrics().density;
-            float radiusPx = 22f * density;
+            boolean m3Style = LiquidGlassNav.isAndroid18M3Style(popup.getContext());
+            float radiusPx = (m3Style ? 24f : 22f) * density;
             boolean dark = ZaloUi.isDarkMode(popup.getContext(), popup);
             LiquidGlassView glass = new LiquidGlassView(popup.getContext());
             glass.setCornerRadius(radiusPx);
             glass.setSampleNearestSourceEdge(true);
-            glass.setDynamicBackground(true);
-            LiquidGlassNav.styleOverlay(glass);
-            // Guaranteed elevated frosted card surface & tints AFTER styleOverlay(glass) (#204):
-            // PrismOpticsRenderer (API 33+) draws opaque alpha=1.0 pixels over View.getBackground(),
-            // so relying solely on cardBg or a #000000 backdropBaseColor caused the popover card to
-            // blend invisibly into AMOLED black / Samsung OneUI 8.0 cross-window PopupWindow surfaces.
-            glass.setBackdropBaseColor(dark ? 0xFF1C2230 : 0xFFF4F7FC);
-            glass.setTints(
-                    dark ? 0xC81C2230 : 0xD8FFFFFF,
-                    dark ? 0xEE1C2230 : 0xF5FFFFFF,
-                    dark ? 0x48FFFFFF : 0x2E0F172A);
-            glass.setLensHairline(true);
-            android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
-            cardBg.setColor(dark ? 0xE81C2230 : 0xF5FFFFFF);
-            cardBg.setCornerRadius(radiusPx);
-            cardBg.setStroke(Math.max(1, Math.round(density)), dark ? 0x48FFFFFF : 0x2E0F172A);
-            glass.setBackground(cardBg);
-            glass.setClipToOutline(true);
-            glass.setElevation(10f * density);
-            if (!ChatScreenGlass.isSoftBlurEnabled(popup.getContext())) {
-                glass.setForeground(LiquidGlassNav.createCrystalRimDrawable(dark, false, radiusPx));
+            if (m3Style) {
+                glass.setDynamicBackground(false);
+                glass.setBlurOnly(true);
+                glass.setBlurRadius(0f);
+                glass.setSpecular(0f);
+                int m3Fill = dark ? 0xFF1D2330 : 0xFFF2F6FC;
+                int m3Stroke = dark ? 0xFF333F52 : 0xFFCDD9EB;
+                glass.setBackdropBaseColor(m3Fill);
+                glass.setTints(m3Fill, m3Fill, m3Stroke);
+                glass.setLensHairline(true);
+                android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+                cardBg.setColor(m3Fill);
+                cardBg.setCornerRadius(radiusPx);
+                cardBg.setStroke(Math.max(1, Math.round(density)), m3Stroke);
+                glass.setBackground(cardBg);
+                glass.setClipToOutline(true);
+                glass.setElevation(8f * density);
+                glass.setForeground(null);
+            } else {
+                // Issue #204: Disable cross-window prism edge refraction on PopupWindow cards so
+                // out-of-bounds transparent/black pixels never bleed around the card borders on
+                // Samsung OneUI 8.0 / AMOLED black. Use a single crisp frosted rounded card surface.
+                glass.setDynamicBackground(false);
+                glass.setBlurOnly(true);
+                glass.setLensHairline(false);
+                int cardFill = dark ? 0xF01C2230 : 0xF7FFFFFF;
+                int cardStroke = dark ? 0x3DFFFFFF : 0x240F172A;
+                glass.setBackdropBaseColor(dark ? 0xFF1C2230 : 0xFFF4F7FC);
+                glass.setTints(cardFill, cardFill, cardStroke);
+                android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+                cardBg.setColor(cardFill);
+                cardBg.setCornerRadius(radiusPx);
+                cardBg.setStroke(Math.max(1, Math.round(density)), cardStroke);
+                glass.setBackground(cardBg);
+                glass.setClipToOutline(true);
+                glass.setElevation(10f * density);
+                glass.setForeground(null);
             }
 
             int index = parent.indexOfChild(content);

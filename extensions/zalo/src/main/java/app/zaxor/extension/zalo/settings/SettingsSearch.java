@@ -127,8 +127,8 @@ public final class SettingsSearch {
 
         LinearLayout barWrap = new LinearLayout(context);
         barWrap.setOrientation(LinearLayout.VERTICAL);
-        barWrap.setBackgroundColor(AuroraTokens.withAlpha(p.dockBg, p.dark ? 195 : 225));
-        barWrap.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 8),
+        barWrap.setBackgroundColor(p.dark ? 0xFF000000 : 0xFFF2F2F7);
+        barWrap.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 6),
             ZaloUi.px(context, 12), ZaloUi.px(context, 6));
 
         final String[] selectedFilter = { AuroraHubChrome.FILTER_ALL };

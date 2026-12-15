@@ -38,7 +38,6 @@ jobs:
               { label: 'app:warp',       re: /\b(1\.1\.1\.1|warp|com\.cloudflare\.onedotonedotonedotone)\b/ },
               { label: 'app:capcut',     re: /\b(capcut|com\.lemon\.lvoverseas)\b/ },
               { label: 'app:duolingo',   re: /\b(duolingo|com\.duolingo)\b/ },
-              { label: 'app:hypic',      re: /\b(hypic|com\.xt\.retouchoversea)\b/ },
               { label: 'app:reddit',     re: /\b(reddit|com\.reddit\.frontpage)\b/ },
               { label: 'app:soundcloud', re: /\b(soundcloud|com\.soundcloud\.android)\b/ },
               { label: 'app:booking',    re: /\b(booking|com\.booking)\b/ },

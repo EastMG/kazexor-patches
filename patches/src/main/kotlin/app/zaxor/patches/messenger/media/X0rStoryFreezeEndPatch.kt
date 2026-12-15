@@ -14,6 +14,8 @@ package app.zaxor.patches.messenger.media
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_MEDIA
@@ -28,6 +30,10 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val MONTAGE_VIEWER_FRAGMENT =
     "Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;"
+private const val MONTAGE_PROGRESS_VIEW =
+    "Lcom/facebook/messaging/montage/viewer/progressindicator/MontageProgressIndicatorView;"
+private const val ANIMATOR_LISTENER_ADAPTER =
+    "Landroid/animation/AnimatorListenerAdapter;"
 
 @Suppress("unused")
 val x0rStoryFreezeEndPatch = bytecodePatch(
@@ -72,6 +78,40 @@ val x0rStoryFreezeEndPatch = bytecodePatch(
                     nop
                 """.trimIndent(),
             )
+        }
+
+        // Issue #169: Also freeze MontageProgressIndicatorView's AnimatorListenerAdapter.onAnimationEnd(Animator)
+        // structurally (zero hardcoded obfuscated class names) so Stories hold at 100% instead of advancing
+        // to the next card or next user when the progress bar timer completes.
+        val progressAdapterTypes = ArrayList<String>()
+        classDefForEach { cls ->
+            if (cls.superclass != ANIMATOR_LISTENER_ADAPTER) return@classDefForEach
+            val holdsProgressView = cls.fields.any { it.type == MONTAGE_PROGRESS_VIEW }
+            if (holdsProgressView) {
+                progressAdapterTypes.add(cls.type)
+            }
+        }
+        for (adapterType in progressAdapterTypes) {
+            val mutAdapter = mutableClassDefBy(adapterType)
+            for (m in mutAdapter.methods) {
+                if (m.name == "onAnimationEnd" &&
+                    m.returnType == "V" &&
+                    m.parameterTypes.size == 1 &&
+                    m.parameterTypes[0] == "Landroid/animation/Animator;"
+                ) {
+                    m.addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static {}, $WAVE7_CLASS->isStoryFreezeEnabled()Z
+                            move-result v0
+                            if-eqz v0, :zaxor_allow_progress_end
+                            return-void
+                            :zaxor_allow_progress_end
+                            nop
+                        """.trimIndent(),
+                    )
+                }
+            }
         }
     }
 }
