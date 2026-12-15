@@ -1,3 +1,10 @@
+## [1.153.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.11...v1.153.0-dev.12) (2026-12-15)
+
+### ✨ New Features
+
+* **i18n:** add 63-language offline full-feature localization across all apps and lock CI gate ([b684e6a](https://github.com/k4z3x0r/kazexor-patches/commit/b684e6a5d7945fefaa013e4d992e533346ba73ad))
+* **messenger:** View-Once video resurrection, 1-Tap Save HD pills & Vault Liquid Glass filter chips ([3873205](https://github.com/k4z3x0r/kazexor-patches/commit/38732050661abb80ba38fbe717726dca85fd0b4c))
+
 ## [1.153.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.10...v1.153.0-dev.11) (2026-12-15)
 
 ### 🐛 Bug Fixes
