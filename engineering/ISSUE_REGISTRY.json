@@ -1,6 +1,6 @@
 {
   "schema": "kazexor-issue-registry-v1",
-  "generated_utc": "2026-12-15T14:09:29Z",
+  "generated_utc": "2026-12-15T14:27:55Z",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "total_issues": 124,
   "open_count": 31,
@@ -1804,13 +1804,13 @@
       "title": "🐞 bug(Zalo): Không bấm được nút Cho Phép hiển thị thông báo Đảo Động",
       "state": "OPEN",
       "created_at": "2026-12-15T12:52:45Z",
-      "updated_at": "2026-12-15T14:07:45Z",
+      "updated_at": "2026-12-15T14:26:05Z",
       "closed_at": null,
       "application": "Zalo",
       "package_name": "com.zing.zalo",
       "priority": "P1",
       "disposition": "REAL_DEVICE_TEST_REQUIRED",
-      "root_cause_summary": "Sửa lệnh mở cài đặt quyền và tránh hiển thị lớp nổi khi thiếu quyền. Cần thử cả hai nút trên Magic OS."
+      "root_cause_summary": "Giữ nguyên thông báo có trả lời nhanh. Trên Magic OS, thử cả hai nút cấp quyền, cuộc gọi và trả lời từ cửa sổ thông báo khi bật Đảo Động."
     },
     {
       "number": 243,

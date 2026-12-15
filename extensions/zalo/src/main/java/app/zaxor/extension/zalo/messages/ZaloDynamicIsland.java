@@ -139,6 +139,16 @@ public final class ZaloDynamicIsland {
         }
     }
 
+    private static boolean hasInlineReply(Notification notification) {
+        if (notification.actions == null) return false;
+        for (Notification.Action action : notification.actions) {
+            if (action == null) continue;
+            android.app.RemoteInput[] inputs = action.getRemoteInputs();
+            if (inputs != null && inputs.length > 0) return true;
+        }
+        return false;
+    }
+
     /**
      * Enhances an outgoing Zalo {@link Notification} with Dynamic Island / Magic Capsule metadata
      * and docks the in-app frosted capsule pill onto the camera cutout when Zalo is foregrounded.
@@ -174,18 +184,17 @@ public final class ZaloDynamicIsland {
                 return notification;
             }
 
-            String shortPill = buildShortCriticalText(title, isCall);
-            extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
-            extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, shortPill);
-            // Issue #222: Android 16/17 Promoted Live Updates / Honor Magic Capsule require
-            // FLAG_ONGOING_EVENT alongside android.requestPromotedOngoing; calls already carry it
-            // via their foreground service, while message notifications need it attached explicitly
-            // (paired with FLAG_AUTO_CANCEL so tapping immediately clears the capsule).
-            if (!isCall && Build.VERSION.SDK_INT >= 36) {
-                notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
-            }
-            if (notification.tickerText == null || notification.tickerText.length() == 0) {
-                notification.tickerText = title + ": " + body;
+            // #242: MagicOS can hide inline reply on promoted messages. Keep the native
+            // popup intact while still allowing the separate in-app capsule below.
+            if (isCall || !hasInlineReply(notification)) {
+                extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
+                extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, isCall));
+                if (!isCall && Build.VERSION.SDK_INT >= 36) {
+                    notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
+                }
+                if (notification.tickerText == null || notification.tickerText.length() == 0) {
+                    notification.tickerText = title + ": " + body;
+                }
             }
 
             // Issue #222: Once the user picks up a call (ZmInCallActivity / GroupCallActivity) or
