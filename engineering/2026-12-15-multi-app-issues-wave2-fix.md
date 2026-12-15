@@ -61,3 +61,11 @@
 8. **#176 (`app:spotify`, `bug`) — Play Store Installer & VersionedPackage Trust Hardening (Android 15)**
    - `patches/src/main/kotlin/app/zaxor/patches/spotify/setup/SpoofSpotifySignaturePatch.kt` & `SpotifySignatureTrust.java`: Extended signature trust to cover `PackageManager.getPackageInfo(VersionedPackage, ...)`, `getInstallerPackageName`, and Android 11+ `getInstallSourceInfo()` (`getInstallingPackageName` / `getInitiatingPackageName` -> `"com.android.vending"`).
 
+9. **#78 (`app:zalo`, `bug`) — Open Mini Chat (`HostFrameLayout`) Stuck Semi-Transparent After Screen Rotation**
+   - `extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java`: In `reconcileOverlayWindows`, ensured touchable open `HostFrameLayout` windows (`!notTouchable[i] && MiniChatRestMode.isHost(view)`) always restore `requestedAlpha = 1.0f` instead of remaining trapped at a capped passthrough alpha (`~0.75f`) after screen rotation or window flag transitions.
+
+10. **#225 (`app:zalo`, question) & #174 (`app:photos`)**
+    - `#225`: Verified from user screenshots (`MapLibre © OpenFreeMap / OpenMapTiles / OSM`) that repeated static map preview coordinates come from MicroG's MapLibre Lite-Mode renderer, not KazeXor Patches; explained and closed.
+    - `#174`: Confirmed commit `d978b79d` is included in `v1.149.0` (and `v1.148.0`).
+
+
