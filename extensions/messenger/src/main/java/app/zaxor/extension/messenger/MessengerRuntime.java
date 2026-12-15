@@ -487,8 +487,16 @@ public final class MessengerRuntime {
                 existingRow = app.zaxor.aurora.AuroraExclusiveSettingsEntry.buildCard(activity, spec);
                 existingRow.setTag(TAG_MENU_SETTINGS_ROW);
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, rowH, Gravity.TOP);
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP);
                 host.addView(existingRow, lp);
+            }
+
+            int cardH = existingRow.getHeight();
+            if (cardH <= 0) {
+                existingRow.measure(
+                        View.MeasureSpec.makeMeasureSpec(host.getWidth() > 0 ? host.getWidth() : 1080, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                cardH = Math.max(rowH, existingRow.getMeasuredHeight());
             }
 
             int[] hostLoc = new int[2];
@@ -501,14 +509,14 @@ public final class MessengerRuntime {
             int rvTop = rvLoc[1];
             int rvBottom = rvLoc[1] + menuRv.getHeight();
             int targetWindowY = rowLoc[1] + rowH;
-            boolean inBounds = targetWindowY >= rvTop && (targetWindowY + rowH) <= rvBottom;
+            boolean inBounds = targetWindowY >= rvTop && (targetWindowY + cardH) <= rvBottom;
 
-            // Shift all sibling rows below "Cài đặt" down by exactly rowH so nothing overlaps
+            // Shift all sibling rows below "Cài đặt" down by exact cardH so nothing overlaps
             int settingsBottomLocal = settingsRow.getBottom();
             for (int i = 0; i < menuRv.getChildCount(); i++) {
                 View child = menuRv.getChildAt(i);
                 if (child == null || child == settingsRow) continue;
-                float wantTy = child.getTop() >= settingsBottomLocal ? (float) rowH : 0f;
+                float wantTy = child.getTop() >= settingsBottomLocal ? (float) cardH : 0f;
                 if (Math.abs(child.getTranslationY() - wantTy) > 0.5f) {
                     child.setTranslationY(wantTy);
                 }
@@ -523,9 +531,8 @@ public final class MessengerRuntime {
             ViewGroup.LayoutParams rawLp = existingRow.getLayoutParams();
             if (rawLp instanceof FrameLayout.LayoutParams) {
                 FrameLayout.LayoutParams flp = (FrameLayout.LayoutParams) rawLp;
-                if (flp.topMargin != desiredTop || flp.height != rowH) {
+                if (flp.topMargin != desiredTop) {
                     flp.topMargin = desiredTop;
-                    flp.height = rowH;
                     existingRow.setLayoutParams(flp);
                 }
             }
