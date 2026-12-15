@@ -18,10 +18,20 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
         self.assertIn("queue: max", queue)
         self.assertNotIn("github.ref", queue)
         gate = release.index('git ls-remote --exit-code --refs origin "$GITHUB_REF"')
-        publish = release.index("uses: cycjimmy/semantic-release-action")
+        publish = release.index("run: npm run release")
         self.assertLess(gate, publish)
         self.assertIn('"$remote" == "$GITHUB_SHA"', release[gate:publish])
         self.assertIn("if: steps.head.outputs.current == 'true'", release[gate:publish])
+
+    def test_release_tooling_uses_the_locked_node_and_audit_gate(self):
+        for name in ("ci", "release", "upstream-version-watch"):
+            workflow = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+            self.assertIn("node-version-file: '.nvmrc'", workflow)
+            self.assertNotIn("node-version:", workflow)
+            self.assertIn("npm ci --ignore-scripts --include=dev", workflow)
+            if name in ("ci", "release"):
+                self.assertIn("python3 scripts/npm_security_gate.py", workflow)
+                self.assertIn("npm test", workflow)
 
     def test_canary_build_uses_workflow_commit_and_no_persisted_credentials(self):
         workflow = (ROOT / ".github/workflows/canary-rollback.yml").read_text(
