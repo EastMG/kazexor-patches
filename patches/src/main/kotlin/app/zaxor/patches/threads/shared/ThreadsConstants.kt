@@ -39,6 +39,7 @@ internal object ThreadsConstants {
         appIconColor = 0x101010,
         signatures = setOf(CERT_1, CERT_2, CERT_3),
         targets = listOf(
+            AppTarget(version = "459.0.0.50.69", minSdk = 28),
             AppTarget(version = "458.0.0.54.164", minSdk = 28),
         ),
     )
