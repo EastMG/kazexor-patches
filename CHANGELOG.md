@@ -1,3 +1,9 @@
+## [1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.151.0...v1.152.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **compat:** validate & update targets for Locket 2.5.0, Facebook 590.1, Tinder 17.47, Threads 459, CapCut 20.6 ([8a1c504](https://github.com/k4z3x0r/kazexor-patches/commit/8a1c504d464bcecba0f6bc25563e42e4fea97a8a))
+
 ## [1.151.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.150.0...v1.151.0) (2026-12-15)
 
 ### ✨ New Features
