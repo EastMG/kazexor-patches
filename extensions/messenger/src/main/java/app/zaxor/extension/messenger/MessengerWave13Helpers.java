@@ -1163,6 +1163,52 @@ public final class MessengerWave13Helpers {
         }
     }
 
+    /**
+     * Self-heals duplicate launcher icons on cold start (e.g., if Meta's AppComponentManager
+     * or an older build enabled multiple aliases), ensuring exactly one launcher entry is active.
+     */
+    public static void enforceSingleActiveLauncherIcon(Context ctx) {
+        if (ctx == null) return;
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            String pkg = ctx.getPackageName();
+            int enabledCount = 0;
+            for (String[] opt : META_ONE_ICON_OPTIONS) {
+                try {
+                    int st = pm.getComponentEnabledSetting(new ComponentName(pkg, opt[1]));
+                    boolean isDefaultAlias = "default".equals(opt[0]);
+                    boolean active = (st == PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
+                            || (isDefaultAlias && st == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT);
+                    if (active) enabledCount++;
+                } catch (Throwable ignored) {}
+            }
+            if (enabledCount <= 1) return;
+
+            String desired = MessengerSettings.getMetaOneSelectedIconId();
+            if (desired == null || desired.isEmpty()) desired = "default";
+            String chosenAlias = META_ONE_ICON_OPTIONS[0][1];
+            for (String[] opt : META_ONE_ICON_OPTIONS) {
+                if (opt[0].equals(desired)) {
+                    chosenAlias = opt[1];
+                    break;
+                }
+            }
+            pm.setComponentEnabledSetting(
+                    new ComponentName(pkg, chosenAlias),
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                    PackageManager.DONT_KILL_APP);
+            for (String[] opt : META_ONE_ICON_OPTIONS) {
+                if (opt[1].equals(chosenAlias)) continue;
+                try {
+                    pm.setComponentEnabledSetting(
+                            new ComponentName(pkg, opt[1]),
+                            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                            PackageManager.DONT_KILL_APP);
+                } catch (Throwable ignored) {}
+            }
+        } catch (Throwable ignored) {}
+    }
+
     public static void openNativeMetaAppIconPicker(Activity act) {
         if (act == null || act.isFinishing()) return;
         try {

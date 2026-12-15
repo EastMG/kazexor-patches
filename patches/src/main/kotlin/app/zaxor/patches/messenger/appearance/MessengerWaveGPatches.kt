@@ -368,6 +368,17 @@ val x0rMetaOneAppIconsPatch = patch(
                     aliasEl.setAttribute("android:exported", "true")
                     aliasEl.setAttribute("android:targetActivity", targetActivity)
 
+                    // Required by Meta's AppComponentManager so cold-start never auto-enables dormant aliases
+                    val metaDefault = manifest.createElement("meta-data")
+                    metaDefault.setAttribute("android:name", "default-state")
+                    metaDefault.setAttribute("android:value", "false")
+                    aliasEl.appendChild(metaDefault)
+
+                    val metaStage = manifest.createElement("meta-data")
+                    metaStage.setAttribute("android:name", "enable-stage")
+                    metaStage.setAttribute("android:value", "false")
+                    aliasEl.appendChild(metaStage)
+
                     val filterEl = manifest.createElement("intent-filter")
                     val actionEl = manifest.createElement("action")
                     actionEl.setAttribute("android:name", "android.intent.action.MAIN")

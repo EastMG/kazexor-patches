@@ -105,6 +105,7 @@ public final class MessengerRuntime {
             registerLifecycleCallbacks(app);
             installCleanCopyClipboardGuard(app);
             installDynamicShortcut(app);
+            MessengerWave13Helpers.enforceSingleActiveLauncherIcon(app);
             scheduleAutoCacheHygieneIfDue(app);
             MessengerLogger.i("Messenger X0R initialized (applied=" + MessengerSettings.getAppliedCount()
                     + ", safeMode=" + MessengerLogger.isSafeMode() + ")");
