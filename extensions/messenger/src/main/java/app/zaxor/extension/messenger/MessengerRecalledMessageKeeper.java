@@ -806,36 +806,46 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static final int META_TIME_COLOR = 0xFF8A94A6;
-    private static final int OLD_TEXT_COLOR = 0xFF94A3B8;
-    private static final int PILL_ORIG_BG = 0x260EA5E9;
-    private static final int PILL_ORIG_STROKE = 0x9938BDF8;
-    private static final int PILL_ORIG_TEXT = 0xFF0284C7;
-    private static final int PILL_EDIT_BG = 0x28F59E0B;
-    private static final int PILL_EDIT_STROKE = 0x99FBBF24;
-    private static final int PILL_EDIT_TEXT = 0xFFD97706;
-    private static final int PILL_RECALL_BG = 0x28F43F5E;
-    private static final int PILL_RECALL_STROKE = 0xAAFB7185;
-    private static final int PILL_RECALL_TEXT = 0xFFE11D48;
+    private static final int OLD_TEXT_COLOR = 0xFF64748B;
+    private static final int PILL_ORIG_BG = 0xE60C2D48;
+    private static final int PILL_ORIG_STROKE = 0xFF38BDF8;
+    private static final int PILL_ORIG_DOT = 0xFF38BDF8;
+    private static final int PILL_ORIG_TEXT = 0xFFFFFFFF;
+    private static final int PILL_EDIT_BG = 0xE63B2405;
+    private static final int PILL_EDIT_STROKE = 0xFFFBBF24;
+    private static final int PILL_EDIT_DOT = 0xFFFBBF24;
+    private static final int PILL_EDIT_TEXT = 0xFFFFFFFF;
+    private static final int PILL_RECALL_BG = 0xE63D0A1A;
+    private static final int PILL_RECALL_STROKE = 0xFFFB7185;
+    private static final int PILL_RECALL_DOT = 0xFFFB7185;
+    private static final int PILL_RECALL_TEXT = 0xFFFFFFFF;
+    private static final int PILL_TIME_BG = 0xD90F172A;
+    private static final int PILL_TIME_STROKE = 0xAA38BDF8;
+    private static final int PILL_TIME_DOT = 0xFF38BDF8;
+    private static final int PILL_TIME_TEXT = 0xFFE2E8F0;
 
     /**
-     * Futuristic translucent neon-rimmed stadium pill rendered directly inside Messenger chat bubbles.
+     * Futuristic high-contrast Neon Glass stadium pill rendered directly inside Messenger chat bubbles.
+     * Expands FontMetricsInt so top/bottom neon rims are NEVER clipped across stacked lines.
      * Scales proportionally with text size (zero Resources dependency, 100% API 26+ & pure-JVM safe).
      */
     static final class CapsulePillSpan extends ReplacementSpan {
         private final int bgColor;
         private final int strokeColor;
+        private final int dotColor;
         private final int textColor;
         private final float sizeRatio;
 
-        CapsulePillSpan(int bgColor, int strokeColor, int textColor, float sizeRatio) {
+        CapsulePillSpan(int bgColor, int strokeColor, int dotColor, int textColor, float sizeRatio) {
             this.bgColor = bgColor;
             this.strokeColor = strokeColor;
+            this.dotColor = dotColor;
             this.textColor = textColor;
             this.sizeRatio = sizeRatio;
         }
 
         private float scaledTextSize(Paint paint) {
-            return Math.max(18f, paint.getTextSize() * sizeRatio);
+            return Math.max(20f, paint.getTextSize() * sizeRatio);
         }
 
         @Override
@@ -846,8 +856,18 @@ public final class MessengerRecalledMessageKeeper {
             paint.setTextSize(sz);
             paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             float textW = paint.measureText(text, start, end);
-            float padH = sz * 0.62f;
-            float dotSpace = sz * 0.56f;
+            float padH = sz * 0.66f;
+            float dotSpace = sz * 0.60f;
+            int padVPx = Math.max(6, Math.round(sz * 0.34f));
+            if (fm != null) {
+                Paint.FontMetricsInt sfm = paint.getFontMetricsInt();
+                if (sfm != null) {
+                    fm.ascent = Math.min(fm.ascent, sfm.ascent - padVPx);
+                    fm.descent = Math.max(fm.descent, sfm.descent + padVPx);
+                    fm.top = Math.min(fm.top, fm.ascent - 2);
+                    fm.bottom = Math.max(fm.bottom, fm.descent + 2);
+                }
+            }
             int total = Math.round(textW + padH * 2f + dotSpace);
             paint.setTextSize(origSize);
             paint.setTypeface(origTf);
@@ -871,38 +891,41 @@ public final class MessengerRecalledMessageKeeper {
 
             Paint.FontMetrics pf = paint.getFontMetrics();
             float textH = pf.descent - pf.ascent;
-            float padH = sz * 0.62f;
-            float padV = sz * 0.24f;
-            float dotR = Math.max(2.5f, sz * 0.16f);
-            float dotSpace = sz * 0.56f;
+            float padH = sz * 0.66f;
+            float padV = sz * 0.28f;
+            float dotR = Math.max(3f, sz * 0.17f);
+            float dotSpace = sz * 0.60f;
             float textW = paint.measureText(text, start, end);
             float pillW = textW + padH * 2f + dotSpace;
             float pillH = textH + padV * 2f;
             float centerY = (top + bottom) * 0.5f;
-            float rectTop = centerY - pillH * 0.5f;
-            float rectBottom = centerY + pillH * 0.5f;
-            float radius = pillH * 0.5f;
+            float strokeW = Math.max(2f, sz * 0.08f);
+            float halfS = strokeW * 0.5f;
+            float rectTop = centerY - pillH * 0.5f + halfS;
+            float rectBottom = centerY + pillH * 0.5f - halfS;
+            float radius = (rectBottom - rectTop) * 0.5f;
 
-            RectF rect = new RectF(x, rectTop, x + pillW, rectBottom);
+            RectF rect = new RectF(x + halfS, rectTop, x + pillW - halfS, rectBottom);
 
-            // Translucent glass fill
+            // Deep obsidian-tinted glass fill (high contrast on light, dark, and Messenger blue bubbles)
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(bgColor);
             canvas.drawRoundRect(rect, radius, radius, paint);
 
-            // Hairline neon rim
+            // Crisp permanent neon rim
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(Math.max(1.5f, sz * 0.065f));
+            paint.setStrokeWidth(strokeW);
             paint.setColor(strokeColor);
             canvas.drawRoundRect(rect, radius, radius, paint);
 
             // Glowing status dot
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(textColor);
+            paint.setColor(dotColor);
             float dotCx = x + padH + dotR;
             canvas.drawCircle(dotCx, centerY, dotR, paint);
 
             // Crisp pill label
+            paint.setColor(textColor);
             float textX = x + padH + dotSpace;
             float textBaseline = centerY - (pf.ascent + pf.descent) * 0.5f;
             canvas.drawText(text, start, end, textX, textBaseline, paint);
@@ -916,11 +939,11 @@ public final class MessengerRecalledMessageKeeper {
         }
     }
 
-    private static void appendPill(SpannableStringBuilder ssb, String label, int bg, int stroke, int fg, float ratio) {
+    private static void appendPill(SpannableStringBuilder ssb, String label, int bg, int stroke, int dot, int fg, float ratio) {
         int s = ssb.length();
         ssb.append(label);
         int e = ssb.length();
-        ssb.setSpan(new CapsulePillSpan(bg, stroke, fg, ratio), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new CapsulePillSpan(bg, stroke, dot, fg, ratio), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     static SpannableStringBuilder buildEditedBadgedText(
@@ -939,7 +962,7 @@ public final class MessengerRecalledMessageKeeper {
         if (!orig.isEmpty()) {
             if (ssb.length() > 0) ssb.append('\n');
             String origPill = MessengerI18n.t("GỐC", "ORIG") + (sentTime.isEmpty() ? "" : (" · " + sentTime));
-            appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, 0.70f);
+            appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, 0.72f);
             ssb.append("  ");
             int os = ssb.length();
             ssb.append(orig);
@@ -951,13 +974,13 @@ public final class MessengerRecalledMessageKeeper {
         // Below bubble — Layer 2: Changed message pill + changed content
         if (ssb.length() > 0) ssb.append('\n');
         String editPill = MessengerI18n.t("ĐÃ SỬA", "EDITED") + (editTime.isEmpty() ? "" : (" · " + editTime));
-        appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_TEXT, 0.70f);
+        appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, 0.72f);
         if (!cur.isEmpty()) {
             ssb.append("  ");
             int cs = ssb.length();
             ssb.append(cur);
             int ce = ssb.length();
-            ssb.setSpan(new ForegroundColorSpan(PILL_EDIT_TEXT), cs, ce, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), cs, ce, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             ssb.setSpan(new RelativeSizeSpan(0.84f), cs, ce, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return ssb;
@@ -1307,26 +1330,26 @@ public final class MessengerRecalledMessageKeeper {
     public static CharSequence styleMustacheText(CharSequence raw) {
         if (raw == null || raw.length() == 0) return raw;
         String s = raw.toString();
-        int color = 0;
-        boolean bold = true;
+        SpannableStringBuilder ssb = new SpannableStringBuilder(raw);
         if (containsRecalledBadge(s)) {
-            color = BADGE_CRIMSON;
+            ssb.setSpan(new CapsulePillSpan(PILL_RECALL_BG, PILL_RECALL_STROKE, PILL_RECALL_DOT, PILL_RECALL_TEXT, 0.80f),
+                    0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return ssb;
         } else if (containsEditedBadge(s)) {
-            color = BADGE_AMBER;
+            ssb.setSpan(new CapsulePillSpan(PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, 0.80f),
+                    0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return ssb;
         } else if (containsTranslatedBadge(s)) {
-            color = BADGE_TEAL;
+            ssb.setSpan(new CapsulePillSpan(PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, 0.80f),
+                    0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return ssb;
         } else if (MessengerTimestampHelper.containsTimestampBadge(s)) {
-            color = BADGE_SLATE;
-            bold = false;
+            ssb.setSpan(new CapsulePillSpan(PILL_TIME_BG, PILL_TIME_STROKE, PILL_TIME_DOT, PILL_TIME_TEXT, 0.78f),
+                    0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return ssb;
         } else {
             return raw;
         }
-        SpannableStringBuilder ssb = new SpannableStringBuilder(raw);
-        ssb.setSpan(new ForegroundColorSpan(color), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (bold) {
-            ssb.setSpan(new StyleSpan(Typeface.BOLD), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        return ssb;
     }
 
     static String formatEditedMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
@@ -2027,7 +2050,7 @@ public final class MessengerRecalledMessageKeeper {
             }
         }
 
-        float pillScale = Math.max(0.64f, Math.min(0.84f, (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.78f));
+        float pillScale = Math.max(0.68f, Math.min(0.84f, (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.80f));
 
         if (entry != null && entry.isEdited()) {
             // Futuristic 3-row breakdown below bubble:
@@ -2036,7 +2059,7 @@ public final class MessengerRecalledMessageKeeper {
             if (!priorChain.isEmpty()) {
                 if (ssb.length() > 0) ssb.append('\n');
                 String origPill = MessengerI18n.t("GỐC", "ORIG") + (sentStr.isEmpty() ? "" : (" · " + sentStr));
-                appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, pillScale);
+                appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, pillScale);
                 ssb.append("  ");
                 int os = ssb.length();
                 ssb.append(priorChain);
@@ -2047,37 +2070,29 @@ public final class MessengerRecalledMessageKeeper {
             // Row 2: [● ĐÃ SỬA · HH:mm:ss]  <edited text>
             if (ssb.length() > 0) ssb.append('\n');
             String editPill = MessengerI18n.t("ĐÃ SỬA", "EDITED") + (editStr.isEmpty() ? "" : (" · " + editStr));
-            appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_TEXT, pillScale);
+            appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, pillScale);
             if (!cur.isEmpty()) {
                 ssb.append("  ");
                 int es = ssb.length();
                 ssb.append(cur);
                 int ee = ssb.length();
-                ssb.setSpan(new ForegroundColorSpan(PILL_EDIT_TEXT), es, ee, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), es, ee, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 ssb.setSpan(new RelativeSizeSpan(0.84f), es, ee, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             // Row 3: [● ĐÃ THU HỒI · HH:mm:ss]
             if (ssb.length() > 0) ssb.append('\n');
-            int customBadgeColor = getRecalledBadgeColorInt();
-            int recallFg = customBadgeColor != 0 ? customBadgeColor : PILL_RECALL_TEXT;
-            int recallBg = (recallFg & 0x00FFFFFF) | 0x28000000;
-            int recallStroke = (recallFg & 0x00FFFFFF) | 0xAA000000;
             String recallPill = base + (recallStr.isEmpty() ? "" : (" · " + recallStr));
-            appendPill(ssb, recallPill, recallBg, recallStroke, recallFg, pillScale);
+            appendPill(ssb, recallPill, PILL_RECALL_BG, PILL_RECALL_STROKE, PILL_RECALL_DOT, PILL_RECALL_TEXT, pillScale);
         } else {
             // Non-edited recalled message: compact dual pills on one clean futuristic row below bubble
             if (ssb.length() > 0) ssb.append('\n');
             if (!sentStr.isEmpty()) {
                 appendPill(ssb, MessengerI18n.t("GỐC", "ORIG") + " · " + sentStr,
-                        PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, pillScale);
+                        PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, pillScale);
                 ssb.append("  ");
             }
-            int customBadgeColor = getRecalledBadgeColorInt();
-            int recallFg = customBadgeColor != 0 ? customBadgeColor : PILL_RECALL_TEXT;
-            int recallBg = (recallFg & 0x00FFFFFF) | 0x28000000;
-            int recallStroke = (recallFg & 0x00FFFFFF) | 0xAA000000;
             String recallPill = base + (recallStr.isEmpty() ? "" : (" · " + recallStr));
-            appendPill(ssb, recallPill, recallBg, recallStroke, recallFg, pillScale);
+            appendPill(ssb, recallPill, PILL_RECALL_BG, PILL_RECALL_STROKE, PILL_RECALL_DOT, PILL_RECALL_TEXT, pillScale);
         }
         return ssb;
     }
