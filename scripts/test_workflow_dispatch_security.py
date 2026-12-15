@@ -11,6 +11,18 @@ GRADLE_ACTION_SHA = "3f5f9adaf7d9fecd50b5935e54106014257a94e6"
 
 
 class WorkflowDispatchSecurityTests(unittest.TestCase):
+    def test_release_checks_the_tested_sha_under_a_shared_queue(self):
+        release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        queue = release.split("concurrency:", 1)[1].split("permissions:", 1)[0]
+        self.assertIn("group: release-main-and-dev", queue)
+        self.assertIn("queue: max", queue)
+        self.assertNotIn("github.ref", queue)
+        gate = release.index('git ls-remote --exit-code --refs origin "$GITHUB_REF"')
+        publish = release.index("uses: cycjimmy/semantic-release-action")
+        self.assertLess(gate, publish)
+        self.assertIn('"$remote" == "$GITHUB_SHA"', release[gate:publish])
+        self.assertIn("if: steps.head.outputs.current == 'true'", release[gate:publish])
+
     def test_canary_build_uses_workflow_commit_and_no_persisted_credentials(self):
         workflow = (ROOT / ".github/workflows/canary-rollback.yml").read_text(
             encoding="utf-8"

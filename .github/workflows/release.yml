@@ -8,8 +8,9 @@ on:
       - dev
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  # A main release also writes dev during backmerge. Never displace a pending main run.
+  group: release-main-and-dev
+  queue: max
 
 permissions:
   contents: read
@@ -50,6 +51,8 @@ jobs:
 
       - name: Run static, provenance, security and worker gates
         run: |
+          python3 .github/scripts/generate_patches_readme.py --check
+          python3 scripts/check_docs.py
           python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
           python3 scripts/support_center_gate.py --root . --strict
           python3 scripts/feature_gap_gate.py --root . --strict
@@ -94,11 +97,25 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Confirm the tested commit is still current
+        id: head
+        shell: bash
+        run: |
+          set -euo pipefail
+          remote=$(git ls-remote --exit-code --refs origin "$GITHUB_REF" | cut -f1)
+          if [[ "$remote" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping superseded release of $GITHUB_SHA. $GITHUB_REF now points to $remote."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
+        if: steps.head.outputs.current == 'true'
         uses: cycjimmy/semantic-release-action@v8
         id: release
         env:
@@ -112,10 +129,8 @@ jobs:
           subject-name: 'KazeXor Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
 
-      # Always verify compilation when semantic-release did not publish a release.
-      # This covers non-main/dev branches, chore commits, docs commits, etc.
       - name: Verify project compiles
-        if: steps.release.outputs.new_release_published != 'true'
+        if: steps.head.outputs.current == 'true' && steps.release.outputs.new_release_published != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid clean --no-daemon

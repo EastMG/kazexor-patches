@@ -11,8 +11,6 @@
 ### Kiến Trúc Clean-Room 100% · Quy Trình `dev`-First · Tiêu Chuẩn 100% Non-Root
 
 <p>
-  <img src="https://img.shields.io/badge/Apps-20_Supported-0EA5E9?style=for-the-badge&logo=android&logoColor=white" alt="20 Supported Apps">
-  <img src="https://img.shields.io/badge/Patches-1%2C000%2B_Clean--Room-6366F1?style=for-the-badge" alt="1000+ Clean-Room Patches">
   <img src="https://img.shields.io/badge/Android_API-26%2B_Zero_Violations-10B981?style=for-the-badge&logo=android&logoColor=white" alt="API 26+">
   <img src="https://img.shields.io/badge/License-GPL--3.0_%C2%A77(b%2Fc)-8B5CF6?style=for-the-badge" alt="GPL-3.0">
 </p>
@@ -62,7 +60,7 @@ flowchart LR
 
 ## 🇻🇳 Tiếng Việt
 
-Cảm ơn bạn đã đồng hành xây dựng **KazeXor Patches** — hệ sinh thái bản vá Android **100% Non-Root & 100% Clean-Room** tương thích **Morphe** (**20 ứng dụng · 1,000+ bản vá** tích hợp **Aurora X0R v5.1 Spatial Glass**, **222 ngôn ngữ / 17 RTL**, và **Trung tâm Hỗ trợ & Chẩn đoán Thông minh**). Mọi thay đổi phát triển mới **bắt buộc** đi vào nhánh `dev` (tuyệt đối không commit trực tiếp lên `main`). Xem thêm [`AGENTS.md`](../AGENTS.md) và [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
+Cảm ơn bạn đã đồng hành xây dựng **KazeXor Patches** — hệ sinh thái bản vá Android **100% Non-Root & 100% Clean-Room** tương thích **Morphe** ([danh mục bản vá](../PATCHES.md) tích hợp **Aurora X0R v5.1 Spatial Glass**, **222 ngôn ngữ / 17 RTL**, và **Trung tâm Hỗ trợ & Chẩn đoán Thông minh**). Mọi thay đổi phát triển mới **bắt buộc** đi vào nhánh `dev` (tuyệt đối không commit trực tiếp lên `main`). Xem thêm [`AGENTS.md`](../AGENTS.md) và [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
 
 > [!TIP]
 > Trước khi gửi Pull Request đầu tiên, hãy đọc [Quy tắc Ứng xử](CODE_OF_CONDUCT.md) và [Chính sách Bảo mật](SECURITY.md). Muốn đề xuất tính năng lớn hoặc thêm ứng dụng mới? Mở [**Đề Xuất Tính Năng**](https://github.com/k4z3x0r/kazexor-patches/issues/new?template=feature_request.yml) để chốt thiết kế trước khi code.
@@ -72,7 +70,7 @@ Cảm ơn bạn đã đồng hành xây dựng **KazeXor Patches** — hệ sinh
 | Thư Mục | Vai Trò & Ngăn Xếp Kỹ Thuật |
 | :--- | :--- |
 | `patches/` | Định nghĩa bản vá **Kotlin** (`Morphe Patcher`, JVM 11/21), Fingerprint cấu trúc (`Zero Hardcoded R8`), biến đổi DEX/Smali & tài nguyên. |
-| `extensions/` | Thư viện runtime **Java** nén R8 cho 20 ứng dụng, tuân thủ cứng **Android API 26+** (`AnimalSniffer` = `0` vi phạm). |
+| `extensions/` | Thư viện runtime **Java** nén R8 cho các ứng dụng được hỗ trợ, tuân thủ cứng **Android API 26+** (`AnimalSniffer` = `0` vi phạm). |
 | `shared-ui/` | Hệ thiết kế **Aurora X0R v5.1 Spatial Glass** (Bento Hub, `120Hz`, Blur API 31+, nút nổi `X0R` mặc định TẮT, **222 ngôn ngữ / 17 RTL**, `AuroraRedactor`). |
 | `native/` | Thư viện native AArch64 tự viết (như `libkxguard.so` cho Netflix). |
 | `scripts/` | Bộ cửa ải kiểm định tự động (Provenance, Quality, Bytecode, Localization, Performance) chạy đồng bộ giữa máy cục bộ và CI. |
@@ -112,14 +110,14 @@ Cảm ơn bạn đã đồng hành xây dựng **KazeXor Patches** — hệ sinh
 
 ## 🇬🇧 English
 
-Thank you for contributing to **KazeXor Patches** — an open-source, **100% Non-Root & 100% Clean-Room** Android patch ecosystem for **Morphe** (**20 apps · 1,000+ patches**, unified under **Aurora X0R v5.1 Spatial Glass**, **222 languages / 17 RTL**, and an in-app **Smart Support & Diagnostics Center**). All development pull requests must branch from and target **`dev`** — never commit directly to `main`. See [`AGENTS.md`](../AGENTS.md) and [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
+Thank you for contributing to **KazeXor Patches** — an open-source, **100% Non-Root & 100% Clean-Room** Android patch ecosystem for **Morphe** ([patch catalog](../PATCHES.md), unified under **Aurora X0R v5.1 Spatial Glass**, **222 languages / 17 RTL**, and an in-app **Smart Support & Diagnostics Center**). All development pull requests must branch from and target **`dev`** — never commit directly to `main`. See [`AGENTS.md`](../AGENTS.md) and [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
 
 ### 1. Repository Architecture
 
 | Directory | Responsibility & Stack |
 | :--- | :--- |
 | `patches/` | **Kotlin** Morphe Patcher definitions, structural fingerprints (`Zero Hardcoded R8`), DEX/Smali & resource transformations. |
-| `extensions/` | R8-minified **Java** runtime extensions across 20 apps, strictly **Android API 26+** verified via `AnimalSniffer`. |
+| `extensions/` | R8-minified **Java** runtime extensions for supported apps, strictly **Android API 26+** verified via `AnimalSniffer`. |
 | `shared-ui/` | **Aurora X0R v5.1 Spatial Glass** design system (Bento Hub, `120Hz`, API 31+ Blur, floating `X0R` pill default OFF, **222 languages / 17 RTL**, `AuroraRedactor`). |
 | `native/` | Clean-room native AArch64 libraries (e.g. `libkxguard.so` for Netflix). |
 | `scripts/` | Automated provenance, quality, bytecode, security, and localization CI gates enforced identically locally and in GitHub Actions. |

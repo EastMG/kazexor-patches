@@ -1,16 +1,13 @@
 ## [1.149.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0...v1.149.0) (2026-12-15)
 
+This release contains 892 patches for 19 apps. See the [versioned catalog](https://github.com/k4z3x0r/kazexor-patches/blob/v1.149.0/PATCHES.md) for supported packages.
+
 ### ✨ New Features
 
-* **hypic:** add Pro Studio unlocker, upgrade promo suppressor, reinstall guard, and GmsCore bridge ([5c4efd3](https://github.com/k4z3x0r/kazexor-patches/commit/5c4efd30ec95f88170fd88c80a6857a04fda809e))
-* **hypic:** hook RemoveWaterMarkSettingConfig and add 9 hidden labs/settings to Hub ([e1e38e1](https://github.com/k4z3x0r/kazexor-patches/commit/e1e38e149d658d324abc1f11c25850d3a0cb6c5a))
 * **zalo:** consolidate to 50 clean-room patches, add Pro Camera/File Keeper/Media Purge/Per-Chat Stealth & live iOS 27 / Android 18 Dual UI ([3acb20d](https://github.com/k4z3x0r/kazexor-patches/commit/3acb20d29afcf55777dd1b359b89e73f11f46e4b))
 
 ### 🐛 Bug Fixes
 
-* **hypic:** guard FacebookShareModuleInitializer on Clone package ([20ac716](https://github.com/k4z3x0r/kazexor-patches/commit/20ac71622e8eeb7f1987311d4b1ddff33afc9494))
-* **hypic:** guard RETURN_VOID p0 hooks with isParamIntact(0) ([5e28087](https://github.com/k4z3x0r/kazexor-patches/commit/5e280879f34e5e53cb183a7499cc1ff26756881d))
-* **hypic:** passthrough CrackingInterceptor.intercept and block clearDataCache reinstall prompt ([270223d](https://github.com/k4z3x0r/kazexor-patches/commit/270223d864108deee8f3bdcbebb27e1c34fd228f))
 * **multi-app:** resolve Locket [#208](https://github.com/k4z3x0r/kazexor-patches/issues/208)/[#219](https://github.com/k4z3x0r/kazexor-patches/issues/219), Maps [#210](https://github.com/k4z3x0r/kazexor-patches/issues/210), Spotify [#199](https://github.com/k4z3x0r/kazexor-patches/issues/199), Messenger [#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)/[#218](https://github.com/k4z3x0r/kazexor-patches/issues/218), Zalo [#204](https://github.com/k4z3x0r/kazexor-patches/issues/204)/[#217](https://github.com/k4z3x0r/kazexor-patches/issues/217) ([d35f052](https://github.com/k4z3x0r/kazexor-patches/commit/d35f05288a8e0be1eeed649c737d40006f849450))
 
 ## [1.148.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0-dev.10...v1.148.0-dev.11) (2026-12-14)
