@@ -1,3 +1,10 @@
+## [1.152.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0-dev.1...v1.152.0-dev.2) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **release:** verify the published digest and record both channels with the update manifest ([ea5a742](https://github.com/k4z3x0r/kazexor-patches/commit/ea5a74283b02c7e8b906429b738901ae2ac8f39d))
+* **zalo,messenger:** use native rounded FrameLayout for [#204](https://github.com/k4z3x0r/kazexor-patches/issues/204) popover card, suppress nav red dots, and guard Story onFinish()V for [#169](https://github.com/k4z3x0r/kazexor-patches/issues/169) ([0e1d9bc](https://github.com/k4z3x0r/kazexor-patches/commit/0e1d9bcac3777e4729ba23cddb568f45c0672d49))
+
 ## [1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.151.0...v1.152.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
