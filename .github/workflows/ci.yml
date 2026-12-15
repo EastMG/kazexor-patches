@@ -13,37 +13,22 @@ on:
       - 'extensions/**'
       - 'patches/**'
       - 'shared-ui/**'
-      - 'docs/l10n/**'
-      - 'docs/compatibility/**'
-      - 'docs/LOCALIZATION_GUIDE.md'
-      - 'docs/PORTFOLIO_COMPATIBILITY.md'
-      - 'docs/RELEASE_CHECKLIST.md'
+      - 'docs/**'
+      - 'PATCHES.md'
+      - 'patches-list.json'
+      - 'patches-bundle.json'
       - 'scripts/**'
       - 'gradle/**'
       - 'package.json'
       - 'package-lock.json'
       - '*.gradle.kts'
       - 'gradle.properties'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/release.yml'
-      - '.github/workflows/open_pull_request.yml'
-      - '.github/workflows/codeql.yml'
-      - '.github/workflows/upstream-version-watch.yml'
-      - '.github/workflows/downstream-reuse-watch.yml'
-      - '.github/workflows/android-device-matrix.yml'
-      - '.github/workflows/canary-rollback.yml'
+      - '.github/**'
       - '.releaserc'
       - 'README.md'
       - 'NOTICE'
       - 'THIRD_PARTY_NOTICES.md'
       - 'AGENTS.md'
-      - 'docs/PATCHES.md'
-      - 'docs/PROVENANCE.md'
-      - 'docs/UPSTREAM.md'
-      - 'docs/ANDROID_DEVICE_TESTING.md'
-      - 'docs/CANARY_AND_ROLLBACK.md'
-      - 'docs/CRASH_FEEDBACK_PRIVACY.md'
-      - '.github/dependabot.yml'
   workflow_dispatch:
 
 concurrency:
@@ -73,6 +58,9 @@ jobs:
           cache: npm
       - name: Run static, localization, compatibility and privacy gates
         run: |
+          python3 .github/scripts/generate_patches_readme.py --check
+          python3 scripts/check_docs.py
+          python3 scripts/test_catalog.py
           python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
           python3 scripts/localization_quality_gate.py --root . --strict
           python3 scripts/translation_review_gate.py --root .

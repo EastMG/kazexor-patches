@@ -45,7 +45,7 @@
 ## ⚡ Kiểm Tra Nhanh 4 Bước / Fast 4-Step Troubleshooting Checklist
 
 1. **Đúng phiên bản APK gốc / Verify Exact Stock APK Version:**
-   Kiểm tra phiên bản APK gốc khớp với bảng trong [Danh sách 20 Ứng dụng (`README.md`)](../README.md#ung-dung-ho-tro) và tải nguyên bản từ **Google Play** hoặc **APKMirror**.
+   Kiểm tra phiên bản APK gốc khớp với bảng trong [Danh sách ứng dụng (`README.md`)](../README.md#ung-dung-ho-tro) và tải nguyên bản từ **Google Play** hoặc **APKMirror**.
 2. **Cô lập bằng `Master Pause` / Isolate with `Master Pause`:**
    Bật **`Master Pause`** trong **Aurora X0R** để kiểm tra lỗi đến từ bản vá KazeXor hay từ chính ứng dụng gốc.
 3. **Kiểm tra Play Store tự cập nhật đè / Check Play Store Overwrites:**
@@ -60,8 +60,8 @@
 
 ## 📚 Tài Liệu Nhanh / Quick Documentation Index
 
-- [**Trang Chủ & Cài Đặt 1 Chạm (`README.md`)**](../README.md) — Thiết lập Morphe Manager, `gh attestation verify` và tổng quan 20 ứng dụng
-- [**Danh Mục Bản Vá Đầy Đủ (`PATCHES.md`)**](../PATCHES.md) — Toàn bộ 1,000+ bản vá, tùy chọn và phiên bản tương thích
+- [**Trang Chủ & Cài Đặt 1 Chạm (`README.md`)**](../README.md) — Thiết lập Morphe Manager, `gh attestation verify` và các ứng dụng được hỗ trợ
+- [**Danh Mục Bản Vá Đầy Đủ (`PATCHES.md`)**](../PATCHES.md) — Toàn bộ bản vá, tùy chọn và phiên bản tương thích
 - [**Hệ Thiết Kế Aurora X0R (`docs/AURORA_DESIGN_SYSTEM.md`)**](../docs/AURORA_DESIGN_SYSTEM.md) — Spatial Glass, WCAG 2.2 AA, AGSL shader & cấu hình hiệu năng
 - [**Hướng Dẫn Bản Địa Hóa (`docs/LOCALIZATION_GUIDE.md`)**](../docs/LOCALIZATION_GUIDE.md) — 222 ngôn ngữ, 17 ngôn ngữ RTL và quy trình dịch thuật
 - [**Kiến Trúc Bảo Mật & Chẩn Đoán (`docs/PRIVACY_AND_DIAGNOSTICS.md`)**](../docs/PRIVACY_AND_DIAGNOSTICS.md) — `AuroraRedactor`, Safe Mode và thiết kế zero-telemetry

@@ -15,26 +15,27 @@ body:
     attributes:
       label: "📱 Ứng dụng / Application"
       options:
-        - "Zalo (com.zing.zalo)"
-        - "Messenger (com.facebook.orca)"
-        - "Instagram (com.instagram.android)"
-        - "Locket Widget (com.locket.Locket)"
-        - "Google Maps (com.google.android.apps.maps)"
-        - "Google Photos (com.google.android.apps.photos)"
-        - "Netflix (com.netflix.mediaclient)"
-        - "Spotify (com.spotify.music)"
-        - "Facebook (com.facebook.katana)"
-        - "Facebook Lite (com.facebook.lite)"
-        - "Threads (com.instagram.barcelona)"
+        # catalog:start
         - "1.1.1.1 WARP (com.cloudflare.onedotonedotonedotone)"
+        - "Booking (com.booking)"
         - "CapCut (com.lemon.lvoverseas)"
         - "Duolingo (com.duolingo)"
-        - "Hypic (com.xt.retouchoversea)"
+        - "Facebook (com.facebook.katana)"
+        - "Facebook Lite (com.facebook.lite)"
+        - "Google Maps (com.google.android.apps.maps)"
+        - "Google Photos (com.google.android.apps.photos)"
+        - "Instagram (com.instagram.android)"
+        - "Locket Widget (com.locket.Locket)"
+        - "Messenger (com.facebook.orca)"
+        - "Netflix (com.netflix.mediaclient)"
         - "Reddit (com.reddit.frontpage)"
         - "SoundCloud (com.soundcloud.android)"
-        - "Booking (com.booking)"
+        - "Spotify (com.spotify.music)"
+        - "Threads (com.instagram.barcelona)"
         - "Tinder (com.tinder)"
         - "Waze (com.waze)"
+        - "Zalo (com.zing.zalo)"
+        # catalog:end
     validations:
       required: true
 

@@ -2,11 +2,11 @@ blank_issues_enabled: false
 contact_links:
   - name: "➕ Thêm Vào Morphe Manager (1 Chạm) / Add to Morphe (1-Tap)"
     url: https://morphe.software/add-source?github=k4z3x0r/kazexor-patches
-    about: "Cài đặt nhanh nguồn KazeXor Patches (20 ứng dụng · 1,000+ bản vá Non-Root) trực tiếp vào Morphe Manager · One-tap source setup."
+    about: "Cài đặt nhanh nguồn KazeXor Patches trực tiếp vào Morphe Manager · One-tap source setup."
   - name: "💬 Thảo Luận Cộng Đồng & Chia Sẻ Preset / GitHub Discussions"
     url: https://github.com/k4z3x0r/kazexor-patches/discussions
     about: "Hỏi đáp chung, chia sẻ cấu hình Aurora X0R (.kxprof) và giao lưu cộng đồng · Q&A, tips & community showcase."
-  - name: "📚 Danh Mục 20 Ứng Dụng & 1,000+ Bản Vá / Full Patch Catalog"
+  - name: "📚 Danh Mục Ứng Dụng và Bản Vá / Full Patch Catalog"
     url: https://github.com/k4z3x0r/kazexor-patches/blob/main/PATCHES.md
     about: "Tra cứu toàn bộ bản vá, tùy chọn và phiên bản APK hỗ trợ trước khi gửi yêu cầu · Browse all supported apps & patches."
   - name: "🛠️ Trung Tâm Hỗ Trợ & Chẩn Đoán / Support & Troubleshooting"
