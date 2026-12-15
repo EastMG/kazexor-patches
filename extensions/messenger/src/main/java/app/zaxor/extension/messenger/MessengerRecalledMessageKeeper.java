@@ -491,6 +491,21 @@ public final class MessengerRecalledMessageKeeper {
             }
         }
 
+        // Resurrect already-expired View-Once ("Đã xem" / "Viewed") bubbles from our archived photo
+        // when Unlimited View-Once Replay is active, turning dead placeholders back into viewable photos!
+        if (!isInstance(clsPhotoMsg, vsb) && !isText
+                && MessengerSettings.isActive(MessengerPatchFeature.X0R_EPHEMERAL_CAPTURE)) {
+            MessengerRecalledVaultStore.VaultEntry storedVo =
+                    MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
+            if (storedVo != null && isViewOnceEntry(storedVo) && hasSurvivingFile(storedVo.archivedPath)) {
+                Object restoredVo = buildArchivedPhotoVsb(vsb, storedVo, formatViewOnceReplayBadge(storedVo));
+                if (restoredVo != null) {
+                    RESTORED_INSTANCES.put(restoredVo, Boolean.TRUE);
+                    return restoredVo;
+                }
+            }
+        }
+
         // Keyword Message Shield: mask live text messages matching user's shielded keyword list
         if (isText && !rawText.isEmpty() && MessengerWave9Helpers.shouldMaskMessageText(rawText)) {
             Object masked = buildKeywordShieldedTextFromLive(vsb);
@@ -849,15 +864,31 @@ public final class MessengerRecalledMessageKeeper {
             return Math.max(20f, paint.getTextSize() * sizeRatio);
         }
 
+        private static boolean isHostDarkTheme() {
+            try {
+                Context ctx = MessengerSettings.getAppContext();
+                if (ctx != null && ctx.getResources() != null && ctx.getResources().getConfiguration() != null) {
+                    int night = ctx.getResources().getConfiguration().uiMode
+                            & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+                    return night == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+                }
+            } catch (Throwable ignored) {}
+            return false;
+        }
+
         private static int adaptiveLightSurfaceText(int strokeArgb) {
-            int r = Math.round(((strokeArgb >> 16) & 0xFF) * 0.50f);
-            int g = Math.round(((strokeArgb >> 8) & 0xFF) * 0.46f);
-            int b = Math.round((strokeArgb & 0xFF) * 0.56f);
+            int r = Math.round(((strokeArgb >> 16) & 0xFF) * 0.48f);
+            int g = Math.round(((strokeArgb >> 8) & 0xFF) * 0.42f);
+            int b = Math.round((strokeArgb & 0xFF) * 0.54f);
             return 0xFF000000 | (r << 16) | (g << 8) | b;
         }
 
         @Override
         public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
+            if (end - start > 2 && text.charAt(start) == '[' && text.charAt(end - 1) == ']') {
+                start++;
+                end--;
+            }
             float origSize = paint.getTextSize();
             Typeface origTf = paint.getTypeface();
             float sz = scaledTextSize(paint);
@@ -885,6 +916,10 @@ public final class MessengerRecalledMessageKeeper {
         @Override
         public void draw(Canvas canvas, CharSequence text, int start, int end,
                          float x, int top, int y, int bottom, Paint paint) {
+            if (end - start > 2 && text.charAt(start) == '[' && text.charAt(end - 1) == ']') {
+                start++;
+                end--;
+            }
             float origSize = paint.getTextSize();
             int origColor = paint.getColor();
             Paint.Style origStyle = paint.getStyle();
@@ -896,7 +931,9 @@ public final class MessengerRecalledMessageKeeper {
             int hostR = (origColor >> 16) & 0xFF;
             int hostG = (origColor >> 8) & 0xFF;
             int hostB = origColor & 0xFF;
-            boolean hostIsDarkText = (hostR * 299 + hostG * 587 + hostB * 114) < 140_000;
+            int lum = hostR * 299 + hostG * 587 + hostB * 114;
+            boolean useLightTextOnDark = (lum >= 225_000) || (isHostDarkTheme() && lum >= 110_000);
+            boolean hostIsDarkText = !useLightTextOnDark;
 
             float sz = scaledTextSize(paint);
             paint.setAntiAlias(true);
@@ -1067,6 +1104,11 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static Object buildArchivedPhotoVsb(Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry) {
+        return buildArchivedPhotoVsb(tombstoneVsb, entry, null);
+    }
+
+    private static Object buildArchivedPhotoVsb(
+            Object tombstoneVsb, MessengerRecalledVaultStore.VaultEntry entry, String customMustache) {
         if (ctorPhotoBuilderEmpty == null || ctorPhotoItemBuilderEmpty == null || ctorPhotoFromBuilder == null
                 || mImmutableListOfOne == null || fPhotoBuilderList == null || mT6mBuild == null
                 || fPhotoItemUri == null) {
@@ -1110,7 +1152,11 @@ public final class MessengerRecalledMessageKeeper {
             Object msgBuilder = ctorPhotoBuilderEmpty.newInstance();
             copyT6nFieldsToBuilder(tombstoneVsb, msgBuilder);
             fPhotoBuilderList.set(msgBuilder, immList);
-            attachRecalledMustache(msgBuilder, entry);
+            if (customMustache != null && !customMustache.isEmpty()) {
+                attachCustomMustacheToBuilder(msgBuilder, customMustache);
+            } else {
+                attachRecalledMustache(msgBuilder, entry);
+            }
             return mT6mBuild.invoke(msgBuilder);
         } catch (Throwable t) {
             MessengerLogger.w("buildArchivedPhotoVsb failed: " + t.getMessage());
@@ -1351,6 +1397,34 @@ public final class MessengerRecalledMessageKeeper {
         }
     }
 
+    private static void attachCustomMustacheToBuilder(Object builder, String badgeText) {
+        if (builder == null || badgeText == null || badgeText.isEmpty()) return;
+        if (mT6mMetaPut == null || mustacheKeySingleton == null || ctorMustacheVal == null) return;
+        try {
+            Object val = ctorMustacheVal.newInstance(badgeText, null, Boolean.FALSE);
+            mT6mMetaPut.invoke(builder, mustacheKeySingleton, val);
+        } catch (Throwable t) {
+            MessengerLogger.w("attachCustomMustacheToBuilder skipped: " + t.getMessage());
+        }
+    }
+
+    private static String formatViewOnceReplayBadge(MessengerRecalledVaultStore.VaultEntry entry) {
+        String base = MessengerI18n.t("Ảnh xem 1 lần · Đã mở khóa xem lại", "View-Once · Unlimited Replay");
+        if (entry != null && entry.sentTimestampMs > 0L
+                && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
+            String ts = MessengerTimestampHelper.formatSingleExactTime(entry.sentTimestampMs, entry.threadId);
+            if (!ts.isEmpty()) {
+                return "[" + base + " · " + ts + "]";
+            }
+        }
+        return "[" + base + "]";
+    }
+
+    static boolean containsViewOnceReplayBadge(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.contains("Ảnh xem 1 lần · Đã mở khóa") || s.contains("View-Once · Unlimited Replay");
+    }
+
     /**
      * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): prevents Meta's
      * killswitch from suppressing X0R's recalled/edited/translated badges while preserving stock behavior.
@@ -1359,6 +1433,7 @@ public final class MessengerRecalledMessageKeeper {
         if (text != null && (containsRecalledBadge(text)
                 || containsEditedBadge(text)
                 || containsTranslatedBadge(text)
+                || containsViewOnceReplayBadge(text)
                 || MessengerTimestampHelper.containsTimestampBadge(text))) {
             return false;
         }
@@ -1367,7 +1442,7 @@ public final class MessengerRecalledMessageKeeper {
 
     /**
      * Hooked into Messenger's MustacheMetadata renderer ({@code A2m.CZy}): styles X0R's
-     * recalled (crimson), edited (amber), translated (teal), and exact timestamp (slate) badges
+     * recalled (crimson), edited (amber), translated/view-once (cyan), and exact timestamp (slate) badges
      * while leaving stock labels untouched.
      */
     public static CharSequence styleMustacheText(CharSequence raw) {
@@ -1382,7 +1457,7 @@ public final class MessengerRecalledMessageKeeper {
             ssb.setSpan(new CapsulePillSpan(PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, 0.80f),
                     0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             return ssb;
-        } else if (containsTranslatedBadge(s)) {
+        } else if (containsViewOnceReplayBadge(s) || containsTranslatedBadge(s)) {
             ssb.setSpan(new CapsulePillSpan(PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, 0.80f),
                     0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             return ssb;

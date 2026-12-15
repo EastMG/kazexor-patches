@@ -24,10 +24,10 @@ public enum MessengerPatchFeature {
             "Keeps recalled text, photos, videos, voice notes, stickers, files, and links visible in-chat with a crimson [Recalled] badge, captures edit history, restores inbox previews, and archives items into a searchable local Vault."
     ),
     X0R_EPHEMERAL_CAPTURE(
-            "x0r_ephemeral_capture", "msg_x0r_ephemeral_capture", false, Section.PRIVACY, false,
-            "Chụp màn hình Xem 1 lần & Chặn báo chụp", "Ephemeral capture & stealth screenshot",
-            "Cho phép chụp hoặc quay màn hình ảnh Xem 1 lần, Quicksnap và tin nhắn tự hủy, đồng thời chặn thông báo phát hiện chụp màn hình gửi sang đối phương.",
-            "Unlocks screen capture on View Once, Quicksnap, and ephemeral media while suppressing screenshot detection alerts to other participants."
+            "x0r_ephemeral_capture", "msg_x0r_ephemeral_capture", true, Section.PRIVACY, false,
+            "Xem lại Ảnh 1 lần vô hạn & Chặn báo chụp", "View-Once unlimited replay & stealth screenshot",
+            "Mở khóa xem lại ảnh/video Xem 1 lần không giới hạn (kể cả ảnh đã xem được lưu trong Kho X0R), cho phép chụp/quay màn hình và chặn thông báo phát hiện chụp màn hình.",
+            "Unlocks unlimited View-Once photo/video replay (including archived restoration), enables screen capture on ephemeral media, and suppresses screenshot detection alerts."
     ),
     HIDE_READ_RECEIPTS(
             "hide_read_receipts", "msg_hide_read_receipts", true, Section.PRIVACY, false,
