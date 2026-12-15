@@ -11,6 +11,8 @@
 
 package app.zaxor.extension.messenger;
 
+import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -31,8 +33,8 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
+import android.util.DisplayMetrics;
 import android.view.PixelCopy;
 import android.view.Surface;
 import android.view.View;
@@ -44,7 +46,10 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -65,6 +70,7 @@ public final class MessengerCallVideoRecorder {
     private static final int AUDIO_BITRATE = 128_000;
 
     private static final Object LOCK = new Object();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean ACTIVE = new AtomicBoolean(false);
     private static final AtomicBoolean FRAME_IN_FLIGHT = new AtomicBoolean(false);
 
@@ -77,16 +83,31 @@ public final class MessengerCallVideoRecorder {
     private static boolean videoMuxerStarted;
     private static File tempVideoFile;
     private static Bitmap captureBitmap;
+    private static WeakReference<Activity> targetActivityRef = new WeakReference<>(null);
     private static int encWidth;
     private static int encHeight;
     private static long startNs;
     private static long frameCount;
+    private static int pixelCopyFailCount;
+    private static boolean preferViewDrawFallback;
+    private static boolean loggedCanvasError;
+    private static volatile String lastErrorReason;
     private static Runnable frameTicker;
 
     private MessengerCallVideoRecorder() {}
 
     public static boolean isActive() {
         return ACTIVE.get();
+    }
+
+    public static String getLastErrorReason() {
+        return lastErrorReason;
+    }
+
+    public static long getLastFrameCount() {
+        synchronized (LOCK) {
+            return frameCount;
+        }
     }
 
     /** Computes an H.264-aligned (multiple of 16) scaled frame size capped at {@value #MAX_DIM_PX}px. */
@@ -106,15 +127,37 @@ public final class MessengerCallVideoRecorder {
 
     /** Starts capturing the active Messenger call window into a temporary H.264 .mp4 file. */
     public static boolean start(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            lastErrorReason = "activity_unavailable";
+            MessengerLogger.w("MessengerCallVideoRecorder.start skipped: activity unavailable");
+            return false;
+        }
         Window window = activity.getWindow();
         View decor = window != null ? window.getDecorView() : null;
-        if (decor == null || decor.getWidth() < 32 || decor.getHeight() < 32) return false;
+        int rawW = decor != null ? decor.getWidth() : 0;
+        int rawH = decor != null ? decor.getHeight() : 0;
+        if (rawW < 32 || rawH < 32) {
+            DisplayMetrics dm = activity.getResources() != null ? activity.getResources().getDisplayMetrics() : null;
+            if (dm != null && dm.widthPixels >= 32 && dm.heightPixels >= 32) {
+                rawW = dm.widthPixels;
+                rawH = dm.heightPixels;
+            } else {
+                lastErrorReason = "decor_size_zero";
+                MessengerLogger.w("MessengerCallVideoRecorder.start skipped: invalid viewport " + rawW + "x" + rawH);
+                return false;
+            }
+        }
         if (!ACTIVE.compareAndSet(false, true)) return true;
 
         synchronized (LOCK) {
             try {
-                int[] dims = computeAlignedDimensions(decor.getWidth(), decor.getHeight());
+                lastErrorReason = null;
+                pixelCopyFailCount = 0;
+                preferViewDrawFallback = false;
+                loggedCanvasError = false;
+                targetActivityRef = new WeakReference<>(activity);
+
+                int[] dims = computeAlignedDimensions(rawW, rawH);
                 encWidth = dims[0];
                 encHeight = dims[1];
 
@@ -156,8 +199,10 @@ public final class MessengerCallVideoRecorder {
                     }
                 };
                 captureHandler.post(frameTicker);
+                MessengerLogger.i("MessengerCallVideoRecorder started (" + encWidth + "x" + encHeight + " @" + TARGET_FPS + "fps)");
                 return true;
             } catch (Throwable t) {
+                lastErrorReason = "start_exception:" + t.getClass().getSimpleName();
                 MessengerLogger.e("MessengerCallVideoRecorder.start failed", t);
                 ACTIVE.set(false);
                 cleanupLocked(true);
@@ -166,32 +211,107 @@ public final class MessengerCallVideoRecorder {
         }
     }
 
+    private static Activity resolveCaptureActivity() {
+        Activity act = MessengerRuntime.getCurrentActivity();
+        if (act != null && !act.isFinishing() && !act.isDestroyed()) {
+            return act;
+        }
+        Activity fallback = targetActivityRef.get();
+        if (fallback != null && !fallback.isFinishing() && !fallback.isDestroyed()) {
+            return fallback;
+        }
+        return null;
+    }
+
     private static void requestNextFrame() {
         if (!ACTIVE.get() || !FRAME_IN_FLIGHT.compareAndSet(false, true)) return;
-        Activity act = MessengerRuntime.getCurrentActivity();
-        if (act == null || act.isFinishing() || act.isDestroyed()) {
+        final Activity act = resolveCaptureActivity();
+        if (act == null) {
             FRAME_IN_FLIGHT.set(false);
             return;
         }
-        Window win = act.getWindow();
+        final Window win = act.getWindow();
         final Handler h = captureHandler;
         final Bitmap bmp = captureBitmap;
         if (win == null || h == null || bmp == null || bmp.isRecycled()) {
             FRAME_IN_FLIGHT.set(false);
             return;
         }
+        if (preferViewDrawFallback) {
+            captureViaViewDrawFallback(win, bmp);
+            return;
+        }
         try {
             PixelCopy.request(win, bmp, copyResult -> {
                 try {
                     if (copyResult == PixelCopy.SUCCESS && ACTIVE.get()) {
+                        pixelCopyFailCount = 0;
                         encodeBitmapFrame(bmp);
+                        FRAME_IN_FLIGHT.set(false);
+                    } else if (ACTIVE.get()) {
+                        pixelCopyFailCount++;
+                        if (pixelCopyFailCount == 1) {
+                            lastErrorReason = "pixelcopy_result_" + copyResult;
+                            MessengerLogger.w("MessengerCallVideoRecorder: PixelCopy returned " + copyResult
+                                    + "; falling back to View.draw()");
+                        }
+                        if (pixelCopyFailCount >= 3) {
+                            preferViewDrawFallback = true;
+                        }
+                        captureViaViewDrawFallback(win, bmp);
+                    } else {
+                        FRAME_IN_FLIGHT.set(false);
                     }
-                } catch (Throwable ignored) {
-                } finally {
+                } catch (Throwable t) {
+                    lastErrorReason = "pixelcopy_cb:" + t.getClass().getSimpleName();
                     FRAME_IN_FLIGHT.set(false);
                 }
             }, h);
+        } catch (Throwable t) {
+            pixelCopyFailCount++;
+            if (pixelCopyFailCount == 1) {
+                lastErrorReason = "pixelcopy_throw:" + t.getClass().getSimpleName();
+                MessengerLogger.w("MessengerCallVideoRecorder: PixelCopy threw " + t.getMessage()
+                        + "; falling back to View.draw()");
+            }
+            if (pixelCopyFailCount >= 3) {
+                preferViewDrawFallback = true;
+            }
+            captureViaViewDrawFallback(win, bmp);
+        }
+    }
+
+    private static void captureViaViewDrawFallback(final Window win, final Bitmap bmp) {
+        final View decor = win.getDecorView();
+        if (decor == null) {
+            FRAME_IN_FLIGHT.set(false);
+            return;
+        }
+        final CountDownLatch latch = new CountDownLatch(1);
+        final AtomicBoolean drawn = new AtomicBoolean(false);
+        MAIN.post(() -> {
+            try {
+                if (ACTIVE.get() && !bmp.isRecycled() && decor.getWidth() > 0 && decor.getHeight() > 0) {
+                    Canvas c = new Canvas(bmp);
+                    c.drawColor(Color.BLACK);
+                    float sx = (float) bmp.getWidth() / (float) decor.getWidth();
+                    float sy = (float) bmp.getHeight() / (float) decor.getHeight();
+                    c.scale(sx, sy);
+                    decor.draw(c);
+                    drawn.set(true);
+                }
+            } catch (Throwable t) {
+                lastErrorReason = "view_draw:" + t.getClass().getSimpleName();
+            } finally {
+                latch.countDown();
+            }
+        });
+        try {
+            if (latch.await(150L, TimeUnit.MILLISECONDS) && drawn.get() && ACTIVE.get()) {
+                encodeBitmapFrame(bmp);
+            }
         } catch (Throwable ignored) {
+        } finally {
             FRAME_IN_FLIGHT.set(false);
         }
     }
@@ -203,14 +323,23 @@ public final class MessengerCallVideoRecorder {
             }
             Canvas canvas = null;
             try {
-                canvas = inputSurface.lockCanvas(null);
+                try {
+                    canvas = inputSurface.lockHardwareCanvas();
+                } catch (Throwable hwErr) {
+                    canvas = inputSurface.lockCanvas(null);
+                }
                 if (canvas != null) {
                     canvas.drawColor(Color.BLACK);
                     Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
                     canvas.drawBitmap(bmp, null, new Rect(0, 0, encWidth, encHeight), p);
                     frameCount++;
                 }
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                if (!loggedCanvasError) {
+                    loggedCanvasError = true;
+                    lastErrorReason = "surface_canvas:" + t.getClass().getSimpleName();
+                    MessengerLogger.w("MessengerCallVideoRecorder: surface canvas failed: " + t.getMessage());
+                }
             } finally {
                 if (canvas != null) {
                     try {
@@ -231,18 +360,22 @@ public final class MessengerCallVideoRecorder {
         }
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         long timeoutUs = endOfStream ? 10_000L : 0L;
-        for (int loops = 0; loops < 64; loops++) {
+        int maxLoops = endOfStream ? 120 : 64;
+        int tryAgainStreak = 0;
+        for (int loops = 0; loops < maxLoops; loops++) {
             int idx = videoEncoder.dequeueOutputBuffer(info, timeoutUs);
             if (idx == MediaCodec.INFO_TRY_AGAIN_LATER) {
                 if (!endOfStream) break;
-                if (loops > 10) break;
+                if (++tryAgainStreak > 40) break;
             } else if (idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                tryAgainStreak = 0;
                 if (!videoMuxerStarted) {
                     videoTrackIndex = videoMuxer.addTrack(videoEncoder.getOutputFormat());
                     videoMuxer.start();
                     videoMuxerStarted = true;
                 }
             } else if (idx >= 0) {
+                tryAgainStreak = 0;
                 ByteBuffer out = videoEncoder.getOutputBuffer(idx);
                 if (out != null && (info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && info.size > 0 && videoMuxerStarted) {
                     out.position(info.offset);
@@ -271,12 +404,24 @@ public final class MessengerCallVideoRecorder {
                 if (frameCount > 0) {
                     drainVideoEncoderLocked(true);
                 }
-            } catch (Throwable ignored) {}
-            File result = (frameCount > 0 && videoMuxerStarted && tempVideoFile != null && tempVideoFile.isFile())
+            } catch (Throwable t) {
+                MessengerLogger.w("MessengerCallVideoRecorder: stop drain warning: " + t.getMessage());
+            }
+            File candidate = (frameCount > 0 && videoMuxerStarted && tempVideoFile != null && tempVideoFile.isFile())
                     ? tempVideoFile : null;
+            if (candidate == null) {
+                MessengerLogger.w("MessengerCallVideoRecorder: stopped with no video output (frames="
+                        + frameCount + ", muxerStarted=" + videoMuxerStarted
+                        + ", lastError=" + lastErrorReason + ")");
+            }
             tempVideoFile = null;
-            cleanupLocked(result == null);
-            return result;
+            cleanupLocked(candidate == null);
+            if (candidate != null && (!candidate.isFile() || candidate.length() == 0L)) {
+                //noinspection ResultOfMethodCallIgnored
+                candidate.delete();
+                return null;
+            }
+            return candidate;
         }
     }
 
@@ -542,22 +687,36 @@ public final class MessengerCallVideoRecorder {
         return -1;
     }
 
+    static int sanitizeMuxerFlags(int extractorSampleFlags) {
+        return (extractorSampleFlags & MediaExtractor.SAMPLE_FLAG_SYNC) != 0
+                ? MediaCodec.BUFFER_FLAG_KEY_FRAME
+                : 0;
+    }
+
     private static void copyTrack(MediaExtractor ex, MediaMuxer muxer, int dstTrack, ByteBuffer buf) {
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        long lastPtsUs = 0L;
         while (true) {
             buf.clear();
             int size = ex.readSampleData(buf, 0);
             if (size < 0) break;
+            long ptsUs = Math.max(0L, ex.getSampleTime());
+            if (ptsUs < lastPtsUs) {
+                ptsUs = lastPtsUs;
+            }
+            lastPtsUs = ptsUs;
             info.offset = 0;
             info.size = size;
-            info.presentationTimeUs = Math.max(0L, ex.getSampleTime());
-            info.flags = ex.getSampleFlags();
+            info.presentationTimeUs = ptsUs;
+            info.flags = sanitizeMuxerFlags(ex.getSampleFlags());
             muxer.writeSampleData(dstTrack, buf, info);
             ex.advance();
         }
     }
 
+    @SuppressLint("InlinedApi")
     private static boolean publishMp4ToMovies(Context ctx, String displayName, File srcMp4) {
+        Uri insertedUri = null;
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 ContentResolver cr = ctx.getContentResolver();
@@ -566,11 +725,26 @@ public final class MessengerCallVideoRecorder {
                 cv.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4");
                 cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/MessengerAurora");
                 cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
-                Uri uri = cr.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
-                if (uri == null) return false;
-                try (OutputStream os = cr.openOutputStream(uri);
+                insertedUri = cr.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
+                if (insertedUri == null) {
+                    // Fallback to Downloads/MessengerAurora if MediaStore.Video rejects on restrictive ROMs
+                    ContentValues dlCv = new ContentValues();
+                    dlCv.put(MediaStore.MediaColumns.DISPLAY_NAME, displayName);
+                    dlCv.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4");
+                    dlCv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/MessengerAurora");
+                    dlCv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    insertedUri = Api29MediaStore.insertDownload(cr, dlCv);
+                }
+                if (insertedUri == null) {
+                    MessengerLogger.w("publishMp4ToMovies: MediaStore insert returned null");
+                    return false;
+                }
+                try (OutputStream os = cr.openOutputStream(insertedUri);
                      InputStream is = new FileInputStream(srcMp4)) {
-                    if (os == null) return false;
+                    if (os == null) {
+                        cr.delete(insertedUri, null, null);
+                        return false;
+                    }
                     byte[] buf = new byte[32768];
                     int n;
                     while ((n = is.read(buf)) > 0) os.write(buf, 0, n);
@@ -578,7 +752,7 @@ public final class MessengerCallVideoRecorder {
                 }
                 ContentValues done = new ContentValues();
                 done.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                cr.update(uri, done, null, null);
+                cr.update(insertedUri, done, null, null);
                 return true;
             } else {
                 File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "MessengerAurora");
@@ -596,8 +770,18 @@ public final class MessengerCallVideoRecorder {
                 return true;
             }
         } catch (Throwable t) {
+            if (insertedUri != null && Build.VERSION.SDK_INT >= 29) {
+                try { ctx.getContentResolver().delete(insertedUri, null, null); } catch (Throwable ignored) {}
+            }
             MessengerLogger.e("publishMp4ToMovies failed", t);
             return false;
+        }
+    }
+
+    @TargetApi(29)
+    private static final class Api29MediaStore {
+        static Uri insertDownload(ContentResolver cr, ContentValues cv) {
+            return cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
         }
     }
 }

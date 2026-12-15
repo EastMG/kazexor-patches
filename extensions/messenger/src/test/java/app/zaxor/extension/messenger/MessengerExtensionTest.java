@@ -312,11 +312,24 @@ public class MessengerExtensionTest {
             assertFalse("Blank descEn for " + f.id, f.descEn == null || f.descEn.trim().isEmpty());
         }
 
-        // Call recording WAV builder (stereo & mono)
+        // Call recording WAV builder (stereo & mono) + #235 InCallActivity & video recorder guards
         byte[] wavStereo = MessengerSystemAndCallsHelpers.buildWav(new byte[]{1, 0, 2, 0}, new byte[]{3, 0, 4, 0}, 16000, true);
         assertEquals(44 + 8, wavStereo.length);
         assertEquals('R', wavStereo[0]);
         assertEquals('W', wavStereo[8]);
+
+        assertTrue(MessengerSystemAndCallsHelpers.isCallActivityClassName("com.facebook.rtc.activities.InCallActivity"));
+        assertTrue(MessengerSystemAndCallsHelpers.isCallActivityClassName("com.facebook.messenger.RtcCallActivity"));
+        assertFalse(MessengerSystemAndCallsHelpers.isCallActivityClassName("com.facebook.orca.CallSettingsActivity"));
+        assertFalse(MessengerSystemAndCallsHelpers.isCallActivityClassName("com.facebook.orca.MainActivity"));
+
+        int[] dims = MessengerCallVideoRecorder.computeAlignedDimensions(1280, 2772);
+        assertEquals(0, dims[0] % 16);
+        assertEquals(0, dims[1] % 16);
+        assertTrue(Math.max(dims[0], dims[1]) <= 720);
+        assertEquals(android.media.MediaCodec.BUFFER_FLAG_KEY_FRAME,
+                MessengerCallVideoRecorder.sanitizeMuxerFlags(android.media.MediaExtractor.SAMPLE_FLAG_SYNC | 4));
+        assertEquals(0, MessengerCallVideoRecorder.sanitizeMuxerFlags(4));
 
         // Material You color remap + See-through tab bar alpha scaling
         MessengerSettings.markApplied(MessengerPatchFeature.MATERIAL_YOU_THEME.id);
