@@ -110,100 +110,37 @@ public final class AuroraExclusiveSettingsEntry {
         boolean dark = isNightMode(context);
         DisplayMetrics dm = context.getResources().getDisplayMetrics();
 
-        // Outer wrapper — hosts the sculpted floating Aurora Glass Card with clean breathing margins
+        // Outer wrapper — flat native host background (Zalo minimalist style, zero flashy card clutter)
         LinearLayout wrapper = new LinearLayout(context);
         wrapper.setTag(ENTRY_TAG);
         wrapper.setOrientation(LinearLayout.VERTICAL);
         wrapper.setBackgroundColor(dark ? Color.parseColor("#0B0D12") : Color.WHITE);
-        int outerH = dp(dm, 12f);
-        int outerV = dp(dm, 6f);
-        wrapper.setPadding(outerH, outerV, outerH, outerV);
 
-        final int accentA = spec.accentPrimary != 0 ? spec.accentPrimary : Color.parseColor("#2563EB");
-        final int accentB = spec.accentSecondary != 0 ? spec.accentSecondary : Color.parseColor("#7C3AED");
-        final int accentC = Color.parseColor("#06B6D4");
-
-        // Sculpted Aurora Liquid Glass Card with ambient radial glow & specular rim
-        LinearLayout row = new LinearLayout(context) {
-            private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            private final RectF cardRect = new RectF();
-            private final float radiusPx = dp(dm, 18f);
-
-            @Override
-            protected void onDraw(Canvas canvas) {
-                float w = getWidth();
-                float h = getHeight();
-                if (w > 0f && h > 0f) {
-                    cardRect.set(0f, 0f, w, h);
-                    // Ambient Cobalt + Violet Aurora glow orbs inside card
-                    glowPaint.setShader(new RadialGradient(
-                            w * 0.14f, h * 0.25f, Math.max(w * 0.42f, 1f),
-                            dark ? Color.argb(62, 56, 189, 248) : Color.argb(34, 37, 99, 235),
-                            Color.TRANSPARENT, Shader.TileMode.CLAMP));
-                    canvas.drawRoundRect(cardRect, radiusPx, radiusPx, glowPaint);
-
-                    glowPaint.setShader(new RadialGradient(
-                            w * 0.88f, h * 0.78f, Math.max(w * 0.45f, 1f),
-                            dark ? Color.argb(54, 167, 139, 250) : Color.argb(30, 124, 58, 237),
-                            Color.TRANSPARENT, Shader.TileMode.CLAMP));
-                    canvas.drawRoundRect(cardRect, radiusPx, radiusPx, glowPaint);
-
-                    // Specular top-edge highlight rim
-                    rimPaint.setStyle(Paint.Style.STROKE);
-                    rimPaint.setStrokeWidth(Math.max(1.2f, dm.density * 0.9f));
-                    rimPaint.setShader(new LinearGradient(
-                            0f, 0f, w, h,
-                            dark ? new int[]{Color.argb(120, 56, 189, 248), Color.argb(100, 167, 139, 250), Color.argb(50, 255, 255, 255)}
-                                 : new int[]{Color.argb(95, 37, 99, 235), Color.argb(85, 124, 58, 237), Color.argb(75, 6, 182, 212)},
-                            null, Shader.TileMode.CLAMP));
-                    float inset = rimPaint.getStrokeWidth() * 0.5f;
-                    cardRect.set(inset, inset, w - inset, h - inset);
-                    canvas.drawRoundRect(cardRect, radiusPx, radiusPx, rimPaint);
-                }
-                super.onDraw(canvas);
-            }
-        };
-        row.setWillNotDraw(false);
+        // Clean flush 1-row native Settings item aligned to the exact pixel with Messenger/Zalo lists
+        LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setClickable(true);
         row.setFocusable(true);
         row.setContentDescription(CANONICAL_LABEL);
         AuroraComponents.setButtonRole(row);
-        int padH = dp(dm, 13f);
-        int padV = dp(dm, 11f);
+        int padH = dp(dm, 16f);
+        int padV = dp(dm, 13f);
         row.setPadding(padH, padV, padH, padV);
-        row.setMinimumHeight(dp(dm, 62f));
+        row.setMinimumHeight(dp(dm, 56f));
 
-        GradientDrawable cardBase = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                dark ? new int[]{Color.parseColor("#111827"), Color.parseColor("#161533"), Color.parseColor("#0E1D2F")}
-                     : new int[]{Color.parseColor("#F5F8FF"), Color.parseColor("#F2EEFF"), Color.parseColor("#ECFEFF")});
-        cardBase.setCornerRadius(dp(dm, 18f));
-        row.setBackground(cardBase);
-        if (Build.VERSION.SDK_INT >= 21) {
-            row.setElevation(dp(dm, dark ? 4f : 3f));
+        TypedValue rippleOut = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, rippleOut, true)) {
+            row.setBackgroundResource(rippleOut.resourceId);
+        } else {
+            row.setBackgroundColor(Color.TRANSPARENT);
         }
 
-        // Tactile spring press micro-interaction
-        row.setOnTouchListener((v, ev) -> {
-            int act = ev.getActionMasked();
-            if (act == MotionEvent.ACTION_DOWN) {
-                v.animate().scaleX(0.975f).scaleY(0.975f).setDuration(90L).start();
-            } else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
-                v.animate().scaleX(1f).scaleY(1f).setDuration(140L).start();
-            }
-            return false;
-        });
-
-        // Signature KazeXor "X" Crystal Emblem (40x40dp jewel squircle with custom vector monogram)
+        // Clean monochrome vector KazeXor "X" emblem (26x26dp + 22dp gap = 64dp / 192px exact text column)
+        final int inkColor = dark ? Color.parseColor("#E5E7EB") : Color.parseColor("#111827");
         View emblem = new View(context) {
-            private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            private final Paint xPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            private final Paint sparkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            private final Path p1 = new Path();
-            private final Path p2 = new Path();
+            private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final RectF box = new RectF();
 
             @Override
             protected void onDraw(Canvas canvas) {
@@ -211,152 +148,51 @@ public final class AuroraExclusiveSettingsEntry {
                 float w = getWidth();
                 float h = getHeight();
                 if (w <= 0f || h <= 0f) return;
+                float sw = Math.max(2f, w * 0.088f);
+                strokePaint.setStyle(Paint.Style.STROKE);
+                strokePaint.setStrokeWidth(sw);
+                strokePaint.setStrokeCap(Paint.Cap.ROUND);
+                strokePaint.setStrokeJoin(Paint.Join.ROUND);
+                strokePaint.setColor(inkColor);
+
+                // Crisp rounded-square monochrome frame (matches native flat monochrome icon weight)
+                float pad = sw * 0.9f;
+                box.set(pad, pad, w - pad, h - pad);
+                float corner = w * 0.28f;
+                canvas.drawRoundRect(box, corner, corner, strokePaint);
+
+                // Minimalist sharp "X" inside
                 float cx = w * 0.5f;
                 float cy = h * 0.5f;
-                float r = Math.min(w, h) * 0.31f;
-
-                // Subtle inner specular orbital ring
-                ringPaint.setStyle(Paint.Style.STROKE);
-                ringPaint.setStrokeWidth(Math.max(1.4f, w * 0.042f));
-                ringPaint.setColor(Color.argb(95, 255, 255, 255));
-                canvas.drawCircle(cx, cy, r * 1.12f, ringPaint);
-
-                // Sharp faceted KazeXor "X" blade monogram
-                xPaint.setStyle(Paint.Style.STROKE);
-                xPaint.setStrokeCap(Paint.Cap.ROUND);
-                xPaint.setStrokeJoin(Paint.Join.ROUND);
-                xPaint.setStrokeWidth(Math.max(3.2f, w * 0.115f));
-                xPaint.setColor(Color.WHITE);
-
-                float dx = r * 0.66f;
-                float dy = r * 0.68f;
-                p1.reset();
-                p1.moveTo(cx - dx, cy - dy);
-                p1.lineTo(cx + dx, cy + dy);
-                canvas.drawPath(p1, xPaint);
-
-                xPaint.setColor(Color.parseColor("#E0F2FE"));
-                p2.reset();
-                p2.moveTo(cx + dx, cy - dy);
-                p2.lineTo(cx - dx, cy + dy);
-                canvas.drawPath(p2, xPaint);
-
-                // Twin micro-spark accent dots (top-right & bottom-left)
-                sparkPaint.setStyle(Paint.Style.FILL);
-                sparkPaint.setColor(Color.parseColor("#67E8F9"));
-                canvas.drawCircle(cx + r * 0.85f, cy - r * 0.02f, Math.max(1.8f, w * 0.052f), sparkPaint);
-                sparkPaint.setColor(Color.parseColor("#F5D0FE"));
-                canvas.drawCircle(cx - r * 0.85f, cy + r * 0.02f, Math.max(1.5f, w * 0.045f), sparkPaint);
+                float d = w * 0.19f;
+                canvas.drawLine(cx - d, cy - d, cx + d, cy + d, strokePaint);
+                canvas.drawLine(cx + d, cy - d, cx - d, cy + d, strokePaint);
             }
         };
-        GradientDrawable emblemBg = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor("#0F172A"), accentA, accentB, accentC});
-        emblemBg.setCornerRadius(dp(dm, 13f));
-        emblemBg.setStroke(Math.max(1, dp(dm, 0.9f)), Color.argb(135, 255, 255, 255));
-        emblem.setBackground(emblemBg);
-        if (Build.VERSION.SDK_INT >= 21) {
-            emblem.setElevation(dp(dm, 3.5f));
-        }
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(dm, 40f), dp(dm, 40f));
-        iconLp.setMarginEnd(dp(dm, 13f));
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(dm, 26f), dp(dm, 26f));
+        iconLp.setMarginEnd(dp(dm, 22f));
         row.addView(emblem, iconLp);
 
-        // Two-line flagship typography stack
-        LinearLayout textCol = new LinearLayout(context);
-        textCol.setOrientation(LinearLayout.VERTICAL);
-
-        final TextView titleView = new TextView(context);
+        // Crisp single-line label aligned at exact 64dp (192px) with native Settings text
+        TextView titleView = new TextView(context);
         titleView.setText(CANONICAL_LABEL);
-        titleView.setTextColor(dark ? Color.parseColor("#F8FAFC") : Color.parseColor("#1D4ED8"));
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
-        titleView.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        titleView.setLetterSpacing(-0.02f);
+        titleView.setTextColor(inkColor);
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
+        titleView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        titleView.setLetterSpacing(-0.01f);
         titleView.setSingleLine(true);
         titleView.setEllipsize(TextUtils.TruncateAt.END);
-        titleView.setIncludeFontPadding(false);
-        titleView.setShadowLayer(dark ? 6f : 1.5f, 0f, dark ? 1.5f : 0.8f,
-                dark ? Color.argb(110, 56, 189, 248) : Color.argb(38, 37, 99, 235));
-        titleView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            int w = r - l;
-            if (w > 0 && titleView.getPaint().getShader() == null) {
-                int[] gradColors = dark
-                        ? new int[]{Color.parseColor("#38BDF8"), Color.parseColor("#C084FC"), Color.parseColor("#FFFFFF")}
-                        : new int[]{Color.parseColor("#1E3A8A"), Color.parseColor("#6D28D9"), Color.parseColor("#0284C7")};
-                titleView.getPaint().setShader(new LinearGradient(
-                        0f, 0f, Math.min(w, dp(dm, 185f)), 0f, gradColors, null, Shader.TileMode.CLAMP));
-                titleView.invalidate();
-            }
-        });
-        textCol.addView(titleView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        // Sleek subtitle with emerald live pulse dot & clean Vietnamese descender clearance
-        LinearLayout subRow = new LinearLayout(context);
-        subRow.setOrientation(LinearLayout.HORIZONTAL);
-        subRow.setGravity(Gravity.CENTER_VERTICAL);
-        View dot = new View(context);
-        dot.setTag(DOT_TAG);
-        GradientDrawable dotBg = new GradientDrawable();
-        dotBg.setShape(GradientDrawable.OVAL);
-        dotBg.setColor(spec.paused ? Color.parseColor("#F59E0B") : Color.parseColor("#10B981"));
-        dot.setBackground(dotBg);
-        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(dm, 6.5f), dp(dm, 6.5f));
-        dotLp.setMarginEnd(dp(dm, 5.5f));
-        subRow.addView(dot, dotLp);
-
-        TextView subView = new TextView(context);
-        subView.setTag(SUBTITLE_TAG);
-        String subText = (spec.subtitle != null && !spec.subtitle.trim().isEmpty())
-                ? spec.subtitle
-                : "Aurora Studio · Non-Root";
-        subView.setText(subText);
-        subView.setTextColor(dark ? Color.parseColor("#94A3B8") : Color.parseColor("#475569"));
-        subView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        subView.setSingleLine(true);
-        subView.setEllipsize(TextUtils.TruncateAt.END);
-        subView.setIncludeFontPadding(true);
-        subRow.addView(subView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = dp(dm, 2f);
-        textCol.addView(subRow, subLp);
-
+        titleView.setIncludeFontPadding(true);
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         titleLp.setMarginEnd(dp(dm, 8f));
-        row.addView(textCol, titleLp);
+        row.addView(titleView, titleLp);
 
-        // Luminous gradient STUDIO pill badge
-        TextView badge = new TextView(context);
-        badge.setText(spec.badgeText != null && !spec.badgeText.isEmpty() ? spec.badgeText : "X0R");
-        badge.setTextColor(Color.WHITE);
-        badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
-        badge.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        badge.setLetterSpacing(0.09f);
-        badge.setIncludeFontPadding(false);
-        badge.setPadding(dp(dm, 9f), dp(dm, 5f), dp(dm, 9f), dp(dm, 5f));
-        GradientDrawable badgeBg = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{accentA, accentB});
-        badgeBg.setCornerRadius(dp(dm, 11f));
-        badgeBg.setStroke(Math.max(1, dp(dm, 0.7f)), Color.argb(95, 255, 255, 255));
-        badge.setBackground(badgeBg);
-        if (Build.VERSION.SDK_INT >= 21) {
-            badge.setElevation(dp(dm, 2f));
-        }
-        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bLp.setMarginEnd(dp(dm, 6f));
-        row.addView(badge, bLp);
-
-        // Soft circular chevron arrow
+        // Subtle muted right chevron
         TextView chevron = new TextView(context);
         chevron.setText("\u203A");
-        chevron.setTextColor(dark ? Color.parseColor("#CBD5E1") : Color.parseColor("#475569"));
-        chevron.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
+        chevron.setTextColor(dark ? Color.parseColor("#6B7280") : Color.parseColor("#9CA3AF"));
+        chevron.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         chevron.setGravity(Gravity.CENTER);
         chevron.setIncludeFontPadding(false);
         row.addView(chevron);
