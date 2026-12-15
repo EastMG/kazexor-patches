@@ -1,3 +1,16 @@
+## [1.153.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.9...v1.153.0-dev.10) (2026-12-15)
+
+### ✨ New Features
+
+* **messenger:** futuristic Neon Glass CapsulePillSpan badges for Original, Edited, and Recalled messages ([805b36b](https://github.com/k4z3x0r/kazexor-patches/commit/805b36ba51470bb9ea3b4658e8cedb9b6be44a00))
+* **messenger:** high-contrast permanent Neon Glass CapsulePillSpan with FontMetrics padding & mustache pills ([d2b0ceb](https://github.com/k4z3x0r/kazexor-patches/commit/d2b0ceb5258b929cb27e09aca49a49288151d1bc))
+* **messenger:** sleek layered typography for recalled/edited bubbles and monochrome ◷ timestamps ([696d375](https://github.com/k4z3x0r/kazexor-patches/commit/696d3753a1f3b5bf26fcd9241515169f6974c451))
+* **messenger:** translucent Liquid Glass Neon CapsulePillSpan with specular sheen & adaptive contrast ([41af8e3](https://github.com/k4z3x0r/kazexor-patches/commit/41af8e3ad0f7942a5ae7a6a756ebe46078aef273))
+
+### 🐛 Bug Fixes
+
+* **messenger:** separate editedTimestampMs from recalledTimestampMs & render original text chain with exact sent/edit/recall times ([5ff73b3](https://github.com/k4z3x0r/kazexor-patches/commit/5ff73b39e30c3f0c0854e7cafd0825df47f70e50))
+
 ## [1.153.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.8...v1.153.0-dev.9) (2026-12-15)
 
 ### 🐛 Bug Fixes
