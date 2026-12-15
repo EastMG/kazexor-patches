@@ -32,17 +32,23 @@
 8. **Critical Runtime Fixes Verified on Physical Device (`49d8c506`)**
    - **MicroG-RE Google Drive Backup `NullPointerException` (`m6q.d` on `Z:SyncHandlerThread`)**: Fixed `DriveBackupMicroGPatch.kt` (`TargetBackupEligibilityFingerprint`) to guard `if-eqz p0, :null_target` so `dgz.k(null)` returns `false` instead of crashing when `TargetBackupInfo` is null after OAuth grant.
    - **Auto Dark/Light Mode Live Sync in `k4z3x0r Setting`**: Fixed stale `darkMode` lambda capture in `ZaxorSettingsPage.java` (re-evaluates `ZaloUi.isDarkMode` + invalidates palette cache live on click) and added explicit surface mode Toast on `AuroraHubChrome` Moon/Sun toggle.
+9. **20 Clean-Room Power Features Evenly Distributed Across the 50 Zalo Flagship Suites (Patch Count Unchanged: `50`)**
+   - **`ZaloPrivacyDefenseSuite.java`** (#1 Hide Last Message Preview, #2 Shake-to-Blur Panic Shield, #8 Per-Chat Biometric Lock, #11 Anti-Scam APK File Guard for VNeID/Tax/EVN, #16 1-Tap Senior Safe Mode with snapshot restore).
+   - **`ZaloWorkFinanceSuite.java`** (#3 Offline Bank Slip OCR Ledger + UTF-8 BOM CSV export, #4 Scheduled Send Reminder Queue, #13 Smart Template Variables `{ten}/{ngay}/{gio}/{stk}`, #18 Smart OCR Entity Split, #19 Local Contact Milestones countdown).
+   - **`ZaloMediaDocSuite.java`** (#5 Multi-Preset Watermark Studio, #7 CamScanner-Style B&W Document Scan Filter, #9 Auto Earpiece Voice Privacy, #14 Voice → Text → Translate pipeline, #17 1-Tap Chat Media ZIP Archive with Zip-Slip guard).
+   - **`ZaloProductivityFlowSuite.java`** (#6 Smart Group Digest classifier, #10 4G/5G Cellular Ultra-Saver, #12 In-Call Quick Memo, #15 Reading Position Pin, #20 Auto-Hide Stale OTP & OA threads).
+   - Wired all preference keys into `ZaxorPrefs.java`, full backup/restore in `SettingsBackup.java`, 4 bitmask-gated Studio tiles in `ZaloCommandStudiosDeck.java`, and 20 dedicated Robolectric unit tests in `ZaloTwentyEliteWeaponsTest.java`.
 
 ## Verification Matrix
 
 | Check | Status | Details |
 |---|---|---|
-| `:extensions:zalo:testDebugUnitTest` | `PASS` | `611/611` tests passed (including `ZaloCameraKeeperPurgerTest` + `appliesDualIos27AndAndroid18M3DesignPresets` + FIFO quota + fast fingerprint + `PerChatStealthRules` + `PatchTest`) |
+| `:extensions:zalo:testDebugUnitTest` | `PASS` | `631/631` tests passed (including all `20/20` tests in `ZaloTwentyEliteWeaponsTest` + `ZaloCameraKeeperPurgerTest` + `PatchTest`) |
 | `:patches:test` + `:patches:checkAndroidApi` (AnimalSniffer API 26) | `PASS` | `PASS` (`0` collisions, `0` `X0R` prefixes, API 26 clean) |
-| `:patches:assemble` | `PASS` | `ZALO=50`, `19` apps clean |
-| `scripts/provenance_attribution_gate.py --strict` | `PASS` | `sources=1439 modified_by=0 patches=892 errors=0 warnings=0` |
-| `scripts/portfolio_quality_gate.py --strict-warnings` | `PASS` | `prod_files=1458 blockers=0 warnings=0` |
+| `:patches:assemble` | `PASS` | `ZALO=50` (unchanged), `19` apps clean |
+| `scripts/provenance_attribution_gate.py --strict` | `PASS` | `sources=1443 modified_by=0 patches=892 errors=0 warnings=0` |
+| `scripts/portfolio_quality_gate.py --strict-warnings` | `PASS` | `prod_files=1462 blockers=0 warnings=0` |
 | `scripts/verify_return_hooks_audit.py --strict` + `scripts/bytecode_safety_gate.py --strict` | `PASS` | `0` unguarded return hooks, `0` critical/high issues |
 | `scripts/feature_gap_gate.py --strict` + `localization_quality_gate.py --strict` + `aurora_performance_gate.py` + `support_center_gate.py --strict` | `PASS` | All `0` errors, `0` warnings (`19/19` apps verified) |
-| Morphe CLI `patch --validate` on stock Zalo `26.12.01` merged split APKs | `PASS` | `EXIT=0`, `45/45` Recommended applied (`5` opt-in skipped, `0` failed, `33.0s`) |
-| Physical Device Full Functional Sweep (`49d8c506` · Xiaomi `22081212G` / `diting` · Android 15 SDK 35 · rooted) | `PASS` | Tested all 8 Hero Tools, all 5 Studio tabs, Dual UI 2-way live switch, Search, Google Drive Backup via MicroG-RE (`Z:SyncHandlerThread` 0 NPE), Long-press Context Menu, Chat & Chat Info (`PID 30501` survived full sweep, `74` live hook hits, `0` warnings/errors in `zaxor.log`, `LOGCAT_CLEAN: ZERO_CRASHES`). *(Note: rooted device over-install verified; non-root users install cleanly or via Clone package.)* |
+| Morphe CLI `patch --validate` on stock Zalo `26.12.01` merged split APKs | `PASS` | `EXIT=0`, `45/45` Recommended applied (`5` opt-in skipped, `0` failed, `32.9s`) |
+| Physical Device Live Verification (`49d8c506` · Xiaomi `22081212G` / `diting` · Android 15 SDK 35 · rooted) | `PASS` | `adb install -r -d` `Success`, launched `com.zing.zalo/.zaxor.icon.Original` (`PID 31695` survived Hub & Studio Deck sweep), `LOGCAT_CLEAN: ZERO_CRASHES`. *(Note: rooted device over-install verified; non-root users install cleanly or via Clone package.)* |
