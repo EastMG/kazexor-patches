@@ -268,7 +268,19 @@ public final class AuroraHubChrome {
                 p.dark ? AuroraGraphics.Icon.SUN : AuroraGraphics.Icon.MOON,
                 AuroraTokens.ensureReadableInk(p.accentSecondary, p.chipBg, 4.5),
                 AuroraI18n.s(lang, AuroraGlobalStrings.K_CYCLE_SURFACE_MODE), v -> {
-                    AuroraConfig.cycleSurfaceMode(activity);
+                    AuroraConfig next = AuroraConfig.cycleSurfaceMode(activity);
+                    boolean viNow = "vi".equals(lang);
+                    String modeLabel;
+                    if (next.surfaceMode == AuroraConfig.SURFACE_DARK) {
+                        modeLabel = viNow ? "Chế độ Tối" : "Dark Mode";
+                    } else if (next.surfaceMode == AuroraConfig.SURFACE_AMOLED) {
+                        modeLabel = viNow ? "AMOLED Đen tuyền" : "AMOLED Black";
+                    } else if (next.surfaceMode == AuroraConfig.SURFACE_LIGHT) {
+                        modeLabel = viNow ? "Chế độ Sáng" : "Light Mode";
+                    } else {
+                        modeLabel = viNow ? "Tự động theo Zalo / Hệ thống" : "Auto (Follow App & System)";
+                    }
+                    android.widget.Toast.makeText(activity, modeLabel, android.widget.Toast.LENGTH_SHORT).show();
                     if (onThemeChanged != null) onThemeChanged.run();
                 });
             LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(btnSz, btnSz);
@@ -630,7 +642,15 @@ public final class AuroraHubChrome {
         String addDesc = AuroraI18n.s(lang, AuroraGlobalStrings.K_ADD_FAVORITE);
         String removeDesc = AuroraI18n.s(lang, AuroraGlobalStrings.K_REMOVE_FAVORITE);
         int activeStarColor = AuroraTokens.ensureReadableInk(p.dark ? 0xFFFBBF24 : 0xFFB45309, p.cardBase, 4.5);
-        final boolean[] fav = { AuroraConfig.isFavorite(ctx, featureId) };
+        return makeFavoriteStarButton(ctx, p, featureId, AuroraConfig.isFavorite(ctx, featureId),
+            addDesc, removeDesc, activeStarColor, onToggled);
+    }
+
+    /** Fast-path overload accepting pre-resolved i18n strings, contrast color, and favorite membership. */
+    public static View makeFavoriteStarButton(Context ctx, AuroraTokens.AuroraPalette p,
+            String featureId, boolean initialFav, String addDesc, String removeDesc,
+            int activeStarColor, Runnable onToggled) {
+        final boolean[] fav = { initialFav };
         TextView star = new TextView(ctx);
         star.setText(fav[0] ? "★" : "☆");
         star.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);

@@ -333,7 +333,26 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.SENIOR_SAFE_MODE_ACTIVE,
             ZaxorPrefs.CHAT_FILE_KEEPER_ENABLED,
             ZaxorPrefs.CHAT_FILE_KEEPER_DOCS_ONLY,
-            ZaxorPrefs.DELETE_ALL_CHAT_MEDIA
+            ZaxorPrefs.DELETE_ALL_CHAT_MEDIA,
+            ZaxorPrefs.HIDE_LAST_MSG_PREVIEW,
+            ZaxorPrefs.SHAKE_TO_BLUR_PANIC,
+            ZaxorPrefs.PER_CHAT_BIOMETRIC_LOCK,
+            ZaxorPrefs.ANTI_SCAM_APK_GUARD,
+            ZaxorPrefs.SENIOR_SAFE_MODE,
+            ZaxorPrefs.SCHEDULED_SEND_QUEUE,
+            ZaxorPrefs.SMART_TEMPLATE_VARS,
+            ZaxorPrefs.SMART_OCR_ENTITIES,
+            ZaxorPrefs.CONTACT_MILESTONES,
+            ZaxorPrefs.WATERMARK_PRESETS,
+            ZaxorPrefs.DOC_BW_SCAN_FILTER,
+            ZaxorPrefs.AUTO_EARPIECE_VOICE,
+            ZaxorPrefs.VOICE_TO_TRANSLATE,
+            ZaxorPrefs.CHAT_MEDIA_ZIP_ARCHIVE,
+            ZaxorPrefs.SMART_GROUP_DIGEST,
+            ZaxorPrefs.CELLULAR_ULTRA_SAVER,
+            ZaxorPrefs.IN_CALL_QUICK_MEMO,
+            ZaxorPrefs.READING_POSITION_PIN,
+            ZaxorPrefs.AUTO_HIDE_STALE_OTP_OA
         };
         for (String key : boolKeys) map.put(key, "b");
 

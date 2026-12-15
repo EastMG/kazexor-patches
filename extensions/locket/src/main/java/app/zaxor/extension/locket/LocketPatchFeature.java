@@ -1864,8 +1864,8 @@ public enum LocketPatchFeature {
             ToggleMode.LIVE,
             "ic_photo_camera",
             false,
-            "Live Focus Peaking & Sharpness Assist",
-            "Highlights crisp in-focus edges in the camera viewfinder so close-up and night shots stay razor sharp."
+            "Live Focus Peaking (Green Corner Guides)",
+            "Draws 4 green L-shaped corner guides on the live camera viewfinder (preview only, never saved in captured photos). Disable to hide the green corners."
     ),
     CINEMA_ASPECT_MASKS(
             "cinema_aspect_masks",

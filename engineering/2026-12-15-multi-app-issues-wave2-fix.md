@@ -51,3 +51,21 @@
 - `scripts/verify_return_hooks_audit.py` — **PASS**
 - `scripts/portfolio_quality_gate.py` — **PASS** (`blockers=0 warnings=0`)
 - Real-device verification: **NOT_RUN** (no ADB device attached in this session).
+
+## Follow-Up Fixes (`#222`, `#176`)
+
+7. **#222 (`app:zalo`, `bug`) — Dynamic Island Cutout Alignment, Stuck Call Pill & Honor Magic Capsule Recognition**
+   - `patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationPrivacyShieldPatch.kt`: Declared `<uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>` in `AndroidManifest.xml` so Android 16/17 Live Updates & Honor MagicOS Magic Capsule recognize Zalo in system settings outside the app.
+   - `extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/ZaloDynamicIsland.java` & `ZaloEnv.java`: Docked the in-app capsule flush with `DisplayCutout.getBoundingRects()` top edge, tracked `WeakReference<View> activePillRef` + per-view self-dismiss + `onActivityPaused` cleanup + call-ended text detection so call capsules never stick on screen after hanging up, and wired `ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS` prompt on API 36+.
+
+8. **#176 (`app:spotify`, `bug`) — Play Store Installer & VersionedPackage Trust Hardening (Android 15)**
+   - `patches/src/main/kotlin/app/zaxor/patches/spotify/setup/SpoofSpotifySignaturePatch.kt` & `SpotifySignatureTrust.java`: Extended signature trust to cover `PackageManager.getPackageInfo(VersionedPackage, ...)`, `getInstallerPackageName`, and Android 11+ `getInstallSourceInfo()` (`getInstallingPackageName` / `getInitiatingPackageName` -> `"com.android.vending"`).
+
+9. **#78 (`app:zalo`, `bug`) — Open Mini Chat (`HostFrameLayout`) Stuck Semi-Transparent After Screen Rotation**
+   - `extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java`: In `reconcileOverlayWindows`, ensured touchable open `HostFrameLayout` windows (`!notTouchable[i] && MiniChatRestMode.isHost(view)`) always restore `requestedAlpha = 1.0f` instead of remaining trapped at a capped passthrough alpha (`~0.75f`) after screen rotation or window flag transitions.
+
+10. **#225 (`app:zalo`, question) & #174 (`app:photos`)**
+    - `#225`: Verified from user screenshots (`MapLibre © OpenFreeMap / OpenMapTiles / OSM`) that repeated static map preview coordinates come from MicroG's MapLibre Lite-Mode renderer, not KazeXor Patches; explained and closed.
+    - `#174`: Confirmed commit `d978b79d` is included in `v1.149.0` (and `v1.148.0`).
+
+

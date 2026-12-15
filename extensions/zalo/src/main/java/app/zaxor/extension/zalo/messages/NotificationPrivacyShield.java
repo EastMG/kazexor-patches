@@ -54,9 +54,15 @@ public final class NotificationPrivacyShield {
         return MODE_OFF;
     }
 
+    public static int resolveEffectiveMode(int rawMode, boolean masterPaused) {
+        return masterPaused ? MODE_OFF : normalizeMode(rawMode);
+    }
+
     public static int currentMode(Context context) {
         if (context == null) return MODE_OFF;
-        return normalizeMode(ZaxorPrefs.integer(context, ZaxorPrefs.NOTIFICATION_PRIVACY_MODE, MODE_OFF));
+        return resolveEffectiveMode(
+            ZaxorPrefs.integer(context, ZaxorPrefs.NOTIFICATION_PRIVACY_MODE, MODE_OFF),
+            ZaxorPrefs.isMasterPaused(context));
     }
 
     /**

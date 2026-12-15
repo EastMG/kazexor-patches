@@ -522,6 +522,35 @@ final class ZaloCommandStudiosDeck {
                 senior ? "emerald" : "violet", "SECURITY", true, AuroraGraphics.Icon.LOCK,
                 () -> ZaloStealthAndSafetySuite.openStealthSafetyStudio(activity, darkMode, onRefresh)));
         }
+        if ((f3 & ZaxorSettingsPage.FEATURE3_PHISHING_LINK_GUARD) != 0) {
+            boolean apkGuard = app.zaxor.extension.zalo.privacy.ZaloPrivacyDefenseSuite.isAntiScamApkGuardEnabled(activity);
+            out.add(new StudioTile("privacy_defense_v2",
+                vi ? "Khiên .APK VNeID, Lắc Mờ & Khóa Chat" : "APK Guard, Shake-Blur & Chat Lock",
+                apkGuard ? (vi ? "Chặn .APK: BẬT • 5 khiên" : "APK Guard ON • 5 shields") : (vi ? "Ẩn tin cuối • Bố Mẹ 135%" : "Preview hide • Senior"),
+                apkGuard ? "emerald" : "violet", "SECURITY", true, AuroraGraphics.Icon.SHIELD,
+                () -> app.zaxor.extension.zalo.privacy.ZaloPrivacyDefenseSuite.openStudio(activity, darkMode, vi, onRefresh)));
+        }
+        if ((f3 & (ZaxorSettingsPage.FEATURE3_CHAT_ENTITY_EXTRACTOR | ZaxorSettingsPage.FEATURE3_IMAGE_OCR)) != 0) {
+            out.add(new StudioTile("work_finance_v2",
+                vi ? "Sổ Bill OCR, Hẹn Gửi & Biến {ten}" : "Bank Ledger, Queue & Templates",
+                vi ? "CSV Excel • OCR Danh thiếp" : "CSV • OCR Split • Milestones",
+                "cyan", "WORK", true, AuroraGraphics.Icon.SPARKLE,
+                () -> app.zaxor.extension.zalo.chat.ZaloWorkFinanceSuite.openStudio(activity, darkMode, vi, onRefresh)));
+        }
+        if ((f1 & ZaxorSettingsPage.FEATURE_BUG_LOG) != 0) {
+            out.add(new StudioTile("media_doc_v2",
+                vi ? "Scan B&W, Watermark, Loa Tai & ZIP" : "Doc Scan, Watermark, Earpiece & ZIP",
+                vi ? "Thoại→Dịch • Đóng gói .ZIP" : "Voice→Translate • ZIP Archive",
+                "amber", "MEDIA", true, AuroraGraphics.Icon.EXPORT,
+                () -> app.zaxor.extension.zalo.media.ZaloMediaDocSuite.openStudio(activity, darkMode, vi, onRefresh)));
+        }
+        if ((f2 & ZaxorSettingsPage.FEATURE2_NOTIFICATION_RULES) != 0) {
+            out.add(new StudioTile("productivity_flow_v2",
+                vi ? "Lọc Nhóm, 4G Saver, Ghi Chú Gọi & OTP" : "Group Digest, 4G Saver & Call Memo",
+                vi ? "Dấu đọc dở • Ẩn OTP cũ" : "Reading pin • Hide stale OTP",
+                "emerald", "WORK", true, AuroraGraphics.Icon.BOLT,
+                () -> app.zaxor.extension.zalo.messages.ZaloProductivityFlowSuite.openStudio(activity, darkMode, vi, onRefresh)));
+        }
         return out;
     }
 

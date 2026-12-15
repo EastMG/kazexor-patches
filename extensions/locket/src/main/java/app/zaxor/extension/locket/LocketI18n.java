@@ -555,7 +555,7 @@ public final class LocketI18n {
             case AUTO_APPLY_APEX_FX:
                 return "Tự Áp Bộ Màu & Khung Apex Ngay Khi Chụp";
             case LIVE_FOCUS_PEAKING:
-                return "Hỗ Trợ Lấy Nét Đỉnh (Focus Peaking)";
+                return "Lấy Nét Đỉnh — 4 Góc Viền Xanh Lá (Focus Peaking)";
             case CINEMA_ASPECT_MASKS:
                 return "Khung Tỷ Lệ Điện Ảnh 2.39:1 & 16:9";
             case KELVIN_WHITE_BALANCE:
@@ -917,7 +917,7 @@ public final class LocketI18n {
             case AUTO_APPLY_APEX_FX:
                 return "Tự động áp sẵn Tông Da, Black Mist và Khung Polaroid VIP đang chọn ngay sau khi bấm chụp mà không cần mở Studio";
             case LIVE_FOCUS_PEAKING:
-                return "Đánh dấu vùng nét căng ngay trên khung ngắm camera giúp chụp cận cảnh và chụp đêm sắc nét hơn";
+                return "Hiển thị 4 góc viền xanh lá (hình chữ L) trên khung ngắm camera để hỗ trợ căn nét (chỉ hiện xem trước, không lưu vào ảnh chụp). Tắt mục này để ẩn 4 góc xanh lá";
             case CINEMA_ASPECT_MASKS:
                 return "Hiển thị viền căn khung điện ảnh 2.39:1, 16:9 hoặc 4:5 ngay trên khung ngắm camera Locket";
             case KELVIN_WHITE_BALANCE:
