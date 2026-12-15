@@ -268,7 +268,19 @@ public final class AuroraHubChrome {
                 p.dark ? AuroraGraphics.Icon.SUN : AuroraGraphics.Icon.MOON,
                 AuroraTokens.ensureReadableInk(p.accentSecondary, p.chipBg, 4.5),
                 AuroraI18n.s(lang, AuroraGlobalStrings.K_CYCLE_SURFACE_MODE), v -> {
-                    AuroraConfig.cycleSurfaceMode(activity);
+                    AuroraConfig next = AuroraConfig.cycleSurfaceMode(activity);
+                    boolean viNow = "vi".equals(lang);
+                    String modeLabel;
+                    if (next.surfaceMode == AuroraConfig.SURFACE_DARK) {
+                        modeLabel = viNow ? "Chế độ Tối" : "Dark Mode";
+                    } else if (next.surfaceMode == AuroraConfig.SURFACE_AMOLED) {
+                        modeLabel = viNow ? "AMOLED Đen tuyền" : "AMOLED Black";
+                    } else if (next.surfaceMode == AuroraConfig.SURFACE_LIGHT) {
+                        modeLabel = viNow ? "Chế độ Sáng" : "Light Mode";
+                    } else {
+                        modeLabel = viNow ? "Tự động theo Zalo / Hệ thống" : "Auto (Follow App & System)";
+                    }
+                    android.widget.Toast.makeText(activity, modeLabel, android.widget.Toast.LENGTH_SHORT).show();
                     if (onThemeChanged != null) onThemeChanged.run();
                 });
             LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(btnSz, btnSz);

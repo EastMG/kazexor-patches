@@ -509,7 +509,10 @@ public final class ZaxorSettingsPage {
         }
         EntryState state = new EntryState(feature, feature2, feature3, ZaloUi.rowTitle(entry));
         entry.setTag(state);
-        entry.setOnClickListener(view -> show(context, darkMode, state));
+        entry.setOnClickListener(view -> {
+            ZaloUi.invalidatePaletteCache();
+            show(view.getContext(), ZaloUi.isDarkMode(view.getContext(), view), state);
+        });
         parent.addView(entry, parent.indexOfChild(anchor) + 1);
         int dividerId = context.getResources().getIdentifier("list_divider", "id", context.getPackageName());
         View divider = dividerId == 0 ? null : anchor.findViewById(dividerId);

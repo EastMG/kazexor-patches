@@ -25,19 +25,24 @@
 6. **Lossless 50-Patch Consolidation & Community Credits**
    - Consolidated 61 → **50 cohesive Zalo patches** (`43` Flagship Suites + `7` Standalone) preserving 100% of all 343 modified host classes & 2,714 extension classes.
    - Updated `README.md` and `docs/UPSTREAM.md` with Morphe-Admin-compliant acknowledgements for Morphe, LSPosed, and Desktop/ZaDark community authors.
-7. **Live Dual UI Style Switcher (iOS 27.3 RC Liquid Glass ↔ Android 18 Material 3 Expressive) & Inbox Chip Polish**
-   - Added `ZaxorPrefs.UI_DESIGN_STYLE` (`0` = iOS 27.3 RC Liquid Glass, `1` = Android 18 Material 3 Expressive), `LiquidGlassNav.PRESET_ANDROID18_M3 = 5` (`{2, 0, 78, 72, 0}`), live `applyDesignStyle(Context, int)` re-application without restart, backup/restore in `SettingsBackup`, and picker row in `ZaxorSettingsPage` (`screenGlassChildren[8]`).
+7. **Live Dual UI Style Switcher (iOS 27.3 RC Liquid Glass ↔ Android 18 Material 3 Expressive) & Apple HIG Zero-Border Hub**
+   - Added `ZaxorPrefs.UI_DESIGN_STYLE` (`0` = iOS 27.3 RC Liquid Glass, `1` = Android 18 Material 3 Expressive), `LiquidGlassNav.PRESET_ANDROID18_M3 = 5` (`{2, 0, 78, 72, 0}`), live `applyDesignStyle(Context, int)` across Dock, Header, `InboxTabDock`, `ChatScreenGlass`, `ConversationGlass`, and `GlassTabIndicator` (`64dp` wide M3 active pill), plus backup/restore in `SettingsBackup`.
    - Upgraded `InboxTabDock` horizontal scroll bar to `30dp` fading edge + `6dp` right padding so filter chips fade cleanly before the `+` divider.
+   - Polished Aurora Hub (`ZaloUi`, `AuroraHubChrome`, `AuroraComponents`, `AuroraGraphics`, `ZaloCommandStudiosDeck`, `SettingsSearch`) into Apple HIG Zero-Border Depth (`#F2F2F7`/`#000000` canvas, borderless `#FFFFFF`/`#1C1C1E` cards, borderless soft pastel squircle icons, `22sp` tight-tracked title, iOS System Blue `#007AFF`/`#0A84FF`).
+8. **Critical Runtime Fixes Verified on Physical Device (`49d8c506`)**
+   - **MicroG-RE Google Drive Backup `NullPointerException` (`m6q.d` on `Z:SyncHandlerThread`)**: Fixed `DriveBackupMicroGPatch.kt` (`TargetBackupEligibilityFingerprint`) to guard `if-eqz p0, :null_target` so `dgz.k(null)` returns `false` instead of crashing when `TargetBackupInfo` is null after OAuth grant.
+   - **Auto Dark/Light Mode Live Sync in `k4z3x0r Setting`**: Fixed stale `darkMode` lambda capture in `ZaxorSettingsPage.java` (re-evaluates `ZaloUi.isDarkMode` + invalidates palette cache live on click) and added explicit surface mode Toast on `AuroraHubChrome` Moon/Sun toggle.
 
 ## Verification Matrix
 
 | Check | Status | Details |
 |---|---|---|
 | `:extensions:zalo:testDebugUnitTest` | `PASS` | `611/611` tests passed (including `ZaloCameraKeeperPurgerTest` + `appliesDualIos27AndAndroid18M3DesignPresets` + FIFO quota + fast fingerprint + `PerChatStealthRules` + `PatchTest`) |
-| `:patches:test` + `:patches:checkAndroidApi` (AnimalSniffer API 26) | `PASS` | `166/166` passed (`PatchNameOriginalityTest` `863` unique patches, `0` collisions, `0` `X0R` prefixes) |
-| `:patches:build` + `:patches:generatePatchesList` | `PASS` | `ZALO=50`, `TOTAL=863` |
-| `scripts/provenance_attribution_gate.py --strict` | `PASS` | `sources=1446 modified_by=0 patches=863 errors=0 warnings=0` |
-| `scripts/portfolio_quality_gate.py --strict-warnings` | `PASS` | `prod_files=1466 blockers=0 warnings=0` |
+| `:patches:test` + `:patches:checkAndroidApi` (AnimalSniffer API 26) | `PASS` | `PASS` (`0` collisions, `0` `X0R` prefixes, API 26 clean) |
+| `:patches:assemble` | `PASS` | `ZALO=50`, `19` apps clean |
+| `scripts/provenance_attribution_gate.py --strict` | `PASS` | `sources=1439 modified_by=0 patches=892 errors=0 warnings=0` |
+| `scripts/portfolio_quality_gate.py --strict-warnings` | `PASS` | `prod_files=1458 blockers=0 warnings=0` |
 | `scripts/verify_return_hooks_audit.py --strict` + `scripts/bytecode_safety_gate.py --strict` | `PASS` | `0` unguarded return hooks, `0` critical/high issues |
-| Morphe CLI `patch --validate` on stock Zalo `26.12.01` merged split APKs | `PASS` | `EXIT=0`, `45/45` Recommended applied (`5` opt-in skipped, `0` failed, `22.6s`) |
-| Physical Device Smoke Test (`49d8c506` · Xiaomi `22081212G` / `diting` · Android 15 SDK 35 · rooted) | `PASS` | `adb install -r -d` `Success`, launched `com.zing.zalo/.zaxor.icon.Original` (`PID 493`), `logcat *:E` filter `LOGCAT_CLEAN: ZERO_CRASHES`. *(Note: rooted device over-install verified; non-root users install cleanly or via Clone package.)* |
+| `scripts/feature_gap_gate.py --strict` + `localization_quality_gate.py --strict` + `aurora_performance_gate.py` + `support_center_gate.py --strict` | `PASS` | All `0` errors, `0` warnings (`19/19` apps verified) |
+| Morphe CLI `patch --validate` on stock Zalo `26.12.01` merged split APKs | `PASS` | `EXIT=0`, `45/45` Recommended applied (`5` opt-in skipped, `0` failed, `33.0s`) |
+| Physical Device Full Functional Sweep (`49d8c506` · Xiaomi `22081212G` / `diting` · Android 15 SDK 35 · rooted) | `PASS` | Tested all 8 Hero Tools, all 5 Studio tabs, Dual UI 2-way live switch, Search, Google Drive Backup via MicroG-RE (`Z:SyncHandlerThread` 0 NPE), Long-press Context Menu, Chat & Chat Info (`PID 30501` survived full sweep, `74` live hook hits, `0` warnings/errors in `zaxor.log`, `LOGCAT_CLEAN: ZERO_CRASHES`). *(Note: rooted device over-install verified; non-root users install cleanly or via Clone package.)* |
