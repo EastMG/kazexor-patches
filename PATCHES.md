@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.152.0** (`main`) · **892 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.153.0-dev.1** (`dev`) · **893 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -753,7 +753,7 @@
 | **Messenger True Black OLED Surface** | Applies pure #000000 AMOLED backgrounds, status bar, and navigation bar in Dark Mode at the Activity window layer with zero hot-path Context.getColor CPU overhead. [Toggle in Settings: Live] |
 | **Messenger side-by-side clone package** | Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]<br><sub>Options: Cloned package name, Cloned app label</sub> |
 | **Meta One &amp; hidden features unlocker** | Unlocks hidden Messenger features and Meta One paywall surfaces (Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats, Custom Reactions, Status Pog) with quick-launchers in X0R Hub. [Toggle in Settings: Live] |
-| **Meta One custom app icons switcher** | Unlocks all 7 built-in Meta One custom launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy) plus Default, blocks background auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live] |
+| **Meta One custom app icons switcher** | Unlocks all 7 built-in Meta One icons plus 5 KazeXor original Adaptive Vector icons (Aurora Cyan, AMOLED Black, Liquid Glass, Royal Violet, Stealth) with Material You monochrome, blocks auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live] |
 | **MicroG &amp; GmsCore push routing** | Routes Messenger push notifications cleanly through MicroG / GmsCore on Huawei and de-Googled devices without Google Play Services. [Packaging option] |
 | **Mini Chat rotation &amp; detach guard** | Clamps floating Chat Head / Mini Chat coordinates inside current screen bounds after portrait-landscape rotation or foldable resize, and automatically clears saved overlay state on window detach. [Toggle in Settings: Live] |
 | **Multi-photo to PDF bundler** | Combines multiple receipt or document photos into a single crisp on-device PDF file before sharing into Messenger. [Toggle in Settings: Live] |
@@ -973,6 +973,7 @@
 | **OLED Bedtime Veil &amp; 120Hz Smooth Scroll Lock** | Combines hardware warm blue-light bedtime veil / extra-dim overlay with 90Hz/120Hz smooth refresh-rate lock — each toggleable inside Aurora Hub. |
 | **Per-Device Audio &amp; Day/Night Profile Scheduler** | Saves per-device Bluetooth/wired volume profiles and runs automatic Day/Night audio &amp; bedtime veil scheduling (22:00–06:00). |
 | **Playback, Karaoke &amp; AutoMix Hidden Lab** | Bundles 4 independent hidden audio labs (Karaoke Vocal Removal, Speed v2/Queue/Fade/EQ, AI AutoMix/Crossfade/Remote EQ, Beat-Matched Repeat &amp; Pro Queue) — each toggleable individually inside Aurora Hub. [Off by default] |
+| **Podcast Sponsor Chapters** | Opt in to skip sponsored sections of matching Spotify podcast episodes via SponsorBlock. Off by default. |
 | **Restore Spotify APK Signature &amp; Update Guard** | Restores Spotify's official signing certificate for self-package signature checks on re-signed builds (fixing blank Home &amp; auth errors) and adds update nag guard. |
 | **Smart Sleep Timer Pro &amp; Fade-In Morning Alarm** | Combines countdown Sleep Timer Pro (20s fade-out + shake extend) with a Gentle Fade-In Morning Wake Alarm — each toggleable inside Aurora Hub. |
 | **Smart audio-ad automatic volume mute** | Automatically mutes media volume whenever a server-injected audio ad plays and restores volume immediately when real music resumes (live-toggleable in Aurora Hub). |
