@@ -17,6 +17,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityNodeProvider;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -252,6 +254,12 @@ public final class FbLiteSurfaceEngine {
                     }
                 }
             }
+            if (!matched && !(child instanceof TextView) && !(child instanceof ViewGroup)) {
+                // Facebook Lite renders Feed & Reels Sponsored labels via custom Bloks/Canvas views
+                // that expose text through AccessibilityNodeInfo / AccessibilityNodeProvider rather
+                // than standard Android TextViews.
+                matched = matchesAccessibilitySurface(child, sponsored, metaAi, pymk, upsell, keywords);
+            }
             if (matched) {
                 hideContainer(child);
                 AuroraHookHealth.recordHookHit("fblite.declutter");
@@ -261,6 +269,80 @@ public final class FbLiteSurfaceEngine {
                 scanViewGroup((ViewGroup) child, sponsored, metaAi, pymk, upsell, keywords, depth + 1);
             }
         }
+    }
+
+    private static boolean matchesAccessibilitySurface(
+            View view,
+            boolean sponsored,
+            boolean metaAi,
+            boolean pymk,
+            boolean upsell,
+            List<String> keywords
+    ) {
+        try {
+            AccessibilityNodeProvider provider = view.getAccessibilityNodeProvider();
+            if (provider != null) {
+                AccessibilityNodeInfo host = provider.createAccessibilityNodeInfo(AccessibilityNodeProvider.HOST_VIEW_ID);
+                if (host != null) {
+                    try {
+                        if (matchesNodeText(host, sponsored, metaAi, pymk, upsell, keywords)) {
+                            return true;
+                        }
+                    } finally {
+                        host.recycle();
+                    }
+                }
+                for (int id = 0; id < 24; id++) {
+                    AccessibilityNodeInfo virtualNode = provider.createAccessibilityNodeInfo(id);
+                    if (virtualNode == null) continue;
+                    try {
+                        if (matchesNodeText(virtualNode, sponsored, metaAi, pymk, upsell, keywords)) {
+                            return true;
+                        }
+                    } finally {
+                        virtualNode.recycle();
+                    }
+                }
+            } else {
+                AccessibilityNodeInfo info = view.createAccessibilityNodeInfo();
+                if (info != null) {
+                    try {
+                        if (matchesNodeText(info, sponsored, metaAi, pymk, upsell, keywords)) {
+                            return true;
+                        }
+                    } finally {
+                        info.recycle();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    private static boolean matchesNodeText(
+            AccessibilityNodeInfo node,
+            boolean sponsored,
+            boolean metaAi,
+            boolean pymk,
+            boolean upsell,
+            List<String> keywords
+    ) {
+        CharSequence t = node.getText();
+        if (t != null && t.length() > 0 && t.length() <= 160) {
+            String lower = normalizeSurfaceText(t);
+            if (!lower.isEmpty() && matchesAny(lower, sponsored, metaAi, pymk, upsell, keywords)) {
+                return true;
+            }
+        }
+        CharSequence d = node.getContentDescription();
+        if (d != null && d.length() > 0 && d.length() <= 160) {
+            String lower = normalizeSurfaceText(d);
+            if (!lower.isEmpty() && matchesAny(lower, sponsored, metaAi, pymk, upsell, keywords)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean matchesAny(

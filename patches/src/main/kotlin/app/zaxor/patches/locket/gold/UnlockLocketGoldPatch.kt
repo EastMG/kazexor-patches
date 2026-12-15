@@ -193,6 +193,66 @@ internal val unlockLocketGoldPatch = patch {
             if (!statusGuarded) {
                 boolChecks.forEach { it.guardBooleanReturnEarly(PatchFeatureId.UNLOCK_LOCKET_GOLD, true) }
             }
+
+            // Also resolve GoldAccess.entitled and GoldAccess.confirmed structurally from GoldAccess.toString()
+            // and override them in GoldAccess's primary constructor when UNLOCK_LOCKET_GOLD is active.
+            // Callers such as Camera Roll / gallery upload read GoldAccess.entitled directly after server
+            // sync, which previously locked out subsequent gallery uploads after the first use.
+            val toStringInsns = goldToString.implementation?.instructions?.toList().orEmpty()
+            var seenEntitled = false
+            var seenConfirmed = false
+            var entitledFieldName: String? = null
+            var confirmedFieldName: String? = null
+            for (insn in toStringInsns) {
+                if (insn is ReferenceInstruction) {
+                    val ref = insn.reference
+                    if (ref is com.android.tools.smali.dexlib2.iface.reference.StringReference) {
+                        val s = ref.string
+                        if (s.contains("entitled=")) seenEntitled = true
+                        if (s.contains("confirmed=")) seenConfirmed = true
+                    } else if (insn.opcode == Opcode.IGET_BOOLEAN && ref is FieldReference &&
+                        ref.definingClass == goldClass.type && ref.type == "Z"
+                    ) {
+                        if (seenEntitled && entitledFieldName == null) {
+                            entitledFieldName = ref.name
+                        } else if (seenConfirmed && confirmedFieldName == null) {
+                            confirmedFieldName = ref.name
+                        }
+                    }
+                }
+            }
+            val targetBoolFields = setOfNotNull(entitledFieldName, confirmedFieldName)
+            if (targetBoolFields.isNotEmpty()) {
+                val primaryCtor = goldClass.methods.firstOrNull { m ->
+                    m.name == "<init>" &&
+                        !AccessFlags.SYNTHETIC.isSet(m.accessFlags) &&
+                        m.parameterTypes.size >= 5 &&
+                        m.implementation != null
+                }
+                if (primaryCtor != null) {
+                    val ctorInsns = primaryCtor.instructions
+                    val putIndices = ctorInsns.indices.filter { idx ->
+                        val insn = ctorInsns[idx]
+                        insn.opcode == Opcode.IPUT_BOOLEAN && run {
+                            val ref = (insn as? ReferenceInstruction)?.reference as? FieldReference
+                            ref != null && ref.definingClass == goldClass.type && ref.name in targetBoolFields
+                        }
+                    }.sortedDescending()
+                    for (putIdx in putIndices) {
+                        val srcReg = (ctorInsns[putIdx] as? TwoRegisterInstruction)?.registerA ?: continue
+                        if (srcReg in 0..15) {
+                            val regName = primaryCtor.smaliRegisterName(srcReg)
+                            primaryCtor.addInstructions(
+                                putIdx,
+                                """
+                                    invoke-static {$regName}, $NATIVE_223_CONFIG_BRIDGE_CLASS->resolveGoldEntitled(Z)Z
+                                    move-result $regName
+                                """.trimIndent(),
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         // Native 2.2.3+ client-side friend limit check bypass.

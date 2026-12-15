@@ -571,6 +571,22 @@ public final class LocketNative223ConfigBridge {
     }
 
     /**
+     * Resolves {@code GoldAccess.entitled} and {@code GoldAccess.confirmed} on Native 2.2.3+
+     * so callers reading those fields directly (such as Camera Roll / gallery upload after
+     * server subscription sync) honor {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} live.
+     */
+    public static boolean resolveGoldEntitled(boolean stockValue) {
+        return resolveGoldEntitledWithGate(stockValue, LIVE_GATE);
+    }
+
+    static boolean resolveGoldEntitledWithGate(boolean stockValue, FeatureGate gate) {
+        if (gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+            return true;
+        }
+        return stockValue;
+    }
+
+    /**
      * Resolves {@code AccountMenuProfile.goldBadgeEnabled} on Native 2.2.3+ from the persisted local
      * Gold Badge toggle when {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is active (#116).
      */

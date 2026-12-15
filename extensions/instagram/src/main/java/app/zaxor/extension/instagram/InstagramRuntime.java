@@ -338,23 +338,61 @@ public final class InstagramRuntime {
                     ? ((TextView) child).getText()
                     : child.getContentDescription();
             if (rawLabel != null) {
-                String t = rawLabel.toString().trim().toLowerCase(Locale.US);
-                if (t.equals("log in") || t.equals("đăng nhập")
-                        || t.equals("create new account") || t.equals("tạo tài khoản mới")) {
-                    foundLogin[0] = true;
-                    return;
-                }
-                if (t.equals("settings") || t.equals("settings and privacy")
-                        || t.equals("settings and activity")
-                        || t.equals("cài đặt") || t.equals("cài đặt và quyền riêng tư")
-                        || t.equals("cài đặt và hoạt động")
-                        || t.equals("preferences")) {
-                    foundSettings[0] = true;
-                }
+                classifyInstagramHeaderLabel(rawLabel, foundSettings, foundLogin);
+                if (foundLogin[0]) return;
+            }
+            if (!foundSettings[0] && !(child instanceof TextView)) {
+                inspectInstagramAccessibilityHeader(child, foundSettings, foundLogin);
+                if (foundLogin[0]) return;
             }
             if (child instanceof ViewGroup) {
                 scanInstagramHeaders((ViewGroup) child, depth + 1, foundSettings, foundLogin);
             }
+        }
+    }
+
+    private static void classifyInstagramHeaderLabel(CharSequence rawLabel, boolean[] foundSettings, boolean[] foundLogin) {
+        if (rawLabel == null) return;
+        String t = rawLabel.toString().trim().toLowerCase(Locale.US);
+        if (t.isEmpty() || t.length() > 80) return;
+        if (t.equals("log in") || t.equals("đăng nhập")
+                || t.equals("create new account") || t.equals("tạo tài khoản mới")) {
+            foundLogin[0] = true;
+            return;
+        }
+        if (t.equals("settings") || t.equals("settings and privacy")
+                || t.equals("settings and activity")
+                || t.equals("accounts center")
+                || t.equals("how you use instagram")
+                || t.equals("your app and media")
+                || t.equals("cài đặt") || t.equals("cài đặt và quyền riêng tư")
+                || t.equals("cài đặt và hoạt động")
+                || t.equals("trung tâm tài khoản")
+                || t.equals("cách bạn dùng instagram")
+                || t.equals("ứng dụng và file phương tiện của bạn")
+                || t.equals("preferences")) {
+            foundSettings[0] = true;
+        }
+    }
+
+    private static void inspectInstagramAccessibilityHeader(View view, boolean[] foundSettings, boolean[] foundLogin) {
+        try {
+            android.view.accessibility.AccessibilityNodeProvider provider = view.getAccessibilityNodeProvider();
+            if (provider != null) {
+                for (int id = -1; id < 16 && !foundSettings[0] && !foundLogin[0]; id++) {
+                    android.view.accessibility.AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
+                    if (info == null) continue;
+                    try {
+                        classifyInstagramHeaderLabel(info.getText(), foundSettings, foundLogin);
+                        if (!foundSettings[0] && !foundLogin[0]) {
+                            classifyInstagramHeaderLabel(info.getContentDescription(), foundSettings, foundLogin);
+                        }
+                    } finally {
+                        info.recycle();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
         }
     }
 

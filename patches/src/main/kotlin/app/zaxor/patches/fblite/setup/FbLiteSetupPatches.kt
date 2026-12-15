@@ -114,6 +114,13 @@ private val fbLiteCloneManifestPatch = resourcePatch {
                 if (proc.startsWith("$PACKAGE_FBLITE:") || proc == PACKAGE_FBLITE) {
                     el.setAttribute("android:process", proc.replaceFirst(PACKAGE_FBLITE, targetPkg))
                 }
+                val affinity = el.getAttribute("android:taskAffinity")
+                if (affinity.startsWith("$PACKAGE_FBLITE.") || affinity == PACKAGE_FBLITE) {
+                    el.setAttribute("android:taskAffinity", affinity.replaceFirst(PACKAGE_FBLITE, targetPkg))
+                }
+                if (el.tagName == "category" && el.getAttribute("android:name") == PACKAGE_FBLITE) {
+                    el.setAttribute("android:name", targetPkg)
+                }
             }
             for (el in toRemove) {
                 el.parentNode?.removeChild(el)
