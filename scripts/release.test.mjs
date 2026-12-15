@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import release from '@semantic-release/core';
 import { loadRelease, requireReleaseJob } from './release.mjs';
-import { success, SupersededRelease, verifyReleaseHead } from './release-bundle.mjs';
+import { recordRelease, success, SupersededRelease, verifyReleaseHead } from './release-bundle.mjs';
 
 test('reject PR, tag and local publishing attempts', () => {
   const env = {
@@ -149,4 +149,25 @@ test('the core engine calculates a dev prerelease against a local Git remote', a
   assert.equal(result.nextRelease.gitTag, 'v1.0.1-dev.1');
   assert.match(result.nextRelease.notes, /release regression/);
   assert.equal(git('tag', '--list'), 'v1.0.0');
+});
+
+test('track both release channels without confusing a prerelease with stable', () => {
+  const state = { active_dev_cycle: { promotion_policy: 'observe' } };
+  const item = (version, dev) => ({
+    tag_name: 'v' + version, published_at: '2026-12-15T00:00:00Z', prerelease: dev,
+    assets: [{ name: 'patches-' + version + '.mpp', size: 3,
+      digest: 'sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' }],
+  });
+  const main = item('1.0.0', false);
+  const dev = item('1.1.0-dev.1', true);
+  recordRelease(state, main, 'a'.repeat(40), Buffer.from('abc'), 'main');
+  recordRelease(state, dev, 'b'.repeat(40), Buffer.from('abc'), 'dev', 'pr-url');
+  assert.equal(state.latest_stable_release.tag, 'v1.0.0');
+  assert.equal(state.latest_dev_release.tag, 'v1.1.0-dev.1');
+  assert.equal(state.active_dev_cycle.pull_request, 'pr-url');
+  assert.throws(() => recordRelease(state, dev, 'a'.repeat(40), Buffer.from('abc'), 'main'));
+  assert.throws(() => recordRelease(state, main, 'a'.repeat(40), Buffer.from('abd'), 'main'));
+  recordRelease(state, item('1.1.0', false), 'c'.repeat(40), Buffer.from('abc'), 'main');
+  assert.equal(state.active_dev_cycle.pull_request, null);
+  assert.equal(state.latest_stable_release.tag, 'v1.1.0');
 });
