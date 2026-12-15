@@ -188,7 +188,7 @@ public final class MessengerWave10Helpers {
         if (lower.startsWith("/calc ")) {
             String expr = trimmed.substring(6).trim();
             Double res = evaluateSimpleArithmetic(expr);
-            if (res != null) {
+            if (res != null && Double.isFinite(res)) {
                 DecimalFormat df = new DecimalFormat("#,###.####");
                 return expr + " = " + df.format(res);
             }
@@ -330,9 +330,9 @@ public final class MessengerWave10Helpers {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override public void afterTextChanged(Editable s) {
-                String raw = s != null ? s.toString().trim() : "";
-                String expanded = raw.isEmpty() ? null : expandSlashCommand("/calc " + raw);
-                calcResult.setText(expanded != null ? expanded.substring(expanded.indexOf('=')) : "= ...");
+                Double number = evaluateSimpleArithmetic(s == null ? null : s.toString());
+                calcResult.setText(number != null && Double.isFinite(number)
+                        ? "= " + new DecimalFormat("#,###.####").format(number) : "= ...");
             }
         });
         ui.add(calcCard, calcRow, 8);
@@ -396,7 +396,7 @@ public final class MessengerWave10Helpers {
             topRow.addView(delBtn, dbLp);
 
             ui.add(card, topRow, 0);
-            TextView valTv = ui.text(entry.getValue(), 13f, ui.text, false);
+            TextView valTv = ui.text(MessengerI18n.t("Đã ẩn nội dung mẫu", "Saved text hidden"), 13f, ui.muted, false);
             valTv.setMaxLines(3);
             ui.add(card, valTv, 8);
             ui.add(content, card, 8);
@@ -423,11 +423,14 @@ public final class MessengerWave10Helpers {
         if (act == null || act.isFinishing() || act.isDestroyed()) return;
         final MessengerSettingsUi ui = new MessengerSettingsUi(act, MessengerSettings.resolveUiLight(act));
         LinearLayout body = ui.column();
+        boolean editing = existingKey != null && !existingKey.isEmpty();
 
         ui.add(body, ui.text(MessengerI18n.t("Tên lệnh bắt đầu bằng dấu / (VD: /stk, /dc, /ship)",
                 "Command trigger starting with / (e.g. /bank, /addr)"), 12.5f, ui.muted, true), 0);
         final EditText keyEt = ui.pillField(MessengerI18n.t("VD: /stk", "e.g. /bank"), 32, true);
-        if (existingKey != null && !existingKey.isEmpty()) keyEt.setText(existingKey);
+        if (editing) keyEt.setHint(MessengerI18n.t("Để trống để giữ tên cũ", "Leave blank to keep the name"));
+        keyEt.setSaveEnabled(false);
+        keyEt.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         ui.add(body, keyEt, 6);
 
         ui.add(body, ui.text(MessengerI18n.t("Nội dung tự động bung ra khi gõ lệnh:",
@@ -435,10 +438,11 @@ public final class MessengerWave10Helpers {
         final EditText valEt = ui.pillField(MessengerI18n.t("Nhập nội dung tin nhắn mẫu...", "Enter full expansion text..."), 1000, false);
         valEt.setMinLines(3);
         valEt.setGravity(Gravity.TOP | Gravity.START);
-        if (existingVal != null && !existingVal.isEmpty()) valEt.setText(existingVal);
+        if (editing) valEt.setHint(MessengerI18n.t("Để trống để giữ nội dung cũ", "Leave blank to keep saved text"));
+        valEt.setSaveEnabled(false);
+        valEt.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         ui.add(body, valEt, 6);
 
-        boolean editing = existingKey != null && !existingKey.isEmpty();
         MessengerSettingsDialog.showAuroraSheetDialog(
                 act, ui,
                 editing ? MessengerI18n.t("✏️ Sửa lệnh gõ tắt", "✏️ Edit Slash Command")
@@ -450,12 +454,20 @@ public final class MessengerWave10Helpers {
                 () -> {
                     String k = keyEt.getText().toString().trim();
                     String v = valEt.getText().toString().trim();
+                    if (editing && k.isEmpty()) k = existingKey;
+                    if (editing && v.isEmpty()) v = existingVal;
                     if (k.isEmpty() || v.isEmpty()) {
                         Toast.makeText(act, MessengerI18n.t("Vui lòng nhập cả tên lệnh và nội dung.",
                                 "Please enter both command trigger and text."), Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    if (editing && !k.equalsIgnoreCase(existingKey)) {
+                    String normalized = (k.startsWith("/") ? k : "/" + k).toLowerCase(Locale.ROOT);
+                    if (editing && !normalized.equalsIgnoreCase(existingKey)) {
+                        if (getMacros().containsKey(normalized)) {
+                            Toast.makeText(act, MessengerI18n.t("Tên lệnh đã được dùng.", "Command already exists."),
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         removeMacro(existingKey);
                     }
                     putMacro(k, v);

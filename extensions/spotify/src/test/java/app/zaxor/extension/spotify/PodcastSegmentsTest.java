@@ -50,4 +50,14 @@ public class PodcastSegmentsTest {
             assertTrue(PodcastSegments.parse(bad, ID, 600000).isEmpty());
         }
     }
+
+    @Test public void rejectRoundingCollapseOverflowAndPartialMillisecondsPastEnd() throws Exception {
+        for (String pair : new String[]{"0.0001,0.0002", "1,1e300", "1e300,1e301", "599,600.0001"}) {
+            assertTrue(pair, PodcastSegments.parse(DATA.replace("10,20", pair), ID, 600000).isEmpty());
+        }
+        assertTrue(PodcastSegments.parse(DATA, ID, Long.MAX_VALUE).isEmpty());
+        assertTrue(PodcastSegments.parse(DATA.replace("600", "1e300"), ID, 600000).isEmpty());
+        assertArrayEquals(new long[] {1235, 600000},
+                PodcastSegments.parse(DATA.replace("10,20", "1.2345,600"), ID, 600000).get(0));
+    }
 }

@@ -11,6 +11,8 @@ package app.zaxor.extension.spotify;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -40,8 +42,15 @@ final class PodcastSegments {
         return String.format(Locale.US, "%02x%02x", h[0] & 255, h[1] & 255);
     }
 
+    private static BigDecimal milliseconds(double seconds) {
+        if (!Double.isFinite(seconds) || seconds < 0 || seconds > Long.MAX_VALUE / 1000L) return null;
+        return BigDecimal.valueOf(seconds).movePointRight(3);
+    }
+
     static List<long[]> parse(String response, String id, long length) throws Exception {
         List<long[]> out = new ArrayList<>();
+        if (length <= 0) return out;
+        BigDecimal duration = BigDecimal.valueOf(length);
         JSONArray rows = new JSONArray(response);
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.optJSONObject(i);
@@ -52,14 +61,18 @@ final class PodcastSegments {
                 JSONObject part = parts.optJSONObject(n);
                 if (part == null || !"sponsor".equals(part.optString("category"))
                         || !"skip".equals(part.optString("actionType"))) continue;
-                double seconds = part.optDouble("videoDuration", -1);
-                if (!Double.isFinite(seconds) || seconds <= 0 || Math.abs(seconds * 1000 - length) > 2000) continue;
+                BigDecimal reported = milliseconds(part.optDouble("videoDuration", -1));
+                if (reported == null || reported.signum() <= 0
+                        || reported.subtract(duration).abs().compareTo(BigDecimal.valueOf(2000)) > 0) continue;
                 JSONArray span = part.optJSONArray("segment");
                 if (span == null || span.length() != 2) continue;
-                double start = span.optDouble(0, -1), end = span.optDouble(1, -1);
-                if (start >= 0 && end > start && end * 1000 <= length && end - start <= 600) {
-                    out.add(new long[] {Math.round(start * 1000), Math.round(end * 1000)});
-                }
+                BigDecimal start = milliseconds(span.optDouble(0, -1));
+                BigDecimal end = milliseconds(span.optDouble(1, -1));
+                if (start == null || end == null || end.compareTo(start) <= 0 || end.compareTo(duration) > 0
+                        || end.subtract(start).compareTo(BigDecimal.valueOf(600000)) > 0) continue;
+                long from = start.setScale(0, RoundingMode.HALF_UP).longValueExact();
+                long to = end.setScale(0, RoundingMode.HALF_UP).longValueExact();
+                if (from < to) out.add(new long[]{from, to});
             }
         }
         return out;
