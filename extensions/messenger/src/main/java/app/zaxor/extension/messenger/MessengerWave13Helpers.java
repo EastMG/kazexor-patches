@@ -33,7 +33,9 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -1177,68 +1179,104 @@ public final class MessengerWave13Helpers {
     }
 
     public static void showMetaOneAppIconSheet(final Activity act) {
-        if (act == null || act.isFinishing()) return;
+        if (act == null || act.isFinishing() || act.isDestroyed()) return;
+        final MessengerSettingsUi ui = new MessengerSettingsUi(act, MessengerSettings.resolveUiLight(act));
         final int accent = getCustomAccentColorInt();
         final String currentId = getCurrentLauncherIconId(act);
 
         ScrollView scroller = new ScrollView(act);
-        LinearLayout content = new LinearLayout(act);
-        content.setOrientation(LinearLayout.VERTICAL);
+        scroller.setVerticalScrollBarEnabled(false);
+        LinearLayout content = ui.column();
+        scroller.addView(content, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final Dialog[] dlgRef = new Dialog[1];
+        boolean addedKazeXorHeader = false;
+        boolean addedMetaHeader = false;
+
         for (final String[] opt : META_ONE_ICON_OPTIONS) {
             final String iconId = opt[0];
+            boolean isKazeXor = iconId.startsWith("kazexor_");
+            if (isKazeXor && !addedKazeXorHeader) {
+                addedKazeXorHeader = true;
+                ui.add(content, ui.text(MessengerI18n.t("✦ Bộ 5 biểu tượng KazeXor Adaptive Vector độc quyền",
+                        "✦ 5 KazeXor Original Adaptive Vector Icons"), 12.5f, ui.accent, true), 10);
+            } else if (!isKazeXor && !"default".equals(iconId) && !addedMetaHeader) {
+                addedMetaHeader = true;
+                ui.add(content, ui.text(MessengerI18n.t("◆ Bộ 7 biểu tượng Meta One gốc",
+                        "◆ 7 Built-in Meta One Icons"), 12.5f, ui.muted, true), 12);
+            }
+
             final String label = MessengerI18n.t(opt[2], opt[3]);
             final boolean isActive = iconId.equals(currentId);
             final int badgeColor = parseHexColorOrDefault(opt[4], accent);
 
-            View card = buildGlassActionCard(
-                    act,
-                    (isActive ? "✅ " : "") + label,
-                    opt[1].replace("com.facebook.orca.", ""),
+            LinearLayout card = ui.row();
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+            card.setBackground(isActive
+                    ? ui.shape(MessengerSettingsUi.withAlpha(badgeColor, ui.light ? 0x1A : 0x2C), badgeColor, 16)
+                    : ui.shape(ui.surfaceElevated, ui.rimBorder, 16));
+            card.setClickable(true);
+            card.setFocusable(true);
+            MessengerSettingsUi.attachPressSpring(card);
+
+            FrameLayout swatch = new FrameLayout(act);
+            swatch.setBackground(ui.shape(badgeColor, MessengerSettingsUi.withAlpha(0xFFFFFFFF, 0x55), 14));
+            TextView glyph = ui.text(isKazeXor ? "⚡" : ("default".equals(iconId) ? "M" : "◆"), 15f, 0xFFFFFFFF, true);
+            glyph.setGravity(Gravity.CENTER);
+            swatch.addView(glyph, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38));
+            swLp.setMarginEnd(ui.dp(12));
+            card.addView(swatch, swLp);
+
+            LinearLayout infoCol = ui.column();
+            ui.add(infoCol, ui.text((isActive ? "✅ " : "") + label, 14f, ui.text, true), 0);
+            ui.add(infoCol, ui.text(opt[1].replace("com.facebook.orca.", ""), 11.5f, ui.muted, false), 2);
+            card.addView(infoCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            Button pickBtn = ui.pillChip(
                     isActive ? MessengerI18n.t("Đang dùng", "Active") : MessengerI18n.t("Chọn", "Apply"),
-                    isActive,
-                    badgeColor,
-                    v -> {
-                        boolean ok = applyMetaOneLauncherIcon(act, iconId);
-                        if (ok) {
-                            Toast.makeText(act,
-                                    MessengerI18n.t("Đã đổi icon thành: " + label + " (Launcher sẽ cập nhật sau vài giây)",
-                                            "Switched icon to: " + label + " (Launcher updates in a few seconds)"),
-                                    Toast.LENGTH_LONG).show();
-                            if (dlgRef[0] != null) dlgRef[0].dismiss();
-                        } else {
-                            Toast.makeText(act,
-                                    MessengerI18n.t("Không thể đổi icon trên thiết bị này.",
-                                            "Unable to switch launcher icon on this device."),
-                                    Toast.LENGTH_SHORT).show();
-                        }
-                    });
-            content.addView(card);
+                    isActive);
+            View.OnClickListener applyClick = v -> {
+                boolean ok = applyMetaOneLauncherIcon(act, iconId);
+                if (ok) {
+                    Toast.makeText(act,
+                            MessengerI18n.t("Đã đổi icon thành: " + label + " (Launcher sẽ cập nhật sau vài giây)",
+                                    "Switched icon to: " + label + " (Launcher updates in a few seconds)"),
+                            Toast.LENGTH_LONG).show();
+                    if (dlgRef[0] != null) dlgRef[0].dismiss();
+                } else {
+                    Toast.makeText(act,
+                            MessengerI18n.t("Không thể đổi icon trên thiết bị này.",
+                                    "Unable to switch launcher icon on this device."),
+                            Toast.LENGTH_SHORT).show();
+                }
+            };
+            card.setOnClickListener(applyClick);
+            pickBtn.setOnClickListener(applyClick);
+            card.addView(pickBtn);
+            ui.add(content, card, 7);
         }
 
-        content.addView(buildGlassActionCard(
-                act,
-                MessengerI18n.t("🔗 Mở giao diện chọn Icon gốc của Meta", "🔗 Open Meta Native App Icon Picker"),
-                "ChangeAppIconDeeplinkActivity (Meta One)",
-                MessengerI18n.t("Mở", "Open"),
-                false,
-                accent,
-                v -> {
-                    if (dlgRef[0] != null) dlgRef[0].dismiss();
-                    openNativeMetaAppIconPicker(act);
-                }));
+        Button nativeBtn = ui.tonalButton(MessengerI18n.t(
+                "🔗 Mở giao diện chọn Icon gốc của Meta",
+                "🔗 Open Meta Native App Icon Picker"));
+        nativeBtn.setOnClickListener(v -> {
+            if (dlgRef[0] != null) dlgRef[0].dismiss();
+            openNativeMetaAppIconPicker(act);
+        });
+        ui.add(content, nativeBtn, 12);
 
-        scroller.addView(content);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(act, 420));
-        scroller.setLayoutParams(slp);
-
-        dlgRef[0] = showGlassSheet(act,
-                MessengerI18n.t("✨ Biểu Tượng Meta One (8 mẫu)", "✨ Meta One App Icons (8 styles)"),
-                MessengerI18n.t("Đổi icon ngoài màn hình chính không cần root & chặn tự thu hồi",
-                        "Switch home-screen launcher icon without root & block auto-revert"),
-                accent, scroller);
+        dlgRef[0] = MessengerSettingsDialog.showAuroraSheetDialog(
+                act, ui,
+                MessengerI18n.t("✨ Studio Biểu Tượng KazeXor & Meta One", "✨ KazeXor & Meta One Icon Studio"),
+                MessengerI18n.t("13 biểu tượng đổi trực tiếp (hỗ trợ Adaptive & Material You)",
+                        "13 live-switchable launcher icons (Adaptive & Material You)"),
+                scroller,
+                null, null,
+                MessengerI18n.t("Đóng", "Close"));
     }
 
     private static int dp(Context ctx, int v) {

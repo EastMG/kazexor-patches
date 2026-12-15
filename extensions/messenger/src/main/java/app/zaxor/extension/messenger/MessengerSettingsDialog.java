@@ -2505,8 +2505,8 @@ public final class MessengerSettingsDialog {
         if (f == MessengerPatchFeature.X0R_META_ONE_APP_ICONS) {
             LinearLayout box = ui.column();
             Button iconBtn = ui.tonalButton(MessengerI18n.t(
-                    "✨ Chọn Biểu Tượng Meta One (8 mẫu • Đang dùng: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")",
-                    "✨ Choose Meta One App Icon (8 styles • Active: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")"));
+                    "✨ Chọn Biểu Tượng KazeXor & Meta One (13 mẫu • Đang dùng: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")",
+                    "✨ Choose KazeXor & Meta One Icon (13 styles • Active: " + MessengerWave13Helpers.getCurrentLauncherIconLabel(activity) + ")"));
             iconBtn.setOnClickListener(v -> {
                 hapticTick(v);
                 MessengerWave13Helpers.showMetaOneAppIconSheet(activity);
@@ -2668,11 +2668,14 @@ public final class MessengerSettingsDialog {
             }
 
             scroll.addView(body);
-            new android.app.AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(MessengerI18n.t("Tự động trả lời & Chế độ yên lặng", "Smart Auto-Reply & Quiet Mode"))
-                    .setView(scroll)
-                    .setPositiveButton(MessengerI18n.t("Lưu cấu hình", "Save"), (d, w) -> {
+            showAuroraSheetDialog(
+                    activity, ui,
+                    MessengerI18n.t("🤖 Tự động trả lời & Chế độ yên lặng", "🤖 Smart Auto-Reply & Quiet Mode"),
+                    MessengerI18n.t("Tự phản hồi theo từ khóa và tắt làm phiền theo khung giờ",
+                            "Keyword-based auto-responder and scheduled quiet hours"),
+                    scroll,
+                    MessengerI18n.t("Lưu cấu hình", "Save"),
+                    () -> {
                         MessengerSettings.setAutoReplyKeywordsCsv(kwInput.getText().toString());
                         MessengerSettings.setAutoReplyText(replyInput.getText().toString());
                         try {
@@ -2681,9 +2684,8 @@ public final class MessengerSettingsDialog {
                         } catch (Throwable ignored) {}
                         if (onSaved != null) onSaved.run();
                         Toast.makeText(activity, MessengerI18n.t("Đã lưu cấu hình Tự động trả lời!", "Saved Auto-Reply settings!"), Toast.LENGTH_SHORT).show();
-                    })
-                    .setNegativeButton(MessengerI18n.t("Đóng", "Close"), null)
-                    .show();
+                    },
+                    MessengerI18n.t("Đóng", "Close"));
         } catch (Throwable t) {
             MessengerLogger.w("showSmartAutoReplyConfigDialog failed: " + t.getMessage());
         }
@@ -2780,12 +2782,14 @@ public final class MessengerSettingsDialog {
             }
 
             scroll.addView(body);
-            new android.app.AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(MessengerI18n.t("Múi giờ riêng theo từng đoạn chat", "Per-Thread Contact Timezones"))
-                    .setView(scroll)
-                    .setPositiveButton(MessengerI18n.t("Đóng", "Close"), null)
-                    .show();
+            showAuroraSheetDialog(
+                    activity, ui,
+                    MessengerI18n.t("🕒 Múi giờ riêng theo từng đoạn chat", "🕒 Per-Thread Contact Timezones"),
+                    MessengerI18n.t("Hiển thị song song giờ máy bạn và múi giờ của đối phương",
+                            "View your local time alongside each contact's timezone"),
+                    scroll,
+                    null, null,
+                    MessengerI18n.t("Đóng", "Close"));
         } catch (Throwable t) {
             MessengerLogger.w("showPerThreadTimezoneDialog failed: " + t.getMessage());
         }
@@ -2852,12 +2856,14 @@ public final class MessengerSettingsDialog {
             }
 
             scroll.addView(body);
-            new android.app.AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(MessengerI18n.t("Khóa riêng từng đoạn chat (X0R)", "Per-Chat Biometric Vault Lock"))
-                    .setView(scroll)
-                    .setPositiveButton(MessengerI18n.t("Đóng", "Close"), null)
-                    .show();
+            showAuroraSheetDialog(
+                    activity, ui,
+                    MessengerI18n.t("🔒 Khóa riêng từng đoạn chat", "🔒 Per-Chat Biometric Vault Lock"),
+                    MessengerI18n.t("Bảo vệ các cuộc trò chuyện nhạy cảm bằng vân tay / PIN",
+                            "Protect sensitive chats with biometric or PIN authentication"),
+                    scroll,
+                    null, null,
+                    MessengerI18n.t("Đóng", "Close"));
         } catch (Throwable t) {
             MessengerLogger.w("showPerChatLockManagerDialog failed: " + t.getMessage());
         }
@@ -2886,11 +2892,14 @@ public final class MessengerSettingsDialog {
             minIn.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
             ui.add(body, minIn, 8);
 
-            new android.app.AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(MessengerI18n.t("Hẹn giờ gửi tin nhắn (X0R)", "Schedule Message Dispatch (X0R)"))
-                    .setView(body)
-                    .setPositiveButton(MessengerI18n.t("Đặt lịch", "Schedule"), (d, w) -> {
+            showAuroraSheetDialog(
+                    activity, ui,
+                    MessengerI18n.t("⏰ Hẹn giờ gửi tin nhắn", "⏰ Schedule Message Dispatch"),
+                    MessengerI18n.t("Đặt lịch nhắc gửi tự động cho đoạn chat vừa mở",
+                            "Queue a timed reminder for your most recent chat"),
+                    body,
+                    MessengerI18n.t("Đặt lịch", "Schedule"),
+                    () -> {
                         String text = msgIn.getText().toString().trim();
                         int mins = 10;
                         try { mins = Math.max(1, Integer.parseInt(minIn.getText().toString().trim())); } catch (Throwable ignored) {}
@@ -2903,9 +2912,8 @@ public final class MessengerSettingsDialog {
                                     "Đã đặt lịch nhắc gửi sau " + mins + " phút!",
                                     "Scheduled reminder in " + mins + " min!"), Toast.LENGTH_SHORT).show();
                         }
-                    })
-                    .setNegativeButton(MessengerI18n.t("Đóng", "Close"), null)
-                    .show();
+                    },
+                    MessengerI18n.t("Đóng", "Close"));
         } catch (Throwable ignored) {}
     }
 
@@ -2947,16 +2955,143 @@ public final class MessengerSettingsDialog {
             input.setBackground(ui.shape(ui.surfaceElevated, ui.rimBorder, 10));
             input.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
             ui.add(body, input, 8);
-            new android.app.AlertDialog.Builder(activity,
-                    ui.light ? android.R.style.Theme_Material_Light_Dialog_Alert : android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle(title)
-                    .setView(body)
-                    .setPositiveButton(MessengerI18n.t("Lưu", "Save"), (d, w) -> {
+            showAuroraSheetDialog(
+                    activity, ui,
+                    title,
+                    null,
+                    body,
+                    MessengerI18n.t("Lưu", "Save"),
+                    () -> {
                         if (onSave != null) onSave.accept(input.getText().toString().trim());
-                    })
-                    .setNegativeButton(MessengerI18n.t("Hủy", "Cancel"), null)
-                    .show();
+                    },
+                    MessengerI18n.t("Hủy", "Cancel"));
         } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Sculpted Aurora Liquid Glass bottom-sheet / modal dialog shared across Messenger Settings
+     * and Wave helper studios (zero raw Android 5 AlertDialog.Builder, full Dark/Light/AMOLED parity).
+     */
+    static Dialog showAuroraSheetDialog(
+            final Activity activity,
+            final MessengerSettingsUi ui,
+            final String title,
+            final String subtitle,
+            final View bodyView,
+            final String primaryLabel,
+            final Runnable onPrimary,
+            final String secondaryLabel
+    ) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return null;
+        final Dialog dlg = new Dialog(activity, android.R.style.Theme_Translucent_NoTitleBar);
+        dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        FrameLayout backdrop = new FrameLayout(activity);
+        backdrop.setBackgroundColor(ui.light ? 0x660F172A : 0x99020617);
+        backdrop.setOnClickListener(v -> {
+            try { if (dlg.isShowing()) dlg.dismiss(); } catch (Throwable ignored) {}
+        });
+
+        LinearLayout sheet = ui.column();
+        sheet.setClickable(true);
+        sheet.setBackground(ui.sculptedCardBg(26));
+        sheet.setPadding(ui.dp(18), ui.dp(10), ui.dp(18), ui.dp(18));
+
+        // Top drag handle pill
+        View handle = new View(activity);
+        handle.setBackground(ui.shape(ui.light ? 0x330F172A : 0x44FFFFFF, 0, 3));
+        LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(4));
+        hLp.gravity = Gravity.CENTER_HORIZONTAL;
+        hLp.bottomMargin = ui.dp(12);
+        sheet.addView(handle, hLp);
+
+        // Header row
+        LinearLayout headerRow = ui.row();
+        LinearLayout titleCol = ui.column();
+        ui.add(titleCol, ui.text(title != null ? title : "", 18f, ui.text, true), 0);
+        if (subtitle != null && !subtitle.trim().isEmpty()) {
+            ui.add(titleCol, ui.text(subtitle, 12.5f, ui.muted, false), 3);
+        }
+        headerRow.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        FrameLayout closeBtn = ui.circleIconButton(
+                MessengerVectorIcons.CLOSE, ui.muted,
+                MessengerI18n.t("Đóng", "Close"),
+                v -> {
+                    try { if (dlg.isShowing()) dlg.dismiss(); } catch (Throwable ignored) {}
+                });
+        LinearLayout.LayoutParams cbLp = new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34));
+        cbLp.setMarginStart(ui.dp(8));
+        headerRow.addView(closeBtn, cbLp);
+        ui.add(sheet, headerRow, 0);
+
+        ui.fullRule(sheet, 12);
+
+        if (bodyView != null) {
+            LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+            bLp.topMargin = ui.dp(12);
+            sheet.addView(bodyView, bLp);
+        }
+
+        // Action footer
+        if ((primaryLabel != null && !primaryLabel.isEmpty()) || (secondaryLabel != null && !secondaryLabel.isEmpty())) {
+            LinearLayout actions = ui.row();
+            actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            aLp.topMargin = ui.dp(14);
+            if (secondaryLabel != null && !secondaryLabel.isEmpty()) {
+                Button secBtn = ui.tonalButton(secondaryLabel);
+                secBtn.setOnClickListener(v -> {
+                    hapticTick(v);
+                    try { if (dlg.isShowing()) dlg.dismiss(); } catch (Throwable ignored) {}
+                });
+                actions.addView(secBtn, new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            if (primaryLabel != null && !primaryLabel.isEmpty()) {
+                Button priBtn = ui.primaryButton(primaryLabel);
+                priBtn.setOnClickListener(v -> {
+                    hapticTick(v);
+                    try { if (dlg.isShowing()) dlg.dismiss(); } catch (Throwable ignored) {}
+                    if (onPrimary != null) onPrimary.run();
+                });
+                LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (secondaryLabel != null && !secondaryLabel.isEmpty()) {
+                    pLp.setMarginStart(ui.dp(10));
+                }
+                actions.addView(priBtn, pLp);
+            }
+            sheet.addView(actions, aLp);
+        }
+
+        int maxH = Math.round(activity.getResources().getDisplayMetrics().heightPixels * 0.84f);
+        FrameLayout.LayoutParams sLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+        sLp.leftMargin = ui.dp(10);
+        sLp.rightMargin = ui.dp(10);
+        sLp.bottomMargin = ui.dp(14);
+        sheet.setMinimumHeight(ui.dp(140));
+        backdrop.addView(sheet, sLp);
+
+        dlg.setContentView(backdrop);
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
+        sheet.post(() -> {
+            if (sheet.getHeight() > maxH) {
+                ViewGroup.LayoutParams lp = sheet.getLayoutParams();
+                lp.height = maxH;
+                sheet.setLayoutParams(lp);
+            }
+        });
+        showTrackedChildDialog(dlg);
+        return dlg;
     }
 
     // ── TAB 3: SYSTEM (Theme, Language, Vault, Backup, About) ───────────────
