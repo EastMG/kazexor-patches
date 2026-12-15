@@ -37,6 +37,7 @@ import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.ReplacementSpan;
+import android.text.style.ReplacementSpan;
 import android.text.style.StrikethroughSpan;
 import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
@@ -594,7 +595,13 @@ public final class MessengerRecalledMessageKeeper {
     private static String stripRecalledSuffix(String s) {
         if (s == null) return "";
         String t = s.trim();
-        int idx = t.indexOf("\n⊘ ");
+        int idx = t.indexOf("\nGỐC");
+        if (idx < 0) idx = t.indexOf("\nORIG");
+        if (idx < 0) idx = t.indexOf("\nĐÃ SỬA");
+        if (idx < 0) idx = t.indexOf("\nEDITED");
+        if (idx < 0) idx = t.indexOf("\nĐÃ THU HỒI");
+        if (idx < 0) idx = t.indexOf("\nRECALLED");
+        if (idx < 0) idx = t.indexOf("\n⊘ ");
         if (idx < 0) idx = t.indexOf("\n✎ ");
         if (idx < 0) idx = t.indexOf("\n[Đã thu hồi");
         if (idx < 0) idx = t.indexOf("\n[Recalled");
@@ -799,12 +806,128 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static final int META_TIME_COLOR = 0xFF8A94A6;
-    private static final int OLD_TEXT_COLOR = 0xFFB8925A;
+    private static final int OLD_TEXT_COLOR = 0xFF94A3B8;
+    private static final int PILL_ORIG_BG = 0x260EA5E9;
+    private static final int PILL_ORIG_STROKE = 0x9938BDF8;
+    private static final int PILL_ORIG_TEXT = 0xFF0284C7;
+    private static final int PILL_EDIT_BG = 0x28F59E0B;
+    private static final int PILL_EDIT_STROKE = 0x99FBBF24;
+    private static final int PILL_EDIT_TEXT = 0xFFD97706;
+    private static final int PILL_RECALL_BG = 0x28F43F5E;
+    private static final int PILL_RECALL_STROKE = 0xAAFB7185;
+    private static final int PILL_RECALL_TEXT = 0xFFE11D48;
+
+    /**
+     * Futuristic translucent neon-rimmed stadium pill rendered directly inside Messenger chat bubbles.
+     * Scales proportionally with text size (zero Resources dependency, 100% API 26+ & pure-JVM safe).
+     */
+    static final class CapsulePillSpan extends ReplacementSpan {
+        private final int bgColor;
+        private final int strokeColor;
+        private final int textColor;
+        private final float sizeRatio;
+
+        CapsulePillSpan(int bgColor, int strokeColor, int textColor, float sizeRatio) {
+            this.bgColor = bgColor;
+            this.strokeColor = strokeColor;
+            this.textColor = textColor;
+            this.sizeRatio = sizeRatio;
+        }
+
+        private float scaledTextSize(Paint paint) {
+            return Math.max(18f, paint.getTextSize() * sizeRatio);
+        }
+
+        @Override
+        public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
+            float origSize = paint.getTextSize();
+            Typeface origTf = paint.getTypeface();
+            float sz = scaledTextSize(paint);
+            paint.setTextSize(sz);
+            paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            float textW = paint.measureText(text, start, end);
+            float padH = sz * 0.62f;
+            float dotSpace = sz * 0.56f;
+            int total = Math.round(textW + padH * 2f + dotSpace);
+            paint.setTextSize(origSize);
+            paint.setTypeface(origTf);
+            return total;
+        }
+
+        @Override
+        public void draw(Canvas canvas, CharSequence text, int start, int end,
+                         float x, int top, int y, int bottom, Paint paint) {
+            float origSize = paint.getTextSize();
+            int origColor = paint.getColor();
+            Paint.Style origStyle = paint.getStyle();
+            float origStroke = paint.getStrokeWidth();
+            Typeface origTf = paint.getTypeface();
+            boolean origAa = paint.isAntiAlias();
+
+            float sz = scaledTextSize(paint);
+            paint.setAntiAlias(true);
+            paint.setTextSize(sz);
+            paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+
+            Paint.FontMetrics pf = paint.getFontMetrics();
+            float textH = pf.descent - pf.ascent;
+            float padH = sz * 0.62f;
+            float padV = sz * 0.24f;
+            float dotR = Math.max(2.5f, sz * 0.16f);
+            float dotSpace = sz * 0.56f;
+            float textW = paint.measureText(text, start, end);
+            float pillW = textW + padH * 2f + dotSpace;
+            float pillH = textH + padV * 2f;
+            float centerY = (top + bottom) * 0.5f;
+            float rectTop = centerY - pillH * 0.5f;
+            float rectBottom = centerY + pillH * 0.5f;
+            float radius = pillH * 0.5f;
+
+            RectF rect = new RectF(x, rectTop, x + pillW, rectBottom);
+
+            // Translucent glass fill
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(bgColor);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+
+            // Hairline neon rim
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(Math.max(1.5f, sz * 0.065f));
+            paint.setColor(strokeColor);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+
+            // Glowing status dot
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(textColor);
+            float dotCx = x + padH + dotR;
+            canvas.drawCircle(dotCx, centerY, dotR, paint);
+
+            // Crisp pill label
+            float textX = x + padH + dotSpace;
+            float textBaseline = centerY - (pf.ascent + pf.descent) * 0.5f;
+            canvas.drawText(text, start, end, textX, textBaseline, paint);
+
+            paint.setTextSize(origSize);
+            paint.setColor(origColor);
+            paint.setStyle(origStyle);
+            paint.setStrokeWidth(origStroke);
+            paint.setTypeface(origTf);
+            paint.setAntiAlias(origAa);
+        }
+    }
+
+    private static void appendPill(SpannableStringBuilder ssb, String label, int bg, int stroke, int fg, float ratio) {
+        int s = ssb.length();
+        ssb.append(label);
+        int e = ssb.length();
+        ssb.setSpan(new CapsulePillSpan(bg, stroke, fg, ratio), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
 
     static SpannableStringBuilder buildEditedBadgedText(
             String currentText, MessengerRecalledVaultStore.VaultEntry editedEntry) {
         SpannableStringBuilder ssb = new SpannableStringBuilder();
-        ssb.append(currentText != null ? currentText : "");
+        String cur = currentText != null ? currentText : "";
+        ssb.append(cur);
 
         String orig = editedEntry != null ? formatOriginalEditChain(editedEntry) : "";
         String editTime = (editedEntry != null && editedEntry.editedTimestampMs > 0L)
@@ -812,39 +935,30 @@ public final class MessengerRecalledMessageKeeper {
         String sentTime = (editedEntry != null && editedEntry.sentTimestampMs > 0L)
                 ? MessengerTimestampHelper.formatSingleExactTime(editedEntry.sentTimestampMs, editedEntry.threadId) : "";
 
-        // Line 2: Sleek amber status + subtle sent time
-        if (ssb.length() > 0) ssb.append('\n');
-        int stStart = ssb.length();
-        ssb.append("✎ " + MessengerI18n.t("Đã sửa", "Edited") + (editTime.isEmpty() ? "" : (" · " + editTime)));
-        int stEnd = ssb.length();
-        ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new StyleSpan(Typeface.BOLD), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new RelativeSizeSpan(0.76f), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-        if (!sentTime.isEmpty()) {
-            int tmStart = ssb.length();
-            ssb.append("  •  " + MessengerI18n.t("Gửi ", "Sent ") + sentTime);
-            int tmEnd = ssb.length();
-            ssb.setSpan(new ForegroundColorSpan(META_TIME_COLOR), tmStart, tmEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new RelativeSizeSpan(0.70f), tmStart, tmEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // Below bubble — Layer 1: Original message pill + original content
+        if (!orig.isEmpty()) {
+            if (ssb.length() > 0) ssb.append('\n');
+            String origPill = MessengerI18n.t("GỐC", "ORIG") + (sentTime.isEmpty() ? "" : (" · " + sentTime));
+            appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, 0.70f);
+            ssb.append("  ");
+            int os = ssb.length();
+            ssb.append(orig);
+            int oe = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), os, oe, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.84f), os, oe, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
-        // Line 3: Original text in soft italic below
-        if (!orig.isEmpty()) {
-            ssb.append('\n');
-            int lblStart = ssb.length();
-            ssb.append("↳ " + MessengerI18n.t("Gốc: ", "Orig: "));
-            int lblEnd = ssb.length();
-            ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new StyleSpan(Typeface.BOLD), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new RelativeSizeSpan(0.74f), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-            int txtStart = ssb.length();
-            ssb.append(orig);
-            int txtEnd = ssb.length();
-            ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new StyleSpan(Typeface.ITALIC), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new RelativeSizeSpan(0.80f), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // Below bubble — Layer 2: Changed message pill + changed content
+        if (ssb.length() > 0) ssb.append('\n');
+        String editPill = MessengerI18n.t("ĐÃ SỬA", "EDITED") + (editTime.isEmpty() ? "" : (" · " + editTime));
+        appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_TEXT, 0.70f);
+        if (!cur.isEmpty()) {
+            ssb.append("  ");
+            int cs = ssb.length();
+            ssb.append(cur);
+            int ce = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(PILL_EDIT_TEXT), cs, ce, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.84f), cs, ce, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return ssb;
     }
@@ -1266,7 +1380,8 @@ public final class MessengerRecalledMessageKeeper {
 
     static boolean containsEditedBadge(String s) {
         if (s == null || s.isEmpty()) return false;
-        return s.contains("✎ Đã sửa") || s.contains("✎ Edited")
+        return s.contains("ĐÃ SỬA") || s.contains("EDITED")
+                || s.contains("✎ Đã sửa") || s.contains("✎ Edited")
                 || s.contains("[Đã sửa") || s.contains("[Edited");
     }
 
@@ -1887,7 +2002,8 @@ public final class MessengerRecalledMessageKeeper {
 
     static SpannableStringBuilder buildBadgedText(String originalText, MessengerRecalledVaultStore.VaultEntry entry) {
         String custom = MessengerSettings.getRecalledCustomLabel();
-        String base = (custom != null && !custom.isEmpty()) ? custom : MessengerI18n.t("Đã thu hồi", "Recalled");
+        String base = (custom != null && !custom.isEmpty()) ? custom.toUpperCase(java.util.Locale.ROOT)
+                : MessengerI18n.t("ĐÃ THU HỒI", "RECALLED");
         boolean showExact = entry != null && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS);
         String sentStr = showExact && entry.sentTimestampMs > 0L
                 ? MessengerTimestampHelper.formatSingleExactTime(entry.sentTimestampMs, entry.threadId) : "";
@@ -1897,7 +2013,8 @@ public final class MessengerRecalledMessageKeeper {
                 ? MessengerTimestampHelper.formatSingleExactTime(entry.recalledTimestampMs, entry.threadId) : "";
 
         SpannableStringBuilder ssb = new SpannableStringBuilder();
-        ssb.append(originalText != null ? originalText : "");
+        String cur = originalText != null ? originalText : "";
+        ssb.append(cur);
         int bodyEnd = ssb.length();
         int bodyColor = getRecalledBodyColorInt();
         String effect = MessengerSettings.getRecalledTextEffect();
@@ -1910,59 +2027,57 @@ public final class MessengerRecalledMessageKeeper {
             }
         }
 
-        // Layer 2: Original/previous versions in refined warm italic when edited before recall
+        float pillScale = Math.max(0.64f, Math.min(0.84f, (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.78f));
+
         if (entry != null && entry.isEdited()) {
+            // Futuristic 3-row breakdown below bubble:
+            // Row 1: [● GỐC · HH:mm:ss]  <original text>
             String priorChain = formatOriginalEditChain(entry);
             if (!priorChain.isEmpty()) {
                 if (ssb.length() > 0) ssb.append('\n');
-                int lblStart = ssb.length();
-                ssb.append("✎ " + MessengerI18n.t("Gốc: ", "Orig: "));
-                int lblEnd = ssb.length();
-                ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new StyleSpan(Typeface.BOLD), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new RelativeSizeSpan(0.75f), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-                int txtStart = ssb.length();
+                String origPill = MessengerI18n.t("GỐC", "ORIG") + (sentStr.isEmpty() ? "" : (" · " + sentStr));
+                appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, pillScale);
+                ssb.append("  ");
+                int os = ssb.length();
                 ssb.append(priorChain);
-                int txtEnd = ssb.length();
-                ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new StyleSpan(Typeface.ITALIC), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new RelativeSizeSpan(0.80f), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                int oe = ssb.length();
+                ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), os, oe, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new RelativeSizeSpan(0.84f), os, oe, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
-        }
-
-        // Layer 3: Sleek ruby status line (no harsh brackets)
-        if (ssb.length() > 0) ssb.append('\n');
-        int start = ssb.length();
-        ssb.append("⊘ " + base + (recallStr.isEmpty() ? "" : (" · " + recallStr)));
-        int end = ssb.length();
-        applyRecalledStyleSpans(ssb, start, end, getRecalledBadgeColorInt(), effect, true);
-        int tfStyle = resolveFontTypefaceStyle(MessengerSettings.getRecalledFontStyle());
-        if (tfStyle != Typeface.NORMAL) {
-            ssb.setSpan(new StyleSpan(tfStyle), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        if (MessengerSettings.isRecalledUnderlineBadgeEnabled()) {
-            ssb.setSpan(new UnderlineSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        float scale = (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.90f;
-        ssb.setSpan(new RelativeSizeSpan(Math.max(0.68f, scale)), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-        // Layer 4: Subtle timeline footer (Sent • Edited)
-        if (showExact && (!sentStr.isEmpty() || (entry.isEdited() && !editStr.isEmpty()))) {
-            ssb.append('\n');
-            int metaStart = ssb.length();
-            StringBuilder meta = new StringBuilder();
+            // Row 2: [● ĐÃ SỬA · HH:mm:ss]  <edited text>
+            if (ssb.length() > 0) ssb.append('\n');
+            String editPill = MessengerI18n.t("ĐÃ SỬA", "EDITED") + (editStr.isEmpty() ? "" : (" · " + editStr));
+            appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_TEXT, pillScale);
+            if (!cur.isEmpty()) {
+                ssb.append("  ");
+                int es = ssb.length();
+                ssb.append(cur);
+                int ee = ssb.length();
+                ssb.setSpan(new ForegroundColorSpan(PILL_EDIT_TEXT), es, ee, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new RelativeSizeSpan(0.84f), es, ee, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            // Row 3: [● ĐÃ THU HỒI · HH:mm:ss]
+            if (ssb.length() > 0) ssb.append('\n');
+            int customBadgeColor = getRecalledBadgeColorInt();
+            int recallFg = customBadgeColor != 0 ? customBadgeColor : PILL_RECALL_TEXT;
+            int recallBg = (recallFg & 0x00FFFFFF) | 0x28000000;
+            int recallStroke = (recallFg & 0x00FFFFFF) | 0xAA000000;
+            String recallPill = base + (recallStr.isEmpty() ? "" : (" · " + recallStr));
+            appendPill(ssb, recallPill, recallBg, recallStroke, recallFg, pillScale);
+        } else {
+            // Non-edited recalled message: compact dual pills on one clean futuristic row below bubble
+            if (ssb.length() > 0) ssb.append('\n');
             if (!sentStr.isEmpty()) {
-                meta.append("◷ ").append(MessengerI18n.t("Gửi ", "Sent ")).append(sentStr);
+                appendPill(ssb, MessengerI18n.t("GỐC", "ORIG") + " · " + sentStr,
+                        PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_TEXT, pillScale);
+                ssb.append("  ");
             }
-            if (entry.isEdited() && !editStr.isEmpty()) {
-                if (meta.length() > 0) meta.append("  •  ");
-                meta.append(MessengerI18n.t("Sửa ", "Edited ")).append(editStr);
-            }
-            ssb.append(meta.toString());
-            int metaEnd = ssb.length();
-            ssb.setSpan(new ForegroundColorSpan(META_TIME_COLOR), metaStart, metaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssb.setSpan(new RelativeSizeSpan(0.69f), metaStart, metaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            int customBadgeColor = getRecalledBadgeColorInt();
+            int recallFg = customBadgeColor != 0 ? customBadgeColor : PILL_RECALL_TEXT;
+            int recallBg = (recallFg & 0x00FFFFFF) | 0x28000000;
+            int recallStroke = (recallFg & 0x00FFFFFF) | 0xAA000000;
+            String recallPill = base + (recallStr.isEmpty() ? "" : (" · " + recallStr));
+            appendPill(ssb, recallPill, recallBg, recallStroke, recallFg, pillScale);
         }
         return ssb;
     }
@@ -2207,7 +2322,8 @@ public final class MessengerRecalledMessageKeeper {
 
     static boolean containsRecalledBadge(String s) {
         if (s == null || s.isEmpty()) return false;
-        return s.contains("⊘ Đã thu hồi") || s.contains("⊘ Recalled") || s.contains("⊘ Geri alındı")
+        return s.contains("ĐÃ THU HỒI") || s.contains("RECALLED")
+                || s.contains("⊘ Đã thu hồi") || s.contains("⊘ Recalled") || s.contains("⊘ Geri alındı")
                 || s.contains("[Đã thu hồi") || s.contains("[Recalled") || s.contains("[Geri alındı");
     }
 
