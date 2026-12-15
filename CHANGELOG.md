@@ -1,3 +1,10 @@
+## [1.150.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.150.0...v1.150.1-dev.1) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **messenger:** wrap ValueAnimator.addListener in MontageProgressIndicatorView to truly freeze Stories ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([9d560e3](https://github.com/k4z3x0r/kazexor-patches/commit/9d560e3ce1f478caee487d2a772939676e08959a))
+* **release:** preserve generated files during sync and attest published bundles independently ([5962911](https://github.com/k4z3x0r/kazexor-patches/commit/596291105a3ef8aecbbfff572e380bafabb5d1d8))
+
 ## [1.150.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.149.0...v1.150.0) (2026-12-15)
 
 ### ✨ New Features
