@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T14:37:54",
-  "description": "## [1.153.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.4...v1.153.0-dev.5) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **zalo:** check canonical path components before treating chat files as archived ([2baf3d6](https://github.com/k4z3x0r/kazexor-patches/commit/2baf3d6ceb29d5ebc22005c3f67994b15e455d22))\n* **zalo:** keep native quick reply on interactive message notifications ([1e17c81](https://github.com/k4z3x0r/kazexor-patches/commit/1e17c815ee6853b3f46332ace73132a1a9c8aea3))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.5/patches-1.153.0-dev.5.mpp",
+  "created_at": "2026-12-15T14:52:36",
+  "description": "## [1.153.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.5...v1.153.0-dev.6) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **locket,fblite,zalo,instagram:** fix Locket Gold repeat gallery upload, FBLite Bloks/Reels ads & clone manifest, Zalo Maps co-patch resilience, and IG Settings Hub detection ([2d9373d](https://github.com/k4z3x0r/kazexor-patches/commit/2d9373d73f67274ebd4cc566f552e13519587073))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.6/patches-1.153.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.153.0-dev.5"
+  "version": "1.153.0-dev.6"
 }
