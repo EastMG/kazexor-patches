@@ -1,3 +1,11 @@
+## [1.153.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.8...v1.153.0-dev.9) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **messenger:** ẩn số trên Vivo mà không xóa thông báo hoặc đổi tổng chưa đọc ([73d0fcf](https://github.com/k4z3x0r/kazexor-patches/commit/73d0fcfd9788ae9e8d49bad64a9a80557247ff92)), references [#246](https://github.com/k4z3x0r/kazexor-patches/issues/246) [#244](https://github.com/k4z3x0r/kazexor-patches/issues/244)
+* **messenger:** return 0 unread badge when Hide Tab Badges is ON & clear stale launcher badge notifications ([#246](https://github.com/k4z3x0r/kazexor-patches/issues/246)) ([17c9284](https://github.com/k4z3x0r/kazexor-patches/commit/17c9284d6d19711f4286cca79e8a265e393e3af6))
+* **zalo,instagram:** enforce explicit Material Dark/Light dialogs across all Zalo Studios ([#244](https://github.com/k4z3x0r/kazexor-patches/issues/244)) & run IG M3/Liquid Glass alongside True Black OLED ([#205](https://github.com/k4z3x0r/kazexor-patches/issues/205)) ([b0eacec](https://github.com/k4z3x0r/kazexor-patches/commit/b0eacec275b7dab2ca32c37256811cb23bf20699))
+
 ## [1.153.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.7...v1.153.0-dev.8) (2026-12-15)
 
 ### ✨ New Features
