@@ -300,17 +300,17 @@ public class MessengerWave6Test {
 
         // 1. Same-day exact HH:mm:ss (same timezone -> no duplicate UTC tag)
         String sameZone = MessengerTimestampHelper.formatSentBadgeWithZones(sentMs, vn, vn, sameDayNowMs);
-        assertEquals("🕒 04:05:24", sameZone);
+        assertEquals("◷ 04:05:24", sameZone);
         assertTrue(MessengerTimestampHelper.containsTimestampBadge(sameZone));
         assertFalse(MessengerRecalledMessageKeeper.shouldSuppressMustache(sameZone, true));
 
         // 2. Same-day with different contact timezone -> shows both device and contact time
         String dualZone = MessengerTimestampHelper.formatSentBadgeWithZones(sentMs, vn, jp, sameDayNowMs);
-        assertEquals("🕒 04:05:24 · UTC+9: 06:05:24", dualZone);
+        assertEquals("◷ 04:05:24 · UTC+9: 06:05:24", dualZone);
 
         // 3. Previous day -> includes dd/MM
         String prevDay = MessengerTimestampHelper.formatSentBadgeWithZones(sentMs, vn, vn, nextDayNowMs);
-        assertEquals("🕒 04:05:24 · 13/12", prevDay);
+        assertEquals("◷ 04:05:24 · 13/12", prevDay);
 
         // 4. Recalled inline time -> shows both recalled HH:mm:ss and sent HH:mm:ss + contact TZ
         String recSame = MessengerTimestampHelper.formatRecalledInlineTimeWithZones(recalledMs, sentMs, vn, vn);

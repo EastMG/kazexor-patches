@@ -594,7 +594,9 @@ public final class MessengerRecalledMessageKeeper {
     private static String stripRecalledSuffix(String s) {
         if (s == null) return "";
         String t = s.trim();
-        int idx = t.indexOf("\n[Đã thu hồi");
+        int idx = t.indexOf("\n⊘ ");
+        if (idx < 0) idx = t.indexOf("\n✎ ");
+        if (idx < 0) idx = t.indexOf("\n[Đã thu hồi");
         if (idx < 0) idx = t.indexOf("\n[Recalled");
         if (idx > 0) t = t.substring(0, idx).trim();
         return t;
@@ -796,18 +798,54 @@ public final class MessengerRecalledMessageKeeper {
         }
     }
 
+    private static final int META_TIME_COLOR = 0xFF8A94A6;
+    private static final int OLD_TEXT_COLOR = 0xFFB8925A;
+
     static SpannableStringBuilder buildEditedBadgedText(
             String currentText, MessengerRecalledVaultStore.VaultEntry editedEntry) {
-        String badge = formatEditedMustacheBadge(editedEntry);
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(currentText != null ? currentText : "");
+
+        String orig = editedEntry != null ? formatOriginalEditChain(editedEntry) : "";
+        String editTime = (editedEntry != null && editedEntry.editedTimestampMs > 0L)
+                ? MessengerTimestampHelper.formatSingleExactTime(editedEntry.editedTimestampMs, editedEntry.threadId) : "";
+        String sentTime = (editedEntry != null && editedEntry.sentTimestampMs > 0L)
+                ? MessengerTimestampHelper.formatSingleExactTime(editedEntry.sentTimestampMs, editedEntry.threadId) : "";
+
+        // Line 2: Sleek amber status + subtle sent time
         if (ssb.length() > 0) ssb.append('\n');
-        int start = ssb.length();
-        ssb.append(badge);
-        int end = ssb.length();
-        ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ssb.setSpan(new RelativeSizeSpan(0.82f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int stStart = ssb.length();
+        ssb.append("✎ " + MessengerI18n.t("Đã sửa", "Edited") + (editTime.isEmpty() ? "" : (" · " + editTime)));
+        int stEnd = ssb.length();
+        ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new StyleSpan(Typeface.BOLD), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ssb.setSpan(new RelativeSizeSpan(0.76f), stStart, stEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        if (!sentTime.isEmpty()) {
+            int tmStart = ssb.length();
+            ssb.append("  •  " + MessengerI18n.t("Gửi ", "Sent ") + sentTime);
+            int tmEnd = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(META_TIME_COLOR), tmStart, tmEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.70f), tmStart, tmEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+
+        // Line 3: Original text in soft italic below
+        if (!orig.isEmpty()) {
+            ssb.append('\n');
+            int lblStart = ssb.length();
+            ssb.append("↳ " + MessengerI18n.t("Gốc: ", "Orig: "));
+            int lblEnd = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new StyleSpan(Typeface.BOLD), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.74f), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+            int txtStart = ssb.length();
+            ssb.append(orig);
+            int txtEnd = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new StyleSpan(Typeface.ITALIC), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.80f), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return ssb;
     }
 
@@ -1228,7 +1266,8 @@ public final class MessengerRecalledMessageKeeper {
 
     static boolean containsEditedBadge(String s) {
         if (s == null || s.isEmpty()) return false;
-        return s.contains("[Đã sửa") || s.contains("[Edited");
+        return s.contains("✎ Đã sửa") || s.contains("✎ Edited")
+                || s.contains("[Đã sửa") || s.contains("[Edited");
     }
 
     static boolean containsTranslatedBadge(String s) {
@@ -1857,21 +1896,6 @@ public final class MessengerRecalledMessageKeeper {
         String recallStr = showExact && entry.recalledTimestampMs > 0L
                 ? MessengerTimestampHelper.formatSingleExactTime(entry.recalledTimestampMs, entry.threadId) : "";
 
-        String badge;
-        if (showExact) {
-            StringBuilder b = new StringBuilder("[");
-            if (entry.isEdited() && !editStr.isEmpty()) {
-                b.append(MessengerI18n.t("Sửa ", "Edited ")).append(editStr).append(" · ");
-            }
-            b.append(base);
-            if (!recallStr.isEmpty()) b.append(' ').append(recallStr);
-            if (!sentStr.isEmpty()) b.append(" · ").append(MessengerI18n.t("Gửi ", "Sent ")).append(sentStr);
-            b.append(']');
-            badge = b.toString();
-        } else {
-            badge = "[" + base + "]";
-        }
-
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(originalText != null ? originalText : "");
         int bodyEnd = ssb.length();
@@ -1885,23 +1909,32 @@ public final class MessengerRecalledMessageKeeper {
                 ssb.setSpan(new StrikethroughSpan(), 0, bodyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
-        // Show original/previous versions right inside the recalled bubble when the message was edited before unsend
+
+        // Layer 2: Original/previous versions in refined warm italic when edited before recall
         if (entry != null && entry.isEdited()) {
             String priorChain = formatOriginalEditChain(entry);
             if (!priorChain.isEmpty()) {
                 if (ssb.length() > 0) ssb.append('\n');
-                int eStart = ssb.length();
-                String oldLine = MessengerI18n.t("↳ Tin cũ: \"", "↳ Old: \"") + priorChain + "\"";
-                ssb.append(oldLine);
-                int eEnd = ssb.length();
-                ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new StyleSpan(Typeface.BOLD), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                ssb.setSpan(new RelativeSizeSpan(0.84f), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                int lblStart = ssb.length();
+                ssb.append("✎ " + MessengerI18n.t("Gốc: ", "Orig: "));
+                int lblEnd = ssb.length();
+                ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new StyleSpan(Typeface.BOLD), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new RelativeSizeSpan(0.75f), lblStart, lblEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+                int txtStart = ssb.length();
+                ssb.append(priorChain);
+                int txtEnd = ssb.length();
+                ssb.setSpan(new ForegroundColorSpan(OLD_TEXT_COLOR), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new StyleSpan(Typeface.ITALIC), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new RelativeSizeSpan(0.80f), txtStart, txtEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
+
+        // Layer 3: Sleek ruby status line (no harsh brackets)
         if (ssb.length() > 0) ssb.append('\n');
         int start = ssb.length();
-        ssb.append(badge);
+        ssb.append("⊘ " + base + (recallStr.isEmpty() ? "" : (" · " + recallStr)));
         int end = ssb.length();
         applyRecalledStyleSpans(ssb, start, end, getRecalledBadgeColorInt(), effect, true);
         int tfStyle = resolveFontTypefaceStyle(MessengerSettings.getRecalledFontStyle());
@@ -1911,8 +1944,26 @@ public final class MessengerRecalledMessageKeeper {
         if (MessengerSettings.isRecalledUnderlineBadgeEnabled()) {
             ssb.setSpan(new UnderlineSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        float scale = MessengerSettings.getRecalledBadgeScalePercent() / 100f;
-        ssb.setSpan(new RelativeSizeSpan(scale), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        float scale = (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.90f;
+        ssb.setSpan(new RelativeSizeSpan(Math.max(0.68f, scale)), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // Layer 4: Subtle timeline footer (Sent • Edited)
+        if (showExact && (!sentStr.isEmpty() || (entry.isEdited() && !editStr.isEmpty()))) {
+            ssb.append('\n');
+            int metaStart = ssb.length();
+            StringBuilder meta = new StringBuilder();
+            if (!sentStr.isEmpty()) {
+                meta.append("◷ ").append(MessengerI18n.t("Gửi ", "Sent ")).append(sentStr);
+            }
+            if (entry.isEdited() && !editStr.isEmpty()) {
+                if (meta.length() > 0) meta.append("  •  ");
+                meta.append(MessengerI18n.t("Sửa ", "Edited ")).append(editStr);
+            }
+            ssb.append(meta.toString());
+            int metaEnd = ssb.length();
+            ssb.setSpan(new ForegroundColorSpan(META_TIME_COLOR), metaStart, metaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ssb.setSpan(new RelativeSizeSpan(0.69f), metaStart, metaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         return ssb;
     }
 
@@ -2156,7 +2207,8 @@ public final class MessengerRecalledMessageKeeper {
 
     static boolean containsRecalledBadge(String s) {
         if (s == null || s.isEmpty()) return false;
-        return s.contains("[Đã thu hồi") || s.contains("[Recalled") || s.contains("[Geri alındı");
+        return s.contains("⊘ Đã thu hồi") || s.contains("⊘ Recalled") || s.contains("⊘ Geri alındı")
+                || s.contains("[Đã thu hồi") || s.contains("[Recalled") || s.contains("[Geri alındı");
     }
 
     public static boolean isUnsentSnippetText(String text) {
