@@ -1,3 +1,11 @@
+## [1.153.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.10...v1.153.0-dev.11) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **messenger:** restore Light Mode Mustache pill contrast, default-enable View-Once unlimited replay & resurrect expired View-Once photos ([510888e](https://github.com/k4z3x0r/kazexor-patches/commit/510888ef15cb92f48bfc706ddff40f94037f09a7))
+* **messenger:** resurrect expired View-Once PhotoMessage bubbles from archived local copy ([fa24317](https://github.com/k4z3x0r/kazexor-patches/commit/fa243176167b5e51a78507cae4db132bfa89edd3))
+* **messenger:** sync Vivo launcher badge with Local Read State & send zero-count Vivo broadcast ([#246](https://github.com/k4z3x0r/kazexor-patches/issues/246)) ([0e8333d](https://github.com/k4z3x0r/kazexor-patches/commit/0e8333d3bcb5d82371f39fdecd6306415e75981e))
+
 ## [1.153.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.9...v1.153.0-dev.10) (2026-12-15)
 
 ### ✨ New Features
