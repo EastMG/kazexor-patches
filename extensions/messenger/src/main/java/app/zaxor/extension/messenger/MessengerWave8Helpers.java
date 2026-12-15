@@ -458,17 +458,25 @@ public final class MessengerWave8Helpers {
     // ── 5. Inline Floating Video Player (PiP) ───────────────────────────────
 
     public static boolean isSupportedInlineVideoUrl(String url) {
-        if (url == null || url.trim().isEmpty()) return false;
-        String low = url.trim().toLowerCase(Locale.ROOT);
-        if (!low.startsWith("http://") && !low.startsWith("https://")) return false;
-        return low.contains("youtube.com/watch")
-                || low.contains("youtube.com/shorts/")
-                || low.contains("youtu.be/")
-                || low.contains("tiktok.com/")
-                || low.contains("instagram.com/reel/")
-                || low.contains("fb.watch/")
-                || low.contains("facebook.com/watch")
-                || low.contains("facebook.com/reel/");
+        if (url == null || url.length() > 8192) return false;
+        try {
+            java.net.URI parsed = new java.net.URI(url);
+            if (!"https".equalsIgnoreCase(parsed.getScheme()) || parsed.getHost() == null
+                    || parsed.getRawUserInfo() != null || (parsed.getPort() != -1 && parsed.getPort() != 443)) return false;
+            String host = parsed.getHost().toLowerCase(Locale.ROOT);
+            String path = parsed.getRawPath();
+            if (path == null || path.isEmpty()) return false;
+            if (host.startsWith("www.")) host = host.substring(4);
+            else if (host.startsWith("m.")) host = host.substring(2);
+            if ("youtube.com".equals(host)) return "/watch".equals(path) || path.startsWith("/shorts/");
+            if ("instagram.com".equals(host)) return path.startsWith("/reel/");
+            if ("facebook.com".equals(host)) return "/watch".equals(path) || path.startsWith("/watch/")
+                    || path.startsWith("/reel/");
+            return path.length() > 1 && ("youtu.be".equals(host) || "fb.watch".equals(host)
+                    || "tiktok.com".equals(host) || "vm.tiktok.com".equals(host) || "vt.tiktok.com".equals(host));
+        } catch (java.net.URISyntaxException ignored) {
+            return false;
+        }
     }
 
     /**
@@ -527,11 +535,21 @@ public final class MessengerWave8Helpers {
 
                 final WebView wv = new WebView(act);
                 WebSettings ws = wv.getSettings();
+                ws.setAllowFileAccess(false);
+                ws.setAllowContentAccess(false);
+                ws.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
                 ws.setJavaScriptEnabled(true);
                 ws.setDomStorageEnabled(true);
                 ws.setMediaPlaybackRequiresUserGesture(false);
                 wv.setWebChromeClient(new WebChromeClient());
-                wv.setWebViewClient(new WebViewClient());
+                wv.setWebViewClient(new WebViewClient() {
+                    @Override public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {
+                        return request.isForMainFrame() && !isSupportedInlineVideoUrl(request.getUrl().toString());
+                    }
+                    @Override public boolean shouldOverrideUrlLoading(WebView view, String target) {
+                        return !isSupportedInlineVideoUrl(target);
+                    }
+                });
                 wv.loadUrl(url);
                 root.addView(wv, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, (int) (440 * d)));

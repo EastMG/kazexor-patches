@@ -169,7 +169,7 @@ public final class MessengerRecalledVaultStore {
                 List<String> editHistory) {
             this.messageId = safeTrim(messageId, 180);
             this.offlineId = safeTrim(offlineId, 180);
-            this.threadId = safeTrim(threadId, 180);
+            this.threadId = checkedThreadKey(threadId);
             this.senderId = safeTrim(senderId, 120);
             this.senderName = sanitizeSenderName(senderName);
             this.isSelf = isSelf;
@@ -410,7 +410,7 @@ public final class MessengerRecalledVaultStore {
 
     /** Records the latest non-tombstone inbox snippet for a thread. */
     public static void recordLiveThreadSnippet(String threadKey, String snippet) {
-        String tk = safeTrim(threadKey, 180);
+        String tk = checkedThreadKey(threadKey);
         String sn = safeTrim(snippet, 500);
         if (tk.isEmpty() || sn.isEmpty()) return;
         ensureLoaded();
@@ -435,7 +435,7 @@ public final class MessengerRecalledVaultStore {
     }
 
     public static String getLastLiveThreadSnippet(String threadKey) {
-        String tk = safeTrim(threadKey, 180);
+        String tk = checkedThreadKey(threadKey);
         if (tk.isEmpty()) return "";
         ensureLoaded();
         synchronized (LOCK) {
@@ -568,7 +568,7 @@ public final class MessengerRecalledVaultStore {
 
     /** Returns the newest permanent recalled entry for a given threadKey, or null. */
     public static VaultEntry findLatestRecalledForThread(String threadKey) {
-        String tk = safeTrim(threadKey, 180);
+        String tk = checkedThreadKey(threadKey);
         if (tk.isEmpty()) return null;
         ensureLoaded();
         synchronized (LOCK) {
@@ -1132,7 +1132,7 @@ public final class MessengerRecalledVaultStore {
                 while (it.hasNext() && LIVE_SNIPPETS.size() < MAX_SNIPPET_THREADS) {
                     String k = it.next();
                     String v = snips.optString(k, "");
-                    if (!k.isEmpty() && !v.isEmpty()) {
+                    if (!checkedThreadKey(k).isEmpty() && !v.isEmpty()) {
                         LIVE_SNIPPETS.put(k, v);
                     }
                 }
@@ -1536,6 +1536,13 @@ public final class MessengerRecalledVaultStore {
             return t;
         }
         return TYPE_OTHER;
+    }
+
+    // A clipped identifier is ambiguous. Reject legacy clipped keys as well.
+    static String checkedThreadKey(String key) {
+        if (key == null || key.length() >= 180 || !key.equals(key.trim())
+                || "null".equalsIgnoreCase(key) || key.isEmpty()) return "";
+        return key;
     }
 
     private static String safeTrim(String s, int maxLen) {

@@ -1,9 +1,9 @@
 {
   "schema": "kazexor-issue-registry-v1",
-  "generated_utc": "2026-12-15T14:27:55Z",
+  "generated_utc": "2026-12-15T15:36:25Z",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "total_issues": 124,
-  "open_count": 31,
+  "total_issues": 127,
+  "open_count": 34,
   "closed_count": 93,
   "open_issue_numbers": [
     78,
@@ -36,7 +36,10 @@
     240,
     241,
     242,
-    243
+    243,
+    244,
+    245,
+    246
   ],
   "issues": [
     {
@@ -1825,6 +1828,48 @@
       "priority": "P1",
       "disposition": "REAL_DEVICE_TEST_REQUIRED",
       "root_cause_summary": "Lỗi mạng microG khi sao lưu. Kiểm tra mất mạng và kết nối lại trên HONOR Android 17."
+    },
+    {
+      "number": 244,
+      "url": "https://github.com/k4z3x0r/kazexor-patches/issues/244",
+      "title": "🐞 bug(Zalo): Chữ và màu nền trong Trung tâm điều khiển và Studio",
+      "state": "OPEN",
+      "created_at": "2026-12-15T14:56:34Z",
+      "updated_at": "2026-12-15T15:31:10Z",
+      "closed_at": null,
+      "application": "Zalo",
+      "package_name": "com.zing.zalo",
+      "priority": "P2",
+      "disposition": "REAL_DEVICE_TEST_REQUIRED",
+      "root_cause_summary": "Kiểm tra độ tương phản chữ và nền ở cả hai giao diện trên thiết bị báo lỗi."
+    },
+    {
+      "number": 245,
+      "url": "https://github.com/k4z3x0r/kazexor-patches/issues/245",
+      "title": "🐞 bug(<app>): message lỗi tính năng chặn thu hồi tin nhắn",
+      "state": "OPEN",
+      "created_at": "2026-12-15T14:58:03Z",
+      "updated_at": "2026-12-15T15:06:51Z",
+      "closed_at": null,
+      "application": "Messenger",
+      "package_name": "com.facebook.orca",
+      "priority": "P2",
+      "disposition": "REAL_DEVICE_TEST_REQUIRED",
+      "root_cause_summary": "Kiểm tra đúng hội thoại khi nhận và thu hồi tin. Cần xác nhận trên đúng bản ứng dụng."
+    },
+    {
+      "number": 246,
+      "url": "https://github.com/k4z3x0r/kazexor-patches/issues/246",
+      "title": "[Bug][Messenger X0R] Thông báo trên Badges cứ hiện, dù đã đọc hết tin nhắn rồi",
+      "state": "OPEN",
+      "created_at": "2026-12-15T15:13:53Z",
+      "updated_at": "2026-12-15T15:34:02Z",
+      "closed_at": null,
+      "application": "Messenger",
+      "package_name": "com.facebook.orca",
+      "priority": "P2",
+      "disposition": "REAL_DEVICE_TEST_REQUIRED",
+      "root_cause_summary": "Thử đọc hết tin, khởi động lại và nhận tin mới trên Messenger 589.0.0.118.98. Chưa xác nhận trên thiết bị báo lỗi."
     }
   ]
 }
