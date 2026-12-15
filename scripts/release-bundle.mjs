@@ -1,0 +1,61 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
+  const propertiesPath = join(cwd, 'gradle.properties');
+  const properties = readFileSync(propertiesPath, 'utf8');
+  const versionLine = /^version[ \t]*=.*$/gm;
+  if (properties.match(versionLine)?.length !== 1) {
+    throw new Error('Expected a single version in gradle.properties');
+  }
+  writeFileSync(propertiesPath, properties.replace(versionLine, 'version = ' + version));
+  const opts = { cwd, env, stdio: 'inherit' };
+  execFileSync('./gradlew', ['generatePatchesList'], opts);
+  const file = join(cwd, 'patches-list.json');
+  const catalog = JSON.parse(readFileSync(file, 'utf8'));
+  catalog.version = version;
+  writeFileSync(file, JSON.stringify(catalog, null, 2) + '\n');
+  execFileSync('python3', ['.github/scripts/generate_patches_readme.py', env.GITHUB_REPOSITORY, branch.name], opts);
+  execFileSync('python3', ['scripts/check_docs.py'], opts);
+  const bundle = statSync(join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp'));
+  if (!bundle.isFile() || !bundle.size) throw new Error('Missing or empty release bundle');
+}
+
+export function publish(_, { cwd, env }) {
+  execFileSync('./gradlew', ['publish', '-q'], { cwd, env, stdio: 'inherit' });
+}
+
+// Keep the public download pointer on the previous version until GitHub has published the asset.
+export function success(_, { cwd, env, nextRelease, branch }) {
+  const { version, gitTag, notes } = nextRelease;
+  if (gitTag !== 'v' + version) {
+    throw new Error('Incomplete bundle metadata');
+  }
+  const manifest = {
+    created_at: new Date().toISOString().slice(0, 19),
+    description: notes.trim(),
+    download_url: 'https://github.com/' + env.GITHUB_REPOSITORY + '/releases/download/' +
+      gitTag + '/patches-' + version + '.mpp',
+    signature_download_url: '',
+    version,
+  };
+  const key = join(cwd, 'morphe-signing.pub');
+  if (existsSync(key)) manifest.public_key = readFileSync(key, 'utf8').trim();
+  writeFileSync(join(cwd, 'patches-bundle.json'), JSON.stringify(manifest, null, 2) + '\n');
+  const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
+  git('add', '--', 'patches-bundle.json');
+  if (git('diff', '--cached', '--name-only', '--', 'patches-bundle.json')) {
+    git('commit', '-m', 'chore: Publish ' + gitTag + ' in patches-bundle.json [skip ci]', '--', 'patches-bundle.json');
+    git('pull', '--rebase', 'origin', branch.name);
+    git('push', 'origin', 'HEAD:refs/heads/' + branch.name);
+  }
+  if (branch.name === 'main') {
+    // Preserve any new dev commits. A concurrent push must fail safely, never rewrite dev.
+    const published = git('rev-parse', 'HEAD');
+    git('fetch', 'origin', 'dev');
+    git('switch', '--detach', 'FETCH_HEAD');
+    git('merge', '--no-edit', '-m', 'chore: sync ' + gitTag + ' to dev [skip ci]', published);
+    git('push', 'origin', 'HEAD:refs/heads/dev');
+  }
+}

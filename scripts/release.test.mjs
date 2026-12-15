@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import release from '@semantic-release/core';
+import { loadRelease, requireReleaseJob } from './release.mjs';
+import { success } from './release-bundle.mjs';
+
+test('reject PR, tag and local publishing attempts', () => {
+  const env = {
+    GITHUB_ACTIONS: 'true', GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/dev',
+    GITHUB_REPOSITORY: 'example/patches', GITHUB_OUTPUT: 'output', GITHUB_TOKEN: 'fixture',
+  };
+  requireReleaseJob(env);
+  assert.throws(() => requireReleaseJob({ ...env, GITHUB_EVENT_NAME: 'pull_request' }));
+  assert.throws(() => requireReleaseJob({ ...env, GITHUB_REF: 'refs/tags/main' }));
+  assert.throws(() => requireReleaseJob({}));
+});
+
+test('load the real release plugins, apply bump rules and render release notes offline', async () => {
+  const { context, plugins } = await loadRelease({
+    cwd: process.cwd(), env: {}, envCi: { branch: 'dev' },
+    stdout: process.stdout, stderr: process.stderr,
+  }, { repositoryUrl: 'https://github.com/example/patches.git', dryRun: true });
+  assert.deepEqual(context.options.branches, ['main', { name: 'dev', prerelease: true }]);
+  const input = {
+    ...context, branch: { name: 'dev' },
+    lastRelease: { version: '1.0.0', gitTag: 'v1.0.0' },
+    nextRelease: { version: '1.0.1-dev.1', gitTag: 'v1.0.1-dev.1' },
+    commits: [{ hash: 'a'.repeat(40), message: 'bump(app): update supported version' }],
+  };
+  assert.equal(await plugins.analyzeCommits(input), 'patch');
+  const notes = await plugins.generateNotes(input);
+  assert.match(notes, /Updated App Support/);
+  assert.match(notes, /update supported version/);
+  input.commits[0].message = 'chore: maintain release tooling';
+  assert.ok(!await plugins.analyzeCommits(input));
+});
+
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'bundle-test-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cwd = join(root, 'work');
+  const remote = join(root, 'remote.git');
+  const env = {
+    ...process.env, GITHUB_REPOSITORY: 'example/patches', GIT_ALLOW_PROTOCOL: 'file',
+    GIT_CONFIG_GLOBAL: join(root, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1',
+    GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.invalid',
+    GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.invalid',
+  };
+  execFileSync('git', ['init', '-q', '-b', 'main', '--bare', remote], { env });
+  execFileSync('git', ['init', '-q', '-b', 'main', cwd], { env });
+  const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
+  git('remote', 'add', 'origin', remote);
+  git('commit', '--allow-empty', '-m', 'baseline');
+  git('push', '-q', 'origin', 'main');
+  git('switch', '-q', '-c', 'dev');
+  git('commit', '--allow-empty', '-m', 'new dev work');
+  const dev = git('rev-parse', 'HEAD');
+  git('push', '-q', 'origin', 'dev');
+  git('switch', '-q', 'main');
+  return { cwd, remote, env, git, dev };
+}
+
+test('publish the manifest after success and backmerge without losing dev work', t => {
+  const { cwd, env, git, dev } = fixture(t);
+  writeFileSync(join(cwd, 'morphe-signing.pub'), 'public-key\n');
+  const nextRelease = { version: '1.0.1', gitTag: 'v1.0.1', notes: '  changes  ' };
+  success({}, { cwd, env, nextRelease, branch: { name: 'main' } });
+  const manifest = JSON.parse(readFileSync(join(cwd, 'patches-bundle.json'), 'utf8'));
+  assert.equal(manifest.version, '1.0.1');
+  assert.equal(manifest.public_key, 'public-key');
+  assert.equal(manifest.description, 'changes');
+  assert.equal(manifest.download_url, 'https://github.com/example/patches/releases/download/v1.0.1/patches-1.0.1.mpp');
+  git('merge-base', '--is-ancestor', dev, 'origin/dev');
+  git('merge-base', '--is-ancestor', 'origin/main', 'origin/dev');
+  assert.equal(git('show', 'origin/main:patches-bundle.json'), git('show', 'origin/dev:patches-bundle.json'));
+});
+
+test('the core engine calculates a dev prerelease against a local Git remote', async t => {
+  const { cwd, env, git, remote } = fixture(t);
+  git('tag', 'v1.0.0');
+  git('push', '-q', 'origin', 'v1.0.0');
+  git('switch', '-q', 'dev');
+  git('commit', '--allow-empty', '-m', 'fix: release regression');
+  git('push', '-q', 'origin', 'dev');
+  const { context, plugins } = await loadRelease({
+    cwd: process.cwd(), env, stdout: process.stdout, stderr: process.stderr,
+    envCi: { branch: 'dev', isPr: false },
+  }, { repositoryUrl: pathToFileURL(remote).href, dryRun: true });
+  // Exercise Git history and release rules without remote service calls.
+  const result = await release({
+    context: { ...context, cwd },
+    plugins: { ...plugins, verifyConditions: async () => {}, fail: async () => {} },
+  });
+  assert.equal(result.nextRelease.gitTag, 'v1.0.1-dev.1');
+  assert.match(result.nextRelease.notes, /release regression/);
+  assert.equal(git('tag', '--list'), 'v1.0.0');
+});
