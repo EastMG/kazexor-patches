@@ -8,6 +8,8 @@
  */
 package app.zaxor.extension.messenger;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.KeyguardManager;
@@ -388,12 +390,52 @@ public final class MessengerWave7Helpers {
     // ── 4. Story Freeze At End ──────────────────────────────────────────────
 
     /**
-     * Returns {@code true} when Story Freeze At End is active (used by
-     * {@code MontageProgressIndicatorView}'s {@code AnimatorListenerAdapter.onAnimationEnd}
-     * hook so Stories hold at 100% instead of auto-advancing — Issue #169).
+     * Returns {@code true} when Story Freeze At End is active.
      */
     public static boolean isStoryFreezeEnabled() {
         return MessengerSettings.isActive(MessengerPatchFeature.X0R_STORY_FREEZE_END);
+    }
+
+    /**
+     * Issue #169: Replaces {@code ValueAnimator.addListener(AnimatorListener)} inside
+     * {@code MontageProgressIndicatorView}. Wraps Meta's R8-merged listener so when Story Freeze
+     * is ON, {@code onAnimationEnd} is suppressed cleanly (holding the Story at 100% indefinitely
+     * without advancing to the next card or user, while preserving manual taps/swipes).
+     */
+    public static void addStoryProgressListener(Animator animator, final Animator.AnimatorListener original) {
+        if (animator == null) return;
+        if (original == null) {
+            animator.addListener(null);
+            return;
+        }
+        animator.addListener(new AnimatorListenerAdapter() {
+            private boolean wasCancelled;
+
+            @Override
+            public void onAnimationStart(Animator animation) {
+                wasCancelled = false;
+                original.onAnimationStart(animation);
+            }
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                wasCancelled = true;
+                original.onAnimationCancel(animation);
+            }
+
+            @Override
+            public void onAnimationRepeat(Animator animation) {
+                original.onAnimationRepeat(animation);
+            }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (!wasCancelled && isStoryFreezeEnabled()) {
+                    return;
+                }
+                original.onAnimationEnd(animation);
+            }
+        });
     }
 
     /**

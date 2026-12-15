@@ -168,15 +168,23 @@ public final class ZaloDynamicIsland {
             String shortPill = buildShortCriticalText(title, isCall);
             extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
             extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, shortPill);
+            // Issue #222: Android 16/17 Promoted Live Updates / Honor Magic Capsule require
+            // FLAG_ONGOING_EVENT alongside android.requestPromotedOngoing; calls already carry it
+            // via their foreground service, while message notifications need it attached explicitly
+            // (paired with FLAG_AUTO_CANCEL so tapping immediately clears the capsule).
+            if (!isCall && Build.VERSION.SDK_INT >= 36 && Api36LiveUpdate.canPostPromoted(context)) {
+                notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
+            }
             if (notification.tickerText == null || notification.tickerText.length() == 0) {
                 notification.tickerText = title + ": " + body;
             }
 
-            // Skip repeating in-app capsule for silent ongoing call-timer ticks (e.g. "00:05")
-            // or notifications with no tap action.
-            boolean isOngoingTick = isCall && (notification.flags & Notification.FLAG_ONGOING_EVENT) != 0
-                    && body.matches("^\\d{1,2}:\\d{2}(:\\d{2})?$");
-            if (isOngoingTick) {
+            // Issue #222: Once the user picks up a call (ZmInCallActivity / GroupCallActivity) or
+            // Zalo posts an ongoing call status/timer notification, dismiss any in-app capsule
+            // immediately and never show a redundant "Ongoing call" pill over the call screen.
+            Activity act = ZaloEnv.resumedActivity(context);
+            if (isCall && (isInCallActivity(act) || isOngoingCallStatus(notification, title, body))) {
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
                 return notification;
             }
 
@@ -189,7 +197,6 @@ public final class ZaloDynamicIsland {
             lastCapsuleKey = key;
             lastCapsuleAtMs = now;
 
-            Activity act = ZaloEnv.resumedActivity(context);
             if (act != null && !act.isFinishing() && !act.isDestroyed()) {
                 final PendingIntent action = notification.contentIntent;
                 MAIN.post(() -> showInAppCapsule(act, title, body, isCall, action));
@@ -197,6 +204,37 @@ public final class ZaloDynamicIsland {
         } catch (Throwable ignored) {
         }
         return notification;
+    }
+
+    static boolean isInCallActivity(Activity activity) {
+        if (activity == null) return false;
+        String name = activity.getClass().getName();
+        return name.contains("ZmInCallActivity")
+                || name.contains("GroupCallActivity")
+                || name.contains("VoipInCall");
+    }
+
+    static boolean isOngoingCallStatus(Notification notification, String title, String body) {
+        if (body != null && body.matches("^\\d{1,2}:\\d{2}(:\\d{2})?$")) {
+            return true;
+        }
+        boolean ongoingFlag = notification != null && (notification.flags & Notification.FLAG_ONGOING_EVENT) != 0;
+        String combined = ((title != null ? title : "") + " " + (body != null ? body : "")).toLowerCase(Locale.ROOT);
+        boolean looksIncoming = combined.contains("cuộc gọi đến")
+                || combined.contains("đang đổ chuông")
+                || combined.contains("incoming call")
+                || combined.contains("ringing");
+        if (looksIncoming) return false;
+        if (combined.contains("đang gọi")
+                || combined.contains("trong cuộc gọi")
+                || combined.contains("cuộc gọi đang diễn ra")
+                || combined.contains("ongoing call")
+                || combined.contains("call in progress")
+                || combined.contains("tap to return to call")
+                || combined.contains("chạm để quay lại cuộc gọi")) {
+            return true;
+        }
+        return ongoingFlag && notification.fullScreenIntent == null;
     }
 
     static boolean isCallEndedText(String title, String body) {
@@ -252,6 +290,10 @@ public final class ZaloDynamicIsland {
         try {
             if (activity == null || activity.isFinishing() || activity.isDestroyed() || activity.getWindow() == null
                     || !isEnabled(activity)) {
+                return;
+            }
+            if (isCall && isInCallActivity(activity)) {
+                dismissActiveCapsuleNow();
                 return;
             }
             View decor = activity.getWindow().getDecorView();
@@ -322,12 +364,17 @@ public final class ZaloDynamicIsland {
             pill.addView(closeBtn, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            // Issue #222: Dock flush with the camera punch-hole cutout top edge (instead of floating below safeInsetTop).
-            int topMargin = Math.round(8f * d);
+            // Issue #222: Position cleanly below the status bar / camera cutout bottom edge so the
+            // in-app capsule never overlaps the system clock, Wi-Fi, or battery indicators.
+            int topMargin = Math.round(36f * d);
+            int statusBarHeight = getStatusBarHeight(activity);
+            if (statusBarHeight > 0) {
+                topMargin = statusBarHeight + Math.round(6f * d);
+            }
             if (Build.VERSION.SDK_INT >= 28) {
-                int cutoutTop = Api28Cutout.cutoutTopEdge(decor);
-                if (cutoutTop >= 0) {
-                    topMargin = Math.max(Math.round(4f * d), cutoutTop - Math.round(2f * d));
+                int cutoutBottom = Api28Cutout.cutoutBottomEdge(decor);
+                if (cutoutBottom > 0) {
+                    topMargin = Math.max(topMargin, cutoutBottom + Math.round(6f * d));
                 }
             }
             int maxWidth = Math.min(
@@ -407,24 +454,34 @@ public final class ZaloDynamicIsland {
         }
     }
 
+    private static int getStatusBarHeight(Context context) {
+        try {
+            int resId = context.getResources().getIdentifier("status_bar_height", "dimen", "android");
+            return resId > 0 ? context.getResources().getDimensionPixelSize(resId) : 0;
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
     /** Outlined API 28+ DisplayCutout helper so AnimalSniffer API 26 verification stays 100% clean. */
     private static final class Api28Cutout {
         @TargetApi(28)
-        static int cutoutTopEdge(View decor) {
+        static int cutoutBottomEdge(View decor) {
             try {
                 WindowInsets insets = decor.getRootWindowInsets();
                 if (insets == null) return -1;
                 DisplayCutout cutout = insets.getDisplayCutout();
                 if (cutout == null) return -1;
+                int maxBottom = cutout.getSafeInsetTop();
                 List<Rect> rects = cutout.getBoundingRects();
                 if (rects != null) {
                     for (Rect r : rects) {
-                        if (r != null && r.top >= 0 && r.bottom > r.top) {
-                            return r.top;
+                        if (r != null && r.top >= 0 && r.bottom > maxBottom) {
+                            maxBottom = r.bottom;
                         }
                     }
                 }
-                return Math.max(0, cutout.getSafeInsetTop() / 4);
+                return maxBottom;
             } catch (Throwable ignored) {
                 return -1;
             }

@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -41,7 +41,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -57,6 +57,7 @@ jobs:
           python3 scripts/support_center_gate.py --root . --strict
           python3 scripts/feature_gap_gate.py --root . --strict
           python3 scripts/verify_return_hooks_audit.py --root . --strict
+          python3 scripts/bytecode_safety_gate.py --strict
           python3 scripts/provenance_attribution_gate.py --root . --strict
           node feedback-worker/worker.test.mjs
           npm ci --ignore-scripts --include=dev
@@ -91,7 +92,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -126,14 +127,14 @@ jobs:
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
 
       - name: Attest
-        if: steps.release.outputs.new_release_published == 'true'
+        if: ${{ !cancelled() && steps.release.outputs.new_release_published == 'true' }}
         uses: actions/attest-build-provenance@v4
         with:
           subject-name: 'KazeXor Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-${{ steps.release.outputs.version }}.mpp
 
       - name: Verify project compiles
-        if: steps.head.outputs.current == 'true' && steps.release.outputs.new_release_published != 'true'
+        if: steps.head.outputs.current == 'true' && steps.release.outputs.superseded != 'true' && steps.release.outputs.new_release_published != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid clean --no-daemon

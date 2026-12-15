@@ -12,10 +12,9 @@
 package app.zaxor.patches.messenger.media
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.classDefForEach
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_MEDIA
@@ -25,15 +24,20 @@ import app.zaxor.patches.messenger.shared.MessengerConstants.WAVE7_CLASS
 import app.zaxor.patches.messenger.shared.MessengerFeatureId
 import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val MONTAGE_VIEWER_FRAGMENT =
     "Lcom/facebook/messaging/montage/viewer/MontageViewerFragment;"
 private const val MONTAGE_PROGRESS_VIEW =
     "Lcom/facebook/messaging/montage/viewer/progressindicator/MontageProgressIndicatorView;"
-private const val ANIMATOR_LISTENER_ADAPTER =
-    "Landroid/animation/AnimatorListenerAdapter;"
+private const val ANIMATOR_TYPE = "Landroid/animation/Animator;"
+private const val VALUE_ANIMATOR_TYPE = "Landroid/animation/ValueAnimator;"
+private const val ANIMATOR_LISTENER_TYPE = "Landroid/animation/Animator\$AnimatorListener;"
 
 @Suppress("unused")
 val x0rStoryFreezeEndPatch = bytecodePatch(
@@ -80,38 +84,39 @@ val x0rStoryFreezeEndPatch = bytecodePatch(
             )
         }
 
-        // Issue #169: Also freeze MontageProgressIndicatorView's AnimatorListenerAdapter.onAnimationEnd(Animator)
-        // structurally (zero hardcoded obfuscated class names) so Stories hold at 100% instead of advancing
-        // to the next card or next user when the progress bar timer completes.
-        val progressAdapterTypes = ArrayList<String>()
-        classDefForEach { cls ->
-            if (cls.superclass != ANIMATOR_LISTENER_ADAPTER) return@classDefForEach
-            val holdsProgressView = cls.fields.any { it.type == MONTAGE_PROGRESS_VIEW }
-            if (holdsProgressView) {
-                progressAdapterTypes.add(cls.type)
-            }
-        }
-        for (adapterType in progressAdapterTypes) {
-            val mutAdapter = mutableClassDefBy(adapterType)
-            for (m in mutAdapter.methods) {
-                if (m.name == "onAnimationEnd" &&
-                    m.returnType == "V" &&
-                    m.parameterTypes.size == 1 &&
-                    m.parameterTypes[0] == "Landroid/animation/Animator;"
+        // Issue #169: Intercept ValueAnimator/Animator.addListener(AnimatorListener) inside
+        // MontageProgressIndicatorView directly (immune to R8/Redex AnimatorListenerAdapter class merging!)
+        // so Story progress bar completion never auto-advances to the next card or user when Story Freeze is ON.
+        val progressCls = mutableClassDefByOrNull(MONTAGE_PROGRESS_VIEW)
+            ?: throw PatchException("X0R Story freeze: missing $MONTAGE_PROGRESS_VIEW")
+        var listenerHooks = 0
+        for (m in progressCls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            for (idx in insns.indices.reversed()) {
+                val insn = insns[idx]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if ((ref.definingClass == VALUE_ANIMATOR_TYPE || ref.definingClass == ANIMATOR_TYPE) &&
+                    ref.name == "addListener" &&
+                    ref.returnType == "V" &&
+                    ref.parameterTypes.map(CharSequence::toString) == listOf(ANIMATOR_LISTENER_TYPE)
                 ) {
-                    m.addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static {}, $WAVE7_CLASS->isStoryFreezeEnabled()Z
-                            move-result v0
-                            if-eqz v0, :zaxor_allow_progress_end
-                            return-void
-                            :zaxor_allow_progress_end
-                            nop
-                        """.trimIndent(),
-                    )
+                    val replacement = when (insn) {
+                        is FiveRegisterInstruction ->
+                            "invoke-static {v${insn.registerC}, v${insn.registerD}}, " +
+                                "$WAVE7_CLASS->addStoryProgressListener($ANIMATOR_TYPE$ANIMATOR_LISTENER_TYPE)V"
+                        is RegisterRangeInstruction ->
+                            "invoke-static/range {v${insn.startRegister} .. v${insn.startRegister + 1}}, " +
+                                "$WAVE7_CLASS->addStoryProgressListener($ANIMATOR_TYPE$ANIMATOR_LISTENER_TYPE)V"
+                        else -> continue
+                    }
+                    m.replaceInstruction(idx, replacement)
+                    listenerHooks++
                 }
             }
+        }
+        if (listenerHooks == 0) {
+            throw PatchException("X0R Story freeze: missing ValueAnimator.addListener hook site in $MONTAGE_PROGRESS_VIEW")
         }
     }
 }
