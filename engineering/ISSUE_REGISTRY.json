@@ -1853,7 +1853,7 @@
       "closed_at": null,
       "application": "Messenger",
       "package_name": "com.facebook.orca",
-      "priority": "P2",
+      "priority": "P1",
       "disposition": "REAL_DEVICE_TEST_REQUIRED",
       "root_cause_summary": "Kiểm tra đúng hội thoại khi nhận và thu hồi tin. Cần xác nhận trên đúng bản ứng dụng."
     },
