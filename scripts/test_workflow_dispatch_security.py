@@ -24,6 +24,7 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
         self.assertIn('"$remote" == "$GITHUB_SHA"', release[gate:publish])
         self.assertIn("if: steps.head.outputs.current == 'true'", release[gate:publish])
         self.assertIn("steps.release.outputs.superseded != 'true'", release[publish:])
+        self.assertIn("!cancelled() && steps.release.outputs.new_release_published == 'true'", release[publish:])
 
     def test_release_head_is_rechecked_before_the_git_plugin(self):
         plugins = json.loads((ROOT / ".releaserc").read_text(encoding="utf-8"))["plugins"]

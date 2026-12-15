@@ -24,14 +24,9 @@ if (import.meta.main) {
   if (envCi.isPr || 'refs/heads/' + envCi.branch !== env.GITHUB_REF) {
     throw new Error('Release branch does not match the workflow ref');
   }
-  const result = await release(await loadRelease({ cwd, env, stdout, stderr, envCi })).catch(error => {
+  await release(await loadRelease({ cwd, env, stdout, stderr, envCi })).catch(error => {
     if (!(error instanceof SupersededRelease)) throw error;
     stdout.write('::notice::' + error.message + '\n');
     appendFileSync(env.GITHUB_OUTPUT, 'superseded=true\n');
   });
-  if (result?.nextRelease) {
-    const { version, gitTag } = result.nextRelease;
-    appendFileSync(env.GITHUB_OUTPUT,
-      'new_release_published=true\nnew_release_git_tag=' + gitTag + '\nversion=' + version + '\n');
-  }
 }

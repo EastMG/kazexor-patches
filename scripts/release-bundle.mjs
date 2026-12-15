@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export class SupersededRelease extends Error {}
@@ -51,8 +51,13 @@ export function publish(_, { cwd, env }) {
 // Keep the public download pointer on the previous version until GitHub has published the asset.
 export function success(_, { cwd, env, nextRelease, branch }) {
   const { version, gitTag, notes } = nextRelease;
-  if (gitTag !== 'v' + version) {
+  if (gitTag !== 'v' + version || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version)) {
     throw new Error('Incomplete bundle metadata');
+  }
+  // All publish plugins succeeded. A later metadata failure must not skip provenance.
+  if (env.GITHUB_OUTPUT) {
+    appendFileSync(env.GITHUB_OUTPUT,
+      'new_release_published=true\nnew_release_git_tag=' + gitTag + '\nversion=' + version + '\n');
   }
   const manifest = {
     created_at: new Date().toISOString().slice(0, 19),
@@ -69,15 +74,19 @@ export function success(_, { cwd, env, nextRelease, branch }) {
   git('add', '--', 'patches-bundle.json');
   if (git('diff', '--cached', '--name-only', '--', 'patches-bundle.json')) {
     git('commit', '-m', 'chore: Publish ' + gitTag + ' in patches-bundle.json [skip ci]', '--', 'patches-bundle.json');
-    git('pull', '--rebase', 'origin', branch.name);
+    // Gradle may leave tracked build outputs dirty. Keep them out of the manifest commit.
+    git('pull', '--rebase', '--autostash', 'origin', branch.name);
     git('push', 'origin', 'HEAD:refs/heads/' + branch.name);
   }
   if (branch.name === 'main') {
     // Preserve any new dev commits. A concurrent push must fail safely, never rewrite dev.
     const published = git('rev-parse', 'HEAD');
     git('fetch', 'origin', 'dev');
-    git('switch', '--detach', 'FETCH_HEAD');
-    git('merge', '--no-edit', '-m', 'chore: sync ' + gitTag + ' to dev [skip ci]', published);
-    git('push', 'origin', 'HEAD:refs/heads/dev');
+    const dev = git('rev-parse', 'FETCH_HEAD');
+    // Merge committed trees only. Never switch a dirty release checkout to dev.
+    const tree = git('merge-tree', '--write-tree', dev, published);
+    const merged = git('commit-tree', tree, '-p', dev, '-p', published,
+      '-m', 'chore: sync ' + gitTag + ' to dev [skip ci]');
+    git('push', 'origin', merged + ':refs/heads/dev');
   }
 }

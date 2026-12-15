@@ -47,6 +47,7 @@ function fixture(t) {
   const remote = join(root, 'remote.git');
   const env = {
     ...process.env, GITHUB_REPOSITORY: 'example/patches', GIT_ALLOW_PROTOCOL: 'file',
+    GITHUB_OUTPUT: join(root, 'output'),
     GIT_CONFIG_GLOBAL: join(root, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1',
     GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.invalid',
     GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.invalid',
@@ -95,6 +96,38 @@ test('publish the manifest after success and backmerge without losing dev work',
   git('merge-base', '--is-ancestor', dev, 'origin/dev');
   git('merge-base', '--is-ancestor', 'origin/main', 'origin/dev');
   assert.equal(git('show', 'origin/main:patches-bundle.json'), git('show', 'origin/dev:patches-bundle.json'));
+});
+
+test('dirty Gradle outputs stay local even if dev changed the same tracked file', t => {
+  const { cwd, env, git } = fixture(t);
+  const file = join(cwd, 'generated.txt');
+  writeFileSync(file, 'stable\n');
+  git('add', 'generated.txt');
+  git('commit', '-m', 'stable build');
+  git('push', '-q', 'origin', 'main');
+  git('switch', '-q', 'dev');
+  git('merge', '--no-edit', 'main');
+  writeFileSync(file, 'dev\n');
+  git('commit', '-am', 'dev build');
+  git('push', '-q', 'origin', 'dev');
+  git('switch', '-q', 'main');
+  writeFileSync(file, 'local build output\n');
+  const nextRelease = { version: '1.2.0', gitTag: 'v1.2.0', notes: 'changes' };
+  success({}, { cwd, env, nextRelease, branch: { name: 'main' } });
+  assert.equal(readFileSync(file, 'utf8'), 'local build output\n');
+  assert.equal(git('show', 'origin/main:generated.txt'), 'stable');
+  assert.equal(git('show', 'origin/dev:generated.txt'), 'dev');
+  assert.equal(git('show', 'origin/main:patches-bundle.json'), git('show', 'origin/dev:patches-bundle.json'));
+  assert.match(readFileSync(env.GITHUB_OUTPUT, 'utf8'), /new_release_published=true\nnew_release_git_tag=v1.2.0\nversion=1.2.0/);
+});
+
+test('a metadata push failure still leaves the published artifact available for attestation', t => {
+  const { cwd, env, git } = fixture(t);
+  git('switch', '-q', 'dev');
+  git('remote', 'remove', 'origin');
+  const nextRelease = { version: '1.2.1-dev.1', gitTag: 'v1.2.1-dev.1', notes: 'changes' };
+  assert.throws(() => success({}, { cwd, env, nextRelease, branch: { name: 'dev' } }), /git pull/);
+  assert.match(readFileSync(env.GITHUB_OUTPUT, 'utf8'), /new_release_published=true\nnew_release_git_tag=v1.2.1-dev.1\nversion=1.2.1-dev.1/);
 });
 
 test('the core engine calculates a dev prerelease against a local Git remote', async t => {

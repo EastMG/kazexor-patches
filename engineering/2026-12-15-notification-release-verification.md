@@ -44,3 +44,9 @@ Tại lần rà soát tiếp theo trong ngày còn 25 vấn đề mở. Không �
 | #205, #125 | Instagram, xác minh giao diện và phạm vi đề xuất tải nội dung |
 
 Cổng bản dịch xác nhận 50.592 chuỗi, còn 245 mục ngôn ngữ chưa được con người duyệt. Không thay đổi trạng thái duyệt tự động. Khi cần quay lui, theo [quy trình đã có](../docs/CANARY_AND_ROLLBACK.md) và giữ nguyên các thẻ công khai.
+
+## Khôi phục sau phát hành v1.150.0
+
+[Quy trình trên main](https://github.com/k4z3x0r/kazexor-patches/actions/runs/49474739798) đã tải gói lên GitHub nhưng dừng ở bước đồng bộ do Git từ chối rebase khi có thay đổi chưa được ghi nhận. Bước chứng thực sau đó bị bỏ qua. Thẻ `v1.150.0` trỏ tới `dbb60f48f833a2dfc597a607a70483a9714197f9`. Đã tải [gói công khai](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.150.0), kiểm tra cấu trúc ZIP, phiên bản bên trong và đối chiếu SHA-256 `863b0d15020483842fda53bad14c2b29090fc8bcffd92bc439f5a8b11ee18b65` với GitHub. Không có chứng thực nguồn gốc cho tệp này tại thời điểm kiểm tra. Không thay thế tệp hay tạo lại thẻ.
+
+Đã đưa commit phát hành về dev, khôi phục thông tin cập nhật bằng dữ liệu công khai và kiểm tra đồng bộ danh mục. Những lần phát hành tiếp theo sẽ giữ riêng thay đổi cục bộ khi rebase, gộp hai cây Git đã ghi nhận và chuyển thông tin tệp cho bước chứng thực ngay khi xuất bản thành công. Bảy bài kiểm thử quy trình đạt, kể cả trường hợp dev đã sửa cùng tệp mà Gradle ghi ra và trường hợp đồng bộ thất bại sau khi xuất bản. Bản sửa đi qua quy trình xét duyệt dev sang main.
