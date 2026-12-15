@@ -1,3 +1,9 @@
+## [1.153.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.3...v1.153.0-dev.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* validate podcast spans, protect Messenger macros and improve Zalo permission and backup recovery ([5132bba](https://github.com/k4z3x0r/kazexor-patches/commit/5132bba8d3f53904cb3d217b28324b19ddee48e1))
+
 ## [1.153.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.2...v1.153.0-dev.3) (2026-12-15)
 
 ### ✨ New Features
