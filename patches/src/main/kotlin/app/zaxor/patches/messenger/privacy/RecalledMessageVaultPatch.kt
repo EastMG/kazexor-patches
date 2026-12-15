@@ -1042,6 +1042,37 @@ val recalledMessageVaultPatch = bytecodePatch(
             }
         }
 
+        // Resolve ThreadSummary's primary threadKey field structurally via <init> ("threadKey" check -> IPUT_OBJECT)
+        // so inbox snippet lookup never collides on parent/community/folder ThreadKey fields (#245).
+        classDefByOrNull("Lcom/facebook/messaging/model/threads/ThreadSummary;")?.let { summaryCls ->
+            var primaryTkField: String? = null
+            for (m in summaryCls.methods) {
+                if (m.name != "<init>" || m.implementation == null) continue
+                val insns = m.implementation!!.instructions.toList()
+                for (idx in insns.indices) {
+                    val ref = (insns[idx] as? ReferenceInstruction)?.reference
+                    if (ref is com.android.tools.smali.dexlib2.iface.reference.StringReference && ref.string == "threadKey") {
+                        for (j in (idx + 1) until minOf(insns.size, idx + 6)) {
+                            if (insns[j].opcode == Opcode.IPUT_OBJECT) {
+                                val fRef = (insns[j] as? ReferenceInstruction)?.reference as? FieldReference
+                                if (fRef != null && fRef.definingClass == summaryCls.type &&
+                                    fRef.type == "Lcom/facebook/messaging/model/threadkey/ThreadKey;"
+                                ) {
+                                    primaryTkField = fRef.name
+                                    break
+                                }
+                            }
+                        }
+                        if (primaryTkField != null) break
+                    }
+                }
+                if (primaryTkField != null) break
+            }
+            if (primaryTkField != null) {
+                bridge["summaryThreadKeyField"] = primaryTkField
+            }
+        }
+
         // Bake structurally resolved bridge metadata into MessengerApplication.onCreate
         val spec = bridge.entries
             .filter { it.value.isNotEmpty() }

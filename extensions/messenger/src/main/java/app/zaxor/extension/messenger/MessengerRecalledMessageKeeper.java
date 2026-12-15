@@ -186,6 +186,7 @@ public final class MessengerRecalledMessageKeeper {
     private static volatile Field fSenderName;
     private static volatile Field fSenderId;
     private static volatile Field fSnippetCharSeq;
+    private static volatile Field fSummaryThreadKey;
     private static volatile List<FieldPair> t6nToT6mCopyPairs = Collections.emptyList();
 
     private static final class FieldPair {
@@ -1444,6 +1445,31 @@ public final class MessengerRecalledMessageKeeper {
             }
             if (restoredPreview.isEmpty()) {
                 restoredPreview = MessengerRecalledVaultStore.getLastLiveThreadSnippet(threadKey);
+                // If recalled while chat was closed (no ThreadView marshaller hit yet), persist into Vault (#245)
+                if (!restoredPreview.isEmpty() && MessengerSettings.isRecalledVaultLogEnabled()) {
+                    long nowMs = System.currentTimeMillis();
+                    String syntheticId = "inbox:" + threadKey + ":" + restoredPreview.hashCode();
+                    if (MessengerRecalledVaultStore.findRecalled(syntheticId, "") == null) {
+                        String sender = parseSenderFromTombstoneText(rawStr);
+                        MessengerRecalledVaultStore.VaultEntry inboxEntry = new MessengerRecalledVaultStore.VaultEntry(
+                                syntheticId,
+                                "",
+                                threadKey,
+                                "",
+                                sender,
+                                false,
+                                MessengerRecalledVaultStore.TYPE_TEXT,
+                                restoredPreview,
+                                "",
+                                "",
+                                "",
+                                0L,
+                                nowMs,
+                                nowMs,
+                                "inbox_snippet");
+                        MessengerRecalledVaultStore.recordRecalled(inboxEntry);
+                    }
+                }
             }
             if (restoredPreview.isEmpty()) return snippetBox;
             if (restoredPreview.length() > 96) {
@@ -2074,8 +2100,14 @@ public final class MessengerRecalledMessageKeeper {
         if (text == null || text.trim().isEmpty()) return false;
         String low = text.trim().toLowerCase(Locale.ROOT);
         if (low.contains("unsent a message")
+                || low.contains("unsent this message")
+                || low.contains("this message was unsent")
+                || low.equals("message unsent")
                 || low.contains("removed a message")
                 || low.contains("đã thu hồi một tin nhắn")
+                || low.contains("đã thu hồi tin nhắn")
+                || low.contains("tin nhắn đã bị thu hồi")
+                || low.contains("tin nhắn này đã bị thu hồi")
                 || low.contains("đã xóa một tin nhắn")
                 || low.contains("đã xoá một tin nhắn")
                 || low.contains("đã gỡ một tin nhắn")
@@ -2085,6 +2117,9 @@ public final class MessengerRecalledMessageKeeper {
         }
         String folded = MessengerI18n.fold(low);
         return folded.contains("da thu hoi mot tin nhan")
+                || folded.contains("da thu hoi tin nhan")
+                || folded.contains("tin nhan da bi thu hoi")
+                || folded.contains("tin nhan nay da bi thu hoi")
                 || folded.contains("da xoa mot tin nhan")
                 || folded.contains("da go mot tin nhan")
                 || folded.contains("bir mesaji geri aldi");
@@ -2196,6 +2231,23 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     private static String extractThreadKeyFromSummary(Object summary) {
+        if (summary == null) return "";
+        Field tkField = fSummaryThreadKey;
+        if (tkField == null) {
+            String configured = cfg("summaryThreadKeyField");
+            if (!configured.isEmpty()) {
+                tkField = findFieldByName(summary.getClass(), configured);
+                if (tkField != null) {
+                    fSummaryThreadKey = tkField;
+                }
+            }
+        }
+        if (tkField != null) {
+            try {
+                Object tk = tkField.get(summary);
+                if (tk != null) return tk.toString();
+            } catch (Throwable ignored) {}
+        }
         Object tk = findFieldObjectByTypeSuffix(summary, ".ThreadKey");
         return tk != null ? tk.toString() : "";
     }
@@ -2382,6 +2434,7 @@ public final class MessengerRecalledMessageKeeper {
         LIVE_VSB_CACHE.clear();
         RESTORED_INSTANCES.clear();
         BRIDGE.clear();
+        fSummaryThreadKey = null;
         reflectionReady = false;
     }
 }
