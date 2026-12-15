@@ -1,3 +1,9 @@
+## [1.153.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.5...v1.153.0-dev.6) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **locket,fblite,zalo,instagram:** fix Locket Gold repeat gallery upload, FBLite Bloks/Reels ads & clone manifest, Zalo Maps co-patch resilience, and IG Settings Hub detection ([2d9373d](https://github.com/k4z3x0r/kazexor-patches/commit/2d9373d73f67274ebd4cc566f552e13519587073))
+
 ## [1.153.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.4...v1.153.0-dev.5) (2026-12-15)
 
 ### 🐛 Bug Fixes
