@@ -348,6 +348,24 @@ public final class MessengerSettingsDialog {
         try {
             AuroraMotion.applyWindowChrome(window, ui.aurora, ui.auroraConfig);
             window.setBackgroundDrawable(new ColorDrawable(ui.background));
+            if (ui.light) {
+                window.setStatusBarColor(Color.TRANSPARENT);
+                window.setNavigationBarColor(Color.TRANSPARENT);
+                if (Build.VERSION.SDK_INT >= 30) {
+                    WindowInsetsController ctrl = window.getInsetsController();
+                    if (ctrl != null) {
+                        int lightMask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                        ctrl.setSystemBarsAppearance(lightMask, lightMask);
+                    }
+                } else {
+                    View decor = window.getDecorView();
+                    if (decor != null) {
+                        int flags = decor.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        decor.setSystemUiVisibility(flags);
+                    }
+                }
+            }
         } catch (Throwable ignored) {}
     }
 
@@ -391,7 +409,7 @@ public final class MessengerSettingsDialog {
             }
         }
         AuroraI18n.applyLayoutDirection(root, AuroraI18n.resolveForAurora(activity, MessengerI18n.isVietnamese()));
-        root.setBackground(AuroraGraphics.makeCanvasBackground(ui.aurora));
+        root.setBackground(ui.canvasBg());
 
         final int screenWdp = activity.getResources().getConfiguration().screenWidthDp;
         final int sideGutterPx = screenWdp > 680
