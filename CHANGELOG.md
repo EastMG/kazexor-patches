@@ -1,3 +1,10 @@
+## [1.153.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.4...v1.153.0-dev.5) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **zalo:** check canonical path components before treating chat files as archived ([2baf3d6](https://github.com/k4z3x0r/kazexor-patches/commit/2baf3d6ceb29d5ebc22005c3f67994b15e455d22))
+* **zalo:** keep native quick reply on interactive message notifications ([1e17c81](https://github.com/k4z3x0r/kazexor-patches/commit/1e17c815ee6853b3f46332ace73132a1a9c8aea3))
+
 ## [1.153.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.3...v1.153.0-dev.4) (2026-12-15)
 
 ### 🐛 Bug Fixes
