@@ -236,45 +236,54 @@ public final class AuroraExclusiveSettingsEntry {
             }
         }
 
-        // Strategy 2: Native top Settings row coupled 1:1 to RecyclerView/Compose scroll (never floats over content)
+        // Strategy 2: Dock native Settings row cleanly at the BOTTOM of RecyclerView/Compose Settings
+        // so the top profile avatar & header remain 100% stock and thumb-reachable at the bottom.
         View card = buildCard(activity, spec);
+        // Add crisp top hairline border separating the scrolling list from the docked bottom row
+        boolean dark = isNightMode(activity);
         DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-        int topOffset = computeSafeTopOffset(activity, host, dm);
+        if (card instanceof LinearLayout) {
+            View topDiv = new View(activity);
+            topDiv.setBackgroundColor(dark ? Color.parseColor("#1AFFFFFF") : Color.parseColor("#14000000"));
+            ((LinearLayout) card).addView(topDiv, 0, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(dm, 0.75f))));
+        }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.gravity = Gravity.TOP;
-        lp.topMargin = topOffset;
+        lp.gravity = Gravity.BOTTOM;
+        lp.bottomMargin = computeSafeBottomOffset(activity, dm);
         host.addView(card, lp);
 
-        // Pin card flush at the list's original top Y and shift the list's topMargin below it
-        // (immune to Litho/Compose RecyclerView setPadding resets!)
+        // Pin card flush at the list's bottom edge and shift the list's bottomMargin up above it
         Runnable applyListClearance = () -> {
             View scrollable = findFirstScrollableList(host);
             if (scrollable == null) return;
             int cardH = card.getHeight() > 0 ? card.getHeight() : card.getMeasuredHeight();
-            int extraTop = cardH > 0 ? cardH : dp(dm, 56f);
+            int extraBottom = cardH > 0 ? cardH : dp(dm, 56f);
 
             int[] hostLoc = new int[2];
             int[] listLoc = new int[2];
             host.getLocationInWindow(hostLoc);
             scrollable.getLocationInWindow(listLoc);
 
-            Object savedBaseTop = scrollable.getTag(0x58305204);
-            int baseListTop;
-            if (savedBaseTop instanceof Integer) {
-                baseListTop = (Integer) savedBaseTop;
+            int hostBottom = hostLoc[1] + host.getHeight();
+            int listBottom = listLoc[1] + scrollable.getHeight();
+            Object savedBaseBottom = scrollable.getTag(0x58305204);
+            int baseListBottomInset;
+            if (savedBaseBottom instanceof Integer) {
+                baseListBottomInset = (Integer) savedBaseBottom;
             } else {
-                baseListTop = listLoc[1] - hostLoc[1] - host.getPaddingTop();
-                if (baseListTop >= 0) {
-                    scrollable.setTag(0x58305204, baseListTop);
+                baseListBottomInset = Math.max(0, hostBottom - listBottom - host.getPaddingBottom());
+                if (host.getHeight() > 0 && scrollable.getHeight() > 0) {
+                    scrollable.setTag(0x58305204, baseListBottomInset);
                 }
             }
-            if (baseListTop >= 0) {
+            if (host.getHeight() > 0 && scrollable.getHeight() > 0) {
                 ViewGroup.LayoutParams rawCardLp = card.getLayoutParams();
                 if (rawCardLp instanceof FrameLayout.LayoutParams) {
                     FrameLayout.LayoutParams flp = (FrameLayout.LayoutParams) rawCardLp;
-                    if (flp.topMargin != baseListTop) {
-                        flp.topMargin = baseListTop;
+                    if (flp.bottomMargin != baseListBottomInset) {
+                        flp.bottomMargin = baseListBottomInset;
                         card.setLayoutParams(flp);
                     }
                 }
@@ -284,29 +293,29 @@ public final class AuroraExclusiveSettingsEntry {
             if (listLp instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) listLp;
                 Object savedOrigMargin = scrollable.getTag(0x58305205);
-                int origMarginTop = savedOrigMargin instanceof Integer ? (Integer) savedOrigMargin : mlp.topMargin;
+                int origMarginBottom = savedOrigMargin instanceof Integer ? (Integer) savedOrigMargin : mlp.bottomMargin;
                 if (!(savedOrigMargin instanceof Integer)) {
-                    scrollable.setTag(0x58305205, origMarginTop);
+                    scrollable.setTag(0x58305205, origMarginBottom);
                 }
-                int targetMargin = origMarginTop + extraTop;
-                if (mlp.topMargin != targetMargin) {
-                    mlp.topMargin = targetMargin;
+                int targetMargin = origMarginBottom + extraBottom;
+                if (mlp.bottomMargin != targetMargin) {
+                    mlp.bottomMargin = targetMargin;
                     scrollable.setLayoutParams(mlp);
                 }
                 scrollable.setTag(0x58305201, Boolean.TRUE);
             } else {
                 Object savedOrig = scrollable.getTag(0x58305202);
-                int origTop = savedOrig instanceof Integer ? (Integer) savedOrig : scrollable.getPaddingTop();
+                int origBottom = savedOrig instanceof Integer ? (Integer) savedOrig : scrollable.getPaddingBottom();
                 if (!(savedOrig instanceof Integer)) {
-                    scrollable.setTag(0x58305202, origTop);
+                    scrollable.setTag(0x58305202, origBottom);
                 }
-                int targetTop = origTop + extraTop + dp(dm, 8f);
-                if (scrollable.getPaddingTop() != targetTop) {
+                int targetBottom = origBottom + extraBottom + dp(dm, 8f);
+                if (scrollable.getPaddingBottom() != targetBottom) {
                     scrollable.setPadding(
                             scrollable.getPaddingLeft(),
-                            targetTop,
+                            scrollable.getPaddingTop(),
                             scrollable.getPaddingRight(),
-                            scrollable.getPaddingBottom()
+                            targetBottom
                     );
                 }
                 if (scrollable instanceof ViewGroup) {
@@ -341,16 +350,16 @@ public final class AuroraExclusiveSettingsEntry {
             Object savedOrigMargin = scrollable.getTag(0x58305205);
             if (savedOrigMargin instanceof Integer && scrollable.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) scrollable.getLayoutParams();
-                mlp.topMargin = (Integer) savedOrigMargin;
+                mlp.bottomMargin = (Integer) savedOrigMargin;
                 scrollable.setLayoutParams(mlp);
             }
             Object savedOrig = scrollable.getTag(0x58305202);
             if (savedOrig instanceof Integer) {
                 scrollable.setPadding(
                         scrollable.getPaddingLeft(),
-                        (Integer) savedOrig,
+                        scrollable.getPaddingTop(),
                         scrollable.getPaddingRight(),
-                        scrollable.getPaddingBottom()
+                        (Integer) savedOrig
                 );
             }
             scrollable.setTag(0x58305201, null);
@@ -572,6 +581,17 @@ public final class AuroraExclusiveSettingsEntry {
     }
 
     private static volatile int cachedStatusBarHeightResId = -1;
+
+    private static int computeSafeBottomOffset(Activity activity, DisplayMetrics dm) {
+        try {
+            int resId = activity.getResources().getIdentifier("navigation_bar_height", "dimen", "android");
+            if (resId > 0) {
+                return activity.getResources().getDimensionPixelSize(resId);
+            }
+        } catch (Throwable ignored) {
+        }
+        return dp(dm, 16f);
+    }
 
     private static int computeSafeTopOffset(Activity activity, ViewGroup host, DisplayMetrics dm) {
         int toolbarBottom = findHeaderBottomPx(host, 0);
