@@ -38,7 +38,7 @@ internal object WazeConstants {
         appIconColor = 0x33CCFF,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
-            AppTarget(version = "5.29.5.0", minSdk = 32),
+            AppTarget(version = "5.30.0.0", minSdk = 32),
         ),
     )
 }

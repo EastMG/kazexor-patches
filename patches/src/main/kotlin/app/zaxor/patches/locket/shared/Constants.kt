@@ -32,8 +32,6 @@ object Constants {
         formFactor = FormFactor.MOBILE,
         targets = listOf(
             AppTarget(version = "2.5.0", minSdk = 32),
-            AppTarget(version = "2.4.1", minSdk = 32),
-            AppTarget(version = "2.2.3", minSdk = 29),
             AppTarget(version = null, isExperimental = true, minSdk = 29),
         ),
     )

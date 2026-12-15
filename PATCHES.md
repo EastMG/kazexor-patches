@@ -41,7 +41,7 @@
 
 <img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
 
-**Supported versions:** `20.6.0` `20.5.0`
+**Supported versions:** `20.6.0`
 
 | Patch | Details |
 |---|---|
@@ -75,7 +75,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.katana" width="48" height="48" alt="">
 
-**Supported versions:** `590.1.0.55.111` `589.0.0.100.55`
+**Supported versions:** `590.1.0.55.111`
 
 | Patch | Details |
 |---|---|
@@ -214,7 +214,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="48" height="48" alt="">
 
-**Supported versions:** `8.3.0.1035852144`
+**Supported versions:** `8.4.0.1038368332`
 
 | Patch | Details |
 |---|---|
@@ -260,7 +260,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.android" width="48" height="48" alt="">
 
-**Supported versions:** `458.0.0.58.163`
+**Supported versions:** `459.0.0.47.68`
 
 | Patch | Details |
 |---|---|
@@ -521,7 +521,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.5.0` `2.4.1` `2.2.3`
+**Supported versions:** `2.5.0`
 
 | Patch | Details |
 |---|---|
@@ -904,7 +904,7 @@
 
 <img src="https://publicmetadata.co.uk/com.reddit.frontpage" width="48" height="48" alt="">
 
-**Supported versions:** `2026.49.0`
+**Supported versions:** `2026.50.0`
 
 | Patch | Details |
 |---|---|
@@ -998,7 +998,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="48" height="48" alt="">
 
-**Supported versions:** `459.0.0.50.69` `458.0.0.54.164`
+**Supported versions:** `459.0.0.50.69`
 
 | Patch | Details |
 |---|---|
@@ -1015,7 +1015,7 @@
 
 <img src="https://publicmetadata.co.uk/com.tinder" width="48" height="48" alt="">
 
-**Supported versions:** `17.47.0` `17.46.1`
+**Supported versions:** `17.47.0`
 
 | Patch | Details |
 |---|---|
@@ -1032,7 +1032,7 @@
 
 <img src="https://publicmetadata.co.uk/com.waze" width="48" height="48" alt="">
 
-**Supported versions:** `5.29.5.0`
+**Supported versions:** `5.30.0.0`
 
 | Patch | Details |
 |---|---|

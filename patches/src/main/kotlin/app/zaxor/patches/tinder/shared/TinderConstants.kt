@@ -39,7 +39,6 @@ internal object TinderConstants {
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
             AppTarget(version = "17.47.0", minSdk = 32),
-            AppTarget(version = "17.46.1", minSdk = 32),
         ),
     )
 }

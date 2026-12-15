@@ -48,7 +48,7 @@ class LocketWave14PatchesTest {
     )
 
     @Test
-    fun `all 35 Wave 14 patches target Locket 2_4_1 with unique clean names and recommended defaults`() {
+    fun `all 35 Wave 14 patches target Locket 2_5_0 with unique clean names and recommended defaults`() {
         assertEquals(35, wave14Patches.size)
         val names = mutableSetOf<String>()
         for (p in wave14Patches) {
@@ -58,7 +58,7 @@ class LocketWave14PatchesTest {
             assertTrue(p.default, "Runtime Wave 14 patch must default=true: $n")
             val compat = p.compatibility?.singleOrNull()
             assertEquals("com.locket.Locket", compat?.packageName)
-            assertTrue(compat?.targets?.any { it.version == "2.4.1" } == true, "Missing 2.4.1 target on $n")
+            assertTrue(compat?.targets?.any { it.version == "2.5.0" } == true, "Missing 2.5.0 target on $n")
         }
     }
 }

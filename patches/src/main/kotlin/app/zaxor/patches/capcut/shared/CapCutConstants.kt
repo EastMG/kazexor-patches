@@ -44,7 +44,6 @@ internal object CapCutConstants {
         signatures = setOf(CERT_BYTEDANCE, CERT_PLAY_LINEAGE),
         targets = listOf(
             AppTarget(version = "20.6.0", minSdk = 23),
-            AppTarget(version = "20.5.0", minSdk = 23),
         ),
     )
 }

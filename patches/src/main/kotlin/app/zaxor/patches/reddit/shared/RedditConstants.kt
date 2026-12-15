@@ -38,7 +38,7 @@ internal object RedditConstants {
         appIconColor = 0xFF4500,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
-            AppTarget(version = "2026.49.0", minSdk = 32),
+            AppTarget(version = "2026.50.0", minSdk = 32),
         ),
     )
 }

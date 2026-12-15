@@ -44,7 +44,6 @@ internal object FacebookConstants {
         signatures = setOf(CERT_API33, CERT_LEGACY, CERT_PLAY_LINEAGE),
         targets = listOf(
             AppTarget(version = "590.1.0.55.111", minSdk = 30),
-            AppTarget(version = "589.0.0.100.55", minSdk = 30),
         ),
     )
 }
