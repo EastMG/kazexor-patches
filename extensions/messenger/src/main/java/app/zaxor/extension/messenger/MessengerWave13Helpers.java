@@ -73,11 +73,17 @@ public final class MessengerWave13Helpers {
     };
 
     /**
-     * Built-in Meta One launcher aliases shipped inside Messenger 590.0.0.61.199 AndroidManifest.xml.
+     * Live-switchable launcher aliases: Default + 5 KazeXor Original Adaptive Vector Icons +
+     * 7 built-in Meta One launcher aliases inside Messenger AndroidManifest.xml.
      * Columns: {iconId, aliasClassName, viLabel, enLabel, previewHex}
      */
     public static final String[][] META_ONE_ICON_OPTIONS = new String[][]{
             {"default", "com.facebook.orca.auth.StartScreenActivity", "Mặc định (Messenger)", "Default (Messenger)", "#0084FF"},
+            {"kazexor_aurora", "com.facebook.orca.LauncherAliasKazeXorAurora", "KazeXor Aurora Cyan (Adaptive)", "KazeXor Aurora Cyan (Adaptive)", "#38BDF8"},
+            {"kazexor_amoled", "com.facebook.orca.LauncherAliasKazeXorAmoled", "KazeXor AMOLED Đen Tuyền", "KazeXor AMOLED Pure Black", "#111827"},
+            {"kazexor_glass", "com.facebook.orca.LauncherAliasKazeXorGlass", "KazeXor Liquid Glass", "KazeXor Liquid Glass", "#3B82F6"},
+            {"kazexor_violet", "com.facebook.orca.LauncherAliasKazeXorViolet", "KazeXor Royal Violet", "KazeXor Royal Violet", "#8B5CF6"},
+            {"kazexor_stealth", "com.facebook.orca.LauncherAliasKazeXorStealth", "KazeXor Stealth Tối Giản", "KazeXor Stealth Minimal", "#71717A"},
             {"classic_blue", "com.facebook.orca.LauncherAliasClassicBlue", "Classic Blue (Xanh cổ điển)", "Classic Blue", "#0A66FF"},
             {"vaporwave", "com.facebook.orca.LauncherAliasVaporwave", "Vaporwave (Tím hồng Neon)", "Vaporwave", "#D946EF"},
             {"fab", "com.facebook.orca.LauncherAliasFab", "Fab (Rực rỡ)", "Fab", "#F97316"},

@@ -661,9 +661,9 @@ public enum MessengerPatchFeature {
     ),
     X0R_META_ONE_APP_ICONS(
             "x0r_meta_one_app_icons", "msg_x0r_meta_one_app_icons", false, Section.APPEARANCE, true,
-            "Mở khóa 7 biểu tượng Meta One (Đổi trực tiếp)", "Unlock Meta One app icons (Live Switcher)",
-            "Mở khóa toàn bộ 7 biểu tượng Meta One ẩn sẵn trong APK (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy), chặn tự thu hồi khi thoát app và đổi trực tiếp.",
-            "Unlocks all 7 built-in Meta One launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy), blocks background auto-revert, and switches live."
+            "Bộ 12 biểu tượng KazeXor & Meta One (Đổi trực tiếp)", "KazeXor & Meta One App Icons (12 Live Icons)",
+            "Mở khóa 5 logo KazeXor Adaptive Vector độc quyền (Aurora Cyan, AMOLED Đen, Kính Lỏng, Tím Hoàng Gia, Ẩn Danh) + 7 logo Meta One, chặn tự thu hồi và đổi trực tiếp.",
+            "Unlocks 5 KazeXor Original Adaptive Vector icons (Aurora Cyan, AMOLED Black, Liquid Glass, Royal Violet, Stealth) + 7 Meta One icons, blocks auto-revert, and switches live."
     ),
     X0R_UNLOCK_HIDDEN_FEATURES(
             "x0r_unlock_hidden_features", "msg_x0r_unlock_hidden_features", false, Section.APPEARANCE, true,
