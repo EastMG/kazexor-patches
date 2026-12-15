@@ -124,6 +124,13 @@ public final class MessengerTimestampHelper {
         return "🕒 " + localStr + " · " + tag + ": " + contactStr;
     }
 
+    /** Formats a single exact timestamp as {@code HH:mm:ss} in the device local timezone. */
+    public static String formatSingleExactTime(long tsMs, String threadKey) {
+        if (tsMs <= 0L) return "";
+        TimeZone dev = TimeZone.getDefault();
+        return formatWithTz(tsMs, "HH:mm:ss", dev);
+    }
+
     /**
      * Formats exact recall + sent time string for in-chat recalled badges (e.g. {@code 04:10:15 · Gửi 04:05:24}).
      */

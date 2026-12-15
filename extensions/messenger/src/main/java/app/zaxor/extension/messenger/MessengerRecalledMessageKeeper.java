@@ -644,12 +644,15 @@ public final class MessengerRecalledMessageKeeper {
                         recallRecord.archivedPath,
                         recallRecord.durationMs,
                         recallRecord.sentTimestampMs > 0L ? recallRecord.sentTimestampMs : invokeLong(mT6nTimestamp, tombstoneVsb),
+                        recallRecord.editedTimestampMs,
                         System.currentTimeMillis(),
-                        "threadview");
-            } else if (recallRecord.recalledTimestampMs <= 0L) {
-                recallRecord = recallRecord.withRecalledTimestamp(System.currentTimeMillis(), "threadview");
+                        "threadview",
+                        recallRecord.editHistory);
             }
             boolean alreadyRecalled = MessengerRecalledVaultStore.findRecalled(msgId, offlineId) != null;
+            if (!alreadyRecalled || recallRecord.recalledTimestampMs <= 0L) {
+                recallRecord = recallRecord.withRecalledTimestamp(System.currentTimeMillis(), "threadview");
+            }
             if (MessengerSettings.isRecalledVaultLogEnabled()) {
                 recallRecord = MessengerRecalledVaultStore.recordRecalled(recallRecord);
             }
@@ -1175,12 +1178,46 @@ public final class MessengerRecalledMessageKeeper {
     }
 
     static String formatEditedMustacheBadge(MessengerRecalledVaultStore.VaultEntry entry) {
-        String orig = entry != null ? entry.originalTextBeforeEdit() : "";
+        String orig = entry != null ? formatOriginalEditChain(entry) : "";
+        String editTime = (entry != null && entry.editedTimestampMs > 0L)
+                ? MessengerTimestampHelper.formatSingleExactTime(entry.editedTimestampMs, entry.threadId)
+                : "";
+        String sentTime = (entry != null && entry.sentTimestampMs > 0L)
+                ? MessengerTimestampHelper.formatSingleExactTime(entry.sentTimestampMs, entry.threadId)
+                : "";
+        StringBuilder sb = new StringBuilder();
+        sb.append('[');
+        sb.append(MessengerI18n.t("Đã sửa", "Edited"));
+        if (!editTime.isEmpty()) sb.append(' ').append(editTime);
+        if (!sentTime.isEmpty()) {
+            sb.append(" · ").append(MessengerI18n.t("Gửi ", "Sent ")).append(sentTime);
+        }
+        if (!orig.isEmpty()) {
+            sb.append(" · ").append(MessengerI18n.t("Tin cũ: \"", "Old: \"")).append(orig).append('"');
+        }
+        sb.append(']');
+        return sb.toString();
+    }
+
+    private static String formatOriginalEditChain(MessengerRecalledVaultStore.VaultEntry entry) {
+        if (entry == null) return "";
+        if (entry.editHistory.size() >= 2) {
+            StringBuilder chain = new StringBuilder();
+            // Include all prior versions before the final current text
+            int priorCount = entry.editHistory.size() - 1;
+            for (int i = 0; i < priorCount; i++) {
+                String v = entry.editHistory.get(i).replace('\n', ' ').trim();
+                if (v.isEmpty()) continue;
+                if (chain.length() > 0) chain.append(" → ");
+                chain.append(v);
+            }
+            String res = chain.toString();
+            if (res.length() > 140) res = res.substring(0, 139) + "…";
+            return res;
+        }
+        String orig = entry.originalTextBeforeEdit().replace('\n', ' ').trim();
         if (orig.length() > 140) orig = orig.substring(0, 139) + "…";
-        orig = orig.replace('\n', ' ');
-        return MessengerI18n.t(
-                "[Đã sửa · Gốc: \"" + orig + "\"]",
-                "[Edited · Orig: \"" + orig + "\"]");
+        return orig;
     }
 
     static String formatTranslatedMustacheBadge(String translated) {
@@ -1812,14 +1849,29 @@ public final class MessengerRecalledMessageKeeper {
     static SpannableStringBuilder buildBadgedText(String originalText, MessengerRecalledVaultStore.VaultEntry entry) {
         String custom = MessengerSettings.getRecalledCustomLabel();
         String base = (custom != null && !custom.isEmpty()) ? custom : MessengerI18n.t("Đã thu hồi", "Recalled");
+        boolean showExact = entry != null && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS);
+        String sentStr = showExact && entry.sentTimestampMs > 0L
+                ? MessengerTimestampHelper.formatSingleExactTime(entry.sentTimestampMs, entry.threadId) : "";
+        String editStr = showExact && entry.editedTimestampMs > 0L
+                ? MessengerTimestampHelper.formatSingleExactTime(entry.editedTimestampMs, entry.threadId) : "";
+        String recallStr = showExact && entry.recalledTimestampMs > 0L
+                ? MessengerTimestampHelper.formatSingleExactTime(entry.recalledTimestampMs, entry.threadId) : "";
+
         String badge;
-        if (entry != null && MessengerSettings.isActive(MessengerPatchFeature.EXACT_MESSAGE_TIMESTAMPS)) {
-            String tsInfo = MessengerTimestampHelper.formatRecalledInlineTime(
-                    entry.recalledTimestampMs, entry.sentTimestampMs, entry.threadId);
-            badge = tsInfo.isEmpty() ? ("[" + base + "]") : ("[" + base + " · " + tsInfo + "]");
+        if (showExact) {
+            StringBuilder b = new StringBuilder("[");
+            if (entry.isEdited() && !editStr.isEmpty()) {
+                b.append(MessengerI18n.t("Sửa ", "Edited ")).append(editStr).append(" · ");
+            }
+            b.append(base);
+            if (!recallStr.isEmpty()) b.append(' ').append(recallStr);
+            if (!sentStr.isEmpty()) b.append(" · ").append(MessengerI18n.t("Gửi ", "Sent ")).append(sentStr);
+            b.append(']');
+            badge = b.toString();
         } else {
             badge = "[" + base + "]";
         }
+
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         ssb.append(originalText != null ? originalText : "");
         int bodyEnd = ssb.length();
@@ -1831,6 +1883,20 @@ public final class MessengerRecalledMessageKeeper {
             }
             if (MessengerSettings.isRecalledStrikeBodyEnabled()) {
                 ssb.setSpan(new StrikethroughSpan(), 0, bodyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        // Show original/previous versions right inside the recalled bubble when the message was edited before unsend
+        if (entry != null && entry.isEdited()) {
+            String priorChain = formatOriginalEditChain(entry);
+            if (!priorChain.isEmpty()) {
+                if (ssb.length() > 0) ssb.append('\n');
+                int eStart = ssb.length();
+                String oldLine = MessengerI18n.t("↳ Tin cũ: \"", "↳ Old: \"") + priorChain + "\"";
+                ssb.append(oldLine);
+                int eEnd = ssb.length();
+                ssb.setSpan(new ForegroundColorSpan(BADGE_AMBER), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new StyleSpan(Typeface.BOLD), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                ssb.setSpan(new RelativeSizeSpan(0.84f), eStart, eEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
         if (ssb.length() > 0) ssb.append('\n');

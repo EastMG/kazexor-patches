@@ -109,10 +109,12 @@ public class MessengerWave6Test {
         assertEquals(1, MessengerRecalledVaultStore.listEntries("", MessengerRecalledVaultStore.CAT_ALL, "t:ONE_TO_ONE:10:20").size());
         assertEquals(1, MessengerRecalledVaultStore.listEntries("", MessengerRecalledVaultStore.CAT_ALL, "t:ONE_TO_ONE:10:99").size());
 
-        // Amber edited mustache badge + anti-suppression
+        // Amber edited mustache badge + exact edit timestamp + original text chain
         String editBadge = MessengerRecalledMessageKeeper.formatEditedMustacheBadge(reloaded);
-        assertTrue(editBadge.contains("[Đã sửa · Gốc:"));
+        assertTrue(editBadge.contains("[Đã sửa"));
+        assertTrue(editBadge.contains("Tin cũ:"));
         assertTrue(editBadge.contains("Hẹn 7h tối nhé"));
+        assertTrue(reloaded.editedTimestampMs > 0L);
 
         // Regression: sentinel offlineId ("0") must NEVER cross-match unrelated messages or cause false [Đã sửa]
         assertFalse(MessengerRecalledVaultStore.isUsableOfflineId("0"));
