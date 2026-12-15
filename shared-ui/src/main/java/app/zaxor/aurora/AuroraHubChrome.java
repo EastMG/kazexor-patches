@@ -642,7 +642,15 @@ public final class AuroraHubChrome {
         String addDesc = AuroraI18n.s(lang, AuroraGlobalStrings.K_ADD_FAVORITE);
         String removeDesc = AuroraI18n.s(lang, AuroraGlobalStrings.K_REMOVE_FAVORITE);
         int activeStarColor = AuroraTokens.ensureReadableInk(p.dark ? 0xFFFBBF24 : 0xFFB45309, p.cardBase, 4.5);
-        final boolean[] fav = { AuroraConfig.isFavorite(ctx, featureId) };
+        return makeFavoriteStarButton(ctx, p, featureId, AuroraConfig.isFavorite(ctx, featureId),
+            addDesc, removeDesc, activeStarColor, onToggled);
+    }
+
+    /** Fast-path overload accepting pre-resolved i18n strings, contrast color, and favorite membership. */
+    public static View makeFavoriteStarButton(Context ctx, AuroraTokens.AuroraPalette p,
+            String featureId, boolean initialFav, String addDesc, String removeDesc,
+            int activeStarColor, Runnable onToggled) {
+        final boolean[] fav = { initialFav };
         TextView star = new TextView(ctx);
         star.setText(fav[0] ? "★" : "☆");
         star.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);

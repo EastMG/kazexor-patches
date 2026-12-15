@@ -99,6 +99,8 @@ public final class ZaloUi {
 
     /** Lock-free caches eliminating hundreds of Binder IPC, reflection, and resources.arsc scans on Settings open. */
     private static final ConcurrentHashMap<String, Integer> ZDS_ICON_ID_CACHE = new ConcurrentHashMap<>(128);
+    private static final ConcurrentHashMap<String, Drawable.ConstantState> ZDS_ICON_STATE_CACHE = new ConcurrentHashMap<>(128);
+    private static final ConcurrentHashMap<String, Integer> CHEVRON_ID_CACHE = new ConcurrentHashMap<>(4);
     private static final ConcurrentHashMap<String, Integer> COLOR_RES_ID_CACHE = new ConcurrentHashMap<>(32);
     private static volatile String cachedHostVersion;
     private static volatile Constructor<?> cachedRobotoCtor;
@@ -106,7 +108,7 @@ public final class ZaloUi {
     private static volatile AuroraTokens.AuroraPalette cachedPalette;
     private static volatile boolean cachedPaletteDark;
     private static volatile long cachedPaletteTimestampMs;
-    private static final long PALETTE_CACHE_TTL_MS = 250L;
+    private static final long PALETTE_CACHE_TTL_MS = 1500L;
 
     /** Clears the short-lived Aurora palette cache immediately after a theme/language change. */
     public static void invalidatePaletteCache() {
@@ -347,28 +349,7 @@ public final class ZaloUi {
     }
 
     private static TextView label(Context context, String value, boolean darkMode) {
-        TextView text = null;
-        if (!robotoCtorResolved) {
-            robotoCtorResolved = true;
-            try {
-                cachedRobotoCtor = Class.forName("com.zing.zalo.ui.widget.RobotoTextView")
-                        .getConstructor(Context.class);
-            } catch (ReflectiveOperationException | ClassCastException | SecurityException failure) {
-                ZaxorLog.swallowedOnce(Patch.CORE, "ZaloUi", "RobotoTextView unavailable, using TextView", failure);
-                cachedRobotoCtor = null;
-            }
-        }
-        Constructor<?> ctor = cachedRobotoCtor;
-        if (ctor != null) {
-            try {
-                text = (TextView) ctor.newInstance(context);
-            } catch (ReflectiveOperationException | ClassCastException | SecurityException failure) {
-                ZaxorLog.swallowedOnce(Patch.CORE, "ZaloUi", "RobotoTextView instantiation failed, using TextView", failure);
-            }
-        }
-        if (text == null) {
-            text = new TextView(context);
-        }
+        TextView text = new TextView(context);
         text.setText(ZaloEnv.localizeIfTurkish(context, value));
         text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         text.setTextColor(textColor(context, darkMode));
@@ -435,8 +416,16 @@ public final class ZaloUi {
         wrapper.setTag(ROW_TITLE_KEY, text);
         if (chevron) {
             ImageView trailing = new ImageView(context);
-            int chevronId = context.getResources().getIdentifier(
-                    "zds_ic_chevron_right_line_16", "drawable", context.getPackageName());
+            String pkgName = context.getPackageName();
+            Integer cachedChevron = CHEVRON_ID_CACHE.get(pkgName);
+            int chevronId;
+            if (cachedChevron != null) {
+                chevronId = cachedChevron;
+            } else {
+                chevronId = context.getResources().getIdentifier(
+                        "zds_ic_chevron_right_line_16", "drawable", pkgName);
+                CHEVRON_ID_CACHE.putIfAbsent(pkgName, chevronId);
+            }
             if (chevronId != 0) {
                 trailing.setImageResource(chevronId);
                 if (p != null) {
@@ -945,7 +934,17 @@ public final class ZaloUi {
         }
         if (id == 0) return null;
         try {
-            Drawable icon = context.getDrawable(id);
+            Drawable.ConstantState state = ZDS_ICON_STATE_CACHE.get(cacheKey);
+            Drawable icon;
+            if (state != null) {
+                icon = state.newDrawable(context.getResources());
+            } else {
+                icon = context.getDrawable(id);
+                if (icon != null) {
+                    Drawable.ConstantState cs = icon.getConstantState();
+                    if (cs != null) ZDS_ICON_STATE_CACHE.putIfAbsent(cacheKey, cs);
+                }
+            }
             if (icon == null) return null;
             icon = icon.mutate();
             icon.setTint(accentColor(darkMode));
