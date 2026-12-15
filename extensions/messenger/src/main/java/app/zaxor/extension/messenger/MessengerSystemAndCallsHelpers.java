@@ -239,11 +239,40 @@ public final class MessengerSystemAndCallsHelpers {
         }
     }
 
+    static boolean isCallActivityClassName(String className) {
+        if (className == null || className.isEmpty()) return false;
+        String lower = className.toLowerCase(Locale.ROOT);
+        if (lower.contains("settings") || lower.contains("preference") || lower.contains("history")) {
+            return false;
+        }
+        return lower.contains("incallactivity")
+                || lower.contains("rtccallactivity")
+                || lower.contains("voipactivity")
+                || lower.contains("videocallactivity")
+                || lower.endsWith(".callactivity");
+    }
+
     public static void onActivityResumedForCalls(Activity activity) {
-        if (!callInProgress || activity == null) return;
+        if (activity == null) return;
+        boolean isCallAct = isCallActivityClassName(activity.getClass().getName());
+        if (isCallAct && !callInProgress) {
+            callInProgress = true;
+            callStartMs = System.currentTimeMillis();
+        }
+        if (!callInProgress) return;
         if (MessengerSettings.isActive(MessengerPatchFeature.RECORD_CALLS)) {
             attachCallRecordPill(activity);
         }
+    }
+
+    public static void onActivityDestroyedForCalls(Activity activity) {
+        if (activity == null) return;
+        if (!isCallActivityClassName(activity.getClass().getName())) return;
+        callInProgress = false;
+        if (RECORDING_ACTIVE.compareAndSet(true, false)) {
+            flushAndSaveCallRecording();
+        }
+        MAIN.post(MessengerSystemAndCallsHelpers::detachCallOverlays);
     }
 
     private static void attachCallRecordPillToCurrent() {
@@ -396,6 +425,16 @@ public final class MessengerSystemAndCallsHelpers {
                 || (nearFile != null && nearFile.isFile() && nearFile.length() > 0);
         boolean hasVideo = videoFile != null && videoFile.isFile() && videoFile.length() > 0;
         if (!hasAudio && !hasVideo) {
+            MessengerLogger.w("flushAndSaveCallRecording: no captured frames or PCM audio (frames="
+                    + MessengerCallVideoRecorder.getLastFrameCount()
+                    + ", lastVideoError=" + MessengerCallVideoRecorder.getLastErrorReason() + ")");
+            Context toastCtx = MessengerSettings.getAppContext();
+            if (toastCtx != null) {
+                MAIN.post(() -> Toast.makeText(toastCtx, MessengerI18n.t(
+                        "Không thu được khung hình/âm thanh cuộc gọi (xem Aurora Diagnostics).",
+                        "No call video frames or audio captured (check Aurora Diagnostics)."),
+                        Toast.LENGTH_SHORT).show());
+            }
             if (farFile != null) { //noinspection ResultOfMethodCallIgnored
                 farFile.delete();
             }
@@ -419,9 +458,15 @@ public final class MessengerSystemAndCallsHelpers {
                             ctx, mp4Name, videoFile, farFile, nearFile, rate, stereo);
                     if (savedMp4) {
                         MAIN.post(() -> Toast.makeText(ctx, MessengerI18n.t(
-                                "Đã lưu video cuộc gọi: " + mp4Name,
-                                "Saved call video: " + mp4Name), Toast.LENGTH_SHORT).show());
+                                "Đã lưu video cuộc gọi: Movies/MessengerAurora/" + mp4Name,
+                                "Saved call video: Movies/MessengerAurora/" + mp4Name), Toast.LENGTH_LONG).show());
                         return;
+                    }
+                    MessengerLogger.w("flushAndSaveCallRecording: muxAndSaveMp4NonRoot returned false for " + mp4Name);
+                    if (!hasAudio) {
+                        MAIN.post(() -> Toast.makeText(ctx, MessengerI18n.t(
+                                "Không thể lưu video cuộc gọi vào Movies/MessengerAurora.",
+                                "Failed to save call video to Movies/MessengerAurora."), Toast.LENGTH_SHORT).show());
                     }
                 }
                 if (hasAudio) {

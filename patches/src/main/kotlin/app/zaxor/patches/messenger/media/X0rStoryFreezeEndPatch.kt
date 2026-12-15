@@ -15,6 +15,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.zaxor.patches.messenger.settings.messengerSettingsMenuPatch
 import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_MEDIA
@@ -117,6 +120,51 @@ val x0rStoryFreezeEndPatch = bytecodePatch(
         }
         if (listenerHooks == 0) {
             throw PatchException("X0R Story freeze: missing ValueAnimator.addListener hook site in $MONTAGE_PROGRESS_VIEW")
+        }
+
+        // Also structurally discover MontageProgressIndicatorView's 1-method onFinish()V listener interface
+        // and guard every concrete implementation of onFinish()V so neither timer nor video-completion
+        // callbacks can auto-advance past the current Story when Story Freeze is ON (#169).
+        val finishListenerInterfaces = HashSet<String>()
+        for (field in progressCls.fields) {
+            val fType = field.type
+            if (!fType.startsWith("L") || fType.startsWith("Landroid/") || fType.startsWith("Ljava/")) continue
+            val ifaceDef = classDefByOrNull(fType) ?: continue
+            if (!AccessFlags.INTERFACE.isSet(ifaceDef.accessFlags)) continue
+            val methods = ifaceDef.methods.toList()
+            if (methods.size == 1 &&
+                methods[0].name == "onFinish" &&
+                methods[0].parameterTypes.isEmpty() &&
+                methods[0].returnType == "V"
+            ) {
+                finishListenerInterfaces.add(fType)
+            }
+        }
+        if (finishListenerInterfaces.isNotEmpty()) {
+            val implTypes = ArrayList<String>()
+            classDefForEach { cls ->
+                if (cls.interfaces.any { it in finishListenerInterfaces }) {
+                    implTypes.add(cls.type)
+                }
+            }
+            for (implType in implTypes) {
+                val mutImpl = mutableClassDefBy(implType)
+                for (m in mutImpl.methods) {
+                    if (m.name == "onFinish" && m.parameterTypes.isEmpty() && m.returnType == "V") {
+                        m.addInstructionsWithLabels(
+                            0,
+                            """
+                                invoke-static {}, $WAVE7_CLASS->isStoryFreezeEnabled()Z
+                                move-result v0
+                                if-eqz v0, :zaxor_allow_on_finish
+                                return-void
+                                :zaxor_allow_on_finish
+                                nop
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            }
         }
     }
 }

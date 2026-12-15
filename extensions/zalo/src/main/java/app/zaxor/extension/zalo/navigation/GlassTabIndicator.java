@@ -657,18 +657,29 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
                 }
             }
 
+            boolean hideRedDots = app.zaxor.extension.zalo.extras.ZaxorExtras.isDiscoveryRedDotsHidden();
+            boolean isMessagesTab = (msgTabId != 0 && tab.getId() == msgTabId);
+            if (hideRedDots && !isMessagesTab) {
+                hideNavRedDotViews(tab, label, icon, activeIcon);
+            }
             TextView badge = findTabBadgeTextView(tab, unreadId, label);
             if (badge != null && badge.isShown() && !TextUtils.isEmpty(badge.getText())) {
-                View visualIcon = (activeIcon != null && activeIcon.isShown() && activeIcon.getWidth() > 0)
-                    ? activeIcon : icon;
-                float[] anchored = styleAndAnchorDockBadge(
-                    badge, visualIcon, slotCenterX, tabCenterY,
-                    dockLeft, dockTop, dockRight, dockBottom, density, dark);
-                if (msgTabId != 0 && tab.getId() == msgTabId && anchored != null) {
-                    hasMsgGlow = true;
-                    msgBadgeCx = anchored[0];
-                    msgBadgeCy = anchored[1];
-                    msgBadgeSpan = anchored[2];
+                String badgeStr = badge.getText().toString().trim();
+                boolean isDotOrNewBadge = "N".equalsIgnoreCase(badgeStr) || "•".equals(badgeStr) || ".".equals(badgeStr);
+                if (hideRedDots && (!isMessagesTab || isDotOrNewBadge)) {
+                    badge.setVisibility(View.GONE);
+                } else {
+                    View visualIcon = (activeIcon != null && activeIcon.isShown() && activeIcon.getWidth() > 0)
+                        ? activeIcon : icon;
+                    float[] anchored = styleAndAnchorDockBadge(
+                        badge, visualIcon, slotCenterX, tabCenterY,
+                        dockLeft, dockTop, dockRight, dockBottom, density, dark);
+                    if (isMessagesTab && anchored != null) {
+                        hasMsgGlow = true;
+                        msgBadgeCx = anchored[0];
+                        msgBadgeCy = anchored[1];
+                        msgBadgeSpan = anchored[2];
+                    }
                 }
             }
         }
@@ -681,6 +692,28 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
             host.setUnreadGlow(cx, cy, radius);
         } else {
             host.setUnreadGlow(0f, 0f, 0f);
+        }
+    }
+
+    private static void hideNavRedDotViews(View node, View label, View icon, View activeIcon) {
+        if (node == null || node == label || node == icon || node == activeIcon) return;
+        int id = node.getId();
+        if (id != View.NO_ID && id != 0) {
+            try {
+                String entry = node.getResources().getResourceEntryName(id).toLowerCase(java.util.Locale.ROOT);
+                if (entry.contains("reddot") || entry.contains("badge_dot") || entry.contains("badge") || entry.endsWith("_dot")) {
+                    if (node.getVisibility() != View.GONE) {
+                        node.setVisibility(View.GONE);
+                    }
+                    return;
+                }
+            } catch (Throwable ignored) { }
+        }
+        if (node instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) node;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                hideNavRedDotViews(vg.getChildAt(i), label, icon, activeIcon);
+            }
         }
     }
 

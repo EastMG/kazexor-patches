@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.151.0** (`main`) · **892 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.152.0-dev.3** (`dev`) · **892 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -41,7 +41,7 @@
 
 <img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
 
-**Supported versions:** `20.5.0`
+**Supported versions:** `20.6.0` `20.5.0`
 
 | Patch | Details |
 |---|---|
@@ -75,7 +75,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.katana" width="48" height="48" alt="">
 
-**Supported versions:** `589.0.0.100.55`
+**Supported versions:** `590.1.0.55.111` `589.0.0.100.55`
 
 | Patch | Details |
 |---|---|
@@ -521,7 +521,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.4.1` `2.2.3`
+**Supported versions:** `2.5.0` `2.4.1` `2.2.3`
 
 | Patch | Details |
 |---|---|
@@ -997,7 +997,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="48" height="48" alt="">
 
-**Supported versions:** `458.0.0.54.164`
+**Supported versions:** `459.0.0.50.69` `458.0.0.54.164`
 
 | Patch | Details |
 |---|---|
@@ -1014,7 +1014,7 @@
 
 <img src="https://publicmetadata.co.uk/com.tinder" width="48" height="48" alt="">
 
-**Supported versions:** `17.46.1`
+**Supported versions:** `17.47.0` `17.46.1`
 
 | Patch | Details |
 |---|---|

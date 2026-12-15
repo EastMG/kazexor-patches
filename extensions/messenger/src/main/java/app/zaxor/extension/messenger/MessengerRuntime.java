@@ -244,6 +244,7 @@ public final class MessengerRuntime {
             @Override
             public void onActivityDestroyed(Activity activity) {
                 MessengerAppLock.onActivityDestroyed(activity);
+                MessengerSystemAndCallsHelpers.onActivityDestroyedForCalls(activity);
                 MessengerSettingsDialog.dismissForActivity(activity);
             }
         });
