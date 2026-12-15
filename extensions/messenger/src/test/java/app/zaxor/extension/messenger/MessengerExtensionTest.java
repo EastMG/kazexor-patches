@@ -326,7 +326,8 @@ public class MessengerExtensionTest {
         int[] dims = MessengerCallVideoRecorder.computeAlignedDimensions(1280, 2772);
         assertEquals(0, dims[0] % 16);
         assertEquals(0, dims[1] % 16);
-        assertTrue(Math.max(dims[0], dims[1]) <= 720);
+        assertTrue(Math.max(dims[0], dims[1]) <= 1280);
+        assertTrue(Math.max(dims[0], dims[1]) >= 1024);
         assertEquals(android.media.MediaCodec.BUFFER_FLAG_KEY_FRAME,
                 MessengerCallVideoRecorder.sanitizeMuxerFlags(android.media.MediaExtractor.SAMPLE_FLAG_SYNC | 4));
         assertEquals(0, MessengerCallVideoRecorder.sanitizeMuxerFlags(4));
