@@ -37,7 +37,6 @@ import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.ReplacementSpan;
-import android.text.style.ReplacementSpan;
 import android.text.style.StrikethroughSpan;
 import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
@@ -807,25 +806,27 @@ public final class MessengerRecalledMessageKeeper {
 
     private static final int META_TIME_COLOR = 0xFF8A94A6;
     private static final int OLD_TEXT_COLOR = 0xFF64748B;
-    private static final int PILL_ORIG_BG = 0xE60C2D48;
-    private static final int PILL_ORIG_STROKE = 0xFF38BDF8;
+    private static final int PILL_ORIG_BG = 0x2A38BDF8;
+    private static final int PILL_ORIG_STROKE = 0xD938BDF8;
     private static final int PILL_ORIG_DOT = 0xFF38BDF8;
-    private static final int PILL_ORIG_TEXT = 0xFFFFFFFF;
-    private static final int PILL_EDIT_BG = 0xE63B2405;
-    private static final int PILL_EDIT_STROKE = 0xFFFBBF24;
+    private static final int PILL_ORIG_TEXT = 0xFFF0F9FF;
+    private static final int PILL_EDIT_BG = 0x2AFBBF24;
+    private static final int PILL_EDIT_STROKE = 0xD9FBBF24;
     private static final int PILL_EDIT_DOT = 0xFFFBBF24;
-    private static final int PILL_EDIT_TEXT = 0xFFFFFFFF;
-    private static final int PILL_RECALL_BG = 0xE63D0A1A;
-    private static final int PILL_RECALL_STROKE = 0xFFFB7185;
+    private static final int PILL_EDIT_TEXT = 0xFFFFFBEB;
+    private static final int PILL_RECALL_BG = 0x2AFB7185;
+    private static final int PILL_RECALL_STROKE = 0xD9FB7185;
     private static final int PILL_RECALL_DOT = 0xFFFB7185;
-    private static final int PILL_RECALL_TEXT = 0xFFFFFFFF;
-    private static final int PILL_TIME_BG = 0xD90F172A;
-    private static final int PILL_TIME_STROKE = 0xAA38BDF8;
+    private static final int PILL_RECALL_TEXT = 0xFFFFF1F2;
+    private static final int PILL_TIME_BG = 0x2294A3B8;
+    private static final int PILL_TIME_STROKE = 0xB338BDF8;
     private static final int PILL_TIME_DOT = 0xFF38BDF8;
-    private static final int PILL_TIME_TEXT = 0xFFE2E8F0;
+    private static final int PILL_TIME_TEXT = 0xFFF1F5F9;
 
     /**
-     * Futuristic high-contrast Neon Glass stadium pill rendered directly inside Messenger chat bubbles.
+     * Futuristic translucent Liquid Glass Neon stadium pill rendered directly inside Messenger bubbles.
+     * Combines genuine frosted translucency, top-edge glass specular sheen, soft neon bloom + crisp
+     * permanent rim, glowing status dot, and adaptive text contrast for both Light & Dark chat bubbles.
      * Expands FontMetricsInt so top/bottom neon rims are NEVER clipped across stacked lines.
      * Scales proportionally with text size (zero Resources dependency, 100% API 26+ & pure-JVM safe).
      */
@@ -848,6 +849,13 @@ public final class MessengerRecalledMessageKeeper {
             return Math.max(20f, paint.getTextSize() * sizeRatio);
         }
 
+        private static int adaptiveLightSurfaceText(int strokeArgb) {
+            int r = Math.round(((strokeArgb >> 16) & 0xFF) * 0.50f);
+            int g = Math.round(((strokeArgb >> 8) & 0xFF) * 0.46f);
+            int b = Math.round((strokeArgb & 0xFF) * 0.56f);
+            return 0xFF000000 | (r << 16) | (g << 8) | b;
+        }
+
         @Override
         public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
             float origSize = paint.getTextSize();
@@ -856,16 +864,16 @@ public final class MessengerRecalledMessageKeeper {
             paint.setTextSize(sz);
             paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             float textW = paint.measureText(text, start, end);
-            float padH = sz * 0.66f;
-            float dotSpace = sz * 0.60f;
-            int padVPx = Math.max(6, Math.round(sz * 0.34f));
+            float padH = sz * 0.68f;
+            float dotSpace = sz * 0.62f;
+            int padVPx = Math.max(6, Math.round(sz * 0.36f));
             if (fm != null) {
                 Paint.FontMetricsInt sfm = paint.getFontMetricsInt();
                 if (sfm != null) {
                     fm.ascent = Math.min(fm.ascent, sfm.ascent - padVPx);
                     fm.descent = Math.max(fm.descent, sfm.descent + padVPx);
-                    fm.top = Math.min(fm.top, fm.ascent - 2);
-                    fm.bottom = Math.max(fm.bottom, fm.descent + 2);
+                    fm.top = Math.min(fm.top, fm.ascent - 3);
+                    fm.bottom = Math.max(fm.bottom, fm.descent + 3);
                 }
             }
             int total = Math.round(textW + padH * 2f + dotSpace);
@@ -882,7 +890,13 @@ public final class MessengerRecalledMessageKeeper {
             Paint.Style origStyle = paint.getStyle();
             float origStroke = paint.getStrokeWidth();
             Typeface origTf = paint.getTypeface();
+            Shader origShader = paint.getShader();
             boolean origAa = paint.isAntiAlias();
+
+            int hostR = (origColor >> 16) & 0xFF;
+            int hostG = (origColor >> 8) & 0xFF;
+            int hostB = origColor & 0xFF;
+            boolean hostIsDarkText = (hostR * 299 + hostG * 587 + hostB * 114) < 140_000;
 
             float sz = scaledTextSize(paint);
             paint.setAntiAlias(true);
@@ -891,41 +905,69 @@ public final class MessengerRecalledMessageKeeper {
 
             Paint.FontMetrics pf = paint.getFontMetrics();
             float textH = pf.descent - pf.ascent;
-            float padH = sz * 0.66f;
+            float padH = sz * 0.68f;
             float padV = sz * 0.28f;
-            float dotR = Math.max(3f, sz * 0.17f);
-            float dotSpace = sz * 0.60f;
+            float dotR = Math.max(2.8f, sz * 0.16f);
+            float dotSpace = sz * 0.62f;
             float textW = paint.measureText(text, start, end);
             float pillW = textW + padH * 2f + dotSpace;
             float pillH = textH + padV * 2f;
             float centerY = (top + bottom) * 0.5f;
-            float strokeW = Math.max(2f, sz * 0.08f);
-            float halfS = strokeW * 0.5f;
-            float rectTop = centerY - pillH * 0.5f + halfS;
-            float rectBottom = centerY + pillH * 0.5f - halfS;
-            float radius = (rectBottom - rectTop) * 0.5f;
+            float strokeW = Math.max(1.8f, sz * 0.068f);
+            float inset = strokeW * 1.1f;
+            float rectTop = centerY - pillH * 0.5f + inset;
+            float rectBottom = centerY + pillH * 0.5f - inset;
+            float radius = Math.max(1f, (rectBottom - rectTop) * 0.5f);
 
-            RectF rect = new RectF(x + halfS, rectTop, x + pillW - halfS, rectBottom);
+            RectF rect = new RectF(x + inset, rectTop, x + pillW - inset, rectBottom);
 
-            // Deep obsidian-tinted glass fill (high contrast on light, dark, and Messenger blue bubbles)
+            // 1. True translucent tinted glass body
+            paint.setShader(null);
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(bgColor);
             canvas.drawRoundRect(rect, radius, radius, paint);
 
-            // Crisp permanent neon rim
+            // 2. Liquid Glass top-to-bottom crystal specular sheen
+            int sheenTop = hostIsDarkText ? 0x52FFFFFF : 0x33FFFFFF;
+            int sheenBot = hostIsDarkText ? 0x10FFFFFF : 0x06FFFFFF;
+            paint.setShader(new LinearGradient(0f, rectTop, 0f, rectBottom,
+                    sheenTop, sheenBot, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(rect, radius, radius, paint);
+            paint.setShader(null);
+
+            // 3. Soft outer neon bloom halo
             paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeW * 2.2f);
+            paint.setColor((strokeColor & 0x00FFFFFF) | 0x34000000);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+
+            // 4. Crisp permanent neon rim
             paint.setStrokeWidth(strokeW);
             paint.setColor(strokeColor);
             canvas.drawRoundRect(rect, radius, radius, paint);
 
-            // Glowing status dot
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(dotColor);
-            float dotCx = x + padH + dotR;
-            canvas.drawCircle(dotCx, centerY, dotR, paint);
+            // 5. Inner delicate glass highlight edge
+            float innerInset = strokeW * 0.75f;
+            RectF innerRect = new RectF(
+                    rect.left + innerInset, rect.top + innerInset,
+                    rect.right - innerInset, rect.bottom - innerInset);
+            float innerRadius = Math.max(1f, (innerRect.bottom - innerRect.top) * 0.5f);
+            paint.setStrokeWidth(Math.max(1f, strokeW * 0.45f));
+            paint.setColor(hostIsDarkText ? 0x66FFFFFF : 0x3DFFFFFF);
+            canvas.drawRoundRect(innerRect, innerRadius, innerRadius, paint);
 
-            // Crisp pill label
-            paint.setColor(textColor);
+            // 6. Glowing status dot (soft bloom + solid core + pinpoint glint)
+            float dotCx = x + padH + dotR;
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor((dotColor & 0x00FFFFFF) | 0x48000000);
+            canvas.drawCircle(dotCx, centerY, dotR * 1.8f, paint);
+            paint.setColor(dotColor);
+            canvas.drawCircle(dotCx, centerY, dotR, paint);
+            paint.setColor(0xCCFFFFFF);
+            canvas.drawCircle(dotCx - dotR * 0.28f, centerY - dotR * 0.28f, dotR * 0.34f, paint);
+
+            // 7. Adaptive razor-sharp pill label (dark jewel tone on light bubbles, luminous white on dark/blue bubbles)
+            paint.setColor(hostIsDarkText ? adaptiveLightSurfaceText(strokeColor) : textColor);
             float textX = x + padH + dotSpace;
             float textBaseline = centerY - (pf.ascent + pf.descent) * 0.5f;
             canvas.drawText(text, start, end, textX, textBaseline, paint);
@@ -935,6 +977,7 @@ public final class MessengerRecalledMessageKeeper {
             paint.setStyle(origStyle);
             paint.setStrokeWidth(origStroke);
             paint.setTypeface(origTf);
+            paint.setShader(origShader);
             paint.setAntiAlias(origAa);
         }
     }
