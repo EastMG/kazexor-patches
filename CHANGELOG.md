@@ -1,3 +1,15 @@
+## [1.152.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.151.0...v1.152.0) (2026-12-15)
+
+### ✨ New Features
+
+* **compat:** validate & update targets for Locket 2.5.0, Facebook 590.1, Tinder 17.47, Threads 459, CapCut 20.6 ([8a1c504](https://github.com/k4z3x0r/kazexor-patches/commit/8a1c504d464bcecba0f6bc25563e42e4fea97a8a))
+
+### 🐛 Bug Fixes
+
+* **messenger:** harden call video recording lifecycle, PixelCopy fallback, and diagnostics (Refs [#235](https://github.com/k4z3x0r/kazexor-patches/issues/235)) ([7568e57](https://github.com/k4z3x0r/kazexor-patches/commit/7568e578c671acada785995ced32f13a394d04da))
+* **release:** verify the published digest and record both channels with the update manifest ([ea5a742](https://github.com/k4z3x0r/kazexor-patches/commit/ea5a74283b02c7e8b906429b738901ae2ac8f39d))
+* **zalo,messenger:** use native rounded FrameLayout for [#204](https://github.com/k4z3x0r/kazexor-patches/issues/204) popover card, suppress nav red dots, and guard Story onFinish()V for [#169](https://github.com/k4z3x0r/kazexor-patches/issues/169) ([0e1d9bc](https://github.com/k4z3x0r/kazexor-patches/commit/0e1d9bcac3777e4729ba23cddb568f45c0672d49))
+
 ## [1.152.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0-dev.2...v1.152.0-dev.3) (2026-12-15)
 
 ### 🐛 Bug Fixes

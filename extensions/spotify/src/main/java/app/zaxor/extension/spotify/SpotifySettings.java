@@ -117,6 +117,7 @@ public final class SpotifySettings {
     public static void markApplied(String featureId) {
         if (featureId != null && !featureId.isEmpty()) {
             APPLIED_FEATURES.add(featureId);
+            if ("podcast_sponsors".equals(featureId)) PodcastSponsors.sync();
         }
     }
 
@@ -175,6 +176,7 @@ public final class SpotifySettings {
 
     public static void setMasterPaused(boolean paused) {
         putBoolean(KEY_PAUSED, paused);
+        PodcastSponsors.sync();
     }
 
     /**
@@ -223,6 +225,7 @@ public final class SpotifySettings {
     public static void setFeatureToggledOn(SpotifyPatchFeature feature, boolean enabled) {
         if (feature == null || feature.prefKey == null) return;
         putBoolean(feature.prefKey, enabled);
+        if (feature == SpotifyPatchFeature.PODCAST_SPONSORS) PodcastSponsors.sync();
         if (feature == SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO) {
             SpotifyProAudioSuite.refreshAccentCache();
         }
