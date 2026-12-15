@@ -67,6 +67,10 @@ public final class NetflixSubtitlePickerActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PICK_SUBTITLE && resultCode == RESULT_OK && data != null && data.getData() != null) {
             Uri uri = data.getData();
+            if (!app.zaxor.aurora.ExternalDocument.accepts(this, uri)) {
+                finish();
+                return;
+            }
             String label = resolveDisplayName(uri);
             String raw = readBoundedSubtitleText(uri);
             if (raw != null && !raw.isEmpty()) {

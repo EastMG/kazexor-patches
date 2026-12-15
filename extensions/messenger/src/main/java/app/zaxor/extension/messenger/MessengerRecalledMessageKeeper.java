@@ -1418,8 +1418,10 @@ public final class MessengerRecalledMessageKeeper {
     public static Object onInboxSnippetBuilt(Object threadSummary, Object snippetBox) {
         if (threadSummary == null || snippetBox == null) return snippetBox;
         try {
+            if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
+                    || !MessengerSettings.isRecalledInboxSnippetEnabled()) return snippetBox;
             ensureReflection(snippetBox.getClass().getClassLoader());
-            String threadKey = extractThreadKeyFromSummary(threadSummary);
+            String threadKey = MessengerRecalledVaultStore.checkedThreadKey(extractThreadKeyFromSummary(threadSummary));
             if (threadKey.isEmpty()) return snippetBox;
 
             CharSequence rawCs = readSnippetCharSeq(snippetBox);
@@ -1429,11 +1431,6 @@ public final class MessengerRecalledMessageKeeper {
 
             if (!isUnsentSnippetText(rawStr)) {
                 MessengerRecalledVaultStore.recordLiveThreadSnippet(threadKey, rawStr);
-                return snippetBox;
-            }
-
-            if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)
-                    || !MessengerSettings.isRecalledInboxSnippetEnabled()) {
                 return snippetBox;
             }
 
@@ -1485,7 +1482,7 @@ public final class MessengerRecalledMessageKeeper {
             }
             return snippetBox;
         } catch (Throwable t) {
-            MessengerLogger.w("onInboxSnippetBuilt skipped: " + t.getMessage());
+            MessengerLogger.w("onInboxSnippetBuilt skipped: " + t.getClass().getSimpleName());
             return snippetBox;
         }
     }

@@ -127,9 +127,18 @@ public final class MessengerPrivacySafetyHelpers {
     private static final Object LOCAL_READ_LOAD_LOCK = new Object();
     private static final ConcurrentHashMap<String, Long> LOCAL_READ_TIMESTAMPS = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<String, Long> HELD_UNREAD_BADGE = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<String, Long> LAST_OBSERVED_NEWEST_MS = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<String, Boolean> LAST_STOCK_UNREAD = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<String, Deque<AskedEntry>> ASKED_LATELY = new ConcurrentHashMap<>();
+    // Only transient inbox observations are evicted, never persisted read marks.
+    private static <V> Map<String, V> boundedObservations() {
+        return Collections.synchronizedMap(new LinkedHashMap<String, V>(64, 0.75f, true) {
+            @Override protected boolean removeEldestEntry(Map.Entry<String, V> eldest) {
+                return size() > MAX_LOCAL_READ_ENTRIES;
+            }
+        });
+    }
+
+    private static final Map<String, Long> LAST_OBSERVED_NEWEST_MS = boundedObservations();
+    private static final Map<String, Boolean> LAST_STOCK_UNREAD = boundedObservations();
+    private static final Map<String, Deque<AskedEntry>> ASKED_LATELY = boundedObservations();
     private static final ConcurrentHashMap<Integer, List<SettlingEntry>> SETTLING_ANSWERS =
             new ConcurrentHashMap<>();
     private static volatile boolean localReadStateLoaded = false;
@@ -749,15 +758,12 @@ public final class MessengerPrivacySafetyHelpers {
         String key = normalizeThreadKey(threadKey);
         if (key.isEmpty()) return stockCmp;
 
+        if (!isLocalReadActive()) return stockCmp;
         boolean stockUnread = stockCmp < 0;
         if (newestMessageMs > 0L) {
             LAST_OBSERVED_NEWEST_MS.put(key, newestMessageMs);
         }
         LAST_STOCK_UNREAD.put(key, stockUnread);
-
-        if (!isLocalReadActive()) {
-            return stockCmp;
-        }
 
         // DiffUtil settling window: freeze previously-seen old summary answers for 5s by strict
         // object identity (==, never calling ThreadSummary.hashCode()/equals(), which are value-based!)
@@ -862,6 +868,8 @@ public final class MessengerPrivacySafetyHelpers {
             lastBadgeExtra = extra;
             hasBadgeSnapshot = (calculator != null);
             if (total <= 0) {
+                ScheduledFuture<?> pending = pendingBadgeRecount;
+                if (pending != null) pending.cancel(false);
                 ensureLocalReadLoaded();
                 if (!HELD_UNREAD_BADGE.isEmpty()) {
                     HELD_UNREAD_BADGE.clear();

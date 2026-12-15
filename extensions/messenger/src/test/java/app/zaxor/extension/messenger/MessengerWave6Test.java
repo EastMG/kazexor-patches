@@ -430,6 +430,11 @@ public class MessengerWave6Test {
         assertTrue(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"));
         assertTrue(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://youtu.be/dQw4w9WgXcQ"));
         assertTrue(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://www.tiktok.com/@demo/video/123"));
+        assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://example.org/?next=youtu.be/video"));
+        assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://notyoutube.com/watch?v=test"));
+        assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("http://youtu.be/video"));
+        assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://user@youtube.com/watch"));
+        assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://youtube.com:9443/watch"));
         assertFalse(MessengerWave8Helpers.isSupportedInlineVideoUrl("https://example.com/article"));
 
         MessengerSettings.markApplied(MessengerPatchFeature.X0R_NATIVE_CAMERA_STORY.id);

@@ -240,4 +240,16 @@ public class MessengerRecalledVaultTest {
         assertFalse(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Nội dung gốc\n[Đã thu hồi]"));
         assertFalse(MessengerRecalledMessageKeeper.isTombstoneTextPayload("Hôm nay trời đẹp quá"));
     }
+
+    @Test public void ambiguousThreadKeysNeverSharePreviews() {
+        String prefix = new String(new char[180]).replace('\0', '7');
+        MessengerRecalledVaultStore.recordLiveThreadSnippet(prefix + "A", "A");
+        assertEquals("", MessengerRecalledVaultStore.getLastLiveThreadSnippet(prefix + "B"));
+        assertEquals("", MessengerRecalledVaultStore.getLastLiveThreadSnippet(prefix));
+        MessengerRecalledVaultStore.recordLiveThreadSnippet("null", "unknown");
+        assertEquals("", MessengerRecalledVaultStore.getLastLiveThreadSnippet("null"));
+        MessengerRecalledVaultStore.recordLiveThreadSnippet("GROUP:123", "first");
+        assertEquals("", MessengerRecalledVaultStore.getLastLiveThreadSnippet("GROUP:124"));
+        assertEquals("first", MessengerRecalledVaultStore.getLastLiveThreadSnippet("GROUP:123"));
+    }
 }

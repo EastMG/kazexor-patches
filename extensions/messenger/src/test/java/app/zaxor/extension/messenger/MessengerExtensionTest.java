@@ -1119,4 +1119,22 @@ public class MessengerExtensionTest {
         }
         assertFalse(MessengerVoiceAndStoryHelpers.isTransparentEmptyChatHeadProxy(null));
     }
+
+    @Test public void badgeZeroSurvivesPendingRecountAndThreadCacheIsBounded() throws Exception {
+        MessengerSettings.markApplied(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY.id);
+        MessengerSettings.markApplied(MessengerPatchFeature.LOCAL_READ_STATE.id);
+        FakeBadgeCalculator calc = new FakeBadgeCalculator();
+        calc.updateBadge("init", "test", 0, 1, 1, 0, 0);
+        for (int n = 0; n < 900; n++) {
+            MessengerPrivacySafetyHelpers.evaluateLocalReadComparison("GROUP:" + n, new Object(), 200L, -1);
+        }
+        calc.updateBadge("read", "test", 0, 0, 0, 0, 0);
+        MessengerPrivacySafetyHelpers.runBadgeRecountNow();
+        assertEquals(0, calc.lastAdjustedTotal);
+        for (String field : new String[]{"LAST_STOCK_UNREAD", "LAST_OBSERVED_NEWEST_MS", "ASKED_LATELY"}) {
+            java.lang.reflect.Field f = MessengerPrivacySafetyHelpers.class.getDeclaredField(field);
+            f.setAccessible(true);
+            assertTrue(field, ((java.util.Map<?, ?>) f.get(null)).size() <= 512);
+        }
+    }
 }

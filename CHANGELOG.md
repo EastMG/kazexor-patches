@@ -1,3 +1,14 @@
+## [1.153.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.7...v1.153.0-dev.8) (2026-12-15)
+
+### ✨ New Features
+
+* **messenger:** crisp Porcelain Silk v2 Light Mode for Messenger Aurora Hub ([57a22f8](https://github.com/k4z3x0r/kazexor-patches/commit/57a22f8f326aeae81a85f0146fa90b546e4a9a72))
+
+### 🐛 Bug Fixes
+
+* giới hạn bộ nhớ Messenger, bảo vệ nhật ký và kiểm tra nguồn dữ liệu ([37f4e07](https://github.com/k4z3x0r/kazexor-patches/commit/37f4e07209877e984cc1a47dce28090fc3262bc6))
+* **zalo,messenger:** skip promoted-ongoing on incoming ringing calls ([#242](https://github.com/k4z3x0r/kazexor-patches/issues/242)) & guard 1-hop video/timer Story advance delegate ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([aed4a63](https://github.com/k4z3x0r/kazexor-patches/commit/aed4a63f3f957e3db4b8458f0a614eea8c7223c1))
+
 ## [1.153.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.6...v1.153.0-dev.7) (2026-12-15)
 
 ### 🐛 Bug Fixes
