@@ -1317,11 +1317,16 @@ public final class ZaloUi {
             : pill(context, value, dark ? 0xFF34363A : 0xFFEAEDF0, textColor(context, dark), dark);
     }
 
-    /** Theme resource for platform {@link android.app.AlertDialog.Builder} matching Zalo's Light/Dark mode. */
+    /**
+     * Theme resource for platform {@link android.app.AlertDialog.Builder} matching Zalo's Light/Dark mode.
+     * Uses explicit Material Dark/Light alert themes instead of {@code Theme_DeviceDefault_Dialog_Alert}
+     * so OEM skins like Honor MagicOS cannot override dark dialogs back to white-background/black-text
+     * when system Day/Night differs from Zalo/Aurora Hub (#244).
+     */
     public static int dialogTheme(boolean darkMode) {
         return darkMode
-            ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-            : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+            ? android.R.style.Theme_Material_Dialog_Alert
+            : android.R.style.Theme_Material_Light_Dialog_Alert;
     }
 
     /**

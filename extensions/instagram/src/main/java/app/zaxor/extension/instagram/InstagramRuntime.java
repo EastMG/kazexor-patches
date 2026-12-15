@@ -189,9 +189,8 @@ public final class InstagramRuntime {
                 w.setNavigationBarColor(Color.BLACK);
             } catch (Throwable ignored) {
             }
-        } else {
-            InstagramFeedAndUiApexEngine.applySurfaceTheme(activity);
         }
+        InstagramFeedAndUiApexEngine.applySurfaceTheme(activity);
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REFRESH_120HZ)
                 && !InstagramFeedAndUiApexEngine.isLowBatteryEcoTriggered(activity)) {
             applyHighRefreshRate(activity, w);
