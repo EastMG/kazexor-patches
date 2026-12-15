@@ -1,3 +1,9 @@
+## [1.153.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.2...v1.153.0-dev.3) (2026-12-15)
+
+### ✨ New Features
+
+* **shared-ui:** craft sculpted Aurora Glass Card with KazeXor X crystal emblem and live STUDIO pill ([01ef8e2](https://github.com/k4z3x0r/kazexor-patches/commit/01ef8e2a29afebfcf6612b97597928ea7a42e0f0))
+
 ## [1.153.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.1...v1.153.0-dev.2) (2026-12-15)
 
 ### ✨ New Features
