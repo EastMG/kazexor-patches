@@ -626,8 +626,8 @@ public enum MessengerPatchFeature {
     HIDE_TAB_BADGES(
             "hide_tab_badges", "msg_hide_tab_badges", false, Section.APPEARANCE, true,
             "Ẩn chấm đỏ & số đếm trên thanh điều hướng", "Hide tab badges",
-            "Ẩn các chấm thông báo đỏ và số đếm trên thanh điều hướng dưới cùng và nút Facebook ở góc trên.",
-            "Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button."
+            "Ẩn chấm đỏ và số đếm trên thanh điều hướng, nút Facebook và biểu tượng ứng dụng trên Vivo. Vẫn giữ thông báo tin nhắn.",
+            "Hides badges on tabs, the Facebook button and the Vivo launcher icon. Keeps message notifications."
     ),
     HIDE_STORIES_TAB(
             "hide_stories_tab", "msg_hide_stories_tab", false, Section.APPEARANCE, true,

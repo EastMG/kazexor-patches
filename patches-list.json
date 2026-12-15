@@ -4047,7 +4047,7 @@
     },
     {
       "name": "Clear unread tab badge counters",
-      "description": "Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button. [Toggle in Settings: Restart]",
+      "description": "Hides badges on tabs, the Facebook button and the Vivo launcher icon. Keeps message notifications. [Toggle in Settings: Restart]",
       "default": true,
       "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [

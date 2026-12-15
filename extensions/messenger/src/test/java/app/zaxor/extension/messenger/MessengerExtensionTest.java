@@ -575,6 +575,35 @@ public class MessengerExtensionTest {
     }
 
     @Test
+    public void vivoLauncherBadgeHonorsTogglePauseAndUnappliedPatch() {
+        assertEquals(30, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(30));
+        MessengerSettings.markApplied(MessengerPatchFeature.HIDE_TAB_BADGES.id);
+        assertEquals(30, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(30));
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_TAB_BADGES, true);
+        assertEquals(0, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(30));
+        assertEquals(0, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(0));
+        MessengerSettings.setPaused(true);
+        assertEquals(30, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(30));
+        MessengerSettings.setPaused(false);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_TAB_BADGES, false);
+        assertEquals(7, MessengerAppearanceNavHelpers.filterVivoLauncherBadge(7));
+    }
+
+    @Test
+    public void hidingBadgesDoesNotMarkUnreadConversationsAsRead() {
+        MessengerSettings.markApplied(MessengerPatchFeature.HIDE_TAB_BADGES.id);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_TAB_BADGES, true);
+        assertTrue(MessengerAppearanceNavHelpers.shouldHideTabBadge("inbox"));
+        assertEquals(30, MessengerPrivacySafetyHelpers.onUnreadBadgeUpdate(
+                null, "test", "inbox", 0, 30, 0, 0, 0));
+
+        MessengerSettings.markApplied(MessengerPatchFeature.LOCAL_READ_STATE.id);
+        MessengerPrivacySafetyHelpers.markThreadLocallyRead("GROUP:1", System.currentTimeMillis());
+        assertEquals(29, MessengerPrivacySafetyHelpers.adjustUnreadBadgeCount(30));
+        assertEquals(0, MessengerPrivacySafetyHelpers.adjustUnreadBadgeCount(1));
+    }
+
+    @Test
     public void localReadUnifiedEngineDiffUtilClockSkewNewMessageAndBadgePersistence() {
         MessengerSettings.markApplied(MessengerPatchFeature.MARK_CHATS_READ_LOCALLY.id);
         MessengerSettings.markApplied(MessengerPatchFeature.LOCAL_READ_STATE.id);
