@@ -46,53 +46,31 @@ public final class ConversationGlass {
             View content = (View) main;
             if (!(content.getParent() instanceof FrameLayout)) return;
             FrameLayout parent = (FrameLayout) content.getParent();
+            if (parent.getTag() instanceof String && "zaxor_popover_card".equals(parent.getTag())) return;
             if (parent instanceof LiquidGlassView) return;
 
             float density = popup.getResources().getDisplayMetrics().density;
             boolean m3Style = LiquidGlassNav.isAndroid18M3Style(popup.getContext());
             float radiusPx = (m3Style ? 24f : 22f) * density;
             boolean dark = ZaloUi.isDarkMode(popup.getContext(), popup);
-            LiquidGlassView glass = new LiquidGlassView(popup.getContext());
-            glass.setCornerRadius(radiusPx);
-            glass.setSampleNearestSourceEdge(true);
-            if (m3Style) {
-                glass.setDynamicBackground(false);
-                glass.setBlurOnly(true);
-                glass.setBlurRadius(0f);
-                glass.setSpecular(0f);
-                int m3Fill = dark ? 0xFF1D2330 : 0xFFF2F6FC;
-                int m3Stroke = dark ? 0xFF333F52 : 0xFFCDD9EB;
-                glass.setBackdropBaseColor(m3Fill);
-                glass.setTints(m3Fill, m3Fill, m3Stroke);
-                glass.setLensHairline(true);
-                android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
-                cardBg.setColor(m3Fill);
-                cardBg.setCornerRadius(radiusPx);
-                cardBg.setStroke(Math.max(1, Math.round(density)), m3Stroke);
-                glass.setBackground(cardBg);
-                glass.setClipToOutline(true);
-                glass.setElevation(8f * density);
-                glass.setForeground(null);
-            } else {
-                // Issue #204: Disable cross-window prism edge refraction on PopupWindow cards so
-                // out-of-bounds transparent/black pixels never bleed around the card borders on
-                // Samsung OneUI 8.0 / AMOLED black. Use a single crisp frosted rounded card surface.
-                glass.setDynamicBackground(false);
-                glass.setBlurOnly(true);
-                glass.setLensHairline(false);
-                int cardFill = dark ? 0xF01C2230 : 0xF7FFFFFF;
-                int cardStroke = dark ? 0x3DFFFFFF : 0x240F172A;
-                glass.setBackdropBaseColor(dark ? 0xFF1C2230 : 0xFFF4F7FC);
-                glass.setTints(cardFill, cardFill, cardStroke);
-                android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
-                cardBg.setColor(cardFill);
-                cardBg.setCornerRadius(radiusPx);
-                cardBg.setStroke(Math.max(1, Math.round(density)), cardStroke);
-                glass.setBackground(cardBg);
-                glass.setClipToOutline(true);
-                glass.setElevation(10f * density);
-                glass.setForeground(null);
-            }
+            // Issue #204: Render the cross-window PopupWindow card with a native rounded FrameLayout
+            // instead of LiquidGlassView so AGSL/RenderEffect backdrop sampling never bleeds
+            // transparent/black border artifacts on Samsung OneUI 8.0 / AMOLED dark mode.
+            FrameLayout card = new FrameLayout(popup.getContext());
+            card.setTag("zaxor_popover_card");
+            int cardFill = m3Style
+                ? (dark ? 0xFF1D2330 : 0xFFF2F6FC)
+                : (dark ? 0xF51C2230 : 0xFAFFFFFF);
+            int cardStroke = m3Style
+                ? (dark ? 0xFF333F52 : 0xFFCDD9EB)
+                : (dark ? 0x3DFFFFFF : 0x240F172A);
+            android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+            cardBg.setColor(cardFill);
+            cardBg.setCornerRadius(radiusPx);
+            cardBg.setStroke(Math.max(1, Math.round(density)), cardStroke);
+            card.setBackground(cardBg);
+            card.setClipToOutline(true);
+            card.setElevation((m3Style ? 8f : 12f) * density);
 
             int index = parent.indexOfChild(content);
             ViewGroup.LayoutParams placement = content.getLayoutParams();
@@ -107,33 +85,29 @@ public final class ConversationGlass {
                 content.setBackground(null);
                 content.setPadding(left, top, right, bottom);
                 makePopoverTreeTranslucent(content, dark);
-                glass.addView(content, new FrameLayout.LayoutParams(placement.width, placement.height));
-                parent.addView(glass, index, placement);
+                card.addView(content, new FrameLayout.LayoutParams(placement.width, placement.height));
+                parent.addView(card, index, placement);
             } catch (RuntimeException failure) {
-                glass.removeView(content);
+                card.removeView(content);
                 content.setBackground(original);
                 content.setPadding(left, top, right, bottom);
                 parent.addView(content, index, placement);
                 ZaxorLog.swallowedOnce(Patch.CONVERSATION_GLASS_MENU, TAG, "popover re-parenting reverted", failure);
                 return;
             }
-            glass.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override public void onViewAttachedToWindow(View view) {
-                    Activity activity = ZaloEnv.activityOf(view.getContext());
-                    if (activity != null && activity.getWindow() != null) {
-                        glass.setBackdropSource(activity.getWindow().getDecorView());
-                    }
                     makePopoverTreeTranslucent(content, dark);
-                    glass.post(() -> {
+                    card.post(() -> {
                         makePopoverTreeTranslucent(content, dark);
-                        glass.invalidate();
+                        card.invalidate();
                     });
                     if (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()) {
-                        glass.animate().cancel();
-                        glass.setAlpha(0f);
-                        glass.setScaleX(0.92f);
-                        glass.setScaleY(0.92f);
-                        glass.animate()
+                        card.animate().cancel();
+                        card.setAlpha(0f);
+                        card.setScaleX(0.92f);
+                        card.setScaleY(0.92f);
+                        card.animate()
                             .alpha(1f)
                             .scaleX(1f)
                             .scaleY(1f)
@@ -141,7 +115,7 @@ public final class ConversationGlass {
                             .setInterpolator(AuroraMotion.SPRING_EXPRESSIVE)
                             .setListener(new AnimatorListenerAdapter() {
                                 @Override public void onAnimationEnd(Animator animation) {
-                                    glass.invalidate();
+                                    card.invalidate();
                                 }
                             })
                             .start();
@@ -149,8 +123,7 @@ public final class ConversationGlass {
                 }
 
                 @Override public void onViewDetachedFromWindow(View view) {
-                    glass.animate().cancel();
-                    glass.setBackdropSource(null);
+                    card.animate().cancel();
                 }
             });
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
