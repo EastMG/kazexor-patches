@@ -1,3 +1,22 @@
+## [1.153.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.1...v1.153.0-dev.2) (2026-12-15)
+
+### ✨ New Features
+
+* **messenger:** mount k4z3x0r Setting row directly below Settings on Menu tab ([8e54a55](https://github.com/k4z3x0r/kazexor-patches/commit/8e54a558e4353c5372540143f3bfeb5aeb99c8f4))
+* **messenger:** unify all remaining dialogs onto Aurora Liquid Glass bottom sheets ([c71b171](https://github.com/k4z3x0r/kazexor-patches/commit/c71b171658e4de285f864fe334bae1bb60939936))
+* **shared-ui:** dock k4z3x0r Setting cleanly at bottom of native Settings screens ([536a865](https://github.com/k4z3x0r/kazexor-patches/commit/536a8650c21c69c8ea9aa1434584793a0b6f4d8e))
+* **shared-ui:** upgrade k4z3x0r Setting with Aurora squircle emblem, gradient title, and live STUDIO badge ([04535ce](https://github.com/k4z3x0r/kazexor-patches/commit/04535ce799fe35a4e519e1411decd18bf0d5425a))
+
+### 🐛 Bug Fixes
+
+* **diagnostics:** redact private fields and verify local APK results against the catalog ([a4a292b](https://github.com/k4z3x0r/kazexor-patches/commit/a4a292b234e7a76b31f7cda0f3ea5a9a48c861db))
+* **fblite,messenger:** qualify clone manifest components/permissions ([#240](https://github.com/k4z3x0r/kazexor-patches/issues/240)) & composite remote SurfaceView HD call video + fix stereo AAC ([#235](https://github.com/k4z3x0r/kazexor-patches/issues/235)) ([7fa53f0](https://github.com/k4z3x0r/kazexor-patches/commit/7fa53f0aa57ef95670deb396a8c86c76c6b87911))
+* **fblite:** live scroll/layout declutter watchers, ZWSP/multilingual Sponsored matching & full Feed/Reels card hiding ([fc45a2c](https://github.com/k4z3x0r/kazexor-patches/commit/fc45a2ccd0caefe480986c35c4a7d4473dfe2a51))
+* **messenger:** add default-state=false metadata to KazeXor icon aliases and self-heal duplicate launcher icons ([97e507a](https://github.com/k4z3x0r/kazexor-patches/commit/97e507a3951b85b0f39b1e7090e2aec36674b880))
+* **shared-ui:** align native Settings entry flush above Litho RecyclerView with zero overlap ([3659460](https://github.com/k4z3x0r/kazexor-patches/commit/3659460084c300da30becce7c5a50c911bf54d9a))
+* **zalo:** bring Mini Chat back on the same chat after closing its camera ([67a9456](https://github.com/k4z3x0r/kazexor-patches/commit/67a94562956e160dda466991db38a40ec720d579))
+* **zalo:** keep Zalo's label row in place above the inbox tab dock while scrolling ([090e863](https://github.com/k4z3x0r/kazexor-patches/commit/090e86358ddc9490b7fd347b0e7dc18fb7a9e605))
+
 ## [1.153.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0...v1.153.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
