@@ -219,6 +219,7 @@ public final class MessengerRuntime {
                     attachSettingsBanner(activity);
                 } else if (name.endsWith(".MainActivity")) {
                     attachQuickPill(activity);
+                    attachMenuTabSettingsEntry(activity);
                     MessengerGlassTabBar.applyOrRestore(activity);
                     MessengerWave8Helpers.attachInboxAntiSpinner(activity);
                     MessengerWave8Helpers.armPendingScheduledItems();
@@ -413,6 +414,247 @@ public final class MessengerRuntime {
                 MessengerLogger.w("attachSettingsBanner error: " + t.getMessage());
             }
         });
+    }
+
+    private static final String TAG_MENU_SETTINGS_ROW = "zaxor_menu_tab_settings_row";
+    private static final java.util.Map<Activity, Boolean> MENU_WATCHER_INSTALLED =
+            Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /**
+     * Mounts a native-matching {@code k4z3x0r Setting} row directly underneath Messenger's
+     * {@code Cài đặt} / {@code Settings} row inside the Menu tab, shifting sibling rows down cleanly
+     * and auto-hiding whenever the user switches to Chats, People, or Notifications.
+     */
+    public static void attachMenuTabSettingsEntry(final Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        Window window = activity.getWindow();
+        if (window == null || !(window.getDecorView() instanceof ViewGroup)) return;
+        final ViewGroup decor = (ViewGroup) window.getDecorView();
+        final Runnable syncMenuRow = () -> syncMenuTabSettingsRow(activity, decor);
+        decor.post(syncMenuRow);
+        if (Boolean.TRUE.equals(MENU_WATCHER_INSTALLED.get(activity))) return;
+        MENU_WATCHER_INSTALLED.put(activity, Boolean.TRUE);
+        try {
+            decor.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                syncMenuTabSettingsRow(activity, decor);
+            });
+            decor.getViewTreeObserver().addOnScrollChangedListener(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                syncMenuTabSettingsRow(activity, decor);
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    private static void syncMenuTabSettingsRow(Activity activity, ViewGroup decor) {
+        try {
+            ViewGroup content = decor.findViewById(android.R.id.content);
+            ViewGroup host = content != null ? content : decor;
+            View existingRow = host.findViewWithTag(TAG_MENU_SETTINGS_ROW);
+
+            if (MessengerSettings.isHideInAppSettingsEntry()) {
+                if (existingRow != null) existingRow.setVisibility(View.GONE);
+                return;
+            }
+
+            // Locate the visible Menu-tab "Cài đặt" / "Settings" item inside its RecyclerView
+            View[] found = findMenuTabSettingsItem(host);
+            if (found == null) {
+                if (existingRow != null) existingRow.setVisibility(View.GONE);
+                return;
+            }
+            ViewGroup menuRv = (ViewGroup) found[0];
+            View settingsRow = found[1];
+
+            int rowH = settingsRow.getHeight();
+            if (rowH <= 0) return;
+
+            if (existingRow == null) {
+                boolean vi = MessengerI18n.isVietnamese();
+                app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec spec =
+                        new app.zaxor.aurora.AuroraExclusiveSettingsEntry.EntrySpec(
+                                "Messenger X0R",
+                                "",
+                                "STUDIO",
+                                0xFF0866FF,
+                                0xFF6366F1,
+                                MessengerSettings.isPaused(),
+                                () -> MessengerSettingsDialog.show(activity)
+                        );
+                existingRow = app.zaxor.aurora.AuroraExclusiveSettingsEntry.buildCard(activity, spec);
+                existingRow.setTag(TAG_MENU_SETTINGS_ROW);
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, rowH, Gravity.TOP);
+                host.addView(existingRow, lp);
+            }
+
+            int[] hostLoc = new int[2];
+            int[] rowLoc = new int[2];
+            int[] rvLoc = new int[2];
+            host.getLocationInWindow(hostLoc);
+            settingsRow.getLocationInWindow(rowLoc);
+            menuRv.getLocationInWindow(rvLoc);
+
+            int rvTop = rvLoc[1];
+            int rvBottom = rvLoc[1] + menuRv.getHeight();
+            int targetWindowY = rowLoc[1] + rowH;
+            boolean inBounds = targetWindowY >= rvTop && (targetWindowY + rowH) <= rvBottom;
+
+            // Shift all sibling rows below "Cài đặt" down by exactly rowH so nothing overlaps
+            int settingsBottomLocal = settingsRow.getBottom();
+            for (int i = 0; i < menuRv.getChildCount(); i++) {
+                View child = menuRv.getChildAt(i);
+                if (child == null || child == settingsRow) continue;
+                float wantTy = child.getTop() >= settingsBottomLocal ? (float) rowH : 0f;
+                if (Math.abs(child.getTranslationY() - wantTy) > 0.5f) {
+                    child.setTranslationY(wantTy);
+                }
+            }
+
+            if (!inBounds) {
+                existingRow.setVisibility(View.GONE);
+                return;
+            }
+
+            int desiredTop = targetWindowY - hostLoc[1] - host.getPaddingTop();
+            ViewGroup.LayoutParams rawLp = existingRow.getLayoutParams();
+            if (rawLp instanceof FrameLayout.LayoutParams) {
+                FrameLayout.LayoutParams flp = (FrameLayout.LayoutParams) rawLp;
+                if (flp.topMargin != desiredTop || flp.height != rowH) {
+                    flp.topMargin = desiredTop;
+                    flp.height = rowH;
+                    existingRow.setLayoutParams(flp);
+                }
+            }
+            if (existingRow.getVisibility() != View.VISIBLE) {
+                existingRow.setVisibility(View.VISIBLE);
+            }
+            existingRow.bringToFront();
+        } catch (Throwable ignored) {}
+    }
+
+    /** Returns {menuRecyclerView, directSettingsChild} when the Menu tab is actively visible, else null. */
+    private static View[] findMenuTabSettingsItem(ViewGroup root) {
+        if (root == null) return null;
+        if (!hasVisibleMenuHeader(root, 0)) return null;
+        return findSettingsRowInRecycler(root, null, 0);
+    }
+
+    private static boolean matchesAnyLabel(CharSequence cs, boolean allowPrefix, String... targets) {
+        if (cs == null) return false;
+        String s = cs.toString().trim().toLowerCase(Locale.ROOT);
+        if (s.isEmpty()) return false;
+        for (String t : targets) {
+            if (s.equals(t)) return true;
+            if (allowPrefix && (s.startsWith(t + ",") || s.startsWith(t + " "))) return true;
+        }
+        return false;
+    }
+
+    private static boolean viewMatchesLithoLabel(View v, boolean allowPrefix, String... targets) {
+        if (v == null || v.getVisibility() != View.VISIBLE) return false;
+        if (matchesAnyLabel(v.getContentDescription(), allowPrefix, targets)) return true;
+        if (v instanceof TextView && matchesAnyLabel(((TextView) v).getText(), allowPrefix, targets)) return true;
+        try {
+            android.view.accessibility.AccessibilityNodeInfo info = v.createAccessibilityNodeInfo();
+            if (info != null) {
+                try {
+                    if (matchesAnyLabel(info.getText(), allowPrefix, targets)
+                            || matchesAnyLabel(info.getContentDescription(), allowPrefix, targets)) {
+                        return true;
+                    }
+                } finally {
+                    info.recycle();
+                }
+            }
+            android.view.accessibility.AccessibilityNodeProvider prov = v.getAccessibilityNodeProvider();
+            if (prov != null) {
+                android.view.accessibility.AccessibilityNodeInfo hostInfo =
+                        prov.createAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeProvider.HOST_VIEW_ID);
+                if (hostInfo != null) {
+                    try {
+                        if (matchesAnyLabel(hostInfo.getText(), allowPrefix, targets)
+                                || matchesAnyLabel(hostInfo.getContentDescription(), allowPrefix, targets)) {
+                            return true;
+                        }
+                        int limit = Math.min(Math.max(hostInfo.getChildCount(), 4), 12);
+                        for (int id = 0; id <= limit; id++) {
+                            android.view.accessibility.AccessibilityNodeInfo child = prov.createAccessibilityNodeInfo(id);
+                            if (child != null) {
+                                try {
+                                    if (matchesAnyLabel(child.getText(), allowPrefix, targets)
+                                            || matchesAnyLabel(child.getContentDescription(), allowPrefix, targets)) {
+                                        return true;
+                                    }
+                                } finally {
+                                    child.recycle();
+                                }
+                            }
+                        }
+                    } finally {
+                        hostInfo.recycle();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static boolean hasVisibleMenuHeader(ViewGroup g, int depth) {
+        if (g == null || depth > 16 || g.getVisibility() != View.VISIBLE) return false;
+        int[] loc = new int[2];
+        g.getLocationInWindow(loc);
+        if (loc[1] >= 0 && loc[1] < 360 && viewMatchesLithoLabel(g, false, "menu")) {
+            return true;
+        }
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            if (c == null || c.getVisibility() != View.VISIBLE) continue;
+            if (TAG_MENU_SETTINGS_ROW.equals(c.getTag())) continue;
+            if (c instanceof ViewGroup) {
+                if (hasVisibleMenuHeader((ViewGroup) c, depth + 1)) return true;
+            } else {
+                c.getLocationInWindow(loc);
+                if (loc[1] >= 0 && loc[1] < 360 && viewMatchesLithoLabel(c, false, "menu")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean isRecyclerViewLike(View v) {
+        if (v == null) return false;
+        Class<?> c = v.getClass();
+        while (c != null && c != View.class && c != Object.class) {
+            if (c.getName().endsWith("RecyclerView")) return true;
+            c = c.getSuperclass();
+        }
+        return false;
+    }
+
+    private static View[] findSettingsRowInRecycler(ViewGroup g, ViewGroup currentRv, int depth) {
+        if (g == null || depth > 22 || g.getVisibility() != View.VISIBLE) return null;
+        ViewGroup rv = isRecyclerViewLike(g) ? g : currentRv;
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            if (c == null || c.getVisibility() != View.VISIBLE) continue;
+            if (TAG_MENU_SETTINGS_ROW.equals(c.getTag())) continue;
+            if (rv != null && viewMatchesLithoLabel(c, true, "cài đặt", "settings")) {
+                View direct = c;
+                while (direct.getParent() instanceof View && direct.getParent() != rv) {
+                    direct = (View) direct.getParent();
+                }
+                if (direct.getParent() == rv && direct.getHeight() > 0) {
+                    return new View[]{rv, direct};
+                }
+            }
+            if (c instanceof ViewGroup) {
+                View[] hit = findSettingsRowInRecycler((ViewGroup) c, rv, depth + 1);
+                if (hit != null) return hit;
+            }
+        }
+        return null;
     }
 
     public static void attachQuickPill(final Activity activity) {
