@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T17:18:22",
-  "description": "## [1.153.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.10...v1.153.0-dev.11) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **messenger:** restore Light Mode Mustache pill contrast, default-enable View-Once unlimited replay & resurrect expired View-Once photos ([510888e](https://github.com/k4z3x0r/kazexor-patches/commit/510888ef15cb92f48bfc706ddff40f94037f09a7))\n* **messenger:** resurrect expired View-Once PhotoMessage bubbles from archived local copy ([fa24317](https://github.com/k4z3x0r/kazexor-patches/commit/fa243176167b5e51a78507cae4db132bfa89edd3))\n* **messenger:** sync Vivo launcher badge with Local Read State & send zero-count Vivo broadcast ([#246](https://github.com/k4z3x0r/kazexor-patches/issues/246)) ([0e8333d](https://github.com/k4z3x0r/kazexor-patches/commit/0e8333d3bcb5d82371f39fdecd6306415e75981e))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.11/patches-1.153.0-dev.11.mpp",
+  "created_at": "2026-12-15T17:50:29",
+  "description": "## [1.153.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.11...v1.153.0-dev.12) (2026-12-15)\n\n### ✨ New Features\n\n* **i18n:** add 63-language offline full-feature localization across all apps and lock CI gate ([b684e6a](https://github.com/k4z3x0r/kazexor-patches/commit/b684e6a5d7945fefaa013e4d992e533346ba73ad))\n* **messenger:** View-Once video resurrection, 1-Tap Save HD pills & Vault Liquid Glass filter chips ([3873205](https://github.com/k4z3x0r/kazexor-patches/commit/38732050661abb80ba38fbe717726dca85fd0b4c))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.12/patches-1.153.0-dev.12.mpp",
   "signature_download_url": "",
-  "version": "1.153.0-dev.11"
+  "version": "1.153.0-dev.12"
 }
