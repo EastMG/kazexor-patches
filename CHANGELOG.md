@@ -1,3 +1,21 @@
+## [1.150.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.149.0...v1.150.0) (2026-12-15)
+
+### ✨ New Features
+
+* **zalo:** add 20 clean-room power features evenly across 50 Flagship Suites with full unit tests & device verification ([4315e08](https://github.com/k4z3x0r/kazexor-patches/commit/4315e0818fd0e154e7d5b71010b7e3102f78790f))
+
+### 🔧 Improvements
+
+* **zalo:** eliminate Settings Hub open lag with Frame-0 Hero/Studios, detached staging, 12-row drain & O(1) caches ([65ad5ce](https://github.com/k4z3x0r/kazexor-patches/commit/65ad5ce46756ec76c0ace3f25af28ca43fcc10fd))
+
+### 🐛 Bug Fixes
+
+* **locket,maps:** atomic draft grading & payload cap (LOCKET-NEW-03), Focus Peaking green-corner labels (LOCKET-NEW-04), and Android Auto non-root note (MAP-NEW-02) ([384c44d](https://github.com/k4z3x0r/kazexor-patches/commit/384c44d49a9ee85da04123aba3823f6f840e0b61))
+* **zalo,spotify:** resolve Zalo Dynamic Island cutout/stuck-call/Magic Capsule ([#222](https://github.com/k4z3x0r/kazexor-patches/issues/222)) and harden Spotify InstallSourceInfo trust ([#176](https://github.com/k4z3x0r/kazexor-patches/issues/176)) ([65443ef](https://github.com/k4z3x0r/kazexor-patches/commit/65443ef78f8ea9ea1653bbcc3a8d7b5062412442))
+* **zalo:** guard null TargetBackupInfo in MicroG Drive backup, fix live Auto Dark Mode & verify full device sweep ([e8fb1ea](https://github.com/k4z3x0r/kazexor-patches/commit/e8fb1eac63534302ae154d066ac954ab95a3761f))
+* **zalo:** restore full 1.0 alpha on open Mini Chat HostFrameLayout after rotation ([#78](https://github.com/k4z3x0r/kazexor-patches/issues/78)) ([96e1241](https://github.com/k4z3x0r/kazexor-patches/commit/96e1241eb8ad3a4a3742d81df4a8e568f20cea39))
+* **zalo:** wire Master Pause hooks into FastNotifications, ZaloDynamicIsland & notification guards with unit tests ([56e32b6](https://github.com/k4z3x0r/kazexor-patches/commit/56e32b6ae9520ba1741498cb2f4551375d083407))
+
 ## [1.149.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.148.0...v1.149.0) (2026-12-15)
 
 This release contains 892 patches for 19 apps. See the [versioned catalog](https://github.com/k4z3x0r/kazexor-patches/blob/v1.149.0/PATCHES.md) for supported packages.
