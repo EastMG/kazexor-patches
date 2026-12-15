@@ -344,9 +344,8 @@ public final class InstagramSettingsDialog {
                 if (FILTER_ACTIVE.equals(currentFilter[0]) && !enabled) continue;
                 if (FILTER_OFF.equals(currentFilter[0]) && enabled) continue;
                 if (!q.isEmpty()) {
-                    boolean hit = f.titleEn.toLowerCase(Locale.ROOT).contains(q)
-                            || f.titleVi.toLowerCase(Locale.ROOT).contains(q)
-                            || f.category.toLowerCase(Locale.ROOT).contains(q);
+                    boolean hit = app.zaxor.aurora.AuroraI18n.matchesCrossLanguage(
+                            q, f.title(vi), f.titleEn, f.titleVi, f.category + " " + f.id);
                     if (!hit) continue;
                 }
 
@@ -453,7 +452,7 @@ public final class InstagramSettingsDialog {
         textCol.setOrientation(LinearLayout.VERTICAL);
 
         TextView title = new TextView(activity);
-        title.setText(vi ? f.titleVi : f.titleEn);
+        title.setText(f.title(vi));
         title.setTextColor(0xFFF1F5F9);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.2f);
         title.setTypeface(Typeface.DEFAULT_BOLD);

@@ -277,6 +277,12 @@ public enum InstagramPatchFeature {
         this.defaultEnabled = defaultEnabled;
     }
 
+    public String title(boolean vi) {
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                titleEn, titleVi);
+    }
+
     public static InstagramPatchFeature byId(String id) {
         if (id == null) return null;
         for (InstagramPatchFeature f : values()) {

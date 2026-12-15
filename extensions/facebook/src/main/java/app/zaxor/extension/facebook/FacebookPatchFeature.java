@@ -242,10 +242,14 @@ public enum FacebookPatchFeature {
     }
 
     public String title(boolean vi) {
-        return vi ? titleVi : titleEn;
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                titleEn, titleVi);
     }
 
     public String description(boolean vi) {
-        return vi ? descVi : descEn;
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                descEn, descVi);
     }
 }

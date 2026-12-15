@@ -1087,6 +1087,12 @@ public enum SpotifyPatchFeature {
             this.titleVi = titleVi;
             this.titleEn = titleEn;
         }
+
+        public String title(boolean vi) {
+            return app.zaxor.aurora.AuroraI18n.localize(
+                    vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                    titleEn, titleVi);
+        }
     }
 
     public final String id;
@@ -1119,6 +1125,18 @@ public enum SpotifyPatchFeature {
         this.titleEn = titleEn;
         this.descVi = descVi;
         this.descEn = descEn;
+    }
+
+    public String title(boolean vi) {
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                titleEn, titleVi);
+    }
+
+    public String description(boolean vi) {
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                descEn, descVi);
     }
 
     public static SpotifyPatchFeature byId(String id) {

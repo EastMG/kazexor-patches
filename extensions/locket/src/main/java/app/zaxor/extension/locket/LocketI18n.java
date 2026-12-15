@@ -174,7 +174,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(section.header);
         }
         if (!isVietnamese()) {
-            return section.header;
+            return AuroraI18n.localize(resolvedModeForLocket(), section.header, null);
         }
         switch (section) {
             case GOLD_APPEARANCE:
@@ -203,7 +203,7 @@ public final class LocketI18n {
             }
         }
         if (!isVietnamese()) {
-            return mode.label;
+            return AuroraI18n.localize(resolvedModeForLocket(), mode.label, null);
         }
         switch (mode) {
             case LIVE:
@@ -225,7 +225,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(mode.label);
         }
         if (!isVietnamese()) {
-            return mode.label;
+            return AuroraI18n.localize(resolvedModeForLocket(), mode.label, null);
         }
         switch (mode) {
             case OFF:
@@ -247,7 +247,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(mode.description);
         }
         if (!isVietnamese()) {
-            return mode.description;
+            return AuroraI18n.localize(resolvedModeForLocket(), mode.description, null);
         }
         switch (mode) {
             case OFF:
@@ -269,7 +269,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(feature.title);
         }
         if (!isVietnamese()) {
-            return feature.title;
+            return AuroraI18n.localize(resolvedModeForLocket(), feature.title, null);
         }
         switch (feature) {
             case BACKGROUND_BLUR:
@@ -631,7 +631,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(feature.subtitle);
         }
         if (!isVietnamese()) {
-            return feature.subtitle;
+            return AuroraI18n.localize(resolvedModeForLocket(), feature.subtitle, null);
         }
         switch (feature) {
             case BACKGROUND_BLUR:
@@ -993,7 +993,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(option.title);
         }
         if (!isVietnamese()) {
-            return option.title;
+            return AuroraI18n.localize(resolvedModeForLocket(), option.title, null);
         }
         switch (option) {
             case HQ_IMAGE_SIZE_PX:
@@ -1339,7 +1339,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(option.subtitle);
         }
         if (!isVietnamese()) {
-            return option.subtitle;
+            return AuroraI18n.localize(resolvedModeForLocket(), option.subtitle, null);
         }
         switch (option) {
             case HQ_IMAGE_SIZE_PX:
@@ -1685,7 +1685,7 @@ public final class LocketI18n {
             return AuroraI18n.translateEnToTr(preset.label);
         }
         if (!isVietnamese() || option == null) {
-            return preset.label;
+            return AuroraI18n.localize(resolvedModeForLocket(), preset.label, null);
         }
         String v = preset.value;
         switch (option) {

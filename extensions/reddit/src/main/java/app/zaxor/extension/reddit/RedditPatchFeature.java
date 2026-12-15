@@ -90,6 +90,15 @@ public enum RedditPatchFeature {
         this.defaultEnabled = defaultEnabled;
     }
 
-    public String title(boolean vi) { return vi ? titleVi : titleEn; }
-    public String description(boolean vi) { return vi ? descVi : descEn; }
+    public String title(boolean vi) {
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                titleEn, titleVi);
+    }
+
+    public String description(boolean vi) {
+        return app.zaxor.aurora.AuroraI18n.localize(
+                vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                descEn, descVi);
+    }
 }

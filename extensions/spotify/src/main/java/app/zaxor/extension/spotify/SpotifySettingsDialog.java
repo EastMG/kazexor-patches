@@ -592,14 +592,18 @@ public final class SpotifySettingsDialog extends Dialog {
                 if (AuroraHubChrome.FILTER_ACTIVE.equals(activeFilter) && !on) continue;
                 if (AuroraHubChrome.FILTER_INACTIVE.equals(activeFilter) && on) continue;
                 if (!searchQuery.isEmpty()) {
-                    String hay = (f.titleEn + " " + f.titleVi + " " + f.descEn + " " + f.descVi).toLowerCase(Locale.ROOT);
-                    if (!hay.contains(searchQuery)) continue;
+                    boolean vi = isVi();
+                    if (!app.zaxor.aurora.AuroraI18n.matchesCrossLanguage(
+                            searchQuery, f.title(vi) + " " + f.description(vi),
+                            f.titleEn + " " + f.descEn, f.titleVi + " " + f.descVi, f.id)) {
+                        continue;
+                    }
                 }
                 sectionBox.addView(buildFeatureCard(f), marginBottom(8));
                 added++;
             }
             if (added > 0) {
-                featureListContainer.addView(buildSectionTitle(isVi() ? section.titleVi : section.titleEn), marginBottom(6));
+                featureListContainer.addView(buildSectionTitle(section.title(isVi())), marginBottom(6));
                 featureListContainer.addView(sectionBox, marginBottom(8));
             }
         }
@@ -614,10 +618,14 @@ public final class SpotifySettingsDialog extends Dialog {
 
         LinearLayout texts = new LinearLayout(host);
         texts.setOrientation(LinearLayout.VERTICAL);
-        String title = isVi() ? f.titleVi : f.titleEn;
-        if (f.requiresRestart) title += isVi() ? " (Khởi động lại)" : " (Restart)";
+        boolean vi = isVi();
+        String title = f.title(vi);
+        if (f.requiresRestart) {
+            title += " (" + app.zaxor.aurora.AuroraI18n.labelRestartPill(
+                    vi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode()) + ")";
+        }
         texts.addView(makeText(title, 13.8f, aurora.textPrimary, true));
-        texts.addView(makeText(isVi() ? f.descVi : f.descEn, 11.5f, aurora.textSecondary, false));
+        texts.addView(makeText(f.description(vi), 11.5f, aurora.textSecondary, false));
         top.addView(texts, AuroraTextSafety.createWeightedTextColumnParams(host, 10));
 
         if (f.prefKey != null) {
