@@ -860,7 +860,7 @@ public final class MessengerRecalledMessageKeeper {
         }
 
         private float scaledTextSize(Paint paint) {
-            return Math.max(20f, paint.getTextSize() * sizeRatio);
+            return Math.max(16f, paint.getTextSize() * sizeRatio);
         }
 
         private static boolean isHostDarkTheme() {
@@ -1041,7 +1041,7 @@ public final class MessengerRecalledMessageKeeper {
         if (!orig.isEmpty()) {
             if (ssb.length() > 0) ssb.append('\n');
             String origPill = MessengerI18n.t("GỐC", "ORIG") + (sentTime.isEmpty() ? "" : (" · " + sentTime));
-            appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, 0.72f);
+            appendPill(ssb, origPill, PILL_ORIG_BG, PILL_ORIG_STROKE, PILL_ORIG_DOT, PILL_ORIG_TEXT, 0.58f);
             ssb.append("  ");
             int os = ssb.length();
             ssb.append(orig);
@@ -1053,7 +1053,7 @@ public final class MessengerRecalledMessageKeeper {
         // Below bubble — Layer 2: Changed message pill + changed content
         if (ssb.length() > 0) ssb.append('\n');
         String editPill = MessengerI18n.t("ĐÃ SỬA", "EDITED") + (editTime.isEmpty() ? "" : (" · " + editTime));
-        appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, 0.72f);
+        appendPill(ssb, editPill, PILL_EDIT_BG, PILL_EDIT_STROKE, PILL_EDIT_DOT, PILL_EDIT_TEXT, 0.58f);
         if (!cur.isEmpty()) {
             ssb.append("  ");
             int cs = ssb.length();
@@ -2167,7 +2167,7 @@ public final class MessengerRecalledMessageKeeper {
             }
         }
 
-        float pillScale = Math.max(0.68f, Math.min(0.84f, (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.80f));
+        float pillScale = Math.max(0.54f, Math.min(0.64f, (MessengerSettings.getRecalledBadgeScalePercent() / 100f) * 0.64f));
 
         if (entry != null && entry.isEdited()) {
             // Futuristic 3-row breakdown below bubble:
