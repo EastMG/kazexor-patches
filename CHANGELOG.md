@@ -1,3 +1,9 @@
+## [1.153.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.6...v1.153.0-dev.7) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **zalo,messenger:** sync Control Center/Studio dark palette ([#244](https://github.com/k4z3x0r/kazexor-patches/issues/244)) & resolve ThreadSummary.threadKey + inbox recall vault capture ([#245](https://github.com/k4z3x0r/kazexor-patches/issues/245)) ([503ebce](https://github.com/k4z3x0r/kazexor-patches/commit/503ebce7df67795bc5c02eedcd343b4fb5812066))
+
 ## [1.153.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.5...v1.153.0-dev.6) (2026-12-15)
 
 ### 🐛 Bug Fixes
