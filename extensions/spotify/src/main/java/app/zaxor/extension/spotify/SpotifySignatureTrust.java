@@ -69,8 +69,12 @@ public final class SpotifySignatureTrust {
 
     private static volatile byte[] cachedCertBytes;
     private static volatile Signature cachedSignature;
+    private static final String PLAY_STORE_PACKAGE = "com.android.vending";
     private static final ThreadLocal<Boolean> LAST_QUERY_WAS_SELF = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> LAST_INSTALL_SOURCE_WAS_SELF = new ThreadLocal<>();
     private static final Map<Object, Boolean> SELF_SIGNING_INFOS =
+            Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
+    private static final Map<Object, Boolean> SELF_INSTALL_SOURCES =
             Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
 
     private SpotifySignatureTrust() {
@@ -149,6 +153,34 @@ public final class SpotifySignatureTrust {
             return Arrays.equals(getSpotifyCertBytes(), cert);
         }
         return false;
+    }
+
+    /**
+     * Issue #176: Restores Play Store installer identity ("com.android.vending") for self-package
+     * installer checks on sideloaded / Morphe-patched Spotify builds (Android 15+ anti-sideload guard).
+     */
+    public static String spoofInstallerPackageName(String original, String pkgName) {
+        if (!isSpoofEnabled() || !isSelfPackage(pkgName)) {
+            return original;
+        }
+        return PLAY_STORE_PACKAGE;
+    }
+
+    public static void trackInstallSourceInfo(Object installSourceInfo, String pkgName) {
+        boolean self = isSelfPackage(pkgName);
+        LAST_INSTALL_SOURCE_WAS_SELF.set(self);
+        if (self && installSourceInfo != null) {
+            SELF_INSTALL_SOURCES.put(installSourceInfo, Boolean.TRUE);
+        }
+    }
+
+    public static String spoofInstallSourcePackageName(Object installSourceInfo, String original) {
+        if (!isSpoofEnabled()) {
+            return original;
+        }
+        boolean matched = (installSourceInfo != null && Boolean.TRUE.equals(SELF_INSTALL_SOURCES.get(installSourceInfo)))
+                || Boolean.TRUE.equals(LAST_INSTALL_SOURCE_WAS_SELF.get());
+        return matched ? PLAY_STORE_PACKAGE : original;
     }
 
     private static final class Api28SigningInfoHelper {

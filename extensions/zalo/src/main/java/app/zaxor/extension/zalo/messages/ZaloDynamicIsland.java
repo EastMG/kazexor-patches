@@ -7,15 +7,19 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/ZaloDynamicIsland.java
-// Java / Android API 26+ / Clean-room Dynamic Island & Magic Capsule notification bridge (Issue #217)
+// Java / Android API 26+ / Clean-room Dynamic Island & Magic Capsule notification bridge (Issues #217, #222)
 
 package app.zaxor.extension.zalo.messages;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.Notification;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -24,28 +28,38 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.util.TypedValue;
+import android.view.DisplayCutout;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import java.lang.ref.WeakReference;
+import java.util.List;
+import java.util.Locale;
 
 import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 
 /**
- * Clean-room Dynamic Island / Magic Capsule notification enhancer for Zalo (Issue #217).
+ * Clean-room Dynamic Island / Magic Capsule notification enhancer for Zalo (Issues #217, #222).
  *
  * <p>When enabled in Zaxor Settings (opt-in, default OFF):
  * <ol>
- *   <li>Populates Android 16+ Live Update / Promoted Ongoing notification metadata
- *       ({@code android.requestPromotedOngoing}, {@code android.shortCriticalText}) and concise
- *       {@code tickerText} so OEM Dynamic Island / Honor Magic Capsule / Samsung Now Bar /
- *       HyperIsland / Fluid Cloud surfaces display incoming Zalo messages &amp; calls cleanly.</li>
- *   <li>Displays a sleek, spring-animated Obsidian Dynamic Island capsule at the top-center notch
- *       whenever Zalo is in the foreground (works on all Android 8–17 devices).</li>
+ *   <li>Populates Android 16/17 Live Updates / Promoted Ongoing metadata
+ *       ({@code android.requestPromotedOngoing}, {@code android.shortCriticalText}) paired with
+ *       manifest {@code POST_PROMOTED_NOTIFICATIONS} so Honor MagicOS Magic Capsule, Samsung Now Bar,
+ *       and Android 16+ Live Updates list Zalo in system Settings and display capsule notifications
+ *       even when Zalo is in the background.</li>
+ *   <li>Docks a sleek, spring-animated Obsidian Dynamic Island capsule flush with the camera
+ *       punch-hole cutout whenever Zalo is in the foreground, automatically dismissing stale call
+ *       capsules across Activity transitions so notifications never stick on screen.</li>
  * </ol>
  */
 public final class ZaloDynamicIsland {
@@ -53,11 +67,16 @@ public final class ZaloDynamicIsland {
     public static final String PREF_KEY = "zaxor_dynamic_island_notif";
     private static final String EXTRA_REQUEST_PROMOTED_ONGOING = "android.requestPromotedOngoing";
     private static final String EXTRA_SHORT_CRITICAL_TEXT = "android.shortCriticalText";
+    private static final String ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS =
+            "android.settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS";
     private static final String CAPSULE_TAG = "zaxor_zalo_dynamic_island_pill";
-    private static final long DISPLAY_DURATION_MS = 4200L;
+    private static final long MSG_DISPLAY_MS = 4000L;
+    private static final long CALL_DISPLAY_MS = 3200L;
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static Runnable pendingDismiss;
+    private static volatile WeakReference<View> activePillRef = new WeakReference<>(null);
+    private static volatile String lastCapsuleKey = "";
+    private static volatile long lastCapsuleAtMs = 0L;
 
     private ZaloDynamicIsland() {
     }
@@ -75,13 +94,39 @@ public final class ZaloDynamicIsland {
         if (context == null) return;
         try {
             ZaxorPrefs.of(context).edit().putBoolean(PREF_KEY, enabled).apply();
+            if (!enabled) {
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
+            } else if (Build.VERSION.SDK_INT >= 36 && !Api36LiveUpdate.canPostPromoted(context)) {
+                openPromotedNotificationSettings(context);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Opens Android 16/17 Live Updates / Magic Capsule permission screen for Zalo when needed. */
+    public static void openPromotedNotificationSettings(Context context) {
+        if (context == null) return;
+        try {
+            Intent intent = new Intent(ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS);
+            intent.putExtra("android.provider.extra.APP_PACKAGE", context.getPackageName());
+            if (!(context instanceof Activity)) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            }
+            if (intent.resolveActivity(context.getPackageManager()) != null) {
+                context.startActivity(intent);
+                Toast.makeText(
+                        context,
+                        "Bật quyền Live Updates / Magic Capsule cho Zalo để hiện Đảo Động ngoài app",
+                        Toast.LENGTH_LONG
+                ).show();
+            }
         } catch (Throwable ignored) {
         }
     }
 
     /**
      * Enhances an outgoing Zalo {@link Notification} with Dynamic Island / Magic Capsule metadata
-     * and optionally shows the in-app frosted capsule pill if Zalo is currently foregrounded.
+     * and docks the in-app frosted capsule pill onto the camera cutout when Zalo is foregrounded.
      */
     public static Notification enhanceNotification(Context context, Notification notification, boolean stealthMasked) {
         if (context == null || notification == null || !isEnabled(context)) {
@@ -102,6 +147,13 @@ public final class ZaloDynamicIsland {
                     ? (isCall ? "Incoming call" : "New message")
                     : safeTrim(rawText, isCall ? "Incoming call" : "New message");
 
+            // Issue #222: If this notification signals an ended/missed/cancelled call, immediately
+            // dismiss any lingering in-app call capsule instead of leaving it stuck on screen.
+            if (isCallEndedText(title, body)) {
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
+                return notification;
+            }
+
             String shortPill = buildShortCriticalText(title, isCall);
             extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
             extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, shortPill);
@@ -109,7 +161,23 @@ public final class ZaloDynamicIsland {
                 notification.tickerText = title + ": " + body;
             }
 
-            // Show universal frosted Dynamic Island pill when Zalo is in the foreground.
+            // Skip repeating in-app capsule for silent ongoing call-timer ticks (e.g. "00:05")
+            // or notifications with no tap action.
+            boolean isOngoingTick = isCall && (notification.flags & Notification.FLAG_ONGOING_EVENT) != 0
+                    && body.matches("^\\d{1,2}:\\d{2}(:\\d{2})?$");
+            if (isOngoingTick) {
+                return notification;
+            }
+
+            // Deduplicate rapid duplicate posts within 1.2s for the exact same title+body.
+            long now = System.currentTimeMillis();
+            String key = title + "|" + body + "|" + isCall;
+            if (key.equals(lastCapsuleKey) && (now - lastCapsuleAtMs) < 1200L) {
+                return notification;
+            }
+            lastCapsuleKey = key;
+            lastCapsuleAtMs = now;
+
             Activity act = ZaloEnv.resumedActivity(context);
             if (act != null && !act.isFinishing() && !act.isDestroyed()) {
                 final PendingIntent action = notification.contentIntent;
@@ -118,6 +186,17 @@ public final class ZaloDynamicIsland {
         } catch (Throwable ignored) {
         }
         return notification;
+    }
+
+    static boolean isCallEndedText(String title, String body) {
+        String combined = ((title != null ? title : "") + " " + (body != null ? body : "")).toLowerCase(Locale.ROOT);
+        return combined.contains("cuộc gọi nhỡ")
+                || combined.contains("đã kết thúc")
+                || combined.contains("kết thúc cuộc gọi")
+                || combined.contains("missed call")
+                || combined.contains("call ended")
+                || combined.contains("ended call")
+                || combined.contains("declined");
     }
 
     static String buildShortCriticalText(String title, boolean isCall) {
@@ -136,6 +215,22 @@ public final class ZaloDynamicIsland {
         return s.isEmpty() ? fallback : s;
     }
 
+    /** Immediately removes any active Dynamic Island pill from whichever Activity DecorView hosts it. */
+    public static void dismissActiveCapsuleNow() {
+        try {
+            View prev = activePillRef.get();
+            activePillRef = new WeakReference<>(null);
+            if (prev != null) {
+                prev.animate().cancel();
+                ViewParent p = prev.getParent();
+                if (p instanceof ViewGroup) {
+                    ((ViewGroup) p).removeView(prev);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void showInAppCapsule(
             final Activity activity,
             final String title,
@@ -151,37 +246,37 @@ public final class ZaloDynamicIsland {
             if (!(decor instanceof ViewGroup)) return;
             final ViewGroup root = (ViewGroup) decor;
 
+            // Always remove any previous pill (even if attached to another Activity's DecorView)
+            // so a call capsule can NEVER stay orphaned/stuck after hanging up (#222).
+            dismissActiveCapsuleNow();
             View existing = root.findViewWithTag(CAPSULE_TAG);
             if (existing != null) {
                 root.removeView(existing);
             }
-            if (pendingDismiss != null) {
-                MAIN.removeCallbacks(pendingDismiss);
-                pendingDismiss = null;
-            }
 
             float d = activity.getResources().getDisplayMetrics().density;
-            LinearLayout pill = new LinearLayout(activity);
+            final LinearLayout pill = new LinearLayout(activity);
             pill.setTag(CAPSULE_TAG);
             pill.setOrientation(LinearLayout.HORIZONTAL);
             pill.setGravity(Gravity.CENTER_VERTICAL);
             int padH = Math.round(14f * d);
-            int padV = Math.round(9f * d);
+            int padV = Math.round(8f * d);
             pill.setPadding(padH, padV, padH, padV);
 
+            // True Dynamic Island obsidian capsule flush with the camera cutout (#222).
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(0xF20B0F19);
-            bg.setCornerRadius(26f * d);
-            bg.setStroke(Math.max(1, Math.round(1f * d)), isCall ? 0xCC34D399 : 0x6660A5FA);
+            bg.setColor(0xFA000000);
+            bg.setCornerRadius(24f * d);
+            bg.setStroke(Math.max(1, Math.round(1f * d)), isCall ? 0xCC34D399 : 0x5560A5FA);
             pill.setBackground(bg);
-            pill.setElevation(14f * d);
+            pill.setElevation(16f * d);
 
             TextView badge = new TextView(activity);
             badge.setText(isCall ? "📞" : "💬");
-            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
             LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            badgeLp.rightMargin = Math.round(9f * d);
+            badgeLp.rightMargin = Math.round(8f * d);
             pill.addView(badge, badgeLp);
 
             LinearLayout textCol = new LinearLayout(activity);
@@ -190,7 +285,7 @@ public final class ZaloDynamicIsland {
             TextView tvTitle = new TextView(activity);
             tvTitle.setText(title);
             tvTitle.setTextColor(Color.WHITE);
-            tvTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            tvTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.2f);
             tvTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             tvTitle.setSingleLine(true);
             tvTitle.setEllipsize(TextUtils.TruncateAt.END);
@@ -199,31 +294,41 @@ public final class ZaloDynamicIsland {
             TextView tvBody = new TextView(activity);
             tvBody.setText(body);
             tvBody.setTextColor(0xCCCBD5E1);
-            tvBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            tvBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
             tvBody.setSingleLine(true);
             tvBody.setEllipsize(TextUtils.TruncateAt.END);
             textCol.addView(tvBody);
 
-            LinearLayout.LayoutParams colLp = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            pill.addView(textCol, colLp);
+            pill.addView(textCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-            int topInset = Math.round(38f * d);
+            TextView closeBtn = new TextView(activity);
+            closeBtn.setText("✕");
+            closeBtn.setTextColor(0x99CBD5E1);
+            closeBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            closeBtn.setPadding(Math.round(8f * d), Math.round(2f * d), Math.round(2f * d), Math.round(2f * d));
+            closeBtn.setOnClickListener(v -> dismissCapsule(pill));
+            pill.addView(closeBtn, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // Issue #222: Dock flush with the camera punch-hole cutout top edge (instead of floating below safeInsetTop).
+            int topMargin = Math.round(8f * d);
             if (Build.VERSION.SDK_INT >= 28) {
-                int cutoutTop = Api28Cutout.safeTopInset(decor);
-                if (cutoutTop > 0) {
-                    topInset = Math.max(topInset, cutoutTop + Math.round(6f * d));
+                int cutoutTop = Api28Cutout.cutoutTopEdge(decor);
+                if (cutoutTop >= 0) {
+                    topMargin = Math.max(Math.round(4f * d), cutoutTop - Math.round(2f * d));
                 }
             }
+            int maxWidth = Math.min(
+                    Math.round(296f * d),
+                    activity.getResources().getDisplayMetrics().widthPixels - Math.round(32f * d));
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    Math.min(Math.round(300f * d), activity.getResources().getDisplayMetrics().widthPixels - Math.round(32f * d)),
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
+                    maxWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-            lp.topMargin = topInset;
+            lp.topMargin = topMargin;
             pill.setLayoutParams(lp);
 
             pill.setOnClickListener(v -> {
-                dismissCapsule(root, pill);
+                dismissCapsule(pill);
                 if (contentIntent != null) {
                     try {
                         contentIntent.send();
@@ -233,35 +338,52 @@ public final class ZaloDynamicIsland {
             });
 
             pill.setAlpha(0f);
-            pill.setTranslationY(-24f * d);
-            pill.setScaleX(0.86f);
-            pill.setScaleY(0.86f);
+            pill.setTranslationY(-18f * d);
+            pill.setScaleX(0.84f);
+            pill.setScaleY(0.84f);
             root.addView(pill);
+            activePillRef = new WeakReference<>(pill);
 
             pill.animate()
                     .alpha(1f)
                     .translationY(0f)
                     .scaleX(1f)
                     .scaleY(1f)
-                    .setDuration(260L)
+                    .setDuration(240L)
                     .setInterpolator(AuroraMotion.SPRING_EXPRESSIVE)
                     .start();
 
-            pendingDismiss = () -> dismissCapsule(root, pill);
-            MAIN.postDelayed(pendingDismiss, DISPLAY_DURATION_MS);
+            // Per-view self-timed dismissal so changing Activities can never orphan or stick a capsule (#222).
+            final Runnable selfDismiss = () -> dismissCapsule(pill);
+            pill.postDelayed(selfDismiss, isCall ? CALL_DISPLAY_MS : MSG_DISPLAY_MS);
+            pill.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View v) { }
+                @Override public void onViewDetachedFromWindow(View v) {
+                    v.removeCallbacks(selfDismiss);
+                    if (activePillRef.get() == v) {
+                        activePillRef = new WeakReference<>(null);
+                    }
+                }
+            });
         } catch (Throwable ignored) {
         }
     }
 
-    private static void dismissCapsule(final ViewGroup root, final View pill) {
+    private static void dismissCapsule(final View pill) {
+        if (pill == null) return;
         try {
-            if (pill.getParent() != root) return;
+            ViewParent parent = pill.getParent();
+            if (!(parent instanceof ViewGroup)) return;
+            final ViewGroup root = (ViewGroup) parent;
+            if (activePillRef.get() == pill) {
+                activePillRef = new WeakReference<>(null);
+            }
             pill.animate()
                     .alpha(0f)
-                    .translationY(-20f * pill.getResources().getDisplayMetrics().density)
-                    .scaleX(0.90f)
-                    .scaleY(0.90f)
-                    .setDuration(180L)
+                    .translationY(-16f * pill.getResources().getDisplayMetrics().density)
+                    .scaleX(0.88f)
+                    .scaleY(0.88f)
+                    .setDuration(170L)
                     .withEndAction(() -> {
                         try {
                             root.removeView(pill);
@@ -275,16 +397,40 @@ public final class ZaloDynamicIsland {
 
     /** Outlined API 28+ DisplayCutout helper so AnimalSniffer API 26 verification stays 100% clean. */
     private static final class Api28Cutout {
-        @android.annotation.TargetApi(28)
-        static int safeTopInset(View decor) {
+        @TargetApi(28)
+        static int cutoutTopEdge(View decor) {
             try {
-                android.view.WindowInsets insets = decor.getRootWindowInsets();
-                if (insets != null && insets.getDisplayCutout() != null) {
-                    return insets.getDisplayCutout().getSafeInsetTop();
+                WindowInsets insets = decor.getRootWindowInsets();
+                if (insets == null) return -1;
+                DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout == null) return -1;
+                List<Rect> rects = cutout.getBoundingRects();
+                if (rects != null) {
+                    for (Rect r : rects) {
+                        if (r != null && r.top >= 0 && r.bottom > r.top) {
+                            return r.top;
+                        }
+                    }
                 }
+                return Math.max(0, cutout.getSafeInsetTop() / 4);
             } catch (Throwable ignored) {
+                return -1;
             }
-            return 0;
+        }
+    }
+
+    /** Outlined API 36+ Live Updates / Promoted Notification helper (AnimalSniffer API 26 safe). */
+    private static final class Api36LiveUpdate {
+        @TargetApi(36)
+        static boolean canPostPromoted(Context context) {
+            try {
+                NotificationManager nm = context.getSystemService(NotificationManager.class);
+                if (nm == null) return false;
+                Object res = nm.getClass().getMethod("canPostPromotedNotifications").invoke(nm);
+                return Boolean.TRUE.equals(res);
+            } catch (Throwable ignored) {
+                return true;
+            }
         }
     }
 }

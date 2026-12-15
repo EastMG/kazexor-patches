@@ -9,6 +9,7 @@
 package app.zaxor.extension.zalo.shared;
 
 import android.app.Activity;
+import app.zaxor.extension.zalo.messages.ZaloDynamicIsland;
 import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
@@ -58,6 +59,7 @@ public final class ZaloEnv {
                 @Override public void onActivityPaused(Activity a) {
                     lastActivityPausedAtMs = System.currentTimeMillis();
                     if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
+                    ZaloDynamicIsland.dismissActiveCapsuleNow();
                 }
                 @Override public void onActivityStopped(Activity a) {
                     if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
