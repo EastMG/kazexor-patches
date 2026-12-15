@@ -68,7 +68,7 @@ public final class ZaloDynamicIsland {
     private static final String EXTRA_REQUEST_PROMOTED_ONGOING = "android.requestPromotedOngoing";
     private static final String EXTRA_SHORT_CRITICAL_TEXT = "android.shortCriticalText";
     private static final String ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS =
-            "android.settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS";
+            "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS";
     private static final String CAPSULE_TAG = "zaxor_zalo_dynamic_island_pill";
     private static final long MSG_DISPLAY_MS = 4000L;
     private static final long CALL_DISPLAY_MS = 3200L;
@@ -118,7 +118,11 @@ public final class ZaloDynamicIsland {
     public static void openPromotedNotificationSettings(Context context) {
         if (context == null) return;
         try {
+            MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
             Intent intent = new Intent(ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS);
+            if (intent.resolveActivity(context.getPackageManager()) == null) {
+                intent.setAction(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            }
             intent.putExtra("android.provider.extra.APP_PACKAGE", context.getPackageName());
             if (!(context instanceof Activity)) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -144,6 +148,11 @@ public final class ZaloDynamicIsland {
             return notification;
         }
         try {
+            // #242: Leave the original call and the system permission prompt untouched.
+            if (Build.VERSION.SDK_INT >= 36 && !Api36LiveUpdate.canPostPromoted(context)) {
+                MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
+                return notification;
+            }
             Bundle extras = notification.extras;
             if (extras == null) {
                 extras = new Bundle();
@@ -172,7 +181,7 @@ public final class ZaloDynamicIsland {
             // FLAG_ONGOING_EVENT alongside android.requestPromotedOngoing; calls already carry it
             // via their foreground service, while message notifications need it attached explicitly
             // (paired with FLAG_AUTO_CANCEL so tapping immediately clears the capsule).
-            if (!isCall && Build.VERSION.SDK_INT >= 36 && Api36LiveUpdate.canPostPromoted(context)) {
+            if (!isCall && Build.VERSION.SDK_INT >= 36) {
                 notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
             }
             if (notification.tickerText == null || notification.tickerText.length() == 0) {
@@ -290,6 +299,11 @@ public final class ZaloDynamicIsland {
         try {
             if (activity == null || activity.isFinishing() || activity.isDestroyed() || activity.getWindow() == null
                     || !isEnabled(activity)) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 36 && (!activity.hasWindowFocus()
+                    || !Api36LiveUpdate.canPostPromoted(activity))) {
+                dismissActiveCapsuleNow();
                 return;
             }
             if (isCall && isInCallActivity(activity)) {
@@ -498,7 +512,7 @@ public final class ZaloDynamicIsland {
                 Object res = nm.getClass().getMethod("canPostPromotedNotifications").invoke(nm);
                 return Boolean.TRUE.equals(res);
             } catch (Throwable ignored) {
-                return true;
+                return false;
             }
         }
     }

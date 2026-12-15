@@ -75,4 +75,19 @@ public class NotificationPauseTest {
             ZaloDynamicIsland.dismissActiveCapsuleNow();
         }
     }
+
+    @Test
+    @org.robolectric.annotation.Config(sdk = 36)
+    public void permissionScreenUsesPlatformActionAndKeepsCallWindowClear() throws Exception {
+        java.lang.reflect.Field action = ZaloDynamicIsland.class.getDeclaredField("ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS");
+        action.setAccessible(true);
+        assertEquals(android.provider.Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS, action.get(null));
+        try (org.robolectric.android.controller.ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
+            Activity activity = controller.get();
+            ZaloDynamicIsland.setEnabled(activity, true);
+            controller.windowFocusChanged(false);
+            ZaloDynamicIsland.showInAppCapsule(activity, "Test", "Incoming", true, null);
+            assertNull(activity.getWindow().getDecorView().findViewWithTag("zaxor_zalo_dynamic_island_pill"));
+        }
+    }
 }

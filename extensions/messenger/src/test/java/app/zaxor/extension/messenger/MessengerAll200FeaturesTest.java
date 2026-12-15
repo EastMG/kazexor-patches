@@ -152,4 +152,10 @@ public final class MessengerAll200FeaturesTest {
         assertTrue("JSON import should succeed", MessengerSettings.importJson(json) > 0);
         assertTrue(MessengerSettings.isActive(MessengerPatchFeature.REMOVE_META_AI));
     }
+
+    @Test public void calculatorRejectsNonFiniteValuesAndMacroText() {
+        for (String text : new String[]{"NaN", "Infinity", "1e309", "1e308*9", "1/0", "/stk"}) {
+            assertNull(text, MessengerWave10Helpers.expandSlashCommand("/calc " + text));
+        }
+    }
 }
