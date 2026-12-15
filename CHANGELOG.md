@@ -1,3 +1,16 @@
+## [1.151.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.150.0...v1.151.0) (2026-12-15)
+
+### ✨ New Features
+
+* **locket,instagram:** scrollable Locket Hub overview ([#230](https://github.com/k4z3x0r/kazexor-patches/issues/230)) & Instagram batch carousel download ([#125](https://github.com/k4z3x0r/kazexor-patches/issues/125)) ([1ae256d](https://github.com/k4z3x0r/kazexor-patches/commit/1ae256d07cb00c3cb3b3fcd61a706f5e73e04c04))
+
+### 🐛 Bug Fixes
+
+* **messenger:** wrap ValueAnimator.addListener in MontageProgressIndicatorView to truly freeze Stories ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([9d560e3](https://github.com/k4z3x0r/kazexor-patches/commit/9d560e3ce1f478caee487d2a772939676e08959a))
+* **release:** preserve generated files during sync and attest published bundles independently ([5962911](https://github.com/k4z3x0r/kazexor-patches/commit/596291105a3ef8aecbbfff572e380bafabb5d1d8))
+* **zalo:** allow muting stock/non-custom notification channels in NotificationSoundGuard ([#231](https://github.com/k4z3x0r/kazexor-patches/issues/231)) ([ef9dd05](https://github.com/k4z3x0r/kazexor-patches/commit/ef9dd0576e793ef151ca690888772e7dc2e3ee8c))
+* **zalo:** promote message capsules, prevent status-bar overlap, hide ongoing call pill in ZmInCallActivity ([#222](https://github.com/k4z3x0r/kazexor-patches/issues/222)) ([f5ea52a](https://github.com/k4z3x0r/kazexor-patches/commit/f5ea52a72a1edc7833f5b94a4919193d766f761b))
+
 ## [1.151.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.150.1-dev.1...v1.151.0-dev.1) (2026-12-15)
 
 ### ✨ New Features
