@@ -491,10 +491,9 @@ public final class MessengerRecalledMessageKeeper {
             }
         }
 
-        // Resurrect already-expired View-Once ("Đã xem" / "Viewed") bubbles from our archived photo
-        // when Unlimited View-Once Replay is active, turning dead placeholders back into viewable photos!
-        if (!isInstance(clsPhotoMsg, vsb) && !isText
-                && MessengerSettings.isActive(MessengerPatchFeature.X0R_EPHEMERAL_CAPTURE)) {
+        // Resurrect View-Once ("Đã xem" / "Viewed" or ephemeral) bubbles from our archived photo
+        // when Unlimited View-Once Replay is active, turning them into permanently viewable photos!
+        if (!isText && MessengerSettings.isActive(MessengerPatchFeature.X0R_EPHEMERAL_CAPTURE)) {
             MessengerRecalledVaultStore.VaultEntry storedVo =
                     MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
             if (storedVo != null && isViewOnceEntry(storedVo) && hasSurvivingFile(storedVo.archivedPath)) {
