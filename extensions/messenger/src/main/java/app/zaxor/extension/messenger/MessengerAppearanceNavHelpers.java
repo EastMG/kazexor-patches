@@ -151,6 +151,10 @@ public final class MessengerAppearanceNavHelpers {
         return MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES);
     }
 
+    public static int filterVivoLauncherBadge(int count) {
+        return MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES) ? 0 : count;
+    }
+
     public static boolean filterFacebookTabBadge(boolean stockShowBadge) {
         if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES)) {
             return false;

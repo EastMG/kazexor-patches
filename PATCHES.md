@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.153.0-dev.8** (`dev`) · **893 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.153.0-dev.9** (`dev`) · **893 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -661,7 +661,7 @@
 | **Clean copy (Strip invisible trackers &amp; formatting)** | Automatically strips invisible zero-width tracking characters (ZWSP/BOM) and tracking URL parameters when copying text from Messenger. [Toggle in Settings: Live] |
 | **Clean inbox subtabs &amp; anti-spinner guard** | Hides cluttered All/Unread/Groups/Channels inbox subtabs and automatically removes Messenger's stuck 'Loading more chats' pagination spinner. [Toggle in Settings: Live] |
 | **Clean tracking URLs** | Unwraps l.facebook.com / l.messenger.com link shims and strips fbclid, utm_*, igsh, si, and referral tracking parameters before opening clicked links. [Toggle in Settings: Live] |
-| **Clear unread tab badge counters** | Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button. [Toggle in Settings: Restart] |
+| **Clear unread tab badge counters** | Hides badges on tabs, the Facebook button and the Vivo launcher icon. Keeps message notifications. [Toggle in Settings: Restart] |
 | **Clipboard image paste bridge** | Adds a one-tap bridge to paste copied images directly from the Android clipboard into your Messenger chat. [Toggle in Settings: Live] |
 | **Clone package authority &amp; IPC shim** | Fixes encrypted backup prefs, TAM attachment authority checks, and push dedup provider URIs so renamed/cloned Messenger copies run cleanly. [Always active when applied] |
 | **Coexist beside official Meta suite** | Namespaces shared Meta signature permissions in AndroidManifest and DEX so patched Messenger installs cleanly beside Facebook and other Meta apps without breaking component security. |

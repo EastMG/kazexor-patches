@@ -877,17 +877,10 @@ public final class MessengerPrivacySafetyHelpers {
                 }
             }
         }
-        int adjusted = adjustUnreadBadgeCount(total);
-        if (adjusted <= 0 && (isLocalReadActive() || MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES))) {
-            clearStaleLauncherBadgeNotifications();
-        }
-        return adjusted;
+        return adjustUnreadBadgeCount(total);
     }
 
     public static int adjustUnreadBadgeCount(int stockTotal) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES)) {
-            return 0;
-        }
         if (stockTotal <= 0 || !isLocalReadActive()) {
             return stockTotal;
         }
@@ -895,36 +888,6 @@ public final class MessengerPrivacySafetyHelpers {
         int held = HELD_UNREAD_BADGE.size();
         if (held <= 0) return stockTotal;
         return Math.max(0, stockTotal - held);
-    }
-
-    /**
-     * Issue #246: Android 8–17 launchers (including Vivo OriginOS, One UI, HyperOS) derive the
-     * home-screen app-icon badge from active notifications in {@link NotificationManager}. When
-     * Hide Read Receipts + Local Read State are active, opening a chat marks it read locally
-     * without Meta's server cancelling the notification, leaving the launcher icon badge stuck.
-     * Cancelling only non-ongoing, non-call notifications clears the stuck icon badge cleanly.
-     */
-    private static void clearStaleLauncherBadgeNotifications() {
-        try {
-            Context ctx = MessengerSettings.getAppContext();
-            if (ctx == null) return;
-            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
-            if (nm == null) return;
-            android.service.notification.StatusBarNotification[] active = nm.getActiveNotifications();
-            if (active == null || active.length == 0) return;
-            for (android.service.notification.StatusBarNotification sbn : active) {
-                if (sbn == null || sbn.isOngoing()) continue;
-                android.app.Notification n = sbn.getNotification();
-                if (n == null) continue;
-                int flags = n.flags;
-                if ((flags & android.app.Notification.FLAG_ONGOING_EVENT) != 0
-                        || (flags & android.app.Notification.FLAG_FOREGROUND_SERVICE) != 0) {
-                    continue;
-                }
-                if (android.app.Notification.CATEGORY_CALL.equals(n.category)) continue;
-                nm.cancel(sbn.getTag(), sbn.getId());
-            }
-        } catch (Throwable ignored) {}
     }
 
     public static void onLocalReadSettingsChanged() {

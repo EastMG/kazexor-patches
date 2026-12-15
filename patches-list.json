@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.153.0-dev.8",
+  "version": "1.153.0-dev.9",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode, Stealth Receipts & Peek",
@@ -4047,7 +4047,7 @@
     },
     {
       "name": "Clear unread tab badge counters",
-      "description": "Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button. [Toggle in Settings: Restart]",
+      "description": "Hides badges on tabs, the Facebook button and the Vivo launcher icon. Keeps message notifications. [Toggle in Settings: Restart]",
       "default": true,
       "category": "04 · Liquid Glass & Appearance",
       "compatiblePackages": [
