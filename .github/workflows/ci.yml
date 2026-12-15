@@ -78,6 +78,7 @@ jobs:
           python3 scripts/test_device_coordinator.py
           python3 scripts/test_crash_triage_engine.py
           python3 scripts/test_diagnostic_processor.py
+          python3 scripts/test_verify_apk_matrix.py
           python3 scripts/test_apk_device_smoke.py
           python3 scripts/test_workflow_dispatch_security.py
           python3 scripts/test_npm_security_gate.py
