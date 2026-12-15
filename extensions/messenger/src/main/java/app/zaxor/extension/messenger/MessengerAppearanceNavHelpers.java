@@ -152,7 +152,39 @@ public final class MessengerAppearanceNavHelpers {
     }
 
     public static int filterVivoLauncherBadge(int count) {
-        return MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES) ? 0 : count;
+        if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES)) {
+            return 0;
+        }
+        return MessengerPrivacySafetyHelpers.adjustUnreadBadgeCount(count);
+    }
+
+    /**
+     * Issue #246: Sends a zero-count Vivo/iQOO launcher badge broadcast without cancelling
+     * any system notifications so the cached OriginOS red dot clears once all chats are read locally.
+     */
+    public static void broadcastZeroVivoLauncherBadge(Context ctx) {
+        if (ctx == null) return;
+        try {
+            String mfg = Build.MANUFACTURER != null ? Build.MANUFACTURER.toLowerCase(java.util.Locale.ROOT) : "";
+            String brand = Build.BRAND != null ? Build.BRAND.toLowerCase(java.util.Locale.ROOT) : "";
+            if (!mfg.contains("vivo") && !brand.contains("vivo") && !brand.contains("iqoo")) {
+                return;
+            }
+            String pkg = ctx.getPackageName();
+            if (pkg == null || pkg.isEmpty()) return;
+            String launcherCls = "com.facebook.orca.auth.StartScreenActivity";
+            try {
+                android.content.Intent launch = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
+                if (launch != null && launch.getComponent() != null) {
+                    launcherCls = launch.getComponent().getClassName();
+                }
+            } catch (Throwable ignored) {}
+            android.content.Intent intent = new android.content.Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
+            intent.putExtra("packageName", pkg);
+            intent.putExtra("className", launcherCls);
+            intent.putExtra("notificationNum", 0);
+            ctx.sendBroadcast(intent);
+        } catch (Throwable ignored) {}
     }
 
     public static boolean filterFacebookTabBadge(boolean stockShowBadge) {

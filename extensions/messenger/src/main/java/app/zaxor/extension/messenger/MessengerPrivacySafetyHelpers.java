@@ -877,7 +877,11 @@ public final class MessengerPrivacySafetyHelpers {
                 }
             }
         }
-        return adjustUnreadBadgeCount(total);
+        int adjusted = adjustUnreadBadgeCount(total);
+        if (adjusted <= 0 && (isLocalReadActive() || MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES))) {
+            MessengerAppearanceNavHelpers.broadcastZeroVivoLauncherBadge(MessengerSettings.getAppContext());
+        }
+        return adjusted;
     }
 
     public static int adjustUnreadBadgeCount(int stockTotal) {
