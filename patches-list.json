@@ -24015,43 +24015,6 @@
       "options": []
     },
     {
-      "name": "Podcast Sponsor Chapters",
-      "description": "Opt in to skip sponsored sections of matching Spotify podcast episodes via SponsorBlock. Off by default.",
-      "default": true,
-      "category": "02 · Playback & Audio DSP",
-      "compatiblePackages": [
-        {
-          "packageName": "com.spotify.music",
-          "name": "Spotify",
-          "description": "Listen to music and podcasts with KazeXor Aurora v6.0 Hub, clean-room declutter, hidden lab switches, audio ergonomics and privacy enhancements.",
-          "apkFileType": "APK",
-          "appIconColor": "#1DB954",
-          "signatures": [
-            "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.2.8.2987",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Poll, Streak, Live Badges & Music/Weather Spoofer",
       "description": "Adds interactive Poll/Streak/Zodiac caption cards, live battery/love-days/music photo badges, custom Now-Playing Music & 12-Zodiac spoofers, reliable Weather/Location spoofing, and offline caption/music history.",
       "default": true,

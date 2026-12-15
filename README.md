@@ -12,7 +12,7 @@
 
 [![Thêm vào Morphe](https://img.shields.io/badge/%E2%9E%95_TH%C3%8AM_V%C3%80O_MORPHE_(1_CH%E1%BA%A0M)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![893 patches · 19 apps](https://img.shields.io/badge/893_patches-19_apps-10B981?style=for-the-badge)
+![892 patches · 19 apps](https://img.shields.io/badge/892_patches-19_apps-10B981?style=for-the-badge)
 
 [Tiếng Việt](#huong-dan-cai-dat) · [English](#english) · [Danh mục / Catalog](PATCHES.md) · [GitHub Discussions](https://github.com/k4z3x0r/kazexor-patches/discussions)
 
@@ -37,7 +37,7 @@
 ## 📱 Ứng Dụng Hỗ Trợ
 
 <!-- PATCHES_START_VI -->
-> **[v1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**893 bản vá** trên **19 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
+> **[v1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**892 bản vá** trên **19 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
 
 | # | Ứng dụng | Số bản vá | Phiên bản | Tên gói |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@
 | 12 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 50 | `9.95.0 build 3 74836` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
 | 13 | <img src="https://publicmetadata.co.uk/com.reddit.frontpage" width="24" height="24" align="absmiddle" alt=""> [**Reddit**](PATCHES.md#reddit-comredditfrontpage) | 6 | `2026.49.0` | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) |
 | 14 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 6 | `2026.12.04-release` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
-| 15 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 49 | `9.2.8.2987` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
+| 15 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 48 | `9.2.8.2987` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
 | 16 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 6 | `459.0.0.50.69`, `458.0.0.54.164` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
 | 17 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 6 | `17.47.0`, `17.46.1` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 18 | <img src="https://publicmetadata.co.uk/com.waze" width="24" height="24" align="absmiddle" alt=""> [**Waze**](PATCHES.md#waze-comwaze) | 6 | `5.29.5.0` | [`com.waze`](https://play.google.com/store/apps/details?id=com.waze) |
@@ -91,7 +91,7 @@ KazeXor provides Android patches for Morphe that work without root. Choose featu
 ## 📱 Supported Applications
 
 <!-- PATCHES_START -->
-> **[v1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**893 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.152.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.152.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**892 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ KazeXor provides Android patches for Morphe that work without root. Choose featu
 | 12 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 50 | `9.95.0 build 3 74836` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
 | 13 | <img src="https://publicmetadata.co.uk/com.reddit.frontpage" width="24" height="24" align="absmiddle" alt=""> [**Reddit**](PATCHES.md#reddit-comredditfrontpage) | 6 | `2026.49.0` | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) |
 | 14 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 6 | `2026.12.04-release` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
-| 15 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 49 | `9.2.8.2987` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
+| 15 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 48 | `9.2.8.2987` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
 | 16 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 6 | `459.0.0.50.69`, `458.0.0.54.164` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
 | 17 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 6 | `17.47.0`, `17.46.1` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 18 | <img src="https://publicmetadata.co.uk/com.waze" width="24" height="24" align="absmiddle" alt=""> [**Waze**](PATCHES.md#waze-comwaze) | 6 | `5.29.5.0` | [`com.waze`](https://play.google.com/store/apps/details?id=com.waze) |
