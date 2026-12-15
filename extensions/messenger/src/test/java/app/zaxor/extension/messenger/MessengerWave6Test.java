@@ -753,7 +753,7 @@ public class MessengerWave6Test {
         assertEquals("com.google.android.apps.photos", MessengerSettings.getWave14CustomPickerPkg());
 
         // 5. Meta One App Icons metadata & benefit bypass guard
-        assertEquals(8, MessengerWave13Helpers.META_ONE_ICON_OPTIONS.length);
+        assertEquals(13, MessengerWave13Helpers.META_ONE_ICON_OPTIONS.length);
         assertFalse(MessengerWave13Helpers.shouldBypassCustomAppIconBenefit("CUSTOM_APP_ICON"));
         MessengerSettings.markApplied(MessengerPatchFeature.X0R_META_ONE_APP_ICONS.id);
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.X0R_META_ONE_APP_ICONS, true);
