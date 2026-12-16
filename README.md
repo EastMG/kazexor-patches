@@ -2,11 +2,18 @@
 
 <div align="center">
 
+![KazeXor Patches](.github/brand/banner.png)
+
+<details>
+<summary>Aurora X0R</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kazexor-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/kazexor-banner-light.svg">
   <img alt="KazeXor Patches — Clean-Room Non-Root Android Patch Suite" src=".github/assets/kazexor-banner-dark.svg" width="100%">
 </picture>
+
+</details>
 
 <br/>
 
@@ -26,7 +33,16 @@
 
 ## Tiếng Việt
 
+[Tra cứu bản vá](https://k4z3x0r.github.io/#android) · [Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs)
+
 **KazeXor Patches** là bộ bản vá Android không cần root tương thích Morphe, được phát triển độc lập theo chuẩn clean-room với trung tâm cấu hình **Aurora X0R** tích hợp ngay trong cài đặt từng ứng dụng.
+
+### Chọn bản phát hành
+
+- **Dùng hằng ngày** · Chọn [bản ổn định mới nhất](https://github.com/k4z3x0r/kazexor-patches/releases/latest).
+- **Thử thay đổi mới** · Xem các bản có nhãn `Pre-release` trong [danh sách phát hành](https://github.com/k4z3x0r/kazexor-patches/releases).
+
+Đối chiếu tên gói và phiên bản APK trong [bảng tương thích](#ung-dung-ho-tro), sau đó [kiểm tra tệp tải về](docs/PATCHES.md). Chỉ những dòng ghi **Đã kiểm thử** mới xác nhận đã thử trên thiết bị thật.
 
 - **Một phiên bản mục tiêu / ứng dụng:** Toàn bộ bảng phiên bản, `patches-list.json`, `PATCHES.md` và metadata kiểm thử được đồng bộ tự động từ một nguồn sự thật duy nhất ([`docs/compatibility/app-baseline.json`](docs/compatibility/app-baseline.json)).
 - **Minh bạch trạng thái kiểm thử:** Cột **Trạng thái** tách biệt rõ **Phiên bản mục tiêu (`Mục tiêu · REA`)** đã xác minh APK gốc & chỉ mục tĩnh với **Phiên bản đã kiểm thử thiết bị thực (`Đã kiểm thử`)**.
@@ -86,6 +102,12 @@ Trong 970 mục của danh mục, [146 mục thử nghiệm](engineering/qa/2026
 - **Single Target Baseline:** Every app maintains one active target APK version, automatically synchronized from a single source of truth ([`docs/compatibility/app-baseline.json`](docs/compatibility/app-baseline.json)) into `patches-list.json`, `PATCHES.md`, and this README.
 - **Honest Compatibility Status:** Target versions verified via stock APK + static REA (`Target · REA`) are explicitly distinguished from physical-device verified builds (`Verified`).
 - **Cumulative Research Archive:** Cross-version architecture maps, historical version records, and compatibility audits live permanently in [`research/INDEX.md`](research/INDEX.md).
+
+### Choose a release
+
+For everyday use, start with the [latest stable release](https://github.com/k4z3x0r/kazexor-patches/releases/latest). To try upcoming changes, look for the `Pre-release` label under [all releases](https://github.com/k4z3x0r/kazexor-patches/releases).
+
+Check the package and APK version in the [compatibility table](#supported-applications) and [verify your download](docs/PATCHES.md). Only rows marked **Verified** indicate physical-device testing.
 
 <a id="installation"></a>
 
