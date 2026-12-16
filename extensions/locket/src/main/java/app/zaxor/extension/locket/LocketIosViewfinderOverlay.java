@@ -127,12 +127,18 @@ public final class LocketIosViewfinderOverlay {
         private final FrameLayout innerBox;
         private final View styleTintView;
         private final TextView countdownView;
+        private final View shutterInterceptorView;
+        private TextView timerBadgeView;
+        private VectorIconView timerBtnView;
         private final int[] locBuf = new int[2];
         private int lastLeft = -1;
         private int lastTop = -1;
         private int lastWidth = -1;
         private int lastHeight = -1;
+        private int lastInterceptorLeft = -1;
+        private int lastInterceptorTop = -1;
         private boolean lastVisible;
+        private int armedTimerSeconds;
         private boolean countdownActive;
         private Runnable pendingCountdownTick;
         private WeakReference<View> lastStyledCamView;
@@ -178,6 +184,22 @@ public final class LocketIosViewfinderOverlay {
             LayoutParams cdLp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cdLp.gravity = Gravity.CENTER;
             innerBox.addView(countdownView, cdLp);
+
+            // Transparent shutter-button interceptor: ONLY visible when self-timer is armed (>0s)
+            // so tapping Locket's Shutter starts the countdown instead of snapping immediately.
+            this.shutterInterceptorView = new View(activity);
+            shutterInterceptorView.setClickable(true);
+            shutterInterceptorView.setFocusable(false);
+            shutterInterceptorView.setContentDescription("Armed Timer Shutter");
+            shutterInterceptorView.setVisibility(View.GONE);
+            shutterInterceptorView.setOnClickListener(v -> {
+                if (countdownActive) {
+                    cancelCountdown(true);
+                } else if (armedTimerSeconds > 0) {
+                    startCountdownAndSnap(armedTimerSeconds);
+                }
+            });
+            addView(shutterInterceptorView, new LayoutParams(dp(116), dp(116)));
 
             buildIosControls();
             syncBoundsWithCameraPreview();
@@ -275,32 +297,30 @@ public final class LocketIosViewfinderOverlay {
             micLp.topMargin = dp(64);
             innerBox.addView(micBtn, micLp);
 
-            // 2. Top-Right: borderless crisp white Timer stopwatch -> opens 3s/5s/10s live auto-shutter picker
+            // 2. Top-Right: borderless crisp white Timer stopwatch -> arms Off/3s/5s/10s (waits for Shutter tap!)
             LinearLayout timerWrap = new LinearLayout(activity);
             timerWrap.setOrientation(LinearLayout.HORIZONTAL);
             timerWrap.setGravity(Gravity.CENTER_VERTICAL);
-            final TextView timerBadge = new TextView(activity);
-            timerBadge.setTextColor(0xFFFDE047);
-            timerBadge.setTextSize(12f);
-            timerBadge.setTypeface(Typeface.DEFAULT_BOLD);
-            timerBadge.setShadowLayer(4f, 0f, 1.5f, 0x99000000);
-            timerBadge.setPadding(0, 0, dp(4), 0);
-            timerBadge.setVisibility(View.GONE);
-            timerWrap.addView(timerBadge);
+            this.timerBadgeView = new TextView(activity);
+            timerBadgeView.setTextColor(0xFFFDE047);
+            timerBadgeView.setTextSize(12f);
+            timerBadgeView.setTypeface(Typeface.DEFAULT_BOLD);
+            timerBadgeView.setShadowLayer(4f, 0f, 1.5f, 0x99000000);
+            timerBadgeView.setPadding(0, 0, dp(4), 0);
+            timerBadgeView.setVisibility(View.GONE);
+            timerWrap.addView(timerBadgeView);
 
-            final VectorIconView timerBtn = new VectorIconView(activity, dp, VectorIconView.KIND_TIMER);
-            timerBtn.setContentDescription("Camera Timer");
-            timerBtn.setActiveState(false);
-            timerWrap.addView(timerBtn, new LinearLayout.LayoutParams(dp(34), dp(34)));
+            this.timerBtnView = new VectorIconView(activity, dp, VectorIconView.KIND_TIMER);
+            timerBtnView.setContentDescription("Camera Timer");
+            timerBtnView.setActiveState(false);
+            timerWrap.addView(timerBtnView, new LinearLayout.LayoutParams(dp(34), dp(34)));
 
             timerWrap.setOnClickListener(v -> {
                 if (countdownActive) {
                     cancelCountdown(true);
-                    timerBadge.setVisibility(View.GONE);
-                    timerBtn.setActiveState(false);
                     return;
                 }
-                showTimerActionDialog(timerBadge, timerBtn);
+                showTimerActionDialog();
             });
             LayoutParams timerLp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
             timerLp.gravity = Gravity.TOP | Gravity.END;
@@ -373,28 +393,71 @@ public final class LocketIosViewfinderOverlay {
             innerBox.addView(fxBtn, fxLp);
         }
 
-        private void showTimerActionDialog(final TextView timerBadge, final VectorIconView timerBtn) {
+        private void showTimerActionDialog() {
             final String[] items = {
-                    LocketI18n.tr("⏱️ Chụp hẹn giờ 3 giây", "⏱️ 3s Self-Timer Capture"),
-                    LocketI18n.tr("⏱️ Chụp hẹn giờ 5 giây", "⏱️ 5s Self-Timer Capture"),
-                    LocketI18n.tr("⏱️ Chụp hẹn giờ 10 giây", "⏱️ 10s Self-Timer Capture")
+                    LocketI18n.tr("Tắt hẹn giờ (Off)", "Timer Off"),
+                    LocketI18n.tr("⏱️ Hẹn giờ 3 giây (3s)", "⏱️ 3s Self-Timer"),
+                    LocketI18n.tr("⏱️ Hẹn giờ 5 giây (5s)", "⏱️ 5s Self-Timer"),
+                    LocketI18n.tr("⏱️ Hẹn giờ 10 giây (10s)", "⏱️ 10s Self-Timer")
             };
-            final int[] secs = {3, 5, 10};
+            final int[] secs = {0, 3, 5, 10};
+            int checked = 0;
+            for (int i = 0; i < secs.length; i++) {
+                if (secs[i] == armedTimerSeconds) {
+                    checked = i;
+                    break;
+                }
+            }
             AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(LocketI18n.tr("Hẹn Giờ Chụp Ảnh", "Self-Timer Capture"))
-                    .setItems(items, (d, which) -> startCountdownAndSnap(secs[which], timerBadge, timerBtn))
+                    .setTitle(LocketI18n.tr("Hẹn Giờ Chụp Ảnh", "Self-Timer"))
+                    .setSingleChoiceItems(items, checked, (d, which) -> {
+                        setArmedTimer(secs[which]);
+                        d.dismiss();
+                    })
                     .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
                     .create();
             applyDarkGlassWindow(dialog, activity);
             dialog.show();
         }
 
-        private void startCountdownAndSnap(int seconds, final TextView timerBadge, final VectorIconView timerBtn) {
+        private void setArmedTimer(int seconds) {
+            cancelCountdown(false);
+            armedTimerSeconds = Math.max(0, seconds);
+            if (armedTimerSeconds > 0) {
+                if (timerBtnView != null) {
+                    timerBtnView.setActiveState(true);
+                }
+                if (timerBadgeView != null) {
+                    timerBadgeView.setText(armedTimerSeconds + "s");
+                    timerBadgeView.setVisibility(View.VISIBLE);
+                }
+                syncShutterInterceptorBounds();
+                Toast.makeText(activity,
+                        LocketI18n.tr("⏱️ Đã hẹn giờ " + armedTimerSeconds + "s — Ấn nút chụp để bắt đầu đếm!",
+                                "⏱️ " + armedTimerSeconds + "s timer armed — tap shutter to start!"),
+                        Toast.LENGTH_SHORT).show();
+            } else {
+                if (timerBtnView != null) {
+                    timerBtnView.setActiveState(false);
+                }
+                if (timerBadgeView != null) {
+                    timerBadgeView.setVisibility(View.GONE);
+                }
+                shutterInterceptorView.setVisibility(View.GONE);
+                Toast.makeText(activity, LocketI18n.tr("Đã tắt hẹn giờ", "Timer off"), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        private void startCountdownAndSnap(int seconds) {
             cancelCountdown(false);
             countdownActive = true;
-            timerBtn.setActiveState(true);
-            timerBadge.setText(seconds + "s");
-            timerBadge.setVisibility(View.VISIBLE);
+            if (timerBtnView != null) {
+                timerBtnView.setActiveState(true);
+            }
+            if (timerBadgeView != null) {
+                timerBadgeView.setText(seconds + "s");
+                timerBadgeView.setVisibility(View.VISIBLE);
+            }
             countdownView.setVisibility(View.VISIBLE);
             final int[] remaining = {seconds};
             pendingCountdownTick = new Runnable() {
@@ -408,15 +471,24 @@ public final class LocketIosViewfinderOverlay {
                         countdownView.setScaleX(1.25f);
                         countdownView.setScaleY(1.25f);
                         countdownView.animate().scaleX(1f).scaleY(1f).setDuration(260L).start();
-                        timerBadge.setText(remaining[0] + "s");
+                        if (timerBadgeView != null) {
+                            timerBadgeView.setText(remaining[0] + "s");
+                        }
                         remaining[0]--;
                         postDelayed(this, 1000L);
                     } else {
                         countdownActive = false;
+                        armedTimerSeconds = 0;
                         countdownView.setVisibility(View.GONE);
-                        timerBadge.setVisibility(View.GONE);
-                        timerBtn.setActiveState(false);
-                        dispatchShutterTap();
+                        if (timerBadgeView != null) {
+                            timerBadgeView.setVisibility(View.GONE);
+                        }
+                        if (timerBtnView != null) {
+                            timerBtnView.setActiveState(false);
+                        }
+                        // Hide interceptor BEFORE firing the real shutter tap so Locket snaps cleanly once at 0
+                        shutterInterceptorView.setVisibility(View.GONE);
+                        post(IosHudContainer.this::dispatchShutterTap);
                     }
                 }
             };
@@ -431,8 +503,12 @@ public final class LocketIosViewfinderOverlay {
             boolean wasActive = countdownActive;
             countdownActive = false;
             countdownView.setVisibility(View.GONE);
+            if (armedTimerSeconds > 0 && timerBadgeView != null) {
+                timerBadgeView.setText(armedTimerSeconds + "s");
+                timerBadgeView.setVisibility(View.VISIBLE);
+            }
             if (showToast && wasActive) {
-                Toast.makeText(activity, LocketI18n.tr("Đã hủy hẹn giờ", "Timer cancelled"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(activity, LocketI18n.tr("Đã hủy đếm ngược", "Countdown cancelled"), Toast.LENGTH_SHORT).show();
             }
         }
 
@@ -569,12 +645,50 @@ public final class LocketIosViewfinderOverlay {
                 lp.topMargin = boxTop;
                 innerBox.setLayoutParams(lp);
             }
+            syncShutterInterceptorBounds();
+        }
+
+        private void syncShutterInterceptorBounds() {
+            boolean show = lastVisible && armedTimerSeconds > 0 && lastHeight > 0;
+            if (!show) {
+                if (shutterInterceptorView.getVisibility() != View.GONE) {
+                    shutterInterceptorView.setVisibility(View.GONE);
+                }
+                return;
+            }
+            int screenW = root.getWidth();
+            int screenH = root.getHeight();
+            if (screenW <= 0 || screenH <= 0) {
+                return;
+            }
+            int size = dp(116);
+            int boxBottom = lastTop + lastHeight;
+            int cy = Math.round(boxBottom + (screenH - boxBottom) * 0.31f);
+            int left = (screenW - size) / 2;
+            int top = cy - size / 2;
+            if (left != lastInterceptorLeft || top != lastInterceptorTop) {
+                lastInterceptorLeft = left;
+                lastInterceptorTop = top;
+                LayoutParams lp = (LayoutParams) shutterInterceptorView.getLayoutParams();
+                lp.width = size;
+                lp.height = size;
+                lp.leftMargin = left;
+                lp.topMargin = top;
+                shutterInterceptorView.setLayoutParams(lp);
+            }
+            if (shutterInterceptorView.getVisibility() != View.VISIBLE) {
+                shutterInterceptorView.setVisibility(View.VISIBLE);
+            }
         }
 
         private void setInnerVisible(boolean visible) {
             if (visible != lastVisible) {
                 lastVisible = visible;
                 innerBox.setVisibility(visible ? View.VISIBLE : View.GONE);
+                if (!visible && countdownActive) {
+                    cancelCountdown(false);
+                }
+                syncShutterInterceptorBounds();
             }
         }
 
