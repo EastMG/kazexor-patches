@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.154.0-dev.1** (`dev`) · **970 patches** across **18 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.154.0-dev.2** (`dev`) · **975 patches** across **18 apps** · back to [README](README.md)
 
 ---
 
@@ -575,6 +575,7 @@
 | **Ghost Friends Radar &amp; Locket Wrapped Studio** | Tracks inactive friend activity offline, builds Locket Wrapped stats &amp; charts, and exports Polaroid 3x3 / 9:16 / 35mm Bestie Collage posters. |
 | **Global Custom .ttf/.otf Font Studio** | Applies 8 curated fonts or imported .ttf/.otf files, bold weight, and 85%–125% UI text scaling live across Locket Compose 2.2.3+ UI, widgets, and captions.<br><sub>Options: Default global app font, Crisp bold weight, UI text size scale (%)</sub> |
 | **Gold Accent Palette, AMOLED &amp; Backdrop Blur** | Live Native 2.2.3+ Jetpack Compose &amp; RN theming: 12 WCAG Gold/accent swatches + custom #HEX, true-black AMOLED + 10 curated dark backdrops, 5 card/chat surface styles, Android 12+ backdrop blur, and local self star badge.<br><sub>Options: Dark backdrop theme (or #RRGGBB), Card &amp; chat surface style, Gold &amp; brand accent color (or #RRGGBB)</sub> |
+| **Gradient &amp; Glass Caption Pill Studio** | Brings WebApp-style custom gradient, neon, and liquid-glass caption pills with emoji prefixes directly into Locket. |
 | **Hardware H.264 Boomerang &amp; Photo Reels** | Encodes smooth hardware H.264 boomerang loops and multi-photo kinetic slideshow reels ready to send directly to Locket. |
 | **Hide Upsells, Rollcall &amp; Streak Nudge Banners** | Declutters your feed by hiding Gold referral banners, Rollcall prompts, friend recommendation cards, and daily streak nudges. |
 | **High-Clarity Media &amp; 92% JPEG Upload** | Upgrades photo resolution, 92% JPEG clarity, 1080p video capture bitrate/duration, and forces clean JPEG encoding.<br><sub>Options: Photo upload size (px), Photo JPEG quality (%), Video recording resolution, +1 more</sub> |
@@ -604,7 +605,9 @@
 | **Motion Photo Live-Video Extractor** | Detects Google/Samsung/Xiaomi Motion Photos picked from the gallery, extracts the embedded MP4 stream, and stages it as a video moment. |
 | **Native UI Polish &amp; Upload Size HUD** | Adds live JPEG/MP4 upload payload size HUD diagnostics and native UX polish toggles (QR tooltips, username suggestions, festive icon). |
 | **No-Crop Gallery Blur Fit &amp; Polaroid Frame** | Fits vertical and wide gallery photos cleanly inside square Locket frames with blurred backdrop padding or classic Polaroid borders. |
+| **On This Day Offline Memory Deck** | Surfaces saved Locket photos from this exact day in previous months or years offline in a scrollable memory deck. |
 | **One-Handed Reachability Shutter Shift** | Shifts the shutter and zoom bar comfortably toward the left or right thumb for effortless one-handed capture. |
+| **One-Tap Close-Friend Send Circles** | Saves named recipient circles locally so you can select close friends, partner, or family in a single tap. |
 | **One-Tap Social Story Cross-Share** | Experimental registration only. No runtime behavior or in-app switch is available in this build. |
 | **Optical 0.5x Fisheye, Bokeh &amp; Auto-HDR FX** | Simulates 0.5x fisheye wide-angle distortion, creamy optical lens bokeh, and balanced local Auto-HDR tone mapping. |
 | **Optical Lens Vignette &amp; Soft Edge Glow** | Applies subtle radial optical lens falloff and soft peripheral glow to draw focus toward the subject. |
@@ -624,8 +627,10 @@
 | **Silent Shutter &amp; Mechanical Shutter Sounds** | Silences forced OEM shutter sounds or plays crisp mechanical film-camera shutter audio profiles (Leica / Nikon / Polaroid). |
 | **Smart Gallery Video Trimmer &amp; Compressor** | Trims long gallery videos up to 60 seconds and compresses them under Locket's 6 MiB upload budget automatically. |
 | **Smart Locket Storage Quota &amp; Auto-Cleaner** | Prunes stale temporary thumbnails older than 7 days automatically while strictly preserving login and Vaults. |
+| **Smart Quick-Fill Caption Chips** | Provides one-tap chips to insert Now Playing music, current time, battery level, or location/weather into captions. |
 | **Smart Widget Night &amp; Low-Battery Guard** | Pauses background widget refreshes during sleeping hours (00:00–06:00) or when battery drops below 15%. |
 | **Smooth Camera UI &amp; Photo Resolution Cap** | Boosts viewfinder UI frame smoothness and lets you cap high-megapixel camera captures for fast, crisp uploads. |
+| **Soft-Skin &amp; Portrait Glow Enhancer** | Applies an adjustable natural soft-skin smoothing and warm portrait lighting pass to captured Locket photos. |
 | **Split-Screen &amp; Freeform Multi-Window** | Enables Android split-screen, freeform, and foldable multi-window support across Locket activities. |
 | **Stealth Moment &amp; Chat Ghost Mode** | Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control. |
 | **Synced Music Lyrics Photo Card** | Overlays live synced song lyrics onto captured Locket moments when Apple Music, Spotify, or YouTube Music is playing. |

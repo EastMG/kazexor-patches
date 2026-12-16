@@ -1,3 +1,9 @@
+## [1.154.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.1...v1.154.0-dev.2) (2026-12-16)
+
+### ✨ New Features
+
+* **locket:** add Wave 16 Apex Studio & WebApp-Killer suite (5 patches) ([75d6d5e](https://github.com/k4z3x0r/kazexor-patches/commit/75d6d5ebaac36d71a10af343f29afd6188d64dbf))
+
 ## [1.154.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0...v1.154.0-dev.1) (2026-12-16)
 
 ### ✨ New Features
