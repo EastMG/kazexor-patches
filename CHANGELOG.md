@@ -1,3 +1,14 @@
+## [1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.14...v1.153.0-dev.15) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* đồng bộ 18 ứng dụng, cập nhật Locket 2.5.1 và bảo vệ dữ liệu khi khôi phục, xuất ảnh và nhắn tin ([cfdcad0](https://github.com/k4z3x0r/kazexor-patches/commit/cfdcad0a42f81a449c9d06e28443e7da1fa9be7b))
+* **ecosystem:** resolve backlog [#249](https://github.com/k4z3x0r/kazexor-patches/issues/249) P1/P2/P3, Locket [#49](https://github.com/k4z3x0r/kazexor-patches/issues/49), Messenger [#253](https://github.com/k4z3x0r/kazexor-patches/issues/253), Zalo [#252](https://github.com/k4z3x0r/kazexor-patches/issues/252)/[#242](https://github.com/k4z3x0r/kazexor-patches/issues/242), Spotify [#179](https://github.com/k4z3x0r/kazexor-patches/issues/179) ([721673f](https://github.com/k4z3x0r/kazexor-patches/commit/721673f0075d71e406f81f0534edcb5951cf0fb2))
+* **facebook,instagram:** expand Meta Business Suite coexistence perms ([#258](https://github.com/k4z3x0r/kazexor-patches/issues/258)) & IG home ad endpoints ([#205](https://github.com/k4z3x0r/kazexor-patches/issues/205)) ([24e3d49](https://github.com/k4z3x0r/kazexor-patches/commit/24e3d49e4aa398327a88ff417a60802bcb175e35))
+* **messenger:** restore launcher dynamic shortcut when overwritten by Messenger ([#172](https://github.com/k4z3x0r/kazexor-patches/issues/172)) ([1cb598d](https://github.com/k4z3x0r/kazexor-patches/commit/1cb598d3c7cdde096566c711b5f4ace21dff84f1))
+* **zalo,instagram,messenger:** clear OneUI popup shadow ([#204](https://github.com/k4z3x0r/kazexor-patches/issues/204)), render IG View-Once photo in Vault ([#205](https://github.com/k4z3x0r/kazexor-patches/issues/205)), expand Story freeze triggers ([#169](https://github.com/k4z3x0r/kazexor-patches/issues/169)) ([e62d692](https://github.com/k4z3x0r/kazexor-patches/commit/e62d6923ead37e7e263931b6d951574c066c0d68))
+* **zalo:** preflight MicroG Mapbox style assets to prevent LiteGoogleMapImpl crash ([9f0d6ef](https://github.com/k4z3x0r/kazexor-patches/commit/9f0d6ef177066f8b7a303263256c624d3f4d626a))
+
 ## [1.153.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.13...v1.153.0-dev.14) (2026-12-16)
 
 ### 🐛 Bug Fixes

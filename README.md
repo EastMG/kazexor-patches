@@ -47,7 +47,7 @@
 ### Danh sách 19 ứng dụng
 
 <!-- PATCHES_START_VI -->
-> **[v1.153.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.14)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 bản vá** trên **18 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.15)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 bản vá** trên **18 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -100,7 +100,7 @@
 ### Supported Applications (19)
 
 <!-- PATCHES_START -->
-> **[v1.153.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.14)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 patches** across **18 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.15)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 patches** across **18 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
