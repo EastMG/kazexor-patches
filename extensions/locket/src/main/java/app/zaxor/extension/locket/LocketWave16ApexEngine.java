@@ -88,6 +88,10 @@ public final class LocketWave16ApexEngine {
         return c != null ? c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) : null;
     }
 
+    static int getPresetCount() {
+        return GRADIENT_PRESETS.length;
+    }
+
     public static boolean isAnyQuickToolActive() {
         return isPortraitSkinGlowActive()
                 || isGradientCaptionStudioActive()
@@ -127,17 +131,21 @@ public final class LocketWave16ApexEngine {
         if (src == null || src.isRecycled() || !isPortraitSkinGlowActive()) {
             return src;
         }
-        int intensity = getPortraitGlowIntensity();
-        if (intensity <= 0) {
+        return applyPortraitSkinGlowWithIntensity(src, getPortraitGlowIntensity());
+    }
+
+    static Bitmap applyPortraitSkinGlowWithIntensity(Bitmap src, int intensity) {
+        if (src == null || src.isRecycled() || intensity <= 0) {
             return src;
         }
+        int clamped = Math.max(0, Math.min(100, intensity));
         try {
             int w = src.getWidth();
             int h = src.getHeight();
             if (w < 16 || h < 16) {
                 return src;
             }
-            float strength = intensity / 100f;
+            float strength = clamped / 100f;
             Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(out);
 
@@ -167,6 +175,32 @@ public final class LocketWave16ApexEngine {
         }
     }
 
+    private static Bitmap loadPreviewSampleBitmap(Context ctx) {
+        try {
+            List<File> recent = collectOnThisDayFiles(ctx);
+            if (!recent.isEmpty()) {
+                BitmapFactory.Options opts = new BitmapFactory.Options();
+                opts.inSampleSize = 4;
+                Bitmap decoded = BitmapFactory.decodeFile(recent.get(0).getAbsolutePath(), opts);
+                if (decoded != null) {
+                    return decoded;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        Bitmap synthetic = Bitmap.createBitmap(160, 160, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(synthetic);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new android.graphics.LinearGradient(
+                0f, 0f, 160f, 160f,
+                new int[]{0xFF2D1B1E, 0xFFB87B64, 0xFFF3C6A5},
+                null,
+                android.graphics.Shader.TileMode.CLAMP
+        ));
+        c.drawRect(0f, 0f, 160f, 160f, p);
+        return synthetic;
+    }
+
     public static void showPortraitGlowDialog(final Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
@@ -174,7 +208,20 @@ public final class LocketWave16ApexEngine {
         float dp = activity.getResources().getDisplayMetrics().density;
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Math.round(20 * dp), Math.round(16 * dp), Math.round(20 * dp), Math.round(8 * dp));
+        root.setPadding(Math.round(20 * dp), Math.round(14 * dp), Math.round(20 * dp), Math.round(8 * dp));
+
+        final Bitmap sampleBitmap = loadPreviewSampleBitmap(activity);
+        final Bitmap[] renderedRef = {null};
+        final boolean[] showOriginal = {false};
+
+        final ImageView previewView = new ImageView(activity);
+        previewView.setAdjustViewBounds(true);
+        previewView.setMaxHeight(Math.round(180 * dp));
+        LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        imgLp.bottomMargin = Math.round(10 * dp);
+        previewView.setLayoutParams(imgLp);
+        root.addView(previewView);
 
         final int current = getPortraitGlowIntensity();
         final TextView label = new TextView(activity);
@@ -185,17 +232,50 @@ public final class LocketWave16ApexEngine {
         final SeekBar bar = new SeekBar(activity);
         bar.setMax(100);
         bar.setProgress(current);
+
+        final Runnable refreshPreview = () -> {
+            Bitmap prev = renderedRef[0];
+            if (showOriginal[0] || bar.getProgress() <= 0) {
+                previewView.setImageBitmap(sampleBitmap);
+                renderedRef[0] = null;
+            } else {
+                Bitmap next = applyPortraitSkinGlowWithIntensity(sampleBitmap, bar.getProgress());
+                previewView.setImageBitmap(next);
+                renderedRef[0] = (next != sampleBitmap) ? next : null;
+            }
+            if (prev != null && prev != sampleBitmap && prev != renderedRef[0] && !prev.isRecycled()) {
+                prev.recycle();
+            }
+        };
+        refreshPreview.run();
+
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                showOriginal[0] = false;
                 label.setText(LocketI18n.tr("Cường độ làm mịn & bù sáng: ", "Soft-Skin & Glow Intensity: ") + progress + "%");
+                refreshPreview.run();
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override public void onStopTrackingTouch(SeekBar seekBar) {}
         });
         root.addView(bar);
 
-        new AlertDialog.Builder(activity)
+        final TextView compareBtn = new TextView(activity);
+        compareBtn.setText(LocketI18n.tr("👁️ Chạm để so sánh Ảnh Gốc / Sau chỉnh", "👁️ Tap to Compare Before / After"));
+        compareBtn.setTextSize(13f);
+        compareBtn.setGravity(Gravity.CENTER);
+        compareBtn.setPadding(Math.round(10 * dp), Math.round(8 * dp), Math.round(10 * dp), Math.round(4 * dp));
+        compareBtn.setOnClickListener(v -> {
+            showOriginal[0] = !showOriginal[0];
+            compareBtn.setText(showOriginal[0]
+                    ? LocketI18n.tr("👁️ Đang xem: ẢNH GỐC (chạm xem sau chỉnh)", "👁️ Viewing: ORIGINAL (tap for Glow)")
+                    : LocketI18n.tr("👁️ Đang xem: ĐÃ LÀM ĐẸP (chạm xem gốc)", "👁️ Viewing: GLOW (tap for Original)"));
+            refreshPreview.run();
+        });
+        root.addView(compareBtn);
+
+        AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(LocketI18n.tr("✨ Làm Đẹp Da & Bù Sáng Chân Dung", "✨ Soft-Skin & Portrait Glow"))
                 .setView(root)
                 .setPositiveButton(LocketI18n.tr("Lưu", "Save"), (d, w) -> {
@@ -205,7 +285,17 @@ public final class LocketWave16ApexEngine {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create();
+        dialog.setOnDismissListener(d -> {
+            previewView.setImageDrawable(null);
+            if (renderedRef[0] != null && renderedRef[0] != sampleBitmap && !renderedRef[0].isRecycled()) {
+                renderedRef[0].recycle();
+            }
+            if (sampleBitmap != null && !sampleBitmap.isRecycled()) {
+                sampleBitmap.recycle();
+            }
+        });
+        dialog.show();
     }
 
     // -------------------------------------------------------------------------
@@ -380,6 +470,15 @@ public final class LocketWave16ApexEngine {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setPositiveButton(LocketI18n.tr("+ Thêm nhóm mới", "+ Add Circle"), (d, w) -> showAddCircleDialog(activity))
+                .setNeutralButton(LocketI18n.tr("Đặt lại nhóm", "Reset Circles"), (d, w) -> {
+                    SharedPreferences p = prefs(activity);
+                    if (p != null) {
+                        p.edit().remove(KEY_CUSTOM_CIRCLES).remove(KEY_ACTIVE_CIRCLE).apply();
+                    }
+                    Toast.makeText(activity,
+                            LocketI18n.tr("Đã đặt lại danh sách nhóm mặc định", "Reset send circles to defaults"),
+                            Toast.LENGTH_SHORT).show();
+                })
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
                 .show();
     }
@@ -632,6 +731,12 @@ public final class LocketWave16ApexEngine {
                         iv.setImageBitmap(thumb);
                         iv.setAdjustViewBounds(true);
                         iv.setMaxHeight(Math.round(220 * dp));
+                        iv.setOnClickListener(v -> {
+                            Toast.makeText(activity,
+                                    LocketI18n.tr("Mở thư viện để đăng lại kỷ niệm: ", "Opening picker to re-post: ") + f.getName(),
+                                    Toast.LENGTH_SHORT).show();
+                            LocketGalleryPhotoUploader.openPhotoPicker(activity);
+                        });
                         container.addView(iv);
                     }
                 } catch (Throwable ignored) {

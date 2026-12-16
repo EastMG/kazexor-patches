@@ -57,6 +57,7 @@ public final class LocketWave15NativeEngine {
     private static final String KEY_SPOOF_STREAK = "w15_spoof_streak";
     private static final String KEY_TIME_OFFSET_HRS = "w15_time_offset_hrs";
     private static final String KEY_PINNED_TIME = "w15_pinned_time";
+    private static final String KEY_QUICK_STRIP_COLLAPSED = "quick_strip_collapsed";
 
     public static final String STYLE_CLASSIC = "CLASSIC";
     public static final String STYLE_DISPOSABLE_90S = "DISPOSABLE_90S";
@@ -574,7 +575,19 @@ public final class LocketWave15NativeEngine {
 
     private static final String TAG_QUICK_STRIP = "kazexor_viewfinder_quick_bar";
 
-    /** Attaches a compact translucent Film Style + Studio pill at top-right of the camera viewfinder. */
+    public static boolean isQuickStripCollapsed() {
+        SharedPreferences p = prefs();
+        return p != null && p.getBoolean(KEY_QUICK_STRIP_COLLAPSED, false);
+    }
+
+    public static void setQuickStripCollapsed(boolean collapsed) {
+        SharedPreferences p = prefs();
+        if (p != null) {
+            p.edit().putBoolean(KEY_QUICK_STRIP_COLLAPSED, collapsed).apply();
+        }
+    }
+
+    /** Attaches a collapsible, auto-dimming translucent Film Style + Apex Tools + Studio dock at top-right of the viewfinder. */
     public static void attachViewfinderQuickStrip(final Activity activity) {
         if (activity == null || activity.getWindow() == null) {
             return;
@@ -592,10 +605,26 @@ public final class LocketWave15NativeEngine {
                 return;
             }
             float dp = activity.getResources().getDisplayMetrics().density;
-            android.widget.LinearLayout bar = new android.widget.LinearLayout(activity);
+            final android.widget.LinearLayout bar = new android.widget.LinearLayout(activity);
             bar.setTag(TAG_QUICK_STRIP);
             bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+            final Runnable dimRunnable = () -> {
+                if (bar.isAttachedToWindow()) {
+                    bar.animate().alpha(0.55f).setDuration(250L).start();
+                }
+            };
+            final Runnable bumpVisibility = () -> {
+                bar.removeCallbacks(dimRunnable);
+                bar.animate().cancel();
+                bar.setAlpha(1.0f);
+                bar.postDelayed(dimRunnable, 4000L);
+            };
+
+            final android.widget.LinearLayout toolsContainer = new android.widget.LinearLayout(activity);
+            toolsContainer.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            toolsContainer.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
             if (isCameraStylesActive()) {
                 final android.widget.TextView styleBtn = buildQuickPill(
@@ -605,11 +634,12 @@ public final class LocketWave15NativeEngine {
                         0xFFFDE047
                 );
                 styleBtn.setOnClickListener(v -> {
+                    bumpVisibility.run();
                     String next = cycleCameraStyle();
                     styleBtn.setText("🎞️ " + shortStyleName(next));
                     Toast.makeText(activity, "Style: " + next, Toast.LENGTH_SHORT).show();
                 });
-                bar.addView(styleBtn);
+                toolsContainer.addView(styleBtn);
             }
 
             if (isCameraRollVideoUploadActive()) {
@@ -619,8 +649,11 @@ public final class LocketWave15NativeEngine {
                         "🎬",
                         0xFFE2E8F0
                 );
-                vidBtn.setOnClickListener(v -> LocketGalleryPhotoUploader.openPhotoPicker(activity));
-                bar.addView(vidBtn);
+                vidBtn.setOnClickListener(v -> {
+                    bumpVisibility.run();
+                    LocketGalleryPhotoUploader.openPhotoPicker(activity);
+                });
+                toolsContainer.addView(vidBtn);
             }
 
             if (LocketWave16ApexEngine.isAnyQuickToolActive()) {
@@ -630,8 +663,11 @@ public final class LocketWave15NativeEngine {
                         "⚡",
                         0xFFA78BFA
                 );
-                apexBtn.setOnClickListener(v -> LocketWave16ApexEngine.showQuickApexToolsSheet(activity));
-                bar.addView(apexBtn);
+                apexBtn.setOnClickListener(v -> {
+                    bumpVisibility.run();
+                    LocketWave16ApexEngine.showQuickApexToolsSheet(activity);
+                });
+                toolsContainer.addView(apexBtn);
             }
 
             android.widget.TextView studioBtn = buildQuickPill(
@@ -640,8 +676,30 @@ public final class LocketWave15NativeEngine {
                     "✨ Studio",
                     0xFF38BDF8
             );
-            studioBtn.setOnClickListener(v -> LocketApexCreativeStudioDialog.show(activity));
-            bar.addView(studioBtn);
+            studioBtn.setOnClickListener(v -> {
+                bumpVisibility.run();
+                LocketApexCreativeStudioDialog.show(activity);
+            });
+            toolsContainer.addView(studioBtn);
+
+            final boolean[] collapsed = {isQuickStripCollapsed()};
+            toolsContainer.setVisibility(collapsed[0] ? android.view.View.GONE : android.view.View.VISIBLE);
+            bar.addView(toolsContainer);
+
+            final android.widget.TextView toggleBtn = buildQuickPill(
+                    activity,
+                    dp,
+                    collapsed[0] ? "✨" : "›",
+                    0xFFF8FAFC
+            );
+            toggleBtn.setOnClickListener(v -> {
+                collapsed[0] = !collapsed[0];
+                toolsContainer.setVisibility(collapsed[0] ? android.view.View.GONE : android.view.View.VISIBLE);
+                toggleBtn.setText(collapsed[0] ? "✨" : "›");
+                setQuickStripCollapsed(collapsed[0]);
+                bumpVisibility.run();
+            });
+            bar.addView(toggleBtn);
 
             android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -651,6 +709,7 @@ public final class LocketWave15NativeEngine {
             lp.topMargin = Math.round(145f * dp);
             lp.rightMargin = Math.round(14f * dp);
             root.addView(bar, lp);
+            bumpVisibility.run();
         });
     }
 
