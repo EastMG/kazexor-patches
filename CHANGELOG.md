@@ -1,3 +1,9 @@
+## [1.153.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.15...v1.153.0-dev.16) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* bảo vệ khóa ứng dụng và dữ liệu Zalo, loại 146 mục chưa hoạt động khỏi đề xuất ([51c5836](https://github.com/k4z3x0r/kazexor-patches/commit/51c58360f039cdd7a1fb9973180eb534ad933447))
+
 ## [1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.14...v1.153.0-dev.15) (2026-12-16)
 
 ### 🐛 Bug Fixes
