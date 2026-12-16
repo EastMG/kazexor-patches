@@ -245,7 +245,7 @@ public final class LocketWave15NativeEngine {
         return out;
     }
 
-    static ColorMatrix buildStyleMatrix(String style) {
+    public static ColorMatrix buildStyleMatrix(String style) {
         ColorMatrix cm = new ColorMatrix();
         if (STYLE_DISPOSABLE_90S.equals(style)) {
             cm.set(new float[]{

@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketIosViewfinderOverlay.java
-// Java / Android API 26+ / Pixel-accurate iOS-style 4-corner vector Viewfinder HUD & Glass 1x/2x Zoom Pill
+// Java / Android API 26+ / Pixel-accurate iOS-style 4-corner vector Viewfinder HUD with real Zoom, Timer, Live Style Tint & Mic Mute
 
 package app.zaxor.extension.locket;
 
@@ -16,12 +16,19 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioManager;
+import android.os.SystemClock;
 import android.view.Gravity;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
@@ -32,23 +39,24 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
+
 /**
- * Renders the clean iOS Locket camera viewfinder controls directly inside the live square camera
- * preview bounds, tracking its position and auto-hiding whenever the user navigates away from the
- * camera (History, Journal, Chat, Profile):
+ * Renders the clean iOS Locket camera viewfinder controls directly inside the live clipped square
+ * camera preview bounds, tracking its position and auto-hiding whenever the user navigates away
+ * from the camera (History, Journal, Chat, Profile):
  * <ul>
- *   <li>Top-Left (below Flash): frosted circular Mic toggle vector button</li>
- *   <li>Top-Right: borderless white Timer stopwatch vector button (Off / 3s / 5s / 10s)</li>
- *   <li>Bottom-Left: borderless white Film Camera Styles vector button</li>
- *   <li>Bottom-Center: frosted-glass {@code 1× | 2×} live CameraX zoom pill</li>
- *   <li>Bottom-Right: borderless white Face Beauty &amp; FX sparkle vector button</li>
+ *   <li>Top-Left (below Flash): frosted circular Mic toggle (real {@link AudioManager#setMicrophoneMute})</li>
+ *   <li>Top-Right: borderless white Timer stopwatch (real 3s / 5s / 10s live countdown + auto-shutter)</li>
+ *   <li>Bottom-Left: borderless white Film Camera Styles (instant live viewfinder tint + capture LUT)</li>
+ *   <li>Bottom-Center: frosted-glass {@code 1× | 2×} zoom pill (real multi-touch pinch zoom on CameraX)</li>
+ *   <li>Bottom-Right: borderless white Face Beauty &amp; FX sparkle (Wave 16 Dark Glass Apex Tools)</li>
  * </ul>
  */
 @SuppressWarnings("unused")
 public final class LocketIosViewfinderOverlay {
 
     private static final String TAG_IOS_HUD = "kazexor_ios_viewfinder_hud";
-    private static final int[] TIMER_STOPS = {0, 3, 5, 10};
 
     private LocketIosViewfinderOverlay() {
     }
@@ -79,7 +87,9 @@ public final class LocketIosViewfinderOverlay {
             if (activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }
-            if (root.findViewWithTag(TAG_IOS_HUD) != null) {
+            View existing = root.findViewWithTag(TAG_IOS_HUD);
+            if (existing instanceof IosHudContainer) {
+                ((IosHudContainer) existing).updateLiveStyleTint();
                 return;
             }
             IosHudContainer hud = new IosHudContainer(activity, root);
@@ -115,12 +125,17 @@ public final class LocketIosViewfinderOverlay {
         private final ViewGroup root;
         private final float dp;
         private final FrameLayout innerBox;
+        private final View styleTintView;
+        private final TextView countdownView;
         private final int[] locBuf = new int[2];
         private int lastLeft = -1;
         private int lastTop = -1;
         private int lastWidth = -1;
         private int lastHeight = -1;
         private boolean lastVisible;
+        private boolean countdownActive;
+        private Runnable pendingCountdownTick;
+        private WeakReference<View> lastStyledCamView;
 
         private final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
             syncBoundsWithCameraPreview();
@@ -141,6 +156,29 @@ public final class LocketIosViewfinderOverlay {
             innerBox.setVisibility(View.GONE);
             addView(innerBox, new LayoutParams(0, 0));
 
+            // 0. Live rounded color-grading tint preview layer (bottom child, non-interactive)
+            this.styleTintView = new View(activity);
+            styleTintView.setClickable(false);
+            styleTintView.setFocusable(false);
+            innerBox.addView(styleTintView, new LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            ));
+            updateLiveStyleTint();
+
+            // Center countdown display for real auto-shutter self-timer
+            this.countdownView = new TextView(activity);
+            countdownView.setTextColor(Color.WHITE);
+            countdownView.setTextSize(72f);
+            countdownView.setTypeface(Typeface.DEFAULT_BOLD);
+            countdownView.setGravity(Gravity.CENTER);
+            countdownView.setShadowLayer(12f, 0f, 3f, 0xCC000000);
+            countdownView.setVisibility(View.GONE);
+            countdownView.setOnClickListener(v -> cancelCountdown(true));
+            LayoutParams cdLp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cdLp.gravity = Gravity.CENTER;
+            innerBox.addView(countdownView, cdLp);
+
             buildIosControls();
             syncBoundsWithCameraPreview();
         }
@@ -156,6 +194,7 @@ public final class LocketIosViewfinderOverlay {
 
         @Override
         protected void onDetachedFromWindow() {
+            cancelCountdown(false);
             ViewTreeObserver vto = root.getViewTreeObserver();
             if (vto.isAlive()) {
                 vto.removeOnPreDrawListener(preDrawListener);
@@ -163,19 +202,71 @@ public final class LocketIosViewfinderOverlay {
             super.onDetachedFromWindow();
         }
 
+        void updateLiveStyleTint() {
+            String style = LocketWave15NativeEngine.getActiveCameraStyle();
+            boolean hasStyle = LocketWave15NativeEngine.isCameraStylesActive()
+                    && !LocketWave15NativeEngine.STYLE_CLASSIC.equals(style);
+            int glowPct = LocketWave16ApexEngine.isPortraitSkinGlowActive()
+                    ? LocketWave16ApexEngine.getPortraitGlowIntensity() : 0;
+            boolean hasGlow = glowPct > 0;
+
+            View camView = findCameraPreviewView(root);
+            if (camView instanceof TextureView) {
+                TextureView tv = (TextureView) camView;
+                Paint layerPaint = null;
+                if (hasStyle || hasGlow) {
+                    ColorMatrix cm = hasStyle
+                            ? LocketWave15NativeEngine.buildStyleMatrix(style)
+                            : new ColorMatrix();
+                    if (hasGlow) {
+                        float s = glowPct / 100f;
+                        cm.postConcat(new ColorMatrix(new float[]{
+                                1f + 0.05f * s, 0f, 0f, 0f, 6f * s,
+                                0f, 1f + 0.03f * s, 0f, 0f, 4f * s,
+                                0f, 0f, 1f + 0.01f * s, 0f, 2f * s,
+                                0f, 0f, 0f, 1f, 0f
+                        }));
+                    }
+                    layerPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                    layerPaint.setColorFilter(new ColorMatrixColorFilter(cm));
+                }
+                try {
+                    tv.setLayerPaint(layerPaint);
+                    tv.invalidate();
+                    lastStyledCamView = new WeakReference<>(tv);
+                    styleTintView.setBackgroundColor(Color.TRANSPARENT);
+                    return;
+                } catch (Throwable ignored) {
+                }
+            }
+
+            // Fallback translucent tint when running on SurfaceView
+            int tint = hasStyle ? resolveLiveTintColor(style) : Color.TRANSPARENT;
+            if (tint == Color.TRANSPARENT) {
+                styleTintView.setBackgroundColor(Color.TRANSPARENT);
+            } else {
+                GradientDrawable gd = new GradientDrawable();
+                gd.setColor(tint);
+                gd.setCornerRadius(44f * dp);
+                styleTintView.setBackground(gd);
+            }
+            if (camView != null) {
+                lastStyledCamView = new WeakReference<>(camView);
+            }
+        }
+
         private void buildIosControls() {
-            // 1. Top-Left (below Flash): frosted circular Mic toggle
+            // 1. Top-Left (below Flash): frosted circular Mic toggle (real AudioManager mute)
             final VectorIconView micBtn = new VectorIconView(activity, dp, VectorIconView.KIND_MIC);
             micBtn.setContentDescription("Mic");
-            micBtn.setActiveState(!isMicMuted());
+            micBtn.setActiveState(!isMicMuted(activity));
             micBtn.setOnClickListener(v -> {
-                boolean nowMuted = !isMicMuted();
-                if (LocketPatchesSettings.isApplied(LocketPatchFeature.MICROPHONE_AUDIO)) {
-                    LocketPatchesSettings.setEnabled(activity, LocketPatchFeature.MICROPHONE_AUDIO, nowMuted);
-                }
+                boolean nowMuted = !isMicMuted(activity);
+                applyMicMute(activity, nowMuted);
                 micBtn.setActiveState(!nowMuted);
                 Toast.makeText(activity,
-                        nowMuted ? LocketI18n.tr("Đã tắt Mic", "Mic Muted") : LocketI18n.tr("Đã bật Mic", "Mic On"),
+                        nowMuted ? LocketI18n.tr("Đã tắt Mic (Tắt tiếng quay video)", "Mic Muted")
+                                : LocketI18n.tr("Đã bật Mic", "Mic On"),
                         Toast.LENGTH_SHORT).show();
             });
             LayoutParams micLp = new LayoutParams(dp(36), dp(36));
@@ -184,7 +275,7 @@ public final class LocketIosViewfinderOverlay {
             micLp.topMargin = dp(64);
             innerBox.addView(micBtn, micLp);
 
-            // 2. Top-Right: borderless crisp white Timer stopwatch icon + subtle active sec label
+            // 2. Top-Right: borderless crisp white Timer stopwatch -> opens 3s/5s/10s live auto-shutter picker
             LinearLayout timerWrap = new LinearLayout(activity);
             timerWrap.setOrientation(LinearLayout.HORIZONTAL);
             timerWrap.setGravity(Gravity.CENTER_VERTICAL);
@@ -194,31 +285,22 @@ public final class LocketIosViewfinderOverlay {
             timerBadge.setTypeface(Typeface.DEFAULT_BOLD);
             timerBadge.setShadowLayer(4f, 0f, 1.5f, 0x99000000);
             timerBadge.setPadding(0, 0, dp(4), 0);
-            updateTimerBadgeText(timerBadge, readTimerSec());
+            timerBadge.setVisibility(View.GONE);
             timerWrap.addView(timerBadge);
 
             final VectorIconView timerBtn = new VectorIconView(activity, dp, VectorIconView.KIND_TIMER);
             timerBtn.setContentDescription("Camera Timer");
-            timerBtn.setActiveState(readTimerSec() > 0);
+            timerBtn.setActiveState(false);
             timerWrap.addView(timerBtn, new LinearLayout.LayoutParams(dp(34), dp(34)));
 
             timerWrap.setOnClickListener(v -> {
-                int cur = readTimerSec();
-                int next = TIMER_STOPS[0];
-                for (int i = 0; i < TIMER_STOPS.length; i++) {
-                    if (TIMER_STOPS[i] == cur) {
-                        next = TIMER_STOPS[(i + 1) % TIMER_STOPS.length];
-                        break;
-                    }
+                if (countdownActive) {
+                    cancelCountdown(true);
+                    timerBadge.setVisibility(View.GONE);
+                    timerBtn.setActiveState(false);
+                    return;
                 }
-                LocketPatchesSettings.setOptionInt(activity, LocketPatchOption.CAMERA_SELF_TIMER_SEC, next);
-                LocketBridgeDispatcher.pushTimerConfigFromSettings();
-                updateTimerBadgeText(timerBadge, next);
-                timerBtn.setActiveState(next > 0);
-                Toast.makeText(activity,
-                        next == 0 ? LocketI18n.tr("Hẹn giờ: Tắt", "Timer: Off")
-                                : LocketI18n.tr("Hẹn giờ chụp: ", "Self-Timer: ") + next + "s",
-                        Toast.LENGTH_SHORT).show();
+                showTimerActionDialog(timerBadge, timerBtn);
             });
             LayoutParams timerLp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
             timerLp.gravity = Gravity.TOP | Gravity.END;
@@ -229,7 +311,7 @@ public final class LocketIosViewfinderOverlay {
             // 3. Bottom-Left: borderless crisp white vintage Camera Styles icon
             final VectorIconView styleBtn = new VectorIconView(activity, dp, VectorIconView.KIND_CAMERA_STYLE);
             styleBtn.setContentDescription("Camera Styles");
-            styleBtn.setOnClickListener(v -> showDarkCameraStylesPicker(activity));
+            styleBtn.setOnClickListener(v -> showDarkCameraStylesPicker(activity, this::updateLiveStyleTint));
             styleBtn.setOnLongClickListener(v -> {
                 LocketApexCreativeStudioDialog.show(activity);
                 return true;
@@ -255,16 +337,20 @@ public final class LocketIosViewfinderOverlay {
             final TextView z1 = buildZoomStopButton("1×", true);
             final TextView z2 = buildZoomStopButton("2×", false);
             z1.setOnClickListener(v -> {
-                activeZoom[0] = 1.0;
-                styleZoomStop(z1, true);
-                styleZoomStop(z2, false);
-                LocketCameraHardwarePro.setZoomLiveClamped(1.0, true);
+                if (activeZoom[0] != 1.0) {
+                    activeZoom[0] = 1.0;
+                    styleZoomStop(z1, true);
+                    styleZoomStop(z2, false);
+                    applyRealCameraZoom(1.0, false);
+                }
             });
             z2.setOnClickListener(v -> {
-                activeZoom[0] = 2.0;
-                styleZoomStop(z1, false);
-                styleZoomStop(z2, true);
-                LocketCameraHardwarePro.setZoomLiveClamped(2.0, true);
+                if (activeZoom[0] != 2.0) {
+                    activeZoom[0] = 2.0;
+                    styleZoomStop(z1, false);
+                    styleZoomStop(z2, true);
+                    applyRealCameraZoom(2.0, true);
+                }
             });
             zoomPill.addView(z1, new LinearLayout.LayoutParams(dp(34), dp(34)));
             LinearLayout.LayoutParams z2Lp = new LinearLayout.LayoutParams(dp(34), dp(34));
@@ -285,6 +371,104 @@ public final class LocketIosViewfinderOverlay {
             fxLp.rightMargin = dp(18);
             fxLp.bottomMargin = dp(18);
             innerBox.addView(fxBtn, fxLp);
+        }
+
+        private void showTimerActionDialog(final TextView timerBadge, final VectorIconView timerBtn) {
+            final String[] items = {
+                    LocketI18n.tr("⏱️ Chụp hẹn giờ 3 giây", "⏱️ 3s Self-Timer Capture"),
+                    LocketI18n.tr("⏱️ Chụp hẹn giờ 5 giây", "⏱️ 5s Self-Timer Capture"),
+                    LocketI18n.tr("⏱️ Chụp hẹn giờ 10 giây", "⏱️ 10s Self-Timer Capture")
+            };
+            final int[] secs = {3, 5, 10};
+            AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(LocketI18n.tr("Hẹn Giờ Chụp Ảnh", "Self-Timer Capture"))
+                    .setItems(items, (d, which) -> startCountdownAndSnap(secs[which], timerBadge, timerBtn))
+                    .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
+                    .create();
+            applyDarkGlassWindow(dialog, activity);
+            dialog.show();
+        }
+
+        private void startCountdownAndSnap(int seconds, final TextView timerBadge, final VectorIconView timerBtn) {
+            cancelCountdown(false);
+            countdownActive = true;
+            timerBtn.setActiveState(true);
+            timerBadge.setText(seconds + "s");
+            timerBadge.setVisibility(View.VISIBLE);
+            countdownView.setVisibility(View.VISIBLE);
+            final int[] remaining = {seconds};
+            pendingCountdownTick = new Runnable() {
+                @Override
+                public void run() {
+                    if (!countdownActive || activity.isFinishing() || activity.isDestroyed()) {
+                        return;
+                    }
+                    if (remaining[0] > 0) {
+                        countdownView.setText(String.valueOf(remaining[0]));
+                        countdownView.setScaleX(1.25f);
+                        countdownView.setScaleY(1.25f);
+                        countdownView.animate().scaleX(1f).scaleY(1f).setDuration(260L).start();
+                        timerBadge.setText(remaining[0] + "s");
+                        remaining[0]--;
+                        postDelayed(this, 1000L);
+                    } else {
+                        countdownActive = false;
+                        countdownView.setVisibility(View.GONE);
+                        timerBadge.setVisibility(View.GONE);
+                        timerBtn.setActiveState(false);
+                        dispatchShutterTap();
+                    }
+                }
+            };
+            pendingCountdownTick.run();
+        }
+
+        private void cancelCountdown(boolean showToast) {
+            if (pendingCountdownTick != null) {
+                removeCallbacks(pendingCountdownTick);
+                pendingCountdownTick = null;
+            }
+            boolean wasActive = countdownActive;
+            countdownActive = false;
+            countdownView.setVisibility(View.GONE);
+            if (showToast && wasActive) {
+                Toast.makeText(activity, LocketI18n.tr("Đã hủy hẹn giờ", "Timer cancelled"), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+        private void dispatchShutterTap() {
+            int screenW = root.getWidth();
+            int screenH = root.getHeight();
+            if (screenW <= 0 || screenH <= 0 || lastHeight <= 0) {
+                return;
+            }
+            float cx = screenW * 0.5f;
+            float boxBottom = lastTop + lastHeight;
+            float cy = boxBottom + (screenH - boxBottom) * 0.31f;
+            long downTime = SystemClock.uptimeMillis();
+            MotionEvent down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, cx, cy, 0);
+            MotionEvent up = MotionEvent.obtain(downTime, downTime + 45L, MotionEvent.ACTION_UP, cx, cy, 0);
+            down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+            try {
+                root.dispatchTouchEvent(down);
+                postDelayed(() -> {
+                    try {
+                        root.dispatchTouchEvent(up);
+                    } finally {
+                        up.recycle();
+                    }
+                }, 45L);
+            } finally {
+                down.recycle();
+            }
+        }
+
+        private void applyRealCameraZoom(double targetZoom, boolean zoomIn) {
+            double hwResult = LocketCameraHardwarePro.setZoomLiveClamped(targetZoom, true);
+            if (Double.isNaN(hwResult)) {
+                LocketNativeCameraXBridge.setZoomRatio((float) targetZoom);
+            }
         }
 
         private TextView buildZoomStopButton(String label, boolean active) {
@@ -326,13 +510,12 @@ public final class LocketIosViewfinderOverlay {
                 setInnerVisible(false);
                 return;
             }
-            android.graphics.Rect vis = new android.graphics.Rect();
+            Rect vis = new Rect();
             if (!camView.getGlobalVisibleRect(vis) || vis.width() < screenW * 3 / 4) {
                 setInnerVisible(false);
                 return;
             }
 
-            // Walk up to 3 ancestors to find Compose/PreviewView's clipped square container (<= screenW)
             View boxAnchor = null;
             View cur = camView.getParent() instanceof View ? (View) camView.getParent() : null;
             for (int depth = 0; cur != null && depth < 3; depth++) {
@@ -371,6 +554,9 @@ public final class LocketIosViewfinderOverlay {
                 return;
             }
             setInnerVisible(true);
+            if (lastStyledCamView == null || lastStyledCamView.get() != camView) {
+                updateLiveStyleTint();
+            }
             if (boxLeft != lastLeft || boxTop != lastTop || boxW != lastWidth || boxH != lastHeight) {
                 lastLeft = boxLeft;
                 lastTop = boxTop;
@@ -397,6 +583,15 @@ public final class LocketIosViewfinderOverlay {
         }
     }
 
+    private static int resolveLiveTintColor(String style) {
+        if (LocketWave15NativeEngine.STYLE_DISPOSABLE_90S.equals(style)) return 0x28F59E0B;
+        if (LocketWave15NativeEngine.STYLE_CINESTILL_800T.equals(style)) return 0x2A06B6D4;
+        if (LocketWave15NativeEngine.STYLE_SOFT_PASTEL.equals(style)) return 0x24F472B6;
+        if (LocketWave15NativeEngine.STYLE_NOIR_MONO.equals(style)) return 0x480F172A;
+        if (LocketWave15NativeEngine.STYLE_SUNSET_WARMTH.equals(style)) return 0x2CFF7E5F;
+        return Color.TRANSPARENT;
+    }
+
     private static View findCameraPreviewView(View v) {
         if (v == null || v.getVisibility() != View.VISIBLE) {
             return null;
@@ -420,56 +615,32 @@ public final class LocketIosViewfinderOverlay {
         return null;
     }
 
-    private static boolean hasVisibleCameraShutter(View v) {
-        if (v == null || v.getVisibility() != View.VISIBLE) {
-            return false;
-        }
-        CharSequence cd = v.getContentDescription();
-        if (cd != null) {
-            String s = cd.toString().toLowerCase(java.util.Locale.ROOT);
-            if (s.contains("flash") || s.contains("chụp ảnh") || s.contains("take photo") || s.contains("capture")) {
-                int[] loc = new int[2];
-                v.getLocationInWindow(loc);
-                if (loc[0] >= 0 && loc[1] >= 0 && loc[0] < 2000 && loc[1] < 2600) {
-                    return true;
-                }
+    private static boolean isMicMuted(Context ctx) {
+        try {
+            AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null && am.isMicrophoneMute()) {
+                return true;
             }
+        } catch (Throwable ignored) {
         }
-        if (v instanceof ViewGroup) {
-            ViewGroup vg = (ViewGroup) v;
-            for (int i = 0; i < vg.getChildCount(); i++) {
-                if (hasVisibleCameraShutter(vg.getChildAt(i))) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    private static boolean isMicMuted() {
         return LocketPatchesSettings.isApplied(LocketPatchFeature.MICROPHONE_AUDIO)
                 && LocketPatchesSettings.isEnabled(LocketPatchFeature.MICROPHONE_AUDIO);
     }
 
-    private static int readTimerSec() {
+    private static void applyMicMute(Context ctx, boolean muted) {
         try {
-            return Math.max(0, LocketPatchesSettings.getOptionInt(LocketPatchOption.CAMERA_SELF_TIMER_SEC));
+            AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) {
+                am.setMicrophoneMute(muted);
+            }
         } catch (Throwable ignored) {
-            return 0;
+        }
+        if (LocketPatchesSettings.isApplied(LocketPatchFeature.MICROPHONE_AUDIO)) {
+            LocketPatchesSettings.setEnabled(ctx, LocketPatchFeature.MICROPHONE_AUDIO, muted);
         }
     }
 
-    private static void updateTimerBadgeText(TextView tv, int sec) {
-        if (sec > 0) {
-            tv.setText(sec + "s");
-            tv.setVisibility(View.VISIBLE);
-        } else {
-            tv.setText("");
-            tv.setVisibility(View.GONE);
-        }
-    }
-
-    private static void showDarkCameraStylesPicker(final Activity activity) {
+    private static void showDarkCameraStylesPicker(final Activity activity, final Runnable onStyleChanged) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -483,11 +654,11 @@ public final class LocketIosViewfinderOverlay {
         };
         final String[] names = {
                 "Classic (Gốc)",
-                "90s Disposable",
-                "CineStill 800T",
-                "Soft Pastel",
-                "Noir Mono",
-                "Sunset Warmth"
+                "90s Disposable (Ấm hoài cổ)",
+                "CineStill 800T (Xanh điện ảnh)",
+                "Soft Pastel (Hồng dịu)",
+                "Noir Mono (Đen trắng sâu)",
+                "Sunset Warmth (Hoàng hôn)"
         };
         String current = LocketWave15NativeEngine.getActiveCameraStyle();
         int checked = 0;
@@ -501,12 +672,20 @@ public final class LocketIosViewfinderOverlay {
                 .setTitle(LocketI18n.tr("Phong Cách Màu Phim Camera", "Camera Film Styles"))
                 .setSingleChoiceItems(names, checked, (d, which) -> {
                     LocketWave15NativeEngine.setActiveCameraStyle(ids[which]);
+                    if (onStyleChanged != null) {
+                        onStyleChanged.run();
+                    }
                     Toast.makeText(activity, "Style: " + names[which], Toast.LENGTH_SHORT).show();
                     d.dismiss();
                 })
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
                 .create();
-        if (dialog.getWindow() != null) {
+        applyDarkGlassWindow(dialog, activity);
+        dialog.show();
+    }
+
+    private static void applyDarkGlassWindow(AlertDialog dialog, Activity activity) {
+        if (dialog != null && dialog.getWindow() != null && activity != null) {
             float dp = activity.getResources().getDisplayMetrics().density;
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(0xF211131A);
@@ -514,7 +693,6 @@ public final class LocketIosViewfinderOverlay {
             bg.setStroke(Math.max(1, Math.round(1f * dp)), 0x26FFFFFF);
             dialog.getWindow().setBackgroundDrawable(bg);
         }
-        dialog.show();
     }
 
     /** Crisp SF-Symbol-inspired anti-aliased vector icon View with subtle iOS drop-shadow. */
@@ -592,12 +770,9 @@ public final class LocketIosViewfinderOverlay {
                 strokePaint.setColor(activeState ? 0xFFFDE047 : Color.WHITE);
                 strokePaint.setStrokeWidth(2.2f * dp);
                 float r = 9.5f * dp;
-                // Open top-left stopwatch arc just like iOS timer SF Symbol
                 RectF ring = new RectF(cx - r, cy - r + 1.5f * dp, cx + r, cy + r + 1.5f * dp);
                 c.drawArc(ring, -65f, 295f, false, strokePaint);
-                // Top button stem
                 c.drawLine(cx - 2.6f * dp, cy - r - 1.2f * dp, cx + 2.6f * dp, cy - r - 1.2f * dp, strokePaint);
-                // Clock hand
                 c.drawLine(cx, cy + 1.5f * dp, cx - 3.8f * dp, cy - 3.0f * dp, strokePaint);
             } else if (kind == KIND_CAMERA_STYLE) {
                 strokePaint.setColor(Color.WHITE);
@@ -605,24 +780,18 @@ public final class LocketIosViewfinderOverlay {
                 strokePaint.setStrokeWidth(2.1f * dp);
                 RectF body = new RectF(cx - 11.5f * dp, cy - 6.8f * dp, cx + 11.5f * dp, cy + 8.2f * dp);
                 c.drawRoundRect(body, 3.8f * dp, 3.8f * dp, strokePaint);
-                // Top viewfinder bump
                 c.drawLine(cx - 5.5f * dp, cy - 6.8f * dp, cx - 3.5f * dp, cy - 9.8f * dp, strokePaint);
                 c.drawLine(cx - 3.5f * dp, cy - 9.8f * dp, cx + 3.5f * dp, cy - 9.8f * dp, strokePaint);
                 c.drawLine(cx + 3.5f * dp, cy - 9.8f * dp, cx + 5.5f * dp, cy - 6.8f * dp, strokePaint);
-                // Center lens
                 c.drawCircle(cx, cy + 0.8f * dp, 4.3f * dp, strokePaint);
-                // Corner shutter dot
                 c.drawCircle(cx + 7.5f * dp, cy - 3.0f * dp, 1.3f * dp, fillPaint);
             } else if (kind == KIND_BEAUTY_FX) {
                 strokePaint.setColor(Color.WHITE);
                 fillPaint.setColor(Color.WHITE);
                 strokePaint.setStrokeWidth(2.3f * dp);
-                // Friendly iOS smile arc
                 RectF smile = new RectF(cx - 7.5f * dp, cy - 4.0f * dp, cx + 6.5f * dp, cy + 7.8f * dp);
                 c.drawArc(smile, 20f, 140f, false, strokePaint);
-                // Left heart/eye dot
                 c.drawCircle(cx - 6.5f * dp, cy - 3.5f * dp, 2.5f * dp, fillPaint);
-                // Right 4-point iOS sparkle star
                 float sx = cx + 6.2f * dp;
                 float sy = cy - 4.5f * dp;
                 float sr = 5.2f * dp;

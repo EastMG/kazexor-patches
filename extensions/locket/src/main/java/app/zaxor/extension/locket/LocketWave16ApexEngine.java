@@ -301,6 +301,7 @@ public final class LocketWave16ApexEngine {
                 .setView(root)
                 .setPositiveButton(LocketI18n.tr("Lưu", "Save"), (d, w) -> {
                     setPortraitGlowIntensity(bar.getProgress());
+                    LocketIosViewfinderOverlay.attachOrRefresh(activity);
                     Toast.makeText(activity,
                             LocketI18n.tr("Đã lưu Portrait Glow: ", "Saved Portrait Glow: ") + bar.getProgress() + "%",
                             Toast.LENGTH_SHORT).show();
