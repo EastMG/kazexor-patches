@@ -40,6 +40,8 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -654,6 +656,75 @@ public final class InstagramPowerSuite {
 
     // ── 5. Recalled DM Vault & View-Once Archive ─────────────────────────────
 
+    private static android.graphics.Bitmap decodeSampledBitmap(String path, int maxDim) {
+        try {
+            android.graphics.BitmapFactory.Options opts = new android.graphics.BitmapFactory.Options();
+            opts.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeFile(path, opts);
+            int maxSide = Math.max(opts.outWidth, opts.outHeight);
+            int sample = 1;
+            while (maxSide / (sample * 2) >= maxDim) {
+                sample *= 2;
+            }
+            android.graphics.BitmapFactory.Options decOpts = new android.graphics.BitmapFactory.Options();
+            decOpts.inSampleSize = sample;
+            return android.graphics.BitmapFactory.decodeFile(path, decOpts);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    public static File getViewOnceCacheFile(Context ctx, String rawUrl) {
+        if (ctx == null || rawUrl == null || rawUrl.isEmpty()) return null;
+        File dir = new File(ctx.getFilesDir(), "x0r_ig_vault");
+        if (!dir.isDirectory() && !dir.mkdirs()) return null;
+        String key = Integer.toHexString(rawUrl.hashCode()) + "_" + Math.abs(rawUrl.length());
+        return new File(dir, "vo_" + key + ".jpg");
+    }
+
+    public static void downloadViewOncePhotoAsync(final Context ctx, final String rawUrl) {
+        if (ctx == null || rawUrl == null || !rawUrl.startsWith("http")) return;
+        if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.RECALLED_DM_VIEWONCE_VAULT)) return;
+        final File outFile = getViewOnceCacheFile(ctx, rawUrl);
+        if (outFile == null || (outFile.isFile() && outFile.length() > 512L)) return;
+        new Thread(() -> {
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(rawUrl).openConnection();
+                conn.setConnectTimeout(10_000);
+                conn.setReadTimeout(15_000);
+                conn.setInstanceFollowRedirects(true);
+                int code = conn.getResponseCode();
+                if (code < 200 || code >= 300) return;
+                String ct = conn.getContentType();
+                if (ct != null && !ct.toLowerCase(Locale.US).startsWith("image/")) return;
+                File tmp = new File(outFile.getParentFile(), "." + outFile.getName() + ".tmp");
+                try (InputStream in = conn.getInputStream();
+                     FileOutputStream fos = new FileOutputStream(tmp)) {
+                    byte[] buf = new byte[8192];
+                    int total = 0;
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        total += n;
+                        if (total > 15 * 1024 * 1024) return;
+                        fos.write(buf, 0, n);
+                    }
+                    fos.flush();
+                }
+                if (tmp.length() > 512L) {
+                    //noinspection ResultOfMethodCallIgnored
+                    tmp.renameTo(outFile);
+                } else {
+                    //noinspection ResultOfMethodCallIgnored
+                    tmp.delete();
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }, "x0r-ig-vo-dl").start();
+    }
+
     public static void archiveRecalledDm(Context ctx, String sender, String body, boolean isViewOnce) {
         if (!InstagramSettings.isFeatureActive(InstagramPatchFeature.RECALLED_DM_VIEWONCE_VAULT)) {
             return;
@@ -683,15 +754,12 @@ public final class InstagramPowerSuite {
         if (activity == null || activity.isFinishing()) return;
         final float dp = activity.getResources().getDisplayMetrics().density;
         final SharedPreferences sp = vaultPrefs(activity);
-        List<String> rows = new ArrayList<>();
+        List<JSONObject> entries = new ArrayList<>();
         SimpleDateFormat fmt = new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault());
         try {
             JSONArray arr = new JSONArray(sp != null ? sp.getString(KEY_DM_VAULT_JSON, "[]") : "[]");
             for (int i = 0; i < arr.length(); i++) {
-                JSONObject o = arr.getJSONObject(i);
-                String tag = o.optBoolean("vo", false) ? "[View-Once] " : "[Thu hồi] ";
-                String ts = fmt.format(new Date(o.optLong("ts", 0L)));
-                rows.add(tag + ts + " • " + o.optString("sender", "DM") + "\n" + o.optString("body", ""));
+                entries.add(arr.getJSONObject(i));
             }
         } catch (Throwable ignored) {
         }
@@ -704,30 +772,69 @@ public final class InstagramPowerSuite {
         sv.addView(box);
 
         box.addView(makeHeading(activity, vi
-                ? ("Kho DM Thu Hồi & View-Once (" + rows.size() + ")")
-                : ("Recalled DM & View-Once Vault (" + rows.size() + ")")));
+                ? ("Kho DM Thu Hồi & View-Once (" + entries.size() + ")")
+                : ("Recalled DM & View-Once Vault (" + entries.size() + ")")));
 
-        if (rows.isEmpty()) {
+        if (entries.isEmpty()) {
             box.addView(makeSubtext(activity, vi
                     ? "Chưa có tin nhắn thu hồi hoặc View-Once nào được lưu. Bật công tắc trong Hub để tự động lưu cục bộ trên máy."
                     : "No recalled DMs or View-Once records captured yet. Enable the toggle in Hub to archive locally on-device.", dp));
         } else {
-            for (final String r : rows) {
-                TextView tv = new TextView(activity);
-                tv.setText(r);
-                tv.setTextColor(0xFFE2E8F0);
-                tv.setTextSize(12.5f);
+            for (final JSONObject o : entries) {
+                final boolean isVo = o.optBoolean("vo", false);
+                final String body = o.optString("body", "");
+                String tag = isVo ? "[View-Once] " : "[Thu hồi] ";
+                String ts = fmt.format(new Date(o.optLong("ts", 0L)));
+                final String rowText = tag + ts + " • " + o.optString("sender", "DM")
+                        + (isVo && body.startsWith("http") ? "" : ("\n" + body));
+
+                LinearLayout card = new LinearLayout(activity);
+                card.setOrientation(LinearLayout.VERTICAL);
                 GradientDrawable bg = new GradientDrawable();
                 bg.setColor(0xFF141B2A);
                 bg.setCornerRadius(10 * dp);
-                tv.setBackground(bg);
-                tv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
+                card.setBackground(bg);
+                card.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                lp.bottomMargin = (int) (6 * dp);
-                tv.setLayoutParams(lp);
-                tv.setOnClickListener(v -> copyCleanText(activity, r, vi));
-                box.addView(tv);
+                lp.bottomMargin = (int) (8 * dp);
+                card.setLayoutParams(lp);
+
+                TextView tv = new TextView(activity);
+                tv.setText(rowText);
+                tv.setTextColor(0xFFE2E8F0);
+                tv.setTextSize(12.5f);
+                card.addView(tv);
+
+                if (isVo && body.startsWith("http")) {
+                    File cached = getViewOnceCacheFile(activity, body);
+                    if (cached != null && cached.isFile() && cached.length() > 512L) {
+                        android.graphics.Bitmap bmp = decodeSampledBitmap(cached.getAbsolutePath(), 720);
+                        if (bmp != null) {
+                            android.widget.ImageView iv = new android.widget.ImageView(activity);
+                            iv.setImageBitmap(bmp);
+                            iv.setAdjustViewBounds(true);
+                            iv.setMaxHeight((int) (220 * dp));
+                            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                            ilp.topMargin = (int) (6 * dp);
+                            iv.setLayoutParams(ilp);
+                            card.addView(iv);
+                        }
+                    } else if (!body.toLowerCase(Locale.US).contains(".mp4")) {
+                        downloadViewOncePhotoAsync(activity, body);
+                    }
+                    TextView openHint = new TextView(activity);
+                    openHint.setText(vi ? "🔗 Chạm để mở / sao chép liên kết media" : "🔗 Tap to open / copy media link");
+                    openHint.setTextColor(0xFF38BDF8);
+                    openHint.setTextSize(11.5f);
+                    openHint.setPadding(0, (int) (4 * dp), 0, 0);
+                    card.addView(openHint);
+                    card.setOnClickListener(v -> copyCleanText(activity, body, vi));
+                } else {
+                    card.setOnClickListener(v -> copyCleanText(activity, rowText, vi));
+                }
+                box.addView(card);
             }
         }
 

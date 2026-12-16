@@ -131,7 +131,11 @@ public final class InstagramHooks {
             ARCHIVED_VIEW_ONCE_URLS.clear();
         }
         if (ARCHIVED_VIEW_ONCE_URLS.add(rawUrl)) {
-            InstagramPowerSuite.archiveRecalledDm(InstagramSettings.getAppContext(), "View-Once", rawUrl, true);
+            Context appCtx = InstagramSettings.getAppContext();
+            InstagramPowerSuite.archiveRecalledDm(appCtx, "View-Once", rawUrl, true);
+            if (!lower.contains(".mp4")) {
+                InstagramPowerSuite.downloadViewOncePhotoAsync(appCtx, rawUrl);
+            }
         }
     }
 

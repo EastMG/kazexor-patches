@@ -475,6 +475,9 @@ public final class MessengerWave7Helpers {
                 || up.contains("COMPLETE")
                 || up.contains("EXPIRE")
                 || up.contains("FINISH")
+                || up.contains("ENDED")
+                || up.contains("ELAPSED")
+                || up.contains("PROGRESS")
                 || up.endsWith("_END");
     }
 
