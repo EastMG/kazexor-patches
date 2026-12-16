@@ -92,6 +92,25 @@ public final class LocketWave16ApexEngine {
         return GRADIENT_PRESETS.length;
     }
 
+    private static AlertDialog.Builder newDarkDialogBuilder(Activity activity) {
+        return new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+    }
+
+    private static AlertDialog showDarkGlassDialog(AlertDialog dialog, Activity activity) {
+        if (dialog != null && dialog.getWindow() != null && activity != null) {
+            float dp = activity.getResources().getDisplayMetrics().density;
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0xF211131A);
+            bg.setCornerRadius(22f * dp);
+            bg.setStroke(Math.max(1, Math.round(1f * dp)), 0x26FFFFFF);
+            dialog.getWindow().setBackgroundDrawable(bg);
+        }
+        if (dialog != null) {
+            dialog.show();
+        }
+        return dialog;
+    }
+
     public static boolean isAnyQuickToolActive() {
         return isPortraitSkinGlowActive()
                 || isGradientCaptionStudioActive()
@@ -226,7 +245,8 @@ public final class LocketWave16ApexEngine {
         final int current = getPortraitGlowIntensity();
         final TextView label = new TextView(activity);
         label.setText(LocketI18n.tr("Cường độ làm mịn & bù sáng: ", "Soft-Skin & Glow Intensity: ") + current + "%");
-        label.setTextSize(15f);
+        label.setTextColor(0xFFF8FAFC);
+        label.setTextSize(14.5f);
         root.addView(label);
 
         final SeekBar bar = new SeekBar(activity);
@@ -263,6 +283,7 @@ public final class LocketWave16ApexEngine {
 
         final TextView compareBtn = new TextView(activity);
         compareBtn.setText(LocketI18n.tr("👁️ Chạm để so sánh Ảnh Gốc / Sau chỉnh", "👁️ Tap to Compare Before / After"));
+        compareBtn.setTextColor(0xFFFDE047);
         compareBtn.setTextSize(13f);
         compareBtn.setGravity(Gravity.CENTER);
         compareBtn.setPadding(Math.round(10 * dp), Math.round(8 * dp), Math.round(10 * dp), Math.round(4 * dp));
@@ -275,8 +296,8 @@ public final class LocketWave16ApexEngine {
         });
         root.addView(compareBtn);
 
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("✨ Làm Đẹp Da & Bù Sáng Chân Dung", "✨ Soft-Skin & Portrait Glow"))
+        AlertDialog dialog = newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Làm Đẹp Da & Bù Sáng", "Soft-Skin & Portrait Glow"))
                 .setView(root)
                 .setPositiveButton(LocketI18n.tr("Lưu", "Save"), (d, w) -> {
                     setPortraitGlowIntensity(bar.getProgress());
@@ -295,7 +316,7 @@ public final class LocketWave16ApexEngine {
                 sampleBitmap.recycle();
             }
         });
-        dialog.show();
+        showDarkGlassDialog(dialog, activity);
     }
 
     // -------------------------------------------------------------------------
@@ -321,11 +342,15 @@ public final class LocketWave16ApexEngine {
 
         final EditText emojiInput = new EditText(activity);
         emojiInput.setHint(LocketI18n.tr("Icon đầu dòng (vd: ✨, 💛, 🔥)", "Prefix emoji (e.g. ✨, 💛, 🔥)"));
+        emojiInput.setTextColor(0xFFF8FAFC);
+        emojiInput.setHintTextColor(0xFF94A3B8);
         emojiInput.setText("✨");
         root.addView(emojiInput);
 
         final EditText captionInput = new EditText(activity);
         captionInput.setHint(LocketI18n.tr("Nhập nội dung caption của bạn...", "Type your caption text..."));
+        captionInput.setTextColor(0xFFF8FAFC);
+        captionInput.setHintTextColor(0xFF94A3B8);
         root.addView(captionInput);
 
         final int[] selectedIdx = {0};
@@ -383,8 +408,8 @@ public final class LocketWave16ApexEngine {
             root.addView(row);
         }
 
-        new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("🎨 Studio Khung Caption Gradient", "🎨 Gradient & Glass Caption Studio"))
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Studio Khung Caption Gradient", "Gradient & Glass Caption Studio"))
                 .setView(scroll)
                 .setPositiveButton(LocketI18n.tr("Thêm vào Locket & Chép", "Add to Locket & Copy"), (d, w) -> {
                     String emo = emojiInput.getText().toString().trim();
@@ -401,7 +426,7 @@ public final class LocketWave16ApexEngine {
                     injectOrCopyCaption(activity, fullText);
                 })
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create(), activity);
     }
 
     // -------------------------------------------------------------------------
@@ -457,8 +482,8 @@ public final class LocketWave16ApexEngine {
         }
         final List<String> circles = getSavedCircles();
         String[] labels = circles.toArray(new String[0]);
-        new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("👥 Nhóm Gửi Nhanh 1 Chạm", "👥 One-Tap Send Circles"))
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Nhóm Gửi Nhanh 1 Chạm", "One-Tap Send Circles"))
                 .setItems(labels, (d, which) -> {
                     String chosen = circles.get(which);
                     setActiveSendCircle(chosen);
@@ -480,7 +505,7 @@ public final class LocketWave16ApexEngine {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create(), activity);
     }
 
     private static void showAddCircleDialog(final Activity activity) {
@@ -491,13 +516,17 @@ public final class LocketWave16ApexEngine {
 
         final EditText nameInput = new EditText(activity);
         nameInput.setHint(LocketI18n.tr("Tên nhóm (vd: 🔥 Team Đi Phượt)", "Circle name (e.g. 🔥 Squad)"));
+        nameInput.setTextColor(0xFFF8FAFC);
+        nameInput.setHintTextColor(0xFF94A3B8);
         box.addView(nameInput);
 
         final EditText membersInput = new EditText(activity);
         membersInput.setHint(LocketI18n.tr("Tên bạn bè cách nhau dấu phẩy", "Friend names separated by commas"));
+        membersInput.setTextColor(0xFFF8FAFC);
+        membersInput.setHintTextColor(0xFF94A3B8);
         box.addView(membersInput);
 
-        new AlertDialog.Builder(activity)
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
                 .setTitle(LocketI18n.tr("Tạo Nhóm Gửi Nhanh", "Create Send Circle"))
                 .setView(box)
                 .setPositiveButton(LocketI18n.tr("Lưu nhóm", "Save"), (d, w) -> {
@@ -511,7 +540,7 @@ public final class LocketWave16ApexEngine {
                     }
                 })
                 .setNegativeButton(LocketI18n.tr("Hủy", "Cancel"), null)
-                .show();
+                .create(), activity);
     }
 
     private static int tryAutoTapCircleNames(Activity activity, String circleSpec) {
@@ -606,11 +635,11 @@ public final class LocketWave16ApexEngine {
                 "✨ " + LocketI18n.tr("Khoảnh khắc hôm nay", "Moment of the day")
         };
 
-        new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("⚡ Chip Chèn Nhanh Caption", "⚡ Smart Quick-Fill Chips"))
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Chip Chèn Nhanh Caption", "Smart Quick-Fill Chips"))
                 .setItems(chips, (d, which) -> injectOrCopyCaption(activity, chips[which]))
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create(), activity);
     }
 
     private static int readBatteryPercent(Context ctx) {
@@ -707,6 +736,7 @@ public final class LocketWave16ApexEngine {
                     "Chưa tìm thấy ảnh Locket lưu cục bộ trong DCIM/Locket. Hãy bật 'Tự động lưu ảnh gửi' để tích lũy kỷ niệm offline!",
                     "No local Locket photos found in DCIM/Locket yet. Enable Auto-Save Sent Moments to build your offline Memory Deck!"
             ));
+            empty.setTextColor(0xFFE2E8F0);
             empty.setTextSize(14f);
             container.addView(empty);
         } else {
@@ -718,6 +748,7 @@ public final class LocketWave16ApexEngine {
                 }
                 TextView dateTv = new TextView(activity);
                 dateTv.setText("🗓️ " + fmt.format(new Date(f.lastModified())) + " · " + f.getName());
+                dateTv.setTextColor(0xFFFDE047);
                 dateTv.setTextSize(13f);
                 dateTv.setPadding(0, Math.round(8 * dp), 0, Math.round(4 * dp));
                 container.addView(dateTv);
@@ -745,11 +776,11 @@ public final class LocketWave16ApexEngine {
             }
         }
 
-        new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("🗓️ Kỷ Niệm Ngày Này (Offline)", "🗓️ On This Day Memories (Offline)"))
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Kỷ Niệm Ngày Này (Offline)", "On This Day Memories (Offline)"))
                 .setView(scroll)
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create(), activity);
     }
 
     private static List<File> collectOnThisDayFiles(Context ctx) {
@@ -840,10 +871,10 @@ public final class LocketWave16ApexEngine {
             return;
         }
 
-        new AlertDialog.Builder(activity)
-                .setTitle(LocketI18n.tr("⚡ Bộ Công Cụ Tinh Hoa Locket", "⚡ Locket Apex Quick Tools"))
+        showDarkGlassDialog(newDarkDialogBuilder(activity)
+                .setTitle(LocketI18n.tr("Bộ Công Cụ Locket", "Locket Quick Tools"))
                 .setItems(labels.toArray(new String[0]), (d, which) -> actions.get(which).run())
                 .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                .show();
+                .create(), activity);
     }
 }

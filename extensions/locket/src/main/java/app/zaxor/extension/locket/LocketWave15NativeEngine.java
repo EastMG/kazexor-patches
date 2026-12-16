@@ -577,7 +577,7 @@ public final class LocketWave15NativeEngine {
 
     public static boolean isQuickStripCollapsed() {
         SharedPreferences p = prefs();
-        return p != null && p.getBoolean(KEY_QUICK_STRIP_COLLAPSED, false);
+        return p == null || p.getBoolean(KEY_QUICK_STRIP_COLLAPSED, true);
     }
 
     public static void setQuickStripCollapsed(boolean collapsed) {
@@ -587,7 +587,7 @@ public final class LocketWave15NativeEngine {
         }
     }
 
-    /** Attaches a collapsible, auto-dimming translucent Film Style + Apex Tools + Studio dock at top-right of the viewfinder. */
+    /** Attaches a minimal frosted dark-glass dock (collapsed to a single '✦' button by default) at top-right of the viewfinder. */
     public static void attachViewfinderQuickStrip(final Activity activity) {
         if (activity == null || activity.getWindow() == null) {
             return;
@@ -609,10 +609,20 @@ public final class LocketWave15NativeEngine {
             bar.setTag(TAG_QUICK_STRIP);
             bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            int pad = Math.round(4f * dp);
+            bar.setPadding(pad, pad, pad, pad);
 
+            android.graphics.drawable.GradientDrawable capsuleBg = new android.graphics.drawable.GradientDrawable();
+            capsuleBg.setColor(0xBB0D0F14);
+            capsuleBg.setCornerRadius(22f * dp);
+            capsuleBg.setStroke(Math.max(1, Math.round(1f * dp)), 0x28FFFFFF);
+            bar.setBackground(capsuleBg);
+
+            final boolean[] collapsed = {isQuickStripCollapsed()};
             final Runnable dimRunnable = () -> {
                 if (bar.isAttachedToWindow()) {
-                    bar.animate().alpha(0.55f).setDuration(250L).start();
+                    float targetAlpha = collapsed[0] ? 0.45f : 0.70f;
+                    bar.animate().alpha(targetAlpha).setDuration(250L).start();
                 }
             };
             final Runnable bumpVisibility = () -> {
@@ -630,13 +640,13 @@ public final class LocketWave15NativeEngine {
                 final android.widget.TextView styleBtn = buildQuickPill(
                         activity,
                         dp,
-                        "🎞️ " + shortStyleName(getActiveCameraStyle()),
+                        shortStyleName(getActiveCameraStyle()),
                         0xFFFDE047
                 );
                 styleBtn.setOnClickListener(v -> {
                     bumpVisibility.run();
                     String next = cycleCameraStyle();
-                    styleBtn.setText("🎞️ " + shortStyleName(next));
+                    styleBtn.setText(shortStyleName(next));
                     Toast.makeText(activity, "Style: " + next, Toast.LENGTH_SHORT).show();
                 });
                 toolsContainer.addView(styleBtn);
@@ -646,7 +656,7 @@ public final class LocketWave15NativeEngine {
                 android.widget.TextView vidBtn = buildQuickPill(
                         activity,
                         dp,
-                        "🎬",
+                        "Video",
                         0xFFE2E8F0
                 );
                 vidBtn.setOnClickListener(v -> {
@@ -660,8 +670,8 @@ public final class LocketWave15NativeEngine {
                 android.widget.TextView apexBtn = buildQuickPill(
                         activity,
                         dp,
-                        "⚡",
-                        0xFFA78BFA
+                        "Tools",
+                        0xFFC4B5FD
                 );
                 apexBtn.setOnClickListener(v -> {
                     bumpVisibility.run();
@@ -673,8 +683,8 @@ public final class LocketWave15NativeEngine {
             android.widget.TextView studioBtn = buildQuickPill(
                     activity,
                     dp,
-                    "✨ Studio",
-                    0xFF38BDF8
+                    "Studio",
+                    0xFF7DD3FC
             );
             studioBtn.setOnClickListener(v -> {
                 bumpVisibility.run();
@@ -682,20 +692,19 @@ public final class LocketWave15NativeEngine {
             });
             toolsContainer.addView(studioBtn);
 
-            final boolean[] collapsed = {isQuickStripCollapsed()};
             toolsContainer.setVisibility(collapsed[0] ? android.view.View.GONE : android.view.View.VISIBLE);
             bar.addView(toolsContainer);
 
             final android.widget.TextView toggleBtn = buildQuickPill(
                     activity,
                     dp,
-                    collapsed[0] ? "✨" : "›",
+                    collapsed[0] ? "✦" : "×",
                     0xFFF8FAFC
             );
             toggleBtn.setOnClickListener(v -> {
                 collapsed[0] = !collapsed[0];
                 toolsContainer.setVisibility(collapsed[0] ? android.view.View.GONE : android.view.View.VISIBLE);
-                toggleBtn.setText(collapsed[0] ? "✨" : "›");
+                toggleBtn.setText(collapsed[0] ? "✦" : "×");
                 setQuickStripCollapsed(collapsed[0]);
                 bumpVisibility.run();
             });
@@ -735,23 +744,11 @@ public final class LocketWave15NativeEngine {
         tv.setText(label);
         tv.setTextColor(textColor);
         tv.setTextSize(11.5f);
-        tv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        tv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
         int hPad = Math.round(9f * dp);
         int vPad = Math.round(5f * dp);
         tv.setPadding(hPad, vPad, hPad, vPad);
-
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(0xB312151E);
-        bg.setCornerRadius(16f * dp);
-        bg.setStroke(Math.max(1, Math.round(1f * dp)), 0x44FFFFFF);
-        tv.setBackground(bg);
-
-        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        lp.leftMargin = Math.round(6f * dp);
-        tv.setLayoutParams(lp);
+        tv.setBackgroundColor(0x00000000);
         return tv;
     }
 
