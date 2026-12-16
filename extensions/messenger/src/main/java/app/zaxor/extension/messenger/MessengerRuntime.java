@@ -229,6 +229,7 @@ public final class MessengerRuntime {
                 } else if (name.endsWith(".MainActivity")) {
                     attachQuickPill(activity);
                     attachMenuTabSettingsEntry(activity);
+                    ensureDynamicShortcutPresent(activity);
                     MessengerGlassTabBar.applyOrRestore(activity);
                     MessengerWave8Helpers.attachInboxAntiSpinner(activity);
                     MessengerWave8Helpers.armPendingScheduledItems();
@@ -261,6 +262,26 @@ public final class MessengerRuntime {
         });
     }
 
+    private static volatile long lastShortcutCheckMs = 0L;
+
+    private static void ensureDynamicShortcutPresent(Context ctx) {
+        if (ctx == null || Build.VERSION.SDK_INT < 25) return;
+        long now = System.currentTimeMillis();
+        if (now - lastShortcutCheckMs < 15_000L) return;
+        lastShortcutCheckMs = now;
+        try {
+            ShortcutManager sm = ctx.getSystemService(ShortcutManager.class);
+            if (sm == null) return;
+            for (ShortcutInfo s : sm.getDynamicShortcuts()) {
+                if (s != null && SHORTCUT_ID.equals(s.getId())) {
+                    return;
+                }
+            }
+            installDynamicShortcut(ctx);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void installDynamicShortcut(Context ctx) {
         if (ctx == null || Build.VERSION.SDK_INT < 25) return;
         try {
@@ -270,12 +291,30 @@ public final class MessengerRuntime {
             intent.setPackage(ctx.getPackageName());
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Messenger X0R")
-                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger X0R", "Messenger X0R Settings"))
+                    .setShortLabel("Messenger Aurora")
+                    .setLongLabel(MessengerI18n.t("Cài đặt Messenger Aurora", "Messenger Aurora Settings"))
                     .setIcon(Icon.createWithResource(ctx, android.R.drawable.ic_menu_preferences))
                     .setIntent(intent)
                     .setRank(0)
                     .build();
+            if (Build.VERSION.SDK_INT >= 30) {
+                Api30ShortcutHelper.push(sm, info);
+                return;
+            }
+            java.util.List<ShortcutInfo> cur = sm.getDynamicShortcuts();
+            int max = sm.getMaxShortcutCountPerActivity();
+            if (max > 0 && cur.size() >= max) {
+                boolean hasOurs = false;
+                for (ShortcutInfo s : cur) {
+                    if (s != null && SHORTCUT_ID.equals(s.getId())) {
+                        hasOurs = true;
+                        break;
+                    }
+                }
+                if (!hasOurs && !cur.isEmpty()) {
+                    sm.removeDynamicShortcuts(Collections.singletonList(cur.get(cur.size() - 1).getId()));
+                }
+            }
             sm.addDynamicShortcuts(Collections.singletonList(info));
         } catch (Throwable t) {
             MessengerLogger.w("Dynamic shortcut skipped: " + t.getMessage());
@@ -1109,6 +1148,13 @@ public final class MessengerRuntime {
 
         static int getBottom(WindowInsets insets) {
             return insets.getInsets(WindowInsets.Type.systemBars()).bottom;
+        }
+    }
+
+    @TargetApi(30)
+    private static final class Api30ShortcutHelper {
+        static void push(ShortcutManager sm, ShortcutInfo info) {
+            sm.pushDynamicShortcut(info);
         }
     }
 }
