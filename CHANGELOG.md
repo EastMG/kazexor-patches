@@ -1,3 +1,9 @@
+## [1.153.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.13...v1.153.0-dev.14) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* **zalo:** resolve Lxng.l repo lookup for Recalled Vault & intercept immediate delete-batch bypass (Lprr.c) ([0a9ddda](https://github.com/k4z3x0r/kazexor-patches/commit/0a9ddda11af48e56286bf9a4598136499e448136))
+
 ## [1.153.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.12...v1.153.0-dev.13) (2026-12-16)
 
 ### ✨ New Features
