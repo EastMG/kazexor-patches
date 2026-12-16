@@ -892,7 +892,7 @@ public final class LocketPhotoProcessor {
     private static volatile String lastGradedDraftKey;
     private static volatile long lastPreviewGradedMs;
     private static volatile long lastCaptureCompressGradedMs;
-    public static final long MAX_SAFE_DRAFT_BYTES = 1_350 * 1024L;
+    public static final long MAX_SAFE_DRAFT_BYTES = 900 * 1024L;
 
     /**
     /**
@@ -1240,13 +1240,34 @@ public final class LocketPhotoProcessor {
                 }
                 effectiveQuality = Math.min(quality, resolveSafeDraftJpegQuality(meteredGuard));
             }
-            if (target != bitmap) {
+            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream(256 * 1024);
+            if (!target.compress(format, effectiveQuality, baos)) {
+                return bitmap.compress(format, quality, out);
+            }
+            // Enforce strict < 900 KB ceiling so Firebase Storage (1 MB security rule) never returns 403 Permission denied.
+            if (baos.size() > MAX_SAFE_DRAFT_BYTES) {
+                int[] fallbackQualities = {82, 74, 64};
+                for (int fq : fallbackQualities) {
+                    if (fq >= effectiveQuality && baos.size() > MAX_SAFE_DRAFT_BYTES) {
+                        continue;
+                    }
+                    baos.reset();
+                    if (target.compress(format, fq, baos)) {
+                        effectiveQuality = fq;
+                        if (baos.size() <= MAX_SAFE_DRAFT_BYTES) {
+                            break;
+                        }
+                    }
+                }
+            }
+            baos.writeTo(out);
+            if (target != bitmap || baos.size() <= MAX_SAFE_DRAFT_BYTES) {
                 lastCaptureCompressGradedMs = System.currentTimeMillis();
                 LocketPatchesLogger.info("PhotoProcessor",
                         "Native 2.4.1 graded captured photo " + target.getWidth() + "x" + target.getHeight()
-                                + " (q=" + effectiveQuality + ")");
+                                + " (q=" + effectiveQuality + ", " + (baos.size() / 1024) + " KB)");
             }
-            return target.compress(format, effectiveQuality, out);
+            return true;
         } catch (Throwable t) {
             LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 compress hook fallback: " + t.getMessage());
             return bitmap.compress(format, quality, out);

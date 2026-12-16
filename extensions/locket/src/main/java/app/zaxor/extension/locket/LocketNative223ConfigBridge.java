@@ -275,19 +275,11 @@ public final class LocketNative223ConfigBridge {
         rules.put("firestore_google_analytics_logging", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
         rules.put("sentry_error_filter", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "{}"));
 
-        // High-Clarity Media & Video CDN
-        rules.put("android_upload_use_webp_thumbnail",
-                new StaticRule(LocketPatchFeature.FORCE_JPEG_UPLOADS, "false"));
-        rules.put("upload_use_webp_thumbnail",
-                new StaticRule(LocketPatchFeature.FORCE_JPEG_UPLOADS, "false"));
+        // High-Clarity Media & Video CDN (preserve Native 2.5.1 .webp thumbnail rule on gs://locket-img)
         rules.put("android_upload_main_image_quality",
-                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.95"));
+                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.86"));
         rules.put("upload_main_image_quality",
-                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.95"));
-        rules.put("android_upload_thumbnail_image_quality",
-                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
-        rules.put("upload_thumbnail_image_quality",
-                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
+                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.86"));
         rules.put("android_video_player_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_video_cdn_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_cdn_in_app_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
@@ -335,27 +327,26 @@ public final class LocketNative223ConfigBridge {
             return rule.overrideValue;
         }
 
-        if ("android_upload_thumbnail_image_size".equals(key)
+        if (("android_upload_thumbnail_image_size".equals(key)
+                || "upload_thumbnail_image_size".equals(key))
                 && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
             int px = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_SIZE_PX);
-            if (px < 1020 || px > 2160) {
-                px = 1920;
-            }
-            // When pure JPEG is forced, cap upload size to 1920px so Firebase Storage upload limits never reject the moment (#219).
-            if (gate.isActive(LocketPatchFeature.FORCE_JPEG_UPLOADS) && px > 1920) {
-                px = 1920;
+            if (px < 1020 || px > 1440) {
+                px = 1440;
             }
             return Integer.toString(px);
         }
-        if ("android_upload_thumbnail_image_quality".equals(key)
+        if (("android_upload_thumbnail_image_quality".equals(key)
+                || "upload_thumbnail_image_quality".equals(key))
                 && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
             int pct = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_QUALITY_PCT);
-            if (pct < 80 || pct > 100) {
-                pct = 92;
+            if (pct < 75 || pct > 100) {
+                pct = 88;
             }
-            int px = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_IMAGE_SIZE_PX);
-            if ((px >= 1920 || gate.isActive(LocketPatchFeature.FORCE_JPEG_UPLOADS)) && pct > 92) {
-                pct = 92;
+            if (gate.isActive(LocketPatchFeature.FORCE_JPEG_UPLOADS) && pct > 85) {
+                pct = 85;
+            } else if (pct > 88) {
+                pct = 88;
             }
             return String.format(java.util.Locale.US, "%.2f", pct / 100.0);
         }
@@ -471,20 +462,20 @@ public final class LocketNative223ConfigBridge {
             JSONObject root = new JSONObject(stockValue);
             JSONObject main = root.optJSONObject("main");
             if (main != null) {
-                if (main.has("quality") && main.optDouble("quality", 0.0) < 0.95) {
-                    main.put("quality", 0.95);
+                if (main.has("quality") && main.optDouble("quality", 0.0) < 0.86) {
+                    main.put("quality", 0.86);
                 }
-                if (main.has("max_size") && main.optInt("max_size", 0) < 2160) {
-                    main.put("max_size", 2160);
+                if (main.has("max_size") && main.optInt("max_size", 0) < 1440) {
+                    main.put("max_size", 1440);
                 }
-                if (main.has("size") && main.optInt("size", 0) < 2160) {
-                    main.put("size", 2160);
+                if (main.has("size") && main.optInt("size", 0) < 1440) {
+                    main.put("size", 1440);
                 }
             }
             JSONObject thumb = root.optJSONObject("thumbnail");
             if (thumb != null) {
-                if (thumb.has("quality") && thumb.optDouble("quality", 0.0) < 0.90) {
-                    thumb.put("quality", 0.90);
+                if (thumb.has("quality") && thumb.optDouble("quality", 0.0) < 0.85) {
+                    thumb.put("quality", 0.85);
                 }
             }
             return root.toString();
