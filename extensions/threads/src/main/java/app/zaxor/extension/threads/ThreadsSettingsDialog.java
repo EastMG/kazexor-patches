@@ -219,6 +219,11 @@ public final class ThreadsSettingsDialog {
                         f.title(vi), f.description(vi),
                         ThreadsSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == ThreadsPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             ThreadsSettings.setFeatureEnabled(f, checked);
                             ThreadsRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

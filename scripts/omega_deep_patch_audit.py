@@ -6,15 +6,15 @@ Cross-checks:
   - HEAD:patches-list.json vs current patches-list.json
   - git diff --name-only HEAD
   - Every Kotlin patch declaration in patches/src/main/kotlin/app/zaxor/patches/**
-  - Every Java runtime consumer in extensions/<app>/src/main/java/**
-  - rea/APK_INVENTORY.json, docs/FEATURE_GAP_MATRIX.json, build/omega-pipeline/reports/device_qa_benchmark.json
+  - Java references in extensions/<app>/src/main/java/** (static evidence only)
+  - Deferred controls against Kotlin defaults and catalog metadata
 
 Outputs build/omega-pipeline/reports/deep_forensic_audit.json and prints a brutally honest
 per-app breakdown distinguishing:
   - NEW vs IMPROVED vs EXISTING vs REMOVED
   - HOST_BYTECODE_OR_RESOURCE_HOOK vs RUNTIME_WIRED_BEHAVIOR vs IN_APP_STUDIO_TOOL vs SETTINGS_ONLY_CONTROL
   - Security/policy-flagged legacy patches (e.g. SSL pinning / Play Integrity / Gold UI)
-  - Exact testing level (unit-tested / ART-verified / Hub-verified vs NOT individually device-exercised)
+  - Test source references, without claiming device coverage
 """
 from __future__ import annotations
 
@@ -66,6 +66,7 @@ DIRECT_MUTATION_MARKERS = [
     "changePackageName",
     "hookId(",
     "hookMethod",
+    "hookPluginGates(",
     "mutableClassDefBy",
     "classDefForEach",
     "fingerprint",
@@ -286,6 +287,53 @@ def scan_extension_consumers(slug: str) -> Dict[str, Dict[str, List[str]]]:
     }
 
 
+def pending_controls(slug: str) -> Set[str]:
+    """Chỉ lấy các nhánh bị chặn ngay khi đăng ký công tắc."""
+    pending = set()
+    for source in (EXTENSIONS_DIR / slug / "src/main/java").rglob("*PatchFeature.java"):
+        code = source.read_text(encoding="utf-8")
+        match = re.search(r"boolean\s+hasRuntimeControl\(\)\s*\{", code)
+        if match:
+            body = extract_balanced_block(code, match.end() - 1)
+            cases, sep, _ = body.partition("return false;")
+            if sep:
+                pending.update(re.findall(r"case\s+([A-Z0-9_]+)\s*:", cases))
+    if pending:
+        guarded = False
+        for source in (EXTENSIONS_DIR / slug / "src/main/java").rglob("*Settings.java"):
+            code = source.read_text(encoding="utf-8")
+            mark = re.search(r"void\s+markApplied\(String featureId\)\s*\{", code)
+            if not mark:
+                continue
+            body = extract_balanced_block(code, mark.end() - 1)
+            guarded = ("if (!feature.hasRuntimeControl()) return;" in body
+                       or "&& feature.hasRuntimeControl()) APPLIED_IDS.add(feature.id);" in body)
+            if guarded:
+                break
+        if not guarded:
+            raise ValueError(f"{slug}: deferred controls lack a markApplied guard")
+    return pending
+
+
+def studio_entry(slug: str, features: List[str]) -> Optional[str]:
+    """Đối chiếu công cụ gọi trực tiếp hoặc qua mã ô trên giao diện."""
+    entries = {
+        "fblite": ("FbLite", "COLDSTART_DEV_LAB", "showColdStartLab(activity, brand, vi)"),
+        "photos": ("Photos", "IMMICH_WEBDAV_NAS_BRIDGE", "openNasBridgeDialog(host)"),
+        "spotify": ("Spotify", "PERSONAL_TRACK_NOTES_VAULT", "v -> showNotesVaultDialog()"),
+    }
+    if slug not in entries:
+        return None
+    prefix, feature, call = entries[slug]
+    if feature not in features:
+        return None
+    for source in (EXTENSIONS_DIR / slug / "src/main/java").rglob(prefix + "SettingsDialog.java"):
+        code = source.read_text(encoding="utf-8")
+        if f"isApplied({prefix}PatchFeature.{feature})" in code and call in code:
+            return source.relative_to(ROOT).as_posix()
+    return None
+
+
 def main() -> int:
     head_plist = json.loads(
         subprocess.check_output(["git", "show", "HEAD:patches-list.json"], cwd=str(ROOT), text=True, encoding="utf-8")
@@ -312,10 +360,14 @@ def main() -> int:
 
     by_name, by_var = parse_kotlin_patches()
 
-    # Pre-scan extension Java consumers for all 19 apps
+    # Pre-scan extension Java consumers for the active apps
     ext_consumers: Dict[str, Dict[str, Dict[str, List[str]]]] = {
         slug: scan_extension_consumers(slug) for slug in sorted(set(PKG_TO_SLUG.values()))
     }
+
+    pending = {slug: pending_controls(slug) for slug in ext_consumers}
+    unmatched = {slug: ids.copy() for slug, ids in pending.items()}
+    violations: List[str] = []
 
     # Resolve transitive dependencies for each Kotlin patch
     def collect_transitive_info(slug: str, rec: Optional[Dict[str, Any]]) -> Dict[str, Any]:
@@ -371,8 +423,8 @@ def main() -> int:
 
     for p in cur_plist.get("patches", []):
         p_name = p["name"]
-        p_desc = p.get("description", "")
-        p_use = bool(p.get("use", True))
+        p_desc = p.get("description") or ""
+        p_use = bool(p.get("default", p.get("use", True)))
         compat = p.get("compatiblePackages") or []
         if not compat:
             continue
@@ -408,6 +460,9 @@ def main() -> int:
             if not rf and not sf:
                 unconsumed_features.append(fid)
 
+        entry = studio_entry(slug, trans["featureIds"])
+        if entry:
+            studio_files.add(entry)
         # Determine implementationKind with ZERO inflation
         is_hub_patch = any(
             k in p_name.lower()
@@ -425,6 +480,19 @@ def main() -> int:
             impl_kind = "REAL_BEHAVIOR_MODIFICATION"
         else:
             impl_kind = "NEEDS_MANUAL_REVIEW"
+
+        flagged = p_desc.startswith("Experimental registration only.")
+        hidden = pending.get(slug, set()).intersection(trans["featureIds"])
+        if flagged or hidden:
+            if (not flagged or p.get("default") is not False or not hidden or hidden != set(trans["featureIds"])
+                    or impl_kind != "SETTINGS_ONLY_CONTROL" or not kt_rec or kt_rec["defaultInKt"]
+                    or kt_rec["description"] != p_desc):
+                violations.append(f"{slug}: inconsistent registration for {p_name}")
+            else:
+                unmatched[slug].difference_update(hidden)
+                impl_kind = "DEFERRED_REGISTRATION"
+        elif impl_kind in ("SETTINGS_ONLY_CONTROL", "NEEDS_MANUAL_REVIEW"):
+            violations.append(f"{slug}: review runtime entry for {p_name}")
 
         # Determine overhaul changeStatus (NEW vs IMPROVED vs EXISTING)
         in_head = (pkg, p_name) in head_by_pkg_name
@@ -475,7 +543,12 @@ def main() -> int:
                 "description": hp.get("description", ""),
             })
 
+    for slug, ids in unmatched.items():
+        violations.extend(f"{slug}: no matching declaration for {item}" for item in sorted(ids))
+    if len(records) != len(cur_plist["patches"]) or any(r["slug"] == "unknown" for r in records):
+        violations.append("Some catalog entries lack an application mapping")
     summary = {
+        "controlViolations": violations,
         "headPatchCount": len(head_plist.get("patches", [])),
         "currentPatchCount": len(records),
         "removedCount": len(removed),
@@ -495,8 +568,8 @@ def main() -> int:
     print(f"Implementation Kind: {summary['byImplementationKind']}")
     print(f"Removed Patches:     {removed}")
     print()
-    print(f"{'APP':12s} | {'TOT':>3s} | {'NEW':>3s} | {'IMP':>3s} | {'EXS':>3s} | {'REAL':>4s} | {'STUD':>4s} | {'HUB':>3s} | {'SETONLY':>7s} | {'REV':>3s} | {'POL':>3s}")
-    print("-" * 82)
+    print(f"{'APP':12s} | {'TOT':>3s} | {'NEW':>3s} | {'IMP':>3s} | {'EXS':>3s} | {'REAL':>4s} | {'STUD':>4s} | {'HUB':>3s} | {'SETONLY':>7s} | {'PENDING':>7s} | {'REV':>3s} | {'POL':>3s}")
+    print("-" * 94)
     for slug in sorted(by_app):
         lst = by_app[slug]
         cs = Counter(r["changeStatus"] for r in lst)
@@ -511,7 +584,7 @@ def main() -> int:
         print(
             f"{slug:12s} | {len(lst):3d} | {cs['NEW']:3d} | {cs['IMPROVED']:3d} | {cs['EXISTING']:3d} | "
             f"{ik['REAL_BEHAVIOR_MODIFICATION']:4d} | {ik['IN_APP_STUDIO_OR_OVERLAY_TOOL']:4d} | "
-            f"{ik['SETTINGS_HUB_INFRASTRUCTURE']:3d} | {ik['SETTINGS_ONLY_CONTROL']:7d} | "
+            f"{ik['SETTINGS_HUB_INFRASTRUCTURE']:3d} | {ik['SETTINGS_ONLY_CONTROL']:7d} | {ik['DEFERRED_REGISTRATION']:7d} | "
             f"{ik['NEEDS_MANUAL_REVIEW']:3d} | {pol:3d}"
         )
 
@@ -522,7 +595,9 @@ def main() -> int:
         newline="\n",
     )
     print(f"\nSaved full audit to {OUT_PATH.relative_to(ROOT)}")
-    return 0
+    for problem in violations:
+        print(problem, file=sys.stderr)
+    return int(bool(violations) and "--strict" in sys.argv)
 
 
 if __name__ == "__main__":

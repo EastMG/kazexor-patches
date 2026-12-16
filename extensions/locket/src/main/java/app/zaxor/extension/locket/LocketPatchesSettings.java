@@ -324,6 +324,7 @@ public final class LocketPatchesSettings {
             LocketPatchesLogger.warn("Settings", "Unknown feature id in markApplied: " + featureId);
             return;
         }
+        if (!feature.hasRuntimeControl()) return;
         synchronized (APPLIED) {
             APPLIED.add(feature);
         }

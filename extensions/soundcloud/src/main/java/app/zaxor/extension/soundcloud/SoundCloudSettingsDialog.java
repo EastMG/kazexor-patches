@@ -188,6 +188,11 @@ public final class SoundCloudSettingsDialog {
                         f.title(vi), f.description(vi),
                         SoundCloudSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == SoundCloudPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             SoundCloudSettings.setFeatureEnabled(f, checked);
                             SoundCloudRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

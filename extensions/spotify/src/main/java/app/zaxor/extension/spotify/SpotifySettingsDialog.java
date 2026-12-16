@@ -634,7 +634,16 @@ public final class SpotifySettingsDialog extends Dialog {
         texts.addView(makeText(f.description(vi), 11.5f, aurora.textSecondary, false));
         top.addView(texts, AuroraTextSafety.createWeightedTextColumnParams(host, 10));
 
-        if (f.prefKey != null) {
+        if (f == SpotifyPatchFeature.PERSONAL_TRACK_NOTES_VAULT
+                || f == SpotifyPatchFeature.PODCAST_EPISODE_BOOKMARKS
+                || f == SpotifyPatchFeature.ANKI_LYRIC_FLASHCARDS) {
+            top.addView(makeStudioChip(t("Open", "Mở"), v -> {
+                if (!SpotifySettings.isApplied(f)) return;
+                if (f == SpotifyPatchFeature.ANKI_LYRIC_FLASHCARDS) showStudyCards();
+                else if (f == SpotifyPatchFeature.PODCAST_EPISODE_BOOKMARKS) showAddNotePrompt();
+                else showNotesVaultDialog();
+            }));
+        } else if (f.prefKey != null) {
             final AuroraComponents.AuroraSwitch sw = new AuroraComponents.AuroraSwitch(
                     host, aurora, SpotifySettings.isFeatureToggledOn(f));
             sw.setOnCheckedChangeListener((b, checked) -> {
@@ -729,6 +738,43 @@ public final class SpotifySettingsDialog extends Dialog {
                 .show();
     }
 
+    private void showStudyCards() {
+        if (!SpotifySettings.isApplied(SpotifyPatchFeature.ANKI_LYRIC_FLASHCARDS)) return;
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(10), dp(18), dp(10));
+        EditText phrase = new EditText(host);
+        EditText meaning = new EditText(host);
+        EditText source = new EditText(host);
+        phrase.setHint(t("Phrase", "Cụm từ"));
+        meaning.setHint(t("Meaning", "Nghĩa"));
+        source.setHint(t("Track or episode (optional)", "Bài hát hoặc tập (tùy chọn)"));
+        box.addView(phrase);
+        box.addView(meaning);
+        box.addView(source);
+        new AlertDialog.Builder(host)
+                .setTitle(t("Anki study cards", "Thẻ học Anki"))
+                .setView(box)
+                .setPositiveButton(t("Save", "Lưu"), (dialog, which) -> {
+                    boolean saved = SpotifyVaultAndPins.addStudyCard(phrase.getText().toString(),
+                            meaning.getText().toString(), source.getText().toString());
+                    Toast.makeText(host, saved ? t("Card saved locally", "Đã lưu thẻ trên máy")
+                            : t("Check both fields and storage limit", "Kiểm tra hai trường và giới hạn lưu trữ"),
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNeutralButton(t("Copy saved CSV", "Chép CSV đã lưu"), (dialog, which) -> {
+                    String csv = SpotifyVaultAndPins.studyCardsCsv();
+                    ClipboardManager cm = (ClipboardManager) host.getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm == null || csv.isEmpty()) {
+                        Toast.makeText(host, t("No cards to copy", "Không có thẻ để chép"), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    cm.setPrimaryClip(ClipData.newPlainText("Anki CSV", csv));
+                    Toast.makeText(host, t("CSV copied", "Đã chép CSV"), Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(t("Close", "Đóng"), null).show();
+    }
+
     private void showNotesVaultDialog() {
         final List<SpotifyVaultAndPins.NoteEntry> notes = SpotifyVaultAndPins.loadNotes();
         String[] items = new String[notes.size() + 2];
@@ -765,12 +811,16 @@ public final class SpotifySettingsDialog extends Dialog {
         final EditText bodyEt = new EditText(host);
         bodyEt.setHint(t("Notes, chords, mood...", "Ghi chú, hợp âm, cảm xúc..."));
         box.addView(titleEt);
-        box.addView(tsEt);
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.PODCAST_EPISODE_BOOKMARKS)) box.addView(tsEt);
         box.addView(bodyEt);
         new AlertDialog.Builder(host)
                 .setTitle(t("New Offline Note", "Ghi chú mới (Offline)"))
                 .setView(box)
                 .setPositiveButton(t("Save", "Lưu"), (d, w) -> {
+                    if (titleEt.getText().toString().trim().isEmpty()) {
+                        Toast.makeText(host, t("Title required", "Cần nhập tiêu đề"), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     SpotifyVaultAndPins.addNote(titleEt.getText().toString(), tsEt.getText().toString(), "", bodyEt.getText().toString());
                     Toast.makeText(host, t("Note saved locally", "Đã lưu ghi chú"), Toast.LENGTH_SHORT).show();
                 })

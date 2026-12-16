@@ -2416,6 +2416,25 @@ public enum LocketPatchFeature {
         BY_ID = Collections.unmodifiableMap(map);
     }
 
+    /** Chỉ đăng ký công tắc khi đã có mã xử lý. Giữ nguyên tùy chọn cũ khi nâng cấp. */
+    boolean hasRuntimeControl() {
+        switch (this) {
+            case BIRTHDAY_COUNTDOWN_RIBBON:
+            case CAPTION_BILINGUAL_TRANSLATOR:
+            case CLOSE_FRIENDS_FEED_FILTER:
+            case FRIEND_NICKNAME_ALIASES:
+            case HISTORY_INSTANT_DATE_JUMPER:
+            case MONTHLY_ARCHIVE_EXPORTER:
+            case PER_FRIEND_FOLDER_ORGANIZER:
+            case PIN_FAVORITE_MOMENTS_TOP:
+            case SOCIAL_STORY_CROSS_SHARE:
+            case VIP_QUICK_REACT_MACROS:
+                return false;
+            default:
+                return true;
+        }
+    }
+
     public final String id;
     public final String patchGroup;
     public final String prefKey;

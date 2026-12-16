@@ -1587,6 +1587,11 @@ public final class MessengerSettingsDialog {
                             "Biometric & PIN App Lock requires Android 10 (API 29) or higher."), Toast.LENGTH_SHORT).show();
                     return;
                 }
+                if (f == MessengerPatchFeature.MESSENGER_APP_LOCK && checked
+                        && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, MessengerI18n.isVietnamese())) {
+                    btn.setChecked(false);
+                    return;
+                }
                 // Gate disabling App Lock behind live biometric / PIN verification
                 if (f == MessengerPatchFeature.MESSENGER_APP_LOCK && !checked && MessengerAppLock.isLockEnabled()) {
                     MessengerAppLock.confirmSensitiveChange(activity, () -> {

@@ -176,6 +176,11 @@ public final class DuolingoSettingsDialog {
                         f.title(vi), f.description(vi),
                         DuolingoSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == DuolingoPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             DuolingoSettings.setFeatureEnabled(f, checked);
                             DuolingoRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

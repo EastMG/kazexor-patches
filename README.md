@@ -44,7 +44,9 @@
 
 <a id="ung-dung-ho-tro"></a>
 
-### Danh sách 19 ứng dụng
+### Danh sách ứng dụng
+
+Trong 970 mục của danh mục, [146 mục thử nghiệm](engineering/qa/2026-12-17-dev16/controls.tsv) chưa có mã xử lý trên Instagram và Locket. Morphe bỏ qua các mục này khi chọn **Recommended**. Ứng dụng ẩn công tắc tương ứng và giữ nguyên tùy chọn cũ.
 
 <!-- PATCHES_START_VI -->
 > **[v1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.15)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 bản vá** trên **18 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -97,7 +99,9 @@
 
 <a id="supported-applications"></a>
 
-### Supported Applications (19)
+### Supported Applications
+
+The catalog includes [146 experimental registrations](engineering/qa/2026-12-17-dev16/controls.tsv) for Instagram and Locket with no runtime behavior. Morphe excludes them from **Recommended**. Their switches are hidden and saved preferences are preserved.
 
 <!-- PATCHES_START -->
 > **[v1.153.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.153.0-dev.15)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**970 patches** across **18 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)

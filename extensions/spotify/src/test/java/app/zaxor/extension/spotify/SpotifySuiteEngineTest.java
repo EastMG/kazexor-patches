@@ -21,6 +21,14 @@ import static org.junit.Assert.assertTrue;
 
 public class SpotifySuiteEngineTest {
 
+    @Test public void studyCardsAreSeparatedFromPrivateNotesAndQuotedForCsv() {
+        SpotifyVaultAndPins.addNote("private", "00:11", "", "not a flashcard");
+        assertFalse(SpotifyVaultAndPins.addStudyCard("", "missing", ""));
+        assertTrue(SpotifyVaultAndPins.addStudyCard("hello, there", "xin chào", "=1+2"));
+        assertEquals("\"hello, there\",\"xin chào\",\"'=1+2\"\n", SpotifyVaultAndPins.studyCardsCsv());
+        assertFalse(SpotifyVaultAndPins.studyCardsCsv().contains("private"));
+    }
+
     @Before
     public void setUp() {
         SpotifySettings.resetForTests();

@@ -180,6 +180,11 @@ public final class RedditSettingsDialog {
                         f.title(vi), f.description(vi),
                         RedditSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == RedditPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             RedditSettings.setFeatureEnabled(f, checked);
                             RedditRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

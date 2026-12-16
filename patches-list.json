@@ -2064,8 +2064,8 @@
     },
     {
       "name": "Bilingual Caption Instant Translator",
-      "description": "Adds a quick translate action on foreign-language moment captions right from the History detail bar.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {
@@ -4092,8 +4092,8 @@
     },
     {
       "name": "Close-Friends Inner Circle Feed Filter",
-      "description": "Adds a one-tap Inner Circle filter chip to browse moments exclusively from your starred VIP friends.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {
@@ -4605,8 +4605,8 @@
     },
     {
       "name": "Custom Friend Nickname Alias Display",
-      "description": "Lets you assign private local nicknames to friends across History, chat headers, and Home Widgets.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {
@@ -9044,8 +9044,8 @@
     },
     {
       "name": "Friend Birthday Countdown Ribbon",
-      "description": "Displays a subtle countdown ribbon ahead of close friends' birthdays so you never miss sending a birthday Locket.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {
@@ -10958,8 +10958,8 @@
     },
     {
       "name": "History Calendar Instant Date Jumper",
-      "description": "Jumps straight to any month or year in your Memories Calendar without endlessly scrolling backwards.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Widgets, Backup & Tools",
       "compatiblePackages": [
         {
@@ -11203,7 +11203,7 @@
     },
     {
       "name": "Immich & WebDAV local NAS backup bridge",
-      "description": "Adds a zero-telemetry LAN/HTTPS backup mirror bridge allowing 1-tap redundant uploads of recent camera media to your self-hosted Immich server or local WebDAV/NAS without leaving Google Photos. [Off by default, toggle live in Aurora X0R]",
+      "description": "Checks the saved endpoint format and selects Immich or WebDAV locally. This preview does not upload or back up photos.",
       "default": true,
       "category": "05 · MicroG & System",
       "compatiblePackages": [
@@ -11609,8 +11609,8 @@
     },
     {
       "name": "Instagram Allow Screen Sleep When Paused",
-      "description": "Allows normal screen timeout whenever Reels or video playback is paused. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -11744,8 +11744,8 @@
     },
     {
       "name": "Instagram Auto-Expand Long Captions",
-      "description": "Expands truncated post and Reel captions automatically. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -11771,8 +11771,8 @@
     },
     {
       "name": "Instagram Auto-Scroll Home Feed",
-      "description": "Provides hands-free automatic scrolling across the Home Feed. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -11798,8 +11798,8 @@
     },
     {
       "name": "Instagram Auto-Scroll Photo Carousels",
-      "description": "Automatically advances multi-slide Carousel posts at a comfortable pace. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -11825,8 +11825,8 @@
     },
     {
       "name": "Instagram Auto-Scroll Reels Feed",
-      "description": "Automatically advances to the next Reel once the current clip ends. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -11852,8 +11852,8 @@
     },
     {
       "name": "Instagram Back Closes Comment Media",
-      "description": "Uses the system Back gesture to cleanly dismiss full-screen comment media. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -11879,8 +11879,8 @@
     },
     {
       "name": "Instagram Background Audio & Clean Live PiP",
-      "description": "Keeps Reels and Live audio playing in the background, adds Clean Live overlay declutter, and supports Picture-in-Picture windowing. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -11933,8 +11933,8 @@
     },
     {
       "name": "Instagram Bio, Comment Copy & Inline Translator",
-      "description": "Unlocks clean 1-tap copying for profile Bios, captions, and comments plus quick inline translation support. [Off by default, toggle live in Aurora X0R]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12122,8 +12122,8 @@
     },
     {
       "name": "Instagram Block Vanish Mode Swipe-Up",
-      "description": "Prevents accidentally triggering disappearing messages when swiping up in DMs. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -12149,8 +12149,8 @@
     },
     {
       "name": "Instagram Boost DM Voice Playback Speed",
-      "description": "Adds 1.25x, 1.5x, and 2.0x playback speed controls for DM voice notes. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12176,8 +12176,8 @@
     },
     {
       "name": "Instagram Carousel Navigation Arrows & Quick Save",
-      "description": "Adds left/right Carousel arrows, skips the collections tray on Save, exposes Save in the 3-dot post menu, and pins Saved on profiles. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -12203,8 +12203,8 @@
     },
     {
       "name": "Instagram Center Contact Names in Chats",
-      "description": "Centers conversation titles cleanly inside Direct Message headers. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12230,8 +12230,8 @@
     },
     {
       "name": "Instagram Chat Bubbles & Composer Customizer",
-      "description": "Customizes DM chat bubbles, centered thread titles, compact Active Now strip, composer plus/action buttons, one-time badges, and chat link copying. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12365,8 +12365,8 @@
     },
     {
       "name": "Instagram Close-Friends Post Guard & Smart Quiet Alerts",
-      "description": "Confirms before publishing public Stories, masks sensitive notification text, enforces notification grouping, and schedules local DM reminders. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -12392,8 +12392,8 @@
     },
     {
       "name": "Instagram Comment Search, Auto-Expand & Quiet Keyboard",
-      "description": "Adds inline comment search, opens comments without auto-popping the keyboard, auto-expands and preserves post captions, and curbs endless comment scroll. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -12419,8 +12419,8 @@
     },
     {
       "name": "Instagram Compact Active Now Strip",
-      "description": "Compacts the Active Now avatar row in Direct Messages for cleaner vertical space. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12446,8 +12446,8 @@
     },
     {
       "name": "Instagram Confirm Before Pull-to-Refresh",
-      "description": "Asks confirmation before refreshing the Home feed so you never lose your scroll place. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -12473,8 +12473,8 @@
     },
     {
       "name": "Instagram Control Mini Reel Above Comments",
-      "description": "Enables pause and seek controls on the minimized Reel above the comments drawer. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -12500,8 +12500,8 @@
     },
     {
       "name": "Instagram Copy Direct Links From Chat Buttons",
-      "description": "Adds quick clean-link copying directly from shared chat card buttons. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12527,8 +12527,8 @@
     },
     {
       "name": "Instagram Copy Reels Closed Captions",
-      "description": "Copies live Closed Captions text from Reels to the clipboard in 1 tap. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12608,8 +12608,8 @@
     },
     {
       "name": "Instagram Custom Font Scale & Typography Studio",
-      "description": "Allows independent in-app typography scaling (75%–140%) inside Instagram X0R.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12681,8 +12681,8 @@
     },
     {
       "name": "Instagram Custom Typeface & Apple Emoji Pack",
-      "description": "Enables custom TTF font profiles, Story typography presets, and iOS-style emoji rendering preferences across Instagram text surfaces. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12772,8 +12772,8 @@
     },
     {
       "name": "Instagram DM Message Bookmark Vault",
-      "description": "Bookmarks important DM snippets locally for instant offline lookup. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12799,8 +12799,8 @@
     },
     {
       "name": "Instagram DM Phishing Link Warning Guard",
-      "description": "Inspects DM URLs for shorteners, punycode, IP-literals, and lookalike phishing domains. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -12853,8 +12853,8 @@
     },
     {
       "name": "Instagram DM Scroll Anchor & Media Swipe Gallery",
-      "description": "Preserves DM scroll position across tab switches, adds local chat history search/export tools, and enables swipe-through galleries for shared chat media. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12880,8 +12880,8 @@
     },
     {
       "name": "Instagram DM Voice Note Speed & Media Saver",
-      "description": "Adds 1.25x-2.0x DM voice-note playback speed presets, voice message saving, and direct DM photo/video archival into scoped storage. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -12907,8 +12907,8 @@
     },
     {
       "name": "Instagram Disable Automatic Video Looping",
-      "description": "Stops Reels and feed videos from automatically repeating at the end. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -12961,8 +12961,8 @@
     },
     {
       "name": "Instagram Disable Feed Video Autoplay",
-      "description": "Stops videos in Home Feed from playing automatically until tapped. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -12988,8 +12988,8 @@
     },
     {
       "name": "Instagram Disable Horizontal Tab Swiping",
-      "description": "Prevents unintended horizontal swipes between Home, Camera, and Direct. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -13042,8 +13042,8 @@
     },
     {
       "name": "Instagram Display Profile Posts as List",
-      "description": "Offers a clean vertical list mode for browsing profile posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13177,8 +13177,8 @@
     },
     {
       "name": "Instagram Exact Timestamps & Hidden Likes Revealer",
-      "description": "Formats exact post, Reel, and Story publication timestamps and surfaces hidden like counts cleanly on media cards. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13231,8 +13231,8 @@
     },
     {
       "name": "Instagram Export Saved Posts to Markdown",
-      "description": "Exports saved post links and captions to clean offline JSON/Markdown backups. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -13285,8 +13285,8 @@
     },
     {
       "name": "Instagram External Media Downloader Handoff",
-      "description": "Forwards clean media URLs directly to external downloaders such as Seal or yt-dlp. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -13312,8 +13312,8 @@
     },
     {
       "name": "Instagram Extract Reels Audio to M4A",
-      "description": "Extracts standalone audio tracks from Reels into Music/InstagramX0R. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -13339,8 +13339,8 @@
     },
     {
       "name": "Instagram Feed Video Scrub Seekbar",
-      "description": "Displays a scrubbable progress seekbar beneath feed videos. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -13366,8 +13366,8 @@
     },
     {
       "name": "Instagram Filter Reels by Caption Keywords",
-      "description": "Hides Reels whose captions match your offline blocked-keyword list. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13393,8 +13393,8 @@
     },
     {
       "name": "Instagram Filter Spam & Bot Comments",
-      "description": "Hides automated bot, promo, and link-in-bio spam comments automatically. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13447,8 +13447,8 @@
     },
     {
       "name": "Instagram Following-First & Custom Startup Tab",
-      "description": "Launches Instagram directly into the chronological Following feed or Direct Messages inbox instead of the algorithmic Home feed. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13474,8 +13474,8 @@
     },
     {
       "name": "Instagram Force Grouped Android Notifications",
-      "description": "Groups Instagram alerts cleanly into a single expandable Android notification channel. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -13555,8 +13555,8 @@
     },
     {
       "name": "Instagram Full-Screen Profile Avatar Viewer",
-      "description": "Opens high-resolution profile avatars in a full-screen viewer with 1-tap save. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -13852,8 +13852,8 @@
     },
     {
       "name": "Instagram Hardware AV1 & HEVC Reels Decode",
-      "description": "Exposes hardware AV1/HEVC video decoding presets to reduce heat and battery drain during long Reels sessions. [Off by default, toggle live in Aurora X0R]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -13879,8 +13879,8 @@
     },
     {
       "name": "Instagram Hide AI-Labeled Reels",
-      "description": "Filters out Reels tagged with AI-generated content labels. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13906,8 +13906,8 @@
     },
     {
       "name": "Instagram Hide Already-Watched Reels",
-      "description": "Suppresses duplicate Reels you have already viewed in recent sessions. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -13960,8 +13960,8 @@
     },
     {
       "name": "Instagram Hide Audio Icon on Posts",
-      "description": "Hides the floating audio mute/unmute icon overlay on feed posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -13987,8 +13987,8 @@
     },
     {
       "name": "Instagram Hide Comment GIFs & Emoji Row",
-      "description": "Hides the quick-emoji bar and GIF attachments inside comment sections. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14014,8 +14014,8 @@
     },
     {
       "name": "Instagram Hide Community Standards Banner",
-      "description": "Hides repetitive Community Standards reminder banners above comments. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -14095,8 +14095,8 @@
     },
     {
       "name": "Instagram Hide Explore Media Grid",
-      "description": "Hides the Explore discovery grid while keeping the Search bar functional. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14176,8 +14176,8 @@
     },
     {
       "name": "Instagram Hide Floating Activity Bubbles",
-      "description": "Hides floating friend-activity bubbles overlaid on Reels and posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14203,8 +14203,8 @@
     },
     {
       "name": "Instagram Hide Group Button on Sharesheet",
-      "description": "Hides the Create Group shortcut inside the Instagram sharesheet. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14230,8 +14230,8 @@
     },
     {
       "name": "Instagram Hide Hidden DM Requests",
-      "description": "Hides the Hidden Requests entry inside the Direct Messages inbox. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14257,8 +14257,8 @@
     },
     {
       "name": "Instagram Hide Home Feed Posts",
-      "description": "Hides algorithmic Home feed posts for distraction-free messaging and search. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14365,8 +14365,8 @@
     },
     {
       "name": "Instagram Hide Live Broadcasts in Reels",
-      "description": "Removes live broadcast cards injected into the Reels feed. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14419,8 +14419,8 @@
     },
     {
       "name": "Instagram Hide Low-View Reels",
-      "description": "Filters out low-view spam Reels below a configurable view threshold. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14446,8 +14446,8 @@
     },
     {
       "name": "Instagram Hide Made-With-Edits Badges",
-      "description": "Removes promotional Made-with-Edits badges from Reels overlays. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14473,8 +14473,8 @@
     },
     {
       "name": "Instagram Hide New Message Suggestions",
-      "description": "Hides the floating New Message button and suggested DM contact cards. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14554,8 +14554,8 @@
     },
     {
       "name": "Instagram Hide Paid Partnership Reels",
-      "description": "Hides sponsored paid-partnership Reels from your clips stream. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14581,8 +14581,8 @@
     },
     {
       "name": "Instagram Hide Post Captions Overlay",
-      "description": "Hides caption text overlays on Reels and feed posts for clean media viewing. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14608,8 +14608,8 @@
     },
     {
       "name": "Instagram Hide Post Comments Section",
-      "description": "Hides the comments preview and comment drawer entry on posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14689,8 +14689,8 @@
     },
     {
       "name": "Instagram Hide Profile Banners & Tabs",
-      "description": "Hides promotional profile banners and unused secondary profile tabs. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -14770,8 +14770,8 @@
     },
     {
       "name": "Instagram Hide Push Notification Prompts",
-      "description": "Hides recurring turn-on-notifications prompts inside the feed and inbox. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -14797,8 +14797,8 @@
     },
     {
       "name": "Instagram Hide Reels 2x Speed Popup",
-      "description": "Hides the floating 2x speed indicator popup while fast-forwarding Reels. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -14932,8 +14932,8 @@
     },
     {
       "name": "Instagram Hide Subtitle Line Under Names",
-      "description": "Hides location, paid-partnership, and secondary subtitle lines under usernames. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -14959,8 +14959,8 @@
     },
     {
       "name": "Instagram High-Res Media Upload Enabler",
-      "description": "Unlocks high-bitrate Reels, Story, and 20-item carousel MobileConfig presets inside Instagram X0R Hub. [Off by default, toggle live in Aurora X0R]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -14986,8 +14986,8 @@
     },
     {
       "name": "Instagram Highest-Resolution Photo Loader",
-      "description": "Requests maximum available photo resolution across feed and profile grids. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15013,8 +15013,8 @@
     },
     {
       "name": "Instagram Inbox-Only Lock & Hidden Threads Vault",
-      "description": "Locks Direct Message inbox screens independently from the feed and hides private thread entries behind a local secret trigger. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -15040,8 +15040,8 @@
     },
     {
       "name": "Instagram Inline Comment Keyword Search",
-      "description": "Searches comments on any post or Reel by keyword offline. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -15067,8 +15067,8 @@
     },
     {
       "name": "Instagram Instants Gallery Saver & Uploader",
-      "description": "Saves incoming Instants media directly to Pictures/InstagramX0R and enables uploading existing gallery photos and videos as Instants. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15094,8 +15094,8 @@
     },
     {
       "name": "Instagram Jump Profile Grid to Date",
-      "description": "Jumps directly to posts around any chosen date on a profile grid. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15121,8 +15121,8 @@
     },
     {
       "name": "Instagram Keep HDR on Photo Uploads",
-      "description": "Preserves HDR gain maps and wide color gamut when uploading photos. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15148,8 +15148,8 @@
     },
     {
       "name": "Instagram Keep HDR on Video Uploads",
-      "description": "Preserves 10-bit HDR color metadata when uploading Reels and Stories. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15202,8 +15202,8 @@
     },
     {
       "name": "Instagram Keep Scroll Position in Home",
-      "description": "Preserves your exact scroll anchor in Home Feed across tab switches. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -15229,8 +15229,8 @@
     },
     {
       "name": "Instagram Keyboard GIFs & Primary-General Inbox",
-      "description": "Enables system keyboard GIF insertion in DM composers and unlocks Primary/General inbox tab separation for personal accounts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15256,8 +15256,8 @@
     },
     {
       "name": "Instagram Launch Directly on DM Inbox",
-      "description": "Opens Instagram straight into Direct Messages on startup. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -15283,8 +15283,8 @@
     },
     {
       "name": "Instagram Launch Directly on Following Feed",
-      "description": "Opens Instagram straight onto the chronological Following feed instead of algorithmic Home. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -15337,8 +15337,8 @@
     },
     {
       "name": "Instagram Local DM Reminders Scheduler",
-      "description": "Schedules local Android reminder notifications for follow-up DMs and posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15364,8 +15364,8 @@
     },
     {
       "name": "Instagram Local Online Activity Ledger",
-      "description": "Records passive local online presence observations on-device without extra network calls. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -15391,8 +15391,8 @@
     },
     {
       "name": "Instagram Local Voice Call Recorder",
-      "description": "Adds an on-device scoped-storage call audio recorder bridge saving cleanly into Recordings/InstagramX0R with an explicit active indicator. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15418,8 +15418,8 @@
     },
     {
       "name": "Instagram Long-Press Chat Previewer",
-      "description": "Previews Direct Message thread snippets locally without entering the room or firing outbound seen receipts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -15445,8 +15445,8 @@
     },
     {
       "name": "Instagram Long-Press Media Zoom Viewer",
-      "description": "Enables long-press zoom inspection on feed photos and carousels. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15553,8 +15553,8 @@
     },
     {
       "name": "Instagram Mark View-Once Media Badges",
-      "description": "Highlights one-time photos and videos clearly inside Direct Message threads. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -15580,8 +15580,8 @@
     },
     {
       "name": "Instagram Mask Notification Preview Text",
-      "description": "Masks sender names and message snippets on lock-screen notifications. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -15688,8 +15688,8 @@
     },
     {
       "name": "Instagram Mindful 5-Second Conscious Gate",
-      "description": "Adds a brief mindful breathing pause before entering distracting feeds. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "05 · Audio & Focus",
       "compatiblePackages": [
         {
@@ -15877,8 +15877,8 @@
     },
     {
       "name": "Instagram Offline 3x3 Profile Grid Planner",
-      "description": "Previews up to 9 local photos on an offline 3-column profile grid before publishing. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15904,8 +15904,8 @@
     },
     {
       "name": "Instagram Offline Caption & Hashtag Vault",
-      "description": "Adds an offline KazeXor vault inside the X0R Hub to store and copy reusable captions and hashtag sets.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15931,8 +15931,8 @@
     },
     {
       "name": "Instagram Offline DM Contact Notes & Tags",
-      "description": "Attach private color-coded tags and personal notes to any @username completely offline on-device with instant search inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15958,8 +15958,8 @@
     },
     {
       "name": "Instagram Open Comment GIFs Fullscreen",
-      "description": "Expands comment GIF attachments into a full-screen viewer. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -15985,8 +15985,8 @@
     },
     {
       "name": "Instagram Open Comments Without Keyboard",
-      "description": "Prevents the soft keyboard from popping up automatically when opening comments. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -16012,8 +16012,8 @@
     },
     {
       "name": "Instagram Open Reel Links Directly on Reel",
-      "description": "Opens shared Reel links directly on that exact Reel without feed redirection. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16039,8 +16039,8 @@
     },
     {
       "name": "Instagram Passive Friendship & Unfollower Snapshot",
-      "description": "Displays mutual-follow indicators and records passive on-device follower diffs with zero API scraping or checkpoint risk. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -16174,8 +16174,8 @@
     },
     {
       "name": "Instagram Preserve Copied Post Captions",
-      "description": "Preserves full multi-line formatting and line breaks when copying captions. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -16201,8 +16201,8 @@
     },
     {
       "name": "Instagram Preserve EXIF GPS on Downloads",
-      "description": "Retains original EXIF metadata when archiving downloaded photos locally. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -16228,8 +16228,8 @@
     },
     {
       "name": "Instagram Press-and-Hold 2x Feed Speed",
-      "description": "Plays feed videos at 2x speed while holding the screen edge. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16255,8 +16255,8 @@
     },
     {
       "name": "Instagram Prevent Reply on Comment Tap",
-      "description": "Stops tapping a comment body from accidentally triggering Reply mode. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -16282,8 +16282,8 @@
     },
     {
       "name": "Instagram Profile Reels Sorter & Date Jumper",
-      "description": "Sorts profile Reels by views, likes, or date, jumps profile feeds to any calendar date, and adds a clean vertical list view for profile posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -16309,8 +16309,8 @@
     },
     {
       "name": "Instagram Profile Three-Dot & Swipe Navigation Suite",
-      "description": "Expands 3-dot post/profile menus, enables swipe-left-to-open-profile, hides blocked users' posts immediately, and configures Back-leaves-Home behavior. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -16336,8 +16336,8 @@
     },
     {
       "name": "Instagram Quick Archive Active Story",
-      "description": "Adds a 1-tap shortcut to archive the currently viewed Story. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16417,8 +16417,8 @@
     },
     {
       "name": "Instagram Reels Ambient Glow & Blur Borders",
-      "description": "Applies subtle dynamic ambient glow around Reels and soft blurred letterbox borders for comfortable edge-to-edge playback. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -16444,8 +16444,8 @@
     },
     {
       "name": "Instagram Reels Audio Track & Caption Extractor",
-      "description": "Extracts standalone audio tracks from Reels into Music/InstagramX0R and copies or exports live Closed Captions with 1 tap. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -16498,8 +16498,8 @@
     },
     {
       "name": "Instagram Reels Double-Tap Seek & Feed 2x Hold",
-      "description": "Adds left/right double-tap skip on Reels, press-and-hold 2x playback on feed videos, and feed/story scrub seekbar controls. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16525,8 +16525,8 @@
     },
     {
       "name": "Instagram Reels Mini-Player, Resume & Smart Sleep",
-      "description": "Controls the mini Reel above comments, opens Reel links on that exact Reel, resumes long videos/Reels/Home position, swipes saved Reels, and lets the screen sleep when paused. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16660,8 +16660,8 @@
     },
     {
       "name": "Instagram Remember Preferred Reel Speed",
-      "description": "Keeps your chosen Reels playback speed sticky across clips. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16687,8 +16687,8 @@
     },
     {
       "name": "Instagram Resume Long Video Position",
-      "description": "Remembers and resumes playback position on long videos. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16714,8 +16714,8 @@
     },
     {
       "name": "Instagram Resume Reels After Scrolling",
-      "description": "Resumes interrupted Reels smoothly when returning to the clip. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16741,8 +16741,8 @@
     },
     {
       "name": "Instagram Reveal Hidden Like Counts",
-      "description": "Surfaces hidden like counts on posts where authors hid the counter. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -16768,8 +16768,8 @@
     },
     {
       "name": "Instagram Reveal Hidden Story Mentions",
-      "description": "Surfaces hidden tagged accounts mentioned inside Stories. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -16930,8 +16930,8 @@
     },
     {
       "name": "Instagram Search Map, Full Recents & Activity Select-All",
-      "description": "Restores the Map shortcut on Search, disables Explore personalization, shows all recent searches, adds Select-All in Activity, searches blocked accounts, and lists sent follow requests. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -16957,8 +16957,8 @@
     },
     {
       "name": "Instagram Show Contact Last Active Time",
-      "description": "Displays locally recorded last-active timestamps for DM contacts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -16984,8 +16984,8 @@
     },
     {
       "name": "Instagram Show Exact Post Timestamps",
-      "description": "Displays exact YYYY-MM-DD HH:mm publication timestamps on feed posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -17011,8 +17011,8 @@
     },
     {
       "name": "Instagram Show Exact Reel Timestamps",
-      "description": "Displays exact publication timestamps on Reels. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -17038,8 +17038,8 @@
     },
     {
       "name": "Instagram Show Exact Story Timestamps",
-      "description": "Displays exact posting timestamps inside the Story viewer. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -17065,8 +17065,8 @@
     },
     {
       "name": "Instagram Show Mutual Follow Indicator",
-      "description": "Displays a clean badge on profiles showing whether the user follows you back. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -17092,8 +17092,8 @@
     },
     {
       "name": "Instagram Show Watch Again in Feed",
-      "description": "Displays a clean Watch Again button at the end of feed videos. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17173,8 +17173,8 @@
     },
     {
       "name": "Instagram Skip Ad Data Consent Reminder",
-      "description": "Suppresses ad-data personalization reminder dialogs. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -17200,8 +17200,8 @@
     },
     {
       "name": "Instagram Skip Contacts & Location Prompts",
-      "description": "Automatically suppresses recurring contacts and location permission nags. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "01 · Privacy & Ghost Mode",
       "compatiblePackages": [
         {
@@ -17227,8 +17227,8 @@
     },
     {
       "name": "Instagram Skip Save Collections Picker",
-      "description": "Saves posts immediately in 1 tap without popping up the collections tray. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -17308,8 +17308,8 @@
     },
     {
       "name": "Instagram Smart Quiet Notification Hours",
-      "description": "Silences non-urgent Instagram notifications during user-selected quiet hours. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -17335,8 +17335,8 @@
     },
     {
       "name": "Instagram Split Notes Tray Into Rows",
-      "description": "Separates the Notes row cleanly from the Active Now inbox bar. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -17389,8 +17389,8 @@
     },
     {
       "name": "Instagram Start Feed Videos With Sound",
-      "description": "Starts feed videos with audio enabled by default. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17416,8 +17416,8 @@
     },
     {
       "name": "Instagram Start Media With Sound & Auto-Scroll",
-      "description": "Starts feed videos, Reels, and Stories with sound enabled, disables forced video looping, and adds optional auto-scroll for Reels and Carousels. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17443,8 +17443,8 @@
     },
     {
       "name": "Instagram Start Reels With Sound",
-      "description": "Starts Reels playback with sound enabled by default. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17470,8 +17470,8 @@
     },
     {
       "name": "Instagram Start Stories With Sound",
-      "description": "Starts Stories playback with sound enabled by default. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17551,8 +17551,8 @@
     },
     {
       "name": "Instagram Story Like Activity History",
-      "description": "Records local history of accounts that liked your Stories. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17578,8 +17578,8 @@
     },
     {
       "name": "Instagram Story Loop, Mentions & Viewer Ledger",
-      "description": "Loops active Stories, surfaces hidden story mentions, tracks local viewer and like history, and disables swipe-up quick reactions. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17605,8 +17605,8 @@
     },
     {
       "name": "Instagram Story Playback Scrub Seekbar",
-      "description": "Adds interactive timeline scrubbing to video Stories. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17632,8 +17632,8 @@
     },
     {
       "name": "Instagram Story Playback Speed Control",
-      "description": "Adds playback speed presets directly inside the Story viewer. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17686,8 +17686,8 @@
     },
     {
       "name": "Instagram Story Progress Bar, Ring Size & Layout Studio",
-      "description": "Thickens the story progress bar, customizes story ring size & timestamp format, smooths story opening, places story buttons below media, and shows story rings on saved posts. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -17713,8 +17713,8 @@
     },
     {
       "name": "Instagram Story Viewer Change Alerts",
-      "description": "Tracks new Story viewers locally and surfaces viewer list diffs. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17848,8 +17848,8 @@
     },
     {
       "name": "Instagram Suppress Snooze Warning Banner",
-      "description": "Removes snooze and nag warning banners across Instagram. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "07 · Security & Vault",
       "compatiblePackages": [
         {
@@ -17875,8 +17875,8 @@
     },
     {
       "name": "Instagram Swipe Left to Open Profile",
-      "description": "Enables swiping left on a post to jump straight to the author's profile. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Ads & Feed Declutter",
       "compatiblePackages": [
         {
@@ -17902,8 +17902,8 @@
     },
     {
       "name": "Instagram Swipe Through Saved Reels Feed",
-      "description": "Enables continuous vertical swiping through saved Reels collections. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -17929,8 +17929,8 @@
     },
     {
       "name": "Instagram Tablet Phone-Layout & Persistent Bars",
-      "description": "Forces phone layout on tablets/foldables, enables full-screen Home & Reels, keeps Home/Reels top bars and tab bars visible on reel links & profiles. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -17956,8 +17956,8 @@
     },
     {
       "name": "Instagram Tap Feed Video to Pause",
-      "description": "Makes tapping a feed video pause playback instead of toggling mute. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Media & Playback",
       "compatiblePackages": [
         {
@@ -18037,8 +18037,8 @@
     },
     {
       "name": "Instagram Unlimited Local DM Chat Pinning",
-      "description": "Maintains an unlimited local pinned-threads list inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -18064,8 +18064,8 @@
     },
     {
       "name": "Instagram Upload EXIF Stripper & HDR Preservation",
-      "description": "Strips GPS and device EXIF metadata before uploads while supporting HDR preservation and an offline 3x3 profile grid preview studio. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -18145,8 +18145,8 @@
     },
     {
       "name": "Instagram View Sent Follow Requests",
-      "description": "Adds quick access to inspect pending follow requests you have sent. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -18253,8 +18253,8 @@
     },
     {
       "name": "Instagram Zoom Comment Photos Fullscreen",
-      "description": "Enables pinch-to-zoom inspection on photos posted inside comments. [Off by default, toggle live in Aurora Hub]",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "06 · Creative Studios",
       "compatiblePackages": [
         {
@@ -21279,8 +21279,8 @@
     },
     {
       "name": "Monthly Moment Archive Bundle Exporter",
-      "description": "Packages an entire month of Locket memories into a single neatly named offline archive bundle.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Widgets, Backup & Tools",
       "compatiblePackages": [
         {
@@ -22625,8 +22625,8 @@
     },
     {
       "name": "One-Tap Social Story Cross-Share",
-      "description": "Exports clean border-matched 9:16 cards directly to Instagram Stories, TikTok, or Messenger without watermarks.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "02 · Camera & Media Studios",
       "compatiblePackages": [
         {
@@ -22891,8 +22891,8 @@
     },
     {
       "name": "Per-Friend Gallery Folder & EXIF Organizer",
-      "description": "Saves downloaded Locket photos into clean Pictures/Locket/<FriendName> subfolders with caption EXIF notes.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Widgets, Backup & Tools",
       "compatiblePackages": [
         {
@@ -23392,8 +23392,8 @@
     },
     {
       "name": "Pin Favorite Moments to Top of History",
-      "description": "Keeps up to 12 starred favorite moments pinned at the top of your Aurora Memories Vault for instant access.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "04 · Widgets, Backup & Tools",
       "compatiblePackages": [
         {
@@ -30213,8 +30213,8 @@
     },
     {
       "name": "VIP Close-Friends Quick-React Macros",
-      "description": "Assigns custom favorite emoji reaction combos per VIP friend for instant one-tap responses in History.",
-      "default": true,
+      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
+      "default": false,
       "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {

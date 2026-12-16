@@ -390,6 +390,9 @@ public final class LocketNative223ConfigBridge {
         if ("android_rollcall_rendition_config".equals(key) && gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)) {
             return patchRollcallRenditionConfig(stockValue);
         }
+        if ("widget_rewind_monthly_schedule".equals(key) && gate.isActive(LocketPatchFeature.MONTHLY_REWIND_247)) {
+            return LocketCaptionPresets.buildMonthlyRewindScheduleJsonNow();
+        }
         if ("widget_rewind_event".equals(key) && gate.isActive(LocketPatchFeature.MONTHLY_REWIND_247)) {
             return patchWidgetRewindEvent(stockValue);
         }
@@ -435,11 +438,22 @@ public final class LocketNative223ConfigBridge {
         }
         try {
             JSONObject root = new JSONObject(stockValue);
+            boolean modified = false;
             if (root.has("enabled") && !root.optBoolean("enabled", true)) {
                 root.put("enabled", true);
-                return root.toString();
+                modified = true;
             }
-            return stockValue;
+            long nowSec = System.currentTimeMillis() / 1000L;
+            long futureSec = nowSec + 7L * 24L * 3600L;
+            if (root.has("end") && root.optLong("end", 0L) > 0L && root.optLong("end", 0L) < nowSec) {
+                root.put("end", futureSec);
+                modified = true;
+            }
+            if (root.has("banner_end") && root.optLong("banner_end", 0L) > 0L && root.optLong("banner_end", 0L) < nowSec) {
+                root.put("banner_end", futureSec);
+                modified = true;
+            }
+            return modified ? root.toString() : stockValue;
         } catch (Throwable ignored) {
             return stockValue;
         }

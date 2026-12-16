@@ -268,7 +268,7 @@ def run_gate(root: pathlib.Path) -> Dict[str, Any]:
                     blockers.append({"check": "A7_AURORA_API_PURITY", "file": rel, "match": msg})
 
     return {
-        "root": str(root),
+        "root": ".",  # Các đường dẫn trong báo cáo đều tương đối với thư mục dự án.
         "scanned_production_files": scanned_files,
         "secret_scanned_files": secret_scanned_files,
         "bundled_so_checked": len(so_reports),

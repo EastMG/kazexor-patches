@@ -197,6 +197,11 @@ public final class Warp1111SettingsDialog {
                         f.title(vi), f.description(vi),
                         Warp1111Settings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == Warp1111PatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             Warp1111Settings.setFeatureEnabled(f, checked);
                             Warp1111Runtime.applyPolicies(activity);
                             Toast.makeText(activity,

@@ -196,6 +196,11 @@ public final class FacebookSettingsDialog {
                         f.title(vi), f.description(vi),
                         FacebookSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == FacebookPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             FacebookSettings.setFeatureEnabled(f, checked);
                             FacebookRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

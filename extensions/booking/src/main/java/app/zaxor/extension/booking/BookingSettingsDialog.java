@@ -182,6 +182,11 @@ public final class BookingSettingsDialog {
                         f.title(vi), f.description(vi),
                         BookingSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == BookingPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             BookingSettings.setFeatureEnabled(f, checked);
                             BookingRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

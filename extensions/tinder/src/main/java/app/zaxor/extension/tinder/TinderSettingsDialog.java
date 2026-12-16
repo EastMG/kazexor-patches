@@ -218,6 +218,11 @@ public final class TinderSettingsDialog {
                         f.title(vi), f.description(vi),
                         TinderSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == TinderPatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             TinderSettings.setFeatureEnabled(f, checked);
                             TinderRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

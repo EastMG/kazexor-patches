@@ -1011,7 +1011,7 @@ public final class PhotosSettingsDialog extends Dialog {
             boolean headerAdded = false;
             for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
                 if (f.section != sec) continue;
-                if (!PhotosSettings.isApplied(f)) continue;
+                if (!PhotosSettings.isApplied(f) || f == PhotosPatchFeature.IMMICH_WEBDAV_NAS_BRIDGE) continue;
                 boolean toggled = PhotosSettings.isFeatureToggledOn(f);
                 if ("ACTIVE".equals(activeFilter) && !toggled) continue;
                 if ("INACTIVE".equals(activeFilter) && toggled) continue;

@@ -33,14 +33,14 @@ public class MessengerWave6Test {
         generator.init(256);
         javax.crypto.SecretKey key = generator.generateKey();
         String name = MessengerSettings.KEY_SCHEDULED_QUEUE_JSON;
-        String sealed = MessengerPrivateValues.seal(name, "private sample", key);
+        String sealed = app.zaxor.aurora.AuroraSealedValues.seal(name, "private sample", key);
         assertFalse(sealed.contains("private sample"));
-        assertFalse(sealed.equals(MessengerPrivateValues.seal(name, "private sample", key)));
-        assertEquals("private sample", MessengerPrivateValues.open(name, sealed, key));
+        assertFalse(sealed.equals(app.zaxor.aurora.AuroraSealedValues.seal(name, "private sample", key)));
+        assertEquals("private sample", app.zaxor.aurora.AuroraSealedValues.open(name, sealed, key));
         assertTrue(MessengerPrivateValues.protects("msg_x0r_decoy_pin"));
         assertFalse(MessengerPrivateValues.protects(MessengerSettings.KEY_LANGUAGE));
         try {
-            MessengerPrivateValues.open(MessengerSettings.KEY_E2EE_PINS_JSON, sealed, key);
+            app.zaxor.aurora.AuroraSealedValues.open(MessengerSettings.KEY_E2EE_PINS_JSON, sealed, key);
             org.junit.Assert.fail("Mismatched preference name");
         } catch (javax.crypto.AEADBadTagException expected) {
             assertNotNull(expected);

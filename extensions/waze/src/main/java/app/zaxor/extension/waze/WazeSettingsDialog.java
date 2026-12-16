@@ -238,6 +238,11 @@ public final class WazeSettingsDialog {
                         f.title(vi), f.description(vi),
                         WazeSettings.getFeatureEnabled(f),
                         (sw, checked) -> {
+                            if (checked && f == WazePatchFeature.BIOMETRIC_APP_LOCK
+                                    && !app.zaxor.aurora.AuroraDeviceAuth.canEnable(activity, vi)) {
+                                sw.setChecked(false);
+                                return;
+                            }
                             WazeSettings.setFeatureEnabled(f, checked);
                             WazeRuntime.applyPolicies(activity);
                             Toast.makeText(activity,

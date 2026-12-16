@@ -532,7 +532,7 @@ public final class FbLiteSettingsDialog {
                 for (FbLitePatchFeature feat : FbLitePatchFeature.values()) {
                     if (feat.section != section) continue;
                     if (!FbLiteSettings.isApplied(feat)) continue; // Zero Dead Hub Controls invariant
-                    if (feat == FbLitePatchFeature.SETTINGS_HUB) continue;
+                    if (feat == FbLitePatchFeature.SETTINGS_HUB || feat == FbLitePatchFeature.COLDSTART_DEV_LAB) continue;
                     if (selectedFilter[0] == FILTER_ACTIVE && !FbLiteSettings.isFeatureEnabled(feat)) continue;
 
                     String title = feat.title(vi);
@@ -855,7 +855,7 @@ public final class FbLiteSettingsDialog {
     private static int countVisibleFeatures(FbLitePatchFeature.Section section, boolean activeOnly) {
         int count = 0;
         for (FbLitePatchFeature f : FbLitePatchFeature.values()) {
-            if (f == FbLitePatchFeature.SETTINGS_HUB) continue;
+            if (f == FbLitePatchFeature.SETTINGS_HUB || f == FbLitePatchFeature.COLDSTART_DEV_LAB) continue;
             if (!FbLiteSettings.isApplied(f)) continue;
             if (section != null && f.section != section) continue;
             if (activeOnly && !FbLiteSettings.isFeatureEnabled(f)) continue;
