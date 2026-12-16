@@ -1,3 +1,9 @@
+## [1.153.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.12...v1.153.0-dev.13) (2026-12-16)
+
+### ✨ New Features
+
+* **19-apps:** add 18 new clean-room patches (911 total), fix Maps Metric/Imperial ([#250](https://github.com/k4z3x0r/kazexor-patches/issues/250)), Facebook Vivo badges ([#248](https://github.com/k4z3x0r/kazexor-patches/issues/248)), and Zalo Dynamic Island capsule ([#242](https://github.com/k4z3x0r/kazexor-patches/issues/242)) ([7bbe466](https://github.com/k4z3x0r/kazexor-patches/commit/7bbe46619a8014c1737f9bd33adad925d6ddaf36))
+
 ## [1.153.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.11...v1.153.0-dev.12) (2026-12-15)
 
 ### ✨ New Features
