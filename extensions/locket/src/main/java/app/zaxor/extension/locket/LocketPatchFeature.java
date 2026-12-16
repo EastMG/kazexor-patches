@@ -2360,6 +2360,19 @@ public enum LocketPatchFeature {
             false,
             "Moment Capture Timestamp Spoofer",
             "Lets you pin a custom HH:mm time or apply an hour offset to retro date stamps and time overlay badges."
+    ),
+    COVER_SCREEN_COMPACT_LAYOUT(
+            "cover_screen_compact_layout",
+            "cover_screen_compact_layout",
+            "lp_w15_cover_screen_compact",
+            null,
+            false,
+            Section.CAMERA_MEDIA,
+            ToggleMode.LIVE,
+            "ic_camera",
+            false,
+            "Foldable Cover Screen & Compact Viewfinder",
+            "Adapts camera viewfinder spacing and control margins automatically for foldable cover screens, compact phones, and split-screen windows."
     );
 
     public enum Section {

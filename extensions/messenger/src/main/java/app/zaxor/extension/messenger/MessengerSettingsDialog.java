@@ -2242,8 +2242,15 @@ public final class MessengerSettingsDialog {
                 showSimpleTextPrefDialog(activity, ui,
                         MessengerI18n.t("Mã PIN giả ngụy trang", "Decoy Panic PIN"),
                         MessengerI18n.t("Nhập 4-6 chữ số PIN giả (khác PIN chính):", "Enter 4-6 digit decoy PIN:"),
-                        MessengerSettings.getString("msg_x0r_decoy_pin", ""),
-                        val -> { MessengerSettings.putString("msg_x0r_decoy_pin", val != null ? val.trim() : ""); onFullRebuild.run(); });
+                        null,
+                        val -> {
+                            if (val == null || (!val.isEmpty() && !val.matches("[0-9]{4,6}"))) {
+                                Toast.makeText(activity, MessengerI18n.t("PIN phải có 4–6 chữ số", "Use 4–6 digits"), Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+                            MessengerSettings.putString("msg_x0r_decoy_pin", val);
+                            onFullRebuild.run();
+                        }, true);
             });
             ui.add(box, decoyBtn, 4);
             return box;
@@ -3070,13 +3077,23 @@ public final class MessengerSettingsDialog {
             final String hint,
             final String initialValue,
             final StringConsumer onSave) {
+        showSimpleTextPrefDialog(activity, ui, title, hint, initialValue, onSave, false);
+    }
+
+    private static void showSimpleTextPrefDialog(Activity activity, MessengerSettingsUi ui,
+            String title, String hint, String initialValue, StringConsumer onSave, boolean pin) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         try {
             LinearLayout body = ui.column();
             body.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(8));
             ui.add(body, ui.text(hint, 12.5f, ui.muted, false), 0);
             final EditText input = new EditText(activity);
-            input.setText(initialValue != null ? initialValue : "");
+            if (pin) {
+                input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER
+                        | android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+                input.setSaveEnabled(false);
+                input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+            } else input.setText(initialValue != null ? initialValue : "");
             input.setTextColor(ui.text);
             input.setHintTextColor(ui.hint);
             input.setBackground(ui.shape(ui.surfaceElevated, ui.rimBorder, 10));
@@ -3112,6 +3129,7 @@ public final class MessengerSettingsDialog {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return null;
         final Dialog dlg = new Dialog(activity, android.R.style.Theme_Translucent_NoTitleBar);
         dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dlg.getWindow() != null) dlg.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 
         FrameLayout backdrop = new FrameLayout(activity);
         backdrop.setBackgroundColor(ui.light ? 0x660F172A : 0x99020617);

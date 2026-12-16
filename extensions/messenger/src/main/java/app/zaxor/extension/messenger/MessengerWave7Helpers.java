@@ -710,7 +710,6 @@ public final class MessengerWave7Helpers {
             if (Build.VERSION.SDK_INT >= 30) {
                 b.setAllowedAuthenticators(
                         BiometricManager.Authenticators.BIOMETRIC_STRONG
-                                | BiometricManager.Authenticators.BIOMETRIC_WEAK
                                 | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
             } else {
                 b.setDeviceCredentialAllowed(true);
@@ -721,7 +720,8 @@ public final class MessengerWave7Helpers {
                     new BiometricPrompt.AuthenticationCallback() {
                         @Override
                         public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                            onSuccess.run();
+                            if (result != null && !activity.isFinishing() && !activity.isDestroyed()) onSuccess.run();
+                            else onDenied.run();
                         }
 
                         @Override

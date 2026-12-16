@@ -157,11 +157,8 @@ public final class Warp1111Runtime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (Warp1111Settings.isActive(Warp1111PatchFeature.RECENTS_PRIVACY_VEIL) || Warp1111AppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, Warp1111Settings.isActive(Warp1111PatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, Warp1111AppLock.isLocked());
             if (Warp1111Settings.isActive(Warp1111PatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

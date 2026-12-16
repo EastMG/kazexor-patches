@@ -149,11 +149,8 @@ public final class RedditRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (RedditSettings.isActive(RedditPatchFeature.RECENTS_PRIVACY_VEIL) || RedditAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, RedditSettings.isActive(RedditPatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, RedditAppLock.isLocked());
             if (RedditSettings.isActive(RedditPatchFeature.KEEP_SCREEN_AWAKE)
                     || RedditSettings.isActive(RedditPatchFeature.LONGFORM_READING_COMFORT)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

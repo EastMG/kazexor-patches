@@ -650,4 +650,19 @@ public final class LocketNative223ConfigBridge {
     private static boolean isActive(LocketPatchFeature feature) {
         return LocketPatchesSettings.isApplied(feature) && LocketPatchesSettings.isActive(feature);
     }
+
+    /** Structural hook for Locket 2.5.1 CaptureState recordingDurationMs parameter (default 60s). */
+    public static long resolveEffectiveRecordingDurationMs(long stockDurationMs) {
+        if (!isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)
+                && !isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA)
+                && !isActive(LocketPatchFeature.VIDEO_PASSTHROUGH)) {
+            return stockDurationMs;
+        }
+        int maxSec = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_MAX_RECORDING_SEC);
+        if (maxSec < 3 || maxSec > 60) {
+            maxSec = 60;
+        }
+        long targetMs = Math.min(maxSec * 1000L, MAX_NATIVE_223_VIDEO_DURATION_MS);
+        return Math.max(stockDurationMs, targetMs);
+    }
 }

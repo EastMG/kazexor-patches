@@ -137,7 +137,6 @@ final class MessengerRecalledVaultStudio {
             if (Build.VERSION.SDK_INT >= 30) {
                 b.setAllowedAuthenticators(
                         BiometricManager.Authenticators.BIOMETRIC_STRONG
-                                | BiometricManager.Authenticators.BIOMETRIC_WEAK
                                 | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
             } else {
                 b.setDeviceCredentialAllowed(true);
@@ -148,7 +147,7 @@ final class MessengerRecalledVaultStudio {
                     new BiometricPrompt.AuthenticationCallback() {
                         @Override
                         public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                            if (!activity.isFinishing() && !activity.isDestroyed()) {
+                            if (result != null && !activity.isFinishing() && !activity.isDestroyed()) {
                                 onUnlocked.run();
                             }
                         }

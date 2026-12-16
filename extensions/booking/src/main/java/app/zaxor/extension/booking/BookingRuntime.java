@@ -193,12 +193,11 @@ public final class BookingRuntime {
         try {
             boolean tripVaultLock = isTripConfirmationScreen(activity)
                     && BookingSettings.isActive(BookingPatchFeature.OFFLINE_CONFIRMATION_VAULT);
-            if (BookingSettings.isActive(BookingPatchFeature.RECENTS_PRIVACY_VEIL)
-                    || BookingAppLock.isLocked()
-                    || tripVaultLock) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else if (BookingSettings.isActive(BookingPatchFeature.UNRESTRICTED_SCREENSHOTS)
-                    || !isPaymentOrSecurityProtectedActivity(activity)) {
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, BookingSettings.isActive(BookingPatchFeature.RECENTS_PRIVACY_VEIL) || tripVaultLock);
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, BookingAppLock.isLocked());
+            if (BookingSettings.isActive(BookingPatchFeature.UNRESTRICTED_SCREENSHOTS)
+                    && !isPaymentOrSecurityProtectedActivity(activity) && !BookingAppLock.isLocked()
+                    && !tripVaultLock && !BookingSettings.isActive(BookingPatchFeature.RECENTS_PRIVACY_VEIL)) {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             }
 

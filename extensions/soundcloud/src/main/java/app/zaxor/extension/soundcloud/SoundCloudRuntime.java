@@ -149,11 +149,8 @@ public final class SoundCloudRuntime {
         try {
             AuroraBackExitGuard.sync(activity, SoundCloudHooks::shouldInterceptBackPress, "SoundCloud");
 
-            if (SoundCloudSettings.isActive(SoundCloudPatchFeature.RECENTS_PRIVACY_VEIL) || SoundCloudAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, SoundCloudSettings.isActive(SoundCloudPatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, SoundCloudAppLock.isLocked());
             if (SoundCloudSettings.isActive(SoundCloudPatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

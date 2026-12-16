@@ -202,19 +202,10 @@ public final class MessengerWave8Helpers {
             }
         }
         if (!stillPending) return;
-        cancelScheduledMessage(item.id);
 
         try {
             Context ctx = MessengerSettings.getAppContext();
             if (ctx == null) return;
-            new Handler(Looper.getMainLooper()).post(() -> {
-                try {
-                    ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
-                    if (cm != null) {
-                        cm.setPrimaryClip(ClipData.newPlainText("X0R Scheduled Message", item.message));
-                    }
-                } catch (Throwable ignored) {}
-            });
             if (Build.VERSION.SDK_INT >= 33
                     && ctx.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
                 return;
@@ -233,12 +224,8 @@ public final class MessengerWave8Helpers {
             if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
             PendingIntent pi = launch != null ? PendingIntent.getActivity(ctx, item.id.hashCode(), launch, flags) : null;
 
-            String title = MessengerI18n.t(
-                    "Đến giờ gửi tin" + (item.recipient.isEmpty() ? "" : " cho " + item.recipient),
-                    "Scheduled message ready" + (item.recipient.isEmpty() ? "" : " for " + item.recipient));
-            String body = MessengerI18n.t(
-                    "Đã chép sẵn vào khay nhớ tạm — chạm để dán gửi: ",
-                    "Copied to clipboard — tap to paste & send: ") + item.message;
+            String title = MessengerI18n.t("Đến giờ gửi tin", "Scheduled message ready");
+            String body = MessengerI18n.t("Mở Messenger để xem lại và gửi.", "Open Messenger to review and send.");
 
             Notification.Builder nb = Build.VERSION.SDK_INT >= 26
                     ? new Notification.Builder(ctx, SCHEDULED_CHANNEL_ID)
@@ -247,10 +234,22 @@ public final class MessengerWave8Helpers {
             nb.setSmallIcon(icon)
                     .setContentTitle(title)
                     .setContentText(body)
-                    .setStyle(new Notification.BigTextStyle().bigText(body))
+                    .setVisibility(Notification.VISIBILITY_SECRET)
                     .setAutoCancel(true);
             if (pi != null) nb.setContentIntent(pi);
             nm.notify(0x5A0B0000 | (Math.abs(item.id.hashCode()) & 0xFFFF), nb.build());
+            if (!cancelScheduledMessage(item.id)) return;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                try {
+                    ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm == null) return;
+                    ClipData clip = ClipData.newPlainText("X0R Scheduled Message", item.message);
+                    android.os.PersistableBundle extras = new android.os.PersistableBundle();
+                    extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                    clip.getDescription().setExtras(extras);
+                    cm.setPrimaryClip(clip);
+                } catch (RuntimeException ignored) { }
+            });
         } catch (Throwable t) {
             MessengerLogger.w("fireScheduledNotification skipped: " + t.getMessage());
         }
@@ -540,7 +539,7 @@ public final class MessengerWave8Helpers {
                 ws.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
                 ws.setJavaScriptEnabled(true);
                 ws.setDomStorageEnabled(true);
-                ws.setMediaPlaybackRequiresUserGesture(false);
+                ws.setMediaPlaybackRequiresUserGesture(true);
                 wv.setWebChromeClient(new WebChromeClient());
                 wv.setWebViewClient(new WebViewClient() {
                     @Override public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {

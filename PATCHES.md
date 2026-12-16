@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.153.0-dev.14** (`dev`) · **911 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.153.0-dev.14** (`dev`) · **970 patches** across **18 apps** · back to [README](README.md)
 
 ---
 
@@ -28,31 +28,25 @@
 
 | Patch | Details |
 |---|---|
+| **Booking All-Inclusive &amp; Per-Night Rate Engine** | Hooks HotelPriceDetails and BPriceBreakdownComposite so all-inclusive totals (with taxes and excluded fees) and native per-night rate breakdowns surface automatically. |
+| **Booking Chronological Reviews &amp; Trust Inspector** | Adds Bayesian sample-size review reliability auditing, recent rating trend checks, and chronological newest-first review inspection tools inside the Property Inspector. |
+| **Booking Cold-Start Promo &amp; Update Nag Blocker** | Blocks full-screen startup promotional sheets, push-consent onboarding screens, and Booking's in-app / web update dialogs directly at the activity delegate and Compose sheet layer. |
 | **Booking Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Booking Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Booking Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Booking Deal Audit, Price Compare &amp; Rate Watch** | Captures live property price models into the Aurora Property Inspector for crossed-out discount authenticity audits, local price-watch delta tracking, 1-tap Google Hotels/Agoda/Trivago comparison, and direct hotel contact lookup. |
+| **Booking Deep Model Ad, Urgency &amp; Insurance Filter** | Filters sponsored listings, artificial scarcity/urgency messages, and checkout insurance upsell cards directly at the Hotel model and Compose provider layer, with an opt-in Preferred Partner Transparency tag. |
 | **Booking Deep Share Sanitizer &amp; Survey Popup Shield** | Sanitizes MinimalistShareActivity links (stripping aid, label, sid, srpvid, chal_t, force_referer, and utm_*), auto-cleans tracked Booking URLs on clipboard, blocks Embrace telemetry spans, and dismisses GizmoWebViewActivity &amp; SurveyActivity popups without touching checkout or 3DS payment screens. |
+| **Booking External Browser &amp; System Theme Sync** | Routes non-payment Custom Tabs links to your default external browser after stripping trackers, and syncs Booking's Dark/Light mode directly with Android's system theme via DarkModeUtils. |
 | **Booking Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Booking MicroG &amp; GmsCore Compatibility Bridge** | Rewrites Google Play Services / GSF manifest references to MicroG-RE or Morphe GmsCore for de-Googled Android and Huawei devices. |
+| **Booking Microphone Permission Revoker** | Strips android.permission.RECORD_AUDIO from AndroidManifest.xml so Booking cannot request or access the device microphone. |
 | **Booking OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting. |
+| **Booking Persistent Search Sort &amp; Stays Focus** | Automatically remembers and restores your preferred search result sort order via SortType hooks, and adds a live Stays-Only toggle that hides Flights, Cars, Taxis, and Attractions from the home vertical bar. |
 | **Booking Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
 | **Booking Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Booking instance beside the stock app. |
 | **Booking Travel Price, Tax &amp; Show-Taxi Studio** | Adds an offline 35-currency &amp; VAT/city-tax/resort-fee total-stay calculator, m²/sq ft &amp; km/mi unit converter, Check-In Reception Screen-Awake &amp; Brightness Boost, and a Full-Screen Local-Script 'Show Taxi Driver' Address Card. |
-
----
-
-## CapCut (com.lemon.lvoverseas)
-
-<img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
-
-**Supported versions:** `20.6.0`
-
-| Patch | Details |
-|---|---|
-| **CapCut Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside CapCut Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
-| **CapCut Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
-| **CapCut Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
-| **CapCut OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
-| **CapCut Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
-| **CapCut Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent CapCut instance beside the stock app. |
+| **Booking Unnecessary Permissions Sanitizer** | Removes ad-services, screen-recording detection, promoted notification, phone state, calendar, NFC, and boot permissions from AndroidManifest.xml while preserving core booking functionality. |
+| **Booking Unrestricted Screenshot Capture** | Silences Booking's ScreenshotDetector and clears FLAG_SECURE restrictions so you can capture hotel rates and confirmations freely (automatically yields when Privacy Veil or Biometric Lock is enabled). |
 
 ---
 
@@ -66,12 +60,16 @@
 |---|---|
 | **Duolingo Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Duolingo Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Duolingo Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Duolingo League &amp; Video Call Declutter** | Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions. |
+| **Duolingo Linear &amp; Non-Rive Progress Bar** | Replaces the Rive animated lesson progress bar with the lightweight Android bar, forces linear interpolation, and normalizes constant-speed progress transitions. |
 | **Duolingo Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **Duolingo Multi-Network Ad &amp; Promo Interstitial Shield** | Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls (zero Super/Max/Hearts entitlement spoofing). |
 | **Duolingo OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting. |
 | **Duolingo Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
 | **Duolingo Script Magnifier, Audio Booster &amp; Pomodoro Studio** | Adds per-lesson CJK/Arabic/Devanagari script magnification (100%–145%) on SessionActivity, Rive/Lottie mascot motion comfort tamer, ChallengeDisplaySettings keyboard typing toggle, LoudnessEnhancer listening speech clarity booster, and a live Pomodoro Study Focus Timer HUD. |
 | **Duolingo Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Duolingo instance beside the stock app. |
+| **Duolingo Static Icon, Debug &amp; Screenshot Shield** | Locks the launcher app icon against dynamic streak-guilt swaps, blocks Android 14+ screenshot detection callbacks, and unlocks Duolingo's internal Debug Menu launcher. |
+| **Duolingo Timed Ramp-Up &amp; Session-End Studio** | Extends Ramp-Up &amp; Match Madness timers, enables instant Continue/action buttons on lesson-end screens, and skips non-essential post-lesson promo screens. |
 
 ---
 
@@ -87,7 +85,7 @@
 | **Facebook Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Facebook Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Facebook Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
 | **Facebook Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
-| **Facebook Meta Family Coexistence** | Namespaces shared Meta signature permissions (FB_APP_COMMUNICATION and receiver.permission.ACCESS) so re-signed Facebook installs beside Messenger, Instagram, Threads, and Facebook Lite without changing package name. |
+| **Facebook Meta Family Coexistence** | Namespaces shared Meta signature permissions (FB_APP_COMMUNICATION and receiver.permission.ACCESS) so re-signed Facebook installs beside Meta Business Suite, Messenger, Instagram, Threads, and Facebook Lite without changing package name. |
 | **Facebook OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
 | **Facebook Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
 | **Facebook Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Facebook instance beside the stock app. |
@@ -529,7 +527,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.5.0`
+**Supported versions:** `2.5.1`
 
 | Patch | Details |
 |---|---|
@@ -550,6 +548,8 @@
 | **BeReal-Style Dual-Camera PiP Studio** | Captures simultaneous front-and-rear picture-in-picture moments with customizable corner placement, border style, scale, and lens swap. |
 | **Bilingual Caption Instant Translator** | Adds a quick translate action on foreign-language moment captions right from the History detail bar. |
 | **Biometric App Lock &amp; Panic Privacy Blur** | Protects Locket &amp; chats with fail-closed biometric/PIN lock plus instant shake-to-lock panic screen blur. |
+| **Camera Film Styles &amp; Theme Studio** | Unlocks Locket's native camera theme gate and adds 6 curated film styles (Classic, 90s Disposable, CineStill, Pastel, Noir, Sunset). |
+| **Camera Roll Video Moment Uploader** | Expands the gallery picker to select MP4 videos up to 60 seconds and stages them cleanly into Locket's video upload flow. |
 | **Catch Up Recap Deck &amp; 24/7 Monthly Rewind** | Unlocks the Catch Up friend recap deck and keeps Monthly Rewind accessible 24/7 all month long. |
 | **CineStill 800T Halation &amp; Light Leak FX** | Applies analog CineStill 800T red halation bloom, vintage light leaks, grain, and chromatic RGB film effects. |
 | **Cinema Aspect-Ratio Viewfinder Masks** | Adds toggleable 2.39:1 Anamorphic, 16:9 Cinema, and 4:5 Portrait framing guides over the square camera preview. |
@@ -560,9 +560,11 @@
 | **Custom Friend Nickname Alias Display** | Lets you assign private local nicknames to friends across History, chat headers, and Home Widgets. |
 | **Custom Home Widget Corner Radius** | Adjusts the Home Screen Locket widget rounding cleanly between sharp 8dp cards and pill-soft 40dp frames. |
 | **Custom Image Widget Frame Uploader** | Lets you pick any custom PNG or JPG image from your gallery to wrap Locket moments and widget frames. |
+| **Custom Streak Counter Spoofer** | Overrides local streak configuration and dynamic streak badge counts with your chosen custom streak number. |
 | **Daily Creative Photo Prompt Spark** | Shows an optional daily bilingual creative photography prompt inside the Hub to inspire fresh moments. |
 | **EXIF &amp; GPS Photo Privacy Scrubber** | Automatically strips GPS coordinates and camera model EXIF metadata from outgoing moments before upload. |
 | **Exact Timestamps, Caption Copy &amp; Keep Awake** | Replaces vague relative times with exact clock/date timestamps, enables long-press caption copy, and keeps the screen awake while browsing. |
+| **Foldable Cover Screen &amp; Compact Viewfinder** | Adapts camera viewfinder spacing and control margins automatically for foldable cover screens, compact phones, and split-screen windows. |
 | **Forced-Update Skip &amp; Email Sign-In** | Skips forced version-wall prompts on patched builds and always shows the direct Email sign-in button on login. |
 | **Freehand Doodle &amp; Privacy Mosaic Editor** | Draws freehand ink annotations and pixelates sensitive faces, plates, or text with adjustable privacy mosaic blocks before sending. |
 | **Friend Birthday Countdown Ribbon** | Displays a subtle countdown ribbon ahead of close friends' birthdays so you never miss sending a birthday Locket. |
@@ -596,8 +598,10 @@
 | **Locket custom app name** | [Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket Aurora / Locket Gold) without changing package ID<br><sub>Options: Launcher app name, Side-by-side clone package ID</sub> |
 | **Manual Kelvin White-Balance Tuner** | Fine-tunes camera warmth and coolness continuously from 2500K tungsten to 8500K crisp daylight. |
 | **Memories Calendar, Streak Guard &amp; Send Queue** | Browse saved moments on a visual Memories calendar with favorites, daily streak guard reminders, and a scheduled Locket send queue. |
+| **Moment Capture Timestamp Spoofer** | Lets you pin a custom HH:mm time or apply an hour offset to retro date stamps and time overlay badges. |
 | **Moment Recall Vault, Unsent Chat &amp; Screenshot** | Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots. |
 | **Monthly Moment Archive Bundle Exporter** | Packages an entire month of Locket memories into a single neatly named offline archive bundle. |
+| **Motion Photo Live-Video Extractor** | Detects Google/Samsung/Xiaomi Motion Photos picked from the gallery, extracts the embedded MP4 stream, and stages it as a video moment. |
 | **Native UI Polish &amp; Upload Size HUD** | Adds live JPEG/MP4 upload payload size HUD diagnostics and native UX polish toggles (QR tooltips, username suggestions, festive icon). |
 | **No-Crop Gallery Blur Fit &amp; Polaroid Frame** | Fits vertical and wide gallery photos cleanly inside square Locket frames with blurred backdrop padding or classic Polaroid borders. |
 | **One-Handed Reachability Shutter Shift** | Shifts the shutter and zoom bar comfortably toward the left or right thumb for effortless one-handed capture. |
@@ -616,11 +620,13 @@
 | **Recents Thumbnail &amp; Lockscreen Push Shield** | Blanks Locket previews in Android Recents and redacts sender/caption content on lockscreen push notifications. |
 | **Retro Film Date Stamp &amp; EXIF Signature** | Stamps authentic quartz film dates and real EXIF lens/focal-length/ISO camera signatures onto captured moments.<br><sub>Options: Date stamp style, Date stamp corner, Date stamp LED color</sub> |
 | **Selfie Screen Flash &amp; Viewfinder Brightness** | Adds a warm/cool soft-box front screen flash for low-light selfies and automatic viewfinder brightness boost. |
+| **Settings Contact &amp; PII Masker** | Masks personal email addresses and phone numbers in Settings and exported diagnostics so screenshots stay private. |
 | **Silent Shutter &amp; Mechanical Shutter Sounds** | Silences forced OEM shutter sounds or plays crisp mechanical film-camera shutter audio profiles (Leica / Nikon / Polaroid). |
 | **Smart Gallery Video Trimmer &amp; Compressor** | Trims long gallery videos up to 60 seconds and compresses them under Locket's 6 MiB upload budget automatically. |
 | **Smart Locket Storage Quota &amp; Auto-Cleaner** | Prunes stale temporary thumbnails older than 7 days automatically while strictly preserving login and Vaults. |
 | **Smart Widget Night &amp; Low-Battery Guard** | Pauses background widget refreshes during sleeping hours (00:00–06:00) or when battery drops below 15%. |
 | **Smooth Camera UI &amp; Photo Resolution Cap** | Boosts viewfinder UI frame smoothness and lets you cap high-megapixel camera captures for fast, crisp uploads. |
+| **Split-Screen &amp; Freeform Multi-Window** | Enables Android split-screen, freeform, and foldable multi-window support across Locket activities. |
 | **Stealth Moment &amp; Chat Ghost Mode** | Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control. |
 | **Synced Music Lyrics Photo Card** | Overlays live synced song lyrics onto captured Locket moments when Apple Music, Spotify, or YouTube Music is playing. |
 | **Thermal-Aware Long-Video Bitrate Shield** | Adapts 30s–60s video encoder bitrate automatically when device temperature rises to prevent frame drops. |
@@ -918,12 +924,22 @@
 |---|---|
 | **Reddit Clean Share Links &amp; Screenshot Popup Silencer** | Strips utm_*, share_id, and rdt tracking parameters from shared links, supports old.reddit.com / vxreddit.com host rewriting, bypasses saved image watermarks, and silences screenshot share popups and shake-to-report prompts. |
 | **Reddit Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Reddit Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Reddit Comment Thread Rainbow &amp; Collapse Suite** | Renders rainbow comment depth guide bars, supports auto-collapsing or remembering collapsed comment threads, adds a floating parent-comment jumper, and enables one-tap clean text copy. |
 | **Reddit Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
 | **Reddit Feed Filter Studio &amp; AutoModerator Collapser** | Filters promoted feed ads, recommendation shelves, and custom muted keywords, regexes, flairs, subreddits, or domains at the data-model layer while automatically collapsing pinned AutoModerator bot replies. |
+| **Reddit Feed Read-State, Crosspost &amp; Score Declutter** | Hides already-read posts, crosspost cards, view/share/upvote counts, noisy flairs/badges, community highlights, live streams, and nagging banners. |
+| **Reddit Gesture, Volume &amp; Auto-Scroll Navigation** | Adds double-tap card upvoting, volume-key post/comment stepping, hands-free feed auto-scroll with speed control, post-detail swipe guard, and full-screen reply comfort. |
+| **Reddit Inline Translator &amp; Deleted Post Vault** | Provides inline translation for posts and comments, caches viewed bodies locally to recover deleted/removed content, and surfaces selftext previews in home feeds. |
+| **Reddit Mature Content &amp; NSFW Policy Shield** | Bypasses repetitive 18+ mature-content confirmation sheets or optionally enforces a strict client-side NSFW content blocker across feeds and search. |
+| **Reddit Media Viewer, Gallery &amp; Redgifs Saver** | Applies pure black media viewer backgrounds, locks swiping within the current subreddit, enables batch gallery &amp; Redgifs audio saving, constrains feed media height, and stops video autoplay. |
 | **Reddit Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
+| **Reddit Navigation Bar &amp; Feed Position Lock** | Customizes bottom navigation tabs, pins the bottom bar against auto-hide, blocks background feed auto-refresh to preserve scroll position, configures launch tab, and cleans search bar clutter. |
+| **Reddit Network Proxy, QUIC &amp; Notification Tuner** | Configures custom HTTP/SOCKS proxy &amp; API rerouting with QUIC control, upgrades notification channels for Phone Link reliability, and unlocks internal debug flags &amp; local crash logs. |
 | **Reddit OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
 | **Reddit Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
 | **Reddit Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Reddit instance beside the stock app. |
+| **Reddit Typography, Edge-to-Edge &amp; Tablet Grid** | Unlocks granular text-size scaling and system font overrides, transparent status/navigation bars with immersive mode, and multi-column tablet/side-panel layouts. |
+| **Reddit User Insights &amp; Hidden Profile Search** | Displays compact account-insight pills beside comment authors and enables searching hidden/curated user profiles with private account-switcher mode. |
 
 ---
 
@@ -935,13 +951,18 @@
 
 | Patch | Details |
 |---|---|
+| **SoundCloud Android Auto Home Feed Unlocker** | Hooks DefaultMediaBrowserCatalog to expose Discovery, Stream, and Library shelves as the Android Auto MediaBrowser root. |
+| **SoundCloud Cast &amp; Inbox Toolbar Declutter** | Hooks DefaultCastButtonInstaller and TitleBarInboxView to let you hide the Chromecast and Messages/Inbox toolbar icons live inside k4z3x0r Setting. |
 | **SoundCloud Clean Stream, Waveform &amp; Icon Studio** | Hooks StreamDataSourceMapper to filter repost clutter and consecutive duplicate reposts, suppresses floating waveform comment bubbles, strips ?si= share trackers, and unlocks Classic / Sunset / Lavender launcher icons. |
 | **SoundCloud Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside SoundCloud Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **SoundCloud Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **SoundCloud Material You, Accent &amp; Liquid Glass Studio** | Unlocks Android 12+ Material You Monet theming, custom Studio Accent colors, Smooth 120Hz anti-aliased Waveform, Liquid Glass Tab Bar, and Glass Mini-Player Widget. |
 | **SoundCloud Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **SoundCloud OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **SoundCloud OneTrust Consent &amp; CMP Suppressor** | Hooks OTPublishersHeadlessSDK to suppress repetitive OneTrust GDPR/CMP consent banners and startup dialogs. |
 | **SoundCloud Playback Speed, Pitch &amp; DSP Studio** | Unlocks live 0.5x–2.5x Media3 playback speed with Pitch Lock / Vinyl Slowed / Nightcore modes, non-root 5-Band Equalizer, Sub-Bass Boost, DJ Mix Loudness Normalizer, and Logarithmic Sleep Fade-Out Timer. |
 | **SoundCloud Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **SoundCloud Realtime Visualizer &amp; Synced Lyrics Studio** | Adds a 24-band realtime audio spectrum visualizer above the mini-player and a draggable Liquid Glass synced karaoke lyrics overlay. |
 | **SoundCloud Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent SoundCloud instance beside the stock app. |
 
 ---
@@ -1014,14 +1035,25 @@
 
 | Patch | Details |
 |---|---|
+| **Threads Anti-Screenshot Detection Shield** | Neutralizes ScreenshotSkipScreenshotInvoker and Activity.registerScreenCaptureCallback listeners and blocks screenshot telemetry pings. |
+| **Threads Background Feed Refresh Blocker** | Suppresses automatic timeline refresh requests right after returning from background so you never lose your reading position. |
 | **Threads Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Threads Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Threads Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Threads Custom Typography &amp; Launcher Icon** | Unlocks live system typography overrides (Serif, Monospace, Sans Condensed) inside k4z3x0r Setting and customizes launcher icon styling. |
 | **Threads EXIF Scrubber &amp; High-Res Media Vault** | Adds lossless JPEG APP1 EXIF/GPS metadata scrubbing before sharing photos and captures original Tigon photo, video, carousel, and voice streams for one-tap saving. |
+| **Threads Incognito Search History Guard** | Prevents RecentSearchDataSource and Tigon search-history endpoints from saving or syncing your recent searches. |
 | **Threads Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **Threads OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
 | **Threads Precise Location &amp; Clipboard Privacy Guard** | Hooks LocationPluginImpl to block background precise GPS reads and automatically strips xmt, igshid, and fbclid trackers from copied Threads URLs. |
 | **Threads Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Threads Re-Signed Integrity &amp; Notification Guard** | Restores original Meta certificate identity on PackageManager.getPackageInfo lookups so screens, login flows, and notification setup work cleanly on re-signed builds. |
+| **Threads Repost Hold Guard &amp; Post Declutter** | Adds Hold-to-Repost confirmation, keyword comment filtering, and granular toggles to hide ghost post bubbles, interest/notification prompts, post buttons, Create Group, and Instagram buttons. |
+| **Threads SIM Region &amp; Carrier Spoofer** | Redirects TelephonyManager SIM and network country ISO queries so you can spoof your region live inside k4z3x0r Setting. |
+| **Threads Share Sheet &amp; Profile Avatar Studio** | Strips direct-share targets and tracking params from Intent.createChooser, enables floating pill tab bar styling, and unlocks full-size HD profile picture viewing. |
 | **Threads Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Threads instance beside the stock app. |
+| **Threads Strip Ad-ID &amp; Advertising Telemetry** | Removes AD_ID and AdServices permissions from AndroidManifest.xml and neutralizes AdvertisingIdClient lookups at runtime. |
+| **Threads Trust User CA Certificates** | Updates fb_network_security_config.xml to trust user-installed CA certificates and bypass static pinning for local HTTPS inspection. |
+| **Threads Video Playback &amp; HD Quality Studio** | Adds live controls for disabling video autoplay, stopping endless video looping, and forcing maximum CDN image quality. |
 
 ---
 
@@ -1034,13 +1066,19 @@
 | Patch | Details |
 |---|---|
 | **Tinder Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Tinder Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
+| **Tinder Consent Prompt &amp; WebView Preconnect Guard** | Automatically skips repetitive CMP/TCF consent prompts and blocks background ad-SDK WebView preconnect and CustomTabs warmup. |
 | **Tinder Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Tinder Distance First, Quick Block &amp; Rewind Studio** | Pins profile distance first on cards, adds a one-tap Quick Block User button on profiles, and keeps the gamepad Rewind button unlocked and active. |
 | **Tinder Dual-Unit Distance &amp; Full Bio Reader** | Displays inline dual-unit distances (miles &lt;-&gt; kilometers) on profile cards, expands truncated bios with long-press quick-copy, and strips referral tracking tokens from shared profile links. |
 | **Tinder Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **Tinder OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
+| **Tinder Paywall Flow &amp; Dynamic Sheet Blocker** | Blocks forced subscription paywall flows, dynamic server-driven paywall sheets, and headless purchase upsell activities. |
 | **Tinder Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Tinder Rewarded Video &amp; Ads-Bouncer Silencer** | Silences Ads-Bouncer rewarded-video paywalls, Watch-an-Ad sheets, and rewarded video bottom-sheet modals. |
 | **Tinder Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Tinder instance beside the stock app. |
 | **Tinder Swipe, Super-Like &amp; Boost Safety Guard** | Prevents accidental Super Like, paid Boost, Pass/Like gamepad mis-taps, and unintended Unmatch actions with non-blocking confirmation dialogs plus Sentry rage-shake silencing. |
+| **Tinder Swipe-Stack &amp; Curated Ad Remover** | Removes sponsored ad cards from both the main swipe stack and curated Explore card stacks, plus sponsored message ad activities. |
+| **Tinder Upsell Modals, Offer Pills &amp; Banners Remover** | Removes Boost &amp; Primetime Boost upsells, Likes You Gold / MyLikes / Platinum Likes modals, Secret Admirer dialogs, floating offer pills, and plan banners. |
 
 ---
 
@@ -1052,14 +1090,24 @@
 
 | Patch | Details |
 |---|---|
+| **Waze Android Auto Host, Cluster &amp; Reconnect Suite** | Hooks WazeCarAppService.createHostValidator to allow AARE, DHU, and any Android Auto host, while unlocking Instrument Cluster telemetry, smoother car map rendering, and reconnect keep-alive. |
+| **Waze Android System TTS &amp; Voice Studio** | Routes turn-by-turn navigation speech through Android's native TextToSpeech engine with navigation audio-focus ducking, bypassing cloud voice download limits. |
 | **Waze Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Waze Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Waze Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Waze Driver Moods &amp; Exclusive Rank Unlocker** | Hooks MoodManager so all hidden, beta, newbie-locked, and exclusive driver moods and rank badges are selectable live from k4z3x0r Setting. |
+| **Waze Map Skin, Traffic Meter &amp; Search Bar Studio** | Hooks MapSkinNativeManager and map view chrome to allow custom map skin overrides, minimized search bar, route balloon decluttering, and an extra live telemetry/traffic meter strip. |
 | **Waze Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **Waze Mirrored Windshield HUD, Thermal &amp; Burn-In Studio** | Adds a mirrored (scaleX = -1f) #000000 OLED Night Windshield HUD projector with 4 cockpit palettes, &gt;= 43.0°C dashboard battery overheat guard, OLED burn-in pixel-shift dimmer, and smooth voice audio-ducking clarity. |
+| **Waze Native Config, Alert Distance &amp; Enforcement Studio** | Hooks Waze's central ConfigValues engine to unlock live switches for extended police/hazard alert distances, speed camera sound below the speed limit, average speed zone bar, enforcement/Flock cameras, early lane guidance, native FPS counter, brief voice guidance, and reroute/AI silencing. |
 | **Waze Native Takeover Ad Shield &amp; Geo-URI Bridge** | Blocks zero-speed red-light takeover banners at the native JNI boundary (AdsNativeManagerBase.showAdvertisementTakeoverJNI), sanitizes SimpleWebActivity webviews post-super, and converts waze.com/ul?ll=lat,lon links into universal RFC 5870 geo: URIs. |
+| **Waze Navigation Data &amp; Alert Broadcaster** | Broadcasts real-time turn guidance, street names, and speed/alert telemetry via local Android intents (app.zaxor.waze.NAVIGATION_UPDATE) for external HUDs, Tasker, and companion apps. |
 | **Waze OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting. |
+| **Waze Picture-in-Picture &amp; Background Keep-Alive** | Enters compact Picture-in-Picture (PiP) navigation mode when leaving Waze on Android 8+ and reinforces background keep-alive behavior. |
 | **Waze Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Waze Resume Drive, Sign-In &amp; Consent Skipper** | Hooks ResumeDriveNativeManager and onboarding config flags to silence repetitive Resume Drive, sign-in, and consent popups. |
 | **Waze Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Waze instance beside the stock app. |
+| **Waze Speedometer Pro, Alert Pins &amp; Gearslip Guard** | Unlocks enhanced speedometer &amp; speed-limit controls, Gearslip passenger interaction without driving-speed lockouts, and high-visibility alert pin ergonomics. |
+| **Waze Universal Audio Partner Bridge** | Hooks Waze's Audio SDK partner gate so YouTube Music (including patched/Morphe builds), SoundCloud, Spotify, and any custom installed media app can connect as an authorized Waze audio partner. |
 
 ---
 

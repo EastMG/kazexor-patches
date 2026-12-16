@@ -2,7 +2,7 @@
 """
 KazeXor REA — Stock APK Verifier & Manifest Builder.
 
-Verifies all 19 mandatory baseline stock APKs under apks/<slug>/base.apk
+Verifies all active baseline stock APKs under apks/<slug>/base.apk
 (plus stock split APKs in the same directory, excluding any patched APKs).
 Extracts packageName, versionName, versionCode, minSdk, targetSdk, ABIs,
 DEX count, native libraries, signing certificate SHA-256, and file SHA-256.
@@ -25,27 +25,22 @@ from typing import Any, Dict, List, Optional
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-BASELINE_19: List[Dict[str, Any]] = [
-    {"id": 1, "slug": "warp1111", "appName": "1.1.1.1 WARP", "apkRelPath": "apks/warp1111/base.apk", "expectedPackage": "com.cloudflare.onedotonedotonedotone", "expectedVersionName": "6.38.12", "expectedVersionCode": 5722},
-    {"id": 2, "slug": "booking", "appName": "Booking", "apkRelPath": "apks/booking/base.apk", "expectedPackage": "com.booking", "expectedVersionName": "71.8", "expectedVersionCode": 32253},
-    {"id": 3, "slug": "capcut", "appName": "CapCut", "apkRelPath": "apks/capcut/base.apk", "expectedPackage": "com.lemon.lvoverseas", "expectedVersionName": "20.6.0", "expectedVersionCode": 20601600},
-    {"id": 4, "slug": "duolingo", "appName": "Duolingo", "apkRelPath": "apks/duolingo/base.apk", "expectedPackage": "com.duolingo", "expectedVersionName": "6.108.3", "expectedVersionCode": 2514},
-    {"id": 5, "slug": "facebook", "appName": "Facebook", "apkRelPath": "apks/facebook/base.apk", "expectedPackage": "com.facebook.katana", "expectedVersionName": "590.1.0.55.111", "expectedVersionCode": 708024990},
-    {"id": 6, "slug": "fblite", "appName": "Facebook Lite", "apkRelPath": "apks/fblite/base.apk", "expectedPackage": "com.facebook.lite", "expectedVersionName": "542.0.0.7.103", "expectedVersionCode": 517801948},
-    {"id": 7, "slug": "maps", "appName": "Google Maps", "apkRelPath": "apks/maps/base.apk", "expectedPackage": "com.google.android.apps.maps", "expectedVersionName": "26.49.00.1032234246", "expectedVersionCode": 1068916962},
-    {"id": 8, "slug": "photos", "appName": "Google Photos", "apkRelPath": "apks/photos/base.apk", "expectedPackage": "com.google.android.apps.photos", "expectedVersionName": "8.4.0.1038368332", "expectedVersionCode": 52841733},
-    {"id": 9, "slug": "instagram", "appName": "Instagram", "apkRelPath": "apks/instagram/base.apk", "expectedPackage": "com.instagram.android", "expectedVersionName": "459.0.0.47.68", "expectedVersionCode": 386513489},
-    {"id": 10, "slug": "locket", "appName": "Locket Widget", "apkRelPath": "apks/locket/base.apk", "expectedPackage": "com.locket.Locket", "expectedVersionName": "2.5.0", "expectedVersionCode": 678},
-    {"id": 11, "slug": "messenger", "appName": "Messenger", "apkRelPath": "apks/messenger/base.apk", "expectedPackage": "com.facebook.orca", "expectedVersionName": "590.0.0.61.199", "expectedVersionCode": 348023597},
-    {"id": 12, "slug": "netflix", "appName": "Netflix", "apkRelPath": "apks/netflix/base.apk", "expectedPackage": "com.netflix.mediaclient", "expectedVersionName": "9.95.0 build 3 74836", "expectedVersionCode": 74836},
-    {"id": 13, "slug": "reddit", "appName": "Reddit", "apkRelPath": "apks/reddit/base.apk", "expectedPackage": "com.reddit.frontpage", "expectedVersionName": "2026.50.0", "expectedVersionCode": 2650001},
-    {"id": 14, "slug": "soundcloud", "appName": "SoundCloud", "apkRelPath": "apks/soundcloud/base.apk", "expectedPackage": "com.soundcloud.android", "expectedVersionName": "2026.12.04-release", "expectedVersionCode": 384070},
-    {"id": 15, "slug": "spotify", "appName": "Spotify", "apkRelPath": "apks/spotify/base.apk", "expectedPackage": "com.spotify.music", "expectedVersionName": "9.2.8.2987", "expectedVersionCode": 149442989},
-    {"id": 16, "slug": "threads", "appName": "Threads", "apkRelPath": "apks/threads/base.apk", "expectedPackage": "com.instagram.barcelona", "expectedVersionName": "459.0.0.50.69", "expectedVersionCode": 512908289},
-    {"id": 17, "slug": "tinder", "appName": "Tinder", "apkRelPath": "apks/tinder/base.apk", "expectedPackage": "com.tinder", "expectedVersionName": "17.47.0", "expectedVersionCode": 17470025},
-    {"id": 18, "slug": "waze", "appName": "Waze", "apkRelPath": "apks/waze/base.apk", "expectedPackage": "com.waze", "expectedVersionName": "5.30.0.0", "expectedVersionCode": 1030761},
-    {"id": 19, "slug": "zalo", "appName": "Zalo", "apkRelPath": "apks/zalo/base.apk", "expectedPackage": "com.zing.zalo", "expectedVersionName": "26.12.01", "expectedVersionCode": None},
-]
+
+def active_baselines() -> List[Dict[str, Any]]:
+    source = ROOT / "docs" / "compatibility" / "app-baseline.json"
+    apps = json.loads(source.read_text(encoding="utf-8"))["apps"]
+    if not apps or len({app["packageName"] for app in apps}) != len(apps):
+        raise ValueError("Empty or duplicate application baseline")
+    return [
+        {
+            "id": app["id"], "slug": app["slug"], "appName": app["appName"],
+            "apkRelPath": f"apks/{app['slug']}/base.apk",
+            "expectedPackage": app["packageName"],
+            "expectedVersionName": app["activeBaseline"]["versionName"],
+            "expectedVersionCode": app["activeBaseline"]["versionCode"],
+        }
+        for app in apps
+    ]
 
 
 def find_sdk_tool(name: str) -> Optional[str]:
@@ -342,7 +337,7 @@ def verify_one(spec: Dict[str, Any], aapt2: str, apksigner: Optional[str]) -> Di
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify 19 baseline stock APKs and emit APK_INVENTORY.json")
+    parser = argparse.ArgumentParser(description="Verify active baseline stock APKs and emit APK_INVENTORY.json")
     parser.add_argument("--out", default="rea/APK_INVENTORY.json", help="Output JSON path")
     parser.add_argument("--workers", type=int, default=6, help="Parallel worker threads")
     args = parser.parse_args()
@@ -354,8 +349,9 @@ def main() -> int:
         return 2
 
     results: List[Dict[str, Any]] = []
+    baselines = active_baselines()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(verify_one, spec, aapt2, apksigner): spec["id"] for spec in BASELINE_19}
+        futs = {pool.submit(verify_one, spec, aapt2, apksigner): spec["id"] for spec in baselines}
         for fut in as_completed(futs):
             results.append(fut.result())
 
@@ -386,7 +382,7 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"Verified {len(results)}/19 baseline APKs: {passed} PASS, {failed} FAIL -> {out_path.relative_to(ROOT)}")
+    print(f"Verified {len(results)}/{len(baselines)} baseline APKs: {passed} PASS, {failed} FAIL -> {out_path.relative_to(ROOT)}")
     for r in results:
         sig_short = (r.get("signature", {}).get("signers") or [{}])[0].get("sha256", "none")
         sig_short = sig_short[:12] if sig_short else "none"

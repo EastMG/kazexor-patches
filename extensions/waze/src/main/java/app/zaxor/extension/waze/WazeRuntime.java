@@ -144,11 +144,8 @@ public final class WazeRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (WazeSettings.isActive(WazePatchFeature.RECENTS_PRIVACY_VEIL) || WazeAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, WazeSettings.isActive(WazePatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, WazeAppLock.isLocked());
             if (WazeSettings.isActive(WazePatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

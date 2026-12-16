@@ -632,6 +632,8 @@ public final class LocketI18n {
                 return "Tùy Biến Số Đếm Chuỗi Lửa (Streak Spoofer)";
             case MOMENT_TIME_SPOOFER:
                 return "Chỉnh Giờ Đóng Dấu Khoảnh Khắc (Time Spoofer)";
+            case COVER_SCREEN_COMPACT_LAYOUT:
+                return "Bố Cục Camera Gọn Cho Màn Phụ Máy Gập";
             default:
                 return feature.title;
         }
@@ -1008,6 +1010,8 @@ public final class LocketI18n {
                 return "Ghi đè cấu hình chuỗi cục bộ và huy hiệu số đếm chuỗi bằng con số tùy chỉnh theo ý thích của bạn";
             case MOMENT_TIME_SPOOFER:
                 return "Cho phép ghim giờ HH:mm cố định hoặc dịch lệch múi giờ trên dấu ngày tháng retro và huy hiệu thời gian";
+            case COVER_SCREEN_COMPACT_LAYOUT:
+                return "Tự động thu gọn khoảng cách khung ngắm và nút chụp cho màn hình phụ điện thoại gập, máy nhỏ hoặc chia đôi màn hình";
             default:
                 return feature.subtitle;
         }

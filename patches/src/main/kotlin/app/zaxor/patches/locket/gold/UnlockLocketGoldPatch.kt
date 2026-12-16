@@ -331,13 +331,54 @@ internal val unlockLocketGoldPatch = patch {
                         val hasCmpAfter = (i + 1 until minOf(insns.size, i + 4)).any { j ->
                             insns[j].opcode == Opcode.CMP_LONG
                         }
-                        if (has500Before && hasCmpAfter) {
+                        if (hasCmpAfter) {
                             indicesToLift.add(i to insn.registerA)
                         }
                     }
                 }
                 for ((idx, reg) in indicesToLift) {
                     m.replaceInstruction(idx, "const-wide/32 v$reg, 0xea61")
+                }
+            }
+        }
+
+        // Native 2.5.1+ CaptureState.<init>(..., UUID, Bitmap, ..., J, Z) recordingDurationMs lift -> 60s:
+        classDefForEach { cls ->
+            if (cls.type.startsWith("Lapp/zaxor/") || cls.type.startsWith("Landroidx/") ||
+                cls.type.startsWith("Landroid/") || cls.type.startsWith("Ljava/") ||
+                cls.type.startsWith("Lkotlin/") || cls.type.startsWith("Lcom/google/")
+            ) {
+                return@classDefForEach
+            }
+            for (m in cls.methods) {
+                if (m.name != "<init>") continue
+                val p = m.parameterTypes
+                if (p.size == 18 &&
+                    p[10].toString() == "Ljava/util/UUID;" &&
+                    p[11].toString() == "Landroid/graphics/Bitmap;" &&
+                    p[16].toString() == "J" &&
+                    p[17].toString() == "Z"
+                ) {
+                    val mut = mutableClassDefBy(cls.type).methods.firstOrNull {
+                        it.name == "<init>" && it.parameterTypes == m.parameterTypes
+                    } ?: continue
+                    val totalRegs = mut.implementation?.registerCount ?: continue
+                    val paramRegs = p.sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 }
+                    val durReg = totalRegs - paramRegs +
+                        p.subList(0, 16).sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 }
+                    val insns = mut.implementation?.instructions?.toList() ?: continue
+                    val superIdx = insns.indexOfFirst { insn ->
+                        (insn as? ReferenceInstruction)?.reference?.toString()?.contains("-><init>(") == true
+                    }
+                    if (superIdx >= 0) {
+                        mut.addInstructions(
+                            superIdx + 1,
+                            """
+                                invoke-static/range { v$durReg .. v${durReg + 1} }, $NATIVE_223_CONFIG_BRIDGE_CLASS->resolveEffectiveRecordingDurationMs(J)J
+                                move-result-wide v$durReg
+                            """.trimIndent(),
+                        )
+                    }
                 }
             }
         }

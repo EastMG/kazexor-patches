@@ -28,6 +28,25 @@ import static org.junit.Assert.assertTrue;
  * Smart Auto-Reply &amp; Quiet Mode, Confirm before Like, MediaView HD Saver).
  */
 public class MessengerWave6Test {
+    @Test public void privateValuesAreRandomizedAndBoundToTheirPreference() throws Exception {
+        javax.crypto.KeyGenerator generator = javax.crypto.KeyGenerator.getInstance("AES");
+        generator.init(256);
+        javax.crypto.SecretKey key = generator.generateKey();
+        String name = MessengerSettings.KEY_SCHEDULED_QUEUE_JSON;
+        String sealed = MessengerPrivateValues.seal(name, "private sample", key);
+        assertFalse(sealed.contains("private sample"));
+        assertFalse(sealed.equals(MessengerPrivateValues.seal(name, "private sample", key)));
+        assertEquals("private sample", MessengerPrivateValues.open(name, sealed, key));
+        assertTrue(MessengerPrivateValues.protects("msg_x0r_decoy_pin"));
+        assertFalse(MessengerPrivateValues.protects(MessengerSettings.KEY_LANGUAGE));
+        try {
+            MessengerPrivateValues.open(MessengerSettings.KEY_E2EE_PINS_JSON, sealed, key);
+            org.junit.Assert.fail("Mismatched preference name");
+        } catch (javax.crypto.AEADBadTagException expected) {
+            assertNotNull(expected);
+        }
+    }
+
     private File tempDir;
 
     @Before

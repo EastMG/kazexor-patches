@@ -791,7 +791,7 @@ public final class MessengerWave17ApexHelpers {
                     dp(ctx, 260),
                     WindowManager.LayoutParams.WRAP_CONTENT,
                     type,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_SECURE,
                     PixelFormat.TRANSLUCENT
             );
             lp.gravity = Gravity.TOP | Gravity.END;

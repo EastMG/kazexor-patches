@@ -20,6 +20,8 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SYSTEM_TOOLS
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
+import app.zaxor.patches.locket.shared.ensureWave15ClockSpoofHookInstalled
+import app.zaxor.patches.locket.shared.ensureWave15StreakSpoofHookInstalled
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import org.w3c.dom.Element
 
@@ -119,6 +121,7 @@ val locketStreakCounterSpooferPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.STREAK_COUNTER_SPOOFER)
+        ensureWave15StreakSpoofHookInstalled()
     }
 }
 
@@ -133,5 +136,20 @@ val locketMomentTimeSpooferPatch = patch(
     dependsOn(locketSettingsMenuPatch)
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.MOMENT_TIME_SPOOFER)
+        ensureWave15ClockSpoofHookInstalled()
+    }
+}
+
+@Suppress("unused")
+val locketCoverScreenCompactLayoutPatch = patch(
+    name = "Foldable Cover Screen & Compact Viewfinder",
+    description = "Adapts camera viewfinder spacing and control margins automatically for foldable cover screens, compact phones, and split-screen windows.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(locketSettingsMenuPatch)
+    execute {
+        markFeatureAppliedInMainApplication(PatchFeatureId.COVER_SCREEN_COMPACT_LAYOUT)
     }
 }

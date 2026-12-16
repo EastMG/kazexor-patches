@@ -47,7 +47,6 @@ DEFAULT_LOCAL_TEST_PASS_FILE = pathlib.Path.home() / ".kazexor" / "signing" / "k
 CLONE_PATCH_NAMES: Dict[str, str] = {
     "warp1111": "WARP Side-by-Side Clone Package",
     "booking": "Booking Side-by-Side Clone Package",
-    "capcut": "CapCut Side-by-Side Clone Package",
     "duolingo": "Duolingo Side-by-Side Clone Package",
     "facebook": "Facebook Side-by-Side Clone Package",
     "fblite": "Facebook Lite Side-by-Side Clone Package",
@@ -349,6 +348,11 @@ def patch_single_app(
     success = (
         proc.returncode == 0
         and out_apk.is_file()
+        and isinstance(morphe_json, dict)
+        and morphe_json.get("success") is True
+        and not morphe_json.get("failedPatches")
+        and not morphe_json.get("errors")
+        and sig_info.get("zipalign4Pass", False)
         and sig_info.get("apksignerPass", False)
     )
 

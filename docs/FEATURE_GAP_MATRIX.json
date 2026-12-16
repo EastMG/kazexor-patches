@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
-  "wave": "Omega Directive — Full 19-Application Global Research & Clean-Room Matrix",
-  "generated_at": "2026-12-15T20:49:30Z",
+  "wave": "Omega Directive — 18-Application Research & Clean-Room Matrix",
+  "generated_at": "2026-12-16T17:02:17Z",
   "repositories_probed": 400,
   "active_external_providers": 67,
-  "portfolio_apps_count": 19,
-  "total_live_kazexor_patches": 911,
-  "total_unique_external_candidates": 388,
+  "portfolio_apps_count": 18,
+  "total_live_kazexor_patches": 970,
+  "total_unique_external_candidates": 375,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 327,
+    "ALREADY_IMPLEMENTED": 317,
     "DUPLICATE": 3,
-    "EXCLUDED": 55,
+    "EXCLUDED": 52,
     "INCOMPATIBLE": 1,
     "VERIFIED": 2
   },
@@ -200,6 +200,12 @@
       "package_name": "com.camerasideas.instashot",
       "status": "EXCLUDED",
       "rationale": "Removed from active portfolio by repository owner directive."
+    },
+    {
+      "app_name": "CapCut",
+      "package_name": "com.lemon.lvoverseas",
+      "status": "EXCLUDED",
+      "rationale": "Removed in a9ea2658. Research retained under research/apps/capcut."
     }
   ],
   "applications": {
@@ -292,7 +298,7 @@
       "target_version": "71.8",
       "target_version_code": 32253,
       "apk_sha256": "a2366e7d337bb63bc952a6c53188e70051d3a1f9a2147ffa3efb684a9767f02b",
-      "our_patch_count": 8,
+      "our_patch_count": 19,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -371,162 +377,13 @@
         }
       ]
     },
-    "com.lemon.lvoverseas": {
-      "app_name": "CapCut",
-      "package_name": "com.lemon.lvoverseas",
-      "target_version": "20.6.0",
-      "target_version_code": 20601600,
-      "apk_sha256": "9cad12ba2dafbeea9cd21e71dbf7038f747caa213dd8e920174e431ed08c934f",
-      "our_patch_count": 6,
-      "external_providers_count": 4,
-      "external_providers": [],
-      "candidates": [
-        {
-          "external_patch_name": "[C2-EXCL-capcut-01] CapCut Pro / VIP Subscription & Cloud Space Quota Unlock",
-          "status": "EXCLUDED",
-          "primary_provider": "External Media Ecosystem Audit",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "NOASSERTION",
-          "kazexor_patch_names": [],
-          "rationale": "Excluded under Section 22 security/entitlement/non-root boundary: Paid subscription entitlement bypass prohibited by Section 22."
-        },
-        {
-          "external_patch_name": "[C2-EXCL-capcut-02] GeneratorRemoveWatermarkConfig & PainterLayerImpl Pro Watermark Removal",
-          "status": "EXCLUDED",
-          "primary_provider": "External Media Ecosystem Audit",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "NOASSERTION",
-          "kazexor_patch_names": [],
-          "rationale": "Excluded under Section 22 security/entitlement/non-root boundary: Bypasses com.vega.subscriptionapi paid template/effect watermark enforcement."
-        },
-        {
-          "external_patch_name": "[C2-EXCL-capcut-03] Paid GenAI Credit / Server Cloud Rendering Entitlement Bypass",
-          "status": "EXCLUDED",
-          "primary_provider": "External Media Ecosystem Audit",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "NOASSERTION",
-          "kazexor_patch_names": [],
-          "rationale": "Excluded under Section 22 security/entitlement/non-root boundary: Paid cloud compute & subscription entitlement."
-        },
-        {
-          "external_patch_name": "[cc_free_epilogue_auto_off] Default Ending Epilogue Auto-Off & Nag Dialog Suppressor",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "Free-tier CapCut native Settings ('Add default ending') + clean-room replacement for Secti",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Automatically disables the editable 2-second default CapCut epilogue tail clip on new local projects (matching the free user setting) and suppresses DeleteEpilogueTipDialog confirmation nags without touching any subscriptionapi or Pro template watermarks."
-        },
-        {
-          "external_patch_name": "[cc_hubad_business_ad_shield] Internal HubAd, MixNative & Home Banner Ad Blocker",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "REA discovery of ByteDance internal cn.capcut.ad.adapter.hubad & BusinessAdLoaferImpl",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Extends ad protection beyond AppLovin/HotStartSplashAdActivity to intercept CapCut's native HubAd banner, interstitial, mix-native, and HomeBotBannerFragment promo loaders."
-        },
-        {
-          "external_patch_name": "[cc_share_webview_link_guard] Share & In-App Browser Tracking Stripper + Punycode Phishing Guard",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "Clean-room wire-up of CapCutLinkSanitizer into verified CapCut 20.6.0 share & WebView entr",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Privacy, Telemetry & Ad Shield"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Hooks CapCut's IntentShareComponent, ShareApiImpl URI builder, and WebActivity/OuterWebActivity intents to strip utm_*, tt_*, share_id, u_code, sec_uid tracking tokens and warn before loading Punycode/raw-IP phishing links."
-        },
-        {
-          "external_patch_name": "[cc_scoped_export_guardian] Scoped 4K Export Keep-Awake, Thermal HUD, Completion Haptics & Battery Release",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "DaVinci Resolve / LumaFusion render queue ergonomics",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Media, Browser & Power Tools"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Scopes FLAG_KEEP_SCREEN_ON strictly to ExportActivity & ImageExportActivity (fixing global battery drain), monitors Android PowerManager thermal status & BatteryManager temperature during long 4K60 renders, fires a crisp haptic pulse on ExportState completion, and releases screen-awake immediately post-export."
-        },
-        {
-          "external_patch_name": "[cc_multi_platform_nle_safe_zones] Multi-Platform NLE Social & Broadcast Safe-Zone Studio (TikTok / Reels / Shorts / 4:5 / SMPTE)",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "DaVinci Resolve & LumaFusion broadcast Title/Action Safe + social UI obstruction masks",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut OLED Display & Hardware Studio"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Upgrades SafeZoneGridView into a live-switchable precision NLE overlay scoped to CommonEditorMainActivity & VideoFrameAdjustActivity with accurate UI exclusion masks for TikTok (right icons + bottom caption deck), Reels (9:16 + 4:5 feed crop), YouTube Shorts, SMPTE 90%/80% Action/Title Safe, Center Crosshair, and Custom Channel Watermark corner reticle."
-        },
-        {
-          "external_patch_name": "[cc_template_feed_auto_mute] Template Feed & Lynx Video Preview Auto-Mute",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "Quiet studio browsing UX",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Forces template feed previews and Lynx video cards to start muted until explicitly unmuted by the user, preventing sudden loud viral audio blasts."
-        },
-        {
-          "external_patch_name": "[cc_scrub_haptic_suppressor] Timeline Scrubbing Haptic Spam Suppressor",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "Mobile NLE battery & motor comfort",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Intercepts CapCut's VibrateUtil pulse calls while scrubbing long multi-track timelines inside CommonEditorMainActivity, preventing continuous motor buzz and battery drain."
-        },
-        {
-          "external_patch_name": "[cc_cloud_nag_tooltip_declutter] Cloud Backup Banner & Repetitive AI Onboarding Tooltip Silencer",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "Clean distraction-free NLE workspace",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Collapses repetitive AutoBackupBannerView / CloudUploadStatusEntranceViewNew cloud upsell headers and suppresses recurring AiClipperGuidePopup / AiVoiceGuidePopup onboarding bubbles."
-        },
-        {
-          "external_patch_name": "[cc_local_draft_saf_backup_and_bitrate_calc] SAF Local Project Draft .ZIP Archiver & Social Bitrate/Storage Calculator Studio",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "VN Video Editor (.vn project export) & LumaFusion consolidated project archive",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Adds an interactive Studio inside CapCut Aurora Hub to export non-destructive local draft snapshots to a user-chosen SAF folder (.zip) without cloud upload, paired with an offline Bitrate/File-Size & Platform Compression Reference Calculator (1080p/2K/4K · 24/30/60fps · H.264/HEVC) and Double-Back Exit on MainActivity."
-        },
-        {
-          "external_patch_name": "[cc_developer_diagnostics_lab] CapCut Internal Developer & Benchmark Diagnostics Lab",
-          "status": "ALREADY_IMPLEMENTED",
-          "primary_provider": "REA discovery of dormant CapCut native developer activities",
-          "primary_commit_sha": "2026-12-15-omega",
-          "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "CapCut Command Hub & Declutter Suite"
-          ],
-          "rationale": "Clean-room engineered for CapCut 20.6.0 (modified_by=0). Spec: Exposes opt-in diagnostic launchers for CapCut's built-in DeveloperActivity, BaseNewDeveloperActivity, and BXDebugToolsCenter inside Aurora Hub."
-        }
-      ]
-    },
     "com.duolingo": {
       "app_name": "Duolingo",
       "package_name": "com.duolingo",
       "target_version": "6.108.3",
       "target_version_code": 2514,
       "apk_sha256": "2bffd094fdbcfaa8e0f1878190dd237b2d2c9d581384f3d80956b7a3513e2e2f",
-      "our_patch_count": 8,
+      "our_patch_count": 12,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -1615,10 +1472,10 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "target_version": "2.5.0",
-      "target_version_code": 678,
-      "apk_sha256": "15192388f032542b72219b7238adce4df1ab5cc96d16c7e1b74f1d286479212a",
-      "our_patch_count": 100,
+      "target_version": "2.5.1",
+      "target_version_code": 680,
+      "apk_sha256": "629722200af00a0bb5a86c0769e7971cc984a96e0e74db35bb400a5c9b8eb035",
+      "our_patch_count": 108,
       "external_providers_count": 4,
       "external_providers": [
         {
@@ -3947,7 +3804,7 @@
       "target_version": "2026.50.0",
       "target_version_code": 2650001,
       "apk_sha256": "862256ef1e56d1929fde38c86285f00ec9edcc256a0a76c3a936af0deca36aac",
-      "our_patch_count": 8,
+      "our_patch_count": 18,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -4043,7 +3900,7 @@
       "target_version": "2026.12.04-release",
       "target_version_code": 384070,
       "apk_sha256": "d9796092210f847b8c1a54dd45b4ad395d0d81168cffad485f7d05539419eb4c",
-      "our_patch_count": 8,
+      "our_patch_count": 13,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -4286,7 +4143,7 @@
       "target_version": "459.0.0.50.69",
       "target_version_code": 512908289,
       "apk_sha256": "d1c09211960cda3289c0e36597488d7ae806893d6651c4e2a37ff3984b260046",
-      "our_patch_count": 8,
+      "our_patch_count": 19,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -4397,7 +4254,7 @@
       "target_version": "17.47.0",
       "target_version_code": 17470025,
       "apk_sha256": "264b4d8503c8f6c3b02859362c888300451f9223f802b022b37e017adb2d5be0",
-      "our_patch_count": 8,
+      "our_patch_count": 14,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -4511,7 +4368,7 @@
       "target_version": "5.30.0.0",
       "target_version_code": 1030761,
       "apk_sha256": "3036155ecbab6c8c2aac938ad1ca50b6328b08a1f729f999c049fc822b7bca44",
-      "our_patch_count": 8,
+      "our_patch_count": 18,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [

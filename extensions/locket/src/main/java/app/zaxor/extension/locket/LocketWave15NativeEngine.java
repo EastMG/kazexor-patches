@@ -318,6 +318,14 @@ public final class LocketWave15NativeEngine {
                 + count + "}";
     }
 
+    /** Structural DEX hook target for Locket 2.5.1 PastMomentStreak deserializer. */
+    public static double resolveSpoofedStreakDouble(double realCount) {
+        if (!isStreakSpooferActive()) {
+            return realCount;
+        }
+        return (double) getSpoofedStreakCount();
+    }
+
     // -------------------------------------------------------------------------
     // 4. Moment Capture Timestamp Spoofer
     // -------------------------------------------------------------------------
@@ -383,6 +391,24 @@ public final class LocketWave15NativeEngine {
     public static String formatEffectiveTime(Date realDate) {
         Date effective = resolveEffectiveDate(realDate);
         return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(effective);
+    }
+
+    /** Structural DEX hook target for Locket 2.5.1 System::currentTimeMillis callable references. */
+    public static long resolveNowMillis(long realMillis) {
+        if (!isTimeSpooferActive()) {
+            return realMillis;
+        }
+        String pinned = getPinnedTimeLabel();
+        if (!pinned.isEmpty()) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTimeInMillis(realMillis);
+            String[] parts = pinned.split(":");
+            cal.set(Calendar.HOUR_OF_DAY, Integer.parseInt(parts[0]));
+            cal.set(Calendar.MINUTE, Integer.parseInt(parts[1]));
+            return cal.getTimeInMillis();
+        }
+        int offset = getTimeOffsetHours();
+        return offset == 0 ? realMillis : realMillis + (offset * 3_600_000L);
     }
 
     // -------------------------------------------------------------------------
@@ -517,6 +543,335 @@ public final class LocketWave15NativeEngine {
 
     public static boolean isMultiWindowEnabled() {
         return isFeatureActive(LocketPatchFeature.MULTI_WINDOW_SUPPORT);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. Foldable Cover Screen & Compact Viewfinder
+    // -------------------------------------------------------------------------
+
+    public static boolean isCoverScreenCompactActive() {
+        return isFeatureActive(LocketPatchFeature.COVER_SCREEN_COMPACT_LAYOUT);
+    }
+
+    /** Lifecycle entry point invoked from {@link LocketLifecycle#onActivityResumed(Activity)}. */
+    public static void onHostActivityResumed(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        if (isCoverScreenCompactActive() && isCompactOrCoverViewport(activity)) {
+            applyCompactCoverLayout(activity);
+        }
+        if (isSettingsPrivacyMaskActive()) {
+            maskSensitiveTextViews(activity);
+        }
+        if (!LocketPatchesSettings.isPaused()
+                && (isCameraStylesActive() || isCameraRollVideoUploadActive())) {
+            attachViewfinderQuickStrip(activity);
+        } else {
+            removeViewfinderQuickStrip(activity);
+        }
+    }
+
+    private static final String TAG_QUICK_STRIP = "kazexor_viewfinder_quick_bar";
+
+    /** Attaches a compact translucent Film Style + Studio pill at top-right of the camera viewfinder. */
+    public static void attachViewfinderQuickStrip(final Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        android.view.View decor = activity.getWindow().getDecorView();
+        if (!(decor instanceof android.view.ViewGroup)) {
+            return;
+        }
+        final android.view.ViewGroup root = (android.view.ViewGroup) decor;
+        root.post(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) {
+                return;
+            }
+            if (root.findViewWithTag(TAG_QUICK_STRIP) != null) {
+                return;
+            }
+            float dp = activity.getResources().getDisplayMetrics().density;
+            android.widget.LinearLayout bar = new android.widget.LinearLayout(activity);
+            bar.setTag(TAG_QUICK_STRIP);
+            bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+            if (isCameraStylesActive()) {
+                final android.widget.TextView styleBtn = buildQuickPill(
+                        activity,
+                        dp,
+                        "🎞️ " + shortStyleName(getActiveCameraStyle()),
+                        0xFFFDE047
+                );
+                styleBtn.setOnClickListener(v -> {
+                    String next = cycleCameraStyle();
+                    styleBtn.setText("🎞️ " + shortStyleName(next));
+                    Toast.makeText(activity, "Style: " + next, Toast.LENGTH_SHORT).show();
+                });
+                bar.addView(styleBtn);
+            }
+
+            if (isCameraRollVideoUploadActive()) {
+                android.widget.TextView vidBtn = buildQuickPill(
+                        activity,
+                        dp,
+                        "🎬",
+                        0xFFE2E8F0
+                );
+                vidBtn.setOnClickListener(v -> LocketGalleryPhotoUploader.openPhotoPicker(activity));
+                bar.addView(vidBtn);
+            }
+
+            android.widget.TextView studioBtn = buildQuickPill(
+                    activity,
+                    dp,
+                    "✨ Studio",
+                    0xFF38BDF8
+            );
+            studioBtn.setOnClickListener(v -> LocketApexCreativeStudioDialog.show(activity));
+            bar.addView(studioBtn);
+
+            android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            lp.gravity = android.view.Gravity.TOP | android.view.Gravity.END;
+            lp.topMargin = Math.round(145f * dp);
+            lp.rightMargin = Math.round(14f * dp);
+            root.addView(bar, lp);
+        });
+    }
+
+    public static void removeViewfinderQuickStrip(Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        android.view.View decor = activity.getWindow().getDecorView();
+        if (!(decor instanceof android.view.ViewGroup)) {
+            return;
+        }
+        final android.view.ViewGroup root = (android.view.ViewGroup) decor;
+        root.post(() -> {
+            android.view.View existing = root.findViewWithTag(TAG_QUICK_STRIP);
+            if (existing != null) {
+                root.removeView(existing);
+            }
+        });
+    }
+
+    private static android.widget.TextView buildQuickPill(Activity activity, float dp, String label, int textColor) {
+        android.widget.TextView tv = new android.widget.TextView(activity);
+        tv.setText(label);
+        tv.setTextColor(textColor);
+        tv.setTextSize(11.5f);
+        tv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        int hPad = Math.round(9f * dp);
+        int vPad = Math.round(5f * dp);
+        tv.setPadding(hPad, vPad, hPad, vPad);
+
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xB312151E);
+        bg.setCornerRadius(16f * dp);
+        bg.setStroke(Math.max(1, Math.round(1f * dp)), 0x44FFFFFF);
+        tv.setBackground(bg);
+
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        lp.leftMargin = Math.round(6f * dp);
+        tv.setLayoutParams(lp);
+        return tv;
+    }
+
+    private static String shortStyleName(String style) {
+        if (STYLE_DISPOSABLE_90S.equals(style)) return "90s";
+        if (STYLE_CINESTILL_800T.equals(style)) return "800T";
+        if (STYLE_SOFT_PASTEL.equals(style)) return "Pastel";
+        if (STYLE_NOIR_MONO.equals(style)) return "Noir";
+        if (STYLE_SUNSET_WARMTH.equals(style)) return "Sunset";
+        return "Classic";
+    }
+
+    private static final String TAG_PII_MASK_OVERLAY = "kazexor_pii_mask_overlay";
+
+    /** Masks email & phone strings in both Android TextViews and Jetpack Compose Semantics/Accessibility nodes. */
+    public static void maskSensitiveTextViews(Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        android.view.View decor = activity.getWindow().getDecorView();
+        if (!(decor instanceof android.view.ViewGroup)) {
+            return;
+        }
+        final android.view.ViewGroup root = (android.view.ViewGroup) decor;
+        root.post(() -> {
+            clearPiiMaskOverlays(root);
+            maskTextViewsRecursive(root, 0);
+            maskComposeAccessibilityNodes(root);
+        });
+    }
+
+    private static void clearPiiMaskOverlays(android.view.ViewGroup root) {
+        for (int i = root.getChildCount() - 1; i >= 0; i--) {
+            android.view.View child = root.getChildAt(i);
+            if (TAG_PII_MASK_OVERLAY.equals(child.getTag())) {
+                root.removeViewAt(i);
+            }
+        }
+    }
+
+    private static void maskComposeAccessibilityNodes(android.view.ViewGroup root) {
+        try {
+            android.view.accessibility.AccessibilityNodeInfo rootInfo = root.createAccessibilityNodeInfo();
+            if (rootInfo == null) {
+                return;
+            }
+            int[] rootLoc = new int[2];
+            root.getLocationOnScreen(rootLoc);
+            java.util.ArrayDeque<android.view.accessibility.AccessibilityNodeInfo> queue = new java.util.ArrayDeque<>();
+            queue.add(rootInfo);
+            int maskedCount = 0;
+            while (!queue.isEmpty() && maskedCount < 8) {
+                android.view.accessibility.AccessibilityNodeInfo node = queue.poll();
+                if (node == null) continue;
+                CharSequence txt = node.getText();
+                CharSequence desc = node.getContentDescription();
+                String candidate = txt != null ? txt.toString() : (desc != null ? desc.toString() : null);
+                if (candidate != null && isSensitiveEmailOrPhone(candidate)) {
+                    android.graphics.Rect bounds = new android.graphics.Rect();
+                    node.getBoundsInScreen(bounds);
+                    if (bounds.width() > 20 && bounds.height() > 10) {
+                        addOpaqueMaskPill(root, bounds, rootLoc[0], rootLoc[1]);
+                        maskedCount++;
+                    }
+                }
+                int childCount = node.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    android.view.accessibility.AccessibilityNodeInfo child = node.getChild(i);
+                    if (child != null) {
+                        queue.add(child);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // Accessibility tree inspection is best-effort and must never crash host UI.
+        }
+    }
+
+    static boolean isSensitiveEmailOrPhone(String text) {
+        if (text == null || text.length() < 5 || text.length() > 80) {
+            return false;
+        }
+        return EMAIL_PATTERN.matcher(text).find() || PHONE_PATTERN.matcher(text).find();
+    }
+
+    private static void addOpaqueMaskPill(android.view.ViewGroup root, android.graphics.Rect screenBounds, int rootX, int rootY) {
+        android.widget.TextView pill = new android.widget.TextView(root.getContext());
+        pill.setTag(TAG_PII_MASK_OVERLAY);
+        pill.setText("••••••••••");
+        pill.setTextColor(0xFFA1A1AA);
+        pill.setTextSize(13f);
+        pill.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.START);
+        pill.setPadding(16, 0, 16, 0);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xFF18181B);
+        bg.setCornerRadius(16f);
+        pill.setBackground(bg);
+
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                screenBounds.width(),
+                screenBounds.height()
+        );
+        lp.leftMargin = screenBounds.left - rootX;
+        lp.topMargin = screenBounds.top - rootY;
+        root.addView(pill, lp);
+    }
+
+    private static void maskTextViewsRecursive(android.view.ViewGroup group, int depth) {
+        if (group == null || depth > 12) {
+            return;
+        }
+        for (int i = 0; i < group.getChildCount(); i++) {
+            android.view.View child = group.getChildAt(i);
+            if (child instanceof android.widget.TextView && !(child instanceof android.widget.EditText)) {
+                android.widget.TextView tv = (android.widget.TextView) child;
+                CharSequence cur = tv.getText();
+                CharSequence masked = maskDisplayTextIfSensitive(cur);
+                if (masked != null && cur != null && !masked.toString().equals(cur.toString())) {
+                    tv.setText(masked);
+                }
+            } else if (child instanceof android.view.ViewGroup) {
+                maskTextViewsRecursive((android.view.ViewGroup) child, depth + 1);
+            }
+        }
+    }
+
+    /** Returns {@code true} when running on a foldable cover screen, compact display, or split-screen window. */
+    public static boolean isCompactOrCoverViewport(Activity activity) {
+        if (activity == null || activity.getResources() == null) {
+            return false;
+        }
+        android.content.res.Configuration cfg = activity.getResources().getConfiguration();
+        if (cfg == null) {
+            return false;
+        }
+        boolean inMultiWindow = android.os.Build.VERSION.SDK_INT >= 24 && activity.isInMultiWindowMode();
+        return isCompactMetrics(cfg.screenWidthDp, cfg.screenHeightDp, inMultiWindow);
+    }
+
+    static boolean isCompactMetrics(int widthDp, int heightDp, boolean inMultiWindow) {
+        if (widthDp <= 0 || heightDp <= 0) {
+            return false;
+        }
+        if (widthDp <= 340 || heightDp <= 480) {
+            return true;
+        }
+        float aspect = (float) Math.max(widthDp, heightDp) / (float) Math.min(widthDp, heightDp);
+        return inMultiWindow || aspect < 1.38f;
+    }
+
+    /** Compacts oversized vertical padding and scales density on compact/cover viewports so Compose UI stays unclipped. */
+    public static void applyCompactCoverLayout(Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        android.util.DisplayMetrics dm = activity.getResources().getDisplayMetrics();
+        if (dm != null && dm.density > 1.0f) {
+            float targetDensity = Math.max(1.0f, dm.density * 0.82f);
+            if (Math.abs(dm.density - targetDensity) > 0.05f) {
+                dm.density = targetDensity;
+                dm.scaledDensity = targetDensity;
+            }
+        }
+        android.view.View decor = activity.getWindow().getDecorView();
+        if (!(decor instanceof android.view.ViewGroup)) {
+            return;
+        }
+        float density = dm != null ? dm.density : 2.0f;
+        int minPadPx = Math.round(4f * density);
+        int thresholdPx = Math.round(18f * density);
+        decor.post(() -> compactPaddingRecursive((android.view.ViewGroup) decor, minPadPx, thresholdPx, 0));
+    }
+
+    private static void compactPaddingRecursive(android.view.ViewGroup group, int minPadPx, int thresholdPx, int depth) {
+        if (group == null || depth > 10) {
+            return;
+        }
+        int pt = group.getPaddingTop();
+        int pb = group.getPaddingBottom();
+        if (pt > thresholdPx || pb > thresholdPx) {
+            int newPt = pt > thresholdPx ? Math.max(minPadPx, (int) (pt * 0.45f)) : pt;
+            int newPb = pb > thresholdPx ? Math.max(minPadPx, (int) (pb * 0.45f)) : pb;
+            group.setPadding(group.getPaddingLeft(), newPt, group.getPaddingRight(), newPb);
+        }
+        for (int i = 0; i < group.getChildCount(); i++) {
+            android.view.View child = group.getChildAt(i);
+            if (child instanceof android.view.ViewGroup) {
+                compactPaddingRecursive((android.view.ViewGroup) child, minPadPx, thresholdPx, depth + 1);
+            }
+        }
     }
 
     private static void showToast(Context ctx, String msg) {

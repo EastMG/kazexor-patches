@@ -90,7 +90,7 @@ public final class ThreadsAppLock {
         try {
             Window w = activity.getWindow();
             if (w == null) return;
-            w.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(w, true);
             View decor = w.getDecorView();
             if (!(decor instanceof ViewGroup)) return;
             ViewGroup root = (ViewGroup) decor;
@@ -131,9 +131,7 @@ public final class ThreadsAppLock {
         try {
             Window w = activity.getWindow();
             if (w == null) return;
-            if (!ThreadsSettings.isActive(ThreadsPatchFeature.RECENTS_PRIVACY_VEIL)) {
-                w.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(w, false);
             View decor = w.getDecorView();
             if (decor instanceof ViewGroup) {
                 View v = decor.findViewWithTag(TAG_CURTAIN);

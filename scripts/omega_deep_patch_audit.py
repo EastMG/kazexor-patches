@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KazeXor Omega Deep Forensic Patch Auditor (All 911 Patches across 19 Applications).
+KazeXor Omega Deep Forensic Patch Auditor (active patch catalog).
 
 Cross-checks:
   - HEAD:patches-list.json vs current patches-list.json
@@ -34,7 +34,6 @@ OUT_PATH = ROOT / "build" / "omega-pipeline" / "reports" / "deep_forensic_audit.
 PKG_TO_SLUG = {
     "com.cloudflare.onedotonedotonedotone": "warp1111",
     "com.booking": "booking",
-    "com.lemon.lvoverseas": "capcut",
     "com.duolingo": "duolingo",
     "com.facebook.katana": "facebook",
     "com.facebook.lite": "fblite",

@@ -208,11 +208,8 @@ public final class FbLiteRuntime {
         } else {
             w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
-        if (FbLiteSettings.isFeatureActive(FbLitePatchFeature.RECENTS_PRIVACY_VEIL)) {
-            w.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        } else {
-            w.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        }
+        app.zaxor.aurora.AuroraWindowPrivacy.privacy(w,
+                FbLiteSettings.isFeatureActive(FbLitePatchFeature.RECENTS_PRIVACY_VEIL));
         if (FbLiteSettings.isFeatureActive(FbLitePatchFeature.OLED_BLACK)) {
             try {
                 w.getDecorView().setBackgroundColor(Color.BLACK);

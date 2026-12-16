@@ -17,11 +17,12 @@ class LocketWave15PatchesTest {
         locketCameraFilmStylesPatch,
         locketStreakCounterSpooferPatch,
         locketMomentTimeSpooferPatch,
+        locketCoverScreenCompactLayoutPatch,
     )
 
     @Test
-    fun `all 7 Wave 15 patches target Locket 2_5_0 with unique clean names and recommended defaults`() {
-        assertEquals(7, wave15Patches.size)
+    fun `all 8 Wave 15 patches target Locket 2_5_1 with unique clean names and recommended defaults`() {
+        assertEquals(8, wave15Patches.size)
         val names = mutableSetOf<String>()
         for (p in wave15Patches) {
             val n = assertNotNull(p.name)
@@ -30,7 +31,7 @@ class LocketWave15PatchesTest {
             assertTrue(p.default, "Wave 15 patch must default=true: $n")
             val compat = p.compatibility?.singleOrNull()
             assertEquals("com.locket.Locket", compat?.packageName)
-            assertTrue(compat?.targets?.any { it.version == "2.5.0" } == true, "Missing 2.5.0 target on $n")
+            assertTrue(compat?.targets?.any { it.version == "2.5.1" } == true, "Missing 2.5.1 target on $n")
         }
     }
 }

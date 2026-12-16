@@ -218,11 +218,8 @@ public final class ThreadsRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (ThreadsSettings.isActive(ThreadsPatchFeature.RECENTS_PRIVACY_VEIL) || ThreadsAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, ThreadsSettings.isActive(ThreadsPatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, ThreadsAppLock.isLocked());
             if (ThreadsSettings.isActive(ThreadsPatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

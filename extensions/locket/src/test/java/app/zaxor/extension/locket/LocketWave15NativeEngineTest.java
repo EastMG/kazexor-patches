@@ -66,4 +66,18 @@ public class LocketWave15NativeEngineTest {
         assertTrue(json.contains("\"enabled\":true"));
         assertTrue(json.contains("\"local_override_count\":"));
     }
+
+    @Test
+    public void compactMetricsDetectsCoverScreenAndMultiWindow() {
+        assertTrue(LocketWave15NativeEngine.isCompactMetrics(320, 420, false));
+        assertTrue(LocketWave15NativeEngine.isCompactMetrics(412, 430, false));
+        assertTrue(LocketWave15NativeEngine.isCompactMetrics(412, 915, true));
+        assertFalse(LocketWave15NativeEngine.isCompactMetrics(412, 915, false));
+    }
+
+    @Test
+    public void spoofHelpersReturnRealValuesWhenFeatureInactiveInUnitTest() {
+        assertEquals(42.0, LocketWave15NativeEngine.resolveSpoofedStreakDouble(42.0), 0.001);
+        assertEquals(1700000000000L, LocketWave15NativeEngine.resolveNowMillis(1700000000000L));
+    }
 }

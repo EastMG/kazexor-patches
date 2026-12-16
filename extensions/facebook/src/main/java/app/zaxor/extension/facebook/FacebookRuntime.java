@@ -250,11 +250,8 @@ public final class FacebookRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (FacebookSettings.isActive(FacebookPatchFeature.RECENTS_PRIVACY_VEIL) || FacebookAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, FacebookSettings.isActive(FacebookPatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, FacebookAppLock.isLocked());
 
             if (FacebookSettings.isActive(FacebookPatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

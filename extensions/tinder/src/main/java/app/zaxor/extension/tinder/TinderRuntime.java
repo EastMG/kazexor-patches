@@ -165,13 +165,9 @@ public final class TinderRuntime {
         if (window == null) return;
         try {
             boolean isChat = activity.getClass().getName().contains("ChatActivity");
-            if (TinderSettings.isActive(TinderPatchFeature.RECENTS_PRIVACY_VEIL)
-                    || (isChat && TinderSettings.isActive(TinderPatchFeature.CHAT_FLAG_SECURE_GUARD))
-                    || TinderAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, TinderSettings.isActive(TinderPatchFeature.RECENTS_PRIVACY_VEIL)
+                    || (isChat && TinderSettings.isActive(TinderPatchFeature.CHAT_FLAG_SECURE_GUARD)));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, TinderAppLock.isLocked());
             if (TinderSettings.isActive(TinderPatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

@@ -436,7 +436,7 @@ class ExtensionSyncTest {
         val javaFeatureEntries = enumEntryRegex.findAll(featureJava).toList()
         val javaFeatureIds = javaFeatureEntries.map { it.groupValues[1] }.toSet()
         val javaConfigKeys = javaFeatureEntries.mapNotNull { it.groupValues[4].takeIf(String::isNotEmpty) }.toSet()
-        assertEquals(180, javaFeatureIds.size, "Expected 180 feature entries in LocketPatchFeature.java.")
+        assertEquals(181, javaFeatureIds.size, "Expected 181 feature entries in LocketPatchFeature.java.")
 
         // 2. Every PatchFeatureId.* constant matches a LocketPatchFeature.id 1-to-1.
         val kotlinFeatureIds = setOf(
@@ -620,6 +620,7 @@ class ExtensionSyncTest {
             PatchFeatureId.CAMERA_FILM_STYLES,
             PatchFeatureId.STREAK_COUNTER_SPOOFER,
             PatchFeatureId.MOMENT_TIME_SPOOFER,
+            PatchFeatureId.COVER_SCREEN_COMPACT_LAYOUT,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin PatchFeatureId must match Java LocketPatchFeature 1-to-1.")
 
@@ -631,7 +632,7 @@ class ExtensionSyncTest {
             .findAll(patchSources.joinToString("\n") { it.second })
             .map { it.groupValues[1] }
             .toSet()
-        assertEquals(180, markedConsts.size, "All 180 PatchFeatureId constants must be marked applied by patches.")
+        assertEquals(181, markedConsts.size, "All 181 PatchFeatureId constants must be marked applied by patches.")
 
         // 4. Every configKey used in runtime-guarded Hermes mutations is declared in LocketPatchFeature or LocketPatchOption.
         val optionEntryRegex = Regex(

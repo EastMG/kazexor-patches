@@ -147,11 +147,8 @@ public final class DuolingoRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (DuolingoSettings.isActive(DuolingoPatchFeature.RECENTS_PRIVACY_VEIL) || DuolingoAppLock.isLocked()) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            }
+            app.zaxor.aurora.AuroraWindowPrivacy.privacy(window, DuolingoSettings.isActive(DuolingoPatchFeature.RECENTS_PRIVACY_VEIL));
+            app.zaxor.aurora.AuroraWindowPrivacy.lock(window, DuolingoAppLock.isLocked());
             if (DuolingoSettings.isActive(DuolingoPatchFeature.KEEP_SCREEN_AWAKE)) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {

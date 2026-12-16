@@ -153,6 +153,8 @@ public final class MessengerWave11Helpers {
         content.setOrientation(LinearLayout.VERTICAL);
 
         final EditText et = new EditText(act);
+        et.setSaveEnabled(false);
+        et.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         et.setText(existing);
         et.setHint(MessengerI18n.t(
                 "Nhập ghi chú riêng tư (SĐT, địa chỉ, sinh nhật, công nợ...)...",
@@ -623,6 +625,7 @@ public final class MessengerWave11Helpers {
     private static Dialog showGlassSheet(Activity act, String title, String subtitle, View body) {
         final Dialog dialog = new Dialog(act);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (dialog.getWindow() != null) dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         dialog.setCanceledOnTouchOutside(true);
         final boolean hasBlur = Build.VERSION.SDK_INT >= 31;
 

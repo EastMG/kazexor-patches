@@ -95,7 +95,7 @@ public final class SoundCloudLyricsOverlay {
         if (TextUtils.isEmpty(title)) return;
         final String cleanArtist = artist == null ? "" : artist.trim();
         final String cleanTitle = title.trim();
-        final String key = (cleanArtist + " - " + cleanTitle).toLowerCase();
+        final String key = (cleanArtist + " - " + cleanTitle).toLowerCase(java.util.Locale.ROOT);
         if (key.equals(activeQueryKey)) return;
         activeQueryKey = key;
 
