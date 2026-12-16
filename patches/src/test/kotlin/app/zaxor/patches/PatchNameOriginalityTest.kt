@@ -105,7 +105,7 @@ class PatchNameOriginalityTest {
         val crossAppDups = globalNames.filterValues { it.size > 1 }
         assertEquals(emptyMap(), crossAppDups, "Duplicate cross-app patch names across KazeXor portfolio: $crossAppDups")
         val totalPatches = perAppNames.values.sumOf { it.size }
-        assertEquals(977, totalPatches, "Expected 977 unique modular patches across the 19-app KazeXor portfolio")
+        assertEquals(969, totalPatches, "Expected 969 unique modular patches across the 18-app KazeXor portfolio")
     }
 
     @Test
@@ -117,7 +117,7 @@ class PatchNameOriginalityTest {
         )
         val violations = mutableListOf<String>()
         for (app in listOf(
-            "booking", "capcut", "duolingo", "facebook", "fblite", "instagram",
+            "booking", "duolingo", "facebook", "fblite", "instagram",
             "locket", "maps", "messenger", "netflix", "photos", "reddit", "soundcloud",
             "spotify", "threads", "tinder", "warp1111", "waze",
         )) {

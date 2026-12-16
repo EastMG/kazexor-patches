@@ -100,7 +100,6 @@ class FloatingPillAndSettingsEntryRuleTest {
         // 8–17. All 10 newer Aurora Hub extensions default KEY_FLOATING_PILL to false and mount AuroraExclusiveSettingsEntry
         val modernSuiteApps = listOf(
             "booking" to "Booking",
-            "capcut" to "CapCut",
             "duolingo" to "Duolingo",
             "facebook" to "Facebook",
             "reddit" to "Reddit",
