@@ -1414,7 +1414,9 @@ public final class LocketPatchesSettings {
                         || feature == LocketPatchFeature.CINEMA_ASPECT_MASKS
                         || feature == LocketPatchFeature.OPTICAL_VIGNETTE_GLOW
                         || feature == LocketPatchFeature.WARM_RING_LIGHT_FILL
-                        || feature == LocketPatchFeature.MOOD_AURA_RING_OVERLAYS) {
+                        || feature == LocketPatchFeature.MOOD_AURA_RING_OVERLAYS
+                        || feature == LocketPatchFeature.POCKET_SHUTTER_TOUCH_LOCK
+                        || feature == LocketPatchFeature.ONE_HANDED_SHUTTER_SHIFT) {
                     ed.putBoolean(feature.prefKey, false);
                     continue;
                 }
