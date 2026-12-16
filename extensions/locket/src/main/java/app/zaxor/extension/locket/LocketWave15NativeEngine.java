@@ -565,7 +565,7 @@ public final class LocketWave15NativeEngine {
             maskSensitiveTextViews(activity);
         }
         if (!LocketPatchesSettings.isPaused()
-                && (isCameraStylesActive() || isCameraRollVideoUploadActive())) {
+                && (isCameraStylesActive() || isCameraRollVideoUploadActive() || LocketWave16ApexEngine.isAnyQuickToolActive())) {
             attachViewfinderQuickStrip(activity);
         } else {
             removeViewfinderQuickStrip(activity);
@@ -621,6 +621,17 @@ public final class LocketWave15NativeEngine {
                 );
                 vidBtn.setOnClickListener(v -> LocketGalleryPhotoUploader.openPhotoPicker(activity));
                 bar.addView(vidBtn);
+            }
+
+            if (LocketWave16ApexEngine.isAnyQuickToolActive()) {
+                android.widget.TextView apexBtn = buildQuickPill(
+                        activity,
+                        dp,
+                        "⚡",
+                        0xFFA78BFA
+                );
+                apexBtn.setOnClickListener(v -> LocketWave16ApexEngine.showQuickApexToolsSheet(activity));
+                bar.addView(apexBtn);
             }
 
             android.widget.TextView studioBtn = buildQuickPill(

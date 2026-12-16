@@ -1882,13 +1882,21 @@ public final class LocketPhotoProcessor {
                         LocketPatchesSettings.getOptionString(LocketPatchOption.PHOTO_SIGNATURE_STYLE));
         boolean badgesActive = allowDynamicBadges && LocketDynamicBadgeEngine.isAnyBadgeEnabled();
 
-        if (!hasArchivalFrame && !stampActive && !signatureActive && !badgesActive) {
+        boolean filmStyleActive = LocketWave15NativeEngine.isCameraStylesActive();
+        boolean portraitGlowActive = LocketWave16ApexEngine.isPortraitSkinGlowActive();
+        if (!hasArchivalFrame && !stampActive && !signatureActive && !badgesActive
+                && !filmStyleActive && !portraitGlowActive) {
             return src;
         }
         Bitmap styled = LocketWave15NativeEngine.applyCameraStyle(src);
-        Bitmap readable = ensureSoftwareReadable(styled != null ? styled : src);
-        if (styled != null && styled != src && styled != readable && !styled.isRecycled()) {
+        Bitmap glowInput = styled != null ? styled : src;
+        Bitmap glowed = LocketWave16ApexEngine.applyPortraitSkinGlow(glowInput);
+        if (styled != null && styled != src && styled != glowed && !styled.isRecycled()) {
             styled.recycle();
+        }
+        Bitmap readable = ensureSoftwareReadable(glowed != null ? glowed : src);
+        if (glowed != null && glowed != src && glowed != readable && !glowed.isRecycled()) {
+            glowed.recycle();
         }
         Bitmap out = null;
         try {

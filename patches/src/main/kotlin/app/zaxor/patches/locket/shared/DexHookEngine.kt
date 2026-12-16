@@ -300,6 +300,11 @@ internal object PatchFeatureId {
     const val STREAK_COUNTER_SPOOFER = "streak_counter_spoofer"
     const val MOMENT_TIME_SPOOFER = "moment_time_spoofer"
     const val COVER_SCREEN_COMPACT_LAYOUT = "cover_screen_compact_layout"
+    const val PORTRAIT_SKIN_GLOW = "portrait_skin_glow"
+    const val GRADIENT_CAPTION_STUDIO = "gradient_caption_studio"
+    const val SEND_CIRCLES_PRESETS = "send_circles_presets"
+    const val SMART_CAPTION_CHIPS = "smart_caption_chips"
+    const val ON_THIS_DAY_MEMORIES = "on_this_day_memories"
 }
 
 /** Option IDs matching `LocketPatchOption.id` in the Java extension (verified 1:1 by `ExtensionSyncTest`). */
