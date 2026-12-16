@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T17:50:29",
-  "description": "## [1.153.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.11...v1.153.0-dev.12) (2026-12-15)\n\n### ✨ New Features\n\n* **i18n:** add 63-language offline full-feature localization across all apps and lock CI gate ([b684e6a](https://github.com/k4z3x0r/kazexor-patches/commit/b684e6a5d7945fefaa013e4d992e533346ba73ad))\n* **messenger:** View-Once video resurrection, 1-Tap Save HD pills & Vault Liquid Glass filter chips ([3873205](https://github.com/k4z3x0r/kazexor-patches/commit/38732050661abb80ba38fbe717726dca85fd0b4c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.12/patches-1.153.0-dev.12.mpp",
+  "created_at": "2026-12-16T02:02:31",
+  "description": "## [1.153.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0-dev.12...v1.153.0-dev.13) (2026-12-16)\n\n### ✨ New Features\n\n* **19-apps:** add 18 new clean-room patches (911 total), fix Maps Metric/Imperial ([#250](https://github.com/k4z3x0r/kazexor-patches/issues/250)), Facebook Vivo badges ([#248](https://github.com/k4z3x0r/kazexor-patches/issues/248)), and Zalo Dynamic Island capsule ([#242](https://github.com/k4z3x0r/kazexor-patches/issues/242)) ([7bbe466](https://github.com/k4z3x0r/kazexor-patches/commit/7bbe46619a8014c1737f9bd33adad925d6ddaf36))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.153.0-dev.13/patches-1.153.0-dev.13.mpp",
   "signature_download_url": "",
-  "version": "1.153.0-dev.12"
+  "version": "1.153.0-dev.13"
 }
