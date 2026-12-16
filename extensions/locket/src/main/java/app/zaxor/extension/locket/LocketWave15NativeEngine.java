@@ -565,12 +565,7 @@ public final class LocketWave15NativeEngine {
         if (isSettingsPrivacyMaskActive()) {
             maskSensitiveTextViews(activity);
         }
-        if (!LocketPatchesSettings.isPaused()
-                && (isCameraStylesActive() || isCameraRollVideoUploadActive() || LocketWave16ApexEngine.isAnyQuickToolActive())) {
-            attachViewfinderQuickStrip(activity);
-        } else {
-            removeViewfinderQuickStrip(activity);
-        }
+        removeViewfinderQuickStrip(activity);
     }
 
     private static final String TAG_QUICK_STRIP = "kazexor_viewfinder_quick_bar";
