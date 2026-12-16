@@ -87,6 +87,11 @@ public final class InstagramHooks {
         }
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.SPONSORED_FEED_REELS)
                 && (path.contains("ads/inject")
+                || path.contains("ads/async_ads")
+                || path.contains("ads/get_ads")
+                || path.contains("injected_story_units")
+                || path.contains("feed/timeline_ad")
+                || path.contains("sponsored_stories")
                 || path.contains("sponsored_feed")
                 || path.contains("clips/ad_")
                 || path.contains("meta_verified/upsell")

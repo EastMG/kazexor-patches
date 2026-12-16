@@ -293,6 +293,8 @@ private val SHARED_META_PERMISSION_PREFIXES = listOf(
     "com.facebook.receiver.permission.",
     "com.facebook.katana.provider.ACCESS",
     "com.facebook.katana.permission.CROSS_PROCESS_BROADCAST_MANAGER",
+    "com.facebook.pages.app.permission.",
+    "com.facebook.services.permission.",
 )
 
 private fun shouldRewriteSharedMetaPermission(perm: String): Boolean =
@@ -326,7 +328,7 @@ private val fbMetaCoexistenceManifestPatch = resourcePatch {
 @Suppress("unused")
 val fbMetaFamilyCoexistencePatch = bytecodePatch(
     name = "Facebook Meta Family Coexistence",
-    description = "Namespaces shared Meta signature permissions (FB_APP_COMMUNICATION and receiver.permission.ACCESS) so re-signed Facebook installs beside Messenger, Instagram, Threads, and Facebook Lite without changing package name.",
+    description = "Namespaces shared Meta signature permissions (FB_APP_COMMUNICATION and receiver.permission.ACCESS) so re-signed Facebook installs beside Meta Business Suite, Messenger, Instagram, Threads, and Facebook Lite without changing package name.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_FACEBOOK)
