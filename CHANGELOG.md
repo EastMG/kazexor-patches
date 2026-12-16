@@ -1,3 +1,9 @@
+## [1.154.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.153.0...v1.154.0-dev.1) (2026-12-16)
+
+### ✨ New Features
+
+* **locket:** wire 2.5.1 Monthly Rewind 24/7 schedule and live Gold/Overlays Remote Config flags ([b53682e](https://github.com/k4z3x0r/kazexor-patches/commit/b53682e40aeee5b86497b8a2a4cb6060f9224cc0))
+
 ## [1.153.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.152.0...v1.153.0) (2026-12-16)
 
 ### ✨ New Features
