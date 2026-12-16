@@ -131,10 +131,8 @@ public final class FbLiteSurfaceEngine {
         if (FbLiteSettings.isFeatureActive(FbLitePatchFeature.EXTERNAL_BROWSER)) {
             for (String browserCls : BROWSER_ACTIVITIES) {
                 if (browserCls.equals(cls)) {
-                    Intent in = activity.getIntent();
-                    Uri uri = in != null ? in.getData() : null;
-                    if (uri != null) {
-                        String url = uri.toString();
+                    String url = extractBrowserTargetUrl(activity.getIntent());
+                    if (url != null) {
                         if (FbLiteSettings.isFeatureActive(FbLitePatchFeature.LINK_TRACKING_STRIPPER)) {
                             url = FbLiteLinkSanitizer.sanitizeUrl(url);
                         }
@@ -150,6 +148,7 @@ public final class FbLiteSurfaceEngine {
                                             .setPositiveButton(vi ? "Vẫn mở" : "Open Anyway", (d, w) -> {
                                                 try {
                                                     Intent ext = new Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl));
+                                                    ext.addCategory(Intent.CATEGORY_BROWSABLE);
                                                     ext.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                                     activity.startActivity(ext);
                                                 } catch (Throwable ignored) {
@@ -163,6 +162,7 @@ public final class FbLiteSurfaceEngine {
                             }
                             try {
                                 Intent ext = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                                ext.addCategory(Intent.CATEGORY_BROWSABLE);
                                 ext.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                 activity.startActivity(ext);
                                 AuroraHookHealth.recordHookHit("fblite.external_browser");
@@ -176,6 +176,25 @@ public final class FbLiteSurfaceEngine {
             }
         }
         return false;
+    }
+
+    public static String extractBrowserTargetUrl(Intent in) {
+        if (in == null) return null;
+        String dataStr = in.getDataString();
+        if (dataStr != null && !dataStr.trim().isEmpty()) {
+            return dataStr.trim();
+        }
+        String[] extraKeys = {"BrowserLiteIntent.EXTRA_URI", "extra_url", "url"};
+        for (String key : extraKeys) {
+            try {
+                String val = in.getStringExtra(key);
+                if (val != null && !val.trim().isEmpty()) {
+                    return val.trim();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
     }
 
     public static void runDeclutterPass(Activity activity) {

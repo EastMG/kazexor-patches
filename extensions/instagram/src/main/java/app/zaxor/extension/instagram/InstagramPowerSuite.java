@@ -17,6 +17,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -26,7 +27,11 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -66,6 +71,7 @@ public final class InstagramPowerSuite {
     private static final String KEY_GUARD_FOLLOW = "ig_guard_follow";
     private static final String KEY_GUARD_CALL = "ig_guard_call";
     private static final String KEY_DM_VAULT_JSON = "ig_recalled_dm_entries";
+    private static final String TAG_INSTANTS_BAR = "kazexor_ig_instants_bar";
     private static final int MAX_DM_ENTRIES = 500;
     private static final int MAX_CAPTURED_URLS = 40;
 
@@ -95,6 +101,153 @@ public final class InstagramPowerSuite {
         while (CAPTURED_MEDIA_URLS.size() > MAX_CAPTURED_URLS) {
             CAPTURED_MEDIA_URLS.remove(CAPTURED_MEDIA_URLS.size() - 1);
         }
+    }
+
+    /**
+     * Passively observes high-resolution photo, video, Reels, QuickSnap/Instants, and voice-note CDN streams
+     * from TigonRequestBuilder (zero hardcoded obfuscated classes) whenever any media saver toggle is active.
+     */
+    public static void observeTigonMediaUrl(String rawUrl) {
+        if (rawUrl == null || !rawUrl.startsWith("https://")) return;
+        if (!isAnyMediaHarvestFeatureActive()) return;
+        String lower = rawUrl.toLowerCase(Locale.ROOT);
+        if (!lower.contains("cdninstagram.com") && !lower.contains("fbcdn.net")) return;
+        boolean isMedia = lower.contains(".mp4") || lower.contains(".jpg")
+                || lower.contains(".jpeg") || lower.contains(".webp")
+                || lower.contains(".m4a") || lower.contains(".aac");
+        if (isMedia) {
+            recordMediaUrl(rawUrl);
+        }
+    }
+
+    public static boolean isAnyMediaHarvestFeatureActive() {
+        return InstagramSettings.isFeatureActive(InstagramPatchFeature.HD_MEDIA_AVATAR_SAVER)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.SMART_NAMING_BATCH_SAVER)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.BATCH_CAROUSEL_MEDIA_SAVER)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.SAVE_INSTANTS_TO_GALLERY)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.SAVE_DM_PHOTOS_VIDEOS)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.SAVE_DM_VOICE_NOTES)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.SAVE_COMMENT_PHOTOS_GIFS)
+                || InstagramSettings.isFeatureActive(InstagramPatchFeature.FULL_HIGHLIGHT_ARCHIVER);
+    }
+
+    public static List<String> getCapturedMediaUrlsSnapshot() {
+        return new ArrayList<>(CAPTURED_MEDIA_URLS);
+    }
+
+    /**
+     * Issue #205: Attaches visible 1-tap Save Instant & Upload from Gallery pills whenever a verified
+     * QuickSnap / Instants surface (detected purely via resource entry names & class names, zero hex IDs) is active.
+     */
+    public static void syncInstantsActionOverlay(final Activity activity) {
+        if (activity == null || activity instanceof InstagramSettingsActivity) return;
+        Window w = activity.getWindow();
+        if (w == null || !(w.getDecorView() instanceof ViewGroup)) return;
+        ViewGroup decor = (ViewGroup) w.getDecorView();
+        View existing = decor.findViewWithTag(TAG_INSTANTS_BAR);
+
+        boolean canSave = InstagramSettings.isFeatureActive(InstagramPatchFeature.SAVE_INSTANTS_TO_GALLERY);
+        boolean canUpload = InstagramSettings.isFeatureActive(InstagramPatchFeature.UPLOAD_INSTANTS_FROM_GALLERY);
+        if ((!canSave && !canUpload) || !isQuickSnapSurfaceVisible(activity, decor, 0)) {
+            if (existing != null) decor.removeView(existing);
+            return;
+        }
+        if (existing != null) return;
+
+        final boolean vi = InstagramSettings.isVietnamese();
+        final float dp = activity.getResources().getDisplayMetrics().density;
+        LinearLayout bar = new LinearLayout(activity);
+        bar.setTag(TAG_INSTANTS_BAR);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable barBg = new GradientDrawable();
+        barBg.setColor(0xD80F172A);
+        barBg.setCornerRadius(20 * dp);
+        barBg.setStroke(Math.max(1, Math.round(dp)), 0x88E1306C);
+        bar.setBackground(barBg);
+        int padH = Math.round(10 * dp);
+        int padV = Math.round(6 * dp);
+        bar.setPadding(padH, padV, padH, padV);
+        bar.setElevation(8f * dp);
+
+        if (canSave) {
+            TextView saveBtn = new TextView(activity);
+            saveBtn.setText(vi ? "⬇ Lưu Instant" : "⬇ Save Instant");
+            saveBtn.setTextColor(Color.WHITE);
+            saveBtn.setTextSize(11.5f);
+            saveBtn.setTypeface(Typeface.DEFAULT_BOLD);
+            saveBtn.setPadding(Math.round(8 * dp), Math.round(4 * dp), Math.round(8 * dp), Math.round(4 * dp));
+            saveBtn.setOnClickListener(v -> saveLatestInstantOrOpenVault(activity, vi));
+            bar.addView(saveBtn);
+        }
+
+        if (canUpload) {
+            TextView upBtn = new TextView(activity);
+            upBtn.setText(vi ? "🖼 Tải ảnh lên" : "🖼 Gallery Upload");
+            upBtn.setTextColor(0xFF38BDF8);
+            upBtn.setTextSize(11.5f);
+            upBtn.setTypeface(Typeface.DEFAULT_BOLD);
+            upBtn.setPadding(Math.round(8 * dp), Math.round(4 * dp), Math.round(8 * dp), Math.round(4 * dp));
+            upBtn.setOnClickListener(v -> launchGalleryUploadForInstants(activity, vi));
+            bar.addView(upBtn);
+        }
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+        lp.bottomMargin = Math.round(108 * dp);
+        decor.addView(bar, lp);
+    }
+
+    public static void saveLatestInstantOrOpenVault(final Activity activity, final boolean vi) {
+        if (activity == null || activity.isFinishing()) return;
+        if (CAPTURED_MEDIA_URLS.size() == 1) {
+            downloadMediaToGallery(activity, CAPTURED_MEDIA_URLS.get(0), vi);
+        } else {
+            openMediaSaverDialog(activity, vi);
+        }
+    }
+
+    public static void launchGalleryUploadForInstants(final Activity activity, final boolean vi) {
+        if (activity == null || activity.isFinishing()) return;
+        try {
+            Intent pick = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            pick.setType("image/*");
+            activity.startActivity(Intent.createChooser(pick,
+                    vi ? "Chọn ảnh Thư viện cho Instants / QuickSnap" : "Pick Gallery Photo for Instants"));
+        } catch (Throwable ignored) {
+            Toast.makeText(activity,
+                    vi ? "Không mở được Thư viện ảnh trên thiết bị này" : "Could not open device Gallery picker",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static boolean isQuickSnapSurfaceVisible(Context ctx, View v, int depth) {
+        if (v == null || depth > 14 || v.getVisibility() != View.VISIBLE) return false;
+        String cls = v.getClass().getName().toLowerCase(Locale.ROOT);
+        if (cls.contains("quicksnap")) return true;
+        int id = v.getId();
+        if (id != View.NO_ID) {
+            try {
+                String entry = ctx.getResources().getResourceEntryName(id);
+                if (entry != null) {
+                    String low = entry.toLowerCase(Locale.ROOT);
+                    if (low.contains("quicksnap") || low.contains("instants_midcard")
+                            || "universal_creation_menu_instants".equals(low)) {
+                        return true;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            int n = Math.min(vg.getChildCount(), 36);
+            for (int i = 0; i < n; i++) {
+                if (isQuickSnapSurfaceVisible(ctx, vg.getChildAt(i), depth + 1)) return true;
+            }
+        }
+        return false;
     }
 
     public static void openMediaSaverDialog(final Activity activity, final boolean vi) {

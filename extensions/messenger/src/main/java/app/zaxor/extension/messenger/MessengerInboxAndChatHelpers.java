@@ -893,13 +893,25 @@ public final class MessengerInboxAndChatHelpers {
         return expandedHeight;
     }
 
-    public static void adoptPreviewTapLayer(View tapLayer) {
+    public static void adoptPreviewTapLayer(final View tapLayer) {
         if (tapLayer == null) return;
         if (MessengerSettings.isActive(MessengerPatchFeature.KEEP_TAPS_IN_CHAT_PREVIEW)) {
+            neutralizePreviewDismissClick(tapLayer);
+            tapLayer.post(() -> {
+                if (MessengerSettings.isActive(MessengerPatchFeature.KEEP_TAPS_IN_CHAT_PREVIEW)) {
+                    neutralizePreviewDismissClick(tapLayer);
+                }
+            });
+        }
+    }
+
+    private static void neutralizePreviewDismissClick(View tapLayer) {
+        try {
+            tapLayer.setOnClickListener(null);
             tapLayer.setClickable(false);
             tapLayer.setFocusable(false);
             tapLayer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
+        } catch (Throwable ignored) {}
     }
 
     public static boolean isKeepTapsInPreviewEnabled() {

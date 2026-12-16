@@ -12,6 +12,7 @@
 package app.zaxor.extension.capcut;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -23,6 +24,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,16 +49,16 @@ public final class CapCutSettingsDialog {
         String hostVer = AuroraHubChrome.resolveHostVersion(context);
         String[] changelog = vi
                 ? new String[]{
-                        "Giao diện Aurora v6.0 Glassmorphism cho CapCut 20.5.0 với kiểm soát isApplied nghiêm ngặt",
-                        "22 bản vá Clean-Room: Bỏ qua Splash Ad khởi động nóng, Gỡ kiểm tra Watermark, Lưới căn khung 9:16",
-                        "Timeline 120Hz, Giữ sáng màn hình khi xuất 4K, Nền đen OLED, Màng lọc đêm & Dọn cache an toàn",
-                        "Khóa sinh trắc học bảo vệ dự án kín & Cài song song CapCut X0R không cần Root"
+                        "Giao diện Aurora v6.0 Glassmorphism cho CapCut 20.6.0 với kiểm soát isApplied nghiêm ngặt",
+                        "Tự tắt đoạn kết mặc định (Epilogue), chặn Splash Ad & HubAd nội bộ, làm sạch link chia sẻ",
+                        "Khung căn an toàn đa nền tảng (TikTok/Reels 4:5/Shorts/SMPTE), Timeline 120Hz & Bảo vệ nhiệt 4K",
+                        "Sao lưu bản nháp .ZIP cục bộ, Khóa sinh trắc học & Cài song song CapCut X0R không cần Root"
                 }
                 : new String[]{
-                        "Aurora v6.0 Glassmorphism Hub for CapCut 20.5.0 with strict isApplied gating",
-                        "22 Clean-Room patches: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Grid",
-                        "120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Night Dimmer & Safe Cache Cleaner",
-                        "Biometric Project Vault Lock & Side-by-Side Clone coexistence (100% non-root)"
+                        "Aurora v6.0 Glassmorphism Hub for CapCut 20.6.0 with strict isApplied gating",
+                        "Free-Tier Default Ending Epilogue Auto-Off, Hot-Start Splash & HubAd Blocker, Share Link Sanitizer",
+                        "Multi-Platform NLE Safe-Zone Studio (TikTok/Reels 4:5/Shorts/SMPTE), 120Hz & Scoped 4K Thermal Guard",
+                        "Local Draft .ZIP Snapshot Archiver, Biometric Vault Lock & Side-by-Side Clone (100% non-root)"
                 };
         return new AuroraTokens.BrandSpec(
                 "CapCut X0R",
@@ -136,16 +138,59 @@ public final class CapCutSettingsDialog {
                     CapCutRuntime.syncFloatingPill(activity);
                 }));
 
+        if (CapCutSettings.isApplied(CapCutPatchFeature.SAFE_ZONE_OVERLAY)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "📐 Chọn khung Safe-Zone (" + formatSafeZoneLabel(CapCutSettings.getSafeZonePreset(), true) + ")"
+                            : "📐 Select Safe-Zone Preset (" + formatSafeZoneLabel(CapCutSettings.getSafeZonePreset(), false) + ")",
+                    1, v -> showSafeZonePresetPicker(activity, dialog, onDismiss)));
+        }
+
+        if (CapCutSettings.isApplied(CapCutPatchFeature.EXPORT_BITRATE_REFERENCE)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "📊 Bảng chuẩn Bitrate & Dung lượng 1080p/2K/4K"
+                            : "📊 Social Bitrate & Export Size Reference Studio",
+                    1, v -> showBitrateReferenceDialog(activity)));
+        }
+
+        if (CapCutSettings.isApplied(CapCutPatchFeature.DRAFT_LOCAL_BACKUP)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "💾 Tạo bản sao lưu Metadata Dự án nháp (.ZIP)"
+                            : "💾 Archive Local Draft Metadata Snapshot (.ZIP)",
+                    1, v -> {
+                        Toast.makeText(activity,
+                                vi ? "Đang đóng gói snapshot dự án nháp..." : "Archiving local draft metadata snapshot...",
+                                Toast.LENGTH_SHORT).show();
+                        new Thread(() -> {
+                            final File zip = CapCutRuntime.archiveLocalDraftMetadataZip(activity.getApplicationContext());
+                            activity.runOnUiThread(() -> Toast.makeText(activity,
+                                    zip != null
+                                            ? (vi ? "✅ Đã lưu snapshot: " + zip.getAbsolutePath()
+                                            : "✅ Draft snapshot saved: " + zip.getAbsolutePath())
+                                            : (vi ? "⚠️ Không thể ghi tệp sao lưu" : "⚠️ Could not write draft archive"),
+                                    Toast.LENGTH_LONG).show());
+                        }, "zaxor-cc-draft-zip").start();
+                    }));
+        }
+
         content.addView(AuroraComponents.makeButton(activity, p,
-                vi ? "🧪 Mở Menu Ẩn CapCut Mediation Debugger" : "🧪 Open Hidden CapCut Mediation Debugger",
+                vi ? "🧪 Mở Phòng Chẩn Đoán Nội Bộ CapCut" : "🧪 Open CapCut Native Developer Diagnostics",
                 1, v -> {
-                    try {
-                        Intent i = new Intent();
-                        i.setClassName(activity.getPackageName(), "com.applovin.mediation.MaxDebuggerActivity");
-                        activity.startActivity(i);
-                    } catch (Throwable ignored) {
-                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden debugger restricted on this build", Toast.LENGTH_SHORT).show();
+                    String[] candidates = new String[]{
+                            "com.vega.libdeveloper.nativesettings.DeveloperActivity",
+                            "com.vega.nativesettings.BaseNewDeveloperActivity",
+                            "com.applovin.mediation.MaxDebuggerActivity"
+                    };
+                    for (String target : candidates) {
+                        try {
+                            Intent i = new Intent();
+                            i.setClassName(activity.getPackageName(), target);
+                            activity.startActivity(i);
+                            return;
+                        } catch (Throwable ignored) {}
                     }
+                    Toast.makeText(activity,
+                            vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden diagnostics restricted on this build",
+                            Toast.LENGTH_SHORT).show();
                 }));
 
         for (CapCutPatchFeature.Section sec : CapCutPatchFeature.Section.values()) {
@@ -177,5 +222,57 @@ public final class CapCutSettingsDialog {
             dialog.setOnDismissListener(d -> onDismiss.run());
         }
         dialog.show();
+    }
+
+    private static String formatSafeZoneLabel(String preset, boolean vi) {
+        if (CapCutSettings.SAFE_ZONE_REELS.equals(preset)) return "Reels 9:16 + 4:5";
+        if (CapCutSettings.SAFE_ZONE_SHORTS.equals(preset)) return "YouTube Shorts";
+        if (CapCutSettings.SAFE_ZONE_SMPTE.equals(preset)) return vi ? "Chuẩn SMPTE 90/80%" : "SMPTE 90/80%";
+        return "TikTok 9:16";
+    }
+
+    private static void showSafeZonePresetPicker(final Activity activity, final Dialog parentDialog, final Runnable onDismiss) {
+        final boolean vi = CapCutSettings.isVietnamese();
+        final String[] keys = new String[]{
+                CapCutSettings.SAFE_ZONE_TIKTOK,
+                CapCutSettings.SAFE_ZONE_REELS,
+                CapCutSettings.SAFE_ZONE_SHORTS,
+                CapCutSettings.SAFE_ZONE_SMPTE
+        };
+        final String[] labels = new String[]{
+                "TikTok 9:16 (Right Icons + Bottom Caption Deck)",
+                "Instagram Reels 9:16 + 4:5 Central Profile Crop",
+                "YouTube Shorts 9:16 (Engagement Rail + Subscribe Deck)",
+                "Broadcast SMPTE RP 2046-2 (90% Action / 80% Title Safe)"
+        };
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Chọn khung Safe-Zone phòng dựng" : "Select NLE Safe-Zone Preset")
+                .setItems(labels, (d, which) -> {
+                    CapCutSettings.setSafeZonePreset(keys[which]);
+                    CapCutRuntime.syncSafeZoneOverlay(activity);
+                    parentDialog.dismiss();
+                    show(activity, onDismiss);
+                })
+                .show();
+    }
+
+    private static void showBitrateReferenceDialog(Activity activity) {
+        boolean vi = CapCutSettings.isVietnamese();
+        String body = vi
+                ? "• TikTok / Reels / Shorts (1080×1920 · 30fps): H.264 12–16 Mbps (~105 MB/phút) chống nén lại\n"
+                + "• Reels / TikTok HDR mượt (1080×1920 · 60fps): H.264/HEVC 18–24 Mbps (~150 MB/phút)\n"
+                + "• YouTube 2K QHD (2560×1440 · 60fps): HEVC 30–40 Mbps (~260 MB/phút)\n"
+                + "• Master Archive 4K UHD (3840×2160 · 60fps): HEVC 55–75 Mbps (~480 MB/phút)\n\n"
+                + "Mẹo: Tránh bật làm nét AI quá 15% trước khi tải lên TikTok/Reels để không bị vỡ hạt cạnh chữ."
+                : "• TikTok / Reels / Shorts (1080×1920 · 30fps): H.264 12–16 Mbps (~105 MB/min) avoids re-compression blur\n"
+                + "• High-Motion Vertical (1080×1920 · 60fps): H.264/HEVC 18–24 Mbps (~150 MB/min)\n"
+                + "• YouTube 2K QHD (2560×1440 · 60fps): HEVC 30–40 Mbps (~260 MB/min)\n"
+                + "• Master Archive 4K UHD (3840×2160 · 60fps): HEVC 55–75 Mbps (~480 MB/min)\n\n"
+                + "Tip: Keep sharpening <= 15% on 9:16 exports to prevent social encoder ringing artifacts.";
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Bảng chuẩn Bitrate & Dung lượng xuất" : "Social Bitrate & Export Reference")
+                .setMessage(body)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 }

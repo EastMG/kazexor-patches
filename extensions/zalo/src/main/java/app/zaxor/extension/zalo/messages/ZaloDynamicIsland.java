@@ -184,27 +184,33 @@ public final class ZaloDynamicIsland {
                 return notification;
             }
 
-            // #242: Never request promoted-ongoing or render an in-app capsule during an incoming
-            // ringing full-screen call, because MagicOS pops a system Capsule consent dialog over
-            // the ringing screen whose buttons get blocked by Android's obscured-touch protection.
+            // #242: Because we already returned early above whenever API 36+ canPostPromoted() is
+            // false, reaching here means the user has ALREADY granted Magic Capsule / Live Updates
+            // permission (no system consent dialog can pop). Attach promoted metadata to ringing
+            // calls so swiping up the incoming call popup collapses cleanly into the Dynamic Island
+            // capsule, while still keeping the in-app overlay dismissed during ringing.
             boolean isRingingCall = isCall && (notification.fullScreenIntent != null
                     || !isOngoingCallStatus(notification, title, body));
             if (isRingingCall) {
+                extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
+                extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, true));
+                if (notification.tickerText == null || notification.tickerText.length() == 0) {
+                    notification.tickerText = title + ": " + body;
+                }
                 MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
                 return notification;
             }
 
-            // #242: MagicOS can hide inline reply on promoted messages. Keep the native
-            // popup intact while still allowing the separate in-app capsule below.
-            if (isCall || !hasInlineReply(notification)) {
-                extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
-                extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, isCall));
-                if (!isCall && Build.VERSION.SDK_INT >= 36) {
-                    notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
-                }
-                if (notification.tickerText == null || notification.tickerText.length() == 0) {
-                    notification.tickerText = title + ": " + body;
-                }
+            // #242: Promote both calls and incoming messages into the system Dynamic Island /
+            // Magic Capsule once promoted permission is granted so heads-up message popups collapse
+            // into the capsule pill instead of disappearing into a plain status-bar icon.
+            extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
+            extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, isCall));
+            if (!isCall && Build.VERSION.SDK_INT >= 36) {
+                notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
+            }
+            if (notification.tickerText == null || notification.tickerText.length() == 0) {
+                notification.tickerText = title + ": " + body;
             }
 
             // Issue #222: Once the user picks up a call (ZmInCallActivity / GroupCallActivity) or

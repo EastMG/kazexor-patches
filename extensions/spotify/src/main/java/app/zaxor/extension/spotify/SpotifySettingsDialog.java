@@ -485,6 +485,11 @@ public final class SpotifySettingsDialog extends Dialog {
                     v -> SpotifyAudiophileApexSuite.openLrclibDialog(host, isVi())));
             count++;
         }
+        if (SpotifySettings.isApplied(SpotifyPatchFeature.PODCAST_SPONSORS)) {
+            strip.addView(makeStudioChip(t("SponsorBlock", "Mục SponsorBlock"),
+                    v -> PodcastSponsors.openCategoriesDialog(host, isVi())));
+            count++;
+        }
 
         if (count == 0) return null;
         hsv.addView(strip);

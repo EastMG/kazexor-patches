@@ -157,4 +157,23 @@ public class FbLiteExtensionTest {
         assertFalse(FbLiteSurfaceEngine.isSponsoredSurfaceText("Movie Clips · Follow"));
         assertFalse(FbLiteSurfaceEngine.isSponsoredSurfaceText("The legendary soundtrack of Pacific Rim explained"));
     }
+
+    @Test
+    public void telemetryAndBackExitHooksRespectAppliedAndMasterPause() {
+        assertEquals(50, FbLitePatchFeature.values().length);
+        assertFalse(FbLiteHooks.shouldBlockTelemetry());
+        assertFalse(FbLiteHooks.shouldInterceptBackPress());
+
+        FbLiteSettings.markApplied(FbLitePatchFeature.TELEMETRY_OXYGEN_SHIELD.id);
+        assertTrue(FbLiteHooks.shouldBlockTelemetry());
+
+        FbLiteSettings.markApplied(FbLitePatchFeature.DOUBLE_BACK_EXIT.id);
+        assertFalse(FbLiteHooks.shouldInterceptBackPress());
+        FbLiteSettings.setFeatureEnabled(FbLitePatchFeature.DOUBLE_BACK_EXIT, true);
+        assertTrue(FbLiteHooks.shouldInterceptBackPress());
+
+        FbLiteSettings.setMasterPaused(true);
+        assertFalse(FbLiteHooks.shouldBlockTelemetry());
+        assertFalse(FbLiteHooks.shouldInterceptBackPress());
+    }
 }

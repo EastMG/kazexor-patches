@@ -1,6 +1,6 @@
 # KazeXor REA Cross-App Architecture Baseline
 
-Generated: 2026-12-15 18:28 UTC
+Generated: 2026-12-15 20:07 UTC
 
 ## Per-App Entry Points & Module Overview
 

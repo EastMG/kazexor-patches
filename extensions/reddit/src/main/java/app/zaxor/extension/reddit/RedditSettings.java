@@ -25,6 +25,14 @@ public final class RedditSettings {
     public static final String KEY_SAFE_MODE = "rd_safe_mode";
     public static final String KEY_FLOATING_PILL = "rd_floating_pill";
     public static final String KEY_DIMMER_ALPHA = "rd_dimmer_alpha";
+    public static final String KEY_MUTED_KEYWORDS = "rd_muted_keywords";
+    public static final String KEY_MUTED_SUBREDDITS = "rd_muted_subreddits";
+    public static final String KEY_MUTED_FLAIRS = "rd_muted_flairs";
+    public static final String KEY_MUTED_DOMAINS = "rd_muted_domains";
+    public static final String KEY_LOCAL_USER_TAGS = "rd_local_user_tags";
+    public static final String KEY_SHARE_HOST_MODE = "rd_share_host_mode";
+    public static final String KEY_BLOCK_SCREENSHOT_POPUP = "rd_block_screenshot_popup";
+    public static final String KEY_INCOGNITO_CLIPBOARD = "rd_incognito_clipboard";
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -105,6 +113,98 @@ public final class RedditSettings {
     public static int getDimmerAlpha() {
         SharedPreferences p = prefs;
         return p != null ? Math.max(10, Math.min(75, p.getInt(KEY_DIMMER_ALPHA, 30))) : 30;
+    }
+
+    public static Context getAppContext() {
+        return appContext;
+    }
+
+    public static String getMutedKeywordsSpec() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_MUTED_KEYWORDS, "") : "";
+    }
+
+    public static void setMutedKeywordsSpec(String spec) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_MUTED_KEYWORDS, spec != null ? spec : "").apply();
+    }
+
+    public static String getMutedSubredditsSpec() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_MUTED_SUBREDDITS, "") : "";
+    }
+
+    public static void setMutedSubredditsSpec(String spec) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_MUTED_SUBREDDITS, spec != null ? spec : "").apply();
+    }
+
+    public static String getMutedFlairsSpec() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_MUTED_FLAIRS, "") : "";
+    }
+
+    public static void setMutedFlairsSpec(String spec) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_MUTED_FLAIRS, spec != null ? spec : "").apply();
+    }
+
+    public static String getMutedDomainsSpec() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_MUTED_DOMAINS, "") : "";
+    }
+
+    public static void setMutedDomainsSpec(String spec) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_MUTED_DOMAINS, spec != null ? spec : "").apply();
+    }
+
+    public static String getLocalUserTagsSpec() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_LOCAL_USER_TAGS, "") : "";
+    }
+
+    public static void setLocalUserTagsSpec(String spec) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_LOCAL_USER_TAGS, spec != null ? spec : "").apply();
+    }
+
+    public static String getShareHostRewriteMode() {
+        SharedPreferences p = prefs;
+        String mode = p != null ? p.getString(KEY_SHARE_HOST_MODE, "off") : "off";
+        return mode != null ? mode : "off";
+    }
+
+    public static void setShareHostRewriteMode(String mode) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_SHARE_HOST_MODE, mode != null ? mode : "off").apply();
+    }
+
+    public static boolean isBlockScreenshotPopupEnabled() {
+        SharedPreferences p = prefs;
+        if (p != null && p.contains(KEY_BLOCK_SCREENSHOT_POPUP)) {
+            return p.getBoolean(KEY_BLOCK_SCREENSHOT_POPUP, false);
+        }
+        return isActive(RedditPatchFeature.SHAKE_REPORT_SILENCER)
+                || isActive(RedditPatchFeature.RECENTS_PRIVACY_VEIL);
+    }
+
+    public static void setBlockScreenshotPopupEnabled(boolean enabled) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putBoolean(KEY_BLOCK_SCREENSHOT_POPUP, enabled).apply();
+    }
+
+    public static boolean isIncognitoClipboardEnabled() {
+        SharedPreferences p = prefs;
+        if (p != null && p.contains(KEY_INCOGNITO_CLIPBOARD)) {
+            return p.getBoolean(KEY_INCOGNITO_CLIPBOARD, false);
+        }
+        return isActive(RedditPatchFeature.ANONYMOUS_BROWSING_TOGGLE);
+    }
+
+    public static void setIncognitoClipboardEnabled(boolean enabled) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putBoolean(KEY_INCOGNITO_CLIPBOARD, enabled).apply();
     }
 
     static void clearTestState() {

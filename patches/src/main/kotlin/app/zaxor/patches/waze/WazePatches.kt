@@ -25,7 +25,9 @@ import app.zaxor.patches.waze.shared.WazeConstants.PACKAGE_NAME
 import app.zaxor.patches.waze.shared.WazeConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.waze.shared.WazeFeatureId
 import app.zaxor.patches.waze.shared.ensureWazeAppCreateHook
+import app.zaxor.patches.waze.shared.ensureWazeAudioDuckingHook
 import app.zaxor.patches.waze.shared.ensureWazeBrowserHook
+import app.zaxor.patches.waze.shared.ensureWazeNativeAdShieldHook
 import app.zaxor.patches.waze.shared.ensureWazeTelemetryHook
 import app.zaxor.patches.waze.shared.markWazeFeatureApplied
 import org.w3c.dom.Element
@@ -135,12 +137,12 @@ val wzMediaPowerToolsSuitePatch = bytecodePatch(
     }
 }
 
-// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+// ── 4 / 8 · OLED Display & Hardware Studio ───────────────────────────────────
 
 @Suppress("unused")
 val wzOledHardwareStudioPatch = bytecodePatch(
     name = "Waze OLED Display & Hardware Studio",
-    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -160,6 +162,52 @@ val wzOledHardwareStudioPatch = bytecodePatch(
         markWazeFeatureApplied(WazeFeatureId.LOW_BATTERY_OLED_SAVER)
         markWazeFeatureApplied(WazeFeatureId.SMOOTH_120HZ_MAP_PANNING)
         markWazeFeatureApplied(WazeFeatureId.HIGHWAY_OLED_ANTIBURNIN)
+    }
+}
+
+// ── 5 / 8 · Native Takeover Ad Shield & Universal Geo-URI Bridge ─────────────
+
+@Suppress("unused")
+val wzNativeTakeoverAdAndGeoBridgePatch = bytecodePatch(
+    name = "Waze Native Takeover Ad Shield & Geo-URI Bridge",
+    description = "Blocks zero-speed red-light takeover banners at the native JNI boundary (AdsNativeManagerBase.showAdvertisementTakeoverJNI), sanitizes SimpleWebActivity webviews post-super, and converts waze.com/ul?ll=lat,lon links into universal RFC 5870 geo: URIs.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(wzCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureWazeNativeAdShieldHook()
+        ensureWazeBrowserHook()
+        markWazeFeatureApplied(WazeFeatureId.STOP_AD_PIN_HIDER)
+        markWazeFeatureApplied(WazeFeatureId.HIDE_PARTNER_PROMO_POPUPS)
+        markWazeFeatureApplied(WazeFeatureId.GEO_URI_SHARE_CONVERTER)
+        markWazeFeatureApplied(WazeFeatureId.CLEAN_ETA_SHARE_URL)
+        markWazeFeatureApplied(WazeFeatureId.LINK_SANITIZER)
+    }
+}
+
+// ── 6 / 8 · Mirrored Windshield HUD, Thermal & Burn-In Guard Studio ──────────
+
+@Suppress("unused")
+val wzWindshieldHudAndThermalStudioPatch = bytecodePatch(
+    name = "Waze Mirrored Windshield HUD, Thermal & Burn-In Studio",
+    description = "Adds a mirrored (scaleX = -1f) #000000 OLED Night Windshield HUD projector with 4 cockpit palettes, >= 43.0°C dashboard battery overheat guard, OLED burn-in pixel-shift dimmer, and smooth voice audio-ducking clarity.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(wzCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureWazeAudioDuckingHook()
+        markWazeFeatureApplied(WazeFeatureId.MIRRORED_WINDSHIELD_HUD)
+        markWazeFeatureApplied(WazeFeatureId.HUD_COCKPIT_SPEEDOMETER)
+        markWazeFeatureApplied(WazeFeatureId.THERMAL_SAFETY_MONITOR)
+        markWazeFeatureApplied(WazeFeatureId.LONG_TRIP_HEAT_ALERT)
+        markWazeFeatureApplied(WazeFeatureId.HIGHWAY_OLED_ANTIBURNIN)
+        markWazeFeatureApplied(WazeFeatureId.VOICE_CLARITY_AUDIO_DUCK)
     }
 }
 

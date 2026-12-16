@@ -7,19 +7,46 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/capcut/shared/CapCutHookEngine.kt
-// Kotlin / Morphe Patcher / Clean-Room CapCut 20.5.0 bytecode hook helpers
+// Kotlin / Morphe Patcher / Clean-Room CapCut 20.6.0 VerifyError-safe & Section-22-compliant bytecode hooks
 
 package app.zaxor.patches.capcut.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.zaxor.patches.capcut.shared.CapCutConstants.AI_CLIPPER_GUIDE_POPUP_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.AI_VOICE_GUIDE_POPUP_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.APPLOVIN_FULLSCREEN_ACTIVITY
 import app.zaxor.patches.capcut.shared.CapCutConstants.APPLOVIN_IMMERSIVE_ACTIVITY
 import app.zaxor.patches.capcut.shared.CapCutConstants.APP_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.AUTO_BACKUP_BANNER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.AUTO_BACKUP_BANNER_V2_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.BUSINESS_AD_LOADER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.DELETE_EPILOGUE_DIALOG_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.EXPORT_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.HOME_BOT_BANNER_FRAGMENT_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.HOOKS_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.HUB_INTERSTITIAL_AD_LOADER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.HUB_MIX_NATIVE_AD_LOADER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.HUB_NATIVE_AD_LOADER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.IMAGE_EXPORT_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.INTENT_SHARE_COMPONENT_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.ITEM_TRACK_LAYOUT_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.LYNX_VIDEO_DOCKER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.LYNX_VIDEO_GUI_DOCKER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.MULTI_TRACK_LAYOUT_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.NATIVE_SIMPLE_VIDEO_PLAYER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.RESEARCH_WEB_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.SPLASH_AD_ACTIVITY
-import app.zaxor.patches.capcut.shared.CapCutConstants.WATERMARK_CONFIG_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.TRANS_WEB_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.VIBRATE_UTIL_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.VIDEO_HOST_PROXY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.WEB_ACTIVITY_CLASS
+import app.zaxor.patches.shared.injectSafeBooleanOverrideAtEntry
+import app.zaxor.patches.shared.injectSafeFeatureMarker
+import app.zaxor.patches.shared.injectSafePostSuperOnCreateInterceptor
+import app.zaxor.patches.shared.injectSafeVoidGuardAtEntry
+import app.zaxor.patches.shared.isParamIntactBefore
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal fun BytecodePatchContext.ensureCapCutAppCreateHook() {
@@ -42,47 +69,51 @@ internal fun BytecodePatchContext.ensureCapCutAppCreateHook() {
 }
 
 internal fun BytecodePatchContext.markCapCutFeatureApplied(featureId: String) {
-    val appCls = mutableClassDefByOrNull(APP_CLASS) ?: return
-    val target = appCls.methods.firstOrNull {
-        it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
-    } ?: appCls.methods.firstOrNull {
-        it.name == "attachBaseContext" && it.returnType == "V" && it.implementation != null
-    } ?: return
-    val insns = target.implementation!!.instructions
-    val returnIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }.takeIf { it >= 0 } ?: 0
-    target.addInstructions(
-        returnIdx,
-        """
-            const-string v0, "$featureId"
-            invoke-static {v0}, $HOOKS_CLASS->markFeatureApplied(Ljava/lang/String;)V
-        """.trimIndent(),
-    )
+    injectSafeFeatureMarker(APP_CLASS, HOOKS_CLASS, "markFeatureApplied", featureId)
 }
 
-internal fun BytecodePatchContext.ensureWatermarkConfigGuardHook() {
-    val wmCls = mutableClassDefByOrNull(WATERMARK_CONFIG_CLASS) ?: return
-    for (m in wmCls.methods) {
-        if ((m.name == "enableExportCheck" || m.name == "enableUseCheck") &&
-            m.returnType == "Z" &&
-            m.parameterTypes.isEmpty() &&
-            m.implementation != null
-        ) {
-            val already = m.implementation!!.instructions.any {
-                it.toString().contains("CapCutHooks;->shouldBypassWatermarkCheck")
-            }
-            if (already) continue
-            m.addInstructionsWithLabels(
+/**
+ * Clean-room free-tier Epilogue ("Default Ending") hooks replacing removed Section 22 subscriptionapi hooks.
+ * Hooks verified CapCut 20.6.0 targets:
+ * - `Lcom/vega/edit/video/view/MultiTrackLayout;->setNeedEpilogue(Z)V`
+ * - `Lcom/vega/edit/video/view/MultiTrackLayout;->setEpilogueEnable(Z)V`
+ * - `Lcom/vega/edit/video/view/ItemTrackLayout;->setEpilogueEnable(Z)V`
+ * - `Lcom/vega/nativesettings/DeleteEpilogueTipDialog;->show()V`
+ */
+internal fun BytecodePatchContext.ensureDefaultEpilogueGuardHook() {
+    val epilogueTargets = listOf(
+        MULTI_TRACK_LAYOUT_CLASS to setOf("setNeedEpilogue", "setEpilogueEnable"),
+        ITEM_TRACK_LAYOUT_CLASS to setOf("setEpilogueEnable"),
+    )
+    for ((clsName, methodNames) in epilogueTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (AccessFlags.STATIC.isSet(m.accessFlags)) continue
+            if (m.name !in methodNames || m.returnType != "V") continue
+            if (m.parameterTypes.size != 1 || m.parameterTypes[0].toString() != "Z") continue
+            val impl = m.implementation ?: continue
+            if (impl.instructions.any { it.toString().contains("CapCutHooks;->filterEpilogueEnabled") }) continue
+            // Rewrites boolean parameter p1 in-place (0 local scratch registers required).
+            m.addInstructions(
                 0,
                 """
-                    invoke-static {}, $HOOKS_CLASS->shouldBypassWatermarkCheck()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_cc_allow_wm
-                    const/4 v0, 0x0
-                    return v0
-                    :zaxor_cc_allow_wm
-                    nop
+                    invoke-static/range {p1 .. p1}, $HOOKS_CLASS->filterEpilogueEnabled(Z)Z
+                    move-result p1
                 """.trimIndent(),
             )
+        }
+    }
+
+    val dialogCls = mutableClassDefByOrNull(DELETE_EPILOGUE_DIALOG_CLASS)
+    if (dialogCls != null) {
+        for (m in dialogCls.methods) {
+            if (m.name == "show" && m.returnType == "V" && m.parameterTypes.isEmpty()) {
+                m.injectSafeVoidGuardAtEntry(
+                    HOOKS_CLASS,
+                    "shouldSuppressDeleteEpilogueDialog",
+                    "zaxor_cc_allow_epilogue_dlg",
+                )
+            }
         }
     }
 }
@@ -97,44 +128,13 @@ internal fun BytecodePatchContext.ensureSplashAndAdActivityHook() {
                 it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
                 it.implementation != null
         } ?: continue
-        val already = onCreate.implementation!!.instructions.any {
-            it.toString().contains("CapCutHooks;->interceptSplashOrFullscreenAd")
-        }
-        if (already) continue
-        onCreate.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static/range {p0 .. p0}, $HOOKS_CLASS->interceptSplashOrFullscreenAd(Landroid/app/Activity;)Z
-                move-result v0
-                if-eqz v0, :zaxor_cc_allow_ad
-                return-void
-                :zaxor_cc_allow_ad
-                nop
-            """.trimIndent(),
+        val lbl = "zaxor_cc_allow_ad_" + clsName.hashCode().and(0xFFFF)
+        onCreate.injectSafePostSuperOnCreateInterceptor(
+            HOOKS_CLASS,
+            "interceptSplashOrFullscreenAd",
+            lbl,
+            "interceptSplashOrFullscreenAdFallback",
         )
-    }
-}
-
-internal fun BytecodePatchContext.ensurePainterWatermarkHook() {
-    val cls = mutableClassDefByOrNull("Lcom/bytedance/ies/painter/sdk/impl/PainterLayerImpl;") ?: return
-    for (m in cls.methods) {
-        if (m.returnType == "V" &&
-            m.parameterTypes.any { it.toString().contains("WaterMarkConfig;") } &&
-            m.implementation != null
-        ) {
-            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->shouldSuppressWatermarkFilter") }) continue
-            m.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldSuppressWatermarkFilter()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_cc_allow_wmf
-                    return-void
-                    :zaxor_cc_allow_wmf
-                    nop
-                """.trimIndent(),
-            )
-        }
     }
 }
 
@@ -149,19 +149,176 @@ internal fun BytecodePatchContext.ensureCapCutSdkTelemetryAndAdShieldHook() {
         val cls = mutableClassDefByOrNull(clsName) ?: continue
         for (m in cls.methods) {
             if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
-            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->shouldSuppressTelemetry") }) continue
-            val lbl = "zaxor_cc_allow_" + m.name.hashCode().and(0xFFFF)
-            m.addInstructionsWithLabels(
+            val lbl = "zaxor_cc_allow_" + (clsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldSuppressTelemetry", lbl)
+        }
+    }
+
+    // Verified ByteDance internal HubAd & BusinessAd loaders in CapCut 20.6.0
+    val internalAdLoaders = listOf(
+        HUB_NATIVE_AD_LOADER_CLASS,
+        HUB_INTERSTITIAL_AD_LOADER_CLASS,
+        HUB_MIX_NATIVE_AD_LOADER_CLASS,
+        BUSINESS_AD_LOADER_CLASS,
+    )
+    for (clsName in internalAdLoaders) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name == "<init>" || m.name == "<clinit>" || m.returnType != "V" || m.implementation == null) continue
+            if (AccessFlags.ABSTRACT.isSet(m.accessFlags) || AccessFlags.SYNTHETIC.isSet(m.accessFlags)) continue
+            val lbl = "zaxor_cc_hubad_" + (clsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldBlockInternalAds", lbl)
+        }
+    }
+
+    // HomeBotBannerFragment promo banner suppression
+    val bannerFrag = mutableClassDefByOrNull(HOME_BOT_BANNER_FRAGMENT_CLASS)
+    val onViewCreated = bannerFrag?.methods?.firstOrNull {
+        it.name == "onViewCreated" &&
+            it.returnType == "V" &&
+            it.parameterTypes.size == 2 &&
+            it.parameterTypes[0].toString() == "Landroid/view/View;" &&
+            it.implementation != null
+    }
+    if (onViewCreated != null &&
+        onViewCreated.implementation!!.instructions.none { it.toString().contains("CapCutHooks;->onHomeBannerViewCreated") }
+    ) {
+        onViewCreated.addInstructions(
+            0,
+            """
+                invoke-static/range {p1 .. p1}, $HOOKS_CLASS->onHomeBannerViewCreated(Landroid/view/View;)V
+            """.trimIndent(),
+        )
+    }
+}
+
+internal fun BytecodePatchContext.ensureShareAndWebLinkSanitizerHook() {
+    // 1. IntentShareComponent->c(Landroid/content/Intent;)Landroid/content/Intent;
+    val shareCls = mutableClassDefByOrNull(INTENT_SHARE_COMPONENT_CLASS)
+    if (shareCls != null) {
+        for (m in shareCls.methods) {
+            if (AccessFlags.STATIC.isSet(m.accessFlags)) continue
+            if (m.returnType == "Landroid/content/Intent;" &&
+                m.parameterTypes.size == 1 &&
+                m.parameterTypes[0].toString() == "Landroid/content/Intent;" &&
+                m.implementation != null
+            ) {
+                if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->sanitizeShareIntent") }) continue
+                m.addInstructions(
+                    0,
+                    """
+                        invoke-static/range {p1 .. p1}, $HOOKS_CLASS->sanitizeShareIntent(Landroid/content/Intent;)V
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+
+    // 2. WebActivity / TransWebActivity / ResearchActivity post-super onCreate URL sanitizer & phishing guard
+    for (webClsName in listOf(WEB_ACTIVITY_CLASS, TRANS_WEB_ACTIVITY_CLASS, RESEARCH_WEB_ACTIVITY_CLASS)) {
+        val cls = mutableClassDefByOrNull(webClsName) ?: continue
+        val onCreate = cls.methods.firstOrNull {
+            it.name == "onCreate" &&
+                it.returnType == "V" &&
+                it.parameterTypes.size == 1 &&
+                it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+                it.implementation != null
+        } ?: continue
+        val lbl = "zaxor_cc_web_" + webClsName.hashCode().and(0xFFFF)
+        onCreate.injectSafePostSuperOnCreateInterceptor(
+            HOOKS_CLASS,
+            "interceptWebActivityOnCreate",
+            lbl,
+            "sanitizeWebActivityIntent",
+        )
+    }
+}
+
+internal fun BytecodePatchContext.ensureScrubHapticAndTemplateMuteHook() {
+    // 1. VibrateUtil timeline scrubbing haptic spam silencer
+    val vibCls = mutableClassDefByOrNull(VIBRATE_UTIL_CLASS)
+    if (vibCls != null) {
+        for (m in vibCls.methods) {
+            if (m.name == "<init>" || m.name == "<clinit>" || m.implementation == null) continue
+            val lbl = "zaxor_cc_vib_" + (m.name.hashCode() xor m.parameterTypes.size).and(0xFFFF)
+            if (m.returnType == "V") {
+                m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldSuppressScrubHaptics", lbl)
+            } else if (m.returnType == "Z") {
+                m.injectSafeBooleanOverrideAtEntry(HOOKS_CLASS, "shouldSuppressScrubHaptics", false, lbl)
+            }
+        }
+    }
+
+    // 2. Template feed & Lynx video preview auto-mute
+    val muteTargets = listOf(
+        NATIVE_SIMPLE_VIDEO_PLAYER_CLASS,
+        LYNX_VIDEO_GUI_DOCKER_CLASS,
+        LYNX_VIDEO_DOCKER_CLASS,
+        VIDEO_HOST_PROXY_CLASS,
+    )
+    for (clsName in muteTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (AccessFlags.STATIC.isSet(m.accessFlags) || AccessFlags.ABSTRACT.isSet(m.accessFlags)) continue
+            if (m.name != "setMuted" || m.returnType != "V") continue
+            if (m.parameterTypes.size != 1 || m.parameterTypes[0].toString() != "Z") continue
+            val impl = m.implementation ?: continue
+            if (impl.instructions.any { it.toString().contains("CapCutHooks;->filterTemplateMuted") }) continue
+            m.addInstructions(
                 0,
                 """
-                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
-                    move-result v0
-                    if-eqz v0, :$lbl
-                    return-void
-                    :$lbl
-                    nop
+                    invoke-static/range {p1 .. p1}, $HOOKS_CLASS->filterTemplateMuted(Z)Z
+                    move-result p1
                 """.trimIndent(),
             )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureExportLifecycleAndDeclutterHook() {
+    // 1. ExportActivity->l2(ExportState)V & ImageExportActivity->g2(ExportState)V completion/state hooks
+    for (exportClsName in listOf(EXPORT_ACTIVITY_CLASS, IMAGE_EXPORT_ACTIVITY_CLASS)) {
+        val cls = mutableClassDefByOrNull(exportClsName) ?: continue
+        for (m in cls.methods) {
+            if (AccessFlags.STATIC.isSet(m.accessFlags) || m.returnType != "V" || m.implementation == null) continue
+            if (m.parameterTypes.size != 1 || m.parameterTypes[0].toString() != "Lcom/lemon/editexport/ExportState;") continue
+            if (m.implementation!!.instructions.any { it.toString().contains("CapCutHooks;->onExportStateChanged") }) continue
+            m.addInstructions(
+                0,
+                """
+                    invoke-static/range {p0 .. p1}, $HOOKS_CLASS->onExportStateChanged(Landroid/app/Activity;Ljava/lang/Object;)V
+                """.trimIndent(),
+            )
+        }
+    }
+
+    // 2. AutoBackupBannerView & AutoBackupBannerViewV2 post-constructor visibility collapse
+    for (bannerClsName in listOf(AUTO_BACKUP_BANNER_CLASS, AUTO_BACKUP_BANNER_V2_CLASS)) {
+        val cls = mutableClassDefByOrNull(bannerClsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name != "<init>" || m.returnType != "V" || m.implementation == null) continue
+            val insns = m.implementation!!.instructions.toList()
+            if (insns.any { it.toString().contains("CapCutHooks;->onCloudBackupBannerCreated") }) continue
+            for (idx in insns.indices.reversed()) {
+                if (insns[idx].opcode == Opcode.RETURN_VOID && m.isParamIntactBefore(0, idx)) {
+                    m.addInstructions(
+                        idx,
+                        """
+                            invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onCloudBackupBannerCreated(Landroid/view/View;)V
+                        """.trimIndent(),
+                    )
+                }
+            }
+        }
+    }
+
+    // 3. AiClipperGuidePopup & AiVoiceGuidePopup onboarding tooltip silencers
+    for (popupClsName in listOf(AI_CLIPPER_GUIDE_POPUP_CLASS, AI_VOICE_GUIDE_POPUP_CLASS)) {
+        val cls = mutableClassDefByOrNull(popupClsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name == "<init>" || m.name == "<clinit>" || m.returnType != "V" || m.implementation == null) continue
+            val lbl = "zaxor_cc_popup_" + (popupClsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldSuppressTutorialTooltips", lbl)
         }
     }
 }

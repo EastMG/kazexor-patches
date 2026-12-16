@@ -41,6 +41,7 @@ import android.widget.Toast;
 import java.lang.ref.WeakReference;
 import java.util.WeakHashMap;
 
+import app.zaxor.aurora.AuroraBackExitGuard;
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
 
 public final class FbLiteRuntime {
@@ -90,6 +91,11 @@ public final class FbLiteRuntime {
                 FbLiteApexVaultAndGuardEngine.applyForceSdrAntiHdr(activity);
                 applyFontScaleIfEnabled(activity);
                 if (!(activity instanceof FbLiteSettingsActivity)) {
+                    AuroraBackExitGuard.sync(
+                            activity,
+                            FbLiteHooks::shouldInterceptBackPress,
+                            "Facebook Lite"
+                    );
                     FbLiteApexVaultAndGuardEngine.registerFlipSensor(activity);
                     syncFloatingPill(activity);
                     syncExclusiveSettingsEntry(activity);

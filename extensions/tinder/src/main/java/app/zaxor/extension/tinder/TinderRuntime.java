@@ -11,8 +11,12 @@
 package app.zaxor.extension.tinder;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
@@ -32,6 +36,7 @@ import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Display;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -45,10 +50,20 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import app.zaxor.aurora.AuroraBackExitGuard;
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
 
 public final class TinderRuntime {
+
+    public static final int ACTION_SUPER_LIKE = 1;
+    public static final int ACTION_BOOST = 2;
+    public static final int ACTION_PASS = 3;
+    public static final int ACTION_LIKE = 4;
 
     private static final String SETTINGS_URI = "zaxor-tinder://settings";
     private static final String SHORTCUT_ID = "zaxor_tinder_settings";
@@ -56,10 +71,21 @@ public final class TinderRuntime {
     private static final String TAG_DIMMER = "zaxor_td_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_td_panic_veil";
 
+    private static final Pattern MILES_DISTANCE_PATTERN =
+            Pattern.compile("(?i)^(.*?)(\\b\\d+(?:\\.\\d+)?)\\s*(miles?|mi)\\b(.*)$");
+    private static final Pattern KM_DISTANCE_PATTERN =
+            Pattern.compile("(?i)^(.*?)(\\b\\d+(?:\\.\\d+)?)\\s*(kilometers?|kilometres?|km)\\b(.*)$");
+
     private static final List<String> DECLUTTER_MARKERS = Arrays.asList("sponsored", "advertisement", "tinder gold", "tinder platinum", "super like");
+    private static final Set<View> GUARDED_ACTION_VIEWS =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<View, Boolean>()));
+    private static final Set<TextView> BIO_COPY_BOUND_VIEWS =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<TextView, Boolean>()));
 
     private static volatile boolean initialized = false;
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<>(null);
+    private static volatile WeakReference<View> confirmedBypassView = new WeakReference<>(null);
+    private static volatile boolean sanitizingClipboard = false;
     private static volatile long lastBackPressMs = 0L;
     private static volatile SensorEventListener flipListener;
     private static volatile long faceDownSinceMs = 0L;
@@ -71,6 +97,7 @@ public final class TinderRuntime {
         initialized = true;
         TinderSettings.init(app);
         installShortcut(app);
+        installClipboardGuard(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
@@ -132,7 +159,10 @@ public final class TinderRuntime {
         Window window = activity.getWindow();
         if (window == null) return;
         try {
-            if (TinderSettings.isActive(TinderPatchFeature.RECENTS_PRIVACY_VEIL) || TinderAppLock.isLocked()) {
+            boolean isChat = activity.getClass().getName().contains("ChatActivity");
+            if (TinderSettings.isActive(TinderPatchFeature.RECENTS_PRIVACY_VEIL)
+                    || (isChat && TinderSettings.isActive(TinderPatchFeature.CHAT_FLAG_SECURE_GUARD))
+                    || TinderAppLock.isLocked()) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
             } else {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
@@ -152,6 +182,7 @@ public final class TinderRuntime {
             if (TinderSettings.isActive(TinderPatchFeature.REFRESH_120HZ)) {
                 requestHighestRefreshRate(activity, window);
             }
+            AuroraBackExitGuard.sync(activity, TinderHooks::shouldInterceptBackPress, "Tinder");
             syncBedtimeDimmer(activity);
             syncFloatingPill(activity);
         } catch (Throwable ignored) {}
@@ -255,25 +286,276 @@ public final class TinderRuntime {
     }
 
     private static void scheduleDeclutter(final Activity activity) {
-        if (!(TinderSettings.isActive(TinderPatchFeature.AD_INTERSTITIAL_BLOCKER)) || activity.getWindow() == null) return;
+        if (activity == null || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
-        decor.postDelayed(() -> scanAndHideCards(decor), 900L);
+        decor.postDelayed(() -> scanAndHideCards(decor), 750L);
+    }
+
+    public static void enhanceProfileViewHierarchy(View root) {
+        if (root == null) return;
+        root.post(() -> scanAndHideCards(root));
     }
 
     private static void scanAndHideCards(View v) {
         if (v == null || v.getVisibility() != View.VISIBLE) return;
+        String clsName = v.getClass().getName();
+        if (clsName.endsWith(".SuperLikeButton")) {
+            attachActionConfirmationGuard(v, ACTION_SUPER_LIKE);
+        } else if (clsName.endsWith(".BoostButtonView")) {
+            attachActionConfirmationGuard(v, ACTION_BOOST);
+        } else if (clsName.endsWith(".GamepadPassButton")) {
+            attachActionConfirmationGuard(v, ACTION_PASS);
+        } else if (clsName.endsWith(".LikeButton")) {
+            attachActionConfirmationGuard(v, ACTION_LIKE);
+        } else if (clsName.endsWith(".PlatinumMatchListUpsellView")
+                && TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)) {
+            v.setVisibility(View.GONE);
+            return;
+        }
         if (v instanceof TextView) {
-            CharSequence cs = ((TextView) v).getText();
-            if (cs != null && shouldFilterText(cs.toString())) {
-                View target = v.getParent() instanceof View ? (View) v.getParent() : v;
-                target.setVisibility(View.GONE);
-                return;
+            TextView tv = (TextView) v;
+            CharSequence cs = tv.getText();
+            if (cs != null && cs.length() > 0) {
+                String raw = cs.toString();
+                if ((TinderSettings.isActive(TinderPatchFeature.AD_INTERSTITIAL_BLOCKER)
+                        || TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)
+                        || TinderSettings.isActive(TinderPatchFeature.PROMO_NOISE_FILTER))
+                        && shouldFilterText(raw)) {
+                    View target = v.getParent() instanceof View ? (View) v.getParent() : v;
+                    target.setVisibility(View.GONE);
+                    return;
+                }
+                if (TinderSettings.isShowExactDistanceKmEnabled()) {
+                    String converted = formatDualUnitDistanceText(raw);
+                    if (!raw.equals(converted)) {
+                        tv.setText(converted);
+                    }
+                }
+                if (TinderSettings.isExpandFullBioPreviewEnabled()) {
+                    int maxLines = tv.getMaxLines();
+                    if (maxLines > 1 && maxLines <= 8 && raw.length() >= 32) {
+                        tv.setMaxLines(Integer.MAX_VALUE);
+                        tv.setEllipsize(null);
+                    }
+                    if (raw.length() >= 24 && !tv.isClickable() && !BIO_COPY_BOUND_VIEWS.contains(tv)) {
+                        BIO_COPY_BOUND_VIEWS.add(tv);
+                        tv.setOnLongClickListener(view -> {
+                            CharSequence bioCs = tv.getText();
+                            if (bioCs == null || bioCs.length() == 0) return false;
+                            copyBioTextWithToast(view.getContext(), bioCs.toString());
+                            return true;
+                        });
+                    }
+                }
             }
         }
         if (v instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) v;
             for (int i = 0; i < vg.getChildCount(); i++) scanAndHideCards(vg.getChildAt(i));
         }
+    }
+
+    public static String formatDualUnitDistanceText(String raw) {
+        if (raw == null || raw.isEmpty()) return raw;
+        if (raw.indexOf('(') >= 0 && raw.indexOf(')') > raw.indexOf('(')) {
+            return raw;
+        }
+        String trimmed = raw.trim();
+        if (trimmed.equalsIgnoreCase("less than a mile away")) {
+            return "< 1 mi (< 1.6 km) away";
+        }
+        Matcher miMatcher = MILES_DISTANCE_PATTERN.matcher(raw);
+        if (miMatcher.matches()) {
+            try {
+                double miles = Double.parseDouble(miMatcher.group(2));
+                double km = miles * 1.609344d;
+                String kmStr = String.format(Locale.US, "%.1f", Double.valueOf(km));
+                return miMatcher.group(1) + miMatcher.group(2) + " mi (" + kmStr + " km)" + miMatcher.group(4);
+            } catch (NumberFormatException ignored) {}
+        }
+        Matcher kmMatcher = KM_DISTANCE_PATTERN.matcher(raw);
+        if (kmMatcher.matches()) {
+            try {
+                double km = Double.parseDouble(kmMatcher.group(2));
+                double miles = km / 1.609344d;
+                String miStr = String.format(Locale.US, "%.1f", Double.valueOf(miles));
+                return kmMatcher.group(1) + kmMatcher.group(2) + " km (" + miStr + " mi)" + kmMatcher.group(4);
+            } catch (NumberFormatException ignored) {}
+        }
+        return raw;
+    }
+
+    private static void copyBioTextWithToast(Context context, String text) {
+        if (context == null || text == null || text.isEmpty()) return;
+        try {
+            ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                ClipData clip = ClipData.newPlainText("profile_bio", text);
+                cm.setPrimaryClip(TinderHooks.sanitizeOutgoingClipData(clip));
+                Toast.makeText(context,
+                        TinderSettings.isVietnamese() ? "Đã sao chép tiểu sử hồ sơ" : "Copied profile text",
+                        Toast.LENGTH_SHORT).show();
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static void attachActionConfirmationGuard(final View button, final int actionKind) {
+        if (button == null || GUARDED_ACTION_VIEWS.contains(button)) return;
+        GUARDED_ACTION_VIEWS.add(button);
+        button.setOnTouchListener((v, event) -> {
+            if (event == null || !isConfirmationRequiredForAction(actionKind)) {
+                return false;
+            }
+            if (confirmedBypassView.get() == v) {
+                return false;
+            }
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+                float x = event.getX();
+                float y = event.getY();
+                boolean inside = x >= 0f && y >= 0f && x <= v.getWidth() && y <= v.getHeight();
+                if (!inside) return false;
+                MotionEvent cancel = MotionEvent.obtain(event);
+                cancel.setAction(MotionEvent.ACTION_CANCEL);
+                v.onTouchEvent(cancel);
+                cancel.recycle();
+                showActionConfirmationDialog(v, actionKind, () -> {
+                    confirmedBypassView = new WeakReference<>(v);
+                    try {
+                        v.performClick();
+                    } finally {
+                        confirmedBypassView = new WeakReference<>(null);
+                    }
+                });
+                return true;
+            }
+            return false;
+        });
+    }
+
+    public static View.OnClickListener wrapActionClickListener(
+            final View targetView,
+            final View.OnClickListener delegate,
+            final int actionKind
+    ) {
+        if (delegate == null) return null;
+        return v -> {
+            View effective = v != null ? v : targetView;
+            if (!isConfirmationRequiredForAction(actionKind) || confirmedBypassView.get() == effective) {
+                delegate.onClick(v);
+                return;
+            }
+            showActionConfirmationDialog(effective, actionKind, () -> {
+                confirmedBypassView = new WeakReference<>(effective);
+                try {
+                    delegate.onClick(v);
+                } finally {
+                    confirmedBypassView = new WeakReference<>(null);
+                }
+            });
+        };
+    }
+
+    private static boolean isConfirmationRequiredForAction(int actionKind) {
+        switch (actionKind) {
+            case ACTION_SUPER_LIKE:
+                return TinderSettings.isConfirmSuperLikeEnabled();
+            case ACTION_BOOST:
+                return TinderSettings.isPreventAccidentalBoostEnabled();
+            case ACTION_PASS:
+                return TinderSettings.isConfirmLeftSwipeEnabled();
+            case ACTION_LIKE:
+                return TinderSettings.isConfirmRightSwipeEnabled();
+            default:
+                return false;
+        }
+    }
+
+    private static void showActionConfirmationDialog(
+            final View anchor,
+            final int actionKind,
+            final Runnable onConfirmed
+    ) {
+        Activity activity = anchor != null ? resolveActivity(anchor.getContext()) : currentActivity.get();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            onConfirmed.run();
+            return;
+        }
+        boolean vi = TinderSettings.isVietnamese();
+        String actionLabel = resolveActionLabel(actionKind, vi);
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? ("Xác nhận " + actionLabel + "?") : ("Confirm " + actionLabel + "?"))
+                .setMessage(vi
+                        ? ("Bạn có chắc muốn thực hiện " + actionLabel + " cho hồ sơ này không?")
+                        : ("Send " + actionLabel + " right now?"))
+                .setPositiveButton(vi ? "Xác nhận" : "Confirm", (d, w) -> onConfirmed.run())
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                .show();
+    }
+
+    private static String resolveActionLabel(int actionKind, boolean vi) {
+        switch (actionKind) {
+            case ACTION_SUPER_LIKE:
+                return "Super Like";
+            case ACTION_BOOST:
+                return "Boost";
+            case ACTION_PASS:
+                return vi ? "Bỏ qua (Pass)" : "Pass";
+            case ACTION_LIKE:
+                return vi ? "Thích (Like)" : "Like";
+            default:
+                return vi ? "thao tác" : "action";
+        }
+    }
+
+    public static void onUnmatchScreenOpened(Activity activity) {
+        if (activity == null || !TinderSettings.isActive(TinderPatchFeature.UNMATCH_CONFIRM_SAFETY)) return;
+        boolean vi = TinderSettings.isVietnamese();
+        Toast.makeText(activity,
+                vi ? "⚠️ Bảo vệ Unmatch đang bật — hãy kiểm tra kỹ trước khi hủy tương hợp"
+                        : "⚠️ Unmatch Safety Guard active — verify before confirming unmatch",
+                Toast.LENGTH_LONG).show();
+    }
+
+    private static Activity resolveActivity(Context ctx) {
+        Context cur = ctx;
+        while (cur instanceof ContextWrapper) {
+            if (cur instanceof Activity) return (Activity) cur;
+            cur = ((ContextWrapper) cur).getBaseContext();
+        }
+        return currentActivity.get();
+    }
+
+    private static void installClipboardGuard(final Application app) {
+        try {
+            final ClipboardManager cm = (ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return;
+            cm.addPrimaryClipChangedListener(() -> {
+                if (sanitizingClipboard) return;
+                if (!TinderSettings.isActive(TinderPatchFeature.LINK_SANITIZER)
+                        && !TinderSettings.isIncognitoClipboardEnabled()) {
+                    return;
+                }
+                try {
+                    ClipData current = cm.getPrimaryClip();
+                    if (current == null || current.getItemCount() == 0) return;
+                    CharSequence cs = current.getItemAt(0).getText();
+                    if (cs == null) return;
+                    String raw = cs.toString();
+                    if (!raw.contains("tinder.com") && !raw.contains("gotinder.com")) return;
+                    ClipData sanitized = TinderHooks.sanitizeOutgoingClipData(current);
+                    if (sanitized != current) {
+                        sanitizingClipboard = true;
+                        try {
+                            cm.setPrimaryClip(sanitized);
+                        } finally {
+                            sanitizingClipboard = false;
+                        }
+                    }
+                } catch (Throwable ignored) {
+                    sanitizingClipboard = false;
+                }
+            });
+        } catch (Throwable ignored) {}
     }
 
     public static boolean shouldFilterText(String raw) {

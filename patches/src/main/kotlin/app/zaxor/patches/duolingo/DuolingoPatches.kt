@@ -26,6 +26,7 @@ import app.zaxor.patches.duolingo.shared.DuolingoConstants.SETTINGS_ACTIVITY_CLA
 import app.zaxor.patches.duolingo.shared.DuolingoFeatureId
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAdActivityHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoLearnerErgonomicsHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.duolingo.shared.markDuolingoFeatureApplied
 import org.w3c.dom.Element
@@ -139,12 +140,12 @@ val dlMediaPowerToolsSuitePatch = bytecodePatch(
     }
 }
 
-// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+// ── 4 / 8 · OLED Display & Hardware Studio ───────────────────────────────────
 
 @Suppress("unused")
 val dlOledHardwareStudioPatch = bytecodePatch(
     name = "Duolingo OLED Display & Hardware Studio",
-    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -161,6 +162,52 @@ val dlOledHardwareStudioPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.COMPACT_SMALL_SCREEN_CARDS)
         markDuolingoFeatureApplied(DuolingoFeatureId.GUIDEBOOK_SCREEN_AWAKE)
         markDuolingoFeatureApplied(DuolingoFeatureId.NIGHT_STUDY_OLED_SYNC)
+    }
+}
+
+// ── 5 / 8 · Multi-Network Ad, Promo Interstitial & Update-Wall Shield ────────
+
+@Suppress("unused")
+val dlMultiNetworkAdAndPromoShieldPatch = bytecodePatch(
+    name = "Duolingo Multi-Network Ad & Promo Interstitial Shield",
+    description = "Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls (zero Super/Max/Hearts entitlement spoofing).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoAdActivityHook()
+        ensureDuolingoSdkTelemetryAndAdShieldHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.SILENCE_POST_LESSON_ADS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_SUPER_MAX_PROMOS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.UPDATE_WALL_SILENCER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.PANGLE_AD_BLOCKER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.POST_LESSON_NAG_HIDER)
+    }
+}
+
+// ── 6 / 8 · Script Magnifier, Audio Clarity Booster & Pomodoro Focus Studio ──
+
+@Suppress("unused")
+val dlLearnerErgonomicsStudioPatch = bytecodePatch(
+    name = "Duolingo Script Magnifier, Audio Booster & Pomodoro Studio",
+    description = "Adds per-lesson CJK/Arabic/Devanagari script magnification (100%–145%) on SessionActivity, Rive/Lottie mascot motion comfort tamer, ChallengeDisplaySettings keyboard typing toggle, LoudnessEnhancer listening speech clarity booster, and a live Pomodoro Study Focus Timer HUD.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoLearnerErgonomicsHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.REDUCE_MASCOT_ANIMATIONS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.LISTENING_CLARITY_BOOSTER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIGH_CONTRAST_SCRIPT_READER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.STUDY_POMODORO_TIMER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.AUTO_FOCUS_KEYBOARD_STUDY)
+        markDuolingoFeatureApplied(DuolingoFeatureId.REDUCE_CELEBRATION_LAG)
     }
 }
 

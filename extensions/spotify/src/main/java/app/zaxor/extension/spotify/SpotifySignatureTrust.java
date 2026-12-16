@@ -72,6 +72,10 @@ public final class SpotifySignatureTrust {
     private static final String PLAY_STORE_PACKAGE = "com.android.vending";
     private static final ThreadLocal<Boolean> LAST_QUERY_WAS_SELF = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> LAST_INSTALL_SOURCE_WAS_SELF = new ThreadLocal<>();
+    private static final ThreadLocal<String> STAGED_PKG_ARG = new ThreadLocal<>();
+    private static final ThreadLocal<byte[]> STAGED_CERT_ARG = new ThreadLocal<>();
+    private static final ThreadLocal<Integer> STAGED_CERT_TYPE_ARG = new ThreadLocal<>();
+    private static final ThreadLocal<Object> STAGED_RECV_ARG = new ThreadLocal<>();
     private static final Map<Object, Boolean> SELF_SIGNING_INFOS =
             Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
     private static final Map<Object, Boolean> SELF_INSTALL_SOURCES =
@@ -153,6 +157,51 @@ public final class SpotifySignatureTrust {
             return Arrays.equals(getSpotifyCertBytes(), cert);
         }
         return false;
+    }
+
+    // High-register (v16+) single-register staging bridges for R8-inlined methods (Issue #179)
+    public static void stageQueryPackage(String pkgName) {
+        STAGED_PKG_ARG.set(pkgName);
+    }
+
+    public static void stageCertBytes(byte[] cert) {
+        STAGED_CERT_ARG.set(cert);
+    }
+
+    public static void stageCertType(int type) {
+        STAGED_CERT_TYPE_ARG.set(type);
+    }
+
+    public static void stageReceiverObject(Object recv) {
+        STAGED_RECV_ARG.set(recv);
+    }
+
+    public static boolean spoofHasSigningCertificateStaged(boolean original) {
+        String pkg = STAGED_PKG_ARG.get();
+        byte[] cert = STAGED_CERT_ARG.get();
+        Integer typeObj = STAGED_CERT_TYPE_ARG.get();
+        STAGED_PKG_ARG.remove();
+        STAGED_CERT_ARG.remove();
+        STAGED_CERT_TYPE_ARG.remove();
+        return spoofHasSigningCertificate(original, pkg, cert, typeObj != null ? typeObj : -1);
+    }
+
+    public static String spoofInstallerPackageNameStaged(String original) {
+        String pkg = STAGED_PKG_ARG.get();
+        STAGED_PKG_ARG.remove();
+        return spoofInstallerPackageName(original, pkg);
+    }
+
+    public static void trackInstallSourceInfoStaged(Object installSourceInfo) {
+        String pkg = STAGED_PKG_ARG.get();
+        STAGED_PKG_ARG.remove();
+        trackInstallSourceInfo(installSourceInfo, pkg);
+    }
+
+    public static String spoofInstallSourcePackageNameStaged(String original) {
+        Object recv = STAGED_RECV_ARG.get();
+        STAGED_RECV_ARG.remove();
+        return spoofInstallSourcePackageName(recv, original);
     }
 
     /**

@@ -107,15 +107,17 @@ public class NotificationPauseTest {
         assertSame(message, result);
         assertSame(reply, result.actions[1]);
         assertEquals("reply", result.actions[1].getRemoteInputs()[0].getResultKey());
-        assertFalse(result.extras.containsKey("android.requestPromotedOngoing"));
-        assertFalse(result.extras.containsKey("android.shortCriticalText"));
-        assertNull(result.tickerText);
-        assertEquals(Notification.FLAG_ONLY_ALERT_ONCE, result.flags);
+        assertTrue(result.extras.getBoolean("android.requestPromotedOngoing"));
+        assertNotNull(result.extras.getCharSequence("android.shortCriticalText"));
+        assertNotNull(result.tickerText);
 
-        Notification plain = new Notification();
-        plain.category = Notification.CATEGORY_MESSAGE;
-        ZaloDynamicIsland.enhanceNotification(app, plain, false);
-        assertTrue(plain.extras.getBoolean("android.requestPromotedOngoing"));
+        Notification ringing = new Notification();
+        ringing.category = Notification.CATEGORY_CALL;
+        ringing.extras.putCharSequence(Notification.EXTRA_TITLE, "Alice");
+        ringing.extras.putCharSequence(Notification.EXTRA_TEXT, "Incoming call");
+        ZaloDynamicIsland.enhanceNotification(app, ringing, false);
+        assertTrue(ringing.extras.getBoolean("android.requestPromotedOngoing"));
+        assertNotNull(ringing.extras.getCharSequence("android.shortCriticalText"));
     }
 
     @org.robolectric.annotation.Implements(android.app.NotificationManager.class)

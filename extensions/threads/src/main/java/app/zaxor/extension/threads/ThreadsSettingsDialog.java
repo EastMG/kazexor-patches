@@ -11,11 +11,16 @@
 package app.zaxor.extension.threads;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -43,14 +48,14 @@ public final class ThreadsSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "Bộ 17 bản vá Clean-Room cho Threads 458.0.0.54.164",
-                        "Nền đen thuần OLED, 120Hz, Khóa sinh trắc học & Úp máy che màn hình",
+                        "42 tính năng Clean-Room cho Threads 459.0.0.50.69: Gỡ l.threads.com & xmt=, Chặn GPS chính xác & Tải Media HD",
+                        "Xóa sạch EXIF/GPS ảnh JPEG, Tường lửa Tigon & XAnalytics, Nền đen OLED & 120Hz",
                         "100% không cần Root, hỗ trợ cài song song Threads X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "17 Clean-Room modular patches for Threads 458.0.0.54.164",
-                        "OLED Pure Black, Bedtime Dimmer, 120Hz, Biometric App Lock & Flip-to-Hide Panic Shield",
+                        "42 Clean-Room controls for Threads 459.0.0.50.69: l.threads.com & xmt= Sanitizer, Location Guard & HD Media Vault",
+                        "Lossless JPEG EXIF/GPS Scrubber, Tigon & XAnalytics Firewall, OLED Pure Black & 120Hz",
                         "100% non-root architecture with Side-by-Side Clone coexistence"
                 };
         return new AuroraTokens.BrandSpec(
@@ -131,15 +136,51 @@ public final class ThreadsSettingsDialog {
                     ThreadsRuntime.syncFloatingPill(activity);
                 }));
 
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.MEDIA_CAROUSEL_VOICE_SAVER)
+                || ThreadsSettings.isApplied(ThreadsPatchFeature.EXIF_METADATA_SCRUBBER)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "⬇️ Mở Kho Tải Ảnh, Video, Carousel & Ghi Âm HD" : "⬇️ Open High-Res Photo, Video & Voice Saver",
+                    1, v -> showMediaSaverSheet(activity, vi)));
+        }
+
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.THREAD_UNROLL_COPY)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "📋 Gom & Sao Chép Toàn Bộ Chuỗi Bài Đang Mở" : "📋 Unroll & Copy Active Thread Text",
+                    1, v -> {
+                        String text = ThreadsRuntime.unrollVisibleThreadText(ThreadsRuntime.getCurrentActivity());
+                        if (text.isEmpty()) {
+                            Toast.makeText(activity, vi ? "Chưa tìm thấy chuỗi văn bản trên màn hình" : "No visible thread text captured yet", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("Threads Unroll", text));
+                            Toast.makeText(activity, vi ? "✅ Đã sao chép chuỗi bài viết!" : "✅ Copied unrolled thread text!", Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+        }
+
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.SPOILER_MUTE_SHIELD)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "🔇 Chỉnh từ khóa ẩn Spoiler & bài không muốn xem" : "🔇 Edit muted Spoiler & feed keywords",
+                    1, v -> showSpoilerKeywordsDialog(activity, vi)));
+        }
+
         content.addView(AuroraComponents.makeButton(activity, p,
-                vi ? "🧪 Mở Menu Ẩn Threads QuickPromotion DevTool" : "🧪 Open Hidden Threads DevTool V2",
+                vi ? "🧪 Mở Menu Ẩn Threads Compose Playground & DevTool" : "🧪 Open Hidden Threads Playground & DevTool",
                 1, v -> {
                     try {
                         Intent i = new Intent();
-                        i.setClassName(activity.getPackageName(), "com.instagram.quickpromotion.debug.devtoolv2.QuickPromotionDevToolV2Activity");
+                        i.setClassName(activity.getPackageName(), "libraries.foa.products.unifiedresponse.ui.playground.UnifiedResponseComposePlaygroundActivity");
                         activity.startActivity(i);
-                    } catch (Throwable ignored) {
-                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden devtool restricted on this build", Toast.LENGTH_SHORT).show();
+                    } catch (Throwable t) {
+                        try {
+                            Intent i2 = new Intent();
+                            i2.setClassName(activity.getPackageName(), "com.instagram.quickpromotion.debug.devtoolv2.QuickPromotionDevToolV2Activity");
+                            activity.startActivity(i2);
+                        } catch (Throwable ignored) {
+                            Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden devtool restricted on this build", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }));
 
@@ -152,7 +193,7 @@ public final class ThreadsSettingsDialog {
             }
             if (secFeatures.isEmpty()) continue;
 
-            TextView header = AuroraComponents.makeSectionHeading(activity, p, vi ? sec.vi : sec.en);
+            TextView header = AuroraComponents.makeSectionHeading(activity, p, sec.label(vi));
             content.addView(header);
             for (final ThreadsPatchFeature f : secFeatures) {
                 content.addView(AuroraComponents.makeSwitchRow(activity, p,
@@ -172,5 +213,63 @@ public final class ThreadsSettingsDialog {
             dialog.setOnDismissListener(d -> onDismiss.run());
         }
         dialog.show();
+    }
+
+    private static void showMediaSaverSheet(final Activity activity, final boolean vi) {
+        final List<String> urls = ThreadsRuntime.getObservedMediaUrls();
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = AuroraMotion.dp(activity, 16);
+        box.setPadding(pad, pad, pad, pad);
+
+        final EditText input = new EditText(activity);
+        input.setHint("https://...");
+        input.setSingleLine(true);
+        if (!urls.isEmpty()) {
+            input.setText(urls.get(0));
+        }
+        box.addView(input);
+
+        if (!urls.isEmpty()) {
+            int max = Math.min(8, urls.size());
+            for (int i = 0; i < max; i++) {
+                final String candidate = urls.get(i);
+                TextView row = new TextView(activity);
+                row.setText((i + 1) + ". " + (candidate.length() > 62 ? candidate.substring(0, 62) + "…" : candidate));
+                row.setTextColor(Color.parseColor("#38BDF8"));
+                row.setPadding(0, pad / 3, 0, pad / 3);
+                row.setOnClickListener(v -> input.setText(candidate));
+                box.addView(row);
+            }
+        }
+
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? ("Tải Media Threads HD (" + urls.size() + " luồng)") : ("Threads High-Res Saver (" + urls.size() + " streams)"))
+                .setView(box)
+                .setPositiveButton(vi ? "Lưu về máy" : "Save to Gallery", (d, w) -> {
+                    String u = input.getText() != null ? input.getText().toString().trim() : "";
+                    if (!u.startsWith("https://")) {
+                        Toast.makeText(activity, vi ? "Cần URL https:// hợp lệ" : "Valid https:// URL required", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    ThreadsRuntime.downloadMediaUrlToGallery(activity, u, vi);
+                })
+                .setNegativeButton(vi ? "Đóng" : "Close", null)
+                .show();
+    }
+
+    private static void showSpoilerKeywordsDialog(final Activity activity, final boolean vi) {
+        final EditText input = new EditText(activity);
+        input.setHint(vi ? "vd: tập cuối, spoiler, kết phim" : "e.g. finale, spoiler, leaked");
+        input.setText(ThreadsSettings.getSpoilerKeywords());
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Từ khóa ẩn bài viết (cách nhau dấu phẩy)" : "Muted Spoiler Keywords (comma-separated)")
+                .setView(input)
+                .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
+                    ThreadsSettings.setSpoilerKeywords(input.getText() != null ? input.getText().toString() : "");
+                    Toast.makeText(activity, vi ? "Đã lưu từ khóa ẩn Spoiler" : "Saved spoiler keywords", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                .show();
     }
 }

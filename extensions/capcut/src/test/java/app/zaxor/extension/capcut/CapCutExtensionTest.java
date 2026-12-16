@@ -26,9 +26,13 @@ public class CapCutExtensionTest {
         assertFalse(CapCutHooks.shouldSkipSplashAd());
         CapCutSettings.markApplied(CapCutPatchFeature.SPLASH_AD_SKIPPER.id);
         assertTrue(CapCutHooks.shouldSkipSplashAd());
+        assertFalse(CapCutHooks.shouldDisableDefaultEpilogue());
         assertFalse(CapCutHooks.shouldBypassWatermarkCheck());
+        assertTrue(CapCutHooks.filterEpilogueEnabled(true));
         CapCutSettings.markApplied(CapCutPatchFeature.CLEAN_ENDING_GUARD.id);
+        assertTrue(CapCutHooks.shouldDisableDefaultEpilogue());
         assertTrue(CapCutHooks.shouldBypassWatermarkCheck());
+        assertFalse(CapCutHooks.filterEpilogueEnabled(true));
     }
 
     @Test
@@ -37,6 +41,9 @@ public class CapCutExtensionTest {
         assertEquals("https://www.capcut.com/t/Zs8abc123/?lang=vi", CapCutLinkSanitizer.sanitizeUrl(raw));
         assertTrue(CapCutLinkSanitizer.isSuspiciousPhishingUrl("https://xn--capct-9va.com/template"));
         assertFalse(CapCutLinkSanitizer.isSuspiciousPhishingUrl("https://www.capcut.com/"));
+        String shared = "Check template https://www.capcut.com/t/Zs8abc123/?utm_source=copy&share_id=99&lang=vi now!";
+        assertEquals("Check template https://www.capcut.com/t/Zs8abc123/?lang=vi now!",
+                CapCutLinkSanitizer.sanitizeUrlsInText(shared));
     }
 
     @Test

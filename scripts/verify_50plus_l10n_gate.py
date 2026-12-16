@@ -85,11 +85,36 @@ def verify_50plus_l10n(root: pathlib.Path) -> tuple[list[str], dict]:
             continue
         wired_apps += 1
 
+    # Verify EVERY extension has its per-app full-sentence 60-language pack (AuroraAppL10nGenerated.java)
+    ext_dirs = sorted(p for p in ext_root.iterdir() if p.is_dir() and (p / "src" / "main" / "java").is_dir())
+    packs_ok = 0
+    for ext_dir in ext_dirs:
+        gen_file = ext_dir / "src" / "main" / "java" / "app" / "zaxor" / "aurora" / "AuroraAppL10nGenerated.java"
+        if not gen_file.is_file():
+            errors.append(
+                f"extensions/{ext_dir.name}: missing AuroraAppL10nGenerated.java "
+                "(run `python scripts/build_all_apps_l10n.py` to generate 60-language full-sentence pack)"
+            )
+        else:
+            gsrc = gen_file.read_text(encoding="utf-8")
+            m_lc = re.search(r"LANGUAGE_COUNT\s*=\s*(\d+)", gsrc)
+            m_kc = re.search(r"KEY_COUNT\s*=\s*(\d+)", gsrc)
+            lc = int(m_lc.group(1)) if m_lc else 0
+            kc = int(m_kc.group(1)) if m_kc else 0
+            if lc < 55 or kc < 10:
+                errors.append(
+                    f"extensions/{ext_dir.name}/AuroraAppL10nGenerated.java: insufficient pack (langs={lc}, keys={kc})"
+                )
+            else:
+                packs_ok += 1
+
     meta = {
         "packed_languages": lang_count,
         "total_full_feature_languages": total_count,
         "patch_feature_enums_checked": len(feature_files),
         "patch_feature_enums_wired": wired_apps,
+        "app_packs_checked": len(ext_dirs),
+        "app_packs_ok": packs_ok,
     }
     return errors, meta
 
@@ -102,6 +127,7 @@ def main() -> int:
         f"[verify_50plus_l10n_gate] {status} — "
         f"{meta['packed_languages']} packed + 3 native = {meta['total_full_feature_languages']} full-feature languages; "
         f"apps_wired={meta['patch_feature_enums_wired']}/{meta['patch_feature_enums_checked']}; "
+        f"app_packs={meta['app_packs_ok']}/{meta['app_packs_checked']}; "
         f"errors={len(errors)}"
     )
     for err in errors:

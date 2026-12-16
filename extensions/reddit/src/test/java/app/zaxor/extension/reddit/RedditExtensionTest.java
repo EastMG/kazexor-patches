@@ -38,7 +38,55 @@ public class RedditExtensionTest {
     public void linkSanitizerStripsTrackersAndDetectsPunycode() {
         String clean = RedditLinkSanitizer.sanitizeUrl("https://example.com/post?id=42&utm_source=app&fbclid=xyz");
         assertEquals("https://example.com/post?id=42", clean);
+        assertEquals(
+                "https://www.reddit.com/r/android/comments/abc123/test/",
+                RedditLinkSanitizer.sanitizeUrl("https://www.reddit.com/r/android/comments/abc123/test/?utm_source=share&share_id=zzz&rdt=48123&$deep_link=true")
+        );
+        assertEquals(
+                "https://github.com/k4z3x0r/kazexor-patches",
+                RedditLinkSanitizer.sanitizeUrl("https://out.reddit.com/t3_abc?url=https%3A%2F%2Fgithub.com%2Fk4z3x0r%2Fkazexor-patches&token=123&utm_name=ios")
+        );
+        assertEquals(
+                "https://vxreddit.com/r/android/comments/abc123/test/",
+                RedditLinkSanitizer.sanitizeShareUrl("https://www.reddit.com/r/android/comments/abc123/test/?share_id=1&rdt=2", "vxreddit.com")
+        );
         assertTrue(RedditLinkSanitizer.isSuspiciousPhishingUrl("https://xn--pypal-4ve.com/login"));
         assertFalse(RedditLinkSanitizer.isSuspiciousPhishingUrl("https://example.com/safe"));
+    }
+
+    @Test
+    public void autoModCollapserCollapsesOncePerCommentAndAllowsManualExpand() {
+        RedditSettings.markApplied(RedditPatchFeature.AUTOMOD_COLLAPSER.id);
+        Object autoModComment = new FakeComment("AutoModerator", true, "moderator");
+        Object normalComment = new FakeComment("kazexor_user", false, null);
+
+        assertTrue(RedditHooks.resolveCommentCollapsed(autoModComment, false));
+        // Second evaluation on the same instance yields false so user tap-to-expand stays responsive.
+        assertFalse(RedditHooks.resolveCommentCollapsed(autoModComment, false));
+        assertFalse(RedditHooks.resolveCommentCollapsed(normalComment, false));
+    }
+
+    public static final class FakeComment {
+        private final String author;
+        private final boolean stickied;
+        private final String distinguished;
+
+        FakeComment(String author, boolean stickied, String distinguished) {
+            this.author = author;
+            this.stickied = stickied;
+            this.distinguished = distinguished;
+        }
+
+        public String getAuthor() {
+            return author;
+        }
+
+        public boolean getStickied() {
+            return stickied;
+        }
+
+        public String getDistinguished() {
+            return distinguished;
+        }
     }
 }

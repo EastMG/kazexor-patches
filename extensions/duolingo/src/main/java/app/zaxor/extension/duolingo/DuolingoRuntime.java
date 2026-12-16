@@ -46,6 +46,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+import app.zaxor.aurora.AuroraBackExitGuard;
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
 
 public final class DuolingoRuntime {
@@ -56,13 +57,20 @@ public final class DuolingoRuntime {
     private static final String TAG_DIMMER = "zaxor_dl_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_dl_panic_veil";
 
-    private static final List<String> DECLUTTER_MARKERS = Arrays.asList("super duolingo", "try super", "sponsored", "advertisement");
+    private static final List<String> DECLUTTER_MARKERS = Arrays.asList(
+            "super duolingo", "try super", "duolingo max", "family plan", "sponsored", "advertisement");
 
     private static volatile boolean initialized = false;
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<>(null);
     private static volatile long lastBackPressMs = 0L;
     private static volatile SensorEventListener flipListener;
     private static volatile long faceDownSinceMs = 0L;
+
+    private static final class Api30Display {
+        static Display getDisplay(Activity activity) {
+            return activity.getDisplay();
+        }
+    }
 
     private DuolingoRuntime() {}
 
@@ -93,6 +101,11 @@ public final class DuolingoRuntime {
                 String cls = activity.getClass().getName();
                 if (cls.contains("Settings") && !cls.contains("DuolingoSettingsActivity")) {
                     attachExclusiveSettingsEntry(activity);
+                }
+                if (!(activity instanceof DuolingoSettingsActivity)) {
+                    AuroraBackExitGuard.sync(activity, DuolingoHooks::shouldInterceptBackPress, "Duolingo");
+                    DuolingoStudyStudio.applyScriptMagnifierToActivity(activity);
+                    DuolingoStudyStudio.syncPomodoroHud(activity);
                 }
                 if (cls.contains("HomeActivity")) {
                     syncFloatingPill(activity);
@@ -144,7 +157,8 @@ public final class DuolingoRuntime {
             }
             boolean isDark = (activity.getResources().getConfiguration().uiMode
                     & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-            if (DuolingoSettings.isActive(DuolingoPatchFeature.OLED_BLACK) && isDark) {
+            if ((DuolingoSettings.isActive(DuolingoPatchFeature.OLED_BLACK)
+                    || DuolingoSettings.isActive(DuolingoPatchFeature.NIGHT_STUDY_OLED_SYNC)) && isDark) {
                 window.setBackgroundDrawable(new ColorDrawable(Color.BLACK));
                 window.setStatusBarColor(Color.BLACK);
                 window.setNavigationBarColor(Color.BLACK);
@@ -152,15 +166,19 @@ public final class DuolingoRuntime {
             if (DuolingoSettings.isActive(DuolingoPatchFeature.REFRESH_120HZ)) {
                 requestHighestRefreshRate(activity, window);
             }
+            AuroraBackExitGuard.sync(activity, DuolingoHooks::shouldInterceptBackPress, "Duolingo");
+            DuolingoStudyStudio.applyScriptMagnifierToActivity(activity);
+            DuolingoStudyStudio.syncPomodoroHud(activity);
             syncBedtimeDimmer(activity);
             syncFloatingPill(activity);
         } catch (Throwable ignored) {}
     }
 
+    @SuppressWarnings("deprecation")
     private static void requestHighestRefreshRate(Activity activity, Window window) {
         try {
             Display display = Build.VERSION.SDK_INT >= 30
-                    ? activity.getDisplay()
+                    ? Api30Display.getDisplay(activity)
                     : activity.getWindowManager().getDefaultDisplay();
             if (display == null) return;
             Display.Mode best = null;
@@ -223,6 +241,10 @@ public final class DuolingoRuntime {
         bg.setCornerRadius(999f);
         pill.setBackground(bg);
         pill.setOnClickListener(v -> DuolingoSettingsDialog.show(activity));
+        pill.setOnLongClickListener(v -> {
+            DuolingoStudyStudio.show(activity);
+            return true;
+        });
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | Gravity.END);
@@ -255,7 +277,12 @@ public final class DuolingoRuntime {
     }
 
     private static void scheduleDeclutter(final Activity activity) {
-        if (!(DuolingoSettings.isActive(DuolingoPatchFeature.PANGLE_AD_BLOCKER)) || activity.getWindow() == null) return;
+        boolean anyDeclutter = DuolingoSettings.isActive(DuolingoPatchFeature.SILENCE_POST_LESSON_ADS)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_SUPER_MAX_PROMOS)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.PANGLE_AD_BLOCKER)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.POST_LESSON_NAG_HIDER)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_FAMILY_PLAN_BANNERS);
+        if (!anyDeclutter || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
         decor.postDelayed(() -> scanAndHideCards(decor), 900L);
     }

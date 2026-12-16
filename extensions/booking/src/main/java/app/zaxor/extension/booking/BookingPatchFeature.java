@@ -48,7 +48,9 @@ public enum BookingPatchFeature {
     CHECKIN_AWAKE_COPY_GUARD("bk_checkin_awake_copy_guard", "bk_checkin_awake_copy_guard_on", Section.UX, "Booking Check-In Screen-Awake & Copy Guard", "Giữ sáng & dễ copy mã nhận phòng", "Keeps booking confirmation details awake and readable at hotel reception desks.", "Giữ màn hình sáng ổn định khi xuất trình mã đặt phòng tại quầy lễ tân.", true),
     HIDE_SECRET_DEALS_FOOTER("bk_hide_secret_deals_footer", "bk_hide_secret_deals_footer_on", Section.DECLUTTER, "Booking Sign-In Secret Deals Sticky Footer Hider", "Xóa thanh mời đăng nhập dính dưới đáy", "Removes the sticky Sign-In for Secret Deals bar blocking filter controls.", "Xóa thanh quảng bá dính cứng dưới đáy làm che mất nút lọc phòng.", true),
     HIDE_RECENTLY_VIEWED_TRAIL("bk_hide_recently_viewed", "bk_hide_recently_viewed_on", Section.PRIVACY, "Booking Recently Viewed Hotels Privacy Hider", "Ẩn lịch sử khách sạn vừa xem", "Hides recently viewed accommodation cards from the home screen for privacy.", "Ẩn danh sách phòng vừa tìm khỏi trang chủ để giữ riêng tư.", false),
-    CHECKIN_DATE_CLARITY_FOCUS("bk_checkin_date_clarity", "bk_checkin_date_clarity_on", Section.UX, "Booking High-Contrast Check-In Date Clarity", "Làm rõ ngày nhận/trả phòng tránh đặt nhầm", "Improves date readability on dark OLED themes when booking trips quickly.", "Tăng độ rõ nét ngày nhận và trả phòng trên giao diện tối.", true);
+    CHECKIN_DATE_CLARITY_FOCUS("bk_checkin_date_clarity", "bk_checkin_date_clarity_on", Section.UX, "Booking High-Contrast Check-In Date Clarity", "Làm rõ ngày nhận/trả phòng tránh đặt nhầm", "Improves date readability on dark OLED themes when booking trips quickly.", "Tăng độ rõ nét ngày nhận và trả phòng trên giao diện tối.", true),
+    INCOGNITO_CLIPBOARD("bk_incognito_clipboard", "bk_incognito_clipboard_on", Section.PRIVACY, "Booking Incognito Clipboard URL Auto-Cleaner", "Tự làm sạch link Booking trong bộ nhớ tạm", "Automatically strips aid, label, sid, srpvid, chal_t, force_referer, and utm_* tracking parameters from copied Booking URLs.", "Tự động gỡ mã theo dõi aid, label, sid, srpvid, chal_t khỏi đường dẫn Booking vừa sao chép.", true),
+    TRAVEL_PRICE_TAXI_STUDIO("bk_travel_price_taxi_studio", "bk_travel_price_taxi_studio_on", Section.UX, "Booking Travel Price, Tax & Show-Taxi Studio", "Trạm Tính Thuế Phòng, Đổi Tiền & Thẻ Địa Chỉ Taxi", "Unlocks the offline 35-currency & VAT/city-tax calculator, m²/sq ft & km/mi converter, Check-In Brightness Boost, and Full-Screen Show-Taxi-Driver Card.", "Mở trạm quy đổi 35 ngoại tệ & tính tổng giá sau thuế/phí ngoại tuyến, đổi m²/sq ft, tăng sáng quầy lễ tân và thẻ chữ lớn đưa tài xế taxi.", true);
 
     public enum Section {
         SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
@@ -63,6 +65,12 @@ public enum BookingPatchFeature {
         Section(String en, String vi) {
             this.en = en;
             this.vi = vi;
+        }
+
+        public String title(boolean isVi) {
+            return app.zaxor.aurora.AuroraI18n.localize(
+                    isVi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                    en, vi);
         }
     }
 

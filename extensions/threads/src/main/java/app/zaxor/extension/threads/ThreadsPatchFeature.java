@@ -49,7 +49,10 @@ public enum ThreadsPatchFeature {
     DISABLE_IG_APP_REDIRECT("th_disable_ig_app_redirect", "th_disable_ig_app_redirect_on", Section.PRIVACY, "Threads In-App Instagram Redirect Guard", "Hạn chế tự nhảy sang app Instagram", "Keeps browsing inside Threads instead of unexpectedly launching Instagram promos.", "Tránh bị tự chuyển hướng sang ứng dụng Instagram khi bấm nhầm thẻ chéo.", true),
     HIDE_IG_CROSSPOST_PROMPT("th_hide_ig_crosspost_prompt", "th_hide_ig_crosspost_prompt_on", Section.DECLUTTER, "Threads Instagram Cross-Post Composer Banner Hider", "Ẩn khung mời đăng chéo sang IG", "Hides repetitive Instagram cross-posting banners while composing new posts.", "Tắt khung gợi ý đăng chéo sang Instagram mỗi khi soạn bài mới.", true),
     DISABLE_TAB_RETAP_REFRESH("th_disable_tab_retap_refresh", "th_disable_tab_retap_refresh_on", Section.UX, "Threads Home Tab Re-Tap Refresh Guard", "Tránh bấm nhầm tab Home mất bài đọc", "Helps preserve your reading spot when accidentally tapping the Home icon.", "Giữ vị trí bài đang đọc khi lỡ tay chạm lại biểu tượng Trang chủ.", false),
-    CLEAN_PROFILE_BIO_LINKS("th_clean_profile_bio_links", "th_clean_profile_bio_links_on", Section.PRIVACY, "Threads Profile Bio Outbound Link Sanitizer", "Làm sạch đường dẫn trong tiểu sử", "Strips referral and attribution trackers from external profile bio links.", "Gỡ sạch tham số theo dõi khi bấm vào liên kết trên trang cá nhân.", true);
+    CLEAN_PROFILE_BIO_LINKS("th_clean_profile_bio_links", "th_clean_profile_bio_links_on", Section.PRIVACY, "Threads Profile Bio Outbound Link Sanitizer", "Làm sạch đường dẫn trong tiểu sử", "Strips referral and attribution trackers from external profile bio links.", "Gỡ sạch tham số theo dõi khi bấm vào liên kết trên trang cá nhân.", true),
+    DISABLE_PRECISE_LOCATION("th_disable_precise_location", "th_disable_precise_location_on", Section.PRIVACY, "Threads Disable Precise GPS Location", "Chặn đọc tọa độ GPS chính xác", "Intercepts LocationPluginImpl.getLastLocation to block background precise GPS reads.", "Chặn Threads đọc ngầm tọa độ định vị chính xác của thiết bị.", false),
+    INCOGNITO_CLIPBOARD("th_incognito_clipboard", "th_incognito_clipboard_on", Section.PRIVACY, "Threads Incognito Clipboard Link Sanitizer", "Tự làm sạch link xmt trong bộ nhớ tạm", "Automatically unwraps l.threads.com shims and strips xmt, igshid, and fbclid trackers on copy.", "Tự động gỡ mã định danh xmt, igshid và fbclid ngay khi sao chép liên kết.", false),
+    EXIF_METADATA_SCRUBBER("th_exif_metadata_scrubber", "th_exif_metadata_scrubber_on", Section.UX, "Threads Lossless JPEG EXIF & GPS Scrubber", "Xóa dữ liệu EXIF & GPS khỏi ảnh JPEG", "Losslessly strips APP1 EXIF camera serial and GPS location segments from JPEG photos.", "Gỡ bỏ hoàn toàn siêu dữ liệu định vị GPS và thông số máy ảnh khỏi tệp ảnh JPEG.", false);
 
     public enum Section {
         SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
@@ -64,6 +67,12 @@ public enum ThreadsPatchFeature {
         Section(String en, String vi) {
             this.en = en;
             this.vi = vi;
+        }
+
+        public String label(boolean viMode) {
+            return app.zaxor.aurora.AuroraI18n.localize(
+                    viMode ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                    en, vi);
         }
     }
 

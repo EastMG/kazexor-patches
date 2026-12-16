@@ -12,6 +12,9 @@ package app.zaxor.extension.threads;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ShortcutInfo;
@@ -25,27 +28,50 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.SystemClock;
+import android.provider.MediaStore;
 import android.util.TypedValue;
+import android.view.ActionMode;
 import android.view.Display;
 import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.lang.ref.WeakReference;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import app.zaxor.aurora.AuroraBackExitGuard;
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
 
 public final class ThreadsRuntime {
@@ -55,12 +81,41 @@ public final class ThreadsRuntime {
     private static final String TAG_PILL = "zaxor_th_floating_pill";
     private static final String TAG_DIMMER = "zaxor_th_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_th_panic_veil";
+    private static final int MAX_OBSERVED_MEDIA = 36;
 
-    private static final List<String> DECLUTTER_MARKERS = Arrays.asList("sponsored", "được tài trợ", "meta ai", "suggested for you");
+    private static final ExecutorService MEDIA_IO = Executors.newSingleThreadExecutor();
+    private static final CopyOnWriteArrayList<String> OBSERVED_MEDIA_URLS = new CopyOnWriteArrayList<>();
+
+    private static final List<String> META_AI_MARKERS = Arrays.asList(
+            "sponsored", "được tài trợ", "meta ai", "ask meta ai"
+    );
+    private static final List<String> SUGGESTED_MARKERS = Arrays.asList(
+            "suggested for you", "gợi ý cho bạn", "because you liked"
+    );
+    private static final List<String> REPOST_MARKERS = Arrays.asList(
+            "reposted", "đã đăng lại"
+    );
+    private static final List<String> SIMILAR_ACCOUNTS_MARKERS = Arrays.asList(
+            "similar accounts", "suggested accounts", "tài khoản tương tự", "gợi ý theo dõi"
+    );
+    private static final List<String> FEDIVERSE_MARKERS = Arrays.asList(
+            "fediverse", "turn on fediverse sharing", "chia sẻ lên fediverse"
+    );
+    private static final List<String> STARTER_PROMPT_MARKERS = Arrays.asList(
+            "what's new?", "có gì mới?", "start a thread", "bắt đầu chuỗi bài"
+    );
+    private static final List<String> RECOMMENDED_REPLY_MARKERS = Arrays.asList(
+            "more replies", "recommended replies", "gợi ý trả lời"
+    );
+    private static final List<String> IG_CROSSPOST_MARKERS = Arrays.asList(
+            "also share on instagram", "chia sẻ đồng thời lên instagram", "post to instagram"
+    );
 
     private static volatile boolean initialized = false;
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<>(null);
     private static volatile long lastBackPressMs = 0L;
+    private static volatile String lastCleanedClipboard = null;
+    private static volatile boolean sessionClipsMuted = false;
     private static volatile SensorEventListener flipListener;
     private static volatile long faceDownSinceMs = 0L;
 
@@ -71,6 +126,7 @@ public final class ThreadsRuntime {
         initialized = true;
         ThreadsSettings.init(app);
         installShortcut(app);
+        installClipboardSanitizer(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
@@ -95,6 +151,7 @@ public final class ThreadsRuntime {
                     attachExclusiveSettingsEntry(activity);
                 }
                 if (cls.contains("BarcelonaActivity")) {
+                    installTouchGuardCallback(activity);
                     syncFloatingPill(activity);
                     scheduleDeclutter(activity);
                 }
@@ -107,12 +164,17 @@ public final class ThreadsRuntime {
 
             @Override
             public void onActivityStopped(Activity activity) {
+                sessionClipsMuted = false;
                 ThreadsAppLock.onActivityStopped(activity);
             }
 
             @Override public void onActivitySaveInstanceState(Activity activity, Bundle outState) {}
             @Override public void onActivityDestroyed(Activity activity) {}
         });
+    }
+
+    public static Activity getCurrentActivity() {
+        return currentActivity.get();
     }
 
     public static boolean shouldInterceptBackPress(Activity activity) {
@@ -129,6 +191,7 @@ public final class ThreadsRuntime {
     public static void applyPolicies(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         if (activity instanceof ThreadsSettingsActivity) return;
+        AuroraBackExitGuard.sync(activity, ThreadsHooks::shouldInterceptBackPress, "Threads");
         Window window = activity.getWindow();
         if (window == null) return;
         try {
@@ -152,15 +215,182 @@ public final class ThreadsRuntime {
             if (ThreadsSettings.isActive(ThreadsPatchFeature.REFRESH_120HZ)) {
                 requestHighestRefreshRate(activity, window);
             }
+            if (!sessionClipsMuted && ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_AUTOPLAY_CLIPS)) {
+                sessionClipsMuted = true;
+                AudioManager am = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
+                if (am != null) {
+                    int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                    int soft = Math.max(0, (max * 15) / 100);
+                    if (am.getStreamVolume(AudioManager.STREAM_MUSIC) > soft) {
+                        am.setStreamVolume(AudioManager.STREAM_MUSIC, soft, 0);
+                    }
+                }
+            }
             syncBedtimeDimmer(activity);
             syncFloatingPill(activity);
         } catch (Throwable ignored) {}
     }
 
+    private static void installClipboardSanitizer(final Context appCtx) {
+        try {
+            final ClipboardManager cm = (ClipboardManager) appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return;
+            cm.addPrimaryClipChangedListener(() -> {
+                try {
+                    boolean active = ThreadsSettings.isActive(ThreadsPatchFeature.INCOGNITO_CLIPBOARD)
+                            || ThreadsSettings.isActive(ThreadsPatchFeature.CLEAN_XMT_SHARE_URL)
+                            || ThreadsSettings.isActive(ThreadsPatchFeature.LINK_SANITIZER);
+                    if (!active || !cm.hasPrimaryClip()) return;
+                    ClipData clip = cm.getPrimaryClip();
+                    if (clip == null || clip.getItemCount() == 0) return;
+                    CharSequence cs = clip.getItemAt(0).getText();
+                    if (cs == null) return;
+                    String raw = cs.toString();
+                    if (raw.isEmpty() || raw.equals(lastCleanedClipboard)) return;
+                    String cleaned = ThreadsLinkSanitizer.sanitizeTextWithLinks(raw);
+                    if (cleaned != null && !cleaned.equals(raw)) {
+                        lastCleanedClipboard = cleaned;
+                        cm.setPrimaryClip(ClipData.newPlainText("Threads Clean Link", cleaned));
+                    }
+                } catch (Throwable ignored) {}
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    public static void recordObservedMediaUrl(String rawUrl) {
+        if (rawUrl == null || !rawUrl.startsWith("https://")) return;
+        String lower = rawUrl.toLowerCase(Locale.ROOT);
+        if (!lower.contains("cdninstagram.com") && !lower.contains("fbcdn.net")) return;
+        boolean isMedia = lower.contains(".mp4") || lower.contains(".jpg")
+                || lower.contains(".webp") || lower.contains(".jpeg")
+                || lower.contains(".m4a") || lower.contains(".aac");
+        if (!isMedia) return;
+        if (OBSERVED_MEDIA_URLS.contains(rawUrl)) return;
+        OBSERVED_MEDIA_URLS.add(0, rawUrl);
+        while (OBSERVED_MEDIA_URLS.size() > MAX_OBSERVED_MEDIA) {
+            OBSERVED_MEDIA_URLS.remove(OBSERVED_MEDIA_URLS.size() - 1);
+        }
+    }
+
+    public static List<String> getObservedMediaUrls() {
+        return new ArrayList<>(OBSERVED_MEDIA_URLS);
+    }
+
+    public static void downloadMediaUrlToGallery(final Activity activity, final String urlStr, final boolean vi) {
+        if (activity == null || urlStr == null || !urlStr.startsWith("https://")) return;
+        final Context appCtx = activity.getApplicationContext();
+        final boolean scrubExif = ThreadsSettings.isActive(ThreadsPatchFeature.EXIF_METADATA_SCRUBBER);
+        Toast.makeText(activity,
+                vi ? "⬇️ Đang lưu media Threads HD..." : "⬇️ Saving high-res Threads media...",
+                Toast.LENGTH_SHORT).show();
+        MEDIA_IO.execute(() -> {
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(urlStr).openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(20000);
+                conn.setInstanceFollowRedirects(true);
+                int code = conn.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    postUiToast(activity, vi ? ("Lỗi tải HTTP " + code) : ("Download failed HTTP " + code));
+                    return;
+                }
+                String mime = conn.getContentType();
+                String lower = urlStr.toLowerCase(Locale.ROOT);
+                boolean isAudio = (mime != null && mime.startsWith("audio/"))
+                        || lower.contains(".m4a") || lower.contains(".aac");
+                boolean isVideo = !isAudio && ((mime != null && mime.startsWith("video/")) || lower.contains(".mp4"));
+                String ext = isAudio ? ".m4a" : (isVideo ? ".mp4" : ".jpg");
+                String finalMime = isAudio ? "audio/mp4" : (isVideo ? "video/mp4" : "image/jpeg");
+                String fileName = "Threads_X0R_" + System.currentTimeMillis() + ext;
+
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                cv.put(MediaStore.MediaColumns.MIME_TYPE, finalMime);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    String folder = isAudio ? Environment.DIRECTORY_MUSIC
+                            : (isVideo ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES);
+                    cv.put("relative_path", folder + "/ThreadsX0R");
+                }
+                Uri collection = isAudio ? MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
+                        : (isVideo ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                Uri outUri = appCtx.getContentResolver().insert(collection, cv);
+                if (outUri == null) {
+                    postUiToast(activity, vi ? "Không thể ghi vào MediaStore" : "Failed to create MediaStore entry");
+                    return;
+                }
+                try (InputStream in = conn.getInputStream();
+                     OutputStream out = appCtx.getContentResolver().openOutputStream(outUri)) {
+                    if (out == null) return;
+                    if (!isVideo && !isAudio && scrubExif) {
+                        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                        byte[] chunk = new byte[16384];
+                        int n;
+                        while ((n = in.read(chunk)) > 0) {
+                            buffer.write(chunk, 0, n);
+                        }
+                        byte[] cleanJpeg = ThreadsHooks.stripJpegExifMetadata(buffer.toByteArray());
+                        out.write(cleanJpeg);
+                    } else {
+                        byte[] buf = new byte[16384];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                        }
+                    }
+                    out.flush();
+                }
+                postUiToast(activity, (vi ? "✅ Đã lưu: " : "✅ Saved: ") + fileName);
+            } catch (Throwable ex) {
+                postUiToast(activity, (vi ? "Lỗi lưu media: " : "Save error: ") + ex.getClass().getSimpleName());
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        });
+    }
+
+    public static String unrollVisibleThreadText(Activity activity) {
+        if (activity == null || activity.getWindow() == null) return "";
+        Set<String> lines = new LinkedHashSet<>();
+        collectVisibleText(activity.getWindow().getDecorView(), lines);
+        StringBuilder sb = new StringBuilder();
+        for (String line : lines) {
+            if (sb.length() > 0) sb.append("\n\n");
+            sb.append(line);
+        }
+        return sb.toString();
+    }
+
+    private static void collectVisibleText(View v, Set<String> out) {
+        if (v == null || v.getVisibility() != View.VISIBLE) return;
+        Object tag = v.getTag();
+        if (TAG_PILL.equals(tag) || TAG_DIMMER.equals(tag) || TAG_PANIC.equals(tag)) return;
+        if (v instanceof TextView) {
+            CharSequence cs = ((TextView) v).getText();
+            if (cs != null) {
+                String t = cs.toString().trim();
+                if (t.length() >= 18) {
+                    out.add(t);
+                }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                collectVisibleText(vg.getChildAt(i), out);
+            }
+        }
+    }
+
+    private static void postUiToast(final Activity activity, final String msg) {
+        if (activity == null || activity.isFinishing()) return;
+        activity.runOnUiThread(() -> Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show());
+    }
+
     private static void requestHighestRefreshRate(Activity activity, Window window) {
         try {
             Display display = Build.VERSION.SDK_INT >= 30
-                    ? activity.getDisplay()
+                    ? Api30DisplayHelper.getDisplay(activity)
                     : activity.getWindowManager().getDefaultDisplay();
             if (display == null) return;
             Display.Mode best = null;
@@ -254,35 +484,241 @@ public final class ThreadsRuntime {
         } catch (Throwable ignored) {}
     }
 
-    private static void scheduleDeclutter(final Activity activity) {
-        if (!(ThreadsSettings.isActive(ThreadsPatchFeature.META_AI_DECLUTTER)) || activity.getWindow() == null) return;
-        View decor = activity.getWindow().getDecorView();
-        decor.postDelayed(() -> scanAndHideCards(decor), 900L);
+    private static boolean hasAnyActiveViewPass() {
+        return ThreadsSettings.isActive(ThreadsPatchFeature.META_AI_DECLUTTER)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.SUGGESTED_FEED_FILTER)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.SPOILER_MUTE_SHIELD)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.REPOST_SPAM_DECLUTTER)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.SIMILAR_ACCOUNTS_HIDER)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_VANITY_COUNTERS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_FEDIVERSE_BANNERS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_THREAD_STARTER_PROMPTS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.QUIET_QUOTE_NOTIFICATIONS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_RECOMMENDED_REPLIES)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_IG_CROSSPOST_PROMPT)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.THREAD_UNROLL_COPY)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.EXACT_TIMESTAMP_CLARITY);
     }
 
-    private static void scanAndHideCards(View v) {
+    private static void scheduleDeclutter(final Activity activity) {
+        if (!hasAnyActiveViewPass() || activity.getWindow() == null) return;
+        View decor = activity.getWindow().getDecorView();
+        decor.postDelayed(() -> scanAndEnhanceViews(decor), 750L);
+    }
+
+    private static void scanAndEnhanceViews(View v) {
         if (v == null || v.getVisibility() != View.VISIBLE) return;
+        Object tag = v.getTag();
+        if (TAG_PILL.equals(tag) || TAG_DIMMER.equals(tag) || TAG_PANIC.equals(tag)) return;
         if (v instanceof TextView) {
-            CharSequence cs = ((TextView) v).getText();
-            if (cs != null && shouldFilterText(cs.toString())) {
-                View target = v.getParent() instanceof View ? (View) v.getParent() : v;
-                target.setVisibility(View.GONE);
-                return;
+            TextView tv = (TextView) v;
+            CharSequence cs = tv.getText();
+            if (cs != null) {
+                String raw = cs.toString();
+                if (ThreadsSettings.isActive(ThreadsPatchFeature.QUIET_QUOTE_NOTIFICATIONS)
+                        && isSmallBadgeCounter(tv, raw)) {
+                    tv.setVisibility(View.GONE);
+                    return;
+                }
+                if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_VANITY_COUNTERS)
+                        && isVanityCounterLabel(raw)) {
+                    tv.setVisibility(View.INVISIBLE);
+                    return;
+                }
+                if (shouldFilterText(raw)) {
+                    View target = v.getParent() instanceof View ? (View) v.getParent() : v;
+                    target.setVisibility(View.GONE);
+                    return;
+                }
+                if (ThreadsSettings.isActive(ThreadsPatchFeature.EXACT_TIMESTAMP_CLARITY)
+                        && isTimestampLabel(raw)) {
+                    tv.setAlpha(1.0f);
+                }
+                if (ThreadsSettings.isActive(ThreadsPatchFeature.THREAD_UNROLL_COPY)
+                        && raw.length() >= 14 && !tv.isClickable()) {
+                    try {
+                        tv.setTextIsSelectable(true);
+                    } catch (Throwable ignored) {}
+                }
             }
         }
         if (v instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) v;
-            for (int i = 0; i < vg.getChildCount(); i++) scanAndHideCards(vg.getChildAt(i));
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                scanAndEnhanceViews(vg.getChildAt(i));
+            }
         }
+    }
+
+    private static boolean isSmallBadgeCounter(TextView tv, String raw) {
+        String s = raw.trim();
+        if (s.isEmpty() || s.length() > 4 || !s.matches("^\\d+\\+?$")) return false;
+        return tv.getWidth() > 0 && tv.getWidth() <= 84 && tv.getHeight() > 0 && tv.getHeight() <= 68;
+    }
+
+    private static boolean isVanityCounterLabel(String raw) {
+        String s = raw.trim().toLowerCase(Locale.ROOT);
+        return s.matches("^\\d+[.,]?\\d*\\s*(k|m)?\\s*(likes|replies|reposts|lượt thích|trả lời|đăng lại)$");
+    }
+
+    private static boolean isTimestampLabel(String raw) {
+        String s = raw.trim().toLowerCase(Locale.ROOT);
+        return s.matches("^\\d+\\s*(m|h|d|w|giờ|phút|ngày|tuần)$");
     }
 
     public static boolean shouldFilterText(String raw) {
         if (raw == null || raw.isEmpty()) return false;
         String lower = raw.toLowerCase(Locale.ROOT);
-        for (String m : DECLUTTER_MARKERS) {
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.META_AI_DECLUTTER) && matchesAny(lower, META_AI_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SUGGESTED_FEED_FILTER) && matchesAny(lower, SUGGESTED_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.REPOST_SPAM_DECLUTTER) && matchesAny(lower, REPOST_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SIMILAR_ACCOUNTS_HIDER) && matchesAny(lower, SIMILAR_ACCOUNTS_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_FEDIVERSE_BANNERS) && matchesAny(lower, FEDIVERSE_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_THREAD_STARTER_PROMPTS) && matchesAny(lower, STARTER_PROMPT_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_RECOMMENDED_REPLIES) && matchesAny(lower, RECOMMENDED_REPLY_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_IG_CROSSPOST_PROMPT) && matchesAny(lower, IG_CROSSPOST_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SPOILER_MUTE_SHIELD)) {
+            String csv = ThreadsSettings.getSpoilerKeywords();
+            if (!csv.isEmpty()) {
+                for (String token : csv.split(",")) {
+                    String kw = token.trim().toLowerCase(Locale.ROOT);
+                    if (kw.length() >= 2 && lower.contains(kw)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean matchesAny(String lower, List<String> markers) {
+        for (String m : markers) {
             if (lower.equals(m) || lower.contains(m)) return true;
         }
         return false;
+    }
+
+    private static void installTouchGuardCallback(Activity activity) {
+        if (activity == null || activity.getWindow() == null) return;
+        Window w = activity.getWindow();
+        Window.Callback cur = w.getCallback();
+        if (cur == null || cur instanceof ThreadsGestureCallback) return;
+        w.setCallback(new ThreadsGestureCallback(activity, cur));
+    }
+
+    private static final class ThreadsGestureCallback implements Window.Callback {
+        private final WeakReference<Activity> actRef;
+        private final Window.Callback delegate;
+        private float downX;
+        private float downY;
+        private long lastTapMs;
+        private float lastTapX;
+        private float lastTapY;
+        private long lastHomeTabTapMs;
+        private boolean suppressGesture;
+
+        ThreadsGestureCallback(Activity activity, Window.Callback delegate) {
+            this.actRef = new WeakReference<>(activity);
+            this.delegate = delegate;
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent ev) {
+            Activity a = actRef.get();
+            if (a != null && ev != null) {
+                int act = ev.getActionMasked();
+                float dp = a.getResources().getDisplayMetrics().density;
+                int w = a.getResources().getDisplayMetrics().widthPixels;
+                int h = a.getResources().getDisplayMetrics().heightPixels;
+                if (act == MotionEvent.ACTION_DOWN) {
+                    suppressGesture = false;
+                    downX = ev.getX();
+                    downY = ev.getY();
+                    long now = SystemClock.uptimeMillis();
+
+                    if (ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_DOUBLETAP_LIKE)
+                            && !(a.getCurrentFocus() instanceof EditText)) {
+                        if (now - lastTapMs < 280L
+                                && Math.abs(downX - lastTapX) < 46f * dp
+                                && Math.abs(downY - lastTapY) < 46f * dp) {
+                            lastTapMs = 0L;
+                            suppressGesture = true;
+                            return true;
+                        }
+                        lastTapMs = now;
+                        lastTapX = downX;
+                        lastTapY = downY;
+                    }
+
+                    if (ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_TAB_RETAP_REFRESH)
+                            && downY > h - (74f * dp) && downX < (w * 0.22f)) {
+                        if (now - lastHomeTabTapMs < 1400L) {
+                            suppressGesture = true;
+                            return true;
+                        }
+                        lastHomeTabTapMs = now;
+                    }
+                } else if (suppressGesture) {
+                    if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
+                        suppressGesture = false;
+                    }
+                    return true;
+                } else if (act == MotionEvent.ACTION_MOVE
+                        && ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_PROFILE_SWIPE)) {
+                    float dx = Math.abs(ev.getX() - downX);
+                    float dy = Math.abs(ev.getY() - downY);
+                    if (dx > 52f * dp && dx > dy * 1.7f) {
+                        suppressGesture = true;
+                        MotionEvent cancel = MotionEvent.obtain(ev);
+                        try {
+                            cancel.setAction(MotionEvent.ACTION_CANCEL);
+                            delegate.dispatchTouchEvent(cancel);
+                        } finally {
+                            cancel.recycle();
+                        }
+                        return true;
+                    }
+                }
+            }
+            return delegate.dispatchTouchEvent(ev);
+        }
+
+        @Override public boolean dispatchKeyEvent(KeyEvent event) { return delegate.dispatchKeyEvent(event); }
+        @Override public boolean dispatchKeyShortcutEvent(KeyEvent event) { return delegate.dispatchKeyShortcutEvent(event); }
+        @Override public boolean dispatchTrackballEvent(MotionEvent event) { return delegate.dispatchTrackballEvent(event); }
+        @Override public boolean dispatchGenericMotionEvent(MotionEvent event) { return delegate.dispatchGenericMotionEvent(event); }
+        @Override public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) { return delegate.dispatchPopulateAccessibilityEvent(event); }
+        @Override public View onCreatePanelView(int featureId) { return delegate.onCreatePanelView(featureId); }
+        @Override public boolean onCreatePanelMenu(int featureId, Menu menu) { return delegate.onCreatePanelMenu(featureId, menu); }
+        @Override public boolean onPreparePanel(int featureId, View view, Menu menu) { return delegate.onPreparePanel(featureId, view, menu); }
+        @Override public boolean onMenuOpened(int featureId, Menu menu) { return delegate.onMenuOpened(featureId, menu); }
+        @Override public boolean onMenuItemSelected(int featureId, MenuItem item) { return delegate.onMenuItemSelected(featureId, item); }
+        @Override public void onWindowAttributesChanged(WindowManager.LayoutParams attrs) { delegate.onWindowAttributesChanged(attrs); }
+        @Override public void onContentChanged() { delegate.onContentChanged(); }
+        @Override public void onWindowFocusChanged(boolean hasFocus) { delegate.onWindowFocusChanged(hasFocus); }
+        @Override public void onAttachedToWindow() { delegate.onAttachedToWindow(); }
+        @Override public void onDetachedFromWindow() { delegate.onDetachedFromWindow(); }
+        @Override public void onPanelClosed(int featureId, Menu menu) { delegate.onPanelClosed(featureId, menu); }
+        @Override public boolean onSearchRequested() { return delegate.onSearchRequested(); }
+        @Override public boolean onSearchRequested(SearchEvent searchEvent) { return delegate.onSearchRequested(searchEvent); }
+        @Override public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) { return delegate.onWindowStartingActionMode(callback); }
+        @Override public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) { return delegate.onWindowStartingActionMode(callback, type); }
+        @Override public void onActionModeStarted(ActionMode mode) { delegate.onActionModeStarted(mode); }
+        @Override public void onActionModeFinished(ActionMode mode) { delegate.onActionModeFinished(mode); }
     }
 
     private static void registerFlipGuard(final Activity activity) {
@@ -351,5 +787,11 @@ public final class ThreadsRuntime {
                     .build();
             sm.addDynamicShortcuts(Collections.singletonList(info));
         } catch (Throwable ignored) {}
+    }
+
+    private static final class Api30DisplayHelper {
+        static Display getDisplay(Activity activity) {
+            return activity.getDisplay();
+        }
     }
 }

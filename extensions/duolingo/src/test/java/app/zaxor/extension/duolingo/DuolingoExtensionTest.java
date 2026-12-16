@@ -35,6 +35,31 @@ public class DuolingoExtensionTest {
     }
 
     @Test
+    public void studyStudioClampsScriptMagnifierGainAndEnforcesSection22() {
+        assertEquals(100, DuolingoStudyStudio.clampScriptScalePercent(80));
+        assertEquals(135, DuolingoStudyStudio.clampScriptScalePercent(135));
+        assertEquals(145, DuolingoStudyStudio.clampScriptScalePercent(190));
+
+        assertEquals(300, DuolingoStudyStudio.clampGainMb(100));
+        assertEquals(600, DuolingoStudyStudio.clampGainMb(600));
+        assertEquals(800, DuolingoStudyStudio.clampGainMb(1200));
+        assertEquals("\u23F1 20:00", DuolingoStudyStudio.formatPomodoroClock(1200));
+        assertTrue(DuolingoStudyStudio.isStudySessionActivityClass("com.duolingo.session.SessionActivity"));
+        assertFalse(DuolingoStudyStudio.isStudySessionActivityClass("com.duolingo.home.HomeActivity"));
+
+        assertFalse(DuolingoHooks.resolveInputModeToggle(true, false));
+        DuolingoSettings.markApplied(DuolingoPatchFeature.AUTO_FOCUS_KEYBOARD_STUDY.id);
+        assertFalse("AUTO_FOCUS_KEYBOARD_STUDY must default OFF until user enables it",
+                DuolingoHooks.resolveInputModeToggle(true, false));
+
+        for (DuolingoPatchFeature f : DuolingoPatchFeature.values()) {
+            String low = f.name().toLowerCase();
+            assertFalse("Section 22: zero Super/Max/Hearts/Energy bypasses allowed",
+                    low.contains("unlimited_hearts") || low.contains("unlock_super") || low.contains("unlock_max"));
+        }
+    }
+
+    @Test
     public void linkSanitizerStripsTrackersAndDetectsPunycode() {
         String clean = DuolingoLinkSanitizer.sanitizeUrl("https://example.com/post?id=42&utm_source=app&fbclid=xyz");
         assertEquals("https://example.com/post?id=42", clean);

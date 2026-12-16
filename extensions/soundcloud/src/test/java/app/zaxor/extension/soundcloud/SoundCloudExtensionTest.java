@@ -36,9 +36,25 @@ public class SoundCloudExtensionTest {
 
     @Test
     public void linkSanitizerStripsTrackersAndDetectsPunycode() {
-        String clean = SoundCloudLinkSanitizer.sanitizeUrl("https://example.com/post?id=42&utm_source=app&fbclid=xyz");
-        assertEquals("https://example.com/post?id=42", clean);
+        String clean = SoundCloudLinkSanitizer.sanitizeUrl("https://soundcloud.com/artist/track?si=abc123&utm_source=clipboard&fbclid=xyz");
+        assertEquals("https://soundcloud.com/artist/track", clean);
+        assertEquals("https://soundcloud.com/artist/track#t=2m05s",
+                SoundCloudLinkSanitizer.appendPlaybackTimestampFragment(clean, 125_000L));
         assertTrue(SoundCloudLinkSanitizer.isSuspiciousPhishingUrl("https://xn--pypal-4ve.com/login"));
         assertFalse(SoundCloudLinkSanitizer.isSuspiciousPhishingUrl("https://example.com/safe"));
+    }
+
+    @Test
+    public void logarithmicSleepFadeCurveAndWaveformFilterBehaveCleanly() {
+        assertEquals(1.0f, SoundCloudAudioStudio.computeLogarithmicFadeGain(25_000L, 20_000L), 0.0001f);
+        assertEquals(0.0f, SoundCloudAudioStudio.computeLogarithmicFadeGain(0L, 20_000L), 0.0001f);
+        float mid = SoundCloudAudioStudio.computeLogarithmicFadeGain(10_000L, 20_000L);
+        assertTrue(mid > 0.1f && mid < 0.45f);
+
+        java.util.List<String> comments = java.util.Arrays.asList("drop!", "fire!");
+        assertEquals(2, SoundCloudHooks.filterWaveformComments(comments).size());
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.WAVEFORM_COMMENT_HIDER.id);
+        SoundCloudSettings.setFeatureEnabled(SoundCloudPatchFeature.WAVEFORM_COMMENT_HIDER, true);
+        assertTrue(SoundCloudHooks.filterWaveformComments(comments).isEmpty());
     }
 }

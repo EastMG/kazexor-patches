@@ -1,6 +1,6 @@
 # KazeXor REA Known Limitations & Honest Boundaries
 
-Generated: 2026-12-15 18:28 UTC
+Generated: 2026-12-15 20:07 UTC
 
 ## 1. Selective Full-Source Decompilation vs Complete Bytecode Indexing
 - All 19 apps have **100% complete DEX class, method, field, package dependency, and string pool indexing** stored in `rea/apps/<slug>/indexes/rea_index.sqlite`.

@@ -714,7 +714,7 @@ val recalledMessageVaultPatch = bytecodePatch(
             }
         }
 
-        // Resolve universal MustacheMetadata (LX/9LB; + key LX/6YH;->A00) and hook its ThreadView renderer (LX/A2m;.CZy)
+        // Resolve universal MustacheMetadata and hook its ThreadView renderer dynamically
         // so ALL recalled media types (photo, view-once photo, video, audio, sticker, file, link) display a crimson [Đã thu hồi] label.
         var mustacheValType = ""
         classDefForEach { cls ->

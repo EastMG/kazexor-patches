@@ -25,6 +25,7 @@ public final class ThreadsSettings {
     public static final String KEY_SAFE_MODE = "th_safe_mode";
     public static final String KEY_FLOATING_PILL = "th_floating_pill";
     public static final String KEY_DIMMER_ALPHA = "th_dimmer_alpha";
+    public static final String KEY_SPOILER_KEYWORDS = "th_spoiler_keywords";
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -105,6 +106,20 @@ public final class ThreadsSettings {
     public static int getDimmerAlpha() {
         SharedPreferences p = prefs;
         return p != null ? Math.max(10, Math.min(75, p.getInt(KEY_DIMMER_ALPHA, 30))) : 30;
+    }
+
+    public static Context getAppContext() {
+        return appContext;
+    }
+
+    public static String getSpoilerKeywords() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getString(KEY_SPOILER_KEYWORDS, "") : "";
+    }
+
+    public static void setSpoilerKeywords(String csv) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putString(KEY_SPOILER_KEYWORDS, csv != null ? csv.trim() : "").apply();
     }
 
     static void clearTestState() {

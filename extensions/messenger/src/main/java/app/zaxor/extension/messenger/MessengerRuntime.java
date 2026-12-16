@@ -9,6 +9,7 @@
 package app.zaxor.extension.messenger;
 
 import android.annotation.TargetApi;
+import app.zaxor.aurora.AuroraOemBadgeSync;
 import android.app.Activity;
 import android.app.Application;
 import android.content.ClipData;
@@ -125,7 +126,9 @@ public final class MessengerRuntime {
             if (cm == null) return;
             cm.addPrimaryClipChangedListener(() -> {
                 try {
-                    if (!MessengerSettings.isActive(MessengerPatchFeature.X0R_COPY_WITHOUT_FORMATTING)) return;
+                    boolean copyClean = MessengerSettings.isActive(MessengerPatchFeature.X0R_COPY_WITHOUT_FORMATTING);
+                    boolean stripAdLinks = MessengerSettings.isActive(MessengerPatchFeature.X0R_BLOCK_AD_ATTRIBUTION_LINKS);
+                    if (!copyClean && !stripAdLinks) return;
                     if (!cm.hasPrimaryClip()) return;
                     ClipData clip = cm.getPrimaryClip();
                     if (clip == null || clip.getItemCount() == 0) return;
@@ -133,8 +136,9 @@ public final class MessengerRuntime {
                     if (rawCs == null || rawCs.length() == 0) return;
                     String raw = rawCs.toString();
                     if (raw.equals(lastCleanedClipText)) return;
-                    // Strip invisible zero-width trackers (ZWSP/ZWNJ/ZWJ/BOM/WJ)
-                    String cleaned = raw.replaceAll("[\\u200B-\\u200D\\uFEFF\\u2060]", "");
+                    String cleaned = copyClean
+                            ? raw.replaceAll("[\\u200B-\\u200D\\uFEFF\\u2060]", "")
+                            : raw;
                     if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
                         String sanitized = MessengerLinkCleaner.cleanUrlString(cleaned);
                         if (sanitized != null && !sanitized.isEmpty()) cleaned = sanitized;
@@ -214,6 +218,11 @@ public final class MessengerRuntime {
                 MessengerWave14Helpers.onActivityResumed(activity);
                 MessengerWave16Helpers.registerShakeListener(activity);
                 MessengerWave17ApexHelpers.applyApexVisualPolish(activity);
+                if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES)
+                        || MessengerAppearanceNavHelpers.filterVivoLauncherBadge(1) == 0) {
+                    AuroraOemBadgeSync.clearStaleVivoLauncherBadge(
+                            activity, "com.facebook.orca.auth.StartScreenActivity");
+                }
                 String name = activity.getClass().getName();
                 if (name.contains("MessengerMePreferenceActivity")) {
                     attachSettingsBanner(activity);

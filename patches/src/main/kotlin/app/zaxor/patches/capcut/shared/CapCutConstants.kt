@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/capcut/shared/CapCutConstants.kt
-// Kotlin / Morphe Patcher / Clean-Room CapCut 20.5.0 constants & 22 feature IDs
+// Kotlin / Morphe Patcher / Clean-Room CapCut 20.6.0 constants & 45 feature IDs
 
 package app.zaxor.patches.capcut.shared
 
@@ -25,7 +25,31 @@ internal object CapCutConstants {
     const val SPLASH_AD_ACTIVITY = "Lcom/vega/business/ad/view/HotStartSplashAdActivity;"
     const val APPLOVIN_FULLSCREEN_ACTIVITY = "Lcom/applovin/adview/AppLovinFullscreenActivity;"
     const val APPLOVIN_IMMERSIVE_ACTIVITY = "Lcom/applovin/adview/AppLovinFullscreenImmersiveActivity;"
-    const val WATERMARK_CONFIG_CLASS = "Lcom/vega/subscriptionapi/settings/GeneratorRemoveWatermarkConfig;"
+
+    // Verified CapCut 20.6.0 free-tier Epilogue, Ad, Haptic, Share, Web & Export targets
+    const val MULTI_TRACK_LAYOUT_CLASS = "Lcom/vega/edit/video/view/MultiTrackLayout;"
+    const val ITEM_TRACK_LAYOUT_CLASS = "Lcom/vega/edit/video/view/ItemTrackLayout;"
+    const val DELETE_EPILOGUE_DIALOG_CLASS = "Lcom/vega/nativesettings/DeleteEpilogueTipDialog;"
+    const val HUB_NATIVE_AD_LOADER_CLASS = "Lcn/capcut/ad/adapter/hubad/banner/HubNativeAdLoader;"
+    const val HUB_INTERSTITIAL_AD_LOADER_CLASS = "Lcn/capcut/ad/adapter/hubad/interstitial/HubInterstitialAdLoader;"
+    const val HUB_MIX_NATIVE_AD_LOADER_CLASS = "Lcn/capcut/ad/adapter/hubad/mixnative/HubMixNativeAdLoader;"
+    const val BUSINESS_AD_LOADER_CLASS = "Lcom/vega/ad/impl/BusinessAdLoaferImpl;"
+    const val HOME_BOT_BANNER_FRAGMENT_CLASS = "Lcom/vega/main/home/banner/HomeBotBannerFragment;"
+    const val VIBRATE_UTIL_CLASS = "Lcom/vega/util/VibrateUtil;"
+    const val WEB_ACTIVITY_CLASS = "Lcom/vega/web/WebActivity;"
+    const val TRANS_WEB_ACTIVITY_CLASS = "Lcom/vega/web/TransWebActivity;"
+    const val RESEARCH_WEB_ACTIVITY_CLASS = "Lcom/vega/web/ResearchActivity;"
+    const val INTENT_SHARE_COMPONENT_CLASS = "Lcom/vega/share/IntentShareComponent;"
+    const val EXPORT_ACTIVITY_CLASS = "Lcom/vega/export/edit/view/ExportActivity;"
+    const val IMAGE_EXPORT_ACTIVITY_CLASS = "Lcom/vega/export/edit/view/ImageExportActivity;"
+    const val AUTO_BACKUP_BANNER_CLASS = "Lcom/vega/cloud/autobackup/view/AutoBackupBannerView;"
+    const val AUTO_BACKUP_BANNER_V2_CLASS = "Lcom/vega/cloud/autobackup/view/AutoBackupBannerViewV2;"
+    const val AI_CLIPPER_GUIDE_POPUP_CLASS = "Lcom/vega/edit/aiclipper/components/AiClipperGuidePopup;"
+    const val AI_VOICE_GUIDE_POPUP_CLASS = "Lcom/vega/edit/aiclipper/components/AiVoiceGuidePopup;"
+    const val NATIVE_SIMPLE_VIDEO_PLAYER_CLASS = "Lcom/vega/feedx/nativefeed/video/NativeSimpleVideoPlayerView;"
+    const val LYNX_VIDEO_GUI_DOCKER_CLASS = "Lcom/vega/feedx/lynx/widget/LynxVideoGUIDocker;"
+    const val LYNX_VIDEO_DOCKER_CLASS = "Lcom/lm/components/lynx/view/videodocker/LynxVideoDocker;"
+    const val VIDEO_HOST_PROXY_CLASS = "Lcom/vega/feedx/nativefeed/video/proxy/VideoHostProxy;"
 
     const val CERT_BYTEDANCE = "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31"
     const val CERT_PLAY_LINEAGE = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
@@ -39,7 +63,7 @@ internal object CapCutConstants {
     val COMPATIBILITY_CAPCUT = Compatibility(
         name = "CapCut",
         packageName = PACKAGE_CAPCUT,
-        description = "ByteDance CapCut 20.6.0 with KazeXor 22-patch clean-room Aurora studio suite: Hot-Start Splash Ad Skipper, Clean Watermark Guard, 9:16 Safe-Zone Framing Grid, 120Hz Timeline, Keep Screen Awake During Export, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
+        description = "ByteDance CapCut 20.6.0 with KazeXor clean-room Aurora NLE studio suite: Hot-Start Splash & HubAd Blocker, Free-Tier Default Ending Epilogue Auto-Off, Multi-Platform SMPTE/TikTok/Reels/Shorts Safe-Zone Studio, 120Hz Timeline, Scoped 4K Export Thermal & Keep-Awake Guardian, OLED Studio, Biometric Project Vault Lock, and Aurora v6.0 Control Hub.",
         appIconColor = 0x00C2FF,
         signatures = setOf(CERT_BYTEDANCE, CERT_PLAY_LINEAGE),
         targets = listOf(

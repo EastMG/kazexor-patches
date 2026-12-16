@@ -25,6 +25,9 @@ public final class DuolingoSettings {
     public static final String KEY_SAFE_MODE = "dl_safe_mode";
     public static final String KEY_FLOATING_PILL = "dl_floating_pill";
     public static final String KEY_DIMMER_ALPHA = "dl_dimmer_alpha";
+    public static final String KEY_SCRIPT_SCALE_PCT = "dl_script_scale_pct";
+    public static final String KEY_LOUDNESS_GAIN_MB = "dl_loudness_gain_mb";
+    public static final String KEY_POMODORO_MINUTES = "dl_pomodoro_minutes";
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -105,6 +108,45 @@ public final class DuolingoSettings {
     public static int getDimmerAlpha() {
         SharedPreferences p = prefs;
         return p != null ? Math.max(10, Math.min(75, p.getInt(KEY_DIMMER_ALPHA, 30))) : 30;
+    }
+
+    public static int getScriptScalePercent() {
+        SharedPreferences p = prefs;
+        int raw = p != null ? p.getInt(KEY_SCRIPT_SCALE_PCT, 125) : 125;
+        return DuolingoStudyStudio.clampScriptScalePercent(raw);
+    }
+
+    public static void setScriptScalePercent(int pct) {
+        SharedPreferences p = prefs;
+        if (p != null) {
+            p.edit().putInt(KEY_SCRIPT_SCALE_PCT, DuolingoStudyStudio.clampScriptScalePercent(pct)).apply();
+        }
+    }
+
+    public static int getLoudnessGainMb() {
+        SharedPreferences p = prefs;
+        int raw = p != null ? p.getInt(KEY_LOUDNESS_GAIN_MB, 500) : 500;
+        return DuolingoStudyStudio.clampGainMb(raw);
+    }
+
+    public static void setLoudnessGainMb(int gainMb) {
+        SharedPreferences p = prefs;
+        if (p != null) {
+            p.edit().putInt(KEY_LOUDNESS_GAIN_MB, DuolingoStudyStudio.clampGainMb(gainMb)).apply();
+        }
+    }
+
+    public static int getPomodoroMinutes() {
+        SharedPreferences p = prefs;
+        int raw = p != null ? p.getInt(KEY_POMODORO_MINUTES, 20) : 20;
+        return raw == 25 ? 25 : 20;
+    }
+
+    public static void setPomodoroMinutes(int minutes) {
+        SharedPreferences p = prefs;
+        if (p != null) {
+            p.edit().putInt(KEY_POMODORO_MINUTES, minutes == 25 ? 25 : 20).apply();
+        }
     }
 
     static void clearTestState() {

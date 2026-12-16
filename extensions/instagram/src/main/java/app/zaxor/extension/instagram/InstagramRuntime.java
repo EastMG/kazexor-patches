@@ -100,6 +100,7 @@ public final class InstagramRuntime {
                     attachOledVeil(activity);
                     scheduleDeclutterPass(activity);
                     InstagramLiveGestureEngine.applyResourceNameDeclutterPass(activity);
+                    InstagramPowerSuite.syncInstantsActionOverlay(activity);
                     InstagramRecalledDmKeeper.decorateRecalledBubbles(activity);
                     InstagramRecalledDmKeeper.attachLiveDmWatcher(activity);
                     checkFocusReminder(activity);
@@ -474,6 +475,7 @@ public final class InstagramRuntime {
         MAIN.postDelayed(() -> {
             Activity a = ref.get();
             if (a == null || a.isFinishing()) return;
+            InstagramPowerSuite.syncInstantsActionOverlay(a);
             Window w = a.getWindow();
             if (w == null) return;
             walkAndDeclutter(w.getDecorView());

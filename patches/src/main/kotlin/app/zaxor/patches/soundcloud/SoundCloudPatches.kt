@@ -7,13 +7,14 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/SoundCloudPatches.kt
-// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for SoundCloud
+// Kotlin / Morphe Patcher / 8 Consolidated & Modular Clean-Room Patches for SoundCloud 2026.12.04-release
 
 package app.zaxor.patches.soundcloud
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CATEGORY_SETUP
@@ -26,7 +27,9 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SETTINGS_ACTIVITY
 import app.zaxor.patches.soundcloud.shared.SoundCloudFeatureId
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAdActivityHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAppCreateHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudExoPlayerAudioStudioHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudShareWaveformAndStreamHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudUpsellBannerHook
 import app.zaxor.patches.soundcloud.shared.markSoundCloudFeatureApplied
 import org.w3c.dom.Element
@@ -106,6 +109,7 @@ val scPrivacyTelemetrySuitePatch = bytecodePatch(
         ensureSoundCloudAdActivityHook()
         ensureSoundCloudUpsellBannerHook()
         ensureSoundCloudSdkTelemetryAndAdShieldHook()
+        ensureSoundCloudShareWaveformAndStreamHook()
         markSoundCloudFeatureApplied(SoundCloudFeatureId.LINK_SANITIZER)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.ANTIPHISHING_GUARD)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.TELEMETRY_SHIELD)
@@ -130,7 +134,8 @@ val scMediaPowerToolsSuitePatch = bytecodePatch(
     dependsOn(scCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-
+        ensureSoundCloudShareWaveformAndStreamHook()
+        ensureSoundCloudExoPlayerAudioStudioHook()
         markSoundCloudFeatureApplied(SoundCloudFeatureId.WAVEFORM_COMMENT_HIDER)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.SLEEP_FADEOUT_TIMER)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.AUDIO_VOLUME_CEILING)
@@ -269,5 +274,48 @@ val scCustomLabelUpdateLockPatch = bytecodePatch(
     execute {
         markSoundCloudFeatureApplied(SoundCloudFeatureId.CUSTOM_APP_NAME)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.PLAY_STORE_SHIELD)
+    }
+}
+
+// ── 7 / 8 · Playback Speed, Pitch & DSP Studio (default = true) ──────────────
+
+@Suppress("unused")
+val scPlaybackSpeedDspStudioPatch = bytecodePatch(
+    name = "SoundCloud Playback Speed, Pitch & DSP Studio",
+    description = "Unlocks live 0.5x–2.5x Media3 playback speed with Pitch Lock / Vinyl Slowed / Nightcore modes, non-root 5-Band Equalizer, Sub-Bass Boost, DJ Mix Loudness Normalizer, and Logarithmic Sleep Fade-Out Timer.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudExoPlayerAudioStudioHook()
+        ensureSoundCloudShareWaveformAndStreamHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.PLAYBACK_SPEED_DSP_STUDIO)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.SLEEP_FADEOUT_TIMER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.BASS_NIGHT_NORMALIZER)
+    }
+}
+
+// ── 8 / 8 · Clean Stream, Waveform & Icon Studio (default = true) ────────────
+
+@Suppress("unused")
+val scCleanStreamWaveformIconStudioPatch = bytecodePatch(
+    name = "SoundCloud Clean Stream, Waveform & Icon Studio",
+    description = "Hooks StreamDataSourceMapper to filter repost clutter and consecutive duplicate reposts, suppresses floating waveform comment bubbles, strips ?si= share trackers, and unlocks Classic / Sunset / Lavender launcher icons.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudShareWaveformAndStreamHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.LAUNCHER_ICON_APPFEATURES_LAB)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.WAVEFORM_COMMENT_HIDER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.STREAM_REPOST_DECLUTTER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.DUPLICATE_REPOST_DEDUP)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CLEAN_TRACK_SHARE_URL)
     }
 }

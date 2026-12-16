@@ -60,4 +60,31 @@ public class PodcastSegmentsTest {
         assertArrayEquals(new long[] {1235, 600000},
                 PodcastSegments.parse(DATA.replace("10,20", "1.2345,600"), ID, 600000).get(0));
     }
+
+    @Test public void multiCategoryParsingAndUndoBypassWindow() throws Exception {
+        String multiJson = "[{\"videoID\":\"" + ID + "\",\"segments\":["
+                + "{\"category\":\"sponsor\",\"actionType\":\"skip\",\"videoDuration\":600,\"segment\":[10,25]},"
+                + "{\"category\":\"selfpromo\",\"actionType\":\"skip\",\"videoDuration\":600,\"segment\":[40,55]},"
+                + "{\"category\":\"intro\",\"actionType\":\"skip\",\"videoDuration\":600,\"segment\":[0,8]},"
+                + "{\"category\":\"outro\",\"actionType\":\"skip\",\"videoDuration\":600,\"segment\":[580,600]},"
+                + "{\"category\":\"interaction\",\"actionType\":\"skip\",\"videoDuration\":600,\"segment\":[120,130]}]}]";
+
+        // Default preference ("sponsor" only) skips only sponsor
+        java.util.Set<String> defaults = PodcastSegments.sanitizeCategoriesCsv(null);
+        assertEquals(java.util.Collections.singleton("sponsor"), defaults);
+        assertEquals(1, PodcastSegments.parseSegments(multiJson, ID, 600000, defaults).size());
+
+        // Enabling all 5 categories parses all 5 segments and honors Undo bypassedEnds
+        java.util.Set<String> allFive = PodcastSegments.sanitizeCategoriesCsv("sponsor,selfpromo,intro,outro,interaction");
+        List<PodcastSegments.Segment> parsed = PodcastSegments.parseSegments(multiJson, ID, 600000, allFive);
+        assertEquals(5, parsed.size());
+
+        PodcastSegments.Segment hit = PodcastSegments.targetSegment(parsed, 42000, -1, java.util.Collections.emptySet());
+        assertNotNull(hit);
+        assertEquals("selfpromo", hit.category);
+        assertEquals(55000, hit.endMs);
+
+        // After 1-tap Undo adds 55000 to bypassedEnds, position 42000 is no longer re-skipped
+        assertNull(PodcastSegments.targetSegment(parsed, 42000, -1, java.util.Collections.singleton(55000L)));
+    }
 }

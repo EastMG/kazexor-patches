@@ -26,9 +26,11 @@ import app.zaxor.patches.capcut.shared.CapCutConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutFeatureId
 import app.zaxor.patches.capcut.shared.ensureCapCutAppCreateHook
 import app.zaxor.patches.capcut.shared.ensureCapCutSdkTelemetryAndAdShieldHook
-import app.zaxor.patches.capcut.shared.ensurePainterWatermarkHook
+import app.zaxor.patches.capcut.shared.ensureDefaultEpilogueGuardHook
+import app.zaxor.patches.capcut.shared.ensureExportLifecycleAndDeclutterHook
+import app.zaxor.patches.capcut.shared.ensureScrubHapticAndTemplateMuteHook
+import app.zaxor.patches.capcut.shared.ensureShareAndWebLinkSanitizerHook
 import app.zaxor.patches.capcut.shared.ensureSplashAndAdActivityHook
-import app.zaxor.patches.capcut.shared.ensureWatermarkConfigGuardHook
 import app.zaxor.patches.capcut.shared.markCapCutFeatureApplied
 import org.w3c.dom.Element
 
@@ -109,6 +111,7 @@ val ccPrivacyTelemetrySuitePatch = bytecodePatch(
     execute {
         ensureSplashAndAdActivityHook()
         ensureCapCutSdkTelemetryAndAdShieldHook()
+        ensureShareAndWebLinkSanitizerHook()
         markCapCutFeatureApplied(CapCutFeatureId.BIOMETRIC_VAULT_LOCK)
         markCapCutFeatureApplied(CapCutFeatureId.RECENTS_CAPTURE_SHIELD)
         markCapCutFeatureApplied(CapCutFeatureId.FLIP_TO_HIDE_CURTAIN)
@@ -128,8 +131,10 @@ val ccMediaPowerToolsSuitePatch = bytecodePatch(
     dependsOn(ccCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-        ensureWatermarkConfigGuardHook()
-        ensurePainterWatermarkHook()
+        ensureDefaultEpilogueGuardHook()
+        ensureShareAndWebLinkSanitizerHook()
+        ensureScrubHapticAndTemplateMuteHook()
+        ensureExportLifecycleAndDeclutterHook()
         markCapCutFeatureApplied(CapCutFeatureId.AUDIO_VOLUME_CEILING)
         markCapCutFeatureApplied(CapCutFeatureId.SAFE_ZONE_OVERLAY)
         markCapCutFeatureApplied(CapCutFeatureId.FOCUS_TIMER)
@@ -163,6 +168,8 @@ val ccOledHardwareStudioPatch = bytecodePatch(
     dependsOn(ccCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
+        ensureScrubHapticAndTemplateMuteHook()
+        ensureExportLifecycleAndDeclutterHook()
         markCapCutFeatureApplied(CapCutFeatureId.REFRESH_120HZ)
         markCapCutFeatureApplied(CapCutFeatureId.KEEP_AWAKE_EXPORT)
         markCapCutFeatureApplied(CapCutFeatureId.OLED_STUDIO)

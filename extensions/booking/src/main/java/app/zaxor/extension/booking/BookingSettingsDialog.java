@@ -78,6 +78,7 @@ public final class BookingSettingsDialog {
         final AuroraConfig cfg = AuroraConfig.load(activity);
         final AuroraTokens.AuroraPalette p = AuroraTokens.resolve(activity, cfg, brand);
         final boolean vi = BookingSettings.isVietnamese();
+        final String langMode = vi ? AuroraI18n.LANG_VI : AuroraI18n.getActiveLanguageMode();
 
         final Dialog dialog = AuroraComponents.createFullscreenDialog(activity, p, cfg);
         final FrameLayout host = new FrameLayout(activity);
@@ -131,15 +132,25 @@ public final class BookingSettingsDialog {
                     BookingRuntime.syncFloatingPill(activity);
                 }));
 
+        if (BookingSettings.isApplied(BookingPatchFeature.TRAVEL_PRICE_TAXI_STUDIO)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode,
+                            "🧳 Open Travel Price, 35-Currency Tax & Show-Taxi Studio",
+                            "🧳 Mở Trạm Tính Giá Sau Thuế, 35 Ngoại Tệ & Thẻ Địa Chỉ Taxi"),
+                    1, v -> BookingTravelStudio.show(activity)));
+        }
+
         content.addView(AuroraComponents.makeButton(activity, p,
-                vi ? "🧪 Mở Menu Ẩn Booking Search Debug Lab" : "🧪 Open Hidden Booking Search Debug Lab",
+                AuroraI18n.localize(langMode, "🧪 Open Hidden Booking Search Debug Lab", "🧪 Mở Menu Ẩn Booking Search Debug Lab"),
                 1, v -> {
                     try {
                         Intent i = new Intent();
                         i.setClassName(activity.getPackageName(), "com.booking.accommodations.searchresults.list.presentation.debugsettings.SRDebugSettingsActivity");
                         activity.startActivity(i);
                     } catch (Throwable ignored) {
-                        Toast.makeText(activity, vi ? "Menu ẩn bị hạn chế trên bản build này" : "Hidden debug menu restricted on this build", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(activity,
+                                AuroraI18n.localize(langMode, "Hidden debug menu restricted on this build", "Menu ẩn bị hạn chế trên bản build này"),
+                                Toast.LENGTH_SHORT).show();
                     }
                 }));
 
@@ -152,7 +163,7 @@ public final class BookingSettingsDialog {
             }
             if (secFeatures.isEmpty()) continue;
 
-            TextView header = AuroraComponents.makeSectionHeading(activity, p, vi ? sec.vi : sec.en);
+            TextView header = AuroraComponents.makeSectionHeading(activity, p, sec.title(vi));
             content.addView(header);
             for (final BookingPatchFeature f : secFeatures) {
                 content.addView(AuroraComponents.makeSwitchRow(activity, p,

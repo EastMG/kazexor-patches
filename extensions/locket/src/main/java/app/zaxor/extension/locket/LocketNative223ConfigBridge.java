@@ -154,6 +154,8 @@ public final class LocketNative223ConfigBridge {
                         "{\"sign_in_auth_type_config\":\"email_primary_phone_secondary\",\"create_account_auth_type_config\":\"email_primary_phone_secondary\"}"
                 ));
         rules.put("android_store_review_send", new StaticRule(LocketPatchFeature.BYPASS_UPDATES, "false"));
+        rules.put("force_upgrade_version_pattern_android", new StaticRule(LocketPatchFeature.BYPASS_UPDATES, "^$"));
+        rules.put("recommend_upgrade_version_pattern_android", new StaticRule(LocketPatchFeature.BYPASS_UPDATES, "^$"));
 
         // Haptics, Privacy Choices & Zero-Telemetry
         rules.put("android_haptics_enabled", new StaticRule(LocketPatchFeature.DISABLE_HAPTICS, "false"));
@@ -229,8 +231,8 @@ public final class LocketNative223ConfigBridge {
                 new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, LocketPatchFeature.HISTORY_CACHE_AND_EVENTS, "true"));
         rules.put("android_history_manager_v4_page_size", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "60"));
         rules.put("android_history_manager_v4_min_results", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "30"));
-        rules.put("android_friends_cache_threshold_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "300000"));
-        rules.put("android_profile_cache_max_stale_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "3600000"));
+        rules.put("android_friends_cache_threshold_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "604800000"));
+        rules.put("android_profile_cache_max_stale_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "604800000"));
         rules.put("android_fetch_users_batch_size", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "100"));
         rules.put("android_camera_settle_wait", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "0"));
         rules.put("android_home_trip_top_refresh", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));

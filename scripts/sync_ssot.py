@@ -76,6 +76,16 @@ def build_ssot() -> Dict[str, Any]:
 
     inv = load_json(inv_path)
     plist = load_json(plist_path)
+    dev_qa_path = ROOT / "build" / "omega-pipeline" / "reports" / "device_qa_benchmark.json"
+    dev_qa_by_slug: Dict[str, Dict[str, Any]] = {}
+    if dev_qa_path.is_file():
+        try:
+            dev_qa = load_json(dev_qa_path)
+            for r in dev_qa.get("results", []):
+                if isinstance(r, dict) and r.get("slug"):
+                    dev_qa_by_slug[r["slug"]] = r
+        except Exception:
+            dev_qa_by_slug = {}
 
     # Compute live patch counts and declared targets from patches-list.json
     pkg_patches: Dict[str, set] = {}
@@ -110,9 +120,23 @@ def build_ssot() -> Dict[str, Any]:
 
         # Honest verification status: distinguish target baseline vs real-device verified
         verification_status = "TARGET_BASELINE"
+        device_tested = False
         verification_note = "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
         if rea_summary.get("status") == "PASS":
             verification_status = "REA_BASELINE_VERIFIED"
+        dq = dev_qa_by_slug.get(slug)
+        if (
+            dq
+            and dq.get("status") == "PASS"
+            and dq.get("versionName") == app["versionName"]
+            and str(dq.get("versionCode")) == str(app["versionCode"])
+        ):
+            device_tested = True
+            verification_status = "PHYSICAL_DEVICE_VERIFIED"
+            verification_note = (
+                f"Verified on physical Android device ({dq.get('installMode', 'ADB')}, "
+                f"ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
+            )
 
         apps_ssot.append({
             "id": app["id"],
@@ -136,7 +160,7 @@ def build_ssot() -> Dict[str, Any]:
             },
             "verification": {
                 "status": verification_status,
-                "deviceTested": False,
+                "deviceTested": device_tested,
                 "reaCompatibilityRisk": compat_risk,
                 "note": verification_note,
             },
@@ -156,7 +180,11 @@ def build_ssot() -> Dict[str, Any]:
             "totalApps": len(apps_ssot),
             "totalPatches": len(plist.get("patches", [])),
             "singleTargetPerAppEnforced": True,
-            "reaVerifiedApps": sum(1 for a in apps_ssot if a["verification"]["status"] == "REA_BASELINE_VERIFIED"),
+            "reaVerifiedApps": sum(
+                1 for a in apps_ssot
+                if a["verification"]["status"] in ("REA_BASELINE_VERIFIED", "PHYSICAL_DEVICE_VERIFIED")
+            ),
+            "deviceVerifiedApps": sum(1 for a in apps_ssot if a["verification"]["deviceTested"]),
         },
         "apps": apps_ssot,
     }

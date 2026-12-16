@@ -27,6 +27,8 @@ import app.zaxor.patches.tinder.shared.TinderFeatureId
 import app.zaxor.patches.tinder.shared.ensureTinderAdActivityHook
 import app.zaxor.patches.tinder.shared.ensureTinderAppCreateHook
 import app.zaxor.patches.tinder.shared.ensureTinderSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.tinder.shared.ensureTinderShareAndProfileStudioHook
+import app.zaxor.patches.tinder.shared.ensureTinderSwipeAndActionGuardHook
 import app.zaxor.patches.tinder.shared.markTinderFeatureApplied
 import org.w3c.dom.Element
 
@@ -75,6 +77,7 @@ val tdCommandHubSuitePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureTinderAppCreateHook()
+        ensureTinderAdActivityHook()
         markTinderFeatureApplied(TinderFeatureId.SETTINGS_HUB)
         markTinderFeatureApplied(TinderFeatureId.AD_INTERSTITIAL_BLOCKER)
         markTinderFeatureApplied(TinderFeatureId.GOLD_PLATINUM_UPSELL_HIDER)
@@ -104,6 +107,8 @@ val tdPrivacyTelemetrySuitePatch = bytecodePatch(
     execute {
         ensureTinderAdActivityHook()
         ensureTinderSdkTelemetryAndAdShieldHook()
+        ensureTinderShareAndProfileStudioHook()
+        ensureTinderSwipeAndActionGuardHook()
         markTinderFeatureApplied(TinderFeatureId.LINK_SANITIZER)
         markTinderFeatureApplied(TinderFeatureId.ANTIPHISHING_GUARD)
         markTinderFeatureApplied(TinderFeatureId.TELEMETRY_SHIELD)
@@ -132,7 +137,9 @@ val tdMediaPowerToolsSuitePatch = bytecodePatch(
     dependsOn(tdCommandHubSuitePatch)
     extendWith(EXTENSION_FILE)
     execute {
-
+        ensureTinderSwipeAndActionGuardHook()
+        ensureTinderShareAndProfileStudioHook()
+        ensureTinderSdkTelemetryAndAdShieldHook()
         markTinderFeatureApplied(TinderFeatureId.SUPERLIKE_ACCIDENT_GUARD)
         markTinderFeatureApplied(TinderFeatureId.QUICK_BIO_TRANSLATOR)
         markTinderFeatureApplied(TinderFeatureId.DISABLE_SHAKE_AUTOPLAY)
@@ -161,6 +168,48 @@ val tdOledHardwareStudioPatch = bytecodePatch(
         markTinderFeatureApplied(TinderFeatureId.REFRESH_120HZ)
         markTinderFeatureApplied(TinderFeatureId.KEEP_SCREEN_AWAKE)
         markTinderFeatureApplied(TinderFeatureId.DOUBLE_BACK_EXIT)
+    }
+}
+
+// ── 5 / 8 · Swipe, Super-Like & Boost Safety Guard ───────────────────────────
+
+@Suppress("unused")
+val tdSwipeAndActionSafetyGuardPatch = bytecodePatch(
+    name = "Tinder Swipe, Super-Like & Boost Safety Guard",
+    description = "Prevents accidental Super Like, paid Boost, Pass/Like gamepad mis-taps, and unintended Unmatch actions with non-blocking confirmation dialogs plus Sentry rage-shake silencing.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureTinderSwipeAndActionGuardHook()
+        ensureTinderSdkTelemetryAndAdShieldHook()
+        markTinderFeatureApplied(TinderFeatureId.SUPERLIKE_ACCIDENT_GUARD)
+        markTinderFeatureApplied(TinderFeatureId.UNMATCH_CONFIRM_SAFETY)
+        markTinderFeatureApplied(TinderFeatureId.DISABLE_SHAKE_AUTOPLAY)
+        markTinderFeatureApplied(TinderFeatureId.DOUBLE_BACK_EXIT)
+    }
+}
+
+// ── 6 / 8 · Dual-Unit Distance & Full Bio Reader ─────────────────────────────
+
+@Suppress("unused")
+val tdDualDistanceAndBioReaderPatch = bytecodePatch(
+    name = "Tinder Dual-Unit Distance & Full Bio Reader",
+    description = "Displays inline dual-unit distances (miles <-> kilometers) on profile cards, expands truncated bios with long-press quick-copy, and strips referral tracking tokens from shared profile links.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(tdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureTinderShareAndProfileStudioHook()
+        markTinderFeatureApplied(TinderFeatureId.QUICK_BIO_TRANSLATOR)
+        markTinderFeatureApplied(TinderFeatureId.LINK_SANITIZER)
+        markTinderFeatureApplied(TinderFeatureId.CHAT_COPY_TIMESTAMP)
     }
 }
 

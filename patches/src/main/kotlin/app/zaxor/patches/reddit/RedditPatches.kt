@@ -14,6 +14,7 @@ package app.zaxor.patches.reddit
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.reddit.shared.RedditConstants.CATEGORY_SETUP
@@ -26,6 +27,9 @@ import app.zaxor.patches.reddit.shared.RedditConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.reddit.shared.RedditFeatureId
 import app.zaxor.patches.reddit.shared.ensureRedditAppCreateHook
 import app.zaxor.patches.reddit.shared.ensureRedditBrowserHook
+import app.zaxor.patches.reddit.shared.ensureRedditFeedAndCommentFilterHook
+import app.zaxor.patches.reddit.shared.ensureRedditMediaAndShareHook
+import app.zaxor.patches.reddit.shared.ensureRedditScreenshotAndShakeSilencerHook
 import app.zaxor.patches.reddit.shared.ensureRedditSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.reddit.shared.markRedditFeatureApplied
 import org.w3c.dom.Element
@@ -75,6 +79,7 @@ val rdCommandHubSuitePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureRedditAppCreateHook()
+        ensureRedditFeedAndCommentFilterHook()
         markRedditFeatureApplied(RedditFeatureId.SETTINGS_HUB)
         markRedditFeatureApplied(RedditFeatureId.PROMOTED_FILTER)
         markRedditFeatureApplied(RedditFeatureId.AUTOMOD_COLLAPSER)
@@ -103,6 +108,8 @@ val rdPrivacyTelemetrySuitePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureRedditSdkTelemetryAndAdShieldHook()
+        ensureRedditScreenshotAndShakeSilencerHook()
+        ensureRedditMediaAndShareHook()
         markRedditFeatureApplied(RedditFeatureId.EXTERNAL_BROWSER)
         markRedditFeatureApplied(RedditFeatureId.LINK_SANITIZER)
         markRedditFeatureApplied(RedditFeatureId.ANTIPHISHING_GUARD)
@@ -130,6 +137,8 @@ val rdMediaPowerToolsSuitePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureRedditBrowserHook()
+        ensureRedditMediaAndShareHook()
+        ensureRedditScreenshotAndShakeSilencerHook()
         markRedditFeatureApplied(RedditFeatureId.IMAGE_WATERMARK_REMOVER)
         markRedditFeatureApplied(RedditFeatureId.SHAKE_REPORT_SILENCER)
         markRedditFeatureApplied(RedditFeatureId.MEDIA_AUDIO_DOWNLOADER)
@@ -163,6 +172,49 @@ val rdOledHardwareStudioPatch = bytecodePatch(
         markRedditFeatureApplied(RedditFeatureId.HIGH_CONTRAST_LINKS_QUOTES)
         markRedditFeatureApplied(RedditFeatureId.DISABLE_VOTE_HAPTICS)
         markRedditFeatureApplied(RedditFeatureId.DISABLE_MIDSCROLL_REFRESH)
+    }
+}
+
+// ── 5 / 8 · Feed Filter Studio & AutoModerator Collapser ─────────────────────
+
+@Suppress("unused")
+val rdFeedFilterAndAutomodStudioPatch = bytecodePatch(
+    name = "Reddit Feed Filter Studio & AutoModerator Collapser",
+    description = "Filters promoted feed ads, recommendation shelves, and custom muted keywords, regexes, flairs, subreddits, or domains at the data-model layer while automatically collapsing pinned AutoModerator bot replies.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditFeedAndCommentFilterHook()
+        markRedditFeatureApplied(RedditFeatureId.PROMOTED_FILTER)
+        markRedditFeatureApplied(RedditFeatureId.AUTOMOD_COLLAPSER)
+        markRedditFeatureApplied(RedditFeatureId.RECOMMENDED_AI_HIDER)
+        markRedditFeatureApplied(RedditFeatureId.SPOILER_KEYWORD_SHIELD)
+    }
+}
+
+// ── 6 / 8 · Clean Share Links & Screenshot Popup Silencer ────────────────────
+
+@Suppress("unused")
+val rdCleanShareAndScreenshotSilencePatch = bytecodePatch(
+    name = "Reddit Clean Share Links & Screenshot Popup Silencer",
+    description = "Strips utm_*, share_id, and rdt tracking parameters from shared links, supports old.reddit.com / vxreddit.com host rewriting, bypasses saved image watermarks, and silences screenshot share popups and shake-to-report prompts.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditScreenshotAndShakeSilencerHook()
+        ensureRedditMediaAndShareHook()
+        markRedditFeatureApplied(RedditFeatureId.CLEAN_SHARE_URL_SANITIZER)
+        markRedditFeatureApplied(RedditFeatureId.LINK_SANITIZER)
+        markRedditFeatureApplied(RedditFeatureId.IMAGE_WATERMARK_REMOVER)
+        markRedditFeatureApplied(RedditFeatureId.SHAKE_REPORT_SILENCER)
     }
 }
 

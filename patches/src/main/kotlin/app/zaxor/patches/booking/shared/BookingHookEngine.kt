@@ -11,11 +11,12 @@
 package app.zaxor.patches.booking.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.zaxor.patches.booking.shared.BookingConstants.APP_CLASS
 import app.zaxor.patches.booking.shared.BookingConstants.HOOKS_CLASS
-import com.android.tools.smali.dexlib2.Opcode
+import app.zaxor.patches.shared.injectSafeFeatureMarker
+import app.zaxor.patches.shared.injectSafePostSuperOnCreateInterceptor
+import app.zaxor.patches.shared.injectSafeVoidGuardAtEntry
 
 internal fun BytecodePatchContext.ensureBookingAppCreateHook() {
     val appCls = mutableClassDefByOrNull(APP_CLASS) ?: return
@@ -34,58 +35,26 @@ internal fun BytecodePatchContext.ensureBookingAppCreateHook() {
 }
 
 internal fun BytecodePatchContext.markBookingFeatureApplied(featureId: String) {
-    val appCls = mutableClassDefByOrNull(APP_CLASS) ?: return
-    val onCreate = appCls.methods.firstOrNull {
-        it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
-    } ?: appCls.methods.firstOrNull {
-        it.name == "attachBaseContext" && it.returnType == "V" && it.implementation != null
-    } ?: return
-    val insns = onCreate.implementation!!.instructions
-    val returnIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }.takeIf { it >= 0 } ?: 0
-    onCreate.addInstructions(
-        returnIdx,
-        """
-            const-string v0, "$featureId"
-            invoke-static {v0}, $HOOKS_CLASS->markFeatureApplied(Ljava/lang/String;)V
-        """.trimIndent(),
-    )
+    injectSafeFeatureMarker(APP_CLASS, HOOKS_CLASS, "markFeatureApplied", featureId)
 }
 
 internal fun BytecodePatchContext.ensureBookingTelemetryHook() {
-    val trackerCls = mutableClassDefByOrNull("Lcom/booking/appsflyerservices/consent/AppsFlyerMarketingConsentTracker;")
-    trackerCls?.methods?.firstOrNull {
-        it.name == "setConsent" && it.returnType == "V" && it.parameterTypes.size == 1 && it.implementation != null
-    }?.let { m ->
-        if (m.implementation!!.instructions.none { it.toString().contains("BookingHooks;->shouldSuppressTelemetry") }) {
-            m.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_bk_allow_consent
-                    const/4 p1, 0x0
-                    :zaxor_bk_allow_consent
-                    nop
-                """.trimIndent(),
-            )
-        }
-    }
-    val helperCls = mutableClassDefByOrNull("Lcom/booking/appsflyerservices/consent/AppsFlyerConsentHelper;")
-    helperCls?.methods?.firstOrNull {
-        it.name == "setDMAConsentOnAppsFlyer" && it.returnType == "V" && it.implementation != null
-    }?.let { m ->
-        if (m.implementation!!.instructions.none { it.toString().contains("BookingHooks;->shouldSuppressTelemetry") }) {
-            m.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_bk_allow_dma
-                    return-void
-                    :zaxor_bk_allow_dma
-                    nop
-                """.trimIndent(),
-            )
+    val consentTargets = listOf(
+        "Lcom/booking/appsflyerservices/consent/AppsFlyerMarketingConsentTracker;" to setOf("setConsent"),
+        "Lcom/booking/appsflyerservices/consent/AppsFlyerConsentHelper;" to setOf("setDMAConsentOnAppsFlyer"),
+    )
+    var idx = 0
+    for ((clsName, methodNames) in consentTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name in methodNames && m.returnType == "V" && m.implementation != null) {
+                idx++
+                m.injectSafeVoidGuardAtEntry(
+                    HOOKS_CLASS,
+                    "shouldSuppressTelemetry",
+                    "zaxor_bk_allow_af_consent_$idx",
+                )
+            }
         }
     }
 }
@@ -95,43 +64,73 @@ internal fun BytecodePatchContext.ensureBookingScreenshotShieldHook() {
     val start = cls.methods.firstOrNull {
         it.name == "start" && it.returnType == "V" && it.parameterTypes.isEmpty() && it.implementation != null
     } ?: return
-    if (start.implementation!!.instructions.any { it.toString().contains("BookingHooks;->shouldBlockScreenshotDetector") }) return
-    start.addInstructionsWithLabels(
-        0,
-        """
-            invoke-static {}, $HOOKS_CLASS->shouldBlockScreenshotDetector()Z
-            move-result v0
-            if-eqz v0, :zaxor_bk_allow_ss
-            return-void
-            :zaxor_bk_allow_ss
-            nop
-        """.trimIndent(),
+    start.injectSafeVoidGuardAtEntry(
+        HOOKS_CLASS,
+        "shouldBlockScreenshotDetector",
+        "zaxor_bk_allow_ss",
     )
 }
 
 internal fun BytecodePatchContext.ensureBookingSdkTelemetryAndAdShieldHook() {
     val sdkTargets = listOf(
+        "Lio/embrace/android/embracesdk/Embrace;" to setOf(
+            "addBreadcrumb",
+            "logMessage",
+            "logInfo",
+            "logWarning",
+            "logError",
+            "start",
+        ),
         "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
         "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
+        "Lcom/facebook/appevents/AppEventsLogger;" to setOf("logEvent"),
         "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
     )
+    var idx = 0
     for ((clsName, methodNames) in sdkTargets) {
         val cls = mutableClassDefByOrNull(clsName) ?: continue
         for (m in cls.methods) {
             if (m.name !in methodNames || m.returnType != "V" || m.implementation == null) continue
-            if (m.implementation!!.instructions.any { it.toString().contains("BookingHooks;->shouldSuppressTelemetry") }) continue
-            val lbl = "zaxor_bk_allow_" + m.name.hashCode().and(0xFFFF)
-            m.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldSuppressTelemetry()Z
-                    move-result v0
-                    if-eqz v0, :$lbl
-                    return-void
-                    :$lbl
-                    nop
-                """.trimIndent(),
+            idx++
+            m.injectSafeVoidGuardAtEntry(
+                HOOKS_CLASS,
+                "shouldSuppressTelemetry",
+                "zaxor_bk_allow_sdk_$idx",
             )
         }
     }
+}
+
+internal fun BytecodePatchContext.ensureBookingSurveyAndShareHook() {
+    val surveyActivities = listOf(
+        "Lcom/booking/survey/gizmo/GizmoWebViewActivity;",
+        "Lcom/booking/survey/cancellation/SurveyActivity;",
+    )
+    for ((idx, clsName) in surveyActivities.withIndex()) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        val onCreate = cls.methods.firstOrNull {
+            it.name == "onCreate" && it.returnType == "V" &&
+                it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+                it.implementation != null
+        } ?: continue
+        onCreate.injectSafePostSuperOnCreateInterceptor(
+            HOOKS_CLASS,
+            "interceptSurveyActivity",
+            "zaxor_bk_allow_survey_$idx",
+            "onSurveyActivityCreated",
+        )
+    }
+
+    val shareCls = mutableClassDefByOrNull("Lcom/booking/sharing/MinimalistShareActivity;")
+    val shareOnCreate = shareCls?.methods?.firstOrNull {
+        it.name == "onCreate" && it.returnType == "V" &&
+            it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+            it.implementation != null
+    }
+    shareOnCreate?.injectSafePostSuperOnCreateInterceptor(
+        HOOKS_CLASS,
+        "interceptMinimalistShareActivity",
+        "zaxor_bk_allow_min_share",
+        "onMinimalistShareCreated",
+    )
 }

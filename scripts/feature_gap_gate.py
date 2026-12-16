@@ -81,11 +81,25 @@ GPL3_COMPATIBLE_LICENSES: Set[str] = {
 }
 
 REQUIRED_PACKAGES: Set[str] = {
-    "com.locket.Locket",
-    "com.zing.zalo",
+    "com.cloudflare.onedotonedotonedotone",
+    "com.booking",
+    "com.lemon.lvoverseas",
+    "com.duolingo",
+    "com.facebook.katana",
+    "com.facebook.lite",
     "com.google.android.apps.maps",
-    "com.netflix.mediaclient",
     "com.google.android.apps.photos",
+    "com.instagram.android",
+    "com.locket.Locket",
+    "com.facebook.orca",
+    "com.netflix.mediaclient",
+    "com.reddit.frontpage",
+    "com.soundcloud.android",
+    "com.spotify.music",
+    "com.instagram.barcelona",
+    "com.tinder",
+    "com.waze",
+    "com.zing.zalo",
 }
 
 

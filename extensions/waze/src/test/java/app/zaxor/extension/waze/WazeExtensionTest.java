@@ -15,6 +15,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class WazeExtensionTest {
@@ -35,10 +36,31 @@ public class WazeExtensionTest {
     }
 
     @Test
-    public void linkSanitizerStripsTrackersAndDetectsPunycode() {
+    public void linkSanitizerConvertsWazeLinksToUniversalGeoUriAndStripsTrackers() {
         String clean = WazeLinkSanitizer.sanitizeUrl("https://example.com/post?id=42&utm_source=app&fbclid=xyz");
         assertEquals("https://example.com/post?id=42", clean);
         assertTrue(WazeLinkSanitizer.isSuspiciousPhishingUrl("https://xn--pypal-4ve.com/login"));
         assertFalse(WazeLinkSanitizer.isSuspiciousPhishingUrl("https://example.com/safe"));
+
+        String geo = WazeLinkSanitizer.toGeoUriOrNull("https://waze.com/ul?ll=10.7769,106.7009&navigate=yes&utm_source=share");
+        assertEquals("geo:10.7769,106.7009?q=10.7769,106.7009", geo);
+
+        String geoEncoded = WazeLinkSanitizer.toGeoUriOrNull("https://ul.waze.com/ul?ll=21.028511%2C105.854165&q=Hoan+Kiem");
+        assertEquals("geo:21.028511,105.854165?q=21.028511,105.854165(Hoan Kiem)", geoEncoded);
+
+        assertNull(WazeLinkSanitizer.toGeoUriOrNull("https://waze.com/live-map"));
+    }
+
+    @Test
+    public void windshieldHudComputesMirrorScaleThermalThresholdAndBurnInShift() {
+        assertEquals(-1.0f, WazeWindshieldHudOverlay.mirrorScaleX(true), 0.001f);
+        assertEquals(1.0f, WazeWindshieldHudOverlay.mirrorScaleX(false), 0.001f);
+        assertFalse(WazeWindshieldHudOverlay.isThermalOverheat(WazeWindshieldHudOverlay.tenthsToCelsius(429)));
+        assertTrue(WazeWindshieldHudOverlay.isThermalOverheat(WazeWindshieldHudOverlay.tenthsToCelsius(430)));
+        assertEquals("NE", WazeWindshieldHudOverlay.cardinalHeading(45f));
+
+        int[] shift = WazeWindshieldHudOverlay.computePixelShiftOffsets(2L, 6);
+        assertEquals(6, shift[0]);
+        assertEquals(6, shift[1]);
     }
 }

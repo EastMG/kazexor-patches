@@ -749,7 +749,7 @@ public final class MessengerSettingsDialog {
 
         // 1. Editorial Brand Header (Left-aligned Identity + 3 Tactile Circular Action Buttons)
         LinearLayout topBar = ui.row();
-        topBar.setPadding(ui.dp(2), ui.dp(4), ui.dp(2), ui.dp(14));
+        topBar.setPadding(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(10));
 
         ImageView logoIv = new ImageView(activity);
         logoIv.setImageDrawable(MessengerVectorIcons.createLogoDrawable(activity));
@@ -832,7 +832,7 @@ public final class MessengerSettingsDialog {
 
         AuroraGraphics.AuroraHeroContainer heroWrap = new AuroraGraphics.AuroraHeroContainer(activity, ui.aurora);
         LinearLayout heroBento = ui.column();
-        heroBento.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(12));
+        heroBento.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(10));
         heroWrap.addView(heroBento, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -857,7 +857,7 @@ public final class MessengerSettingsDialog {
 
         LinearLayout numberRow = ui.row();
         numberRow.setGravity(Gravity.BOTTOM);
-        TextView bigNum = ui.text(String.valueOf(paused ? 0 : active), 36f, ui.text, true);
+        TextView bigNum = ui.text(String.valueOf(paused ? 0 : active), 32f, ui.text, true);
         bigNum.setFontFeatureSettings("tnum");
         bigNum.setLetterSpacing(-0.03f);
         numberRow.addView(bigNum);
@@ -962,8 +962,8 @@ public final class MessengerSettingsDialog {
         }
 
         // 3 Tactile Quick-Profile Tiles inside Hero Bento (Ghost / 120Hz Smooth / Ultra Clean)
-        ui.fullRule(heroBento, 14);
-        ui.add(heroBento, ui.text(MessengerI18n.t("Hồ sơ nhanh 1 chạm", "1-tap profiles"), 12.5f, ui.muted, true), 12);
+        ui.fullRule(heroBento, 10);
+        ui.add(heroBento, ui.text(MessengerI18n.t("Hồ sơ nhanh 1 chạm", "1-tap profiles"), 12f, ui.muted, true), 9);
 
         LinearLayout profileRow = ui.row();
         Object[][] profiles = {
@@ -983,27 +983,27 @@ public final class MessengerSettingsDialog {
                     ui.light ? 0xFFF3F5FA : ui.surfaceElevated,
                     ui.light ? 0x1A0F172A : ui.rimBorder,
                     16, ui.accent, 1));
-            tile.setPadding(ui.dp(8), ui.dp(10), ui.dp(8), ui.dp(10));
+            tile.setPadding(ui.dp(8), ui.dp(7), ui.dp(8), ui.dp(7));
             tile.setClickable(true);
             tile.setFocusable(true);
             MessengerSettingsUi.attachPressSpring(tile);
 
             FrameLayout halo = new FrameLayout(activity);
-            halo.setBackground(ui.shape(MessengerSettingsUi.withAlpha(pColor, ui.light ? 0x1A : 0x22), 0, 15));
+            halo.setBackground(ui.shape(MessengerSettingsUi.withAlpha(pColor, ui.light ? 0x1A : 0x22), 0, 13));
             ImageView piv = new ImageView(activity);
             piv.setImageDrawable(MessengerVectorIcons.icon(activity, pIcon, pColor));
             piv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            FrameLayout.LayoutParams pivLp = new FrameLayout.LayoutParams(ui.dp(16), ui.dp(16));
+            FrameLayout.LayoutParams pivLp = new FrameLayout.LayoutParams(ui.dp(15), ui.dp(15));
             pivLp.gravity = Gravity.CENTER;
             halo.addView(piv, pivLp);
-            tile.addView(halo, new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
+            tile.addView(halo, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
 
-            TextView ptv = ui.text(pTitle, 12.5f, ui.text, true);
+            TextView ptv = ui.text(pTitle, 12f, ui.text, true);
             ptv.setMaxLines(1);
             ptv.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams ptvLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            ptvLp.topMargin = ui.dp(6);
+            ptvLp.topMargin = ui.dp(4);
             tile.addView(ptv, ptvLp);
 
             tile.setOnClickListener(v -> {
@@ -1121,13 +1121,13 @@ public final class MessengerSettingsDialog {
             vlp.setMarginStart(ui.dp(10));
             quickGrid.addView(vaultTile, vlp);
         }
-        ui.add(parent, quickGrid, 12);
+        ui.add(parent, quickGrid, 10);
 
-        // 4. Apple / One UI 7 Sculpted Category Hub Card (Drill-Down Navigation!)
+        // 4. Apple / One UI 7 Sculpted Category Hub Card (Streamlined Overview Density #241!)
         ui.add(parent, ui.sectionLabel(MessengerI18n.t("Danh mục tính năng", "Feature categories")), 0);
 
         LinearLayout catCard = ui.card();
-        catCard.setPadding(0, ui.dp(6), 0, ui.dp(6));
+        catCard.setPadding(0, ui.dp(4), 0, ui.dp(4));
         boolean firstCat = true;
         for (final MessengerPatchFeature.Section sec : MessengerPatchFeature.Section.values()) {
             int total = 0;
@@ -1139,27 +1139,27 @@ public final class MessengerSettingsDialog {
             }
             if (total == 0) continue;
 
-            if (!firstCat) ui.insetRule(catCard, 66);
+            if (!firstCat) ui.insetRule(catCard, 58);
             firstCat = false;
 
             int jewel = ui.sectionJewelColor(sec);
             LinearLayout row = ui.row();
-            row.setMinimumHeight(ui.dp(64));
+            row.setMinimumHeight(ui.dp(54));
             row.setBackground(ui.interactive(0, 0, 14, ui.accent, 0));
-            row.setPadding(ui.dp(16), ui.dp(12), ui.dp(14), ui.dp(12));
+            row.setPadding(ui.dp(14), ui.dp(9), ui.dp(12), ui.dp(9));
             row.setClickable(true);
             row.setFocusable(true);
 
-            FrameLayout medallion = ui.iconMedallion(MessengerVectorIcons.forSection(sec), jewel, 38, 19);
+            FrameLayout medallion = ui.iconMedallion(MessengerVectorIcons.forSection(sec), jewel, 34, 17);
             LinearLayout.LayoutParams mLp = (LinearLayout.LayoutParams) medallion.getLayoutParams();
-            mLp.setMarginEnd(ui.dp(14));
+            mLp.setMarginEnd(ui.dp(12));
             row.addView(medallion, mLp);
 
             LinearLayout col = ui.column();
-            ui.add(col, ui.text(MessengerI18n.t(sec.titleVi, sec.titleEn), 15.5f, ui.text, true), 0);
+            ui.add(col, ui.text(MessengerI18n.t(sec.titleVi, sec.titleEn), 14.8f, ui.text, true), 0);
             ui.add(col, ui.text(
                     on + " / " + total + " " + MessengerI18n.t("đang bật", "active"),
-                    12.5f, ui.muted, false), 3);
+                    12f, ui.muted, false), 2);
             row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             ImageView chev = new ImageView(activity);
@@ -1186,16 +1186,16 @@ public final class MessengerSettingsDialog {
             final Runnable onClick
     ) {
         LinearLayout tile = ui.row();
-        tile.setBackground(ui.interactive(ui.surface, ui.rimBorder, 20, ui.accent, 1));
+        tile.setBackground(ui.interactive(ui.surface, ui.rimBorder, 18, ui.accent, 1));
         if (ui.light) tile.setElevation(ui.dp(2));
-        tile.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
+        tile.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         tile.setClickable(true);
         tile.setFocusable(true);
         MessengerSettingsUi.attachPressSpring(tile);
 
-        FrameLayout med = ui.iconMedallion(iconKind, jewelColor, 36, 18);
+        FrameLayout med = ui.iconMedallion(iconKind, jewelColor, 32, 16);
         LinearLayout.LayoutParams mLp = (LinearLayout.LayoutParams) med.getLayoutParams();
-        mLp.setMarginEnd(ui.dp(12));
+        mLp.setMarginEnd(ui.dp(10));
         tile.addView(med, mLp);
 
         LinearLayout col = ui.column();
@@ -2556,6 +2556,115 @@ public final class MessengerSettingsDialog {
                 MessengerQuicksnapVault.showQuicksnapDailyVaultSheet(activity);
             });
             ui.add(box, qsBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SMART_24MB_VIDEO_COMPRESSOR) {
+            LinearLayout box = ui.column();
+            Button vBtn = ui.tonalButton(MessengerI18n.t(
+                    "🎬 Mở Máy Tính Bitrate Video Chuẩn 24MB",
+                    "🎬 Open 24MB Video Bitrate Calculator"));
+            vBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.showVideoCompressorStudioSheet(activity);
+            });
+            ui.add(box, vBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SMART_INBOX_FILTER) {
+            LinearLayout box = ui.column();
+            String curMode = MessengerWave15Helpers.getActiveInboxFilterMode();
+            Button fBtn = ui.tonalButton(MessengerI18n.t(
+                    "🗂 Chọn Chế Độ Lọc Hộp Thư (" + curMode + ")",
+                    "🗂 Choose Smart Inbox Filter (" + curMode + ")"));
+            fBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.showSmartInboxFilterSheet(activity, onFullRebuild);
+            });
+            ui.add(box, fBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_LIVE_COMPOSER_TRANSLATOR) {
+            LinearLayout box = ui.column();
+            Button tBtn = ui.tonalButton(MessengerI18n.t(
+                    "🌐 Mở Khung Dịch Nhanh Tin Nhắn Sắp Gửi",
+                    "🌐 Open Outgoing Composer Translator"));
+            tBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.showLiveComposerTranslatorSheet(activity);
+            });
+            ui.add(box, tBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_UNREAD_DIGEST_STUDIO) {
+            LinearLayout box = ui.column();
+            Button dBtn = ui.tonalButton(MessengerI18n.t(
+                    "📌 Mở Bảng Tóm Tắt Nhắc Tên, Link & Số Tiền",
+                    "📌 Open Mentions, Links & Amounts Digest"));
+            dBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.showUnreadDigestStudioSheet(activity);
+            });
+            ui.add(box, dBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_MULTI_PHOTO_PDF_BUNDLER) {
+            LinearLayout box = ui.column();
+            Button pdfBtn = ui.tonalButton(MessengerI18n.t(
+                    "📄 Gộp Ngay Ảnh Tài Liệu Đã Lưu Thành 1 Tệp PDF",
+                    "📄 Bundle Saved Document Photos Into 1 PDF"));
+            pdfBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.launchMultiPhotoPdfPicker(activity);
+            });
+            ui.add(box, pdfBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SMART_TEXT_FORMATTER) {
+            LinearLayout box = ui.column();
+            Button fmtBtn = ui.tonalButton(MessengerI18n.t(
+                    "📝 Mở Studio Đánh Số Danh Sách & Chia Đoạn",
+                    "📝 Open Smart Text Formatter & Splitter"));
+            fmtBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.showSmartTextFormatterSheet(activity);
+            });
+            ui.add(box, fmtBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_GALLERY_TO_COMPOSER_BRIDGE) {
+            LinearLayout box = ui.column();
+            Button galBtn = ui.tonalButton(MessengerI18n.t(
+                    "🖼 Chọn Ảnh Thư Viện Ngoài Đưa Vào Khung Chat",
+                    "🖼 Pick External Gallery Media for Chat"));
+            galBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave15Helpers.launchGalleryToComposerBridge(activity);
+            });
+            ui.add(box, galBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_GMSCORE_PUSH_ROUTING) {
+            LinearLayout box = ui.column();
+            Button gmsBtn = ui.tonalButton(MessengerI18n.t(
+                    "📡 Kiểm Tra Trạng Thái MicroG / GmsCore Push",
+                    "📡 Check MicroG / GmsCore Push Status"));
+            gmsBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                boolean ok = MessengerWave15Helpers.isGmsCoreOrMicrogAvailable(activity);
+                Toast.makeText(activity, ok
+                        ? MessengerI18n.t("✅ Đã phát hiện dịch vụ GmsCore / MicroG hoạt động!", "✅ GmsCore / MicroG push provider detected!")
+                        : MessengerI18n.t("ℹ️ Đang dùng kênh đẩy FBNS nội bộ (không tìm thấy GmsCore)", "ℹ️ Using built-in FBNS push fallback (no GmsCore found)"),
+                        Toast.LENGTH_SHORT).show();
+            });
+            ui.add(box, gmsBtn, 4);
             return box;
         }
 

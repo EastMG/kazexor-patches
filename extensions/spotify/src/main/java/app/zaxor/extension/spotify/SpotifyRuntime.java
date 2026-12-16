@@ -240,6 +240,10 @@ public final class SpotifyRuntime {
         }
     }
 
+    public static Activity getTopActivity() {
+        return topActivityRef.get();
+    }
+
     public static void refreshActiveWindow() {
         final Activity act = topActivityRef.get();
         if (act == null || act.isFinishing() || act.isDestroyed()) return;

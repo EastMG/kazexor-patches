@@ -289,13 +289,21 @@ public final class AuroraExclusiveSettingsEntry {
             int cardH = card.getHeight() > 0 ? card.getHeight() : card.getMeasuredHeight();
             int extraBottom = cardH > 0 ? cardH : dp(dm, 56f);
 
+            int[] decorLoc = new int[2];
             int[] hostLoc = new int[2];
             int[] listLoc = new int[2];
+            decor.getLocationInWindow(decorLoc);
             host.getLocationInWindow(hostLoc);
             scrollable.getLocationInWindow(listLoc);
 
+            int decorBottom = decorLoc[1] + decor.getHeight();
             int hostBottom = hostLoc[1] + host.getHeight();
             int listBottom = listLoc[1] + scrollable.getHeight();
+            int navInsetBottom = resolveSystemNavInsetBottom(decor, activity, dm);
+            int unconsumedNavOverlap = (decor.getHeight() > 0 && host.getHeight() > 0)
+                    ? Math.max(0, navInsetBottom - Math.max(0, decorBottom - hostBottom))
+                    : navInsetBottom;
+
             Object savedBaseBottom = scrollable.getTag(0x58305204);
             int baseListBottomInset;
             if (savedBaseBottom instanceof Integer) {
@@ -306,17 +314,19 @@ public final class AuroraExclusiveSettingsEntry {
                     scrollable.setTag(0x58305204, baseListBottomInset);
                 }
             }
+            int effectiveBottomMargin = Math.max(baseListBottomInset, unconsumedNavOverlap);
             if (host.getHeight() > 0 && scrollable.getHeight() > 0) {
                 ViewGroup.LayoutParams rawCardLp = card.getLayoutParams();
                 if (rawCardLp instanceof FrameLayout.LayoutParams) {
                     FrameLayout.LayoutParams flp = (FrameLayout.LayoutParams) rawCardLp;
-                    if (flp.bottomMargin != baseListBottomInset) {
-                        flp.bottomMargin = baseListBottomInset;
+                    if (flp.bottomMargin != effectiveBottomMargin) {
+                        flp.bottomMargin = effectiveBottomMargin;
                         card.setLayoutParams(flp);
                     }
                 }
             }
 
+            int listClearanceNeeded = extraBottom + Math.max(0, effectiveBottomMargin - baseListBottomInset);
             ViewGroup.LayoutParams listLp = scrollable.getLayoutParams();
             if (listLp instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) listLp;
@@ -325,7 +335,7 @@ public final class AuroraExclusiveSettingsEntry {
                 if (!(savedOrigMargin instanceof Integer)) {
                     scrollable.setTag(0x58305205, origMarginBottom);
                 }
-                int targetMargin = origMarginBottom + extraBottom;
+                int targetMargin = origMarginBottom + listClearanceNeeded;
                 if (mlp.bottomMargin != targetMargin) {
                     mlp.bottomMargin = targetMargin;
                     scrollable.setLayoutParams(mlp);
@@ -337,7 +347,7 @@ public final class AuroraExclusiveSettingsEntry {
                 if (!(savedOrig instanceof Integer)) {
                     scrollable.setTag(0x58305202, origBottom);
                 }
-                int targetBottom = origBottom + extraBottom + dp(dm, 8f);
+                int targetBottom = origBottom + listClearanceNeeded + dp(dm, 8f);
                 if (scrollable.getPaddingBottom() != targetBottom) {
                     scrollable.setPadding(
                             scrollable.getPaddingLeft(),
@@ -609,6 +619,23 @@ public final class AuroraExclusiveSettingsEntry {
     }
 
     private static volatile int cachedStatusBarHeightResId = -1;
+
+    @SuppressWarnings("deprecation")
+    private static int resolveSystemNavInsetBottom(View decor, Activity activity, DisplayMetrics dm) {
+        try {
+            if (decor != null && Build.VERSION.SDK_INT >= 23) {
+                android.view.WindowInsets insets = decor.getRootWindowInsets();
+                if (insets != null) {
+                    int sysBottom = insets.getSystemWindowInsetBottom();
+                    if (sysBottom >= 0) {
+                        return sysBottom;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return computeSafeBottomOffset(activity, dm);
+    }
 
     private static int computeSafeBottomOffset(Activity activity, DisplayMetrics dm) {
         try {

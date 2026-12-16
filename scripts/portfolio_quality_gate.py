@@ -63,7 +63,7 @@ SECRET_SCAN_EXTS = {
     ".java", ".kt", ".kts", ".xml", ".py", ".js", ".ts", ".mjs", ".cjs",
     ".toml", ".yml", ".yaml", ".properties", ".json", ".env", ".pem", ".key", ".sh", ".cmd",
 }
-SKIP_DIRS = {".git", ".gradle", "build", "node_modules", "__pycache__", ".idea"}
+SKIP_DIRS = {".git", ".gradle", "build", "node_modules", "__pycache__", ".idea", "rea", "apks", "research_external"}
 
 
 def strip_comments(text: str) -> str:

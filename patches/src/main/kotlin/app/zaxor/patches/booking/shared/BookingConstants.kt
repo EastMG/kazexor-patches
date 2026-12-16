@@ -82,4 +82,6 @@ internal object BookingFeatureId {
     const val HIDE_SECRET_DEALS_FOOTER = "bk_hide_secret_deals_footer"
     const val HIDE_RECENTLY_VIEWED_TRAIL = "bk_hide_recently_viewed"
     const val CHECKIN_DATE_CLARITY_FOCUS = "bk_checkin_date_clarity"
+    const val INCOGNITO_CLIPBOARD = "bk_incognito_clipboard"
+    const val TRAVEL_PRICE_TAXI_STUDIO = "bk_travel_price_taxi_studio"
 }

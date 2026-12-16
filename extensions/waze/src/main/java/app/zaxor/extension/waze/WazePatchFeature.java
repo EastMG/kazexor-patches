@@ -48,7 +48,9 @@ public enum WazePatchFeature {
     LONG_TRIP_HEAT_ALERT("wz_long_trip_heat_alert", "wz_long_trip_heat_alert_on", Section.UX, "Waze Charging & Sun-Exposure Heat Alert", "Cảnh báo sớm nóng máy khi vừa sạc vừa lái", "Monitors battery heat during long daytime drives to protect phone health.", "Cảnh báo sớm khi điện thoại gắn taplo vừa sạc vừa chạy nắng gắt.", true),
     HIDE_AUDIO_BANNER_OVERLAP("wz_hide_audio_banner_overlap", "wz_hide_audio_banner_overlap_on", Section.DECLUTTER, "Waze Floating Audio App Banner Cleaner", "Dọn thanh nhạc nổi che góc bản đồ", "Keeps the map viewport clean if you prefer controlling music from your car.", "Giữ góc bản đồ thoáng sạch không bị thanh nhạc nổi che khuất.", false),
     HIDE_RECENT_SEARCH_CLUTTER("wz_hide_recent_search", "wz_hide_recent_search_on", Section.PRIVACY, "Waze Recent Destinations Privacy Cleaner", "Giữ thanh tìm địa chỉ riêng tư gọn gàng", "Reduces visual clutter and recent destination exposure on the search screen.", "Giữ danh sách tìm kiếm địa chỉ gọn gàng và kín đáo hơn.", false),
-    HIGHWAY_OLED_ANTIBURNIN("wz_highway_oled_antiburnin", "wz_highway_oled_antiburnin_on", Section.UX, "Waze Highway Long-Drive OLED Anti-Burn-In Dimmer", "Chống lưu ảnh OLED khi chạy đường dài", "Applies subtle low-glare dimming to protect OLED screens during multi-hour trips.", "Giảm độ chói thanh tĩnh bảo vệ màn hình OLED khỏi lưu ảnh khi lái xa.", true);
+    HIGHWAY_OLED_ANTIBURNIN("wz_highway_oled_antiburnin", "wz_highway_oled_antiburnin_on", Section.UX, "Waze Highway Long-Drive OLED Anti-Burn-In Dimmer", "Chống lưu ảnh OLED khi chạy đường dài", "Applies subtle low-glare dimming and periodic pixel-shift to protect OLED screens during multi-hour trips.", "Giảm độ chói thanh tĩnh và dịch điểm ảnh vi mô bảo vệ màn hình OLED khi lái xa.", true),
+    GEO_URI_SHARE_CONVERTER("wz_geo_uri_share_converter", "wz_geo_uri_share_converter_on", Section.PRIVACY, "Waze Universal RFC 5870 Geo-URI Map Converter", "Chuyển link waze.com/ul sang chuẩn bản đồ geo:", "Converts waze.com/ul?ll=lat,lon links into universal geo:lat,lon?q=lat,lon URIs compatible with Google Maps, OsmAnd, and Organic Maps.", "Chuyển đổi liên kết tọa độ Waze sang chuẩn mở geo:lat,lon tương thích mọi ứng dụng bản đồ.", false),
+    MIRRORED_WINDSHIELD_HUD("wz_mirrored_windshield_hud", "wz_mirrored_windshield_hud_on", Section.UX, "Waze Mirrored OLED Windshield HUD Projector", "Máy Chiếu Gương HUD Kính Lái OLED Ban Đêm", "Projects a horizontally mirrored (scaleX = -1f) #000000 OLED night HUD onto your car windshield with burn-in pixel shift and >= 43°C thermal guard.", "Chiếu ngược ngang tốc độ & hướng đi lên kính chắn gió ban đêm trên nền đen #000000 chống lưu ảnh OLED.", false);
 
     public enum Section {
         SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
@@ -63,6 +65,12 @@ public enum WazePatchFeature {
         Section(String en, String vi) {
             this.en = en;
             this.vi = vi;
+        }
+
+        public String title(boolean isVi) {
+            return app.zaxor.aurora.AuroraI18n.localize(
+                    isVi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                    en, vi);
         }
     }
 

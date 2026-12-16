@@ -43,13 +43,13 @@ public final class RedditSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "Bộ 17 bản vá Clean-Room cho Reddit 2026.49.0",
+                        "Bộ 17 bản vá Clean-Room cho Reddit 2026.50.0",
                         "Nền đen thuần OLED, 120Hz, Khóa sinh trắc học & Úp máy che màn hình",
                         "100% không cần Root, hỗ trợ cài song song Reddit X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "17 Clean-Room modular patches for Reddit 2026.49.0",
+                        "17 Clean-Room modular patches for Reddit 2026.50.0",
                         "OLED Pure Black, Bedtime Dimmer, 120Hz, Biometric App Lock & Flip-to-Hide Panic Shield",
                         "100% non-root architecture with Side-by-Side Clone coexistence"
                 };
@@ -130,6 +130,16 @@ public final class RedditSettingsDialog {
                     RedditSettings.setFloatingPillEnabled(checked);
                     RedditRuntime.syncFloatingPill(activity);
                 }));
+
+        if (RedditSettings.isApplied(RedditPatchFeature.SPOILER_KEYWORD_SHIELD)
+                || RedditSettings.isApplied(RedditPatchFeature.PROMOTED_FILTER)
+                || RedditSettings.isApplied(RedditPatchFeature.CLEAN_SHARE_URL_SANITIZER)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "🛡️ Mở Bộ lọc Từ khóa, Subreddit & Liên kết Chia sẻ"
+                            : "🛡️ Open Feed Keyword, Subreddit & Share Studio",
+                    0,
+                    v -> RedditFeedFilterStudio.show(activity)));
+        }
 
         content.addView(AuroraComponents.makeButton(activity, p,
                 vi ? "🧪 Mở Menu Ẩn Reddit Debug & Experiments" : "🧪 Open Hidden Reddit Debug & Experiments",

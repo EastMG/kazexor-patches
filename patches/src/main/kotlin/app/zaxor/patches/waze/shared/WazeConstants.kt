@@ -82,4 +82,6 @@ internal object WazeFeatureId {
     const val HIDE_AUDIO_BANNER_OVERLAP = "wz_hide_audio_banner_overlap"
     const val HIDE_RECENT_SEARCH_CLUTTER = "wz_hide_recent_search"
     const val HIGHWAY_OLED_ANTIBURNIN = "wz_highway_oled_antiburnin"
+    const val GEO_URI_SHARE_CONVERTER = "wz_geo_uri_share_converter"
+    const val MIRRORED_WINDSHIELD_HUD = "wz_mirrored_windshield_hud"
 }

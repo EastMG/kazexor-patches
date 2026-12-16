@@ -82,4 +82,9 @@ internal object DuolingoFeatureId {
     const val HIDE_FAMILY_PLAN_BANNERS = "dl_hide_family_plan_banners"
     const val CALM_PRACTICE_TIMER_GUARD = "dl_calm_practice_timer"
     const val NIGHT_STUDY_OLED_SYNC = "dl_night_study_oled_sync"
+    const val HIDE_SUPER_MAX_PROMOS = "dl_hide_super_max_promos"
+    const val SILENCE_POST_LESSON_ADS = "dl_silence_post_lesson_ads"
+    const val REDUCE_MASCOT_ANIMATIONS = "dl_reduce_mascot_animations"
+    const val UPDATE_WALL_SILENCER = "dl_update_wall_silencer"
+    const val LISTENING_CLARITY_BOOSTER = "dl_listening_clarity_booster"
 }

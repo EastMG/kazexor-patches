@@ -135,7 +135,7 @@ public final class AuroraMultiLangDictionary {
     };
 
     private static final String[] PACKED_CHUNKS = new String[] {
-        "H4sIAOR3IWsC/+y9W1cbSbYu+pz1K+Jp9ZNf1j+wq6q76tTNu+zqHqPfEkhDWkLJ0gU3PEncbUz5BsZgDMYWIGQuQtwExjDGkT3G7hcX7r2qjatfxHaBoUz9",
+        "H4sIAHp6IWsC/+y9W1cbSbYu+pz1K+Jp9ZNf1j+wq6q76tTNu+zqHqPfEkhDWkLJ0gU3PEncbUz5BsZgDMYWIGQuQtwExjDGkT3G7hcX7r2qjatfxHaBoUz9",
         "h/PNOSNSKQHuWpeHfcY57i6UETFjxpzfvGRmRGakHbV2pt507EzsrO3M70zxf1mpmttZftOD/67tTB+rUDigquzO3JvUm2s+D/ydetNFPDTFm078zuzkrZ3M",
         "zvybnjdd6hgZSLp2Cm86LaHHYffOQkXBjLaG8SCitPXsLKIwubNqaUmWdtbfXHvTIUWSNFuWcuFNO8TOS9tj8MXwVYpXFct91/B7bWdJ2qcwahZN8xiqB7IZ",
         "tMByluF7UgZwAiKh885CgOpNu6b2q7rAcU5p5rNgfg2/qwbT7JuuN21QCj2gw05eaaFmoRAQmyD8QT9usaCrAsDETp7JYLfZnQLABA26cF9wSxFNFnVrTI6D",
@@ -418,7 +418,11 @@ public final class AuroraMultiLangDictionary {
     };
 
     private static volatile Map<String, String[]> decodedTable;
+    private static volatile String[] appPackKeys;
+    private static volatile Map<String, String[]> decodedAppTable;
+    private static volatile boolean appPackInitAttempted;
     private static final ConcurrentHashMap<String, Map<String, String>> EXACT_INDEX_CACHE = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, Map<String, String>> APP_EXACT_INDEX_CACHE = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<String, String[][]> PHRASE_RULES_CACHE = new ConcurrentHashMap<>();
 
     private AuroraMultiLangDictionary() { }
@@ -453,6 +457,18 @@ public final class AuroraMultiLangDictionary {
         return Collections.unmodifiableSet(ensureDecoded().keySet());
     }
 
+    /** Returns true when the current extension bundles a per-app {@code AuroraAppL10nGenerated} table. */
+    public static boolean hasAppPack() {
+        ensureAppPackDecoded();
+        return appPackKeys != null && appPackKeys.length > 0 && decodedAppTable != null && !decodedAppTable.isEmpty();
+    }
+
+    /** Returns the number of exact full-sentence keys bundled for the current extension (0 if none). */
+    public static int appPackKeyCount() {
+        ensureAppPackDecoded();
+        return appPackKeys != null ? appPackKeys.length : 0;
+    }
+
     /** Translates an English feature title, section heading, or UI label into the target language. */
     public static String translate(String bcp47, String english) {
         if (english == null || english.isEmpty()) return english;
@@ -460,10 +476,27 @@ public final class AuroraMultiLangDictionary {
         if (code == null) return english;
 
         String trimmed = english.trim();
+        String lowKey = trimmed.toLowerCase(Locale.ROOT);
+
+        // 1. Per-app 100% full-sentence exact pack (zero mixed-language artifacts).
+        Map<String, String> appExact = getAppExactIndex(code);
+        if (!appExact.isEmpty()) {
+            String appHit = appExact.get(lowKey);
+            if (appHit != null && !appHit.isEmpty()) {
+                return appHit;
+            }
+        }
+
+        // 2. Shared 95-key core UI exact table.
         Map<String, String> exact = getExactIndex(code);
-        String hit = exact.get(trimmed.toLowerCase(Locale.ROOT));
+        String hit = exact.get(lowKey);
         if (hit != null && !hit.isEmpty()) {
             return hit;
+        }
+
+        // 3. Only apply composable phrase rules to short titles (<= 48 chars) to avoid half-translated sentences.
+        if (trimmed.length() > 48) {
+            return english;
         }
 
         // Preserve leading app prefix (e.g., "Booking ", "Facebook Lite ", "Instagram ", "Zalo ")
@@ -493,6 +526,42 @@ public final class AuroraMultiLangDictionary {
             result = collapseCjkSpaces(result);
         }
         return result;
+    }
+
+    private static Map<String, String> getAppExactIndex(String code) {
+        Map<String, String> cached = APP_EXACT_INDEX_CACHE.get(code);
+        if (cached != null) return cached;
+        ensureAppPackDecoded();
+        if (appPackKeys == null || decodedAppTable == null) return Collections.emptyMap();
+        String[] vals = decodedAppTable.get(code);
+        if (vals == null) return Collections.emptyMap();
+        HashMap<String, String> map = new HashMap<>(vals.length * 2);
+        for (int i = 0; i < appPackKeys.length && i < vals.length; i++) {
+            if (vals[i] != null && !vals[i].isEmpty()) {
+                map.put(appPackKeys[i].toLowerCase(Locale.ROOT), vals[i]);
+            }
+        }
+        APP_EXACT_INDEX_CACHE.putIfAbsent(code, map);
+        return map;
+    }
+
+    private static void ensureAppPackDecoded() {
+        if (appPackInitAttempted) return;
+        synchronized (AuroraMultiLangDictionary.class) {
+            if (appPackInitAttempted) return;
+            try {
+                Class<?> cls = Class.forName("app.zaxor.aurora.AuroraAppL10nGenerated");
+                String[] keys = (String[]) cls.getField("KEYS").get(null);
+                String[] chunks = (String[]) cls.getField("PACKED_CHUNKS").get(null);
+                if (keys != null && chunks != null && keys.length > 0) {
+                    appPackKeys = keys;
+                    decodedAppTable = decodeGzipTsvChunks(chunks, LANGUAGE_COUNT * 2);
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                appPackInitAttempted = true;
+            }
+        }
     }
 
     private static String collapseCjkSpaces(String s) {
@@ -596,30 +665,34 @@ public final class AuroraMultiLangDictionary {
         if (cur != null) return cur;
         synchronized (AuroraMultiLangDictionary.class) {
             if (decodedTable != null) return decodedTable;
-            HashMap<String, String[]> map = new HashMap<>(LANGUAGE_COUNT * 2);
-            try {
-                StringBuilder b64 = new StringBuilder(PACKED_CHUNKS.length * 120);
-                for (String c : PACKED_CHUNKS) b64.append(c);
-                byte[] raw = decodeBase64(b64.toString());
-                try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(raw));
-                     BufferedReader br = new BufferedReader(new InputStreamReader(gis, StandardCharsets.UTF_8))) {
-                    String line;
-                    while ((line = br.readLine()) != null) {
-                        if (line.isEmpty()) continue;
-                        String[] cols = line.split("\t", -1);
-                        if (cols.length >= 2) {
-                            String code = cols[0];
-                            String[] vals = new String[cols.length - 1];
-                            System.arraycopy(cols, 1, vals, 0, vals.length);
-                            map.put(code, vals);
-                        }
-                    }
-                }
-            } catch (Throwable ignored) {
-            }
-            decodedTable = Collections.unmodifiableMap(map);
+            decodedTable = decodeGzipTsvChunks(PACKED_CHUNKS, LANGUAGE_COUNT * 2);
             return decodedTable;
         }
+    }
+
+    private static Map<String, String[]> decodeGzipTsvChunks(String[] chunks, int initialCapacity) {
+        HashMap<String, String[]> map = new HashMap<>(initialCapacity);
+        try {
+            StringBuilder b64 = new StringBuilder(chunks.length * 120);
+            for (String c : chunks) b64.append(c);
+            byte[] raw = decodeBase64(b64.toString());
+            try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(raw));
+                 BufferedReader br = new BufferedReader(new InputStreamReader(gis, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    if (line.isEmpty()) continue;
+                    String[] cols = line.split("\t", -1);
+                    if (cols.length >= 2) {
+                        String code = cols[0];
+                        String[] vals = new String[cols.length - 1];
+                        System.arraycopy(cols, 1, vals, 0, vals.length);
+                        map.put(code, vals);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return Collections.unmodifiableMap(map);
     }
 
     /** Pure-Java Base64 decoder (works identically on Android API 26+ and pure JVM unit tests). */

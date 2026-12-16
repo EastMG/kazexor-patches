@@ -27,6 +27,7 @@ import app.zaxor.patches.booking.shared.BookingFeatureId
 import app.zaxor.patches.booking.shared.ensureBookingAppCreateHook
 import app.zaxor.patches.booking.shared.ensureBookingScreenshotShieldHook
 import app.zaxor.patches.booking.shared.ensureBookingSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.booking.shared.ensureBookingSurveyAndShareHook
 import app.zaxor.patches.booking.shared.ensureBookingTelemetryHook
 import app.zaxor.patches.booking.shared.markBookingFeatureApplied
 import org.w3c.dom.Element
@@ -144,12 +145,12 @@ val bkMediaPowerToolsSuitePatch = bytecodePatch(
     }
 }
 
-// ── 4 / 6 · OLED Display & Hardware Studio ───────────────────────────────────
+// ── 4 / 8 · OLED Display & Hardware Studio ───────────────────────────────────
 
 @Suppress("unused")
 val bkOledHardwareStudioPatch = bytecodePatch(
     name = "Booking OLED Display & Hardware Studio",
-    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting.",
+    description = "Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -163,6 +164,48 @@ val bkOledHardwareStudioPatch = bytecodePatch(
         markBookingFeatureApplied(BookingFeatureId.KEEP_SCREEN_AWAKE)
         markBookingFeatureApplied(BookingFeatureId.DOUBLE_BACK_EXIT)
         markBookingFeatureApplied(BookingFeatureId.CHECKIN_AWAKE_COPY_GUARD)
+    }
+}
+
+// ── 5 / 8 · Travel Price, Tax & Show-Taxi Studio ─────────────────────────────
+
+@Suppress("unused")
+val bkTravelPriceTaxiStudioPatch = bytecodePatch(
+    name = "Booking Travel Price, Tax & Show-Taxi Studio",
+    description = "Adds an offline 35-currency & VAT/city-tax/resort-fee total-stay calculator, m²/sq ft & km/mi unit converter, Check-In Reception Screen-Awake & Brightness Boost, and a Full-Screen Local-Script 'Show Taxi Driver' Address Card.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(bkCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markBookingFeatureApplied(BookingFeatureId.TRAVEL_PRICE_TAXI_STUDIO)
+        markBookingFeatureApplied(BookingFeatureId.TOTAL_PRICE_FIRST_HIGHLIGHT)
+        markBookingFeatureApplied(BookingFeatureId.QUICK_ADDRESS_MAPS_COPY)
+        markBookingFeatureApplied(BookingFeatureId.CHECKIN_AWAKE_COPY_GUARD)
+    }
+}
+
+// ── 6 / 8 · Deep Share Sanitizer, Clipboard Clean & Survey Popup Shield ──────
+
+@Suppress("unused")
+val bkDeepShareAndSurveyShieldPatch = bytecodePatch(
+    name = "Booking Deep Share Sanitizer & Survey Popup Shield",
+    description = "Sanitizes MinimalistShareActivity links (stripping aid, label, sid, srpvid, chal_t, force_referer, and utm_*), auto-cleans tracked Booking URLs on clipboard, blocks Embrace telemetry spans, and dismisses GizmoWebViewActivity & SurveyActivity popups without touching checkout or 3DS payment screens.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(bkCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureBookingSurveyAndShareHook()
+        ensureBookingSdkTelemetryAndAdShieldHook()
+        markBookingFeatureApplied(BookingFeatureId.CLEAN_HOTEL_SHARE_URL)
+        markBookingFeatureApplied(BookingFeatureId.INCOGNITO_CLIPBOARD)
+        markBookingFeatureApplied(BookingFeatureId.INAPP_SURVEY_SILENCER)
+        markBookingFeatureApplied(BookingFeatureId.LINK_SANITIZER)
     }
 }
 

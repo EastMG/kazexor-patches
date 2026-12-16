@@ -16,13 +16,17 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class CapCutLinkSanitizer {
+
+    private static final Pattern HTTP_URL_PATTERN = Pattern.compile("https?://[^\\s\"'<>]+");
 
     private static final Set<String> TRACKING_PARAMS = new HashSet<>(Arrays.asList(
             "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
             "tt_from", "tt_medium", "share_id", "sender_device", "u_code", "sec_uid",
-            "fbclid", "gclid", "si"
+            "fbclid", "gclid", "si", "timestamp", "share_app_id", "ug_btm"
     ));
 
     private CapCutLinkSanitizer() {}
@@ -53,6 +57,24 @@ public final class CapCutLinkSanitizer {
         }
         if (kept.length() == 0) return base + fragment;
         return base + "?" + kept + fragment;
+    }
+
+    public static String sanitizeUrlsInText(String text) {
+        if (text == null || text.isEmpty() || !text.contains("http")) return text;
+        Matcher matcher = HTTP_URL_PATTERN.matcher(text);
+        StringBuffer sb = new StringBuffer(text.length());
+        boolean changed = false;
+        while (matcher.find()) {
+            String raw = matcher.group();
+            String clean = sanitizeUrl(raw);
+            if (!raw.equals(clean)) {
+                changed = true;
+            }
+            matcher.appendReplacement(sb, Matcher.quoteReplacement(clean));
+        }
+        if (!changed) return text;
+        matcher.appendTail(sb);
+        return sb.toString();
     }
 
     public static boolean isSuspiciousPhishingUrl(String url) {

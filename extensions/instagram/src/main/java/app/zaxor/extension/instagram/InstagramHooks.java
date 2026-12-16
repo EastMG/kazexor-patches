@@ -107,6 +107,7 @@ public final class InstagramHooks {
     public static String filterTigonUrl(String rawUrl) {
         if (rawUrl == null || rawUrl.isEmpty()) return rawUrl;
         InstagramSignatureExclusiveEngine.observeMediaUrl(rawUrl);
+        InstagramPowerSuite.observeTigonMediaUrl(rawUrl);
         maybeArchiveViewOnceMediaUrl(rawUrl);
         if (shouldBlockRequestPath(rawUrl)) {
             return "https://127.0.0.1:9/x0r-blocked";

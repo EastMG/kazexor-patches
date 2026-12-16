@@ -29,6 +29,12 @@ public final class CapCutSettings {
     public static final String KEY_DIMMER_ALPHA = "cc_dimmer_alpha";
     public static final String KEY_VOLUME_CEILING = "cc_volume_ceiling";
     public static final String KEY_FOCUS_MINUTES = "cc_focus_minutes";
+    public static final String KEY_SAFE_ZONE_PRESET = "cc_safe_zone_preset";
+
+    public static final String SAFE_ZONE_TIKTOK = "tiktok_9_16";
+    public static final String SAFE_ZONE_REELS = "reels_9_16_4_5";
+    public static final String SAFE_ZONE_SHORTS = "shorts_9_16";
+    public static final String SAFE_ZONE_SMPTE = "smpte_broadcast";
 
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
@@ -123,6 +129,22 @@ public final class CapCutSettings {
     public static int getFocusMinutes() {
         SharedPreferences p = prefs;
         return p != null ? Math.max(10, Math.min(240, p.getInt(KEY_FOCUS_MINUTES, 45))) : 45;
+    }
+
+    public static String getSafeZonePreset() {
+        SharedPreferences p = prefs;
+        String raw = p != null ? p.getString(KEY_SAFE_ZONE_PRESET, SAFE_ZONE_TIKTOK) : SAFE_ZONE_TIKTOK;
+        if (SAFE_ZONE_REELS.equals(raw) || SAFE_ZONE_SHORTS.equals(raw) || SAFE_ZONE_SMPTE.equals(raw)) {
+            return raw;
+        }
+        return SAFE_ZONE_TIKTOK;
+    }
+
+    public static void setSafeZonePreset(String preset) {
+        SharedPreferences p = prefs;
+        if (p != null && preset != null) {
+            p.edit().putString(KEY_SAFE_ZONE_PRESET, preset).apply();
+        }
     }
 
     static void clearTestState() {

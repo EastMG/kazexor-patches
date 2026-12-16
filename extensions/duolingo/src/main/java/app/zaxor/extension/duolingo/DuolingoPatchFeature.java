@@ -48,7 +48,12 @@ public enum DuolingoPatchFeature {
     GUIDEBOOK_SCREEN_AWAKE("dl_guidebook_screen_awake", "dl_guidebook_screen_awake_on", Section.UX, "Duolingo Guidebook & Grammar Screen-Awake Guard", "Giữ sáng khi đọc ghi chú ngữ pháp", "Prevents screen timeout while reading unit grammar notes and vocabulary lists.", "Giữ màn hình luôn sáng khi đang đọc kỹ ghi chú ngữ pháp.", true),
     HIDE_FAMILY_PLAN_BANNERS("dl_hide_family_plan_banners", "dl_hide_family_plan_banners_on", Section.DECLUTTER, "Duolingo Family Plan & Invite Friends Banner Hider", "Ẩn thẻ mời mua gói Gia đình đầu trang", "Removes repetitive Family Plan and referral banners from the learning path.", "Dọn sạch các thẻ mời mua gói Gia đình và rủ bạn bè ở đầu lộ trình.", true),
     CALM_PRACTICE_TIMER_GUARD("dl_calm_practice_timer", "dl_calm_practice_timer_on", Section.UX, "Duolingo Calm Unhurried Practice Mode", "Nhịp học thư thái giảm áp lực thời gian", "Supports focused, low-stress study sessions without visual distraction.", "Giữ không gian luyện tập thư thái không bị hiệu ứng gây căng thẳng.", false),
-    NIGHT_STUDY_OLED_SYNC("dl_night_study_oled_sync", "dl_night_study_oled_sync_on", Section.UX, "Duolingo Night-Study OLED & Warm Dimmer Sync", "Đồng bộ nền đen OLED + lọc ấm học khuya", "Pairs pure black OLED canvas with warm eye-care dimming for evening lessons.", "Kết hợp nền đen tuyệt đối và ánh sáng ấm dịu mắt cho buổi học tối.", false);
+    NIGHT_STUDY_OLED_SYNC("dl_night_study_oled_sync", "dl_night_study_oled_sync_on", Section.UX, "Duolingo Night-Study OLED & Warm Dimmer Sync", "Đồng bộ nền đen OLED + lọc ấm học khuya", "Pairs pure black OLED canvas with warm eye-care dimming for evening lessons.", "Kết hợp nền đen tuyệt đối và ánh sáng ấm dịu mắt cho buổi học tối.", false),
+    SILENCE_POST_LESSON_ADS("dl_silence_post_lesson_ads", "dl_silence_post_lesson_ads_on", Section.DECLUTTER, "Duolingo Multi-Network Post-Lesson Ad Shield", "Chặn quảng cáo đa mạng sau bài học", "Cleanly dismisses Pangle, AdMob, IronSource, Moloco, and Meta Audience Network fullscreen ad Activities after super.onCreate.", "Tự động đóng màn hình quảng cáo thương mại của Pangle, AdMob, IronSource, Moloco và Meta sau bài học.", true),
+    HIDE_SUPER_MAX_PROMOS("dl_hide_super_max_promos", "dl_hide_super_max_promos_on", Section.DECLUTTER, "Duolingo Super & Max Promo Video Skipper", "Bỏ qua video chèo kéo Super & Max", "Dismisses PlusPromoVideoActivity and immersive Super/Max promo screens without altering account subscription tiers.", "Tự động bỏ qua video giới thiệu Super/Max chen ngang sau bài học mà không can thiệp quyền tài khoản.", true),
+    REDUCE_MASCOT_ANIMATIONS("dl_reduce_mascot_animations", "dl_reduce_mascot_animations_on", Section.UX, "Duolingo Rive & Lottie Mascot Motion Tamer", "Giảm chuyển động nhân vật Rive/Lottie chống mỏi mắt", "Tames continuous RiveAnimationView and LottieAnimationView mascot loops for motion-sensitive learners and lower battery drain.", "Tạm dừng vòng lặp hiệu ứng nhân vật Rive/Lottie nặng giúp đỡ rối mắt và tiết kiệm pin.", false),
+    UPDATE_WALL_SILENCER("dl_update_wall_silencer", "dl_update_wall_silencer_on", Section.PRIVACY, "Duolingo Forced App-Update Wall Silencer", "Chặn màn hình ép cập nhật ứng dụng", "Overrides Config update-wall checks so your patched Duolingo build keeps studying smoothly.", "Vô hiệu hóa màn hình khóa ép cập nhật phiên bản mới gây gián đoạn việc học.", true),
+    LISTENING_CLARITY_BOOSTER("dl_listening_clarity_booster", "dl_listening_clarity_booster_on", Section.UX, "Duolingo LoudnessEnhancer Speech Clarity Booster", "Khuếch đại rõ giọng đọc bài nghe (+3..+8 dB)", "Attaches Android LoudnessEnhancer gain to quiet listening exercise audio clips while capping harsh fanfare spikes.", "Tăng độ rõ nét cho các câu phát âm nhỏ trong bài luyện nghe mà không làm chói nhạc hiệu.", false);
 
     public enum Section {
         SETTINGS("Core Control Hub", "Trung tâm điều khiển"),
@@ -63,6 +68,12 @@ public enum DuolingoPatchFeature {
         Section(String en, String vi) {
             this.en = en;
             this.vi = vi;
+        }
+
+        public String title(boolean isVi) {
+            return app.zaxor.aurora.AuroraI18n.localize(
+                    isVi ? app.zaxor.aurora.AuroraI18n.LANG_VI : app.zaxor.aurora.AuroraI18n.getActiveLanguageMode(),
+                    en, vi);
         }
     }
 

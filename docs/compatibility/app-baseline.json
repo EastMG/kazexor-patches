@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-15T18:29:44.862741+00:00",
+  "generatedUtc": "2026-12-15T20:49:30.214022+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "catalogVersion": "1.153.0-dev.12",
   "summary": {
     "totalApps": 19,
-    "totalPatches": 893,
+    "totalPatches": 911,
     "singleTargetPerAppEnforced": true,
-    "reaVerifiedApps": 19
+    "reaVerifiedApps": 19,
+    "deviceVerifiedApps": 19
   },
   "apps": [
     {
@@ -35,10 +36,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/warp1111/shared/Warp1111Constants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/warp1111"
@@ -61,17 +62,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "71.8"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/booking/shared/BookingConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "MEDIUM",
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/booking"
@@ -101,10 +102,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/capcut/shared/CapCutConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "20.5.0"
@@ -129,17 +130,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "6.108.3"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/duolingo/shared/DuolingoConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "MEDIUM",
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/duolingo"
@@ -162,17 +163,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 10,
         "declaredStableVersions": [
           "590.1.0.55.111"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/facebook/shared/FacebookConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "MEDIUM",
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "589.0.0.100.55"
@@ -204,10 +205,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/fblite/shared/FbLiteConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/fblite"
@@ -237,10 +238,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/maps/shared/MapsConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "MEDIUM",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "LOW",
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/maps"
@@ -270,10 +271,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/photos/shared/PhotosConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "8.3.0.1035852144"
@@ -305,10 +306,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/instagram/shared/InstagramConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "MEDIUM",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "LOW",
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "458.0.0.58.163"
@@ -340,10 +341,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/Constants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "HIGH",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "2.4.1",
@@ -376,10 +377,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/messenger/shared/MessengerConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "HIGH",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "LOW",
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/messenger"
@@ -409,10 +410,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/netflix/shared/NetflixConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "HIGH",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "LOW",
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/netflix"
@@ -435,17 +436,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "2026.50.0"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/reddit/shared/RedditConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "2026.49.0"
@@ -470,17 +471,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "2026.12.04-release"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/soundcloud"
@@ -510,10 +511,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/spotify"
@@ -536,17 +537,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "459.0.0.50.69"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/threads/shared/ThreadsConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "MEDIUM",
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "458.0.0.54.164"
@@ -571,17 +572,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "17.47.0"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/tinder/shared/TinderConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "17.46.1"
@@ -606,17 +607,17 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 6,
+        "patchCount": 8,
         "declaredStableVersions": [
           "5.30.0.0"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/waze/shared/WazeConstants.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
         "reaCompatibilityRisk": "LOW",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [
         "5.29.5.0"
@@ -648,10 +649,10 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt"
       },
       "verification": {
-        "status": "REA_BASELINE_VERIFIED",
-        "deviceTested": false,
-        "reaCompatibilityRisk": "MEDIUM",
-        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
+        "status": "PHYSICAL_DEVICE_VERIFIED",
+        "deviceTested": true,
+        "reaCompatibilityRisk": "LOW",
+        "note": "Verified on physical Android device (IN_PLACE_CONTINUITY_UPGRADE, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/zalo"

@@ -84,4 +84,7 @@ internal object ThreadsFeatureId {
     const val HIDE_IG_CROSSPOST_PROMPT = "th_hide_ig_crosspost_prompt"
     const val DISABLE_TAB_RETAP_REFRESH = "th_disable_tab_retap_refresh"
     const val CLEAN_PROFILE_BIO_LINKS = "th_clean_profile_bio_links"
+    const val DISABLE_PRECISE_LOCATION = "th_disable_precise_location"
+    const val INCOGNITO_CLIPBOARD = "th_incognito_clipboard"
+    const val EXIF_METADATA_SCRUBBER = "th_exif_metadata_scrubber"
 }

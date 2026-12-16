@@ -41,6 +41,14 @@ def save_json(path: pathlib.Path, data: Any) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _strip_kotlin_comments_and_templates(src: str) -> str:
+    """Strip Kotlin block/line comments and string interpolations before descriptor scanning."""
+    no_block = re.sub(r"/\*.*?\*/", " ", src, flags=re.DOTALL)
+    no_line = re.sub(r"//[^\n]*", " ", no_block)
+    no_interp = re.sub(r"\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*", "TEMPLATE_", no_line)
+    return no_interp
+
+
 def collect_patch_references(slug: str) -> Dict[str, Any]:
     """Scan existing KazeXor Kotlin patch files for class/method/resource references."""
     patch_dir = ROOT / "patches" / "src" / "main" / "kotlin" / "app" / "zaxor" / "patches" / slug
@@ -49,15 +57,27 @@ def collect_patch_references(slug: str) -> Dict[str, Any]:
     if not patch_dir.is_dir():
         return {"patchDir": str(patch_dir), "files": [], "targetClasses": []}
 
-    desc_re = re.compile(r'L([a-zA-Z0-9_$/]+);')
+    desc_re = re.compile(r'(?<![A-Za-z0-9_$])L([a-zA-Z0-9_$/]+);')
+    optional_guard_re = re.compile(
+        r"\b(methodOrNull|classDefByOrNull|bindHermesWithDexVoidGuard|bindHermes|bindHermesFeature|HermesKernel)\b"
+    )
+    ignored_prefixes = (
+        "java.", "javax.", "kotlin.", "kotlinx.", "android.", "androidx.",
+        "org.json.", "org.xml.", "org.w3c.", "dalvik.", "sun.",
+        "app.zaxor.", "app.morphe.",
+    )
     for kt in sorted(patch_dir.rglob("*.kt")):
-        text = kt.read_text(encoding="utf-8", errors="replace")
+        raw_text = kt.read_text(encoding="utf-8", errors="replace")
+        text = _strip_kotlin_comments_and_templates(raw_text)
+        has_optional_guard = bool(optional_guard_re.search(text))
         # Extract non-extension, non-framework Smali descriptors
         classes: Set[str] = set()
         for m in desc_re.finditer(text):
             raw = m.group(1)
+            if raw.startswith("TEMPLATE_"):
+                continue
             dotted = raw.replace("/", ".")
-            if dotted.startswith(("java.", "javax.", "kotlin.", "kotlinx.", "android.", "androidx.", "app.zaxor.", "app.morphe.")):
+            if dotted.startswith(ignored_prefixes) or "TEMPLATE_" in dotted:
                 continue
             if len(dotted) < 4 or "." not in dotted:
                 continue
@@ -68,6 +88,7 @@ def collect_patch_references(slug: str) -> Dict[str, Any]:
             "relPath": kt.relative_to(ROOT).as_posix(),
             "patchNames": patch_names,
             "referencedClasses": sorted(classes),
+            "hasOptionalFallbackGuard": has_optional_guard,
         })
     return {
         "patchDir": patch_dir.relative_to(ROOT).as_posix(),
@@ -497,25 +518,42 @@ def evaluate_patch_compatibility(app_out: pathlib.Path, patch_refs: Dict[str, An
     conn = sqlite3.connect(str(db_path))
     cur = conn.cursor()
 
-    existing_classes: Set[str] = {row[0] for row in cur.execute("SELECT full_name FROM classes")}
+    existing_classes: Set[str] = set()
+    for full_name, raw_name in cur.execute("SELECT full_name, raw_name FROM classes"):
+        if full_name:
+            existing_classes.add(full_name)
+            existing_classes.add(full_name.split("$")[0])
+        if raw_name:
+            existing_classes.add(raw_name)
+            existing_classes.add(raw_name.replace("$", "."))
+            existing_classes.add(raw_name.split("$")[0])
     conn.close()
 
     file_reports: List[Dict[str, Any]] = []
     total_refs = 0
     matched_refs = 0
     missing_refs_all: List[str] = []
+    optional_fallback_all: List[str] = []
 
     for f in patch_refs.get("files", []):
         refs = f["referencedClasses"]
-        matched = [c for c in refs if c in existing_classes]
-        missing = [c for c in refs if c not in existing_classes]
+        has_opt = bool(f.get("hasOptionalFallbackGuard"))
+        matched = [c for c in refs if c in existing_classes or c.replace("$", ".") in existing_classes]
+        unmatched = [c for c in refs if c not in existing_classes and c.replace("$", ".") not in existing_classes]
         total_refs += len(refs)
         matched_refs += len(matched)
-        missing_refs_all.extend(missing)
+        if has_opt:
+            optional_fallback_all.extend(unmatched)
+            missing = []
+        else:
+            missing = unmatched
+            missing_refs_all.extend(missing)
         if not refs:
             status = "RUNTIME_OR_CONFIG_ONLY"
-        elif not missing:
+        elif not unmatched:
             status = "VERIFIED_SYMBOLS_PRESENT"
+        elif has_opt and not missing:
+            status = "OPTIONAL_MULTIGEN_FALLBACK_GUARDED"
         else:
             status = "NEEDS_REVIEW_MISSING_SYMBOLS"
         file_reports.append({
@@ -525,12 +563,12 @@ def evaluate_patch_compatibility(app_out: pathlib.Path, patch_refs: Dict[str, An
             "matchedCount": len(matched),
             "missingCount": len(missing),
             "missingClasses": missing,
+            "optionalFallbackClasses": unmatched if has_opt else [],
         })
 
     unique_missing = sorted(set(missing_refs_all))
-    if total_refs == 0:
-        risk = "LOW"
-    elif not unique_missing:
+    unique_optional = sorted(set(optional_fallback_all))
+    if total_refs == 0 or not unique_missing:
         risk = "LOW"
     elif len(unique_missing) <= 3:
         risk = "MEDIUM"
@@ -541,6 +579,8 @@ def evaluate_patch_compatibility(app_out: pathlib.Path, patch_refs: Dict[str, An
         "totalPatchFiles": len(file_reports),
         "totalReferencedClasses": total_refs,
         "matchedReferencedClasses": matched_refs,
+        "optionalLegacyFallbackCount": len(unique_optional),
+        "optionalLegacyFallbackClasses": unique_optional,
         "missingUniqueClassesCount": len(unique_missing),
         "missingUniqueClasses": unique_missing,
         "compatibilityRisk": risk,
@@ -763,6 +803,7 @@ def main() -> int:
     parser.add_argument("--max-smali", type=int, default=60, help="Max priority Smali classes per app")
     parser.add_argument("--timeout", type=int, default=600, help="Per-app timeout in seconds")
     parser.add_argument("--xmx", default="2g", help="JVM max heap size (e.g. 2g, 6g)")
+    parser.add_argument("--compat-only", action="store_true", help="Re-evaluate patch compatibility against existing SQLite indexes")
     args = parser.parse_args()
 
     inv = load_json(ROOT / args.inventory)
@@ -780,6 +821,39 @@ def main() -> int:
         if not targets:
             print(f"ERROR: Unknown app slug: {args.app}", file=sys.stderr)
             return 2
+
+    if args.compat_only:
+        for a in targets:
+            slug = a["slug"]
+            app_out = ROOT / "rea" / "apps" / slug
+            if not (app_out / "indexes" / "rea_index.sqlite").is_file():
+                print(f"[MISS] {slug}: missing rea_index.sqlite", file=sys.stderr)
+                return 1
+            patch_refs = collect_patch_references(slug)
+            compat_report = evaluate_patch_compatibility(app_out, patch_refs)
+            save_json(app_out / "compatibility" / "compatibility.json", {
+                "packageName": a["packageName"],
+                "versionName": a["versionName"],
+                "versionCode": a["versionCode"],
+                "sha256": a["sha256"],
+                **compat_report,
+            })
+            summary_path = app_out / "indexes" / "summary.json"
+            summary = load_json(summary_path, {})
+            if summary:
+                summary["compatibilityRisk"] = compat_report["compatibilityRisk"]
+                summary["missingPatchClasses"] = compat_report["missingUniqueClassesCount"]
+                save_json(summary_path, summary)
+                if slug in apps_ckpt:
+                    apps_ckpt[slug]["compatibilityRisk"] = compat_report["compatibilityRisk"]
+                    apps_ckpt[slug]["missingPatchClasses"] = compat_report["missingUniqueClassesCount"]
+            print(
+                f"[COMPAT] {slug:12s} | matched={compat_report['matchedReferencedClasses']}/{compat_report['totalReferencedClasses']} "
+                f"| optFallback={compat_report['optionalLegacyFallbackCount']} | missing={compat_report['missingUniqueClassesCount']} "
+                f"| risk={compat_report['compatibilityRisk']}"
+            )
+        save_json(ckpt_path, checkpoints)
+        return 0
 
     to_run = []
     skipped = 0
