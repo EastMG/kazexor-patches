@@ -566,6 +566,7 @@ public final class LocketWave15NativeEngine {
             maskSensitiveTextViews(activity);
         }
         removeViewfinderQuickStrip(activity);
+        LocketIosViewfinderOverlay.attachOrRefresh(activity);
     }
 
     private static final String TAG_QUICK_STRIP = "kazexor_viewfinder_quick_bar";
