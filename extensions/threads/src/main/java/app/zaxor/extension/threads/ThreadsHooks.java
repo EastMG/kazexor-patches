@@ -13,18 +13,28 @@ package app.zaxor.extension.threads;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
+import android.content.IntentSender;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Locale;
+import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @SuppressWarnings("unused")
 public final class ThreadsHooks {
 
     private static final AtomicBoolean BOOTED = new AtomicBoolean(false);
+    private static volatile long lastForegroundedMs = 0L;
+    private static final byte[] META_RELEASE_CERT_PREFIX = new byte[]{0x30, (byte) 0x82, 0x03, 0x55};
     private static final String[] BROWSER_URL_EXTRAS = {
             "BrowserLiteIntent.EXTRA_URI",
             "extra_url",
@@ -53,6 +63,144 @@ public final class ThreadsHooks {
 
     public static boolean shouldInterceptBackPress() {
         return ThreadsSettings.isActive(ThreadsPatchFeature.DOUBLE_BACK_EXIT);
+    }
+
+    public static boolean shouldSuppressAdvertisingId() {
+        return ThreadsSettings.isActive(ThreadsPatchFeature.ZERO_AD_ID);
+    }
+
+    public static boolean shouldBlockScreenshotDetection() {
+        return ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_SCREENSHOT_DETECTION);
+    }
+
+    public static void interceptRegisterScreenCaptureCallback(Activity activity, Executor executor, Object callback) {
+        if (activity == null || callback == null || shouldBlockScreenshotDetection()) return;
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 34 && callback instanceof Activity.ScreenCaptureCallback) {
+                activity.registerScreenCaptureCallback(executor, (Activity.ScreenCaptureCallback) callback);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static boolean shouldBlockRecentSearch() {
+        return ThreadsSettings.isActive(ThreadsPatchFeature.INCOGNITO_SEARCH_HISTORY);
+    }
+
+    public static void onAppForegrounded() {
+        lastForegroundedMs = SystemClock.elapsedRealtime();
+    }
+
+    public static boolean shouldBlockBackgroundFeedRefresh() {
+        if (!ThreadsSettings.isActive(ThreadsPatchFeature.BLOCK_BG_FEED_REFRESH)) return false;
+        long fg = lastForegroundedMs;
+        return fg > 0L && (SystemClock.elapsedRealtime() - fg) < 3500L;
+    }
+
+    public static boolean shouldDisableVideoAutoplay() {
+        return ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_VIDEO_AUTOPLAY);
+    }
+
+    public static void interceptMediaPlayerSetLooping(MediaPlayer mp, boolean looping) {
+        if (mp == null) return;
+        boolean effective = looping && !ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_VIDEO_LOOPING);
+        try {
+            mp.setLooping(effective);
+        } catch (Throwable ignored) {}
+    }
+
+    public static String interceptSimCountryIso(TelephonyManager tm) {
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SPOOF_SIM_REGION)) {
+            return ThreadsSettings.getSimRegionIso();
+        }
+        return tm != null ? tm.getSimCountryIso() : "";
+    }
+
+    public static String interceptNetworkCountryIso(TelephonyManager tm) {
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SPOOF_SIM_REGION)) {
+            return ThreadsSettings.getSimRegionIso();
+        }
+        return tm != null ? tm.getNetworkCountryIso() : "";
+    }
+
+    public static String interceptSimOperator(TelephonyManager tm) {
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.SPOOF_SIM_REGION)) {
+            String iso = ThreadsSettings.getSimRegionIso();
+            if ("jp".equals(iso)) return "44010";
+            if ("gb".equals(iso)) return "23410";
+            if ("kr".equals(iso)) return "45005";
+            if ("vn".equals(iso)) return "45204";
+            if ("de".equals(iso)) return "26201";
+            if ("sg".equals(iso)) return "52501";
+            return "310260";
+        }
+        return tm != null ? tm.getSimOperator() : "";
+    }
+
+    public static Intent interceptCreateChooser(Intent target, CharSequence title) {
+        Intent sanitizedTarget = sanitizeShareIntent(target);
+        Intent chooser = Intent.createChooser(sanitizedTarget, title);
+        return stripShareTargets(chooser);
+    }
+
+    public static Intent interceptCreateChooserWithSender(Intent target, CharSequence title, IntentSender sender) {
+        Intent sanitizedTarget = sanitizeShareIntent(target);
+        Intent chooser = Intent.createChooser(sanitizedTarget, title, sender);
+        return stripShareTargets(chooser);
+    }
+
+    private static Intent sanitizeShareIntent(Intent target) {
+        if (target == null) return null;
+        boolean clean = ThreadsSettings.isActive(ThreadsPatchFeature.LINK_SANITIZER)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.CLEAN_XMT_SHARE_URL)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.LINK_SHIM_UNWRAPPER);
+        if (!clean) return target;
+        try {
+            String txt = target.getStringExtra(Intent.EXTRA_TEXT);
+            if (txt != null && !txt.isEmpty()) {
+                String cleaned = ThreadsLinkSanitizer.sanitizeTextWithLinks(txt);
+                if (cleaned != null && !cleaned.equals(txt)) {
+                    target.putExtra(Intent.EXTRA_TEXT, cleaned);
+                }
+            }
+        } catch (Throwable ignored) {}
+        return target;
+    }
+
+    private static Intent stripShareTargets(Intent chooser) {
+        if (chooser == null || !ThreadsSettings.isActive(ThreadsPatchFeature.REMOVE_SHARE_TARGETS)) return chooser;
+        try {
+            chooser.removeExtra(Intent.EXTRA_INITIAL_INTENTS);
+            chooser.removeExtra("android.intent.extra.CHOOSER_TARGETS");
+            chooser.removeExtra("android.intent.extra.ALTERNATE_INTENTS");
+        } catch (Throwable ignored) {}
+        return chooser;
+    }
+
+    @SuppressWarnings("deprecation")
+    public static PackageInfo interceptGetPackageInfo(PackageManager pm, String packageName, int flags)
+            throws PackageManager.NameNotFoundException {
+        PackageInfo info = pm.getPackageInfo(packageName, flags);
+        if (info != null && ThreadsSettings.isActive(ThreadsPatchFeature.RESIGNED_INTEGRITY_GUARD)) {
+            if ("com.instagram.barcelona".equals(packageName) || "com.instagram.barcelona.x0r".equals(packageName)) {
+                if ((flags & PackageManager.GET_SIGNATURES) != 0 && (info.signatures == null || info.signatures.length == 0)) {
+                    info.signatures = new Signature[]{new Signature(META_RELEASE_CERT_PREFIX)};
+                }
+            }
+        }
+        return info;
+    }
+
+    public static String upgradeToFullResUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.isEmpty()) return rawUrl;
+        String lower = rawUrl.toLowerCase(Locale.ROOT);
+        if (!lower.contains("cdninstagram.com") && !lower.contains("fbcdn.net")) return rawUrl;
+        if (lower.contains(".mp4") || lower.contains(".m4a")) return rawUrl;
+        String upgraded = rawUrl
+                .replaceAll("([/?&])s\\d+x\\d+([/?&]|$)", "$1")
+                .replaceAll("([/?&])p\\d+x\\d+([/?&]|$)", "$1")
+                .replaceAll("_s\\d+x\\d+_", "_")
+                .replaceAll("&stp=[^&]*_p\\d+x\\d+[^&]*", "");
+        return upgraded.isEmpty() ? rawUrl : upgraded;
     }
 
     public static String extractBrowserTargetUrl(Intent intent) {
@@ -175,18 +323,43 @@ public final class ThreadsHooks {
 
     public static String filterTigonUrl(String rawUrl) {
         if (rawUrl == null || rawUrl.isEmpty()) return rawUrl;
-        ThreadsRuntime.recordObservedMediaUrl(rawUrl);
-        String lower = rawUrl.toLowerCase(Locale.ROOT);
+        String effectiveUrl = ThreadsSettings.isActive(ThreadsPatchFeature.MAX_IMAGE_QUALITY)
+                ? upgradeToFullResUrl(rawUrl)
+                : rawUrl;
+        ThreadsRuntime.recordObservedMediaUrl(effectiveUrl);
+        String lower = effectiveUrl.toLowerCase(Locale.ROOT);
         if ((ThreadsSettings.isActive(ThreadsPatchFeature.META_AI_DECLUTTER)
                 || ThreadsSettings.isActive(ThreadsPatchFeature.SUGGESTED_FEED_FILTER))
-                && lower.contains("/api/v1/feed/text_post_app_injected_media/")) {
+                && (lower.contains("/api/v1/feed/text_post_app_injected_media/")
+                || lower.contains("/api/v1/ads/")
+                || lower.contains("/api/v1/feed/injected_feed_units/"))) {
             return "https://127.0.0.1:9/x0r-blocked";
         }
         if (ThreadsSettings.isActive(ThreadsPatchFeature.TELEMETRY_SHIELD)
-                && (lower.contains("igquantumsignals") || lower.contains("logging_client_events"))) {
+                && (lower.contains("igquantumsignals")
+                || lower.contains("logging_client_events")
+                || lower.contains("/logging/falco")
+                || lower.contains("/b-api/pigeon"))) {
             return "https://127.0.0.1:9/x0r-blocked";
         }
-        return rawUrl;
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.INCOGNITO_SEARCH_HISTORY)
+                && lower.contains("/api/v1/fbsearch/register_recent_search")) {
+            return "https://127.0.0.1:9/x0r-blocked";
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_SCREENSHOT_DETECTION)
+                && lower.contains("screenshot_notification")) {
+            return "https://127.0.0.1:9/x0r-blocked";
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_GHOST_POST_BUBBLES)
+                && lower.contains("ghost_post_tray")) {
+            return "https://127.0.0.1:9/x0r-blocked";
+        }
+        if (shouldBlockBackgroundFeedRefresh()
+                && lower.contains("/api/v1/feed/text_post_app_timeline/")
+                && !lower.contains("is_pull_to_refresh=true")) {
+            return "https://127.0.0.1:9/x0r-blocked";
+        }
+        return effectiveUrl;
     }
 
     /**

@@ -176,3 +176,264 @@ internal fun BytecodePatchContext.ensureWazeAudioDuckingHook() {
         }
     }
 }
+
+internal fun BytecodePatchContext.ensureWazeConfigOverrideHook() {
+    val boolCls = mutableClassDefByOrNull("Lcom/waze/config/b;")
+    boolCls?.methods?.firstOrNull {
+        it.name == "b" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/Boolean;" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("getConfigBoolOverride") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-virtual {p0}, Lcom/waze/config/e;->i()Ljava/lang/String;
+                    move-result-object v0
+                    invoke-static {v0}, $HOOKS_CLASS->getConfigBoolOverride(Ljava/lang/String;)Ljava/lang/Boolean;
+                    move-result-object v0
+                    if-eqz v0, :zaxor_cfg_bool_orig
+                    return-object v0
+                    :zaxor_cfg_bool_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+
+    val longCls = mutableClassDefByOrNull("Lcom/waze/config/c;")
+    longCls?.methods?.firstOrNull {
+        it.name == "b" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/Long;" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("getConfigLongOverride") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-virtual {p0}, Lcom/waze/config/e;->i()Ljava/lang/String;
+                    move-result-object v0
+                    invoke-static {v0}, $HOOKS_CLASS->getConfigLongOverride(Ljava/lang/String;)Ljava/lang/Long;
+                    move-result-object v0
+                    if-eqz v0, :zaxor_cfg_long_orig
+                    return-object v0
+                    :zaxor_cfg_long_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+
+    val strCls = mutableClassDefByOrNull("Lcom/waze/config/d;")
+    strCls?.methods?.firstOrNull {
+        it.name == "b" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("getConfigStringOverride") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-virtual {p0}, Lcom/waze/config/e;->i()Ljava/lang/String;
+                    move-result-object v0
+                    invoke-static {v0}, $HOOKS_CLASS->getConfigStringOverride(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object v0
+                    if-eqz v0, :zaxor_cfg_str_orig
+                    return-object v0
+                    :zaxor_cfg_str_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeMoodUnlockerHook() {
+    val moodCls = mutableClassDefByOrNull("Lcom/waze/MoodManager;") ?: return
+    moodCls.methods.firstOrNull {
+        it.name == "t" && it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+            it.returnType == "Z" && it.implementation != null
+    }?.injectSafeBooleanOverrideAtEntry(
+        HOOKS_CLASS,
+        "shouldUnlockAllMoods",
+        true,
+        "zaxor_wz_allow_mood_lock",
+    )
+
+    moodCls.methods.firstOrNull {
+        it.name == "getExclusiveMoodLevelNTV" && it.parameterTypes.isEmpty() &&
+            it.returnType == "I" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("shouldUnlockAllMoods") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldUnlockAllMoods()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wz_mood_lvl_orig
+                    const/16 v0, 0x3e7
+                    return v0
+                    :zaxor_wz_mood_lvl_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeAudioPartnerHook() {
+    val awCls = mutableClassDefByOrNull("Lcom/waze/sdk/aw;")
+    awCls?.methods?.firstOrNull {
+        it.name == "t" && it.parameterTypes.size == 2 &&
+            it.parameterTypes[0].toString() == "I" &&
+            it.parameterTypes[1].toString() == "Ljava/lang/String;" &&
+            it.returnType == "Z" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("isUniversalAudioPartnerAllowed") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->isUniversalAudioPartnerAllowed(Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wz_partner_orig
+                    const/4 v0, 0x1
+                    return v0
+                    :zaxor_wz_partner_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+
+    val aqCls = mutableClassDefByOrNull("Lcom/waze/sdk/aq;")
+    aqCls?.methods?.firstOrNull {
+        it.name == "d" && it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+            it.returnType == "Z" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("isUniversalAudioPartnerAllowed") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->isUniversalAudioPartnerAllowed(Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wz_aq_orig
+                    const/4 v0, 0x1
+                    return v0
+                    :zaxor_wz_aq_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeCarHostValidatorHook() {
+    val carCls = mutableClassDefByOrNull("Lcom/waze/car_lib/WazeCarAppService;") ?: return
+    carCls.methods.firstOrNull {
+        it.name == "createHostValidator" && it.parameterTypes.isEmpty() &&
+            it.returnType == "Landroidx/car/app/validation/HostValidator;" &&
+            it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("shouldAllowAllCarHosts") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {}, $HOOKS_CLASS->shouldAllowAllCarHosts()Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wz_host_orig
+                    sget-object v0, Landroidx/car/app/validation/HostValidator;->ALLOW_ALL_HOSTS_VALIDATOR:Landroidx/car/app/validation/HostValidator;
+                    return-object v0
+                    :zaxor_wz_host_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeResumeDriveSkipperHook() {
+    val rdCls = mutableClassDefByOrNull("Lcom/waze/resume_drive/ResumeDriveNativeManager;") ?: return
+    rdCls.methods.firstOrNull {
+        it.name == "c" && it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Lcom/waze/jni/protos/resume_drive/GenericPlaceOrVenueData;" &&
+            it.returnType == "V" && it.implementation != null
+    }?.injectSafeVoidGuardAtEntry(
+        HOOKS_CLASS,
+        "shouldSuppressResumeDrive",
+        "zaxor_wz_allow_resume_drive",
+    )
+}
+
+internal fun BytecodePatchContext.ensureWazeSystemTtsHook() {
+    val ttsCls = mutableClassDefByOrNull("Lcom/waze/sound/tts/TtsNativeManager;") ?: return
+    ttsCls.methods.firstOrNull {
+        it.name == "f" && it.parameterTypes.size == 3 &&
+            it.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+            it.parameterTypes[2].toString() == "Ljava/lang/String;" &&
+            it.returnType == "V" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("interceptTtsSpeak") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {p1, p3}, $HOOKS_CLASS->interceptTtsSpeak(Ljava/lang/String;Ljava/lang/String;)Z
+                    move-result v0
+                    if-eqz v0, :zaxor_wz_tts_orig
+                    return-void
+                    :zaxor_wz_tts_orig
+                    nop
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeMapSkinHook() {
+    val skinCls = mutableClassDefByOrNull("Lcom/waze/map/MapSkinNativeManager;") ?: return
+    skinCls.methods.firstOrNull {
+        it.name == "setMapSkinNTV" && it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+            it.returnType == "V" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("overrideMapSkin") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->overrideMapSkin(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object p1
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazePipHook() {
+    val mainCls = mutableClassDefByOrNull("Lcom/waze/MainActivity;") ?: return
+    mainCls.methods.firstOrNull {
+        it.name == "onPause" && it.parameterTypes.isEmpty() &&
+            it.returnType == "V" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("onMainActivityPause") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onMainActivityPause(Landroid/app/Activity;)V
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureWazeNavBroadcastHook() {
+    val navCls = mutableClassDefByOrNull("Lcom/waze/navigate/NavigationTurnGuidanceNativeManager;") ?: return
+    navCls.methods.firstOrNull {
+        it.name == "h" && it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+            it.returnType == "V" && it.implementation != null
+    }?.let { m ->
+        if (!m.implementation!!.instructions.any { it.toString().contains("onNavGuidanceText") }) {
+            m.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->onNavGuidanceText(Ljava/lang/String;)V
+                """.trimIndent(),
+            )
+        }
+    }
+}

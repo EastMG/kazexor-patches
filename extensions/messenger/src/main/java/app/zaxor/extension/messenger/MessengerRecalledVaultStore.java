@@ -629,6 +629,56 @@ public final class MessengerRecalledVaultStore {
     }
 
     /**
+     * Promotes an unclaimed {@code inbox_snippet} Vault entry for {@code threadKey} to {@code realMessageId}
+     * so recalls captured while the chat was closed render inside ThreadView (#253).
+     */
+    public static VaultEntry claimInboxFallbackForThread(String threadKey, String realMessageId) {
+        String tk = checkedThreadKey(threadKey);
+        if (tk.isEmpty() || realMessageId == null || realMessageId.trim().isEmpty()) return null;
+        String cleanId = realMessageId.trim();
+        ensureLoaded();
+        final VaultEntry claimed;
+        synchronized (LOCK) {
+            VaultEntry already = VAULT_BY_ID.get(cleanId);
+            if (already != null) return already;
+            VaultEntry best = null;
+            for (VaultEntry e : VAULT_BY_ID.values()) {
+                if (tk.equals(e.threadId)
+                        && "inbox_snippet".equals(e.sourceLayer)
+                        && e.messageId != null
+                        && e.messageId.startsWith("inbox:")) {
+                    if (best == null || e.recalledTimestampMs >= best.recalledTimestampMs) {
+                        best = e;
+                    }
+                }
+            }
+            if (best == null) return null;
+            VAULT_BY_ID.remove(best.primaryKey());
+            claimed = new VaultEntry(
+                    cleanId,
+                    best.offlineId,
+                    best.threadId,
+                    best.senderId,
+                    best.senderName,
+                    best.isSelf,
+                    best.contentType,
+                    best.text,
+                    best.mediaUrl,
+                    best.thumbUrl,
+                    best.archivedPath,
+                    best.durationMs,
+                    best.sentTimestampMs,
+                    best.editedTimestampMs,
+                    best.recalledTimestampMs,
+                    "inbox_claimed",
+                    best.editHistory);
+            VAULT_BY_ID.put(claimed.primaryKey(), claimed);
+        }
+        persistVaultAsync();
+        return claimed;
+    }
+
+    /**
      * Persists a confirmed recalled message into the permanent Vault (deduped by messageId / offlineId).
      * Returns the merged entry stored in the Vault.
      */

@@ -66,6 +66,75 @@ public class RedditExtensionTest {
         assertFalse(RedditHooks.resolveCommentCollapsed(normalComment, false));
     }
 
+    @Test
+    public void deletedCommentVaultCachesAndRestoresDeletedText() {
+        RedditSettings.markApplied(RedditPatchFeature.RECOVER_DELETED_CONTENT.id);
+        String original = "Important technical explanation here";
+        assertEquals(original, RedditPowerToolsEngine.cacheAndRecoverCommentBody("c_999", original));
+        String restored = RedditPowerToolsEngine.cacheAndRecoverCommentBody("c_999", "[deleted]");
+        assertTrue(restored.contains(original));
+        assertTrue(restored.contains("Restored"));
+    }
+
+    @Test
+    public void metricsAndFeedAutoRefreshHooksRespectAppliedAndToggleState() {
+        assertEquals(Long.valueOf(420L), RedditHooks.resolveLinkViewCount(420L));
+        assertFalse(RedditHooks.shouldBlockFeedAutoRefresh());
+
+        RedditSettings.markApplied(RedditPatchFeature.HIDE_METRICS_AND_COUNTS.id);
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.HIDE_METRICS_AND_COUNTS, true);
+        assertEquals(null, RedditHooks.resolveLinkViewCount(420L));
+
+        RedditSettings.markApplied(RedditPatchFeature.DISABLE_FEED_AUTO_REFRESH.id);
+        assertTrue(RedditHooks.shouldBlockFeedAutoRefresh());
+    }
+
+    @Test
+    public void feedFilterStudioSuppressesNsfwReadAndCrosspostWhenEnabled() {
+        FakeLink nsfwReadCrosspost = new FakeLink(true, true, "t3_orig");
+        assertFalse(RedditFeedFilterStudio.shouldSuppressLinkModel(nsfwReadCrosspost));
+
+        RedditSettings.markApplied(RedditPatchFeature.STRICT_NSFW_BLOCKER.id);
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.STRICT_NSFW_BLOCKER, true);
+        assertTrue(RedditFeedFilterStudio.shouldSuppressLinkModel(nsfwReadCrosspost));
+
+        RedditFeedFilterStudio.invalidateCompiledRules();
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.STRICT_NSFW_BLOCKER, false);
+        RedditSettings.markApplied(RedditPatchFeature.HIDE_READ_POSTS.id);
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.HIDE_READ_POSTS, true);
+        assertTrue(RedditFeedFilterStudio.shouldSuppressLinkModel(nsfwReadCrosspost));
+
+        RedditFeedFilterStudio.invalidateCompiledRules();
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.HIDE_READ_POSTS, false);
+        RedditSettings.markApplied(RedditPatchFeature.HIDE_CROSSPOSTS.id);
+        RedditSettings.setFeatureEnabled(RedditPatchFeature.HIDE_CROSSPOSTS, true);
+        assertTrue(RedditFeedFilterStudio.shouldSuppressLinkModel(nsfwReadCrosspost));
+    }
+
+    public static final class FakeLink {
+        private final boolean over18;
+        private final boolean read;
+        private final String crosspostParentId;
+
+        FakeLink(boolean over18, boolean read, String crosspostParentId) {
+            this.over18 = over18;
+            this.read = read;
+            this.crosspostParentId = crosspostParentId;
+        }
+
+        public boolean getOver18() {
+            return over18;
+        }
+
+        public boolean isRead() {
+            return read;
+        }
+
+        public String getCrosspostParentId() {
+            return crosspostParentId;
+        }
+    }
+
     public static final class FakeComment {
         private final String author;
         private final boolean stickied;

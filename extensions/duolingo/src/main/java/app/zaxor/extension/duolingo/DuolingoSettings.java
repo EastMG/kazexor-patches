@@ -32,6 +32,7 @@ public final class DuolingoSettings {
     private static volatile Context appContext;
     private static volatile SharedPreferences prefs;
     private static final Set<String> APPLIED_PATCHES = ConcurrentHashMap.newKeySet();
+    private static final java.util.Map<String, Boolean> TEST_OVERRIDES = new ConcurrentHashMap<>();
 
     private DuolingoSettings() {}
 
@@ -85,14 +86,21 @@ public final class DuolingoSettings {
     public static boolean getFeatureEnabled(DuolingoPatchFeature feature) {
         if (feature == null) return false;
         SharedPreferences p = prefs;
-        if (p == null) return feature.defaultEnabled;
+        if (p == null) {
+            Boolean override = TEST_OVERRIDES.get(feature.prefKey);
+            return override != null ? override : feature.defaultEnabled;
+        }
         return p.getBoolean(feature.prefKey, feature.defaultEnabled);
     }
 
     public static void setFeatureEnabled(DuolingoPatchFeature feature, boolean enabled) {
         if (feature == null) return;
         SharedPreferences p = prefs;
-        if (p != null) p.edit().putBoolean(feature.prefKey, enabled).apply();
+        if (p != null) {
+            p.edit().putBoolean(feature.prefKey, enabled).apply();
+        } else {
+            TEST_OVERRIDES.put(feature.prefKey, enabled);
+        }
     }
 
     public static boolean isActive(DuolingoPatchFeature feature) {
@@ -151,6 +159,7 @@ public final class DuolingoSettings {
 
     static void clearTestState() {
         APPLIED_PATCHES.clear();
+        TEST_OVERRIDES.clear();
         prefs = null;
         appContext = null;
     }

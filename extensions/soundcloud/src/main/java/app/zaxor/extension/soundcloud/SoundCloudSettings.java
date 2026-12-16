@@ -34,6 +34,8 @@ public final class SoundCloudSettings {
     public static final String KEY_ICON_ALIAS = "sc_icon_alias";
     public static final String KEY_SHARE_INCLUDE_TIMESTAMP = "sc_share_include_timestamp";
     public static final String KEY_APPFEATURES_ENHANCED_UX = "sc_appfeatures_enhanced_ux";
+    public static final String KEY_ACCENT_COLOR_ARGB = "sc_accent_color_argb";
+    public static final int DEFAULT_ACCENT_ARGB = 0xFFFF5500;
 
     public static final int PITCH_MODE_LOCK = 0;
     public static final int PITCH_MODE_VINYL_LINKED = 1;
@@ -46,6 +48,7 @@ public final class SoundCloudSettings {
     private static volatile SharedPreferences prefs;
     private static final Set<String> APPLIED_PATCHES = ConcurrentHashMap.newKeySet();
     private static final ConcurrentHashMap<String, Boolean> IN_MEMORY_OVERRIDES = new ConcurrentHashMap<>();
+    private static volatile int inMemoryAccentArgb = DEFAULT_ACCENT_ARGB;
 
     private SoundCloudSettings() {}
 
@@ -221,9 +224,21 @@ public final class SoundCloudSettings {
         if (p != null) p.edit().putBoolean(KEY_APPFEATURES_ENHANCED_UX, enabled).apply();
     }
 
+    public static int getCustomAccentArgb() {
+        SharedPreferences p = prefs;
+        return p != null ? p.getInt(KEY_ACCENT_COLOR_ARGB, inMemoryAccentArgb) : inMemoryAccentArgb;
+    }
+
+    public static void setCustomAccentArgb(int argb) {
+        inMemoryAccentArgb = argb;
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putInt(KEY_ACCENT_COLOR_ARGB, argb).apply();
+    }
+
     static void clearTestState() {
         APPLIED_PATCHES.clear();
         IN_MEMORY_OVERRIDES.clear();
+        inMemoryAccentArgb = DEFAULT_ACCENT_ARGB;
         prefs = null;
         appContext = null;
     }

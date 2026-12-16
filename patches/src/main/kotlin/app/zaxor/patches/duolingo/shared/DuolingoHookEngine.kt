@@ -229,11 +229,337 @@ internal fun BytecodePatchContext.ensureDuolingoLearnerErgonomicsHook() {
                             "invoke-static {v$r}, $HOOKS_CLASS->interceptMediaPlayerStart(Landroid/media/MediaPlayer;)V",
                         )
                     }
-                } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 1) {
-                    val r = insn.startRegister
+                    } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 1) {
+                        val r = insn.startRegister
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static/range {v$r .. v$r}, $HOOKS_CLASS->interceptMediaPlayerStart(Landroid/media/MediaPlayer;)V",
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+internal fun BytecodePatchContext.ensureDuolingoRampUpAndSessionEndHook() {
+    val timerStateCls = mutableClassDefByOrNull("Lcom/duolingo/data/session/state/RampupTimerState;")
+    val timerInit = timerStateCls?.methods?.firstOrNull {
+        it.name == "<init>" &&
+            it.returnType == "V" &&
+            it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "I" &&
+            it.implementation != null
+    }
+    if (timerInit != null) {
+        val impl = timerInit.implementation!!
+        if (impl.registerCount <= 16 &&
+            impl.instructions.none { it.toString().contains("DuolingoHooks;->resolveRampUpRemainingSeconds") }
+        ) {
+            timerInit.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->resolveRampUpRemainingSeconds(I)I
+                    move-result p1
+                """.trimIndent(),
+            )
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureDuolingoProgressBarHook() {
+    val targetClasses = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith("Lcom/duolingo/data/session/progressbar/") &&
+            !cls.type.startsWith("Lcom/duolingo/core/design/juicy/ui/")
+        ) return@classDefForEach
+        val hits = cls.methods.any { m ->
+            m.implementation?.instructions?.any { insn ->
+                (insn.opcode == Opcode.INVOKE_VIRTUAL || insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                        ref.definingClass == "Landroid/animation/ValueAnimator;" &&
+                            (ref.name == "setInterpolator" || ref.name == "setDuration")
+                    } == true
+            } == true
+        }
+        if (hits) targetClasses += cls.type
+    }
+
+    for (owner in targetClasses) {
+        val mutCls = mutableClassDefByOrNull(owner) ?: continue
+        for (m in mutCls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            for (i in insns.indices) {
+                val insn = insns[i]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/animation/ValueAnimator;") continue
+
+                if (ref.name == "setInterpolator" &&
+                    ref.parameterTypes.size == 1 &&
+                    ref.parameterTypes[0].toString() == "Landroid/animation/TimeInterpolator;" &&
+                    ref.returnType == "V"
+                ) {
+                    if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 2) {
+                        val rC = insn.registerC
+                        val rD = insn.registerD
+                        if (rC in 0..15 && rD in 0..15) {
+                            m.replaceInstruction(
+                                i,
+                                "invoke-static {v$rC, v$rD}, $HOOKS_CLASS->interceptProgressAnimatorInterpolator(Landroid/animation/ValueAnimator;Landroid/animation/TimeInterpolator;)V",
+                            )
+                        }
+                    } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 2) {
+                        val s = insn.startRegister
+                        val e = s + 1
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptProgressAnimatorInterpolator(Landroid/animation/ValueAnimator;Landroid/animation/TimeInterpolator;)V",
+                        )
+                    }
+                } else if (ref.name == "setDuration" &&
+                    ref.parameterTypes.size == 1 &&
+                    ref.parameterTypes[0].toString() == "J" &&
+                    ref.returnType == "Landroid/animation/ValueAnimator;"
+                ) {
+                    if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 3) {
+                        val rC = insn.registerC
+                        val rD = insn.registerD
+                        val rE = insn.registerE
+                        if (rC in 0..15 && rD in 0..15 && rE in 0..15) {
+                            m.replaceInstruction(
+                                i,
+                                "invoke-static {v$rC, v$rD, v$rE}, $HOOKS_CLASS->interceptProgressAnimatorDuration(Landroid/animation/ValueAnimator;J)Landroid/animation/ValueAnimator;",
+                            )
+                        }
+                    } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 3) {
+                        val s = insn.startRegister
+                        val e = s + 2
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptProgressAnimatorDuration(Landroid/animation/ValueAnimator;J)Landroid/animation/ValueAnimator;",
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureDuolingoLeagueAndVideoCallHook() {
+    val leagueActivity = mutableClassDefByOrNull("Lcom/duolingo/leagues/LeagueRepairOfferWrapperActivity;")
+    leagueActivity?.methods?.firstOrNull {
+        it.name == "onCreate" && it.returnType == "V" &&
+            it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+            it.implementation != null
+    }?.injectSafePostSuperOnCreateInterceptor(
+        HOOKS_CLASS,
+        "interceptLeagueActivity",
+        "zaxor_dl_allow_league_act",
+        "onLeagueActivityCreated",
+    )
+
+    val videoCallActivities = listOf(
+        "Lcom/duolingo/ai/videocall/VideoCallActivity;",
+        "Lcom/duolingo/ai/videocall/promo/VideoCallPurchasePromoActivity;",
+    )
+    for ((idx, clsName) in videoCallActivities.withIndex()) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        val onCreate = cls.methods.firstOrNull {
+            it.name == "onCreate" && it.returnType == "V" &&
+                it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+                it.implementation != null
+        } ?: continue
+        onCreate.injectSafePostSuperOnCreateInterceptor(
+            HOOKS_CLASS,
+            "interceptVideoCallActivity",
+            "zaxor_dl_allow_vc_$idx",
+            "onVideoCallActivityCreated",
+        )
+    }
+
+    val notifCallers = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith("Lcom/duolingo/") || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        val hits = cls.methods.any { m ->
+            m.implementation?.instructions?.any { insn ->
+                (insn.opcode == Opcode.INVOKE_VIRTUAL || insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                        ref.definingClass == "Landroid/app/NotificationManager;" &&
+                            ref.name == "notify" &&
+                            ref.returnType == "V"
+                    } == true
+            } == true
+        }
+        if (hits) notifCallers += cls.type
+    }
+
+    for (owner in notifCallers) {
+        val mutCls = mutableClassDefByOrNull(owner) ?: continue
+        for (m in mutCls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            for (i in insns.indices) {
+                val insn = insns[i]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/app/NotificationManager;" || ref.name != "notify" || ref.returnType != "V") continue
+
+                if (ref.parameterTypes.size == 2 &&
+                    ref.parameterTypes[0].toString() == "I" &&
+                    ref.parameterTypes[1].toString() == "Landroid/app/Notification;"
+                ) {
+                    if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 3) {
+                        val rC = insn.registerC
+                        val rD = insn.registerD
+                        val rE = insn.registerE
+                        if (rC in 0..15 && rD in 0..15 && rE in 0..15) {
+                            m.replaceInstruction(
+                                i,
+                                "invoke-static {v$rC, v$rD, v$rE}, $HOOKS_CLASS->interceptNotificationNotify(Landroid/app/NotificationManager;ILandroid/app/Notification;)V",
+                            )
+                        }
+                    } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 3) {
+                        val s = insn.startRegister
+                        val e = s + 2
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptNotificationNotify(Landroid/app/NotificationManager;ILandroid/app/Notification;)V",
+                        )
+                    }
+                } else if (ref.parameterTypes.size == 3 &&
+                    ref.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+                    ref.parameterTypes[1].toString() == "I" &&
+                    ref.parameterTypes[2].toString() == "Landroid/app/Notification;"
+                ) {
+                    if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 4) {
+                        val rC = insn.registerC
+                        val rD = insn.registerD
+                        val rE = insn.registerE
+                        val rF = insn.registerF
+                        if (rC in 0..15 && rD in 0..15 && rE in 0..15 && rF in 0..15) {
+                            m.replaceInstruction(
+                                i,
+                                "invoke-static {v$rC, v$rD, v$rE, v$rF}, $HOOKS_CLASS->interceptNotificationNotify(Landroid/app/NotificationManager;Ljava/lang/String;ILandroid/app/Notification;)V",
+                            )
+                        }
+                    } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 4) {
+                        val s = insn.startRegister
+                        val e = s + 3
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptNotificationNotify(Landroid/app/NotificationManager;Ljava/lang/String;ILandroid/app/Notification;)V",
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureDuolingoStaticIconAndScreenshotShieldHook() {
+    val iconReceiver = mutableClassDefByOrNull("Lcom/duolingo/feature/appicon/AppIconUpdateBroadcastReceiver;")
+    iconReceiver?.methods?.firstOrNull {
+        it.name == "onReceive" && it.returnType == "V" && it.implementation != null
+    }?.injectSafeVoidGuardAtEntry(
+        HOOKS_CLASS,
+        "shouldBlockDynamicAppIcon",
+        "zaxor_dl_allow_icon_rx",
+    )
+
+    val iconCallers = mutableListOf<String>()
+    val screenCapCallers = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith("Lcom/duolingo/") || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        var hasIconCall = false
+        var hasScreenCapCall = false
+        for (m in cls.methods) {
+            val insns = m.implementation?.instructions ?: continue
+            for (insn in insns) {
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (cls.type.startsWith("Lcom/duolingo/feature/appicon/") &&
+                    ref.definingClass == "Landroid/content/pm/PackageManager;" &&
+                    ref.name == "setComponentEnabledSetting"
+                ) {
+                    hasIconCall = true
+                }
+                if (ref.definingClass == "Landroid/app/Activity;" &&
+                    ref.name == "registerScreenCaptureCallback"
+                ) {
+                    hasScreenCapCall = true
+                }
+            }
+        }
+        if (hasIconCall) iconCallers += cls.type
+        if (hasScreenCapCall) screenCapCallers += cls.type
+    }
+
+    for (owner in iconCallers) {
+        val mutCls = mutableClassDefByOrNull(owner) ?: continue
+        for (m in mutCls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            for (i in insns.indices) {
+                val insn = insns[i]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/content/pm/PackageManager;" ||
+                    ref.name != "setComponentEnabledSetting" ||
+                    ref.parameterTypes.size != 3 ||
+                    ref.returnType != "V"
+                ) continue
+
+                if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 4) {
+                    val rC = insn.registerC
+                    val rD = insn.registerD
+                    val rE = insn.registerE
+                    val rF = insn.registerF
+                    if (rC in 0..15 && rD in 0..15 && rE in 0..15 && rF in 0..15) {
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static {v$rC, v$rD, v$rE, v$rF}, $HOOKS_CLASS->interceptSetComponentEnabledSetting(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V",
+                        )
+                    }
+                } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 4) {
+                    val s = insn.startRegister
+                    val e = s + 3
                     m.replaceInstruction(
                         i,
-                        "invoke-static/range {v$r .. v$r}, $HOOKS_CLASS->interceptMediaPlayerStart(Landroid/media/MediaPlayer;)V",
+                        "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptSetComponentEnabledSetting(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V",
+                    )
+                }
+            }
+        }
+    }
+
+    for (owner in screenCapCallers) {
+        val mutCls = mutableClassDefByOrNull(owner) ?: continue
+        for (m in mutCls.methods) {
+            val insns = m.implementation?.instructions?.toList() ?: continue
+            for (i in insns.indices) {
+                val insn = insns[i]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/app/Activity;" ||
+                    ref.name != "registerScreenCaptureCallback" ||
+                    ref.parameterTypes.size != 2 ||
+                    ref.returnType != "V"
+                ) continue
+
+                if (insn.opcode == Opcode.INVOKE_VIRTUAL && insn is FiveRegisterInstruction && insn.registerCount == 3) {
+                    val rC = insn.registerC
+                    val rD = insn.registerD
+                    val rE = insn.registerE
+                    if (rC in 0..15 && rD in 0..15 && rE in 0..15) {
+                        m.replaceInstruction(
+                            i,
+                            "invoke-static {v$rC, v$rD, v$rE}, $HOOKS_CLASS->interceptRegisterScreenCaptureCallback(Landroid/app/Activity;Ljava/lang/Object;Ljava/lang/Object;)V",
+                        )
+                    }
+                } else if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 3) {
+                    val s = insn.startRegister
+                    val e = s + 2
+                    m.replaceInstruction(
+                        i,
+                        "invoke-static/range {v$s .. v$e}, $HOOKS_CLASS->interceptRegisterScreenCaptureCallback(Landroid/app/Activity;Ljava/lang/Object;Ljava/lang/Object;)V",
                     )
                 }
             }

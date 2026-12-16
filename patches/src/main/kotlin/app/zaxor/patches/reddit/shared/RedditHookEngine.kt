@@ -400,3 +400,85 @@ internal fun BytecodePatchContext.ensureRedditFeedAndCommentFilterHook() {
         }
     }
 }
+
+internal fun BytecodePatchContext.ensureRedditExtendedModelAndFeedHooks() {
+    mutableClassDefByOrNull("Lcom/reddit/domain/model/Link;")?.methods?.firstOrNull { m ->
+        m.name == "getViewCount" && m.parameterTypes.isEmpty() && m.returnType == "Ljava/lang/Long;" && m.implementation != null
+    }?.let { getViewCount ->
+        if (!getViewCount.callsHooksMethod("resolveLinkViewCount")) {
+            val retSites = getViewCount.instructions.withIndex().filter { (_, insn) ->
+                insn.opcode == Opcode.RETURN_OBJECT && insn is OneRegisterInstruction
+            }.asReversed()
+            for ((idx, insn) in retSites) {
+                val rawReg = (insn as OneRegisterInstruction).registerA
+                val regName = getViewCount.redditSmaliReg(rawReg)
+                val invokeLine = if (rawReg <= 15) {
+                    "invoke-static {$regName}, $HOOKS_CLASS->resolveLinkViewCount(Ljava/lang/Long;)Ljava/lang/Long;"
+                } else {
+                    "invoke-static/range {$regName .. $regName}, $HOOKS_CLASS->resolveLinkViewCount(Ljava/lang/Long;)Ljava/lang/Long;"
+                }
+                getViewCount.addInstructions(
+                    idx,
+                    """
+                        $invokeLine
+                        move-result-object $regName
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+
+    mutableClassDefByOrNull("Lcom/reddit/domain/model/Comment;")?.methods?.firstOrNull { m ->
+        m.name == "getBody" && m.parameterTypes.isEmpty() && m.returnType == "Ljava/lang/String;" && m.implementation != null
+    }?.let { getBody ->
+        if (!getBody.callsHooksMethod("cacheAndResolveCommentBody")) {
+            val thisRawReg = getBody.redditLocalCount()
+            if (thisRawReg <= 15) {
+                val retSites = getBody.instructions.withIndex().filter { (idx, insn) ->
+                    insn.opcode == Opcode.RETURN_OBJECT &&
+                        insn is OneRegisterInstruction &&
+                        insn.registerA <= 15 &&
+                        getBody.isParamIntactBefore(0, idx)
+                }.asReversed()
+                for ((idx, insn) in retSites) {
+                    val retName = getBody.redditSmaliReg((insn as OneRegisterInstruction).registerA)
+                    getBody.addInstructions(
+                        idx,
+                        """
+                            invoke-static {p0, $retName}, $HOOKS_CLASS->cacheAndResolveCommentBody(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                            move-result-object $retName
+                        """.trimIndent(),
+                    )
+                }
+            }
+        }
+    }
+
+    mutableClassDefByOrNull("Lcom/reddit/startup/homefeed/HomeFeedBackgroundFetchInitializer;")?.methods?.firstOrNull { m ->
+        m.name == "d" && m.parameterTypes.size == 2 && m.returnType == "Ljava/lang/Object;" && m.implementation != null
+    }?.let { initAsync ->
+        if (!initAsync.callsHooksMethod("shouldBlockFeedAutoRefresh")) {
+            val unitSget = initAsync.instructions.firstOrNull { insn ->
+                insn.opcode == Opcode.SGET_OBJECT &&
+                    (insn as? ReferenceInstruction)?.reference?.let { ref ->
+                        ref is FieldReference && ref.definingClass == "Lkotlin/Unit;"
+                    } == true
+            }
+            val unitFieldRef = (unitSget as? ReferenceInstruction)?.reference as? FieldReference
+            if (unitFieldRef != null && initAsync.redditLocalCount() >= 1) {
+                initAsync.addInstructions(
+                    0,
+                    """
+                        invoke-static {}, $HOOKS_CLASS->shouldBlockFeedAutoRefresh()Z
+                        move-result v0
+                        if-eqz v0, :zaxor_rd_allow_bg_fetch
+                        sget-object v0, ${unitFieldRef.definingClass}->${unitFieldRef.name}:${unitFieldRef.type}
+                        return-object v0
+                        :zaxor_rd_allow_bg_fetch
+                        nop
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+}

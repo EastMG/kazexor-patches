@@ -81,14 +81,65 @@ public final class RedditHooks {
         return RedditSettings.isActive(RedditPatchFeature.PROMOTED_FILTER);
     }
 
+    public static boolean shouldBlockFeedAutoRefresh() {
+        return RedditSettings.isActive(RedditPatchFeature.DISABLE_FEED_AUTO_REFRESH);
+    }
+
+    public static Long resolveLinkViewCount(Long stockViewCount) {
+        if (RedditSettings.isActive(RedditPatchFeature.HIDE_METRICS_AND_COUNTS)) {
+            return null;
+        }
+        return stockViewCount;
+    }
+
+    public static String cacheAndResolveCommentBody(Object comment, String stockBody) {
+        if (comment == null || stockBody == null) return stockBody;
+        String id = null;
+        try {
+            Method idGetter = AuroraReflectCache.findPublicMethod(comment.getClass(), "getId");
+            if (idGetter == null) {
+                idGetter = AuroraReflectCache.findPublicMethod(comment.getClass(), "getUniqueId");
+            }
+            Object rawId = idGetter != null ? idGetter.invoke(comment) : null;
+            if (rawId != null) {
+                id = String.valueOf(rawId);
+            }
+        } catch (Throwable ignored) {}
+        if (id == null || id.isEmpty()) {
+            id = "c_" + System.identityHashCode(comment);
+        }
+        return RedditPowerToolsEngine.cacheAndRecoverCommentBody(id, stockBody);
+    }
+
     public static boolean resolveLinkShouldSuppressAsBlank(Object link, boolean stockBlank) {
         if (stockBlank || link == null) return stockBlank;
         return RedditFeedFilterStudio.shouldSuppressLinkModel(link);
     }
 
     public static boolean resolveCommentCollapsed(Object comment, boolean stockCollapsed) {
-        if (stockCollapsed || comment == null) return stockCollapsed;
-        if (!RedditSettings.isActive(RedditPatchFeature.AUTOMOD_COLLAPSER)) {
+        if (comment == null) return stockCollapsed;
+        String commentId = null;
+        try {
+            Method idGetter = AuroraReflectCache.findPublicMethod(comment.getClass(), "getId");
+            Object rawId = idGetter != null ? idGetter.invoke(comment) : null;
+            if (rawId != null) commentId = String.valueOf(rawId);
+        } catch (Throwable ignored) {}
+
+        if (RedditSettings.isActive(RedditPatchFeature.REMEMBER_COLLAPSED_COMMENTS)
+                && commentId != null
+                && !AUTO_COLLAPSED_COMMENTS.contains(comment)) {
+            if (stockCollapsed) {
+                RedditSettings.markCommentRememberedCollapsed(commentId, true);
+            } else if (RedditSettings.isCommentRememberedCollapsed(commentId)) {
+                AUTO_COLLAPSED_COMMENTS.add(comment);
+                return true;
+            }
+        }
+        if (stockCollapsed) return true;
+
+        boolean autoModOn = RedditSettings.isActive(RedditPatchFeature.AUTOMOD_COLLAPSER);
+        boolean collapseAllOn = RedditSettings.isActive(RedditPatchFeature.COLLAPSE_ALL_COMMENTS);
+        if (!autoModOn && !collapseAllOn) {
             return false;
         }
         if (AUTO_COLLAPSED_COMMENTS.contains(comment)) {
@@ -96,21 +147,31 @@ public final class RedditHooks {
         }
         try {
             Class<?> cls = comment.getClass();
-            Method authorGetter = AuroraReflectCache.findPublicMethod(cls, "getAuthor");
-            Object authorObj = authorGetter != null ? authorGetter.invoke(comment) : null;
-            String author = authorObj instanceof String ? ((String) authorObj).trim() : "";
-            boolean isAutoMod = "AutoModerator".equalsIgnoreCase(author);
-            boolean isStickyBot = false;
-            if (!isAutoMod && author.toLowerCase(Locale.ROOT).endsWith("bot")) {
-                Method stickiedGetter = AuroraReflectCache.findPublicMethod(cls, "getStickied");
-                Method distGetter = AuroraReflectCache.findPublicMethod(cls, "getDistinguished");
-                Object stickied = stickiedGetter != null ? stickiedGetter.invoke(comment) : null;
-                Object dist = distGetter != null ? distGetter.invoke(comment) : null;
-                isStickyBot = Boolean.TRUE.equals(stickied) && dist != null;
+            if (collapseAllOn) {
+                Method depthGetter = AuroraReflectCache.findPublicMethod(cls, "getDepth");
+                Object depthObj = depthGetter != null ? depthGetter.invoke(comment) : null;
+                if (depthObj instanceof Number && ((Number) depthObj).intValue() == 0) {
+                    AUTO_COLLAPSED_COMMENTS.add(comment);
+                    return true;
+                }
             }
-            if (isAutoMod || isStickyBot) {
-                AUTO_COLLAPSED_COMMENTS.add(comment);
-                return true;
+            if (autoModOn) {
+                Method authorGetter = AuroraReflectCache.findPublicMethod(cls, "getAuthor");
+                Object authorObj = authorGetter != null ? authorGetter.invoke(comment) : null;
+                String author = authorObj instanceof String ? ((String) authorObj).trim() : "";
+                boolean isAutoMod = "AutoModerator".equalsIgnoreCase(author);
+                boolean isStickyBot = false;
+                if (!isAutoMod && author.toLowerCase(Locale.ROOT).endsWith("bot")) {
+                    Method stickiedGetter = AuroraReflectCache.findPublicMethod(cls, "getStickied");
+                    Method distGetter = AuroraReflectCache.findPublicMethod(cls, "getDistinguished");
+                    Object stickied = stickiedGetter != null ? stickiedGetter.invoke(comment) : null;
+                    Object dist = distGetter != null ? distGetter.invoke(comment) : null;
+                    isStickyBot = Boolean.TRUE.equals(stickied) && dist != null;
+                }
+                if (isAutoMod || isStickyBot) {
+                    AUTO_COLLAPSED_COMMENTS.add(comment);
+                    return true;
+                }
             }
         } catch (Throwable ignored) {}
         return false;

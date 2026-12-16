@@ -21,7 +21,9 @@ import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Icon;
 import android.hardware.Sensor;
@@ -110,9 +112,25 @@ public final class ThreadsRuntime {
     private static final List<String> IG_CROSSPOST_MARKERS = Arrays.asList(
             "also share on instagram", "chia sẻ đồng thời lên instagram", "post to instagram"
     );
+    private static final List<String> GHOST_POST_MARKERS = Arrays.asList(
+            "ghost post", "bài viết ẩn danh", "bài viết tự hủy"
+    );
+    private static final List<String> INTEREST_PROMPT_MARKERS = Arrays.asList(
+            "choose your interests", "topics you follow", "chọn sở thích", "chủ đề bạn theo dõi"
+    );
+    private static final List<String> NOTIFICATION_PROMPT_MARKERS = Arrays.asList(
+            "turn on notifications", "enable notifications", "bật thông báo"
+    );
+    private static final List<String> CREATE_GROUP_MARKERS = Arrays.asList(
+            "create group", "new group", "tạo nhóm"
+    );
+    private static final List<String> INSTAGRAM_BTN_MARKERS = Arrays.asList(
+            "open instagram", "switch to instagram", "mở instagram"
+    );
 
     private static volatile boolean initialized = false;
     private static volatile WeakReference<Activity> currentActivity = new WeakReference<>(null);
+    private static volatile int startedActivities = 0;
     private static volatile long lastBackPressMs = 0L;
     private static volatile String lastCleanedClipboard = null;
     private static volatile boolean sessionClipsMuted = false;
@@ -136,6 +154,10 @@ public final class ThreadsRuntime {
 
             @Override
             public void onActivityStarted(Activity activity) {
+                if (startedActivities == 0) {
+                    ThreadsHooks.onAppForegrounded();
+                }
+                startedActivities++;
                 currentActivity = new WeakReference<>(activity);
                 ThreadsAppLock.onActivityStarted(activity);
             }
@@ -164,6 +186,7 @@ public final class ThreadsRuntime {
 
             @Override
             public void onActivityStopped(Activity activity) {
+                startedActivities = Math.max(0, startedActivities - 1);
                 sessionClipsMuted = false;
                 ThreadsAppLock.onActivityStopped(activity);
             }
@@ -497,21 +520,106 @@ public final class ThreadsRuntime {
                 || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_RECOMMENDED_REPLIES)
                 || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_IG_CROSSPOST_PROMPT)
                 || ThreadsSettings.isActive(ThreadsPatchFeature.THREAD_UNROLL_COPY)
-                || ThreadsSettings.isActive(ThreadsPatchFeature.EXACT_TIMESTAMP_CLARITY);
+                || ThreadsSettings.isActive(ThreadsPatchFeature.EXACT_TIMESTAMP_CLARITY)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.OLED_BLACK)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.CUSTOM_TYPOGRAPHY)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.FLOATING_TAB_BAR)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_POST_BUTTONS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.FILTER_COMMENTS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_GHOST_POST_BUBBLES)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_INTEREST_PROMPTS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_NOTIFICATION_PROMPTS)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_CREATE_GROUP_BTN)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_INSTAGRAM_BTN)
+                || ThreadsSettings.isActive(ThreadsPatchFeature.HOLD_TO_REPOST);
     }
 
     private static void scheduleDeclutter(final Activity activity) {
         if (!hasAnyActiveViewPass() || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
-        decor.postDelayed(() -> scanAndEnhanceViews(decor), 750L);
+        decor.postDelayed(() -> scanAndEnhanceViews(decor, activity), 750L);
     }
 
-    private static void scanAndEnhanceViews(View v) {
+    private static void scanAndEnhanceViews(View v, Activity activity) {
         if (v == null || v.getVisibility() != View.VISIBLE) return;
         Object tag = v.getTag();
         if (TAG_PILL.equals(tag) || TAG_DIMMER.equals(tag) || TAG_PANIC.equals(tag)) return;
+
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.OLED_BLACK) && activity != null) {
+            boolean isDark = (activity.getResources().getConfiguration().uiMode
+                    & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            if (isDark) {
+                Drawable bg = v.getBackground();
+                if (bg instanceof ColorDrawable) {
+                    int c = ((ColorDrawable) bg).getColor();
+                    int a = Color.alpha(c);
+                    int r = Color.red(c);
+                    int g = Color.green(c);
+                    int b = Color.blue(c);
+                    if (a >= 220 && r <= 42 && g <= 42 && b <= 42 && (r != 0 || g != 0 || b != 0)) {
+                        v.setBackgroundColor(Color.BLACK);
+                    }
+                }
+            }
+        }
+
+        CharSequence desc = v.getContentDescription();
+        if (desc != null && desc.length() > 0) {
+            String descLower = desc.toString().toLowerCase(Locale.ROOT);
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_INSTAGRAM_BTN)
+                    && (descLower.equals("instagram") || matchesAny(descLower, INSTAGRAM_BTN_MARKERS))) {
+                v.setVisibility(View.GONE);
+                return;
+            }
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_CREATE_GROUP_BTN)
+                    && matchesAny(descLower, CREATE_GROUP_MARKERS)) {
+                v.setVisibility(View.GONE);
+                return;
+            }
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_POST_BUTTONS)) {
+                String hiddenCsv = ThreadsSettings.getHiddenPostButtons();
+                if (!hiddenCsv.isEmpty()) {
+                    for (String btn : hiddenCsv.split(",")) {
+                        String b = btn.trim();
+                        if (!b.isEmpty() && descLower.contains(b)) {
+                            v.setVisibility(View.GONE);
+                            return;
+                        }
+                    }
+                }
+            }
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.HOLD_TO_REPOST)
+                    && (descLower.contains("repost") || descLower.contains("đăng lại"))
+                    && !"zaxor_hold_repost_guarded".equals(tag)) {
+                v.setTag("zaxor_hold_repost_guarded");
+                final long[] downTime = new long[1];
+                v.setOnTouchListener((target, ev) -> {
+                    if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                        downTime[0] = SystemClock.uptimeMillis();
+                    } else if (ev.getActionMasked() == MotionEvent.ACTION_UP) {
+                        long held = SystemClock.uptimeMillis() - downTime[0];
+                        if (held < 420L) {
+                            Toast.makeText(target.getContext(),
+                                    ThreadsSettings.isVietnamese()
+                                            ? "Giữ lâu (>=0.4s) để Đăng lại"
+                                            : "Hold (>=0.4s) to Repost",
+                                    Toast.LENGTH_SHORT).show();
+                            return true;
+                        }
+                    }
+                    return false;
+                });
+            }
+        }
+
         if (v instanceof TextView) {
             TextView tv = (TextView) v;
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.CUSTOM_TYPOGRAPHY)) {
+                int style = ThreadsSettings.getFontStyle();
+                if (style == 1) tv.setTypeface(Typeface.SERIF);
+                else if (style == 2) tv.setTypeface(Typeface.MONOSPACE);
+                else if (style == 3) tv.setTypeface(Typeface.create("sans-serif-condensed", Typeface.NORMAL));
+            }
             CharSequence cs = tv.getText();
             if (cs != null) {
                 String raw = cs.toString();
@@ -533,6 +641,7 @@ public final class ThreadsRuntime {
                 if (ThreadsSettings.isActive(ThreadsPatchFeature.EXACT_TIMESTAMP_CLARITY)
                         && isTimestampLabel(raw)) {
                     tv.setAlpha(1.0f);
+                    tv.setTypeface(tv.getTypeface(), Typeface.BOLD);
                 }
                 if (ThreadsSettings.isActive(ThreadsPatchFeature.THREAD_UNROLL_COPY)
                         && raw.length() >= 14 && !tv.isClickable()) {
@@ -544,8 +653,34 @@ public final class ThreadsRuntime {
         }
         if (v instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) v;
+            if (ThreadsSettings.isActive(ThreadsPatchFeature.FLOATING_TAB_BAR)
+                    && activity != null
+                    && vg.getChildCount() >= 4 && vg.getChildCount() <= 6
+                    && !"zaxor_floating_tab".equals(tag)) {
+                int[] loc = new int[2];
+                vg.getLocationOnScreen(loc);
+                int screenH = activity.getResources().getDisplayMetrics().heightPixels;
+                int screenW = activity.getResources().getDisplayMetrics().widthPixels;
+                float dp = activity.getResources().getDisplayMetrics().density;
+                if (vg.getWidth() >= screenW * 0.85f && vg.getHeight() > 0 && vg.getHeight() <= 84 * dp
+                        && loc[1] >= screenH - 110 * dp) {
+                    vg.setTag("zaxor_floating_tab");
+                    GradientDrawable pillBg = new GradientDrawable();
+                    pillBg.setColor(0xE6141820);
+                    pillBg.setCornerRadius(28f * dp);
+                    pillBg.setStroke(Math.max(1, Math.round(1f * dp)), 0x33FFFFFF);
+                    vg.setBackground(pillBg);
+                    int mH = Math.round(14 * dp);
+                    int mV = Math.round(6 * dp);
+                    if (vg.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) vg.getLayoutParams();
+                        mlp.setMargins(mH, 0, mH, mV);
+                        vg.setLayoutParams(mlp);
+                    }
+                }
+            }
             for (int i = 0; i < vg.getChildCount(); i++) {
-                scanAndEnhanceViews(vg.getChildAt(i));
+                scanAndEnhanceViews(vg.getChildAt(i), activity);
             }
         }
     }
@@ -592,6 +727,30 @@ public final class ThreadsRuntime {
         }
         if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_IG_CROSSPOST_PROMPT) && matchesAny(lower, IG_CROSSPOST_MARKERS)) {
             return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_GHOST_POST_BUBBLES) && matchesAny(lower, GHOST_POST_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_INTEREST_PROMPTS) && matchesAny(lower, INTEREST_PROMPT_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_NOTIFICATION_PROMPTS) && matchesAny(lower, NOTIFICATION_PROMPT_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_CREATE_GROUP_BTN) && matchesAny(lower, CREATE_GROUP_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.HIDE_INSTAGRAM_BTN) && matchesAny(lower, INSTAGRAM_BTN_MARKERS)) {
+            return true;
+        }
+        if (ThreadsSettings.isActive(ThreadsPatchFeature.FILTER_COMMENTS)) {
+            String commentCsv = ThreadsSettings.getCommentFilterKeywords();
+            if (!commentCsv.isEmpty()) {
+                for (String token : commentCsv.split(",")) {
+                    String kw = token.trim().toLowerCase(Locale.ROOT);
+                    if (kw.length() >= 2 && lower.contains(kw)) return true;
+                }
+            }
         }
         if (ThreadsSettings.isActive(ThreadsPatchFeature.SPOILER_MUTE_SHIELD)) {
             String csv = ThreadsSettings.getSpoilerKeywords();
@@ -678,7 +837,8 @@ public final class ThreadsRuntime {
                     }
                     return true;
                 } else if (act == MotionEvent.ACTION_MOVE
-                        && ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_PROFILE_SWIPE)) {
+                        && (ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_PROFILE_SWIPE)
+                        || ThreadsSettings.isActive(ThreadsPatchFeature.DISABLE_SWIPE_TO_SEARCH))) {
                     float dx = Math.abs(ev.getX() - downX);
                     float dy = Math.abs(ev.getY() - downY);
                     if (dx > 52f * dp && dx > dy * 1.7f) {

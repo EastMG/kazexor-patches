@@ -117,6 +117,88 @@ public final class SoundCloudAudioStudio {
         return 0L;
     }
 
+    public static int getActiveAudioSessionId() {
+        return activeAudioSessionId;
+    }
+
+    public static boolean isPlaying() {
+        Object player = activeExoPlayer.get();
+        if (player != null && Looper.myLooper() == Looper.getMainLooper()) {
+            Object p = AuroraReflectCache.invoke(player, "isPlaying");
+            if (p instanceof Boolean) return (Boolean) p;
+        }
+        Context ctx = SoundCloudSettings.getAppContext();
+        if (ctx != null) {
+            try {
+                AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+                if (am != null) return am.isMusicActive();
+            } catch (Throwable ignored) {}
+        }
+        return false;
+    }
+
+    public static void togglePlayPause() {
+        MAIN_HANDLER.post(() -> {
+            Object player = activeExoPlayer.get();
+            if (player != null) {
+                Object p = AuroraReflectCache.invoke(player, "isPlaying");
+                if (Boolean.TRUE.equals(p)) {
+                    AuroraReflectCache.invoke(player, "pause");
+                } else {
+                    AuroraReflectCache.invoke(player, "play");
+                }
+                return;
+            }
+            Context ctx = SoundCloudSettings.getAppContext();
+            if (ctx != null) {
+                try {
+                    AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+                    if (am != null) {
+                        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+                        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+                    }
+                } catch (Throwable ignored) {}
+            }
+        });
+    }
+
+    public static void skipToNext() {
+        MAIN_HANDLER.post(() -> {
+            Object player = activeExoPlayer.get();
+            if (player != null) {
+                AuroraReflectCache.invoke(player, "seekToNext");
+                return;
+            }
+            Context ctx = SoundCloudSettings.getAppContext();
+            if (ctx != null) {
+                try {
+                    AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+                    if (am != null) {
+                        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT));
+                        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_NEXT));
+                    }
+                } catch (Throwable ignored) {}
+            }
+        });
+    }
+
+    public static String[] getCurrentTrackTitleAndArtist() {
+        Object player = activeExoPlayer.get();
+        if (player != null && Looper.myLooper() == Looper.getMainLooper()) {
+            try {
+                Object meta = AuroraReflectCache.invoke(player, "getMediaMetadata");
+                if (meta != null) {
+                    Object title = AuroraReflectCache.readField(meta, "title");
+                    Object artist = AuroraReflectCache.readField(meta, "artist");
+                    String t = title != null ? title.toString().trim() : "";
+                    String a = artist != null ? artist.toString().trim() : "";
+                    if (!t.isEmpty()) return new String[]{t, a};
+                }
+            } catch (Throwable ignored) {}
+        }
+        return new String[]{"", ""};
+    }
+
     public static void pauseActivePlayer() {
         MAIN_HANDLER.post(() -> {
             Object player = activeExoPlayer.get();

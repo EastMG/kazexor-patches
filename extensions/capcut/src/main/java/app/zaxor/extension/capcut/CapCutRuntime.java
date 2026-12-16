@@ -111,6 +111,13 @@ public final class CapCutRuntime {
                     activity.finish();
                     return;
                 }
+                if (CapCutHooks.shouldBlockLoginPrompts() && cls.contains("FirstLoginActivity")) {
+                    activity.finish();
+                    return;
+                }
+                if (cls.contains("LynxActivity") && CapCutHooks.interceptLynxActivityOnCreate(activity)) {
+                    return;
+                }
                 if (isExportActivityName(cls)) {
                     exportCompletedOnCurrentScreen = false;
                 }

@@ -618,6 +618,20 @@ public final class LocketI18n {
                 return "Xuất Gói Lưu Trữ Ký Ức Trọn Tháng (Archive)";
             case SMART_STORAGE_AUTO_CLEANER:
                 return "Tự Dọn Rác Cache Locket Thông Minh (Giữ Nick)";
+            case MULTI_WINDOW_SUPPORT:
+                return "Chia Đôi Màn Hình & Cửa Sổ Tự Do (Multi-Window)";
+            case MOTION_PHOTO_VIDEO_EXTRACTOR:
+                return "Tách & Đăng Ảnh Động (Motion Photo) Thành Video";
+            case CAMERA_ROLL_VIDEO_UPLOAD:
+                return "Đăng Video Từ Thư Viện Ảnh Lên Locket";
+            case SETTINGS_PRIVACY_MASKER:
+                return "Ẩn Che Email & SĐT Trong Cài Đặt (Chống Lộ PII)";
+            case CAMERA_FILM_STYLES:
+                return "Bộ Phong Cách Màu Phim Camera (6 Styles)";
+            case STREAK_COUNTER_SPOOFER:
+                return "Tùy Biến Số Đếm Chuỗi Lửa (Streak Spoofer)";
+            case MOMENT_TIME_SPOOFER:
+                return "Chỉnh Giờ Đóng Dấu Khoảnh Khắc (Time Spoofer)";
             default:
                 return feature.title;
         }
@@ -980,6 +994,20 @@ public final class LocketI18n {
                 return "Đóng gói toàn bộ ảnh và video Locket trong một tháng thành 1 file lưu trữ gọn gàng ngoại tuyến";
             case SMART_STORAGE_AUTO_CLEANER:
                 return "Tự động dọn ảnh đệm rác cũ quá 7 ngày giúp nhẹ bộ nhớ máy mà giữ an toàn 100% tài khoản và Kho Lưu Trữ";
+            case MULTI_WINDOW_SUPPORT:
+                return "Cho phép chạy Locket ở chế độ chia đôi màn hình, cửa sổ nổi và màn hình gập mượt mà trên Android";
+            case MOTION_PHOTO_VIDEO_EXTRACTOR:
+                return "Tự động phát hiện Motion Photo khi chọn ảnh thư viện, tách luồng MP4 bên trong để đăng thành video Locket";
+            case CAMERA_ROLL_VIDEO_UPLOAD:
+                return "Mở rộng bộ chọn thư viện cho phép chọn video MP4 tới 60 giây và chuẩn bị sẵn để đăng lên Locket";
+            case SETTINGS_PRIVACY_MASKER:
+                return "Tự động che mờ email và số điện thoại cá nhân trong Cài Đặt và nhật ký để chụp ảnh màn hình không lộ thông tin";
+            case CAMERA_FILM_STYLES:
+                return "Mở khóa Camera Theme gốc của Locket và thêm 6 bộ màu phim tinh chỉnh sẵn (Classic, 90s, CineStill, Pastel, Noir, Sunset)";
+            case STREAK_COUNTER_SPOOFER:
+                return "Ghi đè cấu hình chuỗi cục bộ và huy hiệu số đếm chuỗi bằng con số tùy chỉnh theo ý thích của bạn";
+            case MOMENT_TIME_SPOOFER:
+                return "Cho phép ghim giờ HH:mm cố định hoặc dịch lệch múi giờ trên dấu ngày tháng retro và huy hiệu thời gian";
             default:
                 return feature.subtitle;
         }

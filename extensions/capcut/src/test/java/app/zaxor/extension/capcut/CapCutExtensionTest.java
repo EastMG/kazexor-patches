@@ -22,7 +22,7 @@ public class CapCutExtensionTest {
 
     @Test
     public void catalogHas22UniqueFeaturesAndStrictIsAppliedGating() {
-        assertEquals(45, CapCutPatchFeature.values().length);
+        assertEquals(52, CapCutPatchFeature.values().length);
         assertFalse(CapCutHooks.shouldSkipSplashAd());
         CapCutSettings.markApplied(CapCutPatchFeature.SPLASH_AD_SKIPPER.id);
         assertTrue(CapCutHooks.shouldSkipSplashAd());
@@ -52,5 +52,28 @@ public class CapCutExtensionTest {
         assertTrue(CapCutAppLock.shouldRelock(true, true, 0L, 1000L, 60000L));
         assertFalse(CapCutAppLock.shouldRelock(true, false, 1000L, 30000L, 60000L));
         assertTrue(CapCutAppLock.shouldRelock(true, false, 1000L, 70000L, 60000L));
+    }
+
+    @Test
+    public void updateLoginAndVpnHooksRespectStrictIsAppliedGating() {
+        assertFalse(CapCutHooks.shouldBlockInAppUpdate());
+        assertFalse(CapCutHooks.shouldBlockLoginPrompts());
+        assertEquals(System.getProperty("java.version"), CapCutHooks.filterProxySystemProperty("java.version"));
+
+        CapCutSettings.markApplied(CapCutPatchFeature.IN_APP_UPDATE_BLOCKER.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.LOGIN_PROMPT_BLOCKER.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.VPN_PROXY_COMPATIBILITY.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.UNSAFE_PACKAGE_MODAL_BLOCKER.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.FUNCTIONAL_HOSTS_ALLOWLIST.id);
+
+        assertTrue(CapCutHooks.shouldBlockInAppUpdate());
+        assertTrue(CapCutHooks.shouldBlockLoginPrompts());
+        assertTrue(CapCutHooks.shouldBlockUnsafePackageModal());
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("editor-api.capcutapi.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("feed-api.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("tracker.evil-ads.example"));
+        assertNull(CapCutHooks.filterProxySystemProperty("http.proxyHost"));
+        assertNull(CapCutHooks.filterProxySystemProperty("https.proxyPort"));
+        assertFalse(CapCutHooks.filterNetworkTransport(null, android.net.NetworkCapabilities.TRANSPORT_VPN));
     }
 }

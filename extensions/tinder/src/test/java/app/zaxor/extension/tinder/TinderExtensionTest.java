@@ -63,4 +63,19 @@ public class TinderExtensionTest {
         assertEquals(Boolean.FALSE, TinderHooks.filterSuperLikeUpsellFlag(Boolean.TRUE));
         assertEquals(Boolean.FALSE, TinderHooks.filterSuperLikeUpsellFlag(Boolean.FALSE));
     }
+
+    @Test
+    public void newCleanRoomHooksHonorIsAppliedGating() {
+        assertFalse(TinderHooks.resolveRewindEnabled(false));
+        assertFalse(TinderHooks.shouldBlockRewardedVideoModal());
+        assertFalse(TinderHooks.shouldDisableWebViewPreconnect());
+
+        TinderSettings.markApplied(TinderPatchFeature.UNLIMITED_REWIND_UNLOCKER.id);
+        TinderSettings.markApplied(TinderPatchFeature.REWARDED_VIDEO_BOUNCER_SILENCER.id);
+        TinderSettings.markApplied(TinderPatchFeature.WEBVIEW_PRECONNECT_BLOCKER.id);
+
+        assertTrue(TinderHooks.resolveRewindEnabled(false));
+        assertTrue(TinderHooks.shouldBlockRewardedVideoModal());
+        assertTrue(TinderHooks.shouldDisableWebViewPreconnect());
+    }
 }

@@ -57,4 +57,38 @@ public class SoundCloudExtensionTest {
         SoundCloudSettings.setFeatureEnabled(SoundCloudPatchFeature.WAVEFORM_COMMENT_HIDER, true);
         assertTrue(SoundCloudHooks.filterWaveformComments(comments).isEmpty());
     }
+
+    @Test
+    public void newCleanRoomHooksAndSyncedLrcParserBehaveCleanly() {
+        assertFalse(SoundCloudHooks.shouldSuppressConsentPopup());
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.CONSENT_POPUP_SUPPRESSOR.id);
+        assertTrue(SoundCloudHooks.shouldSuppressConsentPopup());
+
+        assertFalse(SoundCloudHooks.shouldHideCastIcon());
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.HIDE_CAST_ICON.id);
+        SoundCloudSettings.setFeatureEnabled(SoundCloudPatchFeature.HIDE_CAST_ICON, true);
+        assertTrue(SoundCloudHooks.shouldHideCastIcon());
+
+        assertFalse(SoundCloudHooks.shouldHideMessageIcon());
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.HIDE_MESSAGE_ICON.id);
+        SoundCloudSettings.setFeatureEnabled(SoundCloudPatchFeature.HIDE_MESSAGE_ICON, true);
+        assertTrue(SoundCloudHooks.shouldHideMessageIcon());
+
+        assertFalse(SoundCloudHooks.shouldEnableAndroidAutoHome());
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.ANDROID_AUTO_HOME.id);
+        assertTrue(SoundCloudHooks.shouldEnableAndroidAutoHome());
+
+        assertEquals(SoundCloudSettings.DEFAULT_ACCENT_ARGB, SoundCloudVisualStudio.resolveAccentColor(null));
+        SoundCloudSettings.markApplied(SoundCloudPatchFeature.CUSTOM_ACCENT_COLOR.id);
+        SoundCloudSettings.setFeatureEnabled(SoundCloudPatchFeature.CUSTOM_ACCENT_COLOR, true);
+        SoundCloudSettings.setCustomAccentArgb(0xFF00E5FF);
+        assertEquals(0xFF00E5FF, SoundCloudVisualStudio.resolveAccentColor(null));
+
+        assertEquals(2, SoundCloudLyricsOverlay.parseLrc("[00:12.34] First line\n[01:05.50] Second line\n[invalid] skip").size());
+        assertTrue(SoundCloudLyricsOverlay.parseLrc("").isEmpty());
+
+        assertEquals("https://on.soundcloud.com/abc123",
+                SoundCloudLinkSanitizer.extractCleanUrlOnly(
+                        "Listen to Track on SoundCloud: https://on.soundcloud.com/abc123?si=xyz&utm_source=clipboard"));
+    }
 }

@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Restores Spotify's official signing certificate identity (SHA-256 6505b181...e28ffd)
@@ -80,6 +81,10 @@ public final class SpotifySignatureTrust {
             Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
     private static final Map<Object, Boolean> SELF_INSTALL_SOURCES =
             Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
+    private static final AtomicInteger SIG_PKG_HITS = new AtomicInteger(0);
+    private static final AtomicInteger SIG_SIGNERS_HITS = new AtomicInteger(0);
+    private static final AtomicInteger SIG_CERT_HITS = new AtomicInteger(0);
+    private static final AtomicInteger SIG_INSTALLER_HITS = new AtomicInteger(0);
 
     private SpotifySignatureTrust() {
     }
@@ -130,11 +135,18 @@ public final class SpotifySignatureTrust {
         Signature sig = getSpotifySignature();
         if (sig != null) {
             info.signatures = new Signature[]{sig};
+            SIG_PKG_HITS.incrementAndGet();
         }
     }
 
     public static Signature[] spoofSigners(Signature[] original) {
         return spoofSignersForInfo(null, original);
+    }
+
+    public static Signature[] spoofSignersStaged(Signature[] original) {
+        Object recv = STAGED_RECV_ARG.get();
+        STAGED_RECV_ARG.remove();
+        return spoofSignersForInfo(recv, original);
     }
 
     public static Signature[] spoofSignersForInfo(Object signingInfo, Signature[] original) {
@@ -143,20 +155,25 @@ public final class SpotifySignatureTrust {
                 || Boolean.TRUE.equals(LAST_QUERY_WAS_SELF.get());
         if (!matched) return original;
         Signature sig = getSpotifySignature();
-        return sig != null ? new Signature[]{sig} : original;
+        if (sig != null) {
+            SIG_SIGNERS_HITS.incrementAndGet();
+            return new Signature[]{sig};
+        }
+        return original;
     }
 
     public static boolean spoofHasSigningCertificate(boolean original, String pkgName, byte[] cert, int type) {
         if (original || cert == null || !isSpoofEnabled() || !isSelfPackage(pkgName)) {
             return original;
         }
+        boolean ok = false;
         if (type == CERT_INPUT_SHA256) {
-            return Arrays.equals(SPOTIFY_CERT_SHA256, cert);
+            ok = Arrays.equals(SPOTIFY_CERT_SHA256, cert);
+        } else if (type == CERT_INPUT_RAW_X509) {
+            ok = Arrays.equals(getSpotifyCertBytes(), cert);
         }
-        if (type == CERT_INPUT_RAW_X509) {
-            return Arrays.equals(getSpotifyCertBytes(), cert);
-        }
-        return false;
+        if (ok) SIG_CERT_HITS.incrementAndGet();
+        return ok;
     }
 
     // High-register (v16+) single-register staging bridges for R8-inlined methods (Issue #179)
@@ -212,6 +229,7 @@ public final class SpotifySignatureTrust {
         if (!isSpoofEnabled() || !isSelfPackage(pkgName)) {
             return original;
         }
+        SIG_INSTALLER_HITS.incrementAndGet();
         return PLAY_STORE_PACKAGE;
     }
 
@@ -229,7 +247,18 @@ public final class SpotifySignatureTrust {
         }
         boolean matched = (installSourceInfo != null && Boolean.TRUE.equals(SELF_INSTALL_SOURCES.get(installSourceInfo)))
                 || Boolean.TRUE.equals(LAST_INSTALL_SOURCE_WAS_SELF.get());
-        return matched ? PLAY_STORE_PACKAGE : original;
+        if (matched) {
+            SIG_INSTALLER_HITS.incrementAndGet();
+            return PLAY_STORE_PACKAGE;
+        }
+        return original;
+    }
+
+    public static String formatDiagnosticSummary() {
+        return "sig_pkg=" + SIG_PKG_HITS.get()
+                + ", sig_info=" + SIG_SIGNERS_HITS.get()
+                + ", sig_cert=" + SIG_CERT_HITS.get()
+                + ", sig_inst=" + SIG_INSTALLER_HITS.get();
     }
 
     private static final class Api28SigningInfoHelper {

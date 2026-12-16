@@ -272,6 +272,7 @@ public final class SpotifySettingsDialog extends Dialog {
                                 + ", active=" + SpotifySettings.getActiveFeatureCount()
                                 + "/" + SpotifySettings.getAppliedCount()
                                 + ", route=" + SpotifyAudioGuard.getActiveDeviceKey()
+                                + ", " + SpotifySignatureTrust.formatDiagnosticSummary()
                                 + ", hits=" + SpotifyHooks.formatHitSummary();
                     }
 

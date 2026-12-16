@@ -167,8 +167,15 @@ public final class SoundCloudHooks {
     public static String filterShareText(String rawText) {
         if (rawText == null || rawText.isEmpty()) return rawText;
         String out = rawText;
-        if (SoundCloudSettings.isActive(SoundCloudPatchFeature.LINK_SANITIZER)
-                || SoundCloudSettings.isActive(SoundCloudPatchFeature.CLEAN_TRACK_SHARE_URL)) {
+        if (SoundCloudSettings.isActive(SoundCloudPatchFeature.CLEAN_TRACK_SHARE_URL)) {
+            out = SoundCloudLinkSanitizer.extractCleanUrlOnly(out);
+            if (SoundCloudSettings.isIncludeTimestampOnShare() && out != null && out.startsWith("http")) {
+                long posMs = SoundCloudAudioStudio.getCurrentPositionMs();
+                if (posMs >= 1000L) {
+                    out = SoundCloudLinkSanitizer.appendPlaybackTimestampFragment(out, posMs);
+                }
+            }
+        } else if (SoundCloudSettings.isActive(SoundCloudPatchFeature.LINK_SANITIZER)) {
             out = SoundCloudLinkSanitizer.sanitizeUrlsInText(out);
         }
         return out;
@@ -305,5 +312,51 @@ public final class SoundCloudHooks {
 
     public static void onAudioSessionIdChanged(Object componentListener, int audioSessionId) {
         SoundCloudAudioStudio.onAudioSessionIdChanged(componentListener, audioSessionId);
+    }
+
+    public static boolean shouldSuppressConsentPopup() {
+        return SoundCloudSettings.isActive(SoundCloudPatchFeature.CONSENT_POPUP_SUPPRESSOR);
+    }
+
+    public static boolean shouldHideCastIcon() {
+        return SoundCloudSettings.isActive(SoundCloudPatchFeature.HIDE_CAST_ICON);
+    }
+
+    public static void onCastButtonBound(View view) {
+        if (view != null && shouldHideCastIcon()) {
+            try {
+                view.setVisibility(View.GONE);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    public static boolean shouldHideMessageIcon() {
+        return SoundCloudSettings.isActive(SoundCloudPatchFeature.HIDE_MESSAGE_ICON);
+    }
+
+    public static void onInboxButtonCreated(View view) {
+        if (view != null && shouldHideMessageIcon()) {
+            try {
+                view.setVisibility(View.GONE);
+                ViewGroup.LayoutParams lp = view.getLayoutParams();
+                if (lp != null) {
+                    lp.width = 0;
+                    lp.height = 0;
+                    view.setLayoutParams(lp);
+                }
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    public static boolean shouldEnableAndroidAutoHome() {
+        return SoundCloudSettings.isActive(SoundCloudPatchFeature.ANDROID_AUTO_HOME);
+    }
+
+    public static void onWaveformCanvasDraw(Object waveformCanvas) {
+        SoundCloudVisualStudio.styleWaveformCanvas(waveformCanvas);
+    }
+
+    public static void onBottomTabBarAttached(View tabBar) {
+        SoundCloudVisualStudio.styleBottomTabBar(tabBar);
     }
 }

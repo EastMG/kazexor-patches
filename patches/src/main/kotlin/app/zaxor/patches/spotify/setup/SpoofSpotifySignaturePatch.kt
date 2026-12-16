@@ -139,6 +139,18 @@ val spoofSpotifySignaturePatch = patch(
                                     move-result-object v$reg
                                 """.trimIndent(),
                             )
+                        } else if (receiverReg in 0..255) {
+                            m.addInstructions(
+                                idx + 2,
+                                """
+                                    invoke-static/range {v$reg .. v$reg}, $SIGNATURE_TRUST_CLASS->spoofSignersStaged($SIG_ARRAY)$SIG_ARRAY
+                                    move-result-object v$reg
+                                """.trimIndent(),
+                            )
+                            m.addInstructions(
+                                idx,
+                                "invoke-static/range {v$receiverReg .. v$receiverReg}, $SIGNATURE_TRUST_CLASS->stageReceiverObject(Ljava/lang/Object;)V",
+                            )
                         } else {
                             m.addInstructions(
                                 idx + 2,

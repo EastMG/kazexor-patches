@@ -234,4 +234,115 @@ public final class CapCutHooks {
     public static void onExportStateChanged(Activity activity, Object exportState) {
         CapCutRuntime.onExportStateChanged(activity, exportState);
     }
+
+    public static boolean shouldBlockInAppUpdate() {
+        return CapCutSettings.isActive(CapCutPatchFeature.IN_APP_UPDATE_BLOCKER);
+    }
+
+    public static boolean shouldBlockLoginPrompts() {
+        return CapCutSettings.isActive(CapCutPatchFeature.LOGIN_PROMPT_BLOCKER);
+    }
+
+    public static boolean interceptFirstLoginActivity(Activity activity) {
+        if (activity == null || !shouldBlockLoginPrompts()) return false;
+        try {
+            activity.finish();
+            activity.overridePendingTransition(0, 0);
+            return true;
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    public static void interceptFirstLoginActivityFallback(Activity activity) {
+        interceptFirstLoginActivity(activity);
+    }
+
+    public static boolean shouldBlockUnsafePackageModal() {
+        return CapCutSettings.isActive(CapCutPatchFeature.UNSAFE_PACKAGE_MODAL_BLOCKER);
+    }
+
+    public static boolean interceptLynxActivityOnCreate(Activity activity) {
+        if (activity == null || !shouldBlockUnsafePackageModal()) return false;
+        try {
+            Intent intent = activity.getIntent();
+            if (intent == null) return false;
+            String data = intent.getDataString();
+            if (isUnsafePackageModalTarget(data)) {
+                activity.finish();
+                activity.overridePendingTransition(0, 0);
+                return true;
+            }
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                for (String key : new String[]{"channel", "url", "schema", "target_url"}) {
+                    Object val = extras.get(key);
+                    if (val instanceof String && isUnsafePackageModalTarget((String) val)) {
+                        activity.finish();
+                        activity.overridePendingTransition(0, 0);
+                        return true;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    public static void interceptLynxActivityOnCreateFallback(Activity activity) {
+        interceptLynxActivityOnCreate(activity);
+    }
+
+    private static boolean isUnsafePackageModalTarget(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.contains("unsafe_pkg_modal") || s.contains("image_lynx_global_unsafe_pkg_modal");
+    }
+
+    public static boolean shouldAllowFunctionalHost(String domain) {
+        if (domain == null || domain.isEmpty()) return false;
+        if (!CapCutSettings.isActive(CapCutPatchFeature.FUNCTIONAL_HOSTS_ALLOWLIST)) return false;
+        String d = domain.toLowerCase(java.util.Locale.ROOT);
+        for (String suffix : new String[]{
+                "capcutapi.com",
+                "capcut.com",
+                "capcutstatic.com",
+                "byteoversea.com",
+                "ibytedtos.com",
+                "ibyteimg.com",
+                "byteimg.com",
+                "byteeffecttos-g.com",
+                "byteeffecttos.com",
+                "bytegecko.com",
+                "tiktokcdn.com",
+                "tiktokv.com",
+                "lemon8cdn.com",
+                "snssdk.com",
+                "isnssdk.com",
+                "bytedance.com"
+        }) {
+            if (d.equals(suffix) || d.endsWith("." + suffix)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean filterNetworkTransport(android.net.NetworkCapabilities nc, int transport) {
+        if (nc == null) return false;
+        if (CapCutSettings.isActive(CapCutPatchFeature.VPN_PROXY_COMPATIBILITY)
+                && transport == android.net.NetworkCapabilities.TRANSPORT_VPN) {
+            return false;
+        }
+        return nc.hasTransport(transport);
+    }
+
+    public static String filterProxySystemProperty(String key) {
+        if (key == null) return null;
+        if (CapCutSettings.isActive(CapCutPatchFeature.VPN_PROXY_COMPATIBILITY)
+                && ("http.proxyHost".equals(key)
+                || "https.proxyHost".equals(key)
+                || "http.proxyPort".equals(key)
+                || "https.proxyPort".equals(key))) {
+            return null;
+        }
+        return System.getProperty(key);
+    }
 }

@@ -77,6 +77,19 @@ public final class SoundCloudLinkSanitizer {
         return sb.toString();
     }
 
+    /**
+     * Extracts and sanitizes the primary SoundCloud/HTTP URL from native share copy
+     * (e.g. "Listen to ... on SoundCloud: https://on.soundcloud.com/..."), returning URL-only.
+     */
+    public static String extractCleanUrlOnly(String rawText) {
+        if (rawText == null || rawText.isEmpty() || !rawText.contains("http")) return rawText;
+        Matcher m = HTTP_URL_PATTERN.matcher(rawText);
+        if (m.find()) {
+            return sanitizeUrl(m.group());
+        }
+        return rawText;
+    }
+
     public static String appendPlaybackTimestampFragment(String url, long positionMs) {
         if (url == null || url.isEmpty() || positionMs < 1000L) return url;
         if (url.contains("#t=")) return url;

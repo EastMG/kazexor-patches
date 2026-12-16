@@ -110,6 +110,8 @@ public final class DuolingoRuntime {
                 if (cls.contains("HomeActivity")) {
                     syncFloatingPill(activity);
                     scheduleDeclutter(activity);
+                } else if (DuolingoStudyStudio.isStudySessionActivityClass(cls) || cls.contains("SessionEnd")) {
+                    scheduleSessionErgonomics(activity);
                 }
             }
 
@@ -281,10 +283,65 @@ public final class DuolingoRuntime {
                 || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_SUPER_MAX_PROMOS)
                 || DuolingoSettings.isActive(DuolingoPatchFeature.PANGLE_AD_BLOCKER)
                 || DuolingoSettings.isActive(DuolingoPatchFeature.POST_LESSON_NAG_HIDER)
-                || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_FAMILY_PLAN_BANNERS);
+                || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_FAMILY_PLAN_BANNERS)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_LEAGUES)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.FOCUS_ZEN_STUDY_MODE)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_VIDEO_CALL_QUESTS)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_VIDEO_CALL_PATH_NODES);
         if (!anyDeclutter || activity.getWindow() == null) return;
         View decor = activity.getWindow().getDecorView();
         decor.postDelayed(() -> scanAndHideCards(decor), 900L);
+    }
+
+    private static void scheduleSessionErgonomics(final Activity activity) {
+        if (activity == null || activity.getWindow() == null) return;
+        boolean needProgress = DuolingoSettings.isActive(DuolingoPatchFeature.DISABLE_RIVE_PROGRESS_BAR);
+        boolean needInstantBtns = DuolingoSettings.isActive(DuolingoPatchFeature.INSTANT_LESSON_END_BUTTONS);
+        boolean needSkipEnd = DuolingoSettings.isActive(DuolingoPatchFeature.SKIP_SESSION_END_SCREENS);
+        if (!needProgress && !needInstantBtns && !needSkipEnd) return;
+        View decor = activity.getWindow().getDecorView();
+        decor.postDelayed(() -> applySessionErgonomicsPass(decor, needProgress, needInstantBtns, needSkipEnd), 350L);
+    }
+
+    private static void applySessionErgonomicsPass(View v, boolean disableRive, boolean instantBtns, boolean skipEnd) {
+        if (v == null) return;
+        String clsName = v.getClass().getName();
+        if (disableRive && clsName.endsWith("LessonProgressBarView") && v instanceof ViewGroup) {
+            ViewGroup pb = (ViewGroup) v;
+            for (int i = 0; i < pb.getChildCount(); i++) {
+                View child = pb.getChildAt(i);
+                String cn = child.getClass().getName();
+                if (cn.contains("Rive") || cn.contains("DuoComposeView")) {
+                    child.setVisibility(View.GONE);
+                } else if (cn.contains("LessonProgressBarAndroidView")) {
+                    child.setVisibility(View.VISIBLE);
+                }
+            }
+        }
+        if (instantBtns && v.getVisibility() == View.VISIBLE
+                && (v instanceof android.widget.Button || clsName.contains("JuicyButton"))) {
+            if (!v.isEnabled()) v.setEnabled(true);
+            if (!v.isClickable()) v.setClickable(true);
+            if (v.getAlpha() < 1.0f) v.setAlpha(1.0f);
+        }
+        if (skipEnd && v instanceof TextView && v.isClickable() && v.isEnabled() && v.getVisibility() == View.VISIBLE) {
+            CharSequence cs = ((TextView) v).getText();
+            if (cs != null) {
+                String txt = cs.toString().trim().toLowerCase(Locale.ROOT);
+                if (txt.equals("continue") || txt.equals("tiếp tục")
+                        || txt.equals("no thanks") || txt.equals("không, cảm ơn")
+                        || txt.equals("skip") || txt.equals("bỏ qua")) {
+                    v.performClick();
+                    return;
+                }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applySessionErgonomicsPass(vg.getChildAt(i), disableRive, instantBtns, skipEnd);
+            }
+        }
     }
 
     private static void scanAndHideCards(View v) {
@@ -308,6 +365,19 @@ public final class DuolingoRuntime {
         String lower = raw.toLowerCase(Locale.ROOT);
         for (String m : DECLUTTER_MARKERS) {
             if (lower.equals(m) || lower.contains(m)) return true;
+        }
+        if ((DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_LEAGUES)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.FOCUS_ZEN_STUDY_MODE))
+                && (lower.contains("leaderboard") || lower.contains("diamond league")
+                || lower.contains("demotion zone") || lower.contains("promotion zone")
+                || lower.contains("bảng xếp hạng"))) {
+            return true;
+        }
+        if ((DuolingoSettings.isActive(DuolingoPatchFeature.HIDE_VIDEO_CALL_QUESTS)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_VIDEO_CALL_PATH_NODES)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_VIDEO_CALLS))
+                && (lower.contains("video call") || lower.contains("call lily") || lower.contains("gọi video"))) {
+            return true;
         }
         return false;
     }

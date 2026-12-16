@@ -12,7 +12,11 @@
 package app.zaxor.patches.capcut.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.zaxor.patches.capcut.shared.CapCutConstants.AIEFFECT_APP_UPGRADE_DIALOG_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.AI_CLIPPER_GUIDE_POPUP_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.AI_VOICE_GUIDE_POPUP_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.APPLOVIN_FULLSCREEN_ACTIVITY
@@ -21,8 +25,13 @@ import app.zaxor.patches.capcut.shared.CapCutConstants.APP_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.AUTO_BACKUP_BANNER_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.AUTO_BACKUP_BANNER_V2_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.BUSINESS_AD_LOADER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.CUTSAME_APP_UPGRADE_DIALOG_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.DELETE_EPILOGUE_DIALOG_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.EXPORT_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.EXTENSION_PREFIX
+import app.zaxor.patches.capcut.shared.CapCutConstants.FIRST_LOGIN_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.GET_LOGIN_GUIDE_JOB_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.HELIOS_VALID_DOMAIN_MANAGER_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.HOME_BOT_BANNER_FRAGMENT_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.HOOKS_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.HUB_INTERSTITIAL_AD_LOADER_CLASS
@@ -33,14 +42,22 @@ import app.zaxor.patches.capcut.shared.CapCutConstants.INTENT_SHARE_COMPONENT_CL
 import app.zaxor.patches.capcut.shared.CapCutConstants.ITEM_TRACK_LAYOUT_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.LYNX_VIDEO_DOCKER_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.LYNX_VIDEO_GUI_DOCKER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.MAIN_APP_UPGRADE_DIALOG_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.MAIN_LYNX_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.MULTI_TRACK_LAYOUT_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.NATIVE_SIMPLE_VIDEO_PLAYER_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.REFERRAL_LOGIN_GUIDE_DIALOG_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.RESEARCH_WEB_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.SPLASH_AD_ACTIVITY
+import app.zaxor.patches.capcut.shared.CapCutConstants.TRANS_LYNX_ACTIVITY_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.TRANS_WEB_ACTIVITY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.VERSION_UPDATE_SERVICE_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.VERSION_UPDATE_TASK_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.VIBRATE_UTIL_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.VIDEO_HOST_PROXY_CLASS
+import app.zaxor.patches.capcut.shared.CapCutConstants.VIP_LOGIN_GUIDE_DIALOG_CLASS
 import app.zaxor.patches.capcut.shared.CapCutConstants.WEB_ACTIVITY_CLASS
+import app.zaxor.patches.shared.availableLocalScratchRegisters
 import app.zaxor.patches.shared.injectSafeBooleanOverrideAtEntry
 import app.zaxor.patches.shared.injectSafeFeatureMarker
 import app.zaxor.patches.shared.injectSafePostSuperOnCreateInterceptor
@@ -48,6 +65,14 @@ import app.zaxor.patches.shared.injectSafeVoidGuardAtEntry
 import app.zaxor.patches.shared.isParamIntactBefore
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction3rc
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 internal fun BytecodePatchContext.ensureCapCutAppCreateHook() {
     val appCls = mutableClassDefByOrNull(APP_CLASS) ?: return
@@ -319,6 +344,197 @@ internal fun BytecodePatchContext.ensureExportLifecycleAndDeclutterHook() {
             if (m.name == "<init>" || m.name == "<clinit>" || m.returnType != "V" || m.implementation == null) continue
             val lbl = "zaxor_cc_popup_" + (popupClsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
             m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldSuppressTutorialTooltips", lbl)
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureInAppUpdateBlockerHook() {
+    val updateTargets = listOf(
+        MAIN_APP_UPGRADE_DIALOG_CLASS,
+        CUTSAME_APP_UPGRADE_DIALOG_CLASS,
+        AIEFFECT_APP_UPGRADE_DIALOG_CLASS,
+        VERSION_UPDATE_TASK_CLASS,
+        VERSION_UPDATE_SERVICE_CLASS,
+    )
+    for (clsName in updateTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name == "<init>" || m.name == "<clinit>" || m.returnType != "V" || m.implementation == null) continue
+            if (AccessFlags.ABSTRACT.isSet(m.accessFlags) || AccessFlags.SYNTHETIC.isSet(m.accessFlags)) continue
+            val lbl = "zaxor_cc_upd_" + (clsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldBlockInAppUpdate", lbl)
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureLoginPromptBlockerHook() {
+    val firstLoginCls = mutableClassDefByOrNull(FIRST_LOGIN_ACTIVITY_CLASS)
+    val onCreate = firstLoginCls?.methods?.firstOrNull {
+        it.name == "onCreate" &&
+            it.returnType == "V" &&
+            it.parameterTypes.size == 1 &&
+            it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+            it.implementation != null
+    }
+    onCreate?.injectSafePostSuperOnCreateInterceptor(
+        HOOKS_CLASS,
+        "interceptFirstLoginActivity",
+        "zaxor_cc_first_login",
+        "interceptFirstLoginActivityFallback",
+    )
+
+    val loginDialogTargets = listOf(
+        REFERRAL_LOGIN_GUIDE_DIALOG_CLASS,
+        VIP_LOGIN_GUIDE_DIALOG_CLASS,
+        GET_LOGIN_GUIDE_JOB_CLASS,
+    )
+    for (clsName in loginDialogTargets) {
+        val cls = mutableClassDefByOrNull(clsName) ?: continue
+        for (m in cls.methods) {
+            if (m.name == "<init>" || m.name == "<clinit>" || m.returnType != "V" || m.implementation == null) continue
+            if (AccessFlags.ABSTRACT.isSet(m.accessFlags) || AccessFlags.SYNTHETIC.isSet(m.accessFlags)) continue
+            val lbl = "zaxor_cc_login_" + (clsName.hashCode() xor m.name.hashCode()).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldBlockLoginPrompts", lbl)
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureUnsafePackageModalBlockerHook() {
+    for (lynxClsName in listOf(TRANS_LYNX_ACTIVITY_CLASS, MAIN_LYNX_ACTIVITY_CLASS)) {
+        val cls = mutableClassDefByOrNull(lynxClsName) ?: continue
+        val onCreate = cls.methods.firstOrNull {
+            it.name == "onCreate" &&
+                it.returnType == "V" &&
+                it.parameterTypes.size == 1 &&
+                it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+                it.implementation != null
+        } ?: continue
+        val lbl = "zaxor_cc_lynx_" + lynxClsName.hashCode().and(0xFFFF)
+        onCreate.injectSafePostSuperOnCreateInterceptor(
+            HOOKS_CLASS,
+            "interceptLynxActivityOnCreate",
+            lbl,
+            "interceptLynxActivityOnCreateFallback",
+        )
+    }
+}
+
+internal fun BytecodePatchContext.ensureFunctionalNetworkHostsHook() {
+    val cls = mutableClassDefByOrNull(HELIOS_VALID_DOMAIN_MANAGER_CLASS) ?: return
+    for (m in cls.methods) {
+        if (!AccessFlags.STATIC.isSet(m.accessFlags) || m.returnType != "Z" || m.implementation == null) continue
+        if (m.parameterTypes.isEmpty() || m.parameterTypes[0].toString() != "Ljava/lang/String;") continue
+        if (m.name != "a" && m.name != "d") continue
+        if (m.availableLocalScratchRegisters() <= 0) continue
+        val insns = m.implementation!!.instructions
+        if (insns.any { it.toString().contains("CapCutHooks;->shouldAllowFunctionalHost") }) continue
+        val lbl = "zaxor_cc_host_normal_" + m.name
+        m.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static/range {p0 .. p0}, $HOOKS_CLASS->shouldAllowFunctionalHost(Ljava/lang/String;)Z
+                move-result v0
+                if-eqz v0, :$lbl
+                const/4 v0, 0x1
+                return v0
+                :$lbl
+                nop
+            """.trimIndent(),
+        )
+    }
+}
+
+private val HAS_TRANSPORT_STATIC_TARGET = ImmutableMethodReference(
+    HOOKS_CLASS,
+    "filterNetworkTransport",
+    listOf("Landroid/net/NetworkCapabilities;", "I"),
+    "Z",
+)
+
+private val PROXY_PROP_STATIC_TARGET = ImmutableMethodReference(
+    HOOKS_CLASS,
+    "filterProxySystemProperty",
+    listOf("Ljava/lang/String;"),
+    "Ljava/lang/String;",
+)
+
+private fun MutableMethod.replaceInvokeWithStatic(
+    index: Int,
+    instruction: Instruction,
+    staticTarget: ImmutableMethodReference,
+): Boolean {
+    val replacement = when (instruction.opcode) {
+        Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_STATIC -> {
+            val ins = instruction as FiveRegisterInstruction
+            BuilderInstruction35c(
+                Opcode.INVOKE_STATIC,
+                ins.registerCount,
+                ins.registerC,
+                ins.registerD,
+                ins.registerE,
+                ins.registerF,
+                ins.registerG,
+                staticTarget,
+            )
+        }
+        Opcode.INVOKE_VIRTUAL_RANGE, Opcode.INVOKE_STATIC_RANGE -> {
+            val ins = instruction as RegisterRangeInstruction
+            BuilderInstruction3rc(
+                Opcode.INVOKE_STATIC_RANGE,
+                ins.startRegister,
+                ins.registerCount,
+                staticTarget,
+            )
+        }
+        else -> return false
+    }
+    replaceInstruction(index, replacement)
+    return true
+}
+
+internal fun BytecodePatchContext.ensureVpnAndProxyCompatibilityHook() {
+    classDefForEach { classDef ->
+        val type = classDef.type
+        if (type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        if (!type.startsWith("Lcom/vega/") &&
+            !type.startsWith("Lcom/lemon/") &&
+            !type.startsWith("Lcn/capcut/") &&
+            !type.startsWith("Lcom/bytedance/")
+        ) {
+            return@classDefForEach
+        }
+        val needsHook = classDef.methods.any { m ->
+            val impl = m.implementation ?: return@any false
+            impl.instructions.any { ins ->
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@any false
+                (ref.definingClass == "Landroid/net/NetworkCapabilities;" && ref.name == "hasTransport") ||
+                    (ref.definingClass == "Ljava/lang/System;" && ref.name == "getProperty")
+            }
+        }
+        if (!needsHook) return@classDefForEach
+        val mutCls = mutableClassDefBy(classDef)
+        for (m in mutCls.methods) {
+            val impl = m.implementation ?: continue
+            val insns = impl.instructions.toList()
+            for (i in insns.indices.reversed()) {
+                val ins = insns[i]
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                when {
+                    ref.definingClass == "Landroid/net/NetworkCapabilities;" &&
+                        ref.name == "hasTransport" &&
+                        ref.parameterTypes.size == 1 &&
+                        ref.returnType == "Z" -> {
+                        m.replaceInvokeWithStatic(i, ins, HAS_TRANSPORT_STATIC_TARGET)
+                    }
+                    ref.definingClass == "Ljava/lang/System;" &&
+                        ref.name == "getProperty" &&
+                        ref.parameterTypes.size == 1 &&
+                        ref.parameterTypes[0].toString() == "Ljava/lang/String;" &&
+                        ref.returnType == "Ljava/lang/String;" -> {
+                        m.replaceInvokeWithStatic(i, ins, PROXY_PROP_STATIC_TARGET)
+                    }
+                }
+            }
         }
     }
 }

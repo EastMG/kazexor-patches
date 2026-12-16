@@ -43,15 +43,15 @@ public final class BookingSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "Bộ 16 bản vá Clean-Room cho Booking 71.8",
-                        "Nền đen thuần OLED, 120Hz, Khóa sinh trắc học & Úp máy che màn hình",
-                        "100% không cần Root, hỗ trợ cài song song Booking X0R"
+                        "Bộ 19 bản vá Clean-Room cho Booking 71.8: Tổng giá gồm thuế, Giá/đêm, Soi giá gạch ngang, Theo dõi giá, So sánh đa nền tảng & Liên hệ trực tiếp",
+                        "Chặn quảng cáo/hối thúc/bảo hiểm tầng Model, Ghi nhớ sắp xếp, Chế độ Stays-Only, Mở trình duyệt ngoài & Đồng bộ giao diện hệ thống",
+                        "100% không cần Root, hỗ trợ MicroG/GmsCore, gỡ quyền thừa & cài song song Booking X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "16 Clean-Room modular patches for Booking 71.8",
-                        "OLED Pure Black, Bedtime Dimmer, 120Hz, Biometric App Lock & Flip-to-Hide Panic Shield",
-                        "100% non-root architecture with Side-by-Side Clone coexistence"
+                        "19 Clean-Room modular patches for Booking 71.8: All-Inclusive & Per-Night Rates, Crossed-Out Deal Audit, Price Watch, Compare & Direct Contact",
+                        "Model-layer Ad/Urgency/Insurance Filter, Persistent Sort, Stays-Only Focus, External Browser & Adaptive System Theme Sync",
+                        "100% non-root architecture with MicroG/GmsCore Bridge, Permission Sanitizers & Side-by-Side Clone"
                 };
         return new AuroraTokens.BrandSpec(
                 "Booking X0R",
@@ -138,6 +138,18 @@ public final class BookingSettingsDialog {
                             "🧳 Open Travel Price, 35-Currency Tax & Show-Taxi Studio",
                             "🧳 Mở Trạm Tính Giá Sau Thuế, 35 Ngoại Tệ & Thẻ Địa Chỉ Taxi"),
                     1, v -> BookingTravelStudio.show(activity)));
+        }
+
+        if (BookingSettings.isApplied(BookingPatchFeature.CROSSED_OUT_PRICE_AUDIT)
+                || BookingSettings.isApplied(BookingPatchFeature.MULTI_SITE_PRICE_COMPARE)
+                || BookingSettings.isApplied(BookingPatchFeature.LOCAL_PRICE_WATCH)
+                || BookingSettings.isApplied(BookingPatchFeature.HOTEL_DIRECT_CONTACT)
+                || BookingSettings.isApplied(BookingPatchFeature.REVIEW_TRUST_AUDIT)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode,
+                            "🔍 Open Deal Audit, Price Watch & Hotel Contact Inspector",
+                            "🔍 Mở Bảng Soi Giá Thật, Theo Dõi Giá & Liên Hệ Khách Sạn"),
+                    1, v -> BookingPropertyIntel.showPropertyInspector(activity)));
         }
 
         content.addView(AuroraComponents.makeButton(activity, p,

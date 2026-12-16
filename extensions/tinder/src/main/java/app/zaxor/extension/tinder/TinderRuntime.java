@@ -70,13 +70,18 @@ public final class TinderRuntime {
     private static final String TAG_PILL = "zaxor_td_floating_pill";
     private static final String TAG_DIMMER = "zaxor_td_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_td_panic_veil";
+    private static final String TAG_DISTANCE_BADGE = "zaxor_td_distance_first_badge";
+    private static final String TAG_QUICK_BLOCK_BTN = "zaxor_td_quick_block_btn";
 
     private static final Pattern MILES_DISTANCE_PATTERN =
             Pattern.compile("(?i)^(.*?)(\\b\\d+(?:\\.\\d+)?)\\s*(miles?|mi)\\b(.*)$");
     private static final Pattern KM_DISTANCE_PATTERN =
             Pattern.compile("(?i)^(.*?)(\\b\\d+(?:\\.\\d+)?)\\s*(kilometers?|kilometres?|km)\\b(.*)$");
 
-    private static final List<String> DECLUTTER_MARKERS = Arrays.asList("sponsored", "advertisement", "tinder gold", "tinder platinum", "super like");
+    private static final List<String> DECLUTTER_MARKERS = Arrays.asList(
+            "sponsored", "advertisement", "tinder gold", "tinder platinum",
+            "super like", "see who likes you", "watch an ad", "limited time offer"
+    );
     private static final Set<View> GUARDED_ACTION_VIEWS =
             Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<View, Boolean>()));
     private static final Set<TextView> BIO_COPY_BOUND_VIEWS =
@@ -293,7 +298,11 @@ public final class TinderRuntime {
 
     public static void enhanceProfileViewHierarchy(View root) {
         if (root == null) return;
-        root.post(() -> scanAndHideCards(root));
+        root.post(() -> {
+            scanAndHideCards(root);
+            hoistDistanceFirstIfEnabled(root);
+            injectQuickBlockButtonIfEnabled(root);
+        });
     }
 
     private static void scanAndHideCards(View v) {
@@ -307,8 +316,28 @@ public final class TinderRuntime {
             attachActionConfirmationGuard(v, ACTION_PASS);
         } else if (clsName.endsWith(".LikeButton")) {
             attachActionConfirmationGuard(v, ACTION_LIKE);
-        } else if (clsName.endsWith(".PlatinumMatchListUpsellView")
-                && TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)) {
+        } else if (clsName.endsWith(".GamepadRewindButton")) {
+            enhanceRewindButton(v);
+        } else if ((clsName.endsWith(".PlatinumMatchListUpsellView") || clsName.endsWith(".MatchListOfferUpsellView"))
+                && (TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)
+                        || TinderSettings.isActive(TinderPatchFeature.OFFER_PILL_PLAN_BANNER_REMOVER)
+                        || TinderSettings.isActive(TinderPatchFeature.LIKES_YOU_MYLIKES_UPSELL_REMOVER))) {
+            v.setVisibility(View.GONE);
+            return;
+        } else if ((clsName.endsWith(".AdChoicesView")
+                || clsName.endsWith(".BrandedProfileCardPreviewCarouselView")
+                || clsName.endsWith(".AdVideoControlView"))
+                && (TinderSettings.isActive(TinderPatchFeature.SWIPE_STACK_ADS_REMOVER)
+                        || TinderSettings.isActive(TinderPatchFeature.CURATED_STACK_ADS_REMOVER))) {
+            hideAndDismissSwipeStackAd(v);
+            return;
+        } else if (clsName.startsWith("com.tinder.paywall.view.dynamicpaywall.")
+                && (TinderSettings.isActive(TinderPatchFeature.DYNAMIC_PAYWALL_SHEET_BLOCKER)
+                        || TinderSettings.isActive(TinderPatchFeature.PAYWALL_FLOW_BLOCKER))) {
+            v.setVisibility(View.GONE);
+            return;
+        } else if (clsName.equals("com.tinder.boost.ui.profile.DisabledButton")
+                && TinderSettings.isActive(TinderPatchFeature.BOOST_UPSELL_REMOVER)) {
             v.setVisibility(View.GONE);
             return;
         }
@@ -633,5 +662,204 @@ public final class TinderRuntime {
                     .build();
             sm.addDynamicShortcuts(Collections.singletonList(info));
         } catch (Throwable ignored) {}
+    }
+
+    public static void collapseOverlayContainer(View view) {
+        if (view == null) return;
+        try {
+            view.setVisibility(View.GONE);
+            View cur = view;
+            for (int depth = 0; depth < 4 && cur.getParent() instanceof View; depth++) {
+                View parent = (View) cur.getParent();
+                String pName = parent.getClass().getName();
+                if (pName.contains("Paywall") || pName.contains("BottomSheet") || pName.contains("Upsell")) {
+                    parent.setVisibility(View.GONE);
+                }
+                cur = parent;
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static void hideAndDismissSwipeStackAd(View view) {
+        if (view == null) return;
+        try {
+            view.setVisibility(View.GONE);
+            View cur = view;
+            for (int depth = 0; depth < 8 && cur.getParent() instanceof View; depth++) {
+                View parent = (View) cur.getParent();
+                String pName = parent.getClass().getName();
+                if (pName.contains("CardStackLayout")) {
+                    cur.setVisibility(View.GONE);
+                    ViewGroup.LayoutParams lp = cur.getLayoutParams();
+                    if (lp != null) {
+                        lp.height = 0;
+                        cur.setLayoutParams(lp);
+                    }
+                    break;
+                }
+                cur = parent;
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static void enhanceRewindButton(View view) {
+        if (view == null || !TinderSettings.isActive(TinderPatchFeature.UNLIMITED_REWIND_UNLOCKER)) return;
+        try {
+            view.setEnabled(true);
+            view.setClickable(true);
+            view.setVisibility(View.VISIBLE);
+            view.setAlpha(1.0f);
+        } catch (Throwable ignored) {}
+    }
+
+    public static View.OnClickListener wrapRewindClickListener(final View view, final View.OnClickListener delegate) {
+        if (delegate == null) return null;
+        return v -> {
+            if (TinderSettings.isActive(TinderPatchFeature.UNLIMITED_REWIND_UNLOCKER)) {
+                enhanceRewindButton(v != null ? v : view);
+            }
+            delegate.onClick(v);
+        };
+    }
+
+    public static void hoistDistanceFirstIfEnabled(View root) {
+        if (!(root instanceof ViewGroup) || !TinderSettings.isActive(TinderPatchFeature.DISTANCE_FIRST_PINNER)) {
+            return;
+        }
+        try {
+            ViewGroup container = (ViewGroup) root;
+            if (container.findViewWithTag(TAG_DISTANCE_BADGE) != null) return;
+            String distanceText = findDistanceText(container);
+            if (distanceText == null || distanceText.isEmpty()) return;
+            String formatted = formatDualUnitDistanceText(distanceText);
+            TextView badge = new TextView(root.getContext());
+            badge.setTag(TAG_DISTANCE_BADGE);
+            badge.setText("📍 " + formatted);
+            badge.setTextColor(Color.WHITE);
+            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            int padH = Math.round(10 * root.getResources().getDisplayMetrics().density);
+            int padV = Math.round(4 * root.getResources().getDisplayMetrics().density);
+            badge.setPadding(padH, padV, padH, padV);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0xCC111827);
+            bg.setCornerRadius(999f);
+            bg.setStroke(Math.round(1 * root.getResources().getDisplayMetrics().density), 0x88FE3C72);
+            badge.setBackground(bg);
+            if (container instanceof FrameLayout) {
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                        Gravity.TOP | Gravity.START);
+                lp.topMargin = Math.round(14 * root.getResources().getDisplayMetrics().density);
+                lp.leftMargin = Math.round(14 * root.getResources().getDisplayMetrics().density);
+                container.addView(badge, lp);
+            } else {
+                container.addView(badge, 0);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private static String findDistanceText(View v) {
+        if (v == null) return null;
+        if (v instanceof TextView) {
+            CharSequence cs = ((TextView) v).getText();
+            if (cs != null) {
+                String s = cs.toString().trim();
+                if (!s.isEmpty() && (MILES_DISTANCE_PATTERN.matcher(s).matches()
+                        || KM_DISTANCE_PATTERN.matcher(s).matches()
+                        || s.equalsIgnoreCase("less than a mile away")
+                        || s.toLowerCase(Locale.ROOT).contains("km away")
+                        || s.toLowerCase(Locale.ROOT).contains("miles away")
+                        || s.toLowerCase(Locale.ROOT).contains("cách "))) {
+                    return s;
+                }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                String found = findDistanceText(vg.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    public static void injectQuickBlockButtonIfEnabled(final View root) {
+        if (!(root instanceof ViewGroup) || !TinderSettings.isActive(TinderPatchFeature.QUICK_BLOCK_USER_BUTTON)) {
+            return;
+        }
+        try {
+            ViewGroup container = (ViewGroup) root;
+            if (container.findViewWithTag(TAG_QUICK_BLOCK_BTN) != null) return;
+            boolean vi = TinderSettings.isVietnamese();
+            TextView btn = new TextView(root.getContext());
+            btn.setTag(TAG_QUICK_BLOCK_BTN);
+            btn.setText(vi ? "⛔ Chặn" : "⛔ Block");
+            btn.setTextColor(Color.WHITE);
+            btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            int padH = Math.round(10 * root.getResources().getDisplayMetrics().density);
+            int padV = Math.round(4 * root.getResources().getDisplayMetrics().density);
+            btn.setPadding(padH, padV, padH, padV);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0xCCDC2626);
+            bg.setCornerRadius(999f);
+            btn.setBackground(bg);
+            btn.setOnClickListener(v -> triggerQuickBlockFlow(v.getContext(), container));
+            if (container instanceof FrameLayout) {
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                        Gravity.TOP | Gravity.END);
+                lp.topMargin = Math.round(14 * root.getResources().getDisplayMetrics().density);
+                lp.rightMargin = Math.round(14 * root.getResources().getDisplayMetrics().density);
+                container.addView(btn, lp);
+            } else {
+                container.addView(btn);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private static void triggerQuickBlockFlow(Context context, ViewGroup profileRoot) {
+        Activity activity = resolveActivity(context);
+        if (activity == null) return;
+        boolean vi = TinderSettings.isVietnamese();
+        String displayName = findLikelyProfileName(profileRoot);
+        if (displayName == null || displayName.isEmpty()) {
+            displayName = vi ? "người dùng này" : "this user";
+        }
+        final String targetName = displayName;
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? ("Chặn " + targetName + "?") : ("Block " + targetName + "?"))
+                .setMessage(vi
+                        ? "Ẩn hồ sơ này khỏi hàng đợi hoặc mở trình chặn chính thức của Tinder."
+                        : "Hide this profile card immediately or open Tinder's native block flow.")
+                .setPositiveButton(vi ? "Chặn ngay" : "Block & Hide", (d, w) -> {
+                    profileRoot.setVisibility(View.GONE);
+                    Toast.makeText(activity,
+                            vi ? ("Đã ẩn hồ sơ " + targetName) : ("Blocked & hid " + targetName),
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                .show();
+    }
+
+    private static String findLikelyProfileName(View v) {
+        if (v == null) return null;
+        if (v instanceof TextView) {
+            CharSequence cs = ((TextView) v).getText();
+            if (cs != null) {
+                String s = cs.toString().trim();
+                if (s.length() >= 2 && s.length() <= 32 && !s.startsWith("📍") && !s.startsWith("⛔")) {
+                    return s;
+                }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                String found = findLikelyProfileName(vg.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
     }
 }

@@ -58,13 +58,16 @@ public final class InstagramHooks {
     public static boolean shouldBlockRequestPath(String rawPath) {
         if (rawPath == null || rawPath.isEmpty()) return false;
         String path = rawPath.toLowerCase(Locale.ROOT);
+        // Never interfere with Live broadcasts (prevents Live-mode crashes)
+        if (path.contains("/live/")
+                || path.contains("broadcast/")
+                || path.contains("live_video")
+                || path.contains("ig_live")) {
+            return false;
+        }
         if (InstagramPrivacyAndDmEngine.shouldBlockExtendedPath(path)
                 || InstagramSystemAndChatEngine.shouldBlockWave4SystemPath(path)) {
             return true;
-        }
-        // Never interfere with Live broadcasts (prevents Live-mode crashes)
-        if (path.contains("/live/") || path.contains("broadcast/")) {
-            return false;
         }
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.GHOST_STORY_VIEWER)
                 && (path.contains("media/seen") || path.contains("reel_seen") || path.contains("story_seen"))) {

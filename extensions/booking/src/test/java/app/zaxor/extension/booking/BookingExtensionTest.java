@@ -73,4 +73,82 @@ public class BookingExtensionTest {
         assertTrue(vnd > 2_000_000.0);
         return true;
     }
+
+    @Test
+    public void propertyIntelAuditsCrossedOutPricesReviewsAndCompareUrls() {
+        BookingPropertyIntel.CrossedOutAudit genuine =
+                BookingPropertyIntel.auditCrossedOutPrice(100.0, 110.0, 140.0);
+        assertTrue(genuine.hasStrikethrough);
+        assertEquals("GENUINE", genuine.verdict);
+        assertTrue(genuine.effectiveDiscountPct > 20.0);
+
+        BookingPropertyIntel.CrossedOutAudit taxWiped =
+                BookingPropertyIntel.auditCrossedOutPrice(100.0, 125.0, 120.0);
+        assertEquals("TAX_WIPES_DISCOUNT", taxWiped.verdict);
+
+        BookingPropertyIntel.CrossedOutAudit inflated =
+                BookingPropertyIntel.auditCrossedOutPrice(100.0, 110.0, 260.0);
+        assertEquals("INFLATED_ANCHOR", inflated.verdict);
+
+        BookingPropertyIntel.ReviewTrustAudit lowSample = BookingPropertyIntel.auditReviewTrust(9.8, 4);
+        assertEquals("LOW_SAMPLE_CAUTION", lowSample.tier);
+        assertTrue(lowSample.adjustedScore < 9.0);
+
+        BookingPropertyIntel.ReviewTrustAudit highConf = BookingPropertyIntel.auditReviewTrust(8.9, 420);
+        assertEquals("HIGH_CONFIDENCE", highConf.tier);
+
+        String googleUrl = BookingPropertyIntel.buildCompareUrl("google", "Rex Hotel", "Ho Chi Minh");
+        assertTrue(googleUrl.contains("google.com/travel/hotels"));
+        String directUrl = BookingPropertyIntel.buildCompareUrl("direct", "Rex Hotel", "Ho Chi Minh");
+        assertTrue(directUrl.contains("official+website+phone"));
+
+        BookingPropertyIntel.PriceWatchEntry entry =
+                BookingPropertyIntel.parseWatchEntry(101, "Rex Hotel|USD|120.0|108.0|108.0|120.0|1700000000");
+        assertTrue(entry != null);
+        assertEquals(-10.0, entry.deltaPctFromFirst(), 0.01);
+    }
+
+    @Test
+    public void bookingModelHooksAndSortMemoryRespectIsAppliedGating() {
+        // Unapplied features stay inert
+        assertEquals("Only 1 room left", BookingHooks.filterUrgencyMessage("Only 1 room left"));
+        assertFalse(BookingHooks.shouldForceAllInclusivePrice());
+        assertFalse(BookingHooks.shouldForcePerNightPrice());
+        assertFalse(BookingHooks.shouldHideInsuranceOffers());
+        assertFalse(BookingHooks.shouldBlockStartupPromotions());
+        assertFalse(BookingHooks.shouldBlockUpdatePrompts());
+        assertFalse(BookingHooks.shouldFollowSystemTheme());
+
+        // Apply features and verify active behavior
+        BookingSettings.markApplied(BookingPatchFeature.URGENCY_DARKPATTERN_HIDER.id);
+        BookingSettings.markApplied(BookingPatchFeature.PROMO_DECLUTTER.id);
+        BookingSettings.markApplied(BookingPatchFeature.ALL_INCLUSIVE_PRICE_DISPLAY.id);
+        BookingSettings.markApplied(BookingPatchFeature.PER_NIGHT_PRICE_DISPLAY.id);
+        BookingSettings.markApplied(BookingPatchFeature.HIDE_INSURANCE_OFFERS.id);
+        BookingSettings.markApplied(BookingPatchFeature.DISABLE_STARTUP_PROMOTIONS.id);
+        BookingSettings.markApplied(BookingPatchFeature.UPDATE_PROMPT_SILENCER.id);
+        BookingSettings.markApplied(BookingPatchFeature.FOLLOW_SYSTEM_THEME.id);
+        BookingSettings.markApplied(BookingPatchFeature.REMEMBER_RESULT_SORT.id);
+
+        assertEquals(null, BookingHooks.filterUrgencyMessage("Only 1 room left"));
+        assertEquals(null, BookingHooks.filterSponsoredListing("sponsored_obj"));
+        assertTrue(BookingHooks.shouldForceAllInclusivePrice());
+        assertTrue(BookingHooks.shouldForcePerNightPrice());
+        assertTrue(BookingHooks.shouldHideInsuranceOffers());
+        assertTrue(BookingHooks.shouldBlockStartupPromotions());
+        assertTrue(BookingHooks.shouldBlockUpdatePrompts());
+        assertTrue(BookingHooks.shouldFollowSystemTheme());
+
+        BookingHooks.onSortIdSelected("default");
+        assertEquals(null, BookingHooks.getRememberedSortId());
+        BookingHooks.onSortIdSelected("price");
+        assertEquals("price", BookingHooks.getRememberedSortId());
+
+        // Newest reviews first resolver respects isApplied and manual overrides
+        assertEquals("f_relevance", BookingHooks.resolveReviewSortOption(null, "f_relevance"));
+        BookingSettings.markApplied(BookingPatchFeature.NEWEST_REVIEWS_FIRST.id);
+        assertEquals("f_recent_desc", BookingHooks.resolveReviewSortOption(null, "f_relevance"));
+        assertEquals("f_recent_desc", BookingHooks.resolveReviewSortOption(null, ""));
+        assertEquals("f_score_asc", BookingHooks.resolveReviewSortOption(null, "f_score_asc"));
+    }
 }

@@ -10,9 +10,21 @@
 
 package app.zaxor.extension.duolingo;
 
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.Application;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.ComponentName;
+import android.content.pm.PackageManager;
 import android.media.MediaPlayer;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.animation.LinearInterpolator;
+
+import java.util.Locale;
+import java.util.concurrent.Executor;
 
 @SuppressWarnings("unused")
 public final class DuolingoHooks {
@@ -93,5 +105,141 @@ public final class DuolingoHooks {
             DuolingoStudyStudio.prepareMediaPlayerAudio(player);
         } catch (Throwable ignored) {}
         player.start();
+    }
+
+    public static int resolveRampUpRemainingSeconds(int originalSeconds) {
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.UNLIMITED_RAMPUP_TIME)) {
+            return Math.max(originalSeconds, 999);
+        }
+        return originalSeconds;
+    }
+
+    public static void interceptProgressAnimatorInterpolator(ValueAnimator animator, TimeInterpolator interpolator) {
+        if (animator == null) return;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.LINEAR_LESSON_PROGRESS)) {
+            animator.setInterpolator(new LinearInterpolator());
+        } else {
+            animator.setInterpolator(interpolator);
+        }
+    }
+
+    public static ValueAnimator interceptProgressAnimatorDuration(ValueAnimator animator, long durationMs) {
+        if (animator == null) return null;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.CONSTANT_SPEED_LESSON_PROGRESS)) {
+            return animator.setDuration(220L);
+        }
+        return animator.setDuration(durationMs);
+    }
+
+    public static boolean shouldBlockDynamicAppIcon() {
+        return DuolingoSettings.isActive(DuolingoPatchFeature.DISABLE_DYNAMIC_APP_ICON);
+    }
+
+    public static void interceptSetComponentEnabledSetting(
+            PackageManager pm, ComponentName component, int newState, int flags) {
+        if (pm == null || component == null) return;
+        if (shouldBlockDynamicAppIcon()) return;
+        pm.setComponentEnabledSetting(component, newState, flags);
+    }
+
+    public static boolean shouldBlockScreenshotDetection() {
+        return DuolingoSettings.isActive(DuolingoPatchFeature.PREVENT_SCREENSHOT_DETECTION)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.RECENTS_PRIVACY_VEIL);
+    }
+
+    public static void interceptRegisterScreenCaptureCallback(
+            Activity activity, Object executor, Object callback) {
+        if (activity == null || executor == null || callback == null) return;
+        if (shouldBlockScreenshotDetection()) return;
+        if (Build.VERSION.SDK_INT >= 34 && executor instanceof Executor) {
+            try {
+                Api34ScreenCapture.register(activity, (Executor) executor, callback);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    public static boolean isLeagueNotification(Notification notification) {
+        if (notification == null) return false;
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                String ch = notification.getChannelId();
+                if (ch != null) {
+                    String lc = ch.toLowerCase(Locale.ROOT);
+                    if (lc.contains("league") || lc.contains("leaderboard") || lc.contains("tournament")) {
+                        return true;
+                    }
+                }
+            }
+            Bundle extras = notification.extras;
+            if (extras != null) {
+                CharSequence title = extras.getCharSequence(Notification.EXTRA_TITLE);
+                CharSequence text = extras.getCharSequence(Notification.EXTRA_TEXT);
+                String combined = ((title != null ? title.toString() : "") + " " +
+                        (text != null ? text.toString() : "")).toLowerCase(Locale.ROOT);
+                if (combined.contains("league") || combined.contains("leaderboard")
+                        || combined.contains("demotion") || combined.contains("promotion zone")
+                        || combined.contains("bảng xếp hạng") || combined.contains("giải đấu")) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    public static void interceptNotificationNotify(NotificationManager nm, int id, Notification notification) {
+        if (nm == null || notification == null) return;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.BLOCK_LEAGUES_NOTIFICATIONS)
+                && isLeagueNotification(notification)) {
+            return;
+        }
+        nm.notify(id, notification);
+    }
+
+    public static void interceptNotificationNotify(NotificationManager nm, String tag, int id, Notification notification) {
+        if (nm == null || notification == null) return;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.BLOCK_LEAGUES_NOTIFICATIONS)
+                && isLeagueNotification(notification)) {
+            return;
+        }
+        nm.notify(tag, id, notification);
+    }
+
+    public static boolean interceptLeagueActivity(Activity activity) {
+        if (activity == null) return false;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_LEAGUES)
+                || DuolingoSettings.isActive(DuolingoPatchFeature.FOCUS_ZEN_STUDY_MODE)) {
+            try {
+                activity.finish();
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void onLeagueActivityCreated(Activity activity) {
+        interceptLeagueActivity(activity);
+    }
+
+    public static boolean interceptVideoCallActivity(Activity activity) {
+        if (activity == null) return false;
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.REMOVE_VIDEO_CALLS)) {
+            try {
+                activity.finish();
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void onVideoCallActivityCreated(Activity activity) {
+        interceptVideoCallActivity(activity);
+    }
+
+    private static final class Api34ScreenCapture {
+        static void register(Activity activity, Executor executor, Object callback) {
+            if (callback instanceof Activity.ScreenCaptureCallback) {
+                activity.registerScreenCaptureCallback(executor, (Activity.ScreenCaptureCallback) callback);
+            }
+        }
     }
 }

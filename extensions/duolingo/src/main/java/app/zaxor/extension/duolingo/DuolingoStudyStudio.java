@@ -49,6 +49,8 @@ public final class DuolingoStudyStudio {
 
     public static final String ACT_FOCUS_MODE_SETTINGS =
             "com.duolingo.feature.focus.mode.settings.FocusModeSettingsActivity";
+    public static final String ACT_DEBUG_ACTIVITY = "com.duolingo.debug.DebugActivity";
+    public static final String ACT_DEBUG_ENTRY = "com.duolingo.debug.DebugEntryActivity";
     private static final String TAG_POMODORO_HUD = "zaxor_dl_pomodoro_hud";
 
     private static volatile float baselineFontScale = -1f;
@@ -333,6 +335,28 @@ public final class DuolingoStudyStudio {
         }
     }
 
+    public static void launchDebugMenu(Activity activity, boolean vi) {
+        if (activity == null) return;
+        String langMode = vi ? AuroraI18n.LANG_VI : AuroraI18n.getActiveLanguageMode();
+        try {
+            Intent i = new Intent();
+            i.setClassName(activity.getPackageName(), ACT_DEBUG_ACTIVITY);
+            activity.startActivity(i);
+        } catch (Throwable t1) {
+            try {
+                Intent i2 = new Intent();
+                i2.setClassName(activity.getPackageName(), ACT_DEBUG_ENTRY);
+                activity.startActivity(i2);
+            } catch (Throwable t2) {
+                Toast.makeText(activity,
+                        AuroraI18n.localize(langMode,
+                                "Duolingo DebugActivity unavailable on this build",
+                                "Màn hình DebugActivity không khả dụng trên bản build này"),
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
     public static void show(final Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         DuolingoSettings.init(activity);
@@ -436,6 +460,12 @@ public final class DuolingoStudyStudio {
         content.addView(AuroraComponents.makeButton(activity, p,
                 AuroraI18n.localize(langMode, "🧘 Open Native Duolingo Focus Mode Settings", "🧘 Mở Trang Cài Đặt Focus Mode Ẩn Của Duolingo"),
                 1, v -> launchFocusModeSettings(activity, vi)));
+
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.ENABLE_DEBUG_MODE)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode, "🛠 Open Duolingo Internal Debug Menu", "🛠 Mở Menu Debug Nội Bộ Duolingo"),
+                    1, v -> launchDebugMenu(activity, vi)));
+        }
 
         content.addView(AuroraComponents.makeButton(activity, p,
                 AuroraI18n.localize(langMode, "Close Study Studio", "Đóng Trạm Học Tập"),

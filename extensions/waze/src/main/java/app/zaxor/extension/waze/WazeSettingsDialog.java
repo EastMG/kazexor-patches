@@ -144,6 +144,70 @@ public final class WazeSettingsDialog {
                     }));
         }
 
+        if (WazeSettings.isApplied(WazePatchFeature.UNIVERSAL_AUDIO_PARTNER)) {
+            final String[] partners = new String[]{
+                    "com.google.android.apps.youtube.music",
+                    "app.morphe.android.apps.youtube.music",
+                    "com.soundcloud.android",
+                    "com.spotify.music",
+                    "com.apple.android.music"
+            };
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode,
+                            "🎵 Audio Partner: " + WazeSettings.getCustomAudioPartnerPackage(),
+                            "🎵 App Nhạc Đối Tác: " + WazeSettings.getCustomAudioPartnerPackage()),
+                    1, v -> {
+                        String cur = WazeSettings.getCustomAudioPartnerPackage();
+                        int idx = 0;
+                        for (int i = 0; i < partners.length; i++) {
+                            if (partners[i].equals(cur)) {
+                                idx = (i + 1) % partners.length;
+                                break;
+                            }
+                        }
+                        String next = partners[idx];
+                        WazeSettings.setCustomAudioPartnerPackage(next);
+                        Toast.makeText(activity, next, Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
+                        show(activity, onDismiss);
+                    }));
+        }
+
+        if (WazeSettings.isApplied(WazePatchFeature.MAP_SKIN_THEME_OVERRIDE)) {
+            final String[] skins = new String[]{"night", "amoled", "high_contrast", "default"};
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode,
+                            "🎨 Map Skin Override: " + WazeSettings.getMapSkinOverride(),
+                            "🎨 Giao diện Bản đồ: " + WazeSettings.getMapSkinOverride()),
+                    1, v -> {
+                        String cur = WazeSettings.getMapSkinOverride();
+                        int idx = 0;
+                        for (int i = 0; i < skins.length; i++) {
+                            if (skins[i].equals(cur)) {
+                                idx = (i + 1) % skins.length;
+                                break;
+                            }
+                        }
+                        String next = skins[idx];
+                        WazeSettings.setMapSkinOverride(next);
+                        Toast.makeText(activity, next, Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
+                        show(activity, onDismiss);
+                    }));
+        }
+
+        if (WazeSettings.isApplied(WazePatchFeature.SYSTEM_TTS_NAVIGATION)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    AuroraI18n.localize(langMode,
+                            "🗣️ Test Android System TTS Voice",
+                            "🗣️ Thử Giọng Đọc Hệ Thống Android TTS"),
+                    1, v -> WazeSystemTtsBridge.speak(
+                            activity,
+                            vi ? "Waze X0R đã sẵn sàng dẫn đường bằng giọng đọc hệ thống."
+                                    : "Waze X0R system navigation voice is ready.",
+                            "wz_test_tts")));
+        }
+
         content.addView(AuroraComponents.makeButton(activity, p,
                 AuroraI18n.localize(langMode, "🧪 Open Hidden Waze Debug Config List", "🧪 Mở Menu Ẩn Waze Config & Feature Flags"),
                 1, v -> {

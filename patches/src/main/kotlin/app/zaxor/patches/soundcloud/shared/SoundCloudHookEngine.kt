@@ -24,10 +24,16 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.ADVERTISING_ID_HE
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.APP_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.APP_FEATURES_PROVIDER_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.BANNER_AD_CONDITIONS_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.BOTTOM_TAB_BAR_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.BOTTOM_TAB_BAR_RESTYLE_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.CAST_BUTTON_INSTALLER_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.DEFAULT_APP_FEATURES_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.EXOPLAYER_COMPONENT_LISTENER_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.EXOPLAYER_IMPL_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.HOOKS_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.MEDIA_BROWSER_CATALOG_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.MEDIA_BROWSER_ROOT_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.OT_PUBLISHERS_SDK_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.PLAYER_ADS_CTRL_PROXY_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.PLAY_AD_FEATURES_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.PROMOTED_ADS_CTRL_PROXY_CLASS
@@ -39,6 +45,9 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SHOULD_FETCH_QUEU
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SHOULD_INSERT_QUEUE_AD_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SMALL_UPSELL_BANNER_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.STREAM_MAPPER_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.TITLE_BAR_INBOX_VIEW_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.TITLE_INBOX_ACTION_PROVIDER_CLASS
+import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.WAVEFORM_CANVAS_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.WAVEFORM_COMMENTS_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.WEBVIEW_ACTIVITY_CLASS
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -423,6 +432,143 @@ internal fun BytecodePatchContext.ensureSoundCloudExoPlayerAudioStudioHook() {
                         invoke-static/range {p0 .. p1}, $HOOKS_CLASS->onAudioSessionIdChanged(Ljava/lang/Object;I)V
                     """.trimIndent(),
                 )
+            }
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureSoundCloudConsentSuppressorHook() {
+    val otCls = mutableClassDefByOrNull(OT_PUBLISHERS_SDK_CLASS) ?: return
+    val uiMethods = setOf("showBannerUI", "showConsentUI", "showConsentPurposesUI", "callSetupUI", "setupUI")
+    for (m in otCls.methods) {
+        if (m.implementation == null) continue
+        if (m.name == "shouldShowBanner" && m.returnType == "Z") {
+            m.injectSafeBooleanOverrideAtEntry(HOOKS_CLASS, "shouldSuppressConsentPopup", false, "zaxor_sc_ot_should")
+        } else if (m.name in uiMethods && m.returnType == "V") {
+            val lbl = "zaxor_sc_ot_" + (m.name.hashCode() xor m.parameterTypes.size).and(0xFFFF)
+            m.injectSafeVoidGuardAtEntry(HOOKS_CLASS, "shouldSuppressConsentPopup", lbl)
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureSoundCloudCastAndInboxDeclutterHook() {
+    val castCls = mutableClassDefByOrNull(CAST_BUTTON_INSTALLER_CLASS)
+    if (castCls != null) {
+        for (m in castCls.methods) {
+            if (m.implementation == null) continue
+            if (m.name == "c" && m.parameterTypes.isEmpty() && m.returnType == "Z") {
+                m.injectSafeBooleanOverrideAtEntry(HOOKS_CLASS, "shouldHideCastIcon", false, "zaxor_sc_cast_c")
+            } else if (m.name == "b" && m.returnType == "V" && m.parameterTypes.size == 1) {
+                if (m.implementation!!.instructions.none { it.toString().contains("SoundCloudHooks;->onCastButtonBound") }) {
+                    m.addInstructions(
+                        0,
+                        """
+                            invoke-static/range {p1 .. p1}, $HOOKS_CLASS->onCastButtonBound(Landroid/view/View;)V
+                        """.trimIndent(),
+                    )
+                }
+            }
+        }
+    }
+
+    val inboxViewCls = mutableClassDefByOrNull(TITLE_BAR_INBOX_VIEW_CLASS)
+    if (inboxViewCls != null) {
+        for (m in inboxViewCls.methods) {
+            val impl = m.implementation ?: continue
+            if (m.name == "<init>" && m.returnType == "V") {
+                val insns = impl.instructions.toList()
+                if (insns.any { it.toString().contains("SoundCloudHooks;->onInboxButtonCreated") }) continue
+                for (idx in insns.indices.reversed()) {
+                    if (insns[idx].opcode == Opcode.RETURN_VOID && m.isParamIntactBefore(0, idx)) {
+                        m.addInstructions(
+                            idx,
+                            """
+                                invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onInboxButtonCreated(Landroid/view/View;)V
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    val inboxProvCls = mutableClassDefByOrNull(TITLE_INBOX_ACTION_PROVIDER_CLASS)
+    val createAction = inboxProvCls?.methods?.firstOrNull {
+        it.name == "onCreateActionView" && it.returnType == "Landroid/view/View;" && it.implementation != null
+    }
+    if (createAction != null) {
+        val insns = createAction.implementation!!.instructions.toList()
+        if (insns.none { it.toString().contains("SoundCloudHooks;->onInboxButtonCreated") }) {
+            for (idx in insns.indices.reversed()) {
+                if (insns[idx].opcode != Opcode.RETURN_OBJECT) continue
+                val reg = (insns[idx] as OneRegisterInstruction).registerA
+                createAction.addInstructions(
+                    idx,
+                    """
+                        invoke-static/range {v$reg .. v$reg}, $HOOKS_CLASS->onInboxButtonCreated(Landroid/view/View;)V
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+}
+
+internal fun BytecodePatchContext.ensureSoundCloudAndroidAutoHomeHook() {
+    val catalogCls = mutableClassDefByOrNull(MEDIA_BROWSER_CATALOG_CLASS) ?: return
+    val getRoot = catalogCls.methods.firstOrNull {
+        it.name == "b" && it.returnType == MEDIA_BROWSER_ROOT_CLASS &&
+            it.parameterTypes.size == 1 && it.parameterTypes[0].toString() == "Landroid/os/Bundle;" &&
+            it.implementation != null
+    } ?: return
+    if (getRoot.availableLocalScratchRegisters() < 1) return
+    if (getRoot.implementation!!.instructions.any { it.toString().contains("SoundCloudHooks;->shouldEnableAndroidAutoHome") }) return
+    getRoot.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldEnableAndroidAutoHome()Z
+            move-result v0
+            if-eqz v0, :zaxor_sc_auto_default
+            new-instance v0, $MEDIA_BROWSER_ROOT_CLASS
+            const-string p1, "my_soundcloud"
+            invoke-direct {v0, p1}, $MEDIA_BROWSER_ROOT_CLASS-><init>(Ljava/lang/String;)V
+            return-object v0
+            :zaxor_sc_auto_default
+            nop
+        """.trimIndent(),
+    )
+}
+
+internal fun BytecodePatchContext.ensureSoundCloudWaveformAndTabBarVisualHook() {
+    val waveformCls = mutableClassDefByOrNull(WAVEFORM_CANVAS_CLASS)
+    val onDraw = waveformCls?.methods?.firstOrNull {
+        it.name == "onDraw" && it.returnType == "V" && it.implementation != null
+    }
+    if (onDraw != null && onDraw.implementation!!.instructions.none { it.toString().contains("SoundCloudHooks;->onWaveformCanvasDraw") }) {
+        onDraw.addInstructions(
+            0,
+            """
+                invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onWaveformCanvasDraw(Ljava/lang/Object;)V
+            """.trimIndent(),
+        )
+    }
+
+    for (tabClsName in listOf(BOTTOM_TAB_BAR_CLASS, BOTTOM_TAB_BAR_RESTYLE_CLASS)) {
+        val cls = mutableClassDefByOrNull(tabClsName) ?: continue
+        for (m in cls.methods) {
+            val impl = m.implementation ?: continue
+            if (m.name == "<init>" && m.returnType == "V") {
+                val insns = impl.instructions.toList()
+                if (insns.any { it.toString().contains("SoundCloudHooks;->onBottomTabBarAttached") }) continue
+                for (idx in insns.indices.reversed()) {
+                    if (insns[idx].opcode == Opcode.RETURN_VOID && m.isParamIntactBefore(0, idx)) {
+                        m.addInstructions(
+                            idx,
+                            """
+                                invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onBottomTabBarAttached(Landroid/view/View;)V
+                            """.trimIndent(),
+                        )
+                    }
+                }
             }
         }
     }

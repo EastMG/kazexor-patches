@@ -270,4 +270,21 @@ public class SpotifySuiteEngineTest {
         }
         assertEquals(0xFF1DB954, SpotifyProAudioSuite.remapSpotifyAccentColor(0xFF1DB954));
     }
+
+    @Test
+    public void signatureTrustDiagnosticSummaryAndStagedReceiverWorkInSafeMode() {
+        SpotifySettings.markApplied(SpotifyPatchFeature.SPOOF_APK_SIGNATURE.id);
+        SpotifySettings.setMasterPaused(true);
+        try {
+            SpotifySignatureTrust.stageReceiverObject(null);
+            SpotifySignatureTrust.spoofSignersStaged(null);
+            String diag = SpotifySignatureTrust.formatDiagnosticSummary();
+            assertTrue(diag.contains("sig_pkg="));
+            assertTrue(diag.contains("sig_info="));
+            assertTrue(diag.contains("sig_cert="));
+            assertTrue(diag.contains("sig_inst="));
+        } finally {
+            SpotifySettings.setMasterPaused(false);
+        }
+    }
 }

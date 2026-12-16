@@ -143,6 +143,7 @@ val thMediaPowerToolsSuitePatch = bytecodePatch(
         markThreadsFeatureApplied(ThreadsFeatureId.THREAD_UNROLL_COPY)
         markThreadsFeatureApplied(ThreadsFeatureId.MEDIA_CAROUSEL_VOICE_SAVER)
         markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_PROFILE_SWIPE)
+        markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_SWIPE_TO_SEARCH)
         markThreadsFeatureApplied(ThreadsFeatureId.EXACT_TIMESTAMP_CLARITY)
         markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_AUTOPLAY_CLIPS)
         markThreadsFeatureApplied(ThreadsFeatureId.DISABLE_DOUBLETAP_LIKE)
@@ -250,12 +251,19 @@ private val thLabelAndShieldManifestPatch = resourcePatch {
         title = "Custom app name",
         description = "Home screen display name for Threads.",
     )
+    val versionCodeOpt = stringOption(
+        key = "versionCode",
+        default = "2147483647",
+        title = "Custom version code",
+        description = "Numeric android:versionCode written to AndroidManifest.xml.",
+    )
     execute {
         val appLabel = labelOpt.value?.trim().takeUnless { it.isNullOrEmpty() } ?: "Threads X0R"
+        val verCode = versionCodeOpt.value?.trim()?.filter { it.isDigit() }.takeUnless { it.isNullOrEmpty() } ?: "2147483647"
         document("AndroidManifest.xml").use { doc ->
             val app = doc.getElementsByTagName("application").item(0) as? Element
             app?.setAttribute("android:label", appLabel)
-            doc.documentElement.setAttribute("android:versionCode", "2147483647")
+            doc.documentElement.setAttribute("android:versionCode", verCode)
         }
     }
 }

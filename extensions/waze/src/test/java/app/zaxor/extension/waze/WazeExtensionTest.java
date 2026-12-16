@@ -63,4 +63,46 @@ public class WazeExtensionTest {
         assertEquals(6, shift[0]);
         assertEquals(6, shift[1]);
     }
+
+    @Test
+    public void newWazeExpansionFeaturesAreGatedByIsAppliedAndReturnExpectedOverrides() {
+        // Unapplied features must return null / false
+        assertNull(WazeHooks.getConfigBoolOverride("CONFIG_VALUE_MAP_SHOW_FPS_ENABLED"));
+        assertFalse(WazeHooks.shouldUnlockAllMoods());
+        assertFalse(WazeHooks.shouldAllowAllCarHosts());
+        assertFalse(WazeHooks.shouldSuppressResumeDrive());
+        assertFalse(WazeHooks.isUniversalAudioPartnerAllowed("com.soundcloud.android"));
+        assertEquals("day", WazeHooks.overrideMapSkin("day"));
+
+        // Mark features applied (simulating Morphe patcher) — toggles still default OFF
+        WazeSettings.markApplied(WazePatchFeature.NATIVE_MAP_FPS.id);
+        WazeSettings.markApplied(WazePatchFeature.UNLOCK_ALL_MOODS.id);
+        WazeSettings.markApplied(WazePatchFeature.AA_ALLOW_ALL_HOSTS.id);
+        WazeSettings.markApplied(WazePatchFeature.UNIVERSAL_AUDIO_PARTNER.id);
+        WazeSettings.markApplied(WazePatchFeature.ALERT_DISTANCE_BOOST.id);
+        WazeSettings.markApplied(WazePatchFeature.SPEED_CAM_SOUND_ALWAYS.id);
+        WazeSettings.markApplied(WazePatchFeature.AVG_SPEED_ZONE_BAR.id);
+
+        assertFalse(WazeSettings.isActive(WazePatchFeature.NATIVE_MAP_FPS));
+        assertNull(WazeHooks.getConfigBoolOverride("CONFIG_VALUE_MAP_SHOW_FPS_ENABLED"));
+
+        // Enable features live
+        WazeSettings.setFeatureEnabled(WazePatchFeature.NATIVE_MAP_FPS, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.UNLOCK_ALL_MOODS, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.AA_ALLOW_ALL_HOSTS, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.UNIVERSAL_AUDIO_PARTNER, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.ALERT_DISTANCE_BOOST, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.SPEED_CAM_SOUND_ALWAYS, true);
+        WazeSettings.setFeatureEnabled(WazePatchFeature.AVG_SPEED_ZONE_BAR, true);
+
+        assertEquals(Boolean.TRUE, WazeHooks.getConfigBoolOverride("CONFIG_VALUE_MAP_SHOW_FPS_ENABLED"));
+        assertEquals(Boolean.TRUE, WazeHooks.getConfigBoolOverride("CONFIG_VALUE_ALERTS_PLAY_SPEED_CAMERA_SOUND_BELOW_SPEED_LIMIT"));
+        assertEquals(Boolean.TRUE, WazeHooks.getConfigBoolOverride("CONFIG_VALUE_AVERAGE_SPEED_CAMERA_FEATURE_ENABLED"));
+        assertEquals(Long.valueOf(1200L), WazeHooks.getConfigLongOverride("CONFIG_VALUE_ALERTS_ACCIDENT_ALERT_DISTANCE_METERS"));
+        assertTrue(WazeHooks.shouldUnlockAllMoods());
+        assertTrue(WazeHooks.shouldAllowAllCarHosts());
+        assertTrue(WazeHooks.isUniversalAudioPartnerAllowed("com.soundcloud.android"));
+        assertEquals("com.google.android.apps.youtube.music",
+                WazeHooks.getConfigStringOverride("CONFIG_VALUE_AUDIO_EXTENSION_PARTNER_TESTING_PACKAGE_NAME"));
+    }
 }

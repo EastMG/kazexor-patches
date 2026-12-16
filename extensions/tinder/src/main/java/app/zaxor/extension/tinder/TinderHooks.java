@@ -218,4 +218,130 @@ public final class TinderHooks {
     public static void onProfileDetailViewAttached(View view) {
         TinderRuntime.enhanceProfileViewHierarchy(view);
     }
+
+    public static boolean interceptPaywallActivity(Activity activity) {
+        if (activity == null) return false;
+        if (TinderSettings.isActive(TinderPatchFeature.PAYWALL_FLOW_BLOCKER)
+                || TinderSettings.isActive(TinderPatchFeature.HEADLESS_PURCHASE_BLOCKER)
+                || TinderSettings.isActive(TinderPatchFeature.DYNAMIC_PAYWALL_SHEET_BLOCKER)) {
+            try {
+                activity.finish();
+                activity.overridePendingTransition(0, 0);
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void interceptPaywallActivityVoid(Activity activity) {
+        interceptPaywallActivity(activity);
+    }
+
+    public static void onDynamicPaywallViewCreated(View view) {
+        if (view == null) return;
+        if (TinderSettings.isActive(TinderPatchFeature.DYNAMIC_PAYWALL_SHEET_BLOCKER)
+                || TinderSettings.isActive(TinderPatchFeature.PAYWALL_FLOW_BLOCKER)) {
+            TinderRuntime.collapseOverlayContainer(view);
+        }
+    }
+
+    public static boolean interceptRewardedVideoActivity(Activity activity) {
+        if (activity == null) return false;
+        if (TinderSettings.isActive(TinderPatchFeature.REWARDED_VIDEO_BOUNCER_SILENCER)) {
+            try {
+                activity.finish();
+                activity.overridePendingTransition(0, 0);
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void interceptRewardedVideoActivityVoid(Activity activity) {
+        interceptRewardedVideoActivity(activity);
+    }
+
+    public static boolean shouldBlockRewardedVideoModal() {
+        return TinderSettings.isActive(TinderPatchFeature.REWARDED_VIDEO_BOUNCER_SILENCER)
+                || TinderSettings.isActive(TinderPatchFeature.UNLIMITED_REWIND_UNLOCKER);
+    }
+
+    public static void onSwipeStackAdViewAttached(View view) {
+        if (view == null) return;
+        if (TinderSettings.isActive(TinderPatchFeature.SWIPE_STACK_ADS_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.CURATED_STACK_ADS_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.AD_INTERSTITIAL_BLOCKER)) {
+            TinderRuntime.hideAndDismissSwipeStackAd(view);
+        }
+    }
+
+    public static void onOfferPillOrBannerViewCreated(View view) {
+        if (view == null) return;
+        if (TinderSettings.isActive(TinderPatchFeature.OFFER_PILL_PLAN_BANNER_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.LIKES_YOU_MYLIKES_UPSELL_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)) {
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    public static void onBoostUpsellViewCreated(View view) {
+        if (view == null) return;
+        if (TinderSettings.isActive(TinderPatchFeature.BOOST_UPSELL_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)) {
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    public static boolean interceptBoostUpsellActivity(Activity activity) {
+        if (activity == null) return false;
+        if (TinderSettings.isActive(TinderPatchFeature.BOOST_UPSELL_REMOVER)
+                || TinderSettings.isActive(TinderPatchFeature.GOLD_PLATINUM_UPSELL_HIDER)) {
+            try {
+                activity.finish();
+                activity.overridePendingTransition(0, 0);
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void interceptBoostUpsellActivityVoid(Activity activity) {
+        interceptBoostUpsellActivity(activity);
+    }
+
+    public static boolean interceptConsentActivity(Activity activity) {
+        if (activity == null) return false;
+        if (TinderSettings.isActive(TinderPatchFeature.CONSENT_PROMPT_SKIPPER)) {
+            try {
+                activity.setResult(Activity.RESULT_OK);
+                activity.finish();
+                activity.overridePendingTransition(0, 0);
+            } catch (Throwable ignored) {}
+            return true;
+        }
+        return false;
+    }
+
+    public static void interceptConsentActivityVoid(Activity activity) {
+        interceptConsentActivity(activity);
+    }
+
+    public static boolean shouldDisableWebViewPreconnect() {
+        return TinderSettings.isActive(TinderPatchFeature.WEBVIEW_PRECONNECT_BLOCKER);
+    }
+
+    public static boolean resolveRewindEnabled(boolean stockEnabled) {
+        if (TinderSettings.isActive(TinderPatchFeature.UNLIMITED_REWIND_UNLOCKER)) {
+            return true;
+        }
+        return stockEnabled;
+    }
+
+    public static void onRewindButtonCreated(View view) {
+        TinderRuntime.enhanceRewindButton(view);
+    }
+
+    public static View.OnClickListener wrapRewindClickListener(View view, View.OnClickListener listener) {
+        return TinderRuntime.wrapRewindClickListener(view, listener);
+    }
 }

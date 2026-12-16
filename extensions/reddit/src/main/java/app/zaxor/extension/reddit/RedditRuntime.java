@@ -84,6 +84,8 @@ public final class RedditRuntime {
         if (app == null || initialized) return;
         initialized = true;
         RedditSettings.init(app);
+        RedditPowerToolsEngine.applyNetworkProxyPolicy();
+        RedditPowerToolsEngine.upgradeNotificationChannels(app);
         installShortcut(app);
         installClipboardGuard(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
@@ -168,11 +170,45 @@ public final class RedditRuntime {
             if (RedditSettings.isActive(RedditPatchFeature.REFRESH_120HZ)) {
                 requestHighestRefreshRate(activity, window);
             }
+            if (RedditSettings.isActive(RedditPatchFeature.TRANSPARENT_BARS_IMMERSIVE)) {
+                window.setStatusBarColor(Color.TRANSPARENT);
+                window.setNavigationBarColor(Color.TRANSPARENT);
+            }
+            String clsName = activity.getClass().getName();
+            if (RedditSettings.isActive(RedditPatchFeature.MEDIA_VIEWER_BLACK_LOCK)
+                    && (clsName.contains("Media") || clsName.contains("Gallery") || clsName.contains("Video"))) {
+                window.setBackgroundDrawable(new ColorDrawable(Color.BLACK));
+            }
+            installKeyCallbackWrapper(activity, window);
             AuroraBackExitGuard.sync(activity, RedditHooks::shouldInterceptBackPress, "Reddit");
             syncSavedImageAttributionPref(activity);
             syncScrollTopDoubleTapZone(activity);
             syncBedtimeDimmer(activity);
             syncFloatingPill(activity);
+            RedditPowerToolsEngine.syncParentCommentJumper(activity);
+            RedditPowerToolsEngine.syncFeedAutoScrollOverlay(activity);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void installKeyCallbackWrapper(final Activity activity, Window window) {
+        if (!RedditSettings.isActive(RedditPatchFeature.VOLUME_KEY_NAV)) return;
+        final Window.Callback orig = window.getCallback();
+        if (orig == null || orig.getClass().getName().contains("$Proxy")) return;
+        try {
+            Window.Callback wrapped = (Window.Callback) java.lang.reflect.Proxy.newProxyInstance(
+                    Window.Callback.class.getClassLoader(),
+                    new Class<?>[]{Window.Callback.class},
+                    (proxy, method, args) -> {
+                        if ("dispatchKeyEvent".equals(method.getName())
+                                && args != null && args.length == 1
+                                && args[0] instanceof android.view.KeyEvent) {
+                            if (RedditPowerToolsEngine.handleVolumeKeyNavigation(activity, (android.view.KeyEvent) args[0])) {
+                                return Boolean.TRUE;
+                            }
+                        }
+                        return method.invoke(orig, args);
+                    });
+            window.setCallback(wrapped);
         } catch (Throwable ignored) {}
     }
 
@@ -286,7 +322,11 @@ public final class RedditRuntime {
                 || RedditSettings.isActive(RedditPatchFeature.DISABLE_MIDSCROLL_REFRESH)
                 || RedditSettings.isActive(RedditPatchFeature.HIGH_CONTRAST_LINKS_QUOTES)
                 || RedditSettings.isActive(RedditPatchFeature.LONGFORM_READING_COMFORT)
-                || RedditSettings.isActive(RedditPatchFeature.COMPACT_MONOSPACE_READER);
+                || RedditSettings.isActive(RedditPatchFeature.COMPACT_MONOSPACE_READER)
+                || RedditSettings.isActive(RedditPatchFeature.COMMENT_RAINBOW_INDENT)
+                || RedditSettings.isActive(RedditPatchFeature.HIDE_HIGHLIGHTS_STREAMS)
+                || RedditSettings.isActive(RedditPatchFeature.HIDE_SEARCH_ASK_CLUTTER)
+                || RedditSettings.isActive(RedditPatchFeature.FINER_TEXT_AND_FONT);
     }
 
     private static void scheduleDeclutter(final Activity activity) {
@@ -366,6 +406,14 @@ public final class RedditRuntime {
         }
         if (RedditSettings.isActive(RedditPatchFeature.HIDE_RECENTLY_VISITED_SIDEBAR)
                 && lower.equals("recently visited")) {
+            return true;
+        }
+        if (RedditSettings.isActive(RedditPatchFeature.HIDE_HIGHLIGHTS_STREAMS)
+                && (lower.equals("community highlights") || lower.equals("happening now"))) {
+            return true;
+        }
+        if (RedditSettings.isActive(RedditPatchFeature.HIDE_SEARCH_ASK_CLUTTER)
+                && (lower.equals("people also search for") || lower.equals("ask reddit"))) {
             return true;
         }
         return RedditFeedFilterStudio.matchesTitleOrBodyText(raw);

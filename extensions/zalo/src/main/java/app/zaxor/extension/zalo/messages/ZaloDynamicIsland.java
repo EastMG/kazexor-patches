@@ -184,33 +184,26 @@ public final class ZaloDynamicIsland {
                 return notification;
             }
 
-            // #242: Because we already returned early above whenever API 36+ canPostPromoted() is
-            // false, reaching here means the user has ALREADY granted Magic Capsule / Live Updates
-            // permission (no system consent dialog can pop). Attach promoted metadata to ringing
-            // calls so swiping up the incoming call popup collapses cleanly into the Dynamic Island
-            // capsule, while still keeping the in-app overlay dismissed during ringing.
+            // #242: Keep ringing incoming calls untouched (never attach promoted metadata or
+            // in-app capsule during ringing) so MagicOS never pops a touch-locked permission prompt
+            // over full-screen incoming call UIs.
             boolean isRingingCall = isCall && (notification.fullScreenIntent != null
                     || !isOngoingCallStatus(notification, title, body));
             if (isRingingCall) {
-                extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
-                extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, true));
-                if (notification.tickerText == null || notification.tickerText.length() == 0) {
-                    notification.tickerText = title + ": " + body;
-                }
                 MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
                 return notification;
             }
 
-            // #242: Promote both calls and incoming messages into the system Dynamic Island /
-            // Magic Capsule once promoted permission is granted so heads-up message popups collapse
-            // into the capsule pill instead of disappearing into a plain status-bar icon.
-            extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
-            extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, isCall));
-            if (!isCall && Build.VERSION.SDK_INT >= 36) {
-                notification.flags |= Notification.FLAG_ONGOING_EVENT | Notification.FLAG_AUTO_CANCEL;
-            }
-            if (notification.tickerText == null || notification.tickerText.length() == 0) {
-                notification.tickerText = title + ": " + body;
+            // #242: Never attach promoted-ongoing metadata or FLAG_ONGOING_EVENT to message
+            // notifications that carry Inline Reply (RemoteInput) actions, because MagicOS /
+            // Android 16+ Live Update templates strip Quick Reply buttons from promoted notifications.
+            boolean inlineReply = hasInlineReply(notification);
+            if (!inlineReply) {
+                extras.putBoolean(EXTRA_REQUEST_PROMOTED_ONGOING, true);
+                extras.putCharSequence(EXTRA_SHORT_CRITICAL_TEXT, buildShortCriticalText(title, isCall));
+                if (notification.tickerText == null || notification.tickerText.length() == 0) {
+                    notification.tickerText = title + ": " + body;
+                }
             }
 
             // Issue #222: Once the user picks up a call (ZmInCallActivity / GroupCallActivity) or

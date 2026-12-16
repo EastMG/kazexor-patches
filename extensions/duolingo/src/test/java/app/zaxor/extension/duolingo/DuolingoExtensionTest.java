@@ -66,4 +66,37 @@ public class DuolingoExtensionTest {
         assertTrue(DuolingoLinkSanitizer.isSuspiciousPhishingUrl("https://xn--pypal-4ve.com/login"));
         assertFalse(DuolingoLinkSanitizer.isSuspiciousPhishingUrl("https://example.com/safe"));
     }
+
+    @Test
+    public void newCleanRoomHooksRespectDefaultOffAndActiveState() {
+        assertEquals(45, DuolingoHooks.resolveRampUpRemainingSeconds(45));
+        assertFalse(DuolingoHooks.shouldBlockDynamicAppIcon());
+        assertFalse(DuolingoHooks.shouldBlockScreenshotDetection());
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.UNLIMITED_RAMPUP_TIME.id);
+        assertEquals(45, DuolingoHooks.resolveRampUpRemainingSeconds(45));
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.UNLIMITED_RAMPUP_TIME, true);
+        assertEquals(999, DuolingoHooks.resolveRampUpRemainingSeconds(45));
+        assertEquals(1200, DuolingoHooks.resolveRampUpRemainingSeconds(1200));
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.DISABLE_DYNAMIC_APP_ICON.id);
+        assertFalse(DuolingoHooks.shouldBlockDynamicAppIcon());
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.DISABLE_DYNAMIC_APP_ICON, true);
+        assertTrue(DuolingoHooks.shouldBlockDynamicAppIcon());
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.PREVENT_SCREENSHOT_DETECTION.id);
+        assertFalse(DuolingoHooks.shouldBlockScreenshotDetection());
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.PREVENT_SCREENSHOT_DETECTION, true);
+        assertTrue(DuolingoHooks.shouldBlockScreenshotDetection());
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.REMOVE_LEAGUES.id);
+        assertFalse(DuolingoRuntime.shouldFilterText("Diamond League Leaderboard"));
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.REMOVE_LEAGUES, true);
+        assertTrue(DuolingoRuntime.shouldFilterText("Diamond League Leaderboard"));
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.HIDE_VIDEO_CALL_QUESTS.id);
+        assertFalse(DuolingoRuntime.shouldFilterText("Complete a Video Call with Lily"));
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.HIDE_VIDEO_CALL_QUESTS, true);
+        assertTrue(DuolingoRuntime.shouldFilterText("Complete a Video Call with Lily"));
+    }
 }

@@ -28,9 +28,14 @@ import app.zaxor.patches.capcut.shared.ensureCapCutAppCreateHook
 import app.zaxor.patches.capcut.shared.ensureCapCutSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.capcut.shared.ensureDefaultEpilogueGuardHook
 import app.zaxor.patches.capcut.shared.ensureExportLifecycleAndDeclutterHook
+import app.zaxor.patches.capcut.shared.ensureFunctionalNetworkHostsHook
+import app.zaxor.patches.capcut.shared.ensureInAppUpdateBlockerHook
+import app.zaxor.patches.capcut.shared.ensureLoginPromptBlockerHook
 import app.zaxor.patches.capcut.shared.ensureScrubHapticAndTemplateMuteHook
 import app.zaxor.patches.capcut.shared.ensureShareAndWebLinkSanitizerHook
 import app.zaxor.patches.capcut.shared.ensureSplashAndAdActivityHook
+import app.zaxor.patches.capcut.shared.ensureUnsafePackageModalBlockerHook
+import app.zaxor.patches.capcut.shared.ensureVpnAndProxyCompatibilityHook
 import app.zaxor.patches.capcut.shared.markCapCutFeatureApplied
 import org.w3c.dom.Element
 
@@ -79,6 +84,9 @@ val ccCommandHubSuitePatch = bytecodePatch(
     extendWith(EXTENSION_FILE)
     execute {
         ensureCapCutAppCreateHook()
+        ensureInAppUpdateBlockerHook()
+        ensureLoginPromptBlockerHook()
+        ensureUnsafePackageModalBlockerHook()
         markCapCutFeatureApplied(CapCutFeatureId.SETTINGS_HUB)
         markCapCutFeatureApplied(CapCutFeatureId.SPLASH_AD_SKIPPER)
         markCapCutFeatureApplied(CapCutFeatureId.CLEAN_ENDING_GUARD)
@@ -93,6 +101,9 @@ val ccCommandHubSuitePatch = bytecodePatch(
         markCapCutFeatureApplied(CapCutFeatureId.HIDE_COMMERCE_STORE_UPSELLS)
         markCapCutFeatureApplied(CapCutFeatureId.DISABLE_VIRAL_SOUND_SUGGEST)
         markCapCutFeatureApplied(CapCutFeatureId.HIDE_CAPTION_PAID_LABELS)
+        markCapCutFeatureApplied(CapCutFeatureId.IN_APP_UPDATE_BLOCKER)
+        markCapCutFeatureApplied(CapCutFeatureId.LOGIN_PROMPT_BLOCKER)
+        markCapCutFeatureApplied(CapCutFeatureId.UNSAFE_PACKAGE_MODAL_BLOCKER)
     }
 }
 
@@ -112,9 +123,13 @@ val ccPrivacyTelemetrySuitePatch = bytecodePatch(
         ensureSplashAndAdActivityHook()
         ensureCapCutSdkTelemetryAndAdShieldHook()
         ensureShareAndWebLinkSanitizerHook()
+        ensureVpnAndProxyCompatibilityHook()
+        ensureFunctionalNetworkHostsHook()
         markCapCutFeatureApplied(CapCutFeatureId.BIOMETRIC_VAULT_LOCK)
         markCapCutFeatureApplied(CapCutFeatureId.RECENTS_CAPTURE_SHIELD)
         markCapCutFeatureApplied(CapCutFeatureId.FLIP_TO_HIDE_CURTAIN)
+        markCapCutFeatureApplied(CapCutFeatureId.VPN_PROXY_COMPATIBILITY)
+        markCapCutFeatureApplied(CapCutFeatureId.FUNCTIONAL_HOSTS_ALLOWLIST)
     }
 }
 
@@ -283,5 +298,92 @@ val ccCustomLabelUpdateLockPatch = bytecodePatch(
     execute {
         markCapCutFeatureApplied(CapCutFeatureId.CUSTOM_APP_NAME)
         markCapCutFeatureApplied(CapCutFeatureId.PLAY_STORE_SHIELD)
+    }
+}
+
+// ── 7 / 8 · Locale Assets Slimmer (default = false) ──────────────────────────
+
+private val ccLocaleAssetsResourcePatch = resourcePatch {
+    val keepLocalesOpt = stringOption(
+        key = "keepLocales",
+        default = "en,vi",
+        title = "Locales to keep",
+        description = "Comma-separated locale codes to retain in assets/locales (en is always kept).",
+    )
+    execute {
+        val keep = (keepLocalesOpt.value ?: "en,vi")
+            .split(",")
+            .map { it.trim().lowercase() }
+            .filter { it.isNotEmpty() }
+            .toMutableSet()
+        keep += "en"
+        val localesDir = get("assets/locales")
+        if (localesDir.exists() && localesDir.isDirectory) {
+            localesDir.listFiles()?.forEach { file ->
+                if (file.isFile && file.name.endsWith(".json")) {
+                    val code = file.name.removeSuffix(".json").lowercase()
+                    val baseCode = code.substringBefore("-")
+                    if (code !in keep && baseCode !in keep) {
+                        file.delete()
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Suppress("unused")
+val ccLocaleAssetsSlimmerPatch = bytecodePatch(
+    name = "CapCut Locale Assets Slimmer",
+    description = "Removes unused language JSON files from assets/locales (keeping English and your selected locales) to reduce APK size.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_SETUP)
+    dependsOn(ccCommandHubSuitePatch, ccLocaleAssetsResourcePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.LOCALE_ASSETS_SLIMMER)
+    }
+}
+
+// ── 8 / 8 · Unused Native Libraries Slimmer (default = false) ────────────────
+
+private val ccUnusedNativeLibsResourcePatch = resourcePatch {
+    val keepAbisOpt = stringOption(
+        key = "keepAbis",
+        default = "arm64-v8a",
+        title = "ABIs to keep",
+        description = "Comma-separated native ABI folders to retain under lib/ (e.g. arm64-v8a).",
+    )
+    execute {
+        val keep = (keepAbisOpt.value ?: "arm64-v8a")
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+        val libDir = get("lib")
+        if (libDir.exists() && libDir.isDirectory) {
+            libDir.listFiles()?.forEach { abiDir ->
+                if (abiDir.isDirectory && abiDir.name !in keep) {
+                    abiDir.deleteRecursively()
+                }
+            }
+        }
+    }
+}
+
+@Suppress("unused")
+val ccUnusedNativeLibsSlimmerPatch = bytecodePatch(
+    name = "CapCut Unused Native Libraries Slimmer",
+    description = "Strips unused ABI directories under lib/ (keeping arm64-v8a by default) to shrink universal CapCut APKs.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_SETUP)
+    dependsOn(ccCommandHubSuitePatch, ccUnusedNativeLibsResourcePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markCapCutFeatureApplied(CapCutFeatureId.UNUSED_NATIVE_LIBS_SLIMMER)
     }
 }

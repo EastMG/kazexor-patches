@@ -292,6 +292,13 @@ internal object PatchFeatureId {
     const val PER_FRIEND_FOLDER_ORGANIZER = "per_friend_folder_organizer"
     const val MONTHLY_ARCHIVE_EXPORTER = "monthly_archive_exporter"
     const val SMART_STORAGE_AUTO_CLEANER = "smart_storage_auto_cleaner"
+    const val MULTI_WINDOW_SUPPORT = "multi_window_support"
+    const val MOTION_PHOTO_VIDEO_EXTRACTOR = "motion_photo_video_extractor"
+    const val CAMERA_ROLL_VIDEO_UPLOAD = "camera_roll_video_upload"
+    const val SETTINGS_PRIVACY_MASKER = "settings_privacy_masker"
+    const val CAMERA_FILM_STYLES = "camera_film_styles"
+    const val STREAK_COUNTER_SPOOFER = "streak_counter_spoofer"
+    const val MOMENT_TIME_SPOOFER = "moment_time_spoofer"
 }
 
 /** Option IDs matching `LocketPatchOption.id` in the Java extension (verified 1:1 by `ExtensionSyncTest`). */

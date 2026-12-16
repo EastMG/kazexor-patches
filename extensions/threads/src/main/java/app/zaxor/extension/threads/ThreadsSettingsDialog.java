@@ -48,14 +48,14 @@ public final class ThreadsSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "42 tính năng Clean-Room cho Threads 459.0.0.50.69: Gỡ l.threads.com & xmt=, Chặn GPS chính xác & Tải Media HD",
-                        "Xóa sạch EXIF/GPS ảnh JPEG, Tường lửa Tigon & XAnalytics, Nền đen OLED & 120Hz",
+                        "66 tính năng Clean-Room cho Threads 459.0.0.50.69: Chặn Ad-ID, Sửa lỗi ký lại & thông báo, Chặn phát hiện chụp màn hình, SIM Spoofer",
+                        "Tắt Autoplay/Looping video, Ảnh HD tối đa, Floating Tab Bar, Giữ để Đăng lại, Lọc bình luận & Tin cậy chứng chỉ CA",
                         "100% không cần Root, hỗ trợ cài song song Threads X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "42 Clean-Room controls for Threads 459.0.0.50.69: l.threads.com & xmt= Sanitizer, Location Guard & HD Media Vault",
-                        "Lossless JPEG EXIF/GPS Scrubber, Tigon & XAnalytics Firewall, OLED Pure Black & 120Hz",
+                        "66 Clean-Room controls for Threads 459.0.0.50.69: Zero Ad-ID, Re-Signed Integrity & Push Fix, Anti-Screenshot, SIM Spoofer",
+                        "Video Autoplay/Looping Control, Max HD Image Quality, Floating Tab Bar, Hold-to-Repost, Comment Filter & Trust User CA",
                         "100% non-root architecture with Side-by-Side Clone coexistence"
                 };
         return new AuroraTokens.BrandSpec(
@@ -166,6 +166,25 @@ public final class ThreadsSettingsDialog {
                     1, v -> showSpoilerKeywordsDialog(activity, vi)));
         }
 
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.FILTER_COMMENTS)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    vi ? "💬 Chỉnh từ khóa lọc bình luận (Comment Filter)" : "💬 Edit Comment & Reply Filter Keywords",
+                    1, v -> showCommentFilterDialog(activity, vi)));
+        }
+
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.SPOOF_SIM_REGION)) {
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    (vi ? "🌍 Chọn vùng SIM giả lập: " : "🌍 Set Spoofed SIM Region: ") + ThreadsSettings.getSimRegionIso().toUpperCase(java.util.Locale.US),
+                    1, v -> showSimRegionDialog(activity, vi)));
+        }
+
+        if (ThreadsSettings.isApplied(ThreadsPatchFeature.CUSTOM_TYPOGRAPHY)) {
+            String[] fontNames = {"Default", "Serif", "Monospace", "Condensed"};
+            content.addView(AuroraComponents.makeButton(activity, p,
+                    (vi ? "🔤 Phông chữ hiển thị: " : "🔤 Typography Style: ") + fontNames[ThreadsSettings.getFontStyle()],
+                    1, v -> showFontStyleDialog(activity, vi)));
+        }
+
         content.addView(AuroraComponents.makeButton(activity, p,
                 vi ? "🧪 Mở Menu Ẩn Threads Compose Playground & DevTool" : "🧪 Open Hidden Threads Playground & DevTool",
                 1, v -> {
@@ -270,6 +289,49 @@ public final class ThreadsSettingsDialog {
                     Toast.makeText(activity, vi ? "Đã lưu từ khóa ẩn Spoiler" : "Saved spoiler keywords", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                .show();
+    }
+
+    private static void showCommentFilterDialog(final Activity activity, final boolean vi) {
+        final EditText input = new EditText(activity);
+        input.setHint(vi ? "vd: crypto, giveaway, spam" : "e.g. crypto, giveaway, spam");
+        input.setText(ThreadsSettings.getCommentFilterKeywords());
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Từ khóa lọc bình luận (cách nhau dấu phẩy)" : "Comment Filter Keywords (comma-separated)")
+                .setView(input)
+                .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
+                    ThreadsSettings.setCommentFilterKeywords(input.getText() != null ? input.getText().toString() : "");
+                    Toast.makeText(activity, vi ? "Đã lưu bộ lọc bình luận" : "Saved comment filter keywords", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                .show();
+    }
+
+    private static void showSimRegionDialog(final Activity activity, final boolean vi) {
+        final String[] codes = {"us", "jp", "gb", "kr", "vn", "de", "sg"};
+        final String[] labels = {"US (United States)", "JP (Japan)", "GB (United Kingdom)", "KR (South Korea)", "VN (Vietnam)", "DE (Germany)", "SG (Singapore)"};
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Chọn quốc gia SIM giả lập" : "Select Spoofed SIM Region")
+                .setItems(labels, (d, which) -> {
+                    ThreadsSettings.setSimRegionIso(codes[which]);
+                    Toast.makeText(activity, "SIM: " + codes[which].toUpperCase(java.util.Locale.US), Toast.LENGTH_SHORT).show();
+                })
+                .show();
+    }
+
+    private static void showFontStyleDialog(final Activity activity, final boolean vi) {
+        final String[] labels = {
+                vi ? "Mặc định hệ thống" : "System Default",
+                "Serif",
+                "Monospace",
+                "Sans-Serif Condensed"
+        };
+        new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Chọn phông chữ Threads" : "Select Threads Typography")
+                .setItems(labels, (d, which) -> {
+                    ThreadsSettings.setFontStyle(which);
+                    Toast.makeText(activity, labels[which], Toast.LENGTH_SHORT).show();
+                })
                 .show();
     }
 }

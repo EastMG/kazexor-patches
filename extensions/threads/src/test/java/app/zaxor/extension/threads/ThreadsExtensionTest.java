@@ -27,7 +27,7 @@ public class ThreadsExtensionTest {
 
     @Test
     public void floatingPillDefaultsOffAndUnappliedFeaturesStayInactive() {
-        assertEquals(42, ThreadsPatchFeature.values().length);
+        assertEquals(66, ThreadsPatchFeature.values().length);
         assertFalse(ThreadsSettings.isFloatingPillEnabled());
         assertFalse(ThreadsSettings.isApplied(ThreadsPatchFeature.TELEMETRY_SHIELD));
         assertFalse(ThreadsSettings.isActive(ThreadsPatchFeature.TELEMETRY_SHIELD));
@@ -73,5 +73,25 @@ public class ThreadsExtensionTest {
         assertEquals(adUrl, ThreadsHooks.filterTigonUrl(adUrl));
         ThreadsSettings.markApplied(ThreadsPatchFeature.META_AI_DECLUTTER.id);
         assertEquals("https://127.0.0.1:9/x0r-blocked", ThreadsHooks.filterTigonUrl(adUrl));
+    }
+
+    @Test
+    public void expansionHooksHandleSimRegionMaxQualityAndScreenshotShield() {
+        assertEquals("", ThreadsHooks.interceptSimCountryIso(null));
+        assertFalse(ThreadsHooks.shouldSuppressAdvertisingId());
+        assertFalse(ThreadsHooks.shouldBlockScreenshotDetection());
+
+        ThreadsSettings.markApplied(ThreadsPatchFeature.ZERO_AD_ID.id);
+        assertTrue(ThreadsHooks.shouldSuppressAdvertisingId());
+
+        ThreadsSettings.markApplied(ThreadsPatchFeature.DISABLE_SCREENSHOT_DETECTION.id);
+        assertTrue(ThreadsHooks.shouldBlockScreenshotDetection());
+
+        String thumbUrl = "https://scontent.cdninstagram.com/v/t51.2885-19/s150x150/avatar.jpg";
+        assertEquals("https://scontent.cdninstagram.com/v/t51.2885-19/avatar.jpg",
+                ThreadsHooks.upgradeToFullResUrl(thumbUrl));
+        ThreadsSettings.markApplied(ThreadsPatchFeature.MAX_IMAGE_QUALITY.id);
+        assertEquals("https://scontent.cdninstagram.com/v/t51.2885-19/avatar.jpg",
+                ThreadsHooks.filterTigonUrl(thumbUrl));
     }
 }

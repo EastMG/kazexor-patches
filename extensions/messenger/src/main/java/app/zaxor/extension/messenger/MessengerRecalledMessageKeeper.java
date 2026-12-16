@@ -643,6 +643,11 @@ public final class MessengerRecalledMessageKeeper {
                 MessengerRecalledVaultStore.findRecalledOrSnapshot(msgId, offlineId);
 
         if (liveVsb == null && stored == null) {
+            String claimId = !msgId.isEmpty() ? msgId : offlineId;
+            stored = MessengerRecalledVaultStore.claimInboxFallbackForThread(safeCurrentThreadKey(), claimId);
+        }
+
+        if (liveVsb == null && stored == null) {
             return tombstoneVsb;
         }
 

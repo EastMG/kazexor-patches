@@ -14,6 +14,7 @@ package app.zaxor.patches.duolingo
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_DECLUTTER
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.duolingo.shared.DuolingoConstants.CATEGORY_SETUP
@@ -26,8 +27,12 @@ import app.zaxor.patches.duolingo.shared.DuolingoConstants.SETTINGS_ACTIVITY_CLA
 import app.zaxor.patches.duolingo.shared.DuolingoFeatureId
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAdActivityHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoLeagueAndVideoCallHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLearnerErgonomicsHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoProgressBarHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoRampUpAndSessionEndHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoSdkTelemetryAndAdShieldHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoStaticIconAndScreenshotShieldHook
 import app.zaxor.patches.duolingo.shared.markDuolingoFeatureApplied
 import org.w3c.dom.Element
 
@@ -208,6 +213,88 @@ val dlLearnerErgonomicsStudioPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.STUDY_POMODORO_TIMER)
         markDuolingoFeatureApplied(DuolingoFeatureId.AUTO_FOCUS_KEYBOARD_STUDY)
         markDuolingoFeatureApplied(DuolingoFeatureId.REDUCE_CELEBRATION_LAG)
+    }
+}
+
+// ── 7 / 12 · Timed Ramp-Up & Session-End Studio ──────────────────────────────
+
+@Suppress("unused")
+val dlTimedRampUpAndSessionEndPatch = bytecodePatch(
+    name = "Duolingo Timed Ramp-Up & Session-End Studio",
+    description = "Extends Ramp-Up & Match Madness timers, enables instant Continue/action buttons on lesson-end screens, and skips non-essential post-lesson promo screens.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoRampUpAndSessionEndHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.UNLIMITED_RAMPUP_TIME)
+        markDuolingoFeatureApplied(DuolingoFeatureId.INSTANT_LESSON_END_BUTTONS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.SKIP_SESSION_END_SCREENS)
+    }
+}
+
+// ── 8 / 12 · Linear & Non-Rive Progress Bar ──────────────────────────────────
+
+@Suppress("unused")
+val dlLinearNonRiveProgressBarPatch = bytecodePatch(
+    name = "Duolingo Linear & Non-Rive Progress Bar",
+    description = "Replaces the Rive animated lesson progress bar with the lightweight Android bar, forces linear interpolation, and normalizes constant-speed progress transitions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoProgressBarHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.DISABLE_RIVE_PROGRESS_BAR)
+        markDuolingoFeatureApplied(DuolingoFeatureId.LINEAR_LESSON_PROGRESS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.CONSTANT_SPEED_LESSON_PROGRESS)
+    }
+}
+
+// ── 9 / 12 · League & Video Call Declutter ───────────────────────────────────
+
+@Suppress("unused")
+val dlLeagueAndVideoCallDeclutterPatch = bytecodePatch(
+    name = "Duolingo League & Video Call Declutter",
+    description = "Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoLeagueAndVideoCallHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.REMOVE_LEAGUES)
+        markDuolingoFeatureApplied(DuolingoFeatureId.BLOCK_LEAGUES_NOTIFICATIONS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDE_VIDEO_CALL_QUESTS)
+        markDuolingoFeatureApplied(DuolingoFeatureId.REMOVE_VIDEO_CALL_PATH_NODES)
+        markDuolingoFeatureApplied(DuolingoFeatureId.REMOVE_VIDEO_CALLS)
+    }
+}
+
+// ── 10 / 12 · Static Icon, Debug & Screenshot Shield ─────────────────────────
+
+@Suppress("unused")
+val dlStaticIconDebugAndScreenshotPatch = bytecodePatch(
+    name = "Duolingo Static Icon, Debug & Screenshot Shield",
+    description = "Locks the launcher app icon against dynamic streak-guilt swaps, blocks Android 14+ screenshot detection callbacks, and unlocks Duolingo's internal Debug Menu launcher.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoStaticIconAndScreenshotShieldHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.DISABLE_DYNAMIC_APP_ICON)
+        markDuolingoFeatureApplied(DuolingoFeatureId.PREVENT_SCREENSHOT_DETECTION)
+        markDuolingoFeatureApplied(DuolingoFeatureId.ENABLE_DEBUG_MODE)
     }
 }
 

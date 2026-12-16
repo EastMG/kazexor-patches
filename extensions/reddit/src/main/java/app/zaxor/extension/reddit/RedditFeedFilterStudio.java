@@ -192,14 +192,18 @@ public final class RedditFeedFilterStudio {
         boolean hidePromoted = RedditSettings.isActive(RedditPatchFeature.PROMOTED_FILTER);
         boolean hideRecommended = RedditSettings.isActive(RedditPatchFeature.RECOMMENDED_AI_HIDER);
         boolean customFilter = hasActiveCustomRules();
-        if (!hidePromoted && !hideRecommended && !customFilter) {
+        boolean blockNsfw = RedditSettings.isActive(RedditPatchFeature.STRICT_NSFW_BLOCKER);
+        boolean hideRead = RedditSettings.isActive(RedditPatchFeature.HIDE_READ_POSTS);
+        boolean hideCrosspost = RedditSettings.isActive(RedditPatchFeature.HIDE_CROSSPOSTS);
+        if (!hidePromoted && !hideRecommended && !customFilter && !blockNsfw && !hideRead && !hideCrosspost) {
             return false;
         }
         Boolean cached = LINK_DECISION_CACHE.get(link);
         if (cached != null) {
             return cached.booleanValue();
         }
-        boolean suppress = evaluateLinkUncached(link, hidePromoted, hideRecommended, customFilter);
+        boolean suppress = evaluateLinkUncached(
+                link, hidePromoted, hideRecommended, customFilter, blockNsfw, hideRead, hideCrosspost);
         LINK_DECISION_CACHE.put(link, Boolean.valueOf(suppress));
         return suppress;
     }
@@ -208,12 +212,37 @@ public final class RedditFeedFilterStudio {
             Object link,
             boolean hidePromoted,
             boolean hideRecommended,
-            boolean customFilter
+            boolean customFilter,
+            boolean blockNsfw,
+            boolean hideRead,
+            boolean hideCrosspost
     ) {
         Class<?> cls = link.getClass();
         if (hidePromoted) {
             Object promoted = invokeZeroArg(cls, link, "getPromoted");
             if (Boolean.TRUE.equals(promoted)) {
+                return true;
+            }
+        }
+        if (blockNsfw) {
+            Object over18 = invokeZeroArg(cls, link, "getOver18");
+            if (Boolean.TRUE.equals(over18)) {
+                return true;
+            }
+        }
+        if (hideRead) {
+            Object isRead = invokeZeroArg(cls, link, "isRead");
+            if (Boolean.TRUE.equals(isRead)) {
+                return true;
+            }
+        }
+        if (hideCrosspost) {
+            Object crosspostParent = invokeZeroArg(cls, link, "getCrosspostParentId");
+            if (crosspostParent != null && !String.valueOf(crosspostParent).isEmpty()) {
+                return true;
+            }
+            Object isCrosspost = invokeZeroArg(cls, link, "isCrosspost");
+            if (Boolean.TRUE.equals(isCrosspost)) {
                 return true;
             }
         }

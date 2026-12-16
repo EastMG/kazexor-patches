@@ -57,6 +57,7 @@ public final class BookingRuntime {
     private static final String SETTINGS_URI = "zaxor-booking://settings";
     private static final String SHORTCUT_ID = "zaxor_booking_settings";
     private static final String TAG_PILL = "zaxor_bk_floating_pill";
+    private static final String TAG_INSPECT_CHIP = "zaxor_bk_property_inspect_chip";
     private static final String TAG_DIMMER = "zaxor_bk_bedtime_dimmer";
     private static final String TAG_PANIC = "zaxor_bk_panic_veil";
 
@@ -118,12 +119,16 @@ public final class BookingRuntime {
                 registerFlipGuard(activity);
                 maybeAutoSanitizeClipboard(activity);
                 String cls = activity.getClass().getName();
+                if (cls.contains("PropertyPageActivity")) {
+                    BookingPropertyIntel.captureFromPropertyActivity(activity);
+                    syncPropertyInspectChip(activity);
+                }
                 if (cls.contains("Settings") && !cls.contains("BookingSettingsActivity")) {
                     attachExclusiveSettingsEntry(activity);
                 }
                 if (!isPaymentOrSecurityProtectedActivity(activity) && !(activity instanceof BookingSettingsActivity)) {
                     AuroraBackExitGuard.sync(activity, BookingHooks::shouldInterceptBackPress, "Booking.com");
-                    if (cls.contains("HomeActivity") || cls.contains("Search") || cls.contains("Hotel")) {
+                    if (cls.contains("HomeActivity") || cls.contains("Search") || cls.contains("Hotel") || cls.contains("PropertyPage")) {
                         syncFloatingPill(activity);
                         scheduleDeclutter(activity);
                     }
@@ -192,8 +197,20 @@ public final class BookingRuntime {
                     || BookingAppLock.isLocked()
                     || tripVaultLock) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-            } else if (!isPaymentOrSecurityProtectedActivity(activity)) {
+            } else if (BookingSettings.isActive(BookingPatchFeature.UNRESTRICTED_SCREENSHOTS)
+                    || !isPaymentOrSecurityProtectedActivity(activity)) {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            }
+
+            if (BookingSettings.isActive(BookingPatchFeature.FOLLOW_SYSTEM_THEME)) {
+                try {
+                    Class<?> appCompat = app.zaxor.aurora.AuroraReflectCache.findClass(
+                            activity.getClassLoader(), "androidx.appcompat.app.AppCompatDelegate");
+                    if (appCompat != null) {
+                        app.zaxor.aurora.AuroraReflectCache.invokeStatic(
+                                appCompat, "setDefaultNightMode", new Class<?>[]{int.class}, -1);
+                    }
+                } catch (Throwable ignored) {}
             }
 
             boolean tripCheckInAwake = isTripConfirmationScreen(activity)
@@ -332,6 +349,48 @@ public final class BookingRuntime {
         lp.topMargin = Math.round(88 * activity.getResources().getDisplayMetrics().density);
         lp.rightMargin = Math.round(12 * activity.getResources().getDisplayMetrics().density);
         root.addView(pill, lp);
+    }
+
+    public static void syncPropertyInspectChip(final Activity activity) {
+        if (activity == null || activity.getWindow() == null) return;
+        View decor = activity.getWindow().getDecorView();
+        if (!(decor instanceof ViewGroup)) return;
+        ViewGroup root = (ViewGroup) decor;
+        View existing = root.findViewWithTag(TAG_INSPECT_CHIP);
+        boolean shouldShow = !BookingSettings.isSafeMode()
+                && !isPaymentOrSecurityProtectedActivity(activity)
+                && (BookingSettings.isActive(BookingPatchFeature.CROSSED_OUT_PRICE_AUDIT)
+                || BookingSettings.isActive(BookingPatchFeature.MULTI_SITE_PRICE_COMPARE)
+                || BookingSettings.isActive(BookingPatchFeature.LOCAL_PRICE_WATCH)
+                || BookingSettings.isActive(BookingPatchFeature.HOTEL_DIRECT_CONTACT)
+                || BookingSettings.isActive(BookingPatchFeature.REVIEW_TRUST_AUDIT));
+        if (!shouldShow) {
+            if (existing != null) root.removeView(existing);
+            return;
+        }
+        if (existing != null) return;
+        TextView chip = new TextView(activity);
+        chip.setTag(TAG_INSPECT_CHIP);
+        chip.setText(BookingSettings.isVietnamese() ? "🔍 Soi Giá" : "🔍 Audit");
+        chip.setTextColor(Color.WHITE);
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        float d = activity.getResources().getDisplayMetrics().density;
+        chip.setPadding(Math.round(11 * d), Math.round(6 * d), Math.round(11 * d), Math.round(6 * d));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xDD003580);
+        bg.setStroke(Math.round(1 * d), 0xAA006CE4);
+        bg.setCornerRadius(999f);
+        chip.setBackground(bg);
+        chip.setOnClickListener(v -> {
+            BookingPropertyIntel.captureFromPropertyActivity(activity);
+            BookingPropertyIntel.showPropertyInspector(activity);
+        });
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.END);
+        lp.bottomMargin = Math.round(92 * d);
+        lp.rightMargin = Math.round(14 * d);
+        root.addView(chip, lp);
     }
 
     private static void attachExclusiveSettingsEntry(final Activity activity) {

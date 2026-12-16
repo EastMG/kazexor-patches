@@ -27,6 +27,7 @@ import app.zaxor.patches.reddit.shared.RedditConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.reddit.shared.RedditFeatureId
 import app.zaxor.patches.reddit.shared.ensureRedditAppCreateHook
 import app.zaxor.patches.reddit.shared.ensureRedditBrowserHook
+import app.zaxor.patches.reddit.shared.ensureRedditExtendedModelAndFeedHooks
 import app.zaxor.patches.reddit.shared.ensureRedditFeedAndCommentFilterHook
 import app.zaxor.patches.reddit.shared.ensureRedditMediaAndShareHook
 import app.zaxor.patches.reddit.shared.ensureRedditScreenshotAndShakeSilencerHook
@@ -320,5 +321,210 @@ val rdCustomLabelUpdateLockPatch = bytecodePatch(
     execute {
         markRedditFeatureApplied(RedditFeatureId.CUSTOM_APP_NAME)
         markRedditFeatureApplied(RedditFeatureId.PLAY_STORE_SHIELD)
+    }
+}
+
+// ── 9 / 18 · Comment Thread Rainbow & Collapse Suite ─────────────────────────
+
+@Suppress("unused")
+val rdCommentThreadRainbowSuitePatch = bytecodePatch(
+    name = "Reddit Comment Thread Rainbow & Collapse Suite",
+    description = "Renders rainbow comment depth guide bars, supports auto-collapsing or remembering collapsed comment threads, adds a floating parent-comment jumper, and enables one-tap clean text copy.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditFeedAndCommentFilterHook()
+        ensureRedditExtendedModelAndFeedHooks()
+        markRedditFeatureApplied(RedditFeatureId.COMMENT_RAINBOW_INDENT)
+        markRedditFeatureApplied(RedditFeatureId.COLLAPSE_ALL_COMMENTS)
+        markRedditFeatureApplied(RedditFeatureId.REMEMBER_COLLAPSED_COMMENTS)
+        markRedditFeatureApplied(RedditFeatureId.PARENT_COMMENT_JUMPER)
+        markRedditFeatureApplied(RedditFeatureId.QUICK_COPY_TEXT)
+    }
+}
+
+// ── 10 / 18 · Gesture, Volume & Auto-Scroll Navigation ───────────────────────
+
+@Suppress("unused")
+val rdGestureVolumeAutoScrollPatch = bytecodePatch(
+    name = "Reddit Gesture, Volume & Auto-Scroll Navigation",
+    description = "Adds double-tap card upvoting, volume-key post/comment stepping, hands-free feed auto-scroll with speed control, post-detail swipe guard, and full-screen reply comfort.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.DOUBLE_TAP_UPVOTE)
+        markRedditFeatureApplied(RedditFeatureId.VOLUME_KEY_NAV)
+        markRedditFeatureApplied(RedditFeatureId.FEED_AUTO_SCROLL)
+        markRedditFeatureApplied(RedditFeatureId.POST_DETAIL_SWIPE_GUARD)
+        markRedditFeatureApplied(RedditFeatureId.FULLSCREEN_REPLY_COMPACT)
+    }
+}
+
+// ── 11 / 18 · Feed Read-State, Crosspost & Score Declutter ───────────────────
+
+@Suppress("unused")
+val rdFeedReadCrosspostDeclutterPatch = bytecodePatch(
+    name = "Reddit Feed Read-State, Crosspost & Score Declutter",
+    description = "Hides already-read posts, crosspost cards, view/share/upvote counts, noisy flairs/badges, community highlights, live streams, and nagging banners.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditFeedAndCommentFilterHook()
+        ensureRedditExtendedModelAndFeedHooks()
+        markRedditFeatureApplied(RedditFeatureId.HIDE_READ_POSTS)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_CROSSPOSTS)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_METRICS_AND_COUNTS)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_FLAIRS_AND_BADGES)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_HIGHLIGHTS_STREAMS)
+    }
+}
+
+// ── 12 / 18 · Navigation Bar & Feed Position Lock ────────────────────────────
+
+@Suppress("unused")
+val rdNavBarAndFeedLockPatch = bytecodePatch(
+    name = "Reddit Navigation Bar & Feed Position Lock",
+    description = "Customizes bottom navigation tabs, pins the bottom bar against auto-hide, blocks background feed auto-refresh to preserve scroll position, configures launch tab, and cleans search bar clutter.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditExtendedModelAndFeedHooks()
+        markRedditFeatureApplied(RedditFeatureId.CUSTOMIZE_BOTTOM_NAV)
+        markRedditFeatureApplied(RedditFeatureId.PIN_BOTTOM_NAV_BAR)
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_FEED_AUTO_REFRESH)
+        markRedditFeatureApplied(RedditFeatureId.LAUNCH_TAB_AND_R_ALL)
+        markRedditFeatureApplied(RedditFeatureId.HIDE_SEARCH_ASK_CLUTTER)
+    }
+}
+
+// ── 13 / 18 · Media Viewer, Gallery & Redgifs Saver ──────────────────────────
+
+@Suppress("unused")
+val rdMediaViewerGallerySaverPatch = bytecodePatch(
+    name = "Reddit Media Viewer, Gallery & Redgifs Saver",
+    description = "Applies pure black media viewer backgrounds, locks swiping within the current subreddit, enables batch gallery & Redgifs audio saving, constrains feed media height, and stops video autoplay.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditMediaAndShareHook()
+        markRedditFeatureApplied(RedditFeatureId.MEDIA_VIEWER_BLACK_LOCK)
+        markRedditFeatureApplied(RedditFeatureId.GALLERY_AND_REDGIFS_SAVER)
+        markRedditFeatureApplied(RedditFeatureId.FEED_MEDIA_SIZE_CONTROL)
+        markRedditFeatureApplied(RedditFeatureId.DISABLE_VIDEO_AUTOPLAY)
+    }
+}
+
+// ── 14 / 18 · Mature Content & NSFW Policy Shield ────────────────────────────
+
+@Suppress("unused")
+val rdMatureNsfwPolicyShieldPatch = bytecodePatch(
+    name = "Reddit Mature Content & NSFW Policy Shield",
+    description = "Bypasses repetitive 18+ mature-content confirmation sheets or optionally enforces a strict client-side NSFW content blocker across feeds and search.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditFeedAndCommentFilterHook()
+        markRedditFeatureApplied(RedditFeatureId.SKIP_MATURE_GATE)
+        markRedditFeatureApplied(RedditFeatureId.STRICT_NSFW_BLOCKER)
+    }
+}
+
+// ── 15 / 18 · Inline Translator & Deleted Post Vault ─────────────────────────
+
+@Suppress("unused")
+val rdTranslatorAndDeletedVaultPatch = bytecodePatch(
+    name = "Reddit Inline Translator & Deleted Post Vault",
+    description = "Provides inline translation for posts and comments, caches viewed bodies locally to recover deleted/removed content, and surfaces selftext previews in home feeds.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureRedditExtendedModelAndFeedHooks()
+        markRedditFeatureApplied(RedditFeatureId.AUTO_TRANSLATE_CONTENT)
+        markRedditFeatureApplied(RedditFeatureId.RECOVER_DELETED_CONTENT)
+        markRedditFeatureApplied(RedditFeatureId.SHOW_FEED_SELFTEXT_FLAIRS)
+    }
+}
+
+// ── 16 / 18 · User Insights & Hidden Profile Search ──────────────────────────
+
+@Suppress("unused")
+val rdUserInsightsAndProfilePatch = bytecodePatch(
+    name = "Reddit User Insights & Hidden Profile Search",
+    description = "Displays compact account-insight pills beside comment authors and enables searching hidden/curated user profiles with private account-switcher mode.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.USER_INSIGHTS_PILLS)
+        markRedditFeatureApplied(RedditFeatureId.SEARCH_HIDDEN_PROFILES)
+    }
+}
+
+// ── 17 / 18 · Typography, Edge-to-Edge & Tablet Grid ─────────────────────────
+
+@Suppress("unused")
+val rdTypographyEdgeToEdgeTabletPatch = bytecodePatch(
+    name = "Reddit Typography, Edge-to-Edge & Tablet Grid",
+    description = "Unlocks granular text-size scaling and system font overrides, transparent status/navigation bars with immersive mode, and multi-column tablet/side-panel layouts.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.FINER_TEXT_AND_FONT)
+        markRedditFeatureApplied(RedditFeatureId.TRANSPARENT_BARS_IMMERSIVE)
+        markRedditFeatureApplied(RedditFeatureId.TABLET_GRID_SIDE_PANEL)
+    }
+}
+
+// ── 18 / 18 · Network Proxy, QUIC & Notification Tuner ───────────────────────
+
+@Suppress("unused")
+val rdNetworkProxyNotificationTunerPatch = bytecodePatch(
+    name = "Reddit Network Proxy, QUIC & Notification Tuner",
+    description = "Configures custom HTTP/SOCKS proxy & API rerouting with QUIC control, upgrades notification channels for Phone Link reliability, and unlocks internal debug flags & local crash logs.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_SETUP)
+    dependsOn(rdCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        markRedditFeatureApplied(RedditFeatureId.NETWORK_PROXY_AND_QUIC)
+        markRedditFeatureApplied(RedditFeatureId.NOTIFICATION_PHONELINK_FIX)
+        markRedditFeatureApplied(RedditFeatureId.DEBUG_FLAGS_CRASH_LOG)
     }
 }

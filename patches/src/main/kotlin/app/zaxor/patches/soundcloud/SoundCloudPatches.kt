@@ -26,11 +26,15 @@ import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.PACKAGE_NAME
 import app.zaxor.patches.soundcloud.shared.SoundCloudConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.soundcloud.shared.SoundCloudFeatureId
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAdActivityHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAndroidAutoHomeHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudAppCreateHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudCastAndInboxDeclutterHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudConsentSuppressorHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudExoPlayerAudioStudioHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudShareWaveformAndStreamHook
 import app.zaxor.patches.soundcloud.shared.ensureSoundCloudUpsellBannerHook
+import app.zaxor.patches.soundcloud.shared.ensureSoundCloudWaveformAndTabBarVisualHook
 import app.zaxor.patches.soundcloud.shared.markSoundCloudFeatureApplied
 import org.w3c.dom.Element
 
@@ -317,5 +321,101 @@ val scCleanStreamWaveformIconStudioPatch = bytecodePatch(
         markSoundCloudFeatureApplied(SoundCloudFeatureId.STREAM_REPOST_DECLUTTER)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.DUPLICATE_REPOST_DEDUP)
         markSoundCloudFeatureApplied(SoundCloudFeatureId.CLEAN_TRACK_SHARE_URL)
+    }
+}
+
+// ── 9 / 13 · OneTrust Consent & CMP Suppressor (default = true) ──────────────
+
+@Suppress("unused")
+val scConsentSuppressorPatch = bytecodePatch(
+    name = "SoundCloud OneTrust Consent & CMP Suppressor",
+    description = "Hooks OTPublishersHeadlessSDK to suppress repetitive OneTrust GDPR/CMP consent banners and startup dialogs.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_PRIVACY)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudConsentSuppressorHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CONSENT_POPUP_SUPPRESSOR)
+    }
+}
+
+// ── 10 / 13 · Cast & Inbox Toolbar Declutter (default = true) ────────────────
+
+@Suppress("unused")
+val scCastInboxDeclutterPatch = bytecodePatch(
+    name = "SoundCloud Cast & Inbox Toolbar Declutter",
+    description = "Hooks DefaultCastButtonInstaller and TitleBarInboxView to let you hide the Chromecast and Messages/Inbox toolbar icons live inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_DECLUTTER)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudCastAndInboxDeclutterHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_CAST_ICON)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.HIDE_MESSAGE_ICON)
+    }
+}
+
+// ── 11 / 13 · Android Auto Home Feed Unlocker (default = true) ───────────────
+
+@Suppress("unused")
+val scAndroidAutoHomePatch = bytecodePatch(
+    name = "SoundCloud Android Auto Home Feed Unlocker",
+    description = "Hooks DefaultMediaBrowserCatalog to expose Discovery, Stream, and Library shelves as the Android Auto MediaBrowser root.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudAndroidAutoHomeHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.ANDROID_AUTO_HOME)
+    }
+}
+
+// ── 12 / 13 · Material You, Accent & Liquid Glass Studio (default = true) ────
+
+@Suppress("unused")
+val scMaterialYouGlassStudioPatch = bytecodePatch(
+    name = "SoundCloud Material You, Accent & Liquid Glass Studio",
+    description = "Unlocks Android 12+ Material You Monet theming, custom Studio Accent colors, Smooth 120Hz anti-aliased Waveform, Liquid Glass Tab Bar, and Glass Mini-Player Widget.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudWaveformAndTabBarVisualHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.MATERIAL_YOU_THEME)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.CUSTOM_ACCENT_COLOR)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.SMOOTH_WAVEFORM)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.LIQUID_GLASS_TAB_BAR)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.GLASS_PLAYER_WIDGET)
+    }
+}
+
+// ── 13 / 13 · Realtime Visualizer & Synced Lyrics Studio (default = true) ────
+
+@Suppress("unused")
+val scVisualizerLyricsStudioPatch = bytecodePatch(
+    name = "SoundCloud Realtime Visualizer & Synced Lyrics Studio",
+    description = "Adds a 24-band realtime audio spectrum visualizer above the mini-player and a draggable Liquid Glass synced karaoke lyrics overlay.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(scCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureSoundCloudExoPlayerAudioStudioHook()
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.REALTIME_VISUALIZER)
+        markSoundCloudFeatureApplied(SoundCloudFeatureId.SYNCED_LYRICS_OVERLAY)
     }
 }
