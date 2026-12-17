@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-17T11:26:01.635013+00:00",
+  "generatedUtc": "2026-12-17T22:34:44.874052+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "catalogVersion": "1.154.0-dev.2",
+  "catalogVersion": "1.154.0-dev.8",
   "summary": {
     "totalApps": 18,
-    "totalPatches": 981,
+    "totalPatches": 1001,
     "singleTargetPerAppEnforced": true,
     "reaVerifiedApps": 18,
-    "deviceVerifiedApps": 9
+    "deviceVerifiedApps": 8
   },
   "apps": [
     {
@@ -95,7 +95,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 13,
+        "patchCount": 14,
         "declaredStableVersions": [
           "6.109.5"
         ],
@@ -252,11 +252,11 @@
       "appName": "Instagram",
       "packageName": "com.instagram.android",
       "activeBaseline": {
-        "versionName": "459.0.0.47.68",
-        "versionCode": 386513489,
+        "versionName": "459.1.0.56.68",
+        "versionCode": 386514807,
         "minSdk": null,
         "targetSdk": 37,
-        "baseApkSha256": "d12d15e633ce9d76ccf903eec5f950e99404c2ca28d62d8ac2c99b89e58c79d3",
+        "baseApkSha256": "79014e53eaa81ff9f51738ae5de28e3d019959baa4a98855f6638137a73cb00b",
         "splitCount": 1,
         "totalDexCount": 32,
         "abis": [
@@ -266,15 +266,15 @@
       "patchRegistry": {
         "patchCount": 250,
         "declaredStableVersions": [
-          "459.0.0.47.68"
+          "459.1.0.56.68"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/instagram/shared/InstagramConstants.kt"
       },
       "verification": {
-        "status": "PHYSICAL_DEVICE_VERIFIED",
-        "deviceTested": true,
+        "status": "REA_BASELINE_VERIFIED",
+        "deviceTested": false,
         "reaCompatibilityRisk": "LOW",
-        "note": "Verified on physical Android device (SIDE_BY_SIDE_CLONE_ISOLATED, ART dex2oat -m verify PASS, 0 crashes, 0 ANRs)."
+        "note": "Target APK baseline verified via stock APK + static REA; real-device runtime validation tracked per release."
       },
       "historicalVersions": [
         "458.0.0.58.163"
@@ -287,11 +287,11 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "activeBaseline": {
-        "versionName": "2.5.2",
-        "versionCode": 682,
+        "versionName": "2.6.0",
+        "versionCode": 684,
         "minSdk": null,
         "targetSdk": 36,
-        "baseApkSha256": "0e167db820440d93668558b1c3eea5df8323435b0bacdbd00d6f66d06a032a56",
+        "baseApkSha256": "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
         "splitCount": 3,
         "totalDexCount": 3,
         "abis": [
@@ -301,7 +301,7 @@
       "patchRegistry": {
         "patchCount": 113,
         "declaredStableVersions": [
-          "2.5.2"
+          "2.6.0"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/Constants.kt"
       },
@@ -607,7 +607,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 50,
+        "patchCount": 65,
         "declaredStableVersions": [
           "26.12.02"
         ],
