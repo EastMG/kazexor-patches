@@ -42,7 +42,6 @@ internal object FbLiteConstants {
         appIconColor = 0x1877F2,
         targets = listOf(
             AppTarget(version = "543.0.0.6.108", minSdk = 26),
-            AppTarget(version = "542.0.0.7.103", minSdk = 26),
         ),
     )
 }

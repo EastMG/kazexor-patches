@@ -39,7 +39,6 @@ internal object BookingConstants {
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
             AppTarget(version = "71.8.1", minSdk = 32),
-            AppTarget(version = "71.8", minSdk = 32),
         ),
     )
 }

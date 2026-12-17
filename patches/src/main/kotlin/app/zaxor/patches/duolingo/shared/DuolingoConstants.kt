@@ -39,7 +39,6 @@ internal object DuolingoConstants {
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
             AppTarget(version = "6.109.5", minSdk = 32),
-            AppTarget(version = "6.108.3", minSdk = 32),
         ),
     )
 }

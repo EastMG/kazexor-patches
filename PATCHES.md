@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.154.0-dev.2** (`dev`) · **973 patches** across **18 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.154.0-dev.2** (`dev`) · **981 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -20,11 +20,26 @@
 
 ---
 
+## Amazon Music (com.amazon.mp3)
+
+<img src="https://publicmetadata.co.uk/com.amazon.mp3" width="48" height="48" alt="">
+
+| Patch | Details |
+|---|---|
+| **Amazon Music Audio DSP &amp; Power Tools** | Unlocks non-root 5-band Equalizer, BassBoost, LoudnessEnhancer, Ear Health Volume Ceiling, and Logarithmic Sleep Fade-Out Timer inside k4z3x0r Setting. |
+| **Amazon Music Command Hub &amp; Declutter Suite** | Installs the flush native 'k4z3x0r Setting' entry inside Amazon Music Settings (floating pill default OFF), Android 16 safe launcher shortcut, and live declutter controls. |
+| **Amazon Music Custom App Label &amp; Update Lock** | Sets a custom launcher name and bumps versionCode to block accidental Play Store auto-updates over your patched Amazon Music build. |
+| **Amazon Music OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate lock, Keep Screen Awake, and Double-Back Exit guard inside k4z3x0r Setting. |
+| **Amazon Music Privacy, Telemetry &amp; Ad Shield** | Hooks native ad/telemetry SDKs and enables live toggles in k4z3x0r Setting for Clean Amazon Share URLs, offline anti-phishing guard, and Recents FLAG_SECURE veil. |
+| **Amazon Music Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Amazon Music X0R instance beside the stock Play Store app. |
+
+---
+
 ## Booking (com.booking)
 
 <img src="https://publicmetadata.co.uk/com.booking" width="48" height="48" alt="">
 
-**Supported versions:** `71.8`
+**Supported versions:** `71.8.1`
 
 | Patch | Details |
 |---|---|
@@ -37,6 +52,7 @@
 | **Booking Deep Model Ad, Urgency &amp; Insurance Filter** | Filters sponsored listings, artificial scarcity/urgency messages, and checkout insurance upsell cards directly at the Hotel model and Compose provider layer, with an opt-in Preferred Partner Transparency tag. |
 | **Booking Deep Share Sanitizer &amp; Survey Popup Shield** | Sanitizes MinimalistShareActivity links (stripping aid, label, sid, srpvid, chal_t, force_referer, and utm_*), auto-cleans tracked Booking URLs on clipboard, blocks Embrace telemetry spans, and dismisses GizmoWebViewActivity &amp; SurveyActivity popups without touching checkout or 3DS payment screens. |
 | **Booking External Browser &amp; System Theme Sync** | Routes non-payment Custom Tabs links to your default external browser after stripping trackers, and syncs Booking's Dark/Light mode directly with Android's system theme via DarkModeUtils. |
+| **Booking Geo-Pricing &amp; Country Privacy Shield** | Hooks UserLocation.getUsersCountryCode and PriceModeUserLocationUtility.isUserFromUS so you can spoof your internal country code live inside the Aurora Control Hub to mitigate regional price markups. |
 | **Booking Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **Booking MicroG &amp; GmsCore Compatibility Bridge** | Rewrites Google Play Services / GSF manifest references to MicroG-RE or Morphe GmsCore for de-Googled Android and Huawei devices. |
 | **Booking Microphone Permission Revoker** | Strips android.permission.RECORD_AUDIO from AndroidManifest.xml so Booking cannot request or access the device microphone. |
@@ -54,7 +70,7 @@
 
 <img src="https://publicmetadata.co.uk/com.duolingo" width="48" height="48" alt="">
 
-**Supported versions:** `6.108.3`
+**Supported versions:** `6.109.5`
 
 | Patch | Details |
 |---|---|
@@ -63,12 +79,13 @@
 | **Duolingo League &amp; Video Call Declutter** | Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions. |
 | **Duolingo Linear &amp; Non-Rive Progress Bar** | Replaces the Rive animated lesson progress bar with the lightweight Android bar, forces linear interpolation, and normalizes constant-speed progress transitions. |
 | **Duolingo Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
-| **Duolingo Multi-Network Ad &amp; Promo Interstitial Shield** | Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls (zero Super/Max/Hearts entitlement spoofing). |
+| **Duolingo Multi-Network Ad &amp; Promo Interstitial Shield** | Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls. |
 | **Duolingo OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and Double-Back Exit controls inside k4z3x0r Setting. |
-| **Duolingo Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
+| **Duolingo Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, flip-to-hide panic shield, and Play Integrity login guard. |
 | **Duolingo Script Magnifier, Audio Booster &amp; Pomodoro Studio** | Adds per-lesson CJK/Arabic/Devanagari script magnification (100%–145%) on SessionActivity, Rive/Lottie mascot motion comfort tamer, ChallengeDisplaySettings keyboard typing toggle, LoudnessEnhancer listening speech clarity booster, and a live Pomodoro Study Focus Timer HUD. |
 | **Duolingo Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent Duolingo instance beside the stock app. |
 | **Duolingo Static Icon, Debug &amp; Screenshot Shield** | Locks the launcher app icon against dynamic streak-guilt swaps, blocks Android 14+ screenshot detection callbacks, and unlocks Duolingo's internal Debug Menu launcher. |
+| **Duolingo Super &amp; Max Tier Unlocker** | Unlocks client-side Duolingo Super and Max subscription entitlements (SubscriberLevel.hasSubscription &amp; PLUS/GOLD PowerUp checks) with a live toggle inside k4z3x0r Setting. |
 | **Duolingo Timed Ramp-Up &amp; Session-End Studio** | Extends Ramp-Up &amp; Match Madness timers, enables instant Continue/action buttons on lesson-end screens, and skips non-essential post-lesson promo screens. |
 
 ---
@@ -77,7 +94,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.katana" width="48" height="48" alt="">
 
-**Supported versions:** `590.1.0.55.111`
+**Supported versions:** `591.1.0.61.56`
 
 | Patch | Details |
 |---|---|
@@ -98,7 +115,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.lite" width="48" height="48" alt="">
 
-**Supported versions:** `542.0.0.7.103`
+**Supported versions:** `543.0.0.6.108`
 
 | Patch | Details |
 |---|---|
@@ -159,7 +176,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="48" height="48" alt="">
 
-**Supported versions:** `26.49.00.1032234246`
+**Supported versions:** `26.50.01.1037654286`
 
 | Patch | Details |
 |---|---|
@@ -527,7 +544,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.5.1`
+**Supported versions:** `2.5.2`
 
 | Patch | Details |
 |---|---|
@@ -862,7 +879,7 @@
 
 <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="48" height="48" alt="">
 
-**Supported versions:** `9.95.0 build 3 74836`
+**Supported versions:** `9.96.1 build 16 74920`
 
 | Patch | Details |
 |---|---|
@@ -1118,7 +1135,7 @@
 
 <img src="https://publicmetadata.co.uk/com.zing.zalo" width="48" height="48" alt="">
 
-**Supported versions:** `26.12.01`
+**Supported versions:** `26.12.02`
 
 | Patch | Details |
 |---|---|

@@ -17,6 +17,7 @@ body:
       options:
         # catalog:start
         - "1.1.1.1 WARP (com.cloudflare.onedotonedotonedotone)"
+        - "Amazon Music (com.amazon.mp3)"
         - "Booking (com.booking)"
         - "Duolingo (com.duolingo)"
         - "Facebook (com.facebook.katana)"
