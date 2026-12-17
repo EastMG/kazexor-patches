@@ -1,3 +1,14 @@
+## [1.154.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.4...v1.154.0-dev.5) (2026-12-17)
+
+### ✨ New Features
+
+* **filemanager:** add File Manager Plus (com.alphainventor.filemanager) clean-room Organizer Mode Morphe patch suite (App [#20](https://github.com/k4z3x0r/kazexor-patches/issues/20), 4 patches, 60-lang L10n) ([f3dbac0](https://github.com/k4z3x0r/kazexor-patches/commit/f3dbac094d5f71f4318a5f66ff24c14c6e0810ea))
+
+### 🐛 Bug Fixes
+
+* **spotify,locket,messenger,instagram:** harden Master Pause gating, upload/recall diagnostics, and custom font studio ([8d7e8b2](https://github.com/k4z3x0r/kazexor-patches/commit/8d7e8b276ea111f9e605c54394c45cea827942f3))
+* **spotify,locket,messenger:** unify Master Pause hook telemetry, add gallery skip diag & recall vault metrics ([57769ed](https://github.com/k4z3x0r/kazexor-patches/commit/57769ed61ed7bdf2934fc6546ac6bcf802808a0a))
+
 ## [1.154.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.3...v1.154.0-dev.4) (2026-12-17)
 
 ### ✨ New Features
