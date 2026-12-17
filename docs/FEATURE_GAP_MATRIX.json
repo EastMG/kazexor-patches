@@ -393,7 +393,7 @@
       "target_version": "6.109.5",
       "target_version_code": 2520,
       "apk_sha256": "2bffd094fdbcfaa8e0f1878190dd237b2d2c9d581384f3d80956b7a3513e2e2f",
-      "our_patch_count": 13,
+      "our_patch_count": 14,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [

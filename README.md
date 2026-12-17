@@ -19,7 +19,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![981 patches · 19 apps](https://img.shields.io/badge/981_patches-19_apps-10B981?style=for-the-badge)
+![982 patches · 19 apps](https://img.shields.io/badge/982_patches-19_apps-10B981?style=for-the-badge)
 
 **Non-root Android patch suite built clean-room for Morphe · Single-target APK baseline · Permanent research archive**
 
@@ -65,14 +65,14 @@
 Trong 970 mục của danh mục, [146 mục thử nghiệm](engineering/qa/2026-12-17-dev16/controls.tsv) chưa có mã xử lý trên Instagram và Locket. Morphe bỏ qua các mục này khi chọn **Recommended**. Ứng dụng ẩn công tắc tương ứng và giữ nguyên tùy chọn cũ.
 
 <!-- PATCHES_START_VI -->
-> **[v1.154.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**981 bản vá** trên **19 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.154.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**982 bản vá** trên **19 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
 | 1 | <img src="https://publicmetadata.co.uk/com.cloudflare.onedotonedotonedotone" width="24" height="24" align="absmiddle" alt=""> [**1.1.1.1 WARP**](PATCHES.md#1111-warp-comcloudflareonedotonedotonedotone) | 5 | `6.38.12` | `Đã kiểm thử` | [`com.cloudflare.onedotonedotonedotone`](https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone) |
 | 2 | <img src="https://publicmetadata.co.uk/com.amazon.mp3" width="24" height="24" align="absmiddle" alt=""> [**Amazon Music**](PATCHES.md#amazon-music-comamazonmp3) | 6 | — | `Mục tiêu` | [`com.amazon.mp3`](https://play.google.com/store/apps/details?id=com.amazon.mp3) |
 | 3 | <img src="https://publicmetadata.co.uk/com.booking" width="24" height="24" align="absmiddle" alt=""> [**Booking**](PATCHES.md#booking-combooking) | 20 | `71.8.1` | `Mục tiêu · REA` | [`com.booking`](https://play.google.com/store/apps/details?id=com.booking) |
-| 4 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="absmiddle" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 13 | `6.109.5` | `Mục tiêu · REA` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 4 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="absmiddle" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 14 | `6.109.5` | `Mục tiêu · REA` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 5 | <img src="https://publicmetadata.co.uk/com.facebook.katana" width="24" height="24" align="absmiddle" alt=""> [**Facebook**](PATCHES.md#facebook-comfacebookkatana) | 10 | `591.1.0.61.56` | `Mục tiêu · REA` | [`com.facebook.katana`](https://play.google.com/store/apps/details?id=com.facebook.katana) |
 | 6 | <img src="https://publicmetadata.co.uk/com.facebook.lite" width="24" height="24" align="absmiddle" alt=""> [**Facebook Lite**](PATCHES.md#facebook-lite-comfacebooklite) | 50 | `543.0.0.6.108` | `Mục tiêu · REA` | [`com.facebook.lite`](https://play.google.com/store/apps/details?id=com.facebook.lite) |
 | 7 | <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="24" height="24" align="absmiddle" alt=""> [**Google Maps**](PATCHES.md#google-maps-comgoogleandroidappsmaps) | 50 | `26.50.01.1037654286` | `Mục tiêu · REA` | [`com.google.android.apps.maps`](https://play.google.com/store/apps/details?id=com.google.android.apps.maps) |
@@ -127,14 +127,14 @@ Check the package and APK version in the [compatibility table](#supported-applic
 The catalog includes [146 experimental registrations](engineering/qa/2026-12-17-dev16/controls.tsv) for Instagram and Locket with no runtime behavior. Morphe excludes them from **Recommended**. Their switches are hidden and saved preferences are preserved.
 
 <!-- PATCHES_START -->
-> **[v1.154.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**981 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.154.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**982 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
 | 1 | <img src="https://publicmetadata.co.uk/com.cloudflare.onedotonedotonedotone" width="24" height="24" align="absmiddle" alt=""> [**1.1.1.1 WARP**](PATCHES.md#1111-warp-comcloudflareonedotonedotonedotone) | 5 | `6.38.12` | `Verified` | [`com.cloudflare.onedotonedotonedotone`](https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone) |
 | 2 | <img src="https://publicmetadata.co.uk/com.amazon.mp3" width="24" height="24" align="absmiddle" alt=""> [**Amazon Music**](PATCHES.md#amazon-music-comamazonmp3) | 6 | — | `Target` | [`com.amazon.mp3`](https://play.google.com/store/apps/details?id=com.amazon.mp3) |
 | 3 | <img src="https://publicmetadata.co.uk/com.booking" width="24" height="24" align="absmiddle" alt=""> [**Booking**](PATCHES.md#booking-combooking) | 20 | `71.8.1` | `Target · REA` | [`com.booking`](https://play.google.com/store/apps/details?id=com.booking) |
-| 4 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="absmiddle" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 13 | `6.109.5` | `Target · REA` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 4 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="absmiddle" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 14 | `6.109.5` | `Target · REA` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 5 | <img src="https://publicmetadata.co.uk/com.facebook.katana" width="24" height="24" align="absmiddle" alt=""> [**Facebook**](PATCHES.md#facebook-comfacebookkatana) | 10 | `591.1.0.61.56` | `Target · REA` | [`com.facebook.katana`](https://play.google.com/store/apps/details?id=com.facebook.katana) |
 | 6 | <img src="https://publicmetadata.co.uk/com.facebook.lite" width="24" height="24" align="absmiddle" alt=""> [**Facebook Lite**](PATCHES.md#facebook-lite-comfacebooklite) | 50 | `543.0.0.6.108` | `Target · REA` | [`com.facebook.lite`](https://play.google.com/store/apps/details?id=com.facebook.lite) |
 | 7 | <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="24" height="24" align="absmiddle" alt=""> [**Google Maps**](PATCHES.md#google-maps-comgoogleandroidappsmaps) | 50 | `26.50.01.1037654286` | `Target · REA` | [`com.google.android.apps.maps`](https://play.google.com/store/apps/details?id=com.google.android.apps.maps) |

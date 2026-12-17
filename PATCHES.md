@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.154.0-dev.3** (`dev`) · **981 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.154.0-dev.3** (`dev`) · **982 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -76,6 +76,7 @@
 |---|---|
 | **Duolingo Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside Duolingo Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **Duolingo Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
+| **Duolingo Hidden Features &amp; Internal Lab Suite** | Unlocks live switches and direct launchers for Duolingo's hidden subsystems: 3D DuoWorld Unity FAB, Learning Path debug labels, Stories always-continue, Focus Mode app blocker, Streak Alarm clock, Chess PvP/Daily Puzzle/Sandbox, Math Calculator/Tutor/Sandbox, 6 Music Sandboxes, Experiments/Flags/Locale Lab, Avatar Suits &amp; Shard Collections, and 15 hidden dynamic launcher icons. |
 | **Duolingo League &amp; Video Call Declutter** | Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions. |
 | **Duolingo Linear &amp; Non-Rive Progress Bar** | Replaces the Rive animated lesson progress bar with the lightweight Android bar, forces linear interpolation, and normalizes constant-speed progress transitions. |
 | **Duolingo Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
