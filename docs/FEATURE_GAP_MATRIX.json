@@ -209,6 +209,16 @@
     }
   ],
   "applications": {
+    "com.amazon.mp3": {
+      "app_name": "Amazon Music",
+      "package_name": "com.amazon.mp3",
+      "target_version": null,
+      "target_version_code": null,
+      "our_patch_count": 6,
+      "external_providers_count": 0,
+      "external_providers": [],
+      "candidates": []
+    },
     "com.cloudflare.onedotonedotonedotone": {
       "app_name": "1.1.1.1 WARP",
       "package_name": "com.cloudflare.onedotonedotonedotone",
@@ -295,10 +305,10 @@
     "com.booking": {
       "app_name": "Booking",
       "package_name": "com.booking",
-      "target_version": "71.8",
-      "target_version_code": 32253,
+      "target_version": "71.8.1",
+      "target_version_code": 32257,
       "apk_sha256": "a2366e7d337bb63bc952a6c53188e70051d3a1f9a2147ffa3efb684a9767f02b",
-      "our_patch_count": 19,
+      "our_patch_count": 20,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -380,10 +390,10 @@
     "com.duolingo": {
       "app_name": "Duolingo",
       "package_name": "com.duolingo",
-      "target_version": "6.108.3",
-      "target_version_code": 2514,
+      "target_version": "6.109.5",
+      "target_version_code": 2520,
       "apk_sha256": "2bffd094fdbcfaa8e0f1878190dd237b2d2c9d581384f3d80956b7a3513e2e2f",
-      "our_patch_count": 12,
+      "our_patch_count": 13,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
