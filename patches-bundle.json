@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T19:13:10",
-  "description": "## [1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.6...v1.154.0-dev.7) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* **zalo:** support CBZ+20 and adjacent failure stub in AArch64ElfScanner for 26.12.02 ([ac29f88](https://github.com/k4z3x0r/kazexor-patches/commit/ac29f8809901054b24388c8a9f934c067f3ce781))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.154.0-dev.7/patches-1.154.0-dev.7.mpp",
+  "created_at": "2026-12-17T19:35:59",
+  "description": "## [1.154.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.7...v1.154.0-dev.8) (2026-12-17)\n\n### ✨ New Features\n\n* **zalo:** expand to 65 modular patches with 5 new clean-room Wave-65 engines ([eca75f5](https://github.com/k4z3x0r/kazexor-patches/commit/eca75f512ad28652a7df2a0a3d79842ae8b75ae4))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.154.0-dev.8/patches-1.154.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.154.0-dev.7"
+  "version": "1.154.0-dev.8"
 }
