@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T19:00:54",
-  "description": "## [1.154.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.5...v1.154.0-dev.6) (2026-12-17)\n\n### ✨ New Features\n\n* **zalo:** add 19 clean-room 26.12.02 hidden flags, update REA & sync PATCHES.md ([fee90c3](https://github.com/k4z3x0r/kazexor-patches/commit/fee90c3931b87a961fd38629b3769a9016dc190e))\n\n### 🐛 Bug Fixes\n\n* **maps,shared-ui,locket:** fix Phenotype flag filter ([#289](https://github.com/k4z3x0r/kazexor-patches/issues/289)), dynamic parked-car timer ([#288](https://github.com/k4z3x0r/kazexor-patches/issues/288)), Hub pill toolkit ([#286](https://github.com/k4z3x0r/kazexor-patches/issues/286)), Nav Vehicle Avatar ([#285](https://github.com/k4z3x0r/kazexor-patches/issues/285)) & Locket >900KB downscale ([#278](https://github.com/k4z3x0r/kazexor-patches/issues/278)) ([f77d0f0](https://github.com/k4z3x0r/kazexor-patches/commit/f77d0f078443412cdc8f20f347751d6513a1bf74))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.154.0-dev.6/patches-1.154.0-dev.6.mpp",
+  "created_at": "2026-12-17T19:13:10",
+  "description": "## [1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.6...v1.154.0-dev.7) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* **zalo:** support CBZ+20 and adjacent failure stub in AArch64ElfScanner for 26.12.02 ([ac29f88](https://github.com/k4z3x0r/kazexor-patches/commit/ac29f8809901054b24388c8a9f934c067f3ce781))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.154.0-dev.7/patches-1.154.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.154.0-dev.6"
+  "version": "1.154.0-dev.7"
 }
