@@ -219,6 +219,16 @@
       "external_providers": [],
       "candidates": []
     },
+    "com.alphainventor.filemanager": {
+      "app_name": "File Manager Plus",
+      "package_name": "com.alphainventor.filemanager",
+      "target_version": null,
+      "target_version_code": null,
+      "our_patch_count": 4,
+      "external_providers_count": 0,
+      "external_providers": [],
+      "candidates": []
+    },
     "com.cloudflare.onedotonedotonedotone": {
       "app_name": "1.1.1.1 WARP",
       "package_name": "com.cloudflare.onedotonedotonedotone",

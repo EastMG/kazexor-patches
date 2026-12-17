@@ -33,6 +33,7 @@ OUT_PATH = ROOT / "build" / "omega-pipeline" / "reports" / "deep_forensic_audit.
 
 PKG_TO_SLUG = {
     "com.amazon.mp3": "amazonmusic",
+    "com.alphainventor.filemanager": "filemanager",
     "com.cloudflare.onedotonedotonedotone": "warp1111",
     "com.booking": "booking",
     "com.duolingo": "duolingo",

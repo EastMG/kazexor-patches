@@ -8986,6 +8986,114 @@
       ]
     },
     {
+      "name": "File Manager Plus Display, Wake & Double-Back Studio",
+      "description": "Enables live toggles in File Manager X0R for 120Hz High Refresh Rate lock, Keep Screen Awake during long sorting sessions, OLED Night Dimmer veil, and Double-Back Exit guard.",
+      "default": true,
+      "category": "01 · Display & Comfort",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Organizer Mode & Aurora Hub",
+      "description": "Adds the 70/30 Organizer Mode split sorter (pinned folder rail, single-tap multi-select, drag-and-drop Move, double-tap preview, permanent top-bar Undo/Redo & silent auto-rename) with Android 16 safe launcher shortcut and flush Settings entry (floating pill default OFF). Pure productivity only — zero ad/IAP bypass.",
+      "default": true,
+      "category": "00 · Organizer Mode & Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Privacy & Recents Shield",
+      "description": "Adds an optional FLAG_SECURE privacy shield toggle inside File Manager X0R to hide local files in Android Recents overview.",
+      "default": true,
+      "category": "02 · Privacy & Setup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Side-by-Side Clone Package",
+      "description": "Renames the package and authorities so you can install File Manager X0R side-by-side beside the stock Play Store app.",
+      "default": false,
+      "category": "02 · Privacy & Setup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Fix videos that won't send (xHE-AAC)",
       "description": "Transparently re-encodes xHE-AAC audio tracks to AAC-LC using Android MediaCodec so shared and picked videos always send cleanly. [Toggle in Settings: Live]",
       "default": true,

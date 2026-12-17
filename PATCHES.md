@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.154.0-dev.4** (`dev`) · **982 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.154.0-dev.4** (`dev`) · **986 patches** across **20 apps** · back to [README](README.md)
 
 ---
 
@@ -173,6 +173,19 @@
 
 ---
 
+## File Manager Plus (com.alphainventor.filemanager)
+
+<img src="https://publicmetadata.co.uk/com.alphainventor.filemanager" width="48" height="48" alt="">
+
+| Patch | Details |
+|---|---|
+| **File Manager Plus Display, Wake &amp; Double-Back Studio** | Enables live toggles in File Manager X0R for 120Hz High Refresh Rate lock, Keep Screen Awake during long sorting sessions, OLED Night Dimmer veil, and Double-Back Exit guard. |
+| **File Manager Plus Organizer Mode &amp; Aurora Hub** | Adds the 70/30 Organizer Mode split sorter (pinned folder rail, single-tap multi-select, drag-and-drop Move, double-tap preview, permanent top-bar Undo/Redo &amp; silent auto-rename) with Android 16 safe launcher shortcut and flush Settings entry (floating pill default OFF). Pure productivity only — zero ad/IAP bypass. |
+| **File Manager Plus Privacy &amp; Recents Shield** | Adds an optional FLAG_SECURE privacy shield toggle inside File Manager X0R to hide local files in Android Recents overview. |
+| **File Manager Plus Side-by-Side Clone Package** | Renames the package and authorities so you can install File Manager X0R side-by-side beside the stock Play Store app. |
+
+---
+
 ## Google Maps (com.google.android.apps.maps)
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="48" height="48" alt="">
@@ -328,9 +341,9 @@
 | **Instagram Copy Reels Closed Captions** | Experimental registration only. No runtime behavior or in-app switch is available in this build. |
 | **Instagram Creator 9:16 Safe-Zone Guide** | Renders a touch-transparent 9:16 Reels and Story safe-zone canvas overlay so captions, text, and subjects never get covered by Instagram UI buttons. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Branding, Like FX &amp; iOS Share Style** | Customizes Home header text, like-heart animations, iOS-style shared post cards, and Aurora visual styling preferences. [Off by default, toggle live in Aurora Hub] |
-| **Instagram Custom Font Scale &amp; Typography Studio** | Experimental registration only. No runtime behavior or in-app switch is available in this build. |
+| **Instagram Custom Font Scale &amp; Typography Studio** | Enables application-wide custom font scale (75%–140%), font weight control, built-in typeface presets, and local .ttf/.otf font picker inside Aurora Hub. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Launcher Icon** | Replaces Instagram's launcher logo with any custom PNG/WebP icon path or switches to one of 13 built-in designer icons (Throwback, Neon, Flame, Floral, Kpop, Metal, Slime, etc.). [Packaging option: static + live switcher]<br><sub>Options: Custom PNG/WebP icon path (optional), Built-in Instagram Designer Icon Preset</sub> |
-| **Instagram Custom Typeface &amp; Apple Emoji Pack** | Experimental registration only. No runtime behavior or in-app switch is available in this build. |
+| **Instagram Custom Typeface &amp; Apple Emoji Pack** | Enables local .ttf/.otf custom typeface loading with SFNT validation, Typeface caching, emoji/multilingual fallback, and 1-tap reset inside Aurora Hub. [Off by default, toggle live in Aurora Hub] |
 | **Instagram Custom Version Code Override** | Overrides android:versionCode inside AndroidManifest.xml so patched builds stay protected from unintended Play Store updates.<br><sub>Options: Custom Android Version Code</sub> |
 | **Instagram DM Anti-Phishing &amp; Call Blocker Shield** | Guards against suspicious/shortened DM links, blocks unwanted Instagram VoIP calls, and prevents accidental swipe-up Vanish Mode activation. [Off by default, toggle live in Aurora Hub] |
 | **Instagram DM Message Bookmark Vault** | Experimental registration only. No runtime behavior or in-app switch is available in this build. |
