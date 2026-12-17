@@ -1084,8 +1084,10 @@ public final class LocketPhotoProcessor {
                 // Issue #274: Staged Gallery / Text Status photos are already graded & sized by
                 // prepareGalleryUploadBitmap(); never re-grade/atomically overwrite image.jpg while
                 // Locket 2.5.1's upload worker is reading it (also avoids accidental HalfFrame buffering).
-                if ((System.currentTimeMillis() - lastStagedGalleryDeliveredMs) < 30_000L) {
+                if ((System.currentTimeMillis() - lastStagedGalleryDeliveredMs) < 120_000L) {
                     lastGradedDraftKey = key;
+                    LocketPatchesLogger.debug("PhotoProcessor",
+                            "Skipped draft re-grade for recently staged gallery photo (preserving upload integrity)");
                     return;
                 }
                 if (shouldSkipDraftRegrade(boundsOpts.outWidth, boundsOpts.outHeight, newestImg.length(), maxDim, recentlyCompressed)) {
@@ -1122,7 +1124,7 @@ public final class LocketPhotoProcessor {
                                 lastGradedDraftKey = newestImg.getAbsolutePath() + ":" + newestImg.lastModified() + ":" + jpegBytes.length;
                                 lastCaptureCompressGradedMs = System.currentTimeMillis();
                                 LocketPatchesLogger.info("PhotoProcessor",
-                                        "Native 2.4.1 atomically graded draft image.jpg " + toEncode.getWidth() + "x"
+                                        "Native atomically graded draft image.jpg " + toEncode.getWidth() + "x"
                                                 + toEncode.getHeight() + " (" + (jpegBytes.length / 1024L) + " KB, q=" + quality + ")");
                             }
                         }
@@ -1141,7 +1143,7 @@ public final class LocketPhotoProcessor {
                     }
                 }
             } catch (Throwable t) {
-                LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 draft grade skipped: " + t.getMessage());
+                LocketPatchesLogger.warn("PhotoProcessor", "Native draft grade skipped: " + t.getMessage());
             }
         }
     }
@@ -1264,6 +1266,34 @@ public final class LocketPhotoProcessor {
                         effectiveQuality = fq;
                         if (baos.size() <= MAX_SAFE_DRAFT_BYTES) {
                             break;
+                        }
+                    }
+                }
+            }
+            // Issue #278: High-detail screenshots/photos can still exceed 900 KB even at q=64;
+            // progressively downscale (1440px -> 1080px) so Firebase Storage never silently rejects upload.
+            if (baos.size() > MAX_SAFE_DRAFT_BYTES) {
+                int[] fallbackDims = {1440, 1080};
+                int[] dimQualities = {76, 68};
+                for (int i = 0; i < fallbackDims.length && baos.size() > MAX_SAFE_DRAFT_BYTES; i++) {
+                    int cap = fallbackDims[i];
+                    int curMax = Math.max(target.getWidth(), target.getHeight());
+                    if (curMax <= cap || curMax <= 0) {
+                        continue;
+                    }
+                    float ratio = cap / (float) curMax;
+                    int tw = Math.max(1, Math.round(target.getWidth() * ratio));
+                    int th = Math.max(1, Math.round(target.getHeight() * ratio));
+                    Bitmap downscaled = Bitmap.createScaledBitmap(target, tw, th, true);
+                    if (downscaled != null && !downscaled.isRecycled()) {
+                        if (scaled != null && scaled != processed && scaled != bitmap && !scaled.isRecycled()) {
+                            scaled.recycle();
+                        }
+                        scaled = downscaled;
+                        target = scaled;
+                        baos.reset();
+                        if (target.compress(format, dimQualities[i], baos)) {
+                            effectiveQuality = dimQualities[i];
                         }
                     }
                 }

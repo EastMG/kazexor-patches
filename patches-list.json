@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.154.0",
+  "version": "1.154.0-dev.8",
   "patches": [
     {
-      "name": "1-Tap Master Ghost Mode, Stealth Receipts & Peek",
-      "description": "Activates 1-Tap Master Ghost Mode (6 stealth shields), suppresses Read/Delivery/Typing receipts with per-chat stealth overrides, views stories & online status privately, and adds Read-Only Peek & Pop chat preview.",
+      "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+      "description": "Activates 1-Tap Master Ghost Mode (6 stealth shields) and suppresses Read/Delivery/Typing receipts with per-chat stealth overrides.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
@@ -37,8 +37,8 @@
       "options": []
     },
     {
-      "name": "1-Tap Media, Story Saver, File Keeper & Media Purge",
-      "description": "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads, keeps expired media accessible, auto-archives chat documents in Chat File Keeper, and adds 1-tap per-chat Delete All Media.",
+      "name": "1-Tap Media, Story Saver & Expired Media",
+      "description": "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads and keeps expired media accessible.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
@@ -2407,8 +2407,8 @@
       "options": []
     },
     {
-      "name": "Biometric App Lock & Relock Grace Timer",
-      "description": "Secures Zalo & private chats with fail-closed biometric/PIN authentication and configurable background relock grace intervals.",
+      "name": "Biometric Chat & App Lock",
+      "description": "Secures Zalo & private chats with fail-closed biometric/PIN authentication.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
@@ -3524,6 +3524,40 @@
       "options": []
     },
     {
+      "name": "Call, Send & Sticker Confirmation Guards",
+      "description": "Prevents accidental taps with confirmation prompts before calling or sending messages/media/stickers (with 60s grace unlock), and hides chat-list call buttons.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Camera Film Styles & Theme Studio",
       "description": "Unlocks Locket's native camera theme gate and adds 6 curated film styles (Classic, 90s Disposable, CineStill, Pastel, Noir, Sunset).",
       "default": true,
@@ -3688,10 +3722,44 @@
       "options": []
     },
     {
-      "name": "Chat Ergonomics, External Links, Copy & Exact Time",
-      "description": "Opens links in external browser, unlocks partial substring & zero-width-free copy, shows exact HH:mm:ss timestamps, auto-hides keyboard on scroll, keeps screen awake, expands multi-select to 200/100, and adds 1-tap pin jump.",
+      "name": "Chat Ergonomics, Multi-Select & Pin Jump",
+      "description": "Auto-hides keyboard on scroll, expands input lines & multi-select to 200/100, keeps screen awake, and adds 1-tap pin jump.",
       "default": true,
       "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Chat File Keeper & Bulk Media Purge",
+      "description": "Auto-archives chat documents in Chat File Keeper and adds 1-tap per-chat Delete All Media.",
+      "default": true,
+      "category": "02 · Calls & Media",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -4479,40 +4547,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Confirm Call, Send, Sticker & Unfriend/Leave Guards",
-      "description": "Prevents accidental taps with confirmation prompts before calling, sending messages/media/stickers (with 60s grace unlock), hiding chat-list call buttons, and two-tap Unfriend / Leave-Group safety.",
-      "default": true,
-      "category": "01 · Security & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -6476,6 +6510,36 @@
       "options": []
     },
     {
+      "name": "Duolingo Hidden Features & Internal Lab Suite",
+      "description": "Unlocks live switches and direct launchers for Duolingo's hidden subsystems: 3D DuoWorld Unity FAB, Learning Path debug labels, Stories always-continue, Focus Mode app blocker, Streak Alarm clock, Chess PvP/Daily Puzzle/Sandbox, Math Calculator/Tutor/Sandbox, 6 Music Sandboxes, Experiments/Flags/Locale Lab, Avatar Suits & Shard Collections, and 15 hidden dynamic launcher icons.",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 13-patch clean-room Aurora suite: Super & Max Tier Unlocker, Pangle & Multi-Network Ad Blocker, Ramp-Up Timer & Session-End Studio, Linear Non-Rive Progress Bar, League & Video Call Declutter, Static Icon & Screenshot Shield, OLED Pure Black, 120Hz, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Duolingo League & Video Call Declutter",
       "description": "Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions.",
       "default": true,
@@ -7241,6 +7305,40 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "External Link Opener, Partial Copy & Exact Time",
+      "description": "Opens links in external browser, unlocks partial substring & zero-width-free copy, and shows exact HH:mm:ss timestamps.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Facebook Built-In Icon & Native Labs Studio",
@@ -8956,6 +9054,114 @@
       ]
     },
     {
+      "name": "File Manager Plus Display, Wake & Double-Back Studio",
+      "description": "Enables live toggles in File Manager X0R for 120Hz High Refresh Rate lock, Keep Screen Awake during long sorting sessions, OLED Night Dimmer veil, and Double-Back Exit guard.",
+      "default": true,
+      "category": "01 · Display & Comfort",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Organizer Mode & Aurora Hub",
+      "description": "Adds the 70/30 Organizer Mode split sorter (pinned folder rail, single-tap multi-select, drag-and-drop Move, double-tap preview, permanent top-bar Undo/Redo & silent auto-rename) with Android 16 safe launcher shortcut and flush Settings entry (floating pill default OFF). Pure productivity only — zero ad/IAP bypass.",
+      "default": true,
+      "category": "00 · Organizer Mode & Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Privacy & Recents Shield",
+      "description": "Adds an optional FLAG_SECURE privacy shield toggle inside File Manager X0R to hide local files in Android Recents overview.",
+      "default": true,
+      "category": "02 · Privacy & Setup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "File Manager Plus Side-by-Side Clone Package",
+      "description": "Renames the package and authorities so you can install File Manager X0R side-by-side beside the stock Play Store app.",
+      "default": false,
+      "category": "02 · Privacy & Setup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "name": "File Manager Plus",
+          "description": "File Manager Plus with KazeXor clean-room Organizer Mode (70/30 split sorter, pinned folder rail, single-tap multi-select, drag-and-drop move, double-tap preview, permanent top-bar Undo/Redo & silent conflict auto-rename) plus 120Hz/Keep Awake/Privacy Shield. Pure productivity features only — zero ad or IAP bypass.",
+          "apkFileType": null,
+          "appIconColor": "#6366F1",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Fix videos that won't send (xHE-AAC)",
       "description": "Transparently re-encodes xHE-AAC audio tracks to AAC-LC using Android MediaCodec so shared and picked videos always send cleanly. [Toggle in Settings: Live]",
       "default": true,
@@ -9989,6 +10195,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Group Member Nicknames & Quick Header Rename",
+      "description": "Enables custom group member nicknames and adds 1-tap quick contact rename in the chat header.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -11560,8 +11800,8 @@
       "options": []
     },
     {
-      "name": "Inbox Declutter (Hide Media, Business & OA Boxes)",
-      "description": "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, per-OA VN Bank/EVN allowlist, and hides Media, Business, OA & zStyle boxes.",
+      "name": "Inbox Privacy Declutter & Compact Layout",
+      "description": "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media & Business boxes.",
       "default": true,
       "category": "05 · Layout & Declutter",
       "compatiblePackages": [
@@ -12864,8 +13104,8 @@
     },
     {
       "name": "Instagram Custom Font Scale & Typography Studio",
-      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-      "default": false,
+      "description": "Enables application-wide custom font scale (75%–140%), font weight control, built-in typeface presets, and local .ttf/.otf font picker inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
+      "default": true,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12937,8 +13177,8 @@
     },
     {
       "name": "Instagram Custom Typeface & Apple Emoji Pack",
-      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-      "default": false,
+      "description": "Enables local .ttf/.otf custom typeface loading with SFNT validation, Typeface caching, emoji/multilingual fallback, and 1-tap reset inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
+      "default": true,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -20029,6 +20269,40 @@
       "options": []
     },
     {
+      "name": "Lossless Original Photos & Wall Picker",
+      "description": "Sends uncompressed full-resolution photos and enables 4-surface Wall/Comment Google Photos picking.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Lossless original-quality photo uploader",
       "description": "Sends photos at maximum Ultra-HD quality (lossless JPEG passthrough + 98% anti-drop encoding for PNG/WebP/HEIC/4K, disabling UIT v1/v2 & Jarvis quality throttling and raising PhotoQuality floor to 4096px). [Toggle in Settings: Live]",
       "default": true,
@@ -21825,8 +22099,8 @@
       "options": []
     },
     {
-      "name": "My Cloud PIN Hide, 10-Chat Pinning & Group Nicknames",
-      "description": "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, pins favorite chats at top of Share/Forward sheet, enables group nicknames, and adds quick chat header rename.",
+      "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
+      "description": "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, and pins favorite chats at top of Share/Forward sheet.",
       "default": true,
       "category": "03 · Studios & Productivity",
       "compatiblePackages": [
@@ -22368,6 +22642,40 @@
       "options": []
     },
     {
+      "name": "Notification Burst Cooldown & History Log",
+      "description": "Adds 500-entry offline notification history log and burst cooldown throttling.",
+      "default": true,
+      "category": "06 · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Notification Quick Mark-Read, Promo & Stranger Filter",
       "description": "Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts.",
       "default": true,
@@ -22480,6 +22788,40 @@
       "description": "Adds a zero-overlay OLED night comfort & warm amber dimmer plus 90/120/144Hz high refresh rate lock for silky scrolling.",
       "default": true,
       "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Official Accounts & zStyle Blocker",
+      "description": "Hides Official Accounts & zStyle boxes from Messages with per-OA VN Bank/EVN allowlist support.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -23135,6 +23477,74 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Passcode Relock Grace Timer",
+      "description": "Configures background relock grace intervals before re-prompting for biometric/PIN lock.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Per-Contact Call Auto-Record & Auto-Mute",
+      "description": "Adds per-contact UID whitelist rules for automatic call recording and opt-in auto-mute microphone on call join.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -24300,8 +24710,8 @@
       "options": []
     },
     {
-      "name": "Pro Camera, Lossless Photos, 1080p Video & Picker",
-      "description": "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless), sends uncompressed full-res photos & 1080p/60fps videos, and enables 4-surface Wall/Comment Google Photos picking.",
+      "name": "Pro Camera & 1080p Video Capture",
+      "description": "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
@@ -24393,6 +24803,40 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Protected Chat Screenshot & Copy Freedom",
+      "description": "Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             },
             {
@@ -24880,7 +25324,7 @@
     },
     {
       "name": "Recents Shield, Message Blur & Lockscreen Redactor",
-      "description": "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, redacts lockscreen previews, and adds opt-in Protected Chat capture & copy freedom.",
+      "description": "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
@@ -25919,6 +26363,40 @@
       ]
     },
     {
+      "name": "Scheduled Message Queue & Birthday Auto-Sender",
+      "description": "Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Scheduled message dispatch queue",
       "description": "Queues timed local message dispatches with automatic clipboard staging and high-priority send reminders at your chosen time. [Toggle in Settings: Live]",
       "default": true,
@@ -26814,6 +27292,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Smart Media & Cache Auto-Purge",
+      "description": "Reclaims stale Zalo cache & media files older than 7-90 days while strictly protecting .kxv encrypted vaults and databases.",
+      "default": true,
+      "category": "08 · Backup & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -27741,6 +28253,40 @@
       "options": []
     },
     {
+      "name": "Stealth Hidden Chat Search & Biometric Shield",
+      "description": "Hides protected conversation UIDs from local search suggestions and requires biometric unlock before revealing stealth threads.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Stealth Moment & Chat Ghost Mode",
       "description": "Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control.",
       "default": true,
@@ -27767,6 +28313,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stealth Story Viewer, Online Status & Peek",
+      "description": "Views stories & online status privately and adds Read-Only Peek & Pop chat preview without triggering read receipts.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -30215,6 +30795,40 @@
       "options": []
     },
     {
+      "name": "Unfriend & Group Leave Protection",
+      "description": "Adds two-tap confirmation protection before unfriending a contact or leaving a group.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Universal Nav Vehicle Avatar, Hybrid Theme & Freeform Status",
       "description": "Unlocks Smooth Arrow, Coupe, Moto GP & Ditto avatars across all travel modes with tunnel rhythm pulse, Hybrid Dark-Menu/Light-Map theme, Floating Freeform window, battery icon, and speed-limit sign.",
       "default": true,
@@ -30609,8 +31223,8 @@
       "options": []
     },
     {
-      "name": "VN Notification Rules, Quiet Schedule, History & Cooldown",
-      "description": "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, Group @All mute, 500-entry notification log, and burst cooldown.",
+      "name": "VN Notification Keyword Rules & @All Mute",
+      "description": "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute.",
       "default": true,
       "category": "06 · Notifications",
       "compatiblePackages": [
@@ -31108,6 +31722,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Voice Note Mic Gain & Noise Gate DSP",
+      "description": "Adds pure-Java 16-bit PCM mic gain boost (1.0x-3.0x) with soft-knee limiter and configurable noise-gate threshold.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]

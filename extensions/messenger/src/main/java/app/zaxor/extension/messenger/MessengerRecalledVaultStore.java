@@ -702,6 +702,10 @@ public final class MessengerRecalledVaultStore {
                     || "inbox_snippet".equals(e.sourceLayer)
                     || "notification".equals(e.sourceLayer);
             if (!isSynthetic) continue;
+            if (MessengerRecalledMessageKeeper.isGenericNotificationPlaceholder(e.text)
+                    && MessengerRecalledVaultStore.TYPE_TEXT.equals(e.contentType)) {
+                continue;
+            }
             long ts = e.recalledTimestampMs > 0L ? e.recalledTimestampMs : e.sentTimestampMs;
             if (!tk.isEmpty() && tk.equals(e.threadId)) {
                 if (exactThreadBest == null || ts >= (exactThreadBest.recalledTimestampMs > 0L ? exactThreadBest.recalledTimestampMs : exactThreadBest.sentTimestampMs)) {
@@ -1736,6 +1740,13 @@ public final class MessengerRecalledVaultStore {
             Future<?> f = IO_EXEC.submit(() -> {});
             f.get();
         } catch (Throwable ignored) {}
+    }
+
+    /** Non-sensitive diagnostic summary for Support Center bug reports (Report 06). */
+    public static String formatDiagnosticSummary() {
+        synchronized (LOCK) {
+            return "snaps:" + SNAPSHOT_BY_ID.size() + "/vault:" + VAULT_BY_ID.size();
+        }
     }
 
     static void resetForTest() {

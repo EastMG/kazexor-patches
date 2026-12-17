@@ -27,6 +27,7 @@ import app.zaxor.patches.duolingo.shared.DuolingoConstants.SETTINGS_ACTIVITY_CLA
 import app.zaxor.patches.duolingo.shared.DuolingoFeatureId
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAdActivityHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoHiddenFeatureSwitchesHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLeagueAndVideoCallHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLearnerErgonomicsHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLoginIntegrityHook
@@ -317,6 +318,35 @@ val dlSuperMaxUnlockPatch = bytecodePatch(
     execute {
         ensureDuolingoSuperMaxUnlockHook()
         markDuolingoFeatureApplied(DuolingoFeatureId.UNLOCK_SUPER_MAX)
+    }
+}
+
+// ── 12 / 14 · Hidden Features, Sandboxes & Internal Lab Suite ────────────────
+
+@Suppress("unused")
+val dlHiddenFeatureSwitchesPatch = bytecodePatch(
+    name = "Duolingo Hidden Features & Internal Lab Suite",
+    description = "Unlocks live switches and direct launchers for Duolingo's hidden subsystems: 3D DuoWorld Unity FAB, Learning Path debug labels, Stories always-continue, Focus Mode app blocker, Streak Alarm clock, Chess PvP/Daily Puzzle/Sandbox, Math Calculator/Tutor/Sandbox, 6 Music Sandboxes, Experiments/Flags/Locale Lab, Avatar Suits & Shard Collections, and 15 hidden dynamic launcher icons.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoHiddenFeatureSwitchesHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.HIDDEN_LAB_HUB)
+        markDuolingoFeatureApplied(DuolingoFeatureId.DUOWORLD_3D_FAB)
+        markDuolingoFeatureApplied(DuolingoFeatureId.PATH_LEVEL_DEBUG_NAMES)
+        markDuolingoFeatureApplied(DuolingoFeatureId.STORIES_KEEP_CONTINUE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.FOCUS_MODE_APP_BLOCKER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.STREAK_ALARM_CLOCK)
+        markDuolingoFeatureApplied(DuolingoFeatureId.CHESS_HIDDEN_MODES)
+        markDuolingoFeatureApplied(DuolingoFeatureId.MATH_CALCULATOR_SANDBOX)
+        markDuolingoFeatureApplied(DuolingoFeatureId.MUSIC_SANDBOXES_SUITE)
+        markDuolingoFeatureApplied(DuolingoFeatureId.EXPERIMENT_FLAGS_LAB)
+        markDuolingoFeatureApplied(DuolingoFeatureId.SHARD_EVENTS_AVATAR_LAB)
+        markDuolingoFeatureApplied(DuolingoFeatureId.CUSTOM_LAUNCHER_ICON_PICKER)
     }
 }
 
