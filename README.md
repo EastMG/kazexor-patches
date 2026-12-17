@@ -19,7 +19,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![986 patches · 20 apps](https://img.shields.io/badge/986_patches-20_apps-10B981?style=for-the-badge)
+![1001 patches · 20 apps](https://img.shields.io/badge/1001_patches-20_apps-10B981?style=for-the-badge)
 
 **Non-root Android patch suite built clean-room for Morphe · Single-target APK baseline · Permanent research archive**
 
@@ -65,7 +65,7 @@
 Trong 970 mục của danh mục, [146 mục thử nghiệm](engineering/qa/2026-12-17-dev16/controls.tsv) chưa có mã xử lý trên Instagram và Locket. Morphe bỏ qua các mục này khi chọn **Recommended**. Ứng dụng ẩn công tắc tương ứng và giữ nguyên tùy chọn cũ.
 
 <!-- PATCHES_START_VI -->
-> **[v1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**986 bản vá** trên **20 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1001 bản vá** trên **20 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -88,7 +88,7 @@ Trong 970 mục của danh mục, [146 mục thử nghiệm](engineering/qa/2026
 | 17 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 19 | `459.0.0.50.69` | `Đã kiểm thử` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
 | 18 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 14 | `17.47.0` | `Đã kiểm thử` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 19 | <img src="https://publicmetadata.co.uk/com.waze" width="24" height="24" align="absmiddle" alt=""> [**Waze**](PATCHES.md#waze-comwaze) | 18 | `5.30.0.0` | `Đã kiểm thử` | [`com.waze`](https://play.google.com/store/apps/details?id=com.waze) |
-| 20 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 50 | `26.12.02` | `Mục tiêu · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 20 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Mục tiêu · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
 > **Ghi chú trạng thái:** `Mục tiêu · REA` = APK gốc đã xác minh SHA-256 & lập chỉ mục tĩnh REA; kiểm thử runtime trên thiết bị Android thực được ghi nhận riêng theo từng đợt phát hành tại [`research/apps/`](research/INDEX.md).
@@ -128,7 +128,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 The catalog includes [146 experimental registrations](engineering/qa/2026-12-17-dev16/controls.tsv) for Instagram and Locket with no runtime behavior. Morphe excludes them from **Recommended**. Their switches are hidden and saved preferences are preserved.
 
 <!-- PATCHES_START -->
-> **[v1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**986 patches** across **20 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.154.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1001 patches** across **20 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
@@ -151,7 +151,7 @@ The catalog includes [146 experimental registrations](engineering/qa/2026-12-17-
 | 17 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 19 | `459.0.0.50.69` | `Verified` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
 | 18 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 14 | `17.47.0` | `Verified` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 19 | <img src="https://publicmetadata.co.uk/com.waze" width="24" height="24" align="absmiddle" alt=""> [**Waze**](PATCHES.md#waze-comwaze) | 18 | `5.30.0.0` | `Verified` | [`com.waze`](https://play.google.com/store/apps/details?id=com.waze) |
-| 20 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 50 | `26.12.02` | `Target · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 20 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Target · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
 > **Status legend:** `Target · REA` = stock APK SHA-256 & static REA baseline verified; physical non-root Android device verification is tracked independently per release in [`research/INDEX.md`](research/INDEX.md).
