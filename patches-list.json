@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.153.0",
+  "version": "1.154.0-dev.2",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode, Stealth Receipts & Peek",
@@ -9739,6 +9739,40 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Gradient & Glass Caption Pill Studio",
+      "description": "Brings WebApp-style custom gradient, neon, and liquid-glass caption pills with emoji prefixes directly into Locket.",
+      "default": true,
+      "category": "01 · Gold & Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.5.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Group sticker flood collapser",
@@ -22494,6 +22528,40 @@
       "options": []
     },
     {
+      "name": "On This Day Offline Memory Deck",
+      "description": "Surfaces saved Locket photos from this exact day in previous months or years offline in a scrollable memory deck.",
+      "default": true,
+      "category": "03 · Feed & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.5.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "On-Device Image OCR, QR Scanner & Media Inspector",
       "description": "Extracts Vietnamese/English text and scans QR/VietQR codes offline from chat images, and inspects resolution, file size, EXIF camera metadata, and GPS risk live on photos & videos.",
       "default": true,
@@ -22594,6 +22662,40 @@
       "description": "Shifts the shutter and zoom bar comfortably toward the left or right thumb for effortless one-handed capture.",
       "default": true,
       "category": "02 · Camera & Media Studios",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.5.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "One-Tap Close-Friend Send Circles",
+      "description": "Saves named recipient circles locally so you can select close friends, partner, or family in a single tap.",
+      "default": true,
+      "category": "03 · Feed & Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -26498,6 +26600,40 @@
       "options": []
     },
     {
+      "name": "Smart Quick-Fill Caption Chips",
+      "description": "Provides one-tap chips to insert Now Playing music, current time, battery level, or location/weather into captions.",
+      "default": true,
+      "category": "02 · Camera & Media Studios",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.5.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Smart Sleep Timer Pro & Fade-In Morning Alarm",
       "description": "Combines countdown Sleep Timer Pro (20s fade-out + shake extend) with a Gentle Fade-In Morning Wake Alarm — each toggleable inside Aurora Hub.",
       "default": true,
@@ -26764,6 +26900,40 @@
       "options": []
     },
     {
+      "name": "Soft-Skin & Portrait Glow Enhancer",
+      "description": "Applies an adjustable natural soft-skin smoothing and warm portrait lighting pass to captured Locket photos.",
+      "default": true,
+      "category": "02 · Camera & Media Studios",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.5.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "SoundCloud Android Auto Home Feed Unlocker",
       "description": "Hooks DefaultMediaBrowserCatalog to expose Discovery, Stream, and Library shelves as the Android Auto MediaBrowser root.",
       "default": true,
@@ -26914,36 +27084,6 @@
       "options": []
     },
     {
-      "name": "SoundCloud Material You, Accent & Liquid Glass Studio",
-      "description": "Unlocks Android 12+ Material You Monet theming, custom Studio Accent colors, Smooth 120Hz anti-aliased Waveform, Liquid Glass Tab Bar, and Glass Mini-Player Widget.",
-      "default": true,
-      "category": "03 · Appearance & Hardware UX",
-      "compatiblePackages": [
-        {
-          "packageName": "com.soundcloud.android",
-          "name": "SoundCloud",
-          "description": "SoundCloud 2026.12.04-release with KazeXor clean-room Aurora suite: Audio/Queue & Multi-SDK Ad Shield, 0.5x–2.5x Playback Speed & Pitch Studio, Non-Root 5-Band EQ & Loudness DSP, Clean ?si= Share Sanitizer, Clean Waveform & Repost Filter, Sunset/Lavender Icon Switcher, and Aurora v6.0 Control Hub.",
-          "apkFileType": null,
-          "appIconColor": "#FF5500",
-          "signatures": [
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
-            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2026.12.04-release",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "SoundCloud Media, Browser & Power Tools",
       "description": "Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting.",
       "default": true,
@@ -27068,36 +27208,6 @@
       "description": "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
       "default": true,
       "category": "02 · Privacy & Stealth",
-      "compatiblePackages": [
-        {
-          "packageName": "com.soundcloud.android",
-          "name": "SoundCloud",
-          "description": "SoundCloud 2026.12.04-release with KazeXor clean-room Aurora suite: Audio/Queue & Multi-SDK Ad Shield, 0.5x–2.5x Playback Speed & Pitch Studio, Non-Root 5-Band EQ & Loudness DSP, Clean ?si= Share Sanitizer, Clean Waveform & Repost Filter, Sunset/Lavender Icon Switcher, and Aurora v6.0 Control Hub.",
-          "apkFileType": null,
-          "appIconColor": "#FF5500",
-          "signatures": [
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
-            "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2026.12.04-release",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "SoundCloud Realtime Visualizer & Synced Lyrics Studio",
-      "description": "Adds a 24-band realtime audio spectrum visualizer above the mini-player and a draggable Liquid Glass synced karaoke lyrics overlay.",
-      "default": true,
-      "category": "03 · Appearance & Hardware UX",
       "compatiblePackages": [
         {
           "packageName": "com.soundcloud.android",

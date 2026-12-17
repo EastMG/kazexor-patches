@@ -177,8 +177,11 @@ public final class ZaloDynamicIsland {
                     ? (isCall ? "Incoming call" : "New message")
                     : safeTrim(rawText, isCall ? "Incoming call" : "New message");
 
-            // Issue #222: If this notification signals an ended/missed/cancelled call, immediately
+            // Issue #222: If this notification signals an ended/cancelled call, immediately
             // dismiss any lingering in-app call capsule instead of leaving it stuck on screen.
+            // Issue #242: Missed-call notifications ("cuộc gọi nhỡ" / "missed call") are allowed
+            // back into the Dynamic Island capsule as a promoted notification (never ringing).
+            boolean isMissedCall = isMissedCallText(title, body);
             if (isCallEndedText(title, body)) {
                 MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
                 return notification;
@@ -187,7 +190,7 @@ public final class ZaloDynamicIsland {
             // #242: Keep ringing incoming calls untouched (never attach promoted metadata or
             // in-app capsule during ringing) so MagicOS never pops a touch-locked permission prompt
             // over full-screen incoming call UIs.
-            boolean isRingingCall = isCall && (notification.fullScreenIntent != null
+            boolean isRingingCall = !isMissedCall && isCall && (notification.fullScreenIntent != null
                     || !isOngoingCallStatus(notification, title, body));
             if (isRingingCall) {
                 MAIN.post(ZaloDynamicIsland::dismissActiveCapsuleNow);
@@ -264,12 +267,16 @@ public final class ZaloDynamicIsland {
         return ongoingFlag && notification.fullScreenIntent == null;
     }
 
-    static boolean isCallEndedText(String title, String body) {
+    static boolean isMissedCallText(String title, String body) {
         String combined = ((title != null ? title : "") + " " + (body != null ? body : "")).toLowerCase(Locale.ROOT);
         return combined.contains("cuộc gọi nhỡ")
-                || combined.contains("đã kết thúc")
+                || combined.contains("missed call");
+    }
+
+    static boolean isCallEndedText(String title, String body) {
+        String combined = ((title != null ? title : "") + " " + (body != null ? body : "")).toLowerCase(Locale.ROOT);
+        return combined.contains("đã kết thúc")
                 || combined.contains("kết thúc cuộc gọi")
-                || combined.contains("missed call")
                 || combined.contains("call ended")
                 || combined.contains("ended call")
                 || combined.contains("declined");

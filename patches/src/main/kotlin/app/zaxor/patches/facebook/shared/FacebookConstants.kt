@@ -52,6 +52,7 @@ internal object FacebookConstants {
         appIconColor = 0x1877F2,
         signatures = setOf(CERT_API33, CERT_LEGACY, CERT_PLAY_LINEAGE),
         targets = listOf(
+            AppTarget(version = "591.1.0.61.56", minSdk = 30),
             AppTarget(version = "590.1.0.55.111", minSdk = 30),
         ),
     )

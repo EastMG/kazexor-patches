@@ -115,20 +115,14 @@ public final class SpotifyRuntime {
     }
 
     private static void registerDynamicShortcut(Context ctx) {
-        try {
-            ShortcutManager sm = ctx.getSystemService(ShortcutManager.class);
-            if (sm == null) return;
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST));
-            intent.setPackage(ctx.getPackageName());
-            ShortcutInfo info = new ShortcutInfo.Builder(ctx, SHORTCUT_ID)
-                    .setShortLabel("Spotify Aurora")
-                    .setLongLabel("Spotify Aurora Settings Hub")
-                    .setIcon(Icon.createWithResource(ctx, android.R.drawable.ic_menu_preferences))
-                    .setIntent(intent)
-                    .build();
-            sm.addDynamicShortcuts(Collections.singletonList(info));
-        } catch (Throwable ignored) {
-        }
+        app.zaxor.aurora.AuroraExclusiveSettingsEntry.ensureLauncherShortcut(
+                ctx,
+                SHORTCUT_ID,
+                "Spotify Aurora",
+                "Spotify Aurora Settings Hub",
+                DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST,
+                SpotifySettingsActivity.class.getName()
+        );
     }
 
     private static void registerLifecycle(Application app) {
@@ -155,6 +149,8 @@ public final class SpotifyRuntime {
                         attachWindowCallback(activity);
                         applyWindowEnhancements(activity);
                         SpotifyProAudioSuite.applyAccentThemeToActivity(activity);
+                        registerDynamicShortcut(activity);
+                        handleDeepLinkIfPresent(activity);
                         syncExclusiveSettingsEntry(activity);
                         installSettingsFragmentWatcher(activity);
                         maybeShowFirstHubDiscoveryHint(activity);
@@ -190,6 +186,10 @@ public final class SpotifyRuntime {
 
     private static void handleDeepLinkIfPresent(Activity activity) {
         try {
+            if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.consumeOpenHubIntent(activity)) {
+                MAIN.post(() -> openSettingsHub(activity));
+                return;
+            }
             Intent intent = activity.getIntent();
             Uri data = intent != null ? intent.getData() : null;
             if (data != null && DEEP_LINK_SCHEME.equals(data.getScheme()) && DEEP_LINK_HOST.equals(data.getHost())) {
@@ -543,19 +543,19 @@ public final class SpotifyRuntime {
 
     private static boolean hasVisibleSettingsHeader(View root, int depth, int maxY) {
         if (root == null || depth > 18 || root.getVisibility() != View.VISIBLE) return false;
-        if (root instanceof android.widget.TextView) {
-            CharSequence cs = ((android.widget.TextView) root).getText();
-            if (cs != null) {
-                String t = cs.toString().trim();
-                if ("Settings".equalsIgnoreCase(t)
-                        || "Cài đặt".equalsIgnoreCase(t)
-                        || "Settings and privacy".equalsIgnoreCase(t)
-                        || "Cài đặt và quyền riêng tư".equalsIgnoreCase(t)
-                        || "Preferences".equalsIgnoreCase(t)) {
-                    int[] loc = new int[2];
-                    root.getLocationInWindow(loc);
-                    if (loc[1] >= 0 && loc[1] <= maxY) return true;
-                }
+        CharSequence label = (root instanceof android.widget.TextView)
+                ? ((android.widget.TextView) root).getText()
+                : root.getContentDescription();
+        if (label != null) {
+            String t = label.toString().trim();
+            if ("Settings".equalsIgnoreCase(t)
+                    || "Cài đặt".equalsIgnoreCase(t)
+                    || "Settings and privacy".equalsIgnoreCase(t)
+                    || "Cài đặt và quyền riêng tư".equalsIgnoreCase(t)
+                    || "Preferences".equalsIgnoreCase(t)) {
+                int[] loc = new int[2];
+                root.getLocationInWindow(loc);
+                if (loc[1] >= 0 && loc[1] <= maxY) return true;
             }
         }
         if (root instanceof ViewGroup) {

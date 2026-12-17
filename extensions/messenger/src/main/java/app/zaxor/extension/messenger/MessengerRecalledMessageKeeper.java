@@ -644,7 +644,8 @@ public final class MessengerRecalledMessageKeeper {
 
         if (liveVsb == null && stored == null) {
             String claimId = !msgId.isEmpty() ? msgId : offlineId;
-            stored = MessengerRecalledVaultStore.claimInboxFallbackForThread(safeCurrentThreadKey(), claimId);
+            String senderHint = extractSenderNameFromVsbOrTombstone(tombstoneVsb);
+            stored = MessengerRecalledVaultStore.claimInboxFallbackForThread(safeCurrentThreadKey(), senderHint, claimId);
         }
 
         if (liveVsb == null && stored == null) {

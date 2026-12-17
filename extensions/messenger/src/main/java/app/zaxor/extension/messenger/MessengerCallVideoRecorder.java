@@ -82,6 +82,8 @@ public final class MessengerCallVideoRecorder {
 
     private static HandlerThread captureThread;
     private static Handler captureHandler;
+    private static HandlerThread pixelCopyCallbackThread;
+    private static Handler pixelCopyCallbackHandler;
     private static MediaCodec videoEncoder;
     private static Surface inputSurface;
     private static MediaMuxer videoMuxer;
@@ -191,6 +193,9 @@ public final class MessengerCallVideoRecorder {
                 captureThread = new HandlerThread("zaxor-msg-call-vid");
                 captureThread.start();
                 captureHandler = new Handler(captureThread.getLooper());
+                pixelCopyCallbackThread = new HandlerThread("zaxor-msg-call-pxcb");
+                pixelCopyCallbackThread.start();
+                pixelCopyCallbackHandler = new Handler(pixelCopyCallbackThread.getLooper());
                 FRAME_IN_FLIGHT.set(false);
 
                 frameTicker = new Runnable() {
@@ -256,7 +261,8 @@ public final class MessengerCallVideoRecorder {
             final List<TextureView> textureViews = new ArrayList<>();
             collectVideoViews(decor, surfaceViews, textureViews);
             if (!surfaceViews.isEmpty()) {
-                captureCompositeSurfaceViews(decor, surfaceViews, textureViews, bmp, h);
+                Handler cbHandler = pixelCopyCallbackHandler != null ? pixelCopyCallbackHandler : h;
+                captureCompositeSurfaceViews(win, decor, surfaceViews, textureViews, bmp, cbHandler);
                 return;
             }
         }
@@ -334,12 +340,14 @@ public final class MessengerCallVideoRecorder {
      * the remote caller is never recorded as a black screen (#235).
      */
     private static void captureCompositeSurfaceViews(
+            final Window win,
             final View decor,
             final List<SurfaceView> surfaceViews,
             final List<TextureView> textureViews,
             final Bitmap outBmp,
-            final Handler h
+            final Handler cbHandler
     ) {
+        boolean handedOffFallback = false;
         try {
             final int decorW = Math.max(1, decor.getWidth());
             final int decorH = Math.max(1, decor.getHeight());
@@ -373,10 +381,11 @@ public final class MessengerCallVideoRecorder {
                     svBmp = Bitmap.createBitmap(dstW, dstH, Bitmap.Config.ARGB_8888);
                     final CountDownLatch latch = new CountDownLatch(1);
                     final AtomicBoolean ok = new AtomicBoolean(false);
+                    // Deliver PixelCopy callback on dedicated cbHandler (never captureHandler) so latch.await never deadlocks!
                     PixelCopy.request(sv, svBmp, res -> {
                         if (res == PixelCopy.SUCCESS) ok.set(true);
                         latch.countDown();
-                    }, h);
+                    }, cbHandler);
                     if (latch.await(90L, TimeUnit.MILLISECONDS) && ok.get()) {
                         canvas.drawBitmap(svBmp, dstX, dstY, paint);
                         copiedCount++;
@@ -390,6 +399,7 @@ public final class MessengerCallVideoRecorder {
             }
 
             // Overlay any TextureView (e.g., local camera PiP) at its exact window bounds.
+            final int[] textureCopied = new int[1];
             if (!textureViews.isEmpty() && ACTIVE.get()) {
                 final CountDownLatch tvLatch = new CountDownLatch(1);
                 MAIN.post(() -> {
@@ -404,6 +414,7 @@ public final class MessengerCallVideoRecorder {
                                 tv.getLocationInWindow(tLoc);
                                 canvas.drawBitmap(tBmp, Math.round(tLoc[0] * scaleX), Math.round(tLoc[1] * scaleY), paint);
                                 tBmp.recycle();
+                                textureCopied[0]++;
                             }
                         }
                     } catch (Throwable ignored) {
@@ -414,14 +425,28 @@ public final class MessengerCallVideoRecorder {
                 tvLatch.await(80L, TimeUnit.MILLISECONDS);
             }
 
-            if (copiedCount > 0 && ACTIVE.get()) {
+            if ((copiedCount > 0 || textureCopied[0] > 0) && ACTIVE.get()) {
                 pixelCopyFailCount = 0;
                 encodeBitmapFrame(outBmp);
+            } else if (ACTIVE.get() && win != null) {
+                // Fallback to window-level PixelCopy if SurfaceView layers were momentarily detached
+                handedOffFallback = true;
+                PixelCopy.request(win, outBmp, copyResult -> {
+                    try {
+                        if (copyResult == PixelCopy.SUCCESS && ACTIVE.get()) {
+                            encodeBitmapFrame(outBmp);
+                        }
+                    } finally {
+                        FRAME_IN_FLIGHT.set(false);
+                    }
+                }, cbHandler);
             }
         } catch (Throwable t) {
             lastErrorReason = "composite_sv:" + t.getClass().getSimpleName();
         } finally {
-            FRAME_IN_FLIGHT.set(false);
+            if (!handedOffFallback) {
+                FRAME_IN_FLIGHT.set(false);
+            }
         }
     }
 
@@ -605,6 +630,11 @@ public final class MessengerCallVideoRecorder {
             captureThread = null;
         }
         captureHandler = null;
+        if (pixelCopyCallbackThread != null) {
+            try { pixelCopyCallbackThread.quitSafely(); } catch (Throwable ignored) {}
+            pixelCopyCallbackThread = null;
+        }
+        pixelCopyCallbackHandler = null;
         frameTicker = null;
         FRAME_IN_FLIGHT.set(false);
 

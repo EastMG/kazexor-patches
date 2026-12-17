@@ -675,6 +675,26 @@ public final class MapsX0RRuntime {
         return false;
     }
 
+    private static final int TAG_SETTINGS_WATCHER_KEY = 0x5A584D50;
+
+    private static void installSettingsFragmentWatcher(final Activity activity) {
+        if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+        Window w = activity.getWindow();
+        final View decor = w != null ? w.getDecorView() : null;
+        if (decor == null || Boolean.TRUE.equals(decor.getTag(TAG_SETTINGS_WATCHER_KEY))) return;
+        decor.setTag(TAG_SETTINGS_WATCHER_KEY, Boolean.TRUE);
+        final long[] lastCheckMs = new long[] { 0L };
+        final WeakReference<Activity> actRef = new WeakReference<>(activity);
+        decor.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - lastCheckMs[0] < 450L) return;
+            lastCheckMs[0] = now;
+            Activity act = actRef.get();
+            if (act == null || act.isFinishing() || act.isDestroyed()) return;
+            syncExclusiveSettingsEntry(act);
+        });
+    }
+
     private static void syncExclusiveSettingsEntry(final Activity activity) {
         if (activity == null || activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
         if (!ZaxorMapsPrefs.auroraHubPatched()) return;
@@ -983,6 +1003,7 @@ public final class MapsX0RRuntime {
                 MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
                 syncExclusiveSettingsEntry(activity);
+                installSettingsFragmentWatcher(activity);
                 maybeShowFirstHubDiscoveryHint(activity);
                 if (activity.getWindow() != null) {
                     activity.getWindow().getDecorView().postDelayed(
@@ -993,8 +1014,13 @@ public final class MapsX0RRuntime {
                         "kazexor_maps_settings",
                         "Maps X0R",
                         "Maps X0R Settings Hub",
-                        DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST
+                        DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST,
+                        MapsX0RSettingsActivity.class.getName()
                 );
+                if (app.zaxor.aurora.AuroraExclusiveSettingsEntry.consumeOpenHubIntent(activity)
+                        && activity.getWindow() != null) {
+                    activity.getWindow().getDecorView().post(() -> openSettingsHub(activity));
+                }
             } catch (Throwable ignored) {}
         }
 
