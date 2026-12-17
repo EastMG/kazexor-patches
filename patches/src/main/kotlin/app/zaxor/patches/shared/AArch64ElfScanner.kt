@@ -151,7 +151,8 @@ internal object AArch64ElfScanner {
                 ) {
                     val cbzTarget = decodePcRelativeBranch(offset + 4, insCbz ushr 5, 19)
                     val exitTarget = decodePcRelativeBranch(offset + 12, insExit, 26)
-                    if (cbzTarget == offset + 16 &&
+                    if (cbzTarget in (offset + 16)..(offset + 28) &&
+                        (cbzTarget and 3) == 0 &&
                         exitTarget > offset + 12 &&
                         exitTarget < bytes.size &&
                         (exitTarget and 3) == 0
@@ -159,6 +160,21 @@ internal object AArch64ElfScanner {
                         val rd = insFail and 0x1f
                         if (rd == 0) w0Hits += offset + 8
                         anyRegHits += (offset + 8) to rd
+                        // Also patch any adjacent failure-return stub before cbzTarget (e.g. 26.12.02 MOV W21, WZR; B)
+                        var extra = offset + 16
+                        while (extra + 8 <= cbzTarget) {
+                            val extraFail = readUInt32LE(bytes, extra)
+                            val extraExit = readUInt32LE(bytes, extra + 4)
+                            if ((extraFail and 0xffffffe0.toInt()) == INSN_MOV_W0_WZR &&
+                                (extraFail and 0x1f) == rd &&
+                                isUnconditionalBranch(extraExit)
+                            ) {
+                                anyRegHits += extra to rd
+                                extra += 8
+                            } else {
+                                break
+                            }
+                        }
                     }
                 }
                 offset += 4
