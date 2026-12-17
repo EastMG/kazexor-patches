@@ -1742,6 +1742,13 @@ public final class MessengerRecalledVaultStore {
         } catch (Throwable ignored) {}
     }
 
+    /** Non-sensitive diagnostic summary for Support Center bug reports (Report 06). */
+    public static String formatDiagnosticSummary() {
+        synchronized (LOCK) {
+            return "snaps:" + SNAPSHOT_BY_ID.size() + "/vault:" + VAULT_BY_ID.size();
+        }
+    }
+
     static void resetForTest() {
         flushIoForTest();
         synchronized (LOCK) {

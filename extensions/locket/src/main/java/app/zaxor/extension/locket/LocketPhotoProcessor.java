@@ -1086,6 +1086,8 @@ public final class LocketPhotoProcessor {
                 // Locket 2.5.1's upload worker is reading it (also avoids accidental HalfFrame buffering).
                 if ((System.currentTimeMillis() - lastStagedGalleryDeliveredMs) < 30_000L) {
                     lastGradedDraftKey = key;
+                    LocketPatchesLogger.debug("PhotoProcessor",
+                            "Skipped draft re-grade for recently staged gallery photo (preserving upload integrity)");
                     return;
                 }
                 if (shouldSkipDraftRegrade(boundsOpts.outWidth, boundsOpts.outHeight, newestImg.length(), maxDim, recentlyCompressed)) {

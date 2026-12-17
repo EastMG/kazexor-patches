@@ -314,11 +314,17 @@ public class SpotifySuiteEngineTest {
             assertFalse(SpotifyHooks.isBlockPlaylistAdsTrackersEnabled());
             assertFalse(SpotifyHooks.isZeroAdIdEnabled());
             assertFalse(SpotifyHooks.isEnableThirdPartyWidgetsEnabled());
+            assertFalse(SpotifyHooks.isHideConcertsMerchEnabled());
+            assertFalse(SpotifyHooks.isDisableCanvasEnabled());
+            assertFalse(SpotifyHooks.isLabDjMixingAiPlaylistEnabled());
             String summary = SpotifyHooks.formatHitSummary();
             assertTrue(summary.startsWith("none"));
             assertTrue(summary.contains("suppressed_while_paused=["));
             assertTrue(summary.contains("hide_premium=1"));
             assertTrue(summary.contains("playlist_ads=1"));
+            assertTrue(summary.contains("concerts_merch=1"));
+            assertTrue(summary.contains("disable_canvas=1"));
+            assertTrue(summary.contains("lab_dj_mix=1"));
         } finally {
             SpotifySettings.setMasterPaused(false);
             SpotifyHooks.clearHitCountersForTests();
