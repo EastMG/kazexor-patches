@@ -5,7 +5,7 @@
   "repositories_probed": 400,
   "active_external_providers": 67,
   "portfolio_apps_count": 18,
-  "total_live_kazexor_patches": 970,
+  "total_live_kazexor_patches": 1001,
   "total_unique_external_candidates": 375,
   "global_status_counts": {
     "ALREADY_IMPLEMENTED": 317,
@@ -4464,7 +4464,7 @@
       "target_version": "26.12.01",
       "target_version_code": 261201901,
       "apk_sha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
-      "our_patch_count": 50,
+      "our_patch_count": 65,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -4806,7 +4806,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5107,7 +5107,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story Saver, File Keeper & Media Purge"
+            "1-Tap Media, Story Saver & Expired Media"
           ],
           "rationale": "Equivalent profile avatar Save to Gallery already implemented in SaveMediaPatch.kt"
         },
@@ -5165,7 +5165,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story Saver, File Keeper & Media Purge"
+            "1-Tap Media, Story Saver & Expired Media"
           ],
           "rationale": "Equivalent profile cover Save to Gallery already implemented in SaveMediaPatch.kt"
         },
@@ -5258,7 +5258,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Pro Camera, Lossless Photos, 1080p Video & Picker"
+            "Pro Camera & 1080p Video Capture"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5276,7 +5276,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Pro Camera, Lossless Photos, 1080p Video & Picker"
+            "Pro Camera & 1080p Video Capture"
           ],
           "rationale": "Equivalent original photo quality patch already implemented"
         },
@@ -5333,7 +5333,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent Business Box hiding already implemented"
         },
@@ -5351,7 +5351,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5389,7 +5389,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5427,7 +5427,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent Media Box hiding already implemented"
         },
@@ -5446,7 +5446,7 @@
             "26.11.02"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent Media Box hiding already implemented"
         },
@@ -5464,7 +5464,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5483,7 +5483,7 @@
             "26.11.02"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },
@@ -5540,7 +5540,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5558,7 +5558,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5576,7 +5576,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5633,7 +5633,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent zStyle & OA hiding already implemented"
         },
@@ -5652,7 +5652,7 @@
             "26.11.02"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent zStyle & OA hiding already implemented"
         },
@@ -5710,7 +5710,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story Saver, File Keeper & Media Purge"
+            "1-Tap Media, Story Saver & Expired Media"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5875,7 +5875,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "VN Notification Rules, Quiet Schedule, History & Cooldown"
+            "VN Notification Keyword Rules & @All Mute"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -5893,7 +5893,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Chat Ergonomics, External Links, Copy & Exact Time"
+            "Chat Ergonomics, Multi-Select & Pin Jump"
           ],
           "rationale": "Equivalent external browser link routing already implemented"
         },
@@ -5986,7 +5986,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Chat Ergonomics, External Links, Copy & Exact Time"
+            "Chat Ergonomics, Multi-Select & Pin Jump"
           ],
           "rationale": "Equivalent external browser link routing already implemented"
         },
@@ -6004,7 +6004,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Chat Ergonomics, External Links, Copy & Exact Time"
+            "Chat Ergonomics, Multi-Select & Pin Jump"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -6022,7 +6022,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Biometric App Lock & Relock Grace Timer"
+            "Biometric Chat & App Lock"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -6042,7 +6042,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Pro Camera, Lossless Photos, 1080p Video & Picker"
+            "Pro Camera & 1080p Video Capture"
           ],
           "rationale": "Equivalent original photo quality patch already implemented"
         },
@@ -6194,7 +6194,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story Saver, File Keeper & Media Purge"
+            "1-Tap Media, Story Saver & Expired Media"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -6230,7 +6230,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Media, Story Saver, File Keeper & Media Purge"
+            "1-Tap Media, Story Saver & Expired Media"
           ],
           "rationale": "Equivalent Zalo story & media saver already implemented"
         },
@@ -6248,7 +6248,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Pro Camera, Lossless Photos, 1080p Video & Picker"
+            "Pro Camera & 1080p Video Capture"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -6268,7 +6268,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },
@@ -6288,7 +6288,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Equivalent typing indicator blocker already implemented"
         },
@@ -6342,7 +6342,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
@@ -6377,7 +6377,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent Business Box hiding already implemented"
         },
@@ -6395,7 +6395,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "Inbox Declutter (Hide Media, Business & OA Boxes)"
+            "Inbox Privacy Declutter & Compact Layout"
           ],
           "rationale": "Equivalent Media Box hiding already implemented"
         },
@@ -6449,7 +6449,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Equivalent typing indicator blocker already implemented"
         },
@@ -6467,7 +6467,7 @@
             "26.11.01"
           ],
           "kazexor_patch_names": [
-            "1-Tap Master Ghost Mode, Stealth Receipts & Peek"
+            "1-Tap Master Ghost Mode & Stealth Receipts"
           ],
           "rationale": "Equivalent outbound seen suppression already implemented"
         },

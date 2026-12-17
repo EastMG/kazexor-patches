@@ -382,6 +382,16 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE3_DELETE_ALL_CHAT_MEDIA = 1L << 16;
 
+    static final long FEATURE3_SCHEDULED_MESSAGES = 1L << 17;
+
+    static final long FEATURE3_CALL_AUTOMATION = 1L << 18;
+
+    static final long FEATURE3_VOICE_NOTE_DSP = 1L << 19;
+
+    static final long FEATURE3_MEDIA_AUTO_PURGE = 1L << 20;
+
+    static final long FEATURE3_HIDDEN_CHAT_SHIELD = 1L << 21;
+
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
     private static final String PREF_MASK_3 = "_x0r_cached_mask_3";
@@ -608,7 +618,10 @@ public final class ZaxorSettingsPage {
                 | FEATURE3_CHAT_HEADS | FEATURE3_CHAT_PEEK_PREVIEW
                 | FEATURE3_PROTECTED_CHAT_FREEDOM | FEATURE3_SHARE_SHEET_PINNED
                 | FEATURE3_HIDE_QUICK_MEDIA_BUTTONS | FEATURE3_IMPROVE_CAMERA_QUALITY
-                | FEATURE3_CHAT_FILE_KEEPER | FEATURE3_DELETE_ALL_CHAT_MEDIA)) != 0;
+                | FEATURE3_CHAT_FILE_KEEPER | FEATURE3_DELETE_ALL_CHAT_MEDIA
+                | FEATURE3_SCHEDULED_MESSAGES | FEATURE3_CALL_AUTOMATION
+                | FEATURE3_VOICE_NOTE_DSP | FEATURE3_MEDIA_AUTO_PURGE
+                | FEATURE3_HIDDEN_CHAT_SHIELD)) != 0;
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
@@ -1273,6 +1286,57 @@ public final class ZaxorSettingsPage {
                 }
             });
             SettingsSearch.tagKeywords(quickPurgeRow, "scan purge all chats media xoa media tat ca");
+        }
+        if ((features3 & FEATURE3_SCHEDULED_MESSAGES) != 0) {
+            LinearLayout schedGroup = ZaloUi.linkedRows(list, context, darkMode);
+            String schedLabel = vietnamese ? "Hẹn giờ gửi tin nhắn (Scheduled Queue)" : "Scheduled Message Queue";
+            View schedRow = ZaloUi.toggleRow(schedGroup, context, schedLabel, "clock",
+                prefs.getBoolean(ZaxorPrefs.SCHEDULED_MESSAGES_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SCHEDULED_MESSAGES_ENABLED, checked).apply());
+            SettingsSearch.tagKeywords(schedRow, "scheduled message queue birthday hen gio gui tin nhan");
+            View schedOpen = ZaloUi.row(context, vietnamese ? "Mở hàng đợi tin nhắn hẹn giờ" : "Open Scheduled Queue Studio",
+                ZaloUi.zdsIcon(context, "clock", darkMode), true, darkMode, null);
+            schedGroup.addView(schedOpen);
+            schedOpen.setOnClickListener(v -> {
+                android.app.Activity act = ZaloEnv.topActivity(context);
+                if (act != null) app.zaxor.extension.zalo.chat.ZaloScheduledMessages.openStudioDialog(act, darkMode);
+            });
+        }
+        if ((features3 & FEATURE3_CALL_AUTOMATION) != 0) {
+            LinearLayout callAutoGroup = ZaloUi.linkedRows(list, context, darkMode);
+            String callAutoLabel = vietnamese ? "Tự động ghi âm & tắt mic theo liên hệ" : "Per-Contact Call Auto-Record & Auto-Mute";
+            View callAutoRow = ZaloUi.toggleRow(callAutoGroup, context, callAutoLabel, "phone",
+                prefs.getBoolean(ZaxorPrefs.CALL_AUTOMATION_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CALL_AUTOMATION_ENABLED, checked).apply());
+            SettingsSearch.tagKeywords(callAutoRow, "call auto record mute mic whitelist cuoc goi tu dong");
+            View callAutoCfg = ZaloUi.row(context, vietnamese ? "Cấu hình danh sách UID & tắt mic" : "Configure UID Whitelist & Auto-Mute",
+                ZaloUi.zdsIcon(context, "phone", darkMode), true, darkMode, null);
+            callAutoGroup.addView(callAutoCfg);
+            callAutoCfg.setOnClickListener(v -> {
+                android.app.Activity act = ZaloEnv.topActivity(context);
+                if (act != null) app.zaxor.extension.zalo.call.ZaloCallAutomation.openRulesDialog(act);
+            });
+        }
+        if ((features3 & FEATURE3_VOICE_NOTE_DSP) != 0) {
+            String dspLabel = vietnamese ? "Kích âm & lọc ồn tin nhắn thoại (DSP)" : "Voice Note Mic Gain & Noise Gate DSP";
+            View dspRow = ZaloUi.toggleRow(list, context, dspLabel, "mic",
+                prefs.getBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, checked).apply());
+            SettingsSearch.tagKeywords(dspRow, "voice note dsp mic gain noise gate loc on tin nhan thoai");
+        }
+        if ((features3 & FEATURE3_MEDIA_AUTO_PURGE) != 0) {
+            String autoPurgeLabel = vietnamese ? "Tự động dọn rác Media & Cache cũ (>30 ngày)" : "Smart Media & Cache Auto-Purge (>30d)";
+            View autoPurgeRow = ZaloUi.toggleRow(list, context, autoPurgeLabel, "delete",
+                prefs.getBoolean(ZaxorPrefs.MEDIA_AUTO_PURGE_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.MEDIA_AUTO_PURGE_ENABLED, checked).apply());
+            SettingsSearch.tagKeywords(autoPurgeRow, "smart media cache auto purge don rac tu dong");
+        }
+        if ((features3 & FEATURE3_HIDDEN_CHAT_SHIELD) != 0) {
+            String shieldLabel = vietnamese ? "Tàng hình chat ẩn khỏi tìm kiếm (Biometric Shield)" : "Stealth Hidden Chat Search Shield";
+            View shieldRow = ZaloUi.toggleRow(list, context, shieldLabel, "lock",
+                prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, false), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, checked).apply());
+            SettingsSearch.tagKeywords(shieldRow, "stealth hidden chat search shield tang hinh tim kiem");
         }
         if ((features2 & FEATURE2_STRIP_PHOTO_EXIF) != 0) {
             String exifLabel = vietnamese ? "Cạo sạch GPS / EXIF ảnh trước khi gửi" : "Strip photo EXIF & GPS metadata";
