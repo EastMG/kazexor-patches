@@ -1,3 +1,9 @@
+## [1.156.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.155.0...v1.156.0-dev.1) (2026-12-17)
+
+### ✨ New Features
+
+* **zalo:** add 26.12.01 stable target alongside 26.12.02 ([1a13a20](https://github.com/k4z3x0r/kazexor-patches/commit/1a13a20e96ce66660c5e6cf7eeb17231ea5d2345))
+
 ## [1.155.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0...v1.155.0-dev.1) (2026-12-17)
 
 ### ✨ New Features

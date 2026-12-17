@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.155.0-dev.1** (`dev`) · **1001 patches** across **20 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.156.0-dev.1** (`dev`) · **1001 patches** across **20 apps** · back to [README](README.md)
 
 ---
 
@@ -297,7 +297,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.android" width="48" height="48" alt="">
 
-**Supported versions:** `459.1.0.56.68`
+**Supported versions:** `459.0.0.47.68`
 
 | Patch | Details |
 |---|---|
@@ -558,7 +558,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.6.0`
+**Supported versions:** `2.5.2`
 
 | Patch | Details |
 |---|---|
