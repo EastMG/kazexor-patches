@@ -297,7 +297,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.android" width="48" height="48" alt="">
 
-**Supported versions:** `459.0.0.47.68`
+**Supported versions:** `459.1.0.56.68`
 
 | Patch | Details |
 |---|---|
@@ -558,7 +558,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.5.2`
+**Supported versions:** `2.6.0`
 
 | Patch | Details |
 |---|---|
@@ -1149,7 +1149,7 @@
 
 <img src="https://publicmetadata.co.uk/com.zing.zalo" width="48" height="48" alt="">
 
-**Supported versions:** `26.12.02`
+**Supported versions:** `26.12.02` `26.12.01`
 
 | Patch | Details |
 |---|---|
