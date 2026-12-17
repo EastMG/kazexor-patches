@@ -1,3 +1,13 @@
+## [1.154.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.5...v1.154.0-dev.6) (2026-12-17)
+
+### ✨ New Features
+
+* **zalo:** add 19 clean-room 26.12.02 hidden flags, update REA & sync PATCHES.md ([fee90c3](https://github.com/k4z3x0r/kazexor-patches/commit/fee90c3931b87a961fd38629b3769a9016dc190e))
+
+### 🐛 Bug Fixes
+
+* **maps,shared-ui,locket:** fix Phenotype flag filter ([#289](https://github.com/k4z3x0r/kazexor-patches/issues/289)), dynamic parked-car timer ([#288](https://github.com/k4z3x0r/kazexor-patches/issues/288)), Hub pill toolkit ([#286](https://github.com/k4z3x0r/kazexor-patches/issues/286)), Nav Vehicle Avatar ([#285](https://github.com/k4z3x0r/kazexor-patches/issues/285)) & Locket >900KB downscale ([#278](https://github.com/k4z3x0r/kazexor-patches/issues/278)) ([f77d0f0](https://github.com/k4z3x0r/kazexor-patches/commit/f77d0f078443412cdc8f20f347751d6513a1bf74))
+
 ## [1.154.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.4...v1.154.0-dev.5) (2026-12-17)
 
 ### ✨ New Features
