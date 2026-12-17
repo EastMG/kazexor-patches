@@ -788,7 +788,70 @@ public final class SpotifyRuntime {
 
         private float npDownX = 0f;
         private float npDownY = 0f;
+        private boolean npDownInNowPlaying = false;
         private boolean npBlockingVertical = false;
+
+        private static boolean isNowPlayingScreenActive(Activity act) {
+            if (act == null || act.isFinishing() || act.isDestroyed()) return false;
+            String actName = act.getClass().getName().toLowerCase(java.util.Locale.ROOT);
+            if (actName.contains("nowplaying") || actName.contains("npv") || actName.contains("playeractivity")) {
+                return true;
+            }
+            Window w = act.getWindow();
+            View decor = w != null ? w.getDecorView() : null;
+            if (decor == null) return false;
+            int screenW = decor.getWidth();
+            int screenH = decor.getHeight();
+            if (screenW <= 0 || screenH <= 0) return false;
+
+            // Single-Activity Spotify (9.x): Now Playing covers the entire viewport (hiding bottom nav)
+            // and exposes a visible SeekBar or Now Playing / NPV view ID.
+            boolean[] found = new boolean[2]; // [0]=hasNowPlayingMarker, [1]=hasVisibleBottomNav
+            int[] visited = new int[1];
+            scanForNowPlayingMarkers(decor, screenW, screenH, found, visited);
+            return found[0] && !found[1];
+        }
+
+        private static void scanForNowPlayingMarkers(
+                View node, int screenW, int screenH, boolean[] found, int[] visited) {
+            if (node == null || !node.isShown() || visited[0] >= 260) return;
+            visited[0]++;
+
+            if (node instanceof android.widget.SeekBar && node.getWidth() >= screenW / 2) {
+                found[0] = true;
+            }
+            int id = node.getId();
+            if (id != View.NO_ID && id > 0) {
+                try {
+                    String entry = node.getResources().getResourceEntryName(id);
+                    if (entry != null) {
+                        String low = entry.toLowerCase(java.util.Locale.ROOT);
+                        if (low.contains("now_playing") || low.contains("nowplaying")
+                                || low.startsWith("npv_") || low.contains("npv_container")
+                                || low.contains("playback_controls") || low.contains("seekbar_container")) {
+                            found[0] = true;
+                        } else if ((low.contains("bottom_navigation") || low.contains("navigation_bar")
+                                || low.equals("tab_bar") || low.contains("main_nav_bar"))
+                                && node.getHeight() > 0 && node.getWidth() >= screenW / 2) {
+                            int[] loc = new int[2];
+                            node.getLocationOnScreen(loc);
+                            if (loc[1] >= screenH * 2 / 3) {
+                                found[1] = true;
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {}
+            }
+            if (found[1]) return;
+            if (node instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) node;
+                int count = vg.getChildCount();
+                for (int i = 0; i < count && visited[0] < 260; i++) {
+                    scanForNowPlayingMarkers(vg.getChildAt(i), screenW, screenH, found, visited);
+                    if (found[1]) return;
+                }
+            }
+        }
 
         @Override public boolean dispatchKeyShortcutEvent(KeyEvent e) { return delegate.dispatchKeyShortcutEvent(e); }
         @Override public boolean dispatchTouchEvent(MotionEvent e) {
@@ -798,18 +861,25 @@ public final class SpotifyRuntime {
                     npDownX = e.getRawX();
                     npDownY = e.getRawY();
                     npBlockingVertical = false;
-                } else if (action == MotionEvent.ACTION_MOVE) {
+                    // Issue #284: Only engage vertical scroll lock when the Now Playing screen is actually open!
+                    npDownInNowPlaying = isNowPlayingScreenActive(actRef.get());
+                } else if (action == MotionEvent.ACTION_MOVE && npDownInNowPlaying) {
                     float dx = Math.abs(e.getRawX() - npDownX);
-                    float dy = Math.abs(e.getRawY() - npDownY);
-                    if (!npBlockingVertical && dy > 28f && dy > dx * 1.4f) {
+                    float dyUp = npDownY - e.getRawY(); // positive when swiping UP (scrolling down into cards)
+                    // Block upward vertical scroll into extra cards while preserving swipe-down to dismiss Now Playing.
+                    if (!npBlockingVertical && dyUp > 28f && dyUp > dx * 1.4f) {
                         npBlockingVertical = true;
                     }
                     if (npBlockingVertical) return true;
                 } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                     boolean wasBlocking = npBlockingVertical;
                     npBlockingVertical = false;
+                    npDownInNowPlaying = false;
                     if (wasBlocking) return true;
                 }
+            } else {
+                npDownInNowPlaying = false;
+                npBlockingVertical = false;
             }
             return delegate.dispatchTouchEvent(e);
         }
