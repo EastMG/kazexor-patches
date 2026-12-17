@@ -1,3 +1,9 @@
+## [1.154.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.7...v1.154.0-dev.8) (2026-12-17)
+
+### ✨ New Features
+
+* **zalo:** expand to 65 modular patches with 5 new clean-room Wave-65 engines ([eca75f5](https://github.com/k4z3x0r/kazexor-patches/commit/eca75f512ad28652a7df2a0a3d79842ae8b75ae4))
+
 ## [1.154.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.6...v1.154.0-dev.7) (2026-12-17)
 
 ### 🐛 Bug Fixes
