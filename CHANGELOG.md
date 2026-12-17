@@ -1,3 +1,15 @@
+## [1.154.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.3...v1.154.0-dev.4) (2026-12-17)
+
+### ✨ New Features
+
+* **duolingo:** add 12 hidden feature switches and DuolingoHiddenLab suite ([18523be](https://github.com/k4z3x0r/kazexor-patches/commit/18523bec4278daa9f4ff18166660f3ad43c50344))
+
+### 🐛 Bug Fixes
+
+* **messenger:** infer per-track PCM sample rate & linearly resample call audio ([#235](https://github.com/k4z3x0r/kazexor-patches/issues/235)) ([dc55d76](https://github.com/k4z3x0r/kazexor-patches/commit/dc55d76f4de5f8114f90443d460980b7f4c4f708))
+* **photos,messenger,zalo:** support Photos 8.4.0 StorageInfo ([#277](https://github.com/k4z3x0r/kazexor-patches/issues/277)), filter E2EE placeholders ([#279](https://github.com/k4z3x0r/kazexor-patches/issues/279)/[#271](https://github.com/k4z3x0r/kazexor-patches/issues/271)) & restore Zalo missed-call capsule ([#242](https://github.com/k4z3x0r/kazexor-patches/issues/242)) ([94afbd6](https://github.com/k4z3x0r/kazexor-patches/commit/94afbd6cfa2486b7968772c847ffdecb493929cb))
+* **spotify:** scope Now Playing Vertical Scroll Lock strictly to Now Playing screen ([#284](https://github.com/k4z3x0r/kazexor-patches/issues/284)) ([b173d12](https://github.com/k4z3x0r/kazexor-patches/commit/b173d1287f7bae165db65420f4d3f5907558e073))
+
 ## [1.154.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0-dev.2...v1.154.0-dev.3) (2026-12-17)
 
 ### ✨ New Features
