@@ -133,6 +133,16 @@ public final class DuolingoHooks {
         return animator.setDuration(durationMs);
     }
 
+    private static volatile boolean manualIconSwapInProgress = false;
+
+    public static void setManualIconSwapInProgress(boolean inProgress) {
+        manualIconSwapInProgress = inProgress;
+    }
+
+    public static boolean isManualIconSwapInProgress() {
+        return manualIconSwapInProgress;
+    }
+
     public static boolean shouldBlockDynamicAppIcon() {
         return DuolingoSettings.isActive(DuolingoPatchFeature.DISABLE_DYNAMIC_APP_ICON);
     }
@@ -140,8 +150,36 @@ public final class DuolingoHooks {
     public static void interceptSetComponentEnabledSetting(
             PackageManager pm, ComponentName component, int newState, int flags) {
         if (pm == null || component == null) return;
-        if (shouldBlockDynamicAppIcon()) return;
+        if (shouldBlockDynamicAppIcon() && !manualIconSwapInProgress) return;
         pm.setComponentEnabledSetting(component, newState, flags);
+    }
+
+    public static boolean resolveDuoWorldShowHomeFab(boolean original) {
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.DUOWORLD_3D_FAB)) {
+            return true;
+        }
+        return original;
+    }
+
+    public static boolean resolvePathShowLevelDebugNames(boolean original) {
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.PATH_LEVEL_DEBUG_NAMES)) {
+            return true;
+        }
+        return original;
+    }
+
+    public static boolean resolveStoriesKeepContinueEnabled(boolean original) {
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.STORIES_KEEP_CONTINUE)) {
+            return true;
+        }
+        return original;
+    }
+
+    public static boolean resolveAvatarSuitsTreatPartnerEarned(boolean original) {
+        if (DuolingoSettings.isActive(DuolingoPatchFeature.SHARD_EVENTS_AVATAR_LAB)) {
+            return true;
+        }
+        return original;
     }
 
     public static boolean shouldBlockScreenshotDetection() {

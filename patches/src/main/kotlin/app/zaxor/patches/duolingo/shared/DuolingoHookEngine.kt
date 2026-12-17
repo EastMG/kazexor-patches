@@ -777,3 +777,46 @@ internal fun BytecodePatchContext.ensureDuolingoSuperMaxUnlockHook() {
         }
     }
 }
+
+internal fun BytecodePatchContext.ensureDuolingoHiddenFeatureSwitchesHook() {
+    val debugModelMarkers = listOf(
+        "DuoWorldDebugSettings(showHomeFab=" to "resolveDuoWorldShowHomeFab",
+        "PathDebugSettings(showLevelDebugNames=" to "resolvePathShowLevelDebugNames",
+        "StoriesDebugSettings(keepContinueButtonEnabled=" to "resolveStoriesKeepContinueEnabled",
+        "AvatarSuitsDebugSettings(treatPartnerEventSuitsAsEarned=" to "resolveAvatarSuitsTreatPartnerEarned",
+    )
+
+    val matchedClasses = mutableMapOf<String, String>()
+    classDefForEach { cls ->
+        if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        val toStringMethod = cls.methods.firstOrNull {
+            it.name == "toString" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;" && it.implementation != null
+        } ?: return@classDefForEach
+        for (insn in toStringMethod.implementation!!.instructions) {
+            val str = ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string ?: continue
+            for ((marker, hookName) in debugModelMarkers) {
+                if (str.startsWith(marker)) {
+                    matchedClasses[cls.type] = hookName
+                }
+            }
+        }
+    }
+
+    for ((clsType, hookName) in matchedClasses) {
+        val mutCls = mutableClassDefByOrNull(clsType) ?: continue
+        for (ctor in mutCls.methods) {
+            if (ctor.name != "<init>" || ctor.returnType != "V" || ctor.parameterTypes.isEmpty()) continue
+            if (ctor.parameterTypes[0].toString() != "Z") continue
+            val impl = ctor.implementation ?: continue
+            if (impl.registerCount > 16) continue
+            if (impl.instructions.any { it.toString().contains("DuolingoHooks;->$hookName") }) continue
+            ctor.addInstructions(
+                0,
+                """
+                    invoke-static {p1}, $HOOKS_CLASS->$hookName(Z)Z
+                    move-result p1
+                """.trimIndent(),
+            )
+        }
+    }
+}

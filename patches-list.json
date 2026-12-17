@@ -6476,6 +6476,36 @@
       "options": []
     },
     {
+      "name": "Duolingo Hidden Features & Internal Lab Suite",
+      "description": "Unlocks live switches and direct launchers for Duolingo's hidden subsystems: 3D DuoWorld Unity FAB, Learning Path debug labels, Stories always-continue, Focus Mode app blocker, Streak Alarm clock, Chess PvP/Daily Puzzle/Sandbox, Math Calculator/Tutor/Sandbox, 6 Music Sandboxes, Experiments/Flags/Locale Lab, Avatar Suits & Shard Collections, and 15 hidden dynamic launcher icons.",
+      "default": true,
+      "category": "03 · Appearance & Hardware UX",
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": "Duolingo with KazeXor 13-patch clean-room Aurora suite: Super & Max Tier Unlocker, Pangle & Multi-Network Ad Blocker, Ramp-Up Timer & Session-End Studio, Linear Non-Rive Progress Bar, League & Video Call Declutter, Static Icon & Screenshot Shield, OLED Pure Black, 120Hz, and Aurora v6.0 Control Hub.",
+          "apkFileType": null,
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Duolingo League & Video Call Declutter",
       "description": "Hides Leagues/leaderboards, suppresses League notifications, and removes Video Call quests, path nodes, and Max video call promo interruptions.",
       "default": true,
