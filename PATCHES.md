@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.154.0-dev.2** (`dev`) · **975 patches** across **18 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.154.0-dev.2** (`dev`) · **973 patches** across **18 apps** · back to [README](README.md)
 
 ---
 
@@ -961,13 +961,11 @@
 | **SoundCloud Clean Stream, Waveform &amp; Icon Studio** | Hooks StreamDataSourceMapper to filter repost clutter and consecutive duplicate reposts, suppresses floating waveform comment bubbles, strips ?si= share trackers, and unlocks Classic / Sunset / Lavender launcher icons. |
 | **SoundCloud Command Hub &amp; Declutter Suite** | Adds the flush native 'k4z3x0r Setting' entry inside SoundCloud Settings (floating pill default OFF), launcher shortcut, and live declutter controls to hide promoted cards, upsells, and algorithmic clutter. |
 | **SoundCloud Custom App Label &amp; Update Lock** | Customizes the home screen display name and locks android:versionCode to 2147483647 so Google Play Store does not overwrite your patched build. |
-| **SoundCloud Material You, Accent &amp; Liquid Glass Studio** | Unlocks Android 12+ Material You Monet theming, custom Studio Accent colors, Smooth 120Hz anti-aliased Waveform, Liquid Glass Tab Bar, and Glass Mini-Player Widget. |
 | **SoundCloud Media, Browser &amp; Power Tools** | Hooks in-app browser/media helpers and unlocks live power-user workflows inside k4z3x0r Setting. |
 | **SoundCloud OLED Display &amp; Hardware Studio** | Enables live OLED Pure Black Canvas, Bedtime Warm Dimmer, 120Hz High Refresh Rate, Keep Screen Awake, and ergonomics controls inside k4z3x0r Setting. |
 | **SoundCloud OneTrust Consent &amp; CMP Suppressor** | Hooks OTPublishersHeadlessSDK to suppress repetitive OneTrust GDPR/CMP consent banners and startup dialogs. |
 | **SoundCloud Playback Speed, Pitch &amp; DSP Studio** | Unlocks live 0.5x–2.5x Media3 playback speed with Pitch Lock / Vinyl Slowed / Nightcore modes, non-root 5-Band Equalizer, Sub-Bass Boost, DJ Mix Loudness Normalizer, and Logarithmic Sleep Fade-Out Timer. |
 | **SoundCloud Privacy, Telemetry &amp; Ad Shield** | Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield. |
-| **SoundCloud Realtime Visualizer &amp; Synced Lyrics Studio** | Adds a 24-band realtime audio spectrum visualizer above the mini-player and a draggable Liquid Glass synced karaoke lyrics overlay. |
 | **SoundCloud Side-by-Side Clone Package** | Renames the package and authorities so you can install a second independent SoundCloud instance beside the stock app. |
 
 ---

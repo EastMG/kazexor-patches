@@ -3900,7 +3900,7 @@
       "target_version": "2026.12.04-release",
       "target_version_code": 384070,
       "apk_sha256": "d9796092210f847b8c1a54dd45b4ad395d0d81168cffad485f7d05539419eb4c",
-      "our_patch_count": 13,
+      "our_patch_count": 11,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [

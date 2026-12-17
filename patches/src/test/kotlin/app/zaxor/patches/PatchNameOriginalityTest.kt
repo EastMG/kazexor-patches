@@ -105,7 +105,7 @@ class PatchNameOriginalityTest {
         val crossAppDups = globalNames.filterValues { it.size > 1 }
         assertEquals(emptyMap(), crossAppDups, "Duplicate cross-app patch names across KazeXor portfolio: $crossAppDups")
         val totalPatches = perAppNames.values.sumOf { it.size }
-        assertEquals(981, totalPatches, "Expected 981 unique modular patches across the KazeXor portfolio")
+        assertEquals(979, totalPatches, "Expected 979 unique modular patches across the KazeXor portfolio")
     }
 
     @Test
