@@ -34,10 +34,11 @@ internal object DuolingoConstants {
     val COMPATIBILITY = Compatibility(
         name = "Duolingo",
         packageName = PACKAGE_NAME,
-        description = "Duolingo with KazeXor 12-patch clean-room Aurora suite: Pangle & Multi-Network Ad Blocker, Ramp-Up Timer & Session-End Studio, Linear Non-Rive Progress Bar, League & Video Call Declutter, Static Icon & Screenshot Shield, OLED Pure Black, 120Hz, and Aurora v6.0 Control Hub.",
+        description = "Duolingo with KazeXor 13-patch clean-room Aurora suite: Super & Max Tier Unlocker, Pangle & Multi-Network Ad Blocker, Ramp-Up Timer & Session-End Studio, Linear Non-Rive Progress Bar, League & Video Call Declutter, Static Icon & Screenshot Shield, OLED Pure Black, 120Hz, and Aurora v6.0 Control Hub.",
         appIconColor = 0x58CC02,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(
+            AppTarget(version = "6.109.5", minSdk = 32),
             AppTarget(version = "6.108.3", minSdk = 32),
         ),
     )
@@ -101,4 +102,6 @@ internal object DuolingoFeatureId {
     const val REMOVE_VIDEO_CALL_PATH_NODES = "dl_remove_video_call_path_nodes"
     const val REMOVE_VIDEO_CALLS = "dl_remove_video_calls"
     const val PREVENT_SCREENSHOT_DETECTION = "dl_prevent_screenshot_detection"
+    const val DISABLE_LOGIN_INTEGRITY = "dl_disable_login_integrity"
+    const val UNLOCK_SUPER_MAX = "dl_unlock_super_max"
 }

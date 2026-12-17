@@ -128,6 +128,56 @@ internal object AArch64ElfScanner {
         return offset
     }
 
+    /**
+     * Fallback for newer Zalo NDK builds where the compiler allocates a callee-saved Wd register
+     * (`MOV Wd, WZR`, e.g. W20/W21) instead of `W0` in `BL; CBZ W0, +16; MOV Wd, WZR; B <exit>`.
+     */
+    fun patchSignerFailureReturnsAdaptiveInPlace(bytes: ByteArray): List<Int> {
+        val ranges = executableCodeRanges(bytes)
+        val w0Hits = mutableListOf<Int>()
+        val anyRegHits = mutableListOf<Pair<Int, Int>>() // (offset, rd)
+        for (range in ranges) {
+            val lastOffset = range.endOffsetExclusive - 16
+            var offset = range.startOffset
+            while (offset <= lastOffset) {
+                val insCall = readUInt32LE(bytes, offset)
+                val insCbz = readUInt32LE(bytes, offset + 4)
+                val insFail = readUInt32LE(bytes, offset + 8)
+                val insExit = readUInt32LE(bytes, offset + 12)
+                if (isBranchWithLink(insCall) &&
+                    isCbzW0(insCbz) &&
+                    (insFail and 0xffffffe0.toInt()) == INSN_MOV_W0_WZR &&
+                    isUnconditionalBranch(insExit)
+                ) {
+                    val cbzTarget = decodePcRelativeBranch(offset + 4, insCbz ushr 5, 19)
+                    val exitTarget = decodePcRelativeBranch(offset + 12, insExit, 26)
+                    if (cbzTarget == offset + 16 &&
+                        exitTarget > offset + 12 &&
+                        exitTarget < bytes.size &&
+                        (exitTarget and 3) == 0
+                    ) {
+                        val rd = insFail and 0x1f
+                        if (rd == 0) w0Hits += offset + 8
+                        anyRegHits += (offset + 8) to rd
+                    }
+                }
+                offset += 4
+            }
+        }
+        if (w0Hits.size == 1) {
+            val off = w0Hits.single()
+            writeUInt32LE(bytes, off, INSN_MOV_W0_ONE)
+            return listOf(off)
+        }
+        check(anyRegHits.isNotEmpty()) {
+            "Expected >=1 AArch64 signer failure return site across ${ranges.size} executable segment(s), found 0"
+        }
+        return anyRegHits.map { (off, rd) ->
+            writeUInt32LE(bytes, off, INSN_MOV_W0_ONE or rd)
+            off
+        }
+    }
+
     fun isBranchWithLink(insn: Int): Boolean = (insn and 0xfc000000.toInt()) == 0x94000000.toInt()
 
     fun isCbzW0(insn: Int): Boolean = (insn and 0xff00001f.toInt()) == 0x34000000

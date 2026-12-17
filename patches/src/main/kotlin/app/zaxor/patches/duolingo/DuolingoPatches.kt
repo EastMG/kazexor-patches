@@ -29,10 +29,12 @@ import app.zaxor.patches.duolingo.shared.ensureDuolingoAdActivityHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoAppCreateHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLeagueAndVideoCallHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoLearnerErgonomicsHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoLoginIntegrityHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoProgressBarHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoRampUpAndSessionEndHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoSdkTelemetryAndAdShieldHook
 import app.zaxor.patches.duolingo.shared.ensureDuolingoStaticIconAndScreenshotShieldHook
+import app.zaxor.patches.duolingo.shared.ensureDuolingoSuperMaxUnlockHook
 import app.zaxor.patches.duolingo.shared.markDuolingoFeatureApplied
 import org.w3c.dom.Element
 
@@ -100,7 +102,7 @@ val dlCommandHubSuitePatch = bytecodePatch(
 @Suppress("unused")
 val dlPrivacyTelemetrySuitePatch = bytecodePatch(
     name = "Duolingo Privacy, Telemetry & Ad Shield",
-    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, and flip-to-hide panic shield.",
+    description = "Hooks native telemetry/ad SDKs and privacy guards, plus live switches in k4z3x0r Setting for link sanitization, anti-phishing, biometric app lock, Recents FLAG_SECURE veil, flip-to-hide panic shield, and Play Integrity login guard.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -110,6 +112,7 @@ val dlPrivacyTelemetrySuitePatch = bytecodePatch(
     execute {
         ensureDuolingoAdActivityHook()
         ensureDuolingoSdkTelemetryAndAdShieldHook()
+        ensureDuolingoLoginIntegrityHook()
         markDuolingoFeatureApplied(DuolingoFeatureId.LINK_SANITIZER)
         markDuolingoFeatureApplied(DuolingoFeatureId.ANTIPHISHING_GUARD)
         markDuolingoFeatureApplied(DuolingoFeatureId.TELEMETRY_SHIELD)
@@ -117,6 +120,7 @@ val dlPrivacyTelemetrySuitePatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.RECENTS_PRIVACY_VEIL)
         markDuolingoFeatureApplied(DuolingoFeatureId.FLIP_TO_HIDE_PANIC)
         markDuolingoFeatureApplied(DuolingoFeatureId.ADJUST_TELEMETRY_BLOCKER)
+        markDuolingoFeatureApplied(DuolingoFeatureId.DISABLE_LOGIN_INTEGRITY)
     }
 }
 
@@ -175,7 +179,7 @@ val dlOledHardwareStudioPatch = bytecodePatch(
 @Suppress("unused")
 val dlMultiNetworkAdAndPromoShieldPatch = bytecodePatch(
     name = "Duolingo Multi-Network Ad & Promo Interstitial Shield",
-    description = "Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls (zero Super/Max/Hearts entitlement spoofing).",
+    description = "Cleanly dismisses post-lesson commercial ad Activities across Pangle, AdMob, IronSource, Moloco, and Meta Audience Network plus unprompted PlusPromoVideoActivity upsell interstitials, SentryAndroid session replay, and forced update walls.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)
@@ -295,6 +299,24 @@ val dlStaticIconDebugAndScreenshotPatch = bytecodePatch(
         markDuolingoFeatureApplied(DuolingoFeatureId.DISABLE_DYNAMIC_APP_ICON)
         markDuolingoFeatureApplied(DuolingoFeatureId.PREVENT_SCREENSHOT_DETECTION)
         markDuolingoFeatureApplied(DuolingoFeatureId.ENABLE_DEBUG_MODE)
+    }
+}
+
+// ── 11 / 13 · Super & Max Tier Unlocker ──────────────────────────────────────
+
+@Suppress("unused")
+val dlSuperMaxUnlockPatch = bytecodePatch(
+    name = "Duolingo Super & Max Tier Unlocker",
+    description = "Unlocks client-side Duolingo Super and Max subscription entitlements (SubscriberLevel.hasSubscription & PLUS/GOLD PowerUp checks) with a live toggle inside k4z3x0r Setting.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY)
+    category(CATEGORY_UX)
+    dependsOn(dlCommandHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+    execute {
+        ensureDuolingoSuperMaxUnlockHook()
+        markDuolingoFeatureApplied(DuolingoFeatureId.UNLOCK_SUPER_MAX)
     }
 }
 

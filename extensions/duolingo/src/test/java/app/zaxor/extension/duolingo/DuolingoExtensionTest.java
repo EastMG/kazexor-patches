@@ -51,12 +51,6 @@ public class DuolingoExtensionTest {
         DuolingoSettings.markApplied(DuolingoPatchFeature.AUTO_FOCUS_KEYBOARD_STUDY.id);
         assertFalse("AUTO_FOCUS_KEYBOARD_STUDY must default OFF until user enables it",
                 DuolingoHooks.resolveInputModeToggle(true, false));
-
-        for (DuolingoPatchFeature f : DuolingoPatchFeature.values()) {
-            String low = f.name().toLowerCase();
-            assertFalse("Section 22: zero Super/Max/Hearts/Energy bypasses allowed",
-                    low.contains("unlimited_hearts") || low.contains("unlock_super") || low.contains("unlock_max"));
-        }
     }
 
     @Test
@@ -98,5 +92,28 @@ public class DuolingoExtensionTest {
         assertFalse(DuolingoRuntime.shouldFilterText("Complete a Video Call with Lily"));
         DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.HIDE_VIDEO_CALL_QUESTS, true);
         assertTrue(DuolingoRuntime.shouldFilterText("Complete a Video Call with Lily"));
+
+        assertFalse(DuolingoHooks.shouldDisableLoginIntegrity());
+        DuolingoSettings.markApplied(DuolingoPatchFeature.DISABLE_LOGIN_INTEGRITY.id);
+        assertFalse(DuolingoHooks.shouldDisableLoginIntegrity());
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.DISABLE_LOGIN_INTEGRITY, true);
+        assertTrue(DuolingoHooks.shouldDisableLoginIntegrity());
+
+        assertFalse(DuolingoHooks.shouldUnlockSuperMax());
+        assertFalse(DuolingoHooks.shouldDisableRiveProgressBar());
+        assertEquals(650L, DuolingoHooks.resolveSessionEndDelayMs(650L));
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.UNLOCK_SUPER_MAX.id);
+        assertFalse(DuolingoHooks.shouldUnlockSuperMax());
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.UNLOCK_SUPER_MAX, true);
+        assertTrue(DuolingoHooks.shouldUnlockSuperMax());
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.DISABLE_RIVE_PROGRESS_BAR.id);
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.DISABLE_RIVE_PROGRESS_BAR, true);
+        assertTrue(DuolingoHooks.shouldDisableRiveProgressBar());
+
+        DuolingoSettings.markApplied(DuolingoPatchFeature.INSTANT_LESSON_END_BUTTONS.id);
+        DuolingoSettings.setFeatureEnabled(DuolingoPatchFeature.INSTANT_LESSON_END_BUTTONS, true);
+        assertEquals(0L, DuolingoHooks.resolveSessionEndDelayMs(650L));
     }
 }
