@@ -502,46 +502,46 @@ val photosDeviceProfileSpoofPatch = patch(
                 }
             }
             val stateEnum = storageStateEnumType
-                ?: throw PatchException("Photos: OneGoogle StorageState enum not found for Unlimited storage pill.")
             val unlField = unlimitedStateField
-                ?: throw PatchException("Photos: OneGoogle StorageState.UNLIMITED field not found.")
-
-            var hookedStorageInfo = false
-            classDefForEach { cls ->
-                if (hookedStorageInfo || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-                if (!cls.photosHasString("StorageInfo{state=")) return@classDefForEach
-                val ctor = cls.methods.firstOrNull { m ->
-                    m.name == "<init>" && m.parameterTypes.firstOrNull()?.toString() == stateEnum
-                } ?: return@classDefForEach
-                val insns = ctor.implementation?.instructions?.toList() ?: return@classDefForEach
-                val stateField = insns.firstOrNull { insn ->
-                    insn.opcode == Opcode.IPUT_OBJECT &&
-                        insn.photosFieldRef()?.definingClass == cls.type &&
-                        insn.photosFieldRef()?.type == stateEnum
-                }?.photosFieldRef()?.name ?: return@classDefForEach
-                val returnIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-                if (returnIdx < 1) return@classDefForEach
-                val mutCtor = mutableClassDefBy(cls.type).methods.single {
-                    it.name == "<init>" &&
-                        it.parameterTypes.map(CharSequence::toString) == ctor.parameterTypes.map(CharSequence::toString)
+            if (stateEnum != null && unlField != null) {
+                var hookedStorageInfo = false
+                classDefForEach { cls ->
+                    if (hookedStorageInfo || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+                    val looksLikeStorageInfo = cls.photosHasString("StorageInfo{state=") ||
+                        (cls.photosHasString("StorageInfo") && cls.fields.any { it.type == stateEnum })
+                    if (!looksLikeStorageInfo) return@classDefForEach
+                    val ctor = cls.methods.firstOrNull { m ->
+                        m.name == "<init>" && m.parameterTypes.any { it.toString() == stateEnum }
+                    } ?: return@classDefForEach
+                    val insns = ctor.implementation?.instructions?.toList() ?: return@classDefForEach
+                    val stateField = insns.firstOrNull { insn ->
+                        insn.opcode == Opcode.IPUT_OBJECT &&
+                            insn.photosFieldRef()?.definingClass == cls.type &&
+                            insn.photosFieldRef()?.type == stateEnum
+                    }?.photosFieldRef()?.name ?: return@classDefForEach
+                    val returnIdx = insns.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+                    if (returnIdx < 1) return@classDefForEach
+                    val mutCtor = mutableClassDefBy(cls.type).methods.single {
+                        it.name == "<init>" &&
+                            it.parameterTypes.map(CharSequence::toString) == ctor.parameterTypes.map(CharSequence::toString)
+                    }
+                    val mutInsns = mutCtor.implementation?.instructions ?: return@classDefForEach
+                    val returnInsn = mutInsns[returnIdx]
+                    mutCtor.addInstructionsWithLabels(
+                        returnIdx,
+                        """
+                            invoke-static {}, $HOOKS_CLASS->shouldShowUnlimitedStorageCard()Z
+                            move-result p1
+                            if-eqz p1, :kazexor_keep_storage_state
+                            sget-object p1, $stateEnum->$unlField:$stateEnum
+                            iput-object p1, p0, ${cls.type}->$stateField:$stateEnum
+                        """.trimIndent(),
+                        ExternalLabel("kazexor_keep_storage_state", returnInsn),
+                    )
+                    hookedStorageInfo = true
                 }
-                val mutInsns = mutCtor.implementation?.instructions ?: return@classDefForEach
-                val returnInsn = mutInsns[returnIdx]
-                mutCtor.addInstructionsWithLabels(
-                    returnIdx,
-                    """
-                        invoke-static {}, $HOOKS_CLASS->shouldShowUnlimitedStorageCard()Z
-                        move-result p1
-                        if-eqz p1, :kazexor_keep_storage_state
-                        sget-object p1, $stateEnum->$unlField:$stateEnum
-                        iput-object p1, p0, ${cls.type}->$stateField:$stateEnum
-                    """.trimIndent(),
-                    ExternalLabel("kazexor_keep_storage_state", returnInsn),
-                )
-                hookedStorageInfo = true
-            }
-            if (!hookedStorageInfo) {
-                throw PatchException("Photos: OneGoogle StorageInfo constructor not found for Unlimited storage pill.")
+                // Issue #277: Google Photos 8.4.0+ may refactor the cosmetic OneGoogle StorageInfo
+                // pill constructor; never fail the entire Spoof Pixel device profile patch over it.
             }
         }
     }
