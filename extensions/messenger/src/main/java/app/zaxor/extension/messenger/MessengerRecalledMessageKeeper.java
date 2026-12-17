@@ -649,6 +649,11 @@ public final class MessengerRecalledMessageKeeper {
         }
 
         if (liveVsb == null && stored == null) {
+            MessengerLogger.w("Recall miss in ThreadView: msgId="
+                    + (!msgId.isEmpty()) + ", offlineId=" + (!offlineId.isEmpty())
+                    + ", isSelf=" + isSelf
+                    + ", thread=" + (!safeCurrentThreadKey().isEmpty())
+                    + ", vaultCount=" + MessengerRecalledVaultStore.getCount());
             return tombstoneVsb;
         }
 

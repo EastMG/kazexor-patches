@@ -1122,7 +1122,7 @@ public final class LocketPhotoProcessor {
                                 lastGradedDraftKey = newestImg.getAbsolutePath() + ":" + newestImg.lastModified() + ":" + jpegBytes.length;
                                 lastCaptureCompressGradedMs = System.currentTimeMillis();
                                 LocketPatchesLogger.info("PhotoProcessor",
-                                        "Native 2.4.1 atomically graded draft image.jpg " + toEncode.getWidth() + "x"
+                                        "Native atomically graded draft image.jpg " + toEncode.getWidth() + "x"
                                                 + toEncode.getHeight() + " (" + (jpegBytes.length / 1024L) + " KB, q=" + quality + ")");
                             }
                         }
@@ -1141,7 +1141,7 @@ public final class LocketPhotoProcessor {
                     }
                 }
             } catch (Throwable t) {
-                LocketPatchesLogger.warn("PhotoProcessor", "Native 2.4.1 draft grade skipped: " + t.getMessage());
+                LocketPatchesLogger.warn("PhotoProcessor", "Native draft grade skipped: " + t.getMessage());
             }
         }
     }

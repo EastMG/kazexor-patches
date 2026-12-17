@@ -295,4 +295,33 @@ public class SpotifySuiteEngineTest {
             SpotifySettings.setMasterPaused(false);
         }
     }
+
+    @Test
+    public void masterPauseSuppressesAllRuntimeHooksAndSeparatesDiagnostics() {
+        SpotifyHooks.clearHitCountersForTests();
+        SpotifySettings.markApplied(SpotifyPatchFeature.HIDE_PREMIUM_TAB.id);
+        SpotifySettings.markApplied(SpotifyPatchFeature.BLOCK_PLAYLIST_ADS_TRACKERS.id);
+        SpotifySettings.markApplied(SpotifyPatchFeature.ZERO_AD_ID_PRIVACY.id);
+        SpotifySettings.markApplied(SpotifyPatchFeature.ENABLE_THIRD_PARTY_WIDGETS.id);
+
+        assertTrue(SpotifyHooks.isHidePremiumTabEnabled());
+        assertTrue(SpotifyHooks.isBlockPlaylistAdsTrackersEnabled());
+        assertTrue(SpotifyHooks.formatHitSummary().contains("hide_premium=1"));
+
+        SpotifySettings.setMasterPaused(true);
+        try {
+            assertFalse(SpotifyHooks.isHidePremiumTabEnabled());
+            assertFalse(SpotifyHooks.isBlockPlaylistAdsTrackersEnabled());
+            assertFalse(SpotifyHooks.isZeroAdIdEnabled());
+            assertFalse(SpotifyHooks.isEnableThirdPartyWidgetsEnabled());
+            String summary = SpotifyHooks.formatHitSummary();
+            assertTrue(summary.startsWith("none"));
+            assertTrue(summary.contains("suppressed_while_paused=["));
+            assertTrue(summary.contains("hide_premium=1"));
+            assertTrue(summary.contains("playlist_ads=1"));
+        } finally {
+            SpotifySettings.setMasterPaused(false);
+            SpotifyHooks.clearHitCountersForTests();
+        }
+    }
 }

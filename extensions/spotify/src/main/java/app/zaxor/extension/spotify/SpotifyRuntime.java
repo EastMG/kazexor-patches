@@ -97,20 +97,24 @@ public final class SpotifyRuntime {
     public static void onApplicationCreate(Context context) {
         if (context == null || !INITIALIZED.compareAndSet(false, true)) return;
         SpotifySettings.init(context);
-        PodcastSponsors.sync();
-        SpotifyProAudioSuite.refreshAccentCache();
         SpotifyLogger.init(context);
         SpotifyLogger.installCrashHandler(context.getApplicationContext());
-        SpotifyAudioGuard.init(context.getApplicationContext());
-        SpotifyProAudioSuite.applyVinylReverbFromSettings();
-        SpotifyAudiophileApexSuite.init(context.getApplicationContext());
-        SpotifyProxyRouter.applyFromSettings();
+        boolean masterPaused = SpotifySettings.isMasterPaused();
+        if (!masterPaused) {
+            PodcastSponsors.sync();
+            SpotifyProAudioSuite.refreshAccentCache();
+            SpotifyAudioGuard.init(context.getApplicationContext());
+            SpotifyProAudioSuite.applyVinylReverbFromSettings();
+            SpotifyAudiophileApexSuite.init(context.getApplicationContext());
+            SpotifyProxyRouter.applyFromSettings();
+        }
         if (context instanceof Application) {
             registerLifecycle((Application) context);
         }
         registerDynamicShortcut(context);
         SpotifyLogger.info("Spotify Aurora ready v" + BuildConfig.BUNDLE_VERSION
                 + " applied=" + SpotifySettings.getAppliedCount()
+                + " paused=" + masterPaused
                 + " pkg=" + context.getPackageName());
     }
 
@@ -142,6 +146,16 @@ public final class SpotifyRuntime {
             public void onActivityResumed(final Activity activity) {
                 topActivityRef = new WeakReference<>(activity);
                 if (activity instanceof SpotifySettingsActivity) return;
+                if (SpotifySettings.isMasterPaused()) {
+                    registerDynamicShortcut(activity);
+                    handleDeepLinkIfPresent(activity);
+                    syncExclusiveSettingsEntry(activity);
+                    if (activity.getWindow() != null) {
+                        activity.getWindow().getDecorView().postDelayed(
+                                () -> syncExclusiveSettingsEntry(activity), 650L);
+                    }
+                    return;
+                }
                 SpotifyAppLock.applyWindowSecurity(activity.getWindow());
                 SpotifyAppLock.ensureUnlocked(activity, new Runnable() {
                     @Override

@@ -34,6 +34,7 @@ public final class SpotifyHooks {
     private static final Set<Integer> BROWSE_WATCH_STORY_CASES = Collections.newSetFromMap(new ConcurrentHashMap<Integer, Boolean>());
 
     private static final ConcurrentHashMap<String, AtomicInteger> HIT_COUNTERS = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, AtomicInteger> PAUSED_SUPPRESSED_COUNTERS = new ConcurrentHashMap<>();
 
     static {
         // Fallback defaults from verified 9.2.8.2987 proto numbers; also overwritten dynamically at patch boot.
@@ -49,21 +50,55 @@ public final class SpotifyHooks {
     }
 
     private static void hit(String key) {
-        AtomicInteger c = HIT_COUNTERS.get(key);
+        incrementCounter(HIT_COUNTERS, key);
+    }
+
+    private static void pausedHit(String key) {
+        incrementCounter(PAUSED_SUPPRESSED_COUNTERS, key);
+    }
+
+    private static void incrementCounter(ConcurrentHashMap<String, AtomicInteger> map, String key) {
+        AtomicInteger c = map.get(key);
         if (c == null) {
             c = new AtomicInteger(0);
-            AtomicInteger prev = HIT_COUNTERS.putIfAbsent(key, c);
+            AtomicInteger prev = map.putIfAbsent(key, c);
             if (prev != null) c = prev;
         }
         c.incrementAndGet();
     }
 
+    public static void onMasterPauseChanged(boolean paused) {
+        if (paused) {
+            HIT_COUNTERS.clear();
+        } else {
+            PAUSED_SUPPRESSED_COUNTERS.clear();
+        }
+    }
+
+    public static void clearHitCountersForTests() {
+        HIT_COUNTERS.clear();
+        PAUSED_SUPPRESSED_COUNTERS.clear();
+    }
+
     public static String formatHitSummary() {
-        if (HIT_COUNTERS.isEmpty()) return "none";
         StringBuilder sb = new StringBuilder();
-        for (java.util.Map.Entry<String, AtomicInteger> e : HIT_COUNTERS.entrySet()) {
-            if (sb.length() > 0) sb.append(", ");
-            sb.append(e.getKey()).append('=').append(e.getValue().get());
+        if (HIT_COUNTERS.isEmpty()) {
+            sb.append("none");
+        } else {
+            for (java.util.Map.Entry<String, AtomicInteger> e : HIT_COUNTERS.entrySet()) {
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(e.getKey()).append('=').append(e.getValue().get());
+            }
+        }
+        if (!PAUSED_SUPPRESSED_COUNTERS.isEmpty()) {
+            sb.append(" | suppressed_while_paused=[");
+            boolean first = true;
+            for (java.util.Map.Entry<String, AtomicInteger> e : PAUSED_SUPPRESSED_COUNTERS.entrySet()) {
+                if (!first) sb.append(", ");
+                first = false;
+                sb.append(e.getKey()).append('=').append(e.getValue().get());
+            }
+            sb.append(']');
         }
         return sb.toString();
     }
@@ -97,40 +132,38 @@ public final class SpotifyHooks {
 
     // ---- Remote-config & bytecode predicates ----
 
-    public static boolean isHomePullToRefreshEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.HOME_PULL_TO_REFRESH);
-        if (on) hit("pull_refresh");
+    private static boolean checkActiveAndRecord(SpotifyPatchFeature feature, String hitKey) {
+        if (SpotifySettings.isMasterPaused()) {
+            pausedHit(hitKey);
+            return false;
+        }
+        boolean on = SpotifySettings.isStandaloneOrActive(feature);
+        if (on) hit(hitKey);
         return on;
+    }
+
+    public static boolean isHomePullToRefreshEnabled() {
+        return checkActiveAndRecord(SpotifyPatchFeature.HOME_PULL_TO_REFRESH, "pull_refresh");
     }
 
     public static boolean isHidePremiumTabEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.HIDE_PREMIUM_TAB);
-        if (on) hit("hide_premium");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.HIDE_PREMIUM_TAB, "hide_premium");
     }
 
     public static boolean isEmptyAdQueueEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.EMPTY_ESPERANTO_AD_QUEUE);
-        if (on) hit("esperanto_ads");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.EMPTY_ESPERANTO_AD_QUEUE, "esperanto_ads");
     }
 
     public static boolean isSuppressPlayerUpsellsEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.SUPPRESS_PLAYER_UPSELLS);
-        if (on) hit("player_upsell");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.SUPPRESS_PLAYER_UPSELLS, "player_upsell");
     }
 
     public static boolean isBlockVideoAdCachingEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.BLOCK_VIDEO_AD_CACHING);
-        if (on) hit("video_ad_cache");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.BLOCK_VIDEO_AD_CACHING, "video_ad_cache");
     }
 
     public static boolean isBlockPlaylistAdsTrackersEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.BLOCK_PLAYLIST_ADS_TRACKERS);
-        if (on) hit("playlist_ads");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.BLOCK_PLAYLIST_ADS_TRACKERS, "playlist_ads");
     }
 
     public static boolean isHideConcertsMerchEnabled() {
@@ -278,15 +311,11 @@ public final class SpotifyHooks {
     }
 
     public static boolean isEnableThirdPartyWidgetsEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ENABLE_THIRD_PARTY_WIDGETS);
-        if (on) hit("widgets");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.ENABLE_THIRD_PARTY_WIDGETS, "widgets");
     }
 
     public static boolean isZeroAdIdEnabled() {
-        boolean on = SpotifySettings.isStandaloneOrActive(SpotifyPatchFeature.ZERO_AD_ID_PRIVACY);
-        if (on) hit("zero_ad_id");
-        return on;
+        return checkActiveAndRecord(SpotifyPatchFeature.ZERO_AD_ID_PRIVACY, "zero_ad_id");
     }
 
     public static boolean isBlockImagesEnabled() {

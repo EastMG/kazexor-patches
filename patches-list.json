@@ -12894,8 +12894,8 @@
     },
     {
       "name": "Instagram Custom Font Scale & Typography Studio",
-      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-      "default": false,
+      "description": "Enables application-wide custom font scale (75%–140%), font weight control, built-in typeface presets, and local .ttf/.otf font picker inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
+      "default": true,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
@@ -12967,8 +12967,8 @@
     },
     {
       "name": "Instagram Custom Typeface & Apple Emoji Pack",
-      "description": "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-      "default": false,
+      "description": "Enables local .ttf/.otf custom typeface loading with SFNT validation, Typeface caching, emoji/multilingual fallback, and 1-tap reset inside Aurora Hub. [Off by default, toggle live in Aurora Hub]",
+      "default": true,
       "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {

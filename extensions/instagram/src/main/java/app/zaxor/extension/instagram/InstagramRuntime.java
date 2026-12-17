@@ -196,6 +196,7 @@ public final class InstagramRuntime {
             }
         }
         InstagramFeedAndUiApexEngine.applySurfaceTheme(activity);
+        InstagramFontManager.applyToActivity(activity);
         if (InstagramSettings.isFeatureActive(InstagramPatchFeature.REFRESH_120HZ)
                 && !InstagramFeedAndUiApexEngine.isLowBatteryEcoTriggered(activity)) {
             applyHighRefreshRate(activity, w);
