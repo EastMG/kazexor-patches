@@ -1475,7 +1475,7 @@
       "target_version": "2.5.1",
       "target_version_code": 680,
       "apk_sha256": "629722200af00a0bb5a86c0769e7971cc984a96e0e74db35bb400a5c9b8eb035",
-      "our_patch_count": 108,
+      "our_patch_count": 113,
       "external_providers_count": 4,
       "external_providers": [
         {

@@ -1081,6 +1081,13 @@ public final class LocketPhotoProcessor {
                 boundsOpts.inJustDecodeBounds = true;
                 BitmapFactory.decodeFile(newestImg.getAbsolutePath(), boundsOpts);
                 boolean recentlyCompressed = (System.currentTimeMillis() - lastCaptureCompressGradedMs) < 5_000L;
+                // Issue #274: Staged Gallery / Text Status photos are already graded & sized by
+                // prepareGalleryUploadBitmap(); never re-grade/atomically overwrite image.jpg while
+                // Locket 2.5.1's upload worker is reading it (also avoids accidental HalfFrame buffering).
+                if ((System.currentTimeMillis() - lastStagedGalleryDeliveredMs) < 30_000L) {
+                    lastGradedDraftKey = key;
+                    return;
+                }
                 if (shouldSkipDraftRegrade(boundsOpts.outWidth, boundsOpts.outHeight, newestImg.length(), maxDim, recentlyCompressed)) {
                     lastGradedDraftKey = key;
                     return;
@@ -1139,6 +1146,7 @@ public final class LocketPhotoProcessor {
         }
     }
 
+    private static volatile long lastStagedGalleryDeliveredMs = 0L;
     private static final ThreadLocal<Boolean> NATIVE241_COMPRESS_IN_FLIGHT = new ThreadLocal<>();
     private static final java.util.Set<Bitmap> NATIVE241_GRADED_BITMAPS =
             java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
@@ -1307,6 +1315,7 @@ public final class LocketPhotoProcessor {
                     stagedOverride = flipped;
                 }
             }
+            lastStagedGalleryDeliveredMs = System.currentTimeMillis();
             LocketPatchesLogger.info("PhotoProcessor", "Delivered staged Gallery / Text Status bitmap directly to review");
             return stagedOverride;
         }
@@ -1526,6 +1535,7 @@ public final class LocketPhotoProcessor {
                     stagedOverride = flipped;
                 }
             }
+            lastStagedGalleryDeliveredMs = System.currentTimeMillis();
             LocketPatchesLogger.info("PhotoProcessor", "Delivered staged Gallery / Text Status bitmap via CropTransformer");
             return stagedOverride;
         }
