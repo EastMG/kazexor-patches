@@ -1,4 +1,4 @@
-## [1.155.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0...v1.155.0) (2026-12-17)
+## [1.155.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.154.0...v1.155.0-dev.1) (2026-12-17)
 
 ### ✨ New Features
 
