@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/X0rFreeLandscapePatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room landscape rotation unlock for Messenger activities
+// Kotlin / Morphe Patcher 2.7 / landscape rotation unlock for Messenger activities
 
 package app.zaxor.patches.messenger.appearance
 

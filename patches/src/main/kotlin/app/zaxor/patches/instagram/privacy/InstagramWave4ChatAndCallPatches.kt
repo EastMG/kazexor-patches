@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/privacy/InstagramWave4ChatAndCallPatches.kt
-// Kotlin / Morphe Patcher / 6 Clean-Room Instagram Chat-Only, Preview, Call Recorder, GIFs & DM UI patches
+// Kotlin / Morphe Patcher / 6 Instagram Chat-Only, Preview, Call Recorder, GIFs & DM UI patches
 
 package app.zaxor.patches.instagram.privacy
 

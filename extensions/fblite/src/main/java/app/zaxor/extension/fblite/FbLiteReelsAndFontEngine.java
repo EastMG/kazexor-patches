@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLiteReelsAndFontEngine.java
-// Java / Android API 26+ / Clean-room Reels double-tap seek, short-video scrubber, HD/SD downloader, creator profile router, system font & copy studio
+// Java / Android API 26+ / Reels double-tap seek, short-video scrubber, HD/SD downloader, creator profile router, system font & copy studio
 
 package app.zaxor.extension.fblite;
 

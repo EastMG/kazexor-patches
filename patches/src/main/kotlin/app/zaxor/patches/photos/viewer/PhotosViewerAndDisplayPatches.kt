@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Modular Clean-Room AMOLED, Display, Viewer Gestures, EXIF HUD & Video Playback Patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Modular AMOLED, Display, Viewer Gestures, EXIF HUD & Video Playback Patches
 
 package app.zaxor.patches.photos.viewer
 

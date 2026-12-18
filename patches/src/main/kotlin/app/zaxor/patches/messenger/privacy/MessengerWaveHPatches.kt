@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/MessengerWaveHPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave H: Deep Privacy, Anti-Clutter & Power Controls (137 -> 148)
+// Kotlin / Morphe Patcher 2.7 / Wave H: Deep Privacy, Anti-Clutter & Power Controls (137 -> 148)
 
 package app.zaxor.patches.messenger.privacy
 

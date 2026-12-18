@@ -33,7 +33,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Clean-room Spotify X0R studio for:
+ * Spotify X0R studio for:
  * 1. Capturing/copying lyrics and exporting timed {@code .lrc} / {@code .txt} files cleanly via
  *    Android scoped storage ({@code Documents/SpotifyX0R}).
  * 2. Live Custom Music & Podcast Playback Speed presets ({@code 0.5x} – {@code 3.0x}).

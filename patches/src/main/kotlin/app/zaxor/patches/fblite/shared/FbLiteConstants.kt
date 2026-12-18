@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/shared/FbLiteConstants.kt
-// Kotlin / Morphe Patcher / Clean-Room Facebook Lite Aurora constants & 50 feature IDs
+// Kotlin / Morphe Patcher / Facebook Lite Aurora constants & 50 feature IDs
 
 package app.zaxor.patches.fblite.shared
 

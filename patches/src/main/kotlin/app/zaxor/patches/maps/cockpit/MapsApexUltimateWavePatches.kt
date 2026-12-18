@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/maps/cockpit/MapsApexUltimateWavePatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 100% Clean-Room KazeXor Google Maps 4-Suite Apex Ultimate Wave (21 Exclusive Features)
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / KazeXor Google Maps 4-Suite Apex Ultimate Wave (21 Exclusive Features)
 
 package app.zaxor.patches.maps.cockpit
 

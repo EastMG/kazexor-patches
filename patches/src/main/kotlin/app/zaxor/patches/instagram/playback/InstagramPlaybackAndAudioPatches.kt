@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/playback/InstagramPlaybackAndAudioPatches.kt
-// Kotlin / Morphe Patcher / 9 Clean-Room Instagram Playback, Audio, Focus & Vault Studio patches
+// Kotlin / Morphe Patcher / 9 Instagram Playback, Audio, Focus & Vault Studio patches
 
 package app.zaxor.patches.instagram.playback
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ChatFileKeeperPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room Anti-Expiry Chat File Keeper
+// Kotlin / Morphe Patcher 2.x / Anti-Expiry Chat File Keeper
 
 package app.zaxor.patches.zalo
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatUidInspector.java
-// Java / Android API 26+ / Clean-room Inspect & Copy Conversation UID / Group ID row in ChatInfo
+// Java / Android API 26+ / Inspect & Copy Conversation UID / Group ID row in ChatInfo
 
 package app.zaxor.extension.zalo.chat;
 

@@ -13,7 +13,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- * Unit tests for the 4 distilled Clean-Room Google Photos gems:
+ * Unit tests for the 4 distilled Google Photos gems:
  * - Headphone Disconnect Auto-Pause
  * - Video Playback Loudness Normalizer (+0..+800 mB)
  * - Viewer Orientation Lock (Auto / Portrait / Landscape / Sensor Landscape)

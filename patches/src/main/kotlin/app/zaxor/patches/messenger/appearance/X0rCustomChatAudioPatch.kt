@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/X0rCustomChatAudioPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Custom Chat Audio Studio & Sound in Open Chat
+// Kotlin / Morphe Patcher 2.7 / Custom Chat Audio Studio & Sound in Open Chat
 
 package app.zaxor.patches.messenger.appearance
 

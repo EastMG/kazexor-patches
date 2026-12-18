@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyProxyRouter.java
-// Java 8 / Android API 26+ / Clean-room Non-Root Per-App HTTP/SOCKS5 Proxy Router
+// Java 8 / Android API 26+ / Non-Root Per-App HTTP/SOCKS5 Proxy Router
 
 package app.zaxor.extension.spotify;
 

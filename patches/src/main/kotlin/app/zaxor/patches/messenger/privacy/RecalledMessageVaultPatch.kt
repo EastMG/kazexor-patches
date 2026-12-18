@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/RecalledMessageVaultPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room 4-layer Recalled Message Vault
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 4-layer Recalled Message Vault
 
 package app.zaxor.patches.messenger.privacy
 

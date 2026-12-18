@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramProfileAndMediaApexEngine.java
-// Java / Android API 26+ / Clean-Room Reels Sorter, Comment Search, VP9 Codec, Resume Store & Story Priority Engine
+// Java / Android API 26+ / Reels Sorter, Comment Search, VP9 Codec, Resume Store & Story Priority Engine
 
 package app.zaxor.extension.instagram;
 
@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine backing Instagram Wave 4 Profile, Comment, VP9 Codec, Resume & Story Priority patches.
+ * runtime engine backing Instagram Wave 4 Profile, Comment, VP9 Codec, Resume & Story Priority patches.
  */
 public final class InstagramProfileAndMediaApexEngine {
 

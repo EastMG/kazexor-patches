@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/tracking/MessengerWaveKPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave K: Power Utilities, Contacts & Deep Telemetry Firewall (4 curated patches covering 9 Hub toggles)
+// Kotlin / Morphe Patcher 2.7 / Wave K: Power Utilities, Contacts & Deep Telemetry Firewall (4 curated patches covering 9 Hub toggles)
 
 package app.zaxor.patches.messenger.tracking
 

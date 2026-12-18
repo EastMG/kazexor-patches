@@ -70,7 +70,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room Quicksnap photo saver and per-day archive vault.
+ * Quicksnap photo saver and per-day archive vault.
  * Captures received/viewed Quicksnap images into {@code filesDir/x0r_quicksnap_vault/yyyy-MM-dd/}
  * so users can replay every photo from today (or any past day) anytime and export to Gallery.
  */

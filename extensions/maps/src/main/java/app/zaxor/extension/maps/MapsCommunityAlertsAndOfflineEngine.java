@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Community / Waze-format Alerts parser,
+ * KazeXor Community / Waze-format Alerts parser,
  * Flock/ALPR camera corridor avoidance router, and offline map expiry guard.
  */
 public final class MapsCommunityAlertsAndOfflineEngine {

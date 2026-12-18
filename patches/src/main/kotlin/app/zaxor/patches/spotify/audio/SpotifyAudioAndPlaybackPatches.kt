@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/audio/SpotifyAudioAndPlaybackPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room KazeXor Audio Ergonomics, Ear Health, Sleep Timer Pro, EQ & Capture Policy
+// Kotlin / Morphe Patcher 2.7 / KazeXor Audio Ergonomics, Ear Health, Sleep Timer Pro, EQ & Capture Policy
 
 package app.zaxor.patches.spotify.audio
 

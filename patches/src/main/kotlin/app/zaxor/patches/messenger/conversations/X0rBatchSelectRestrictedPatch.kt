@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/X0rBatchSelectRestrictedPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Batch Chat Select & Restricted Chat Alerts
+// Kotlin / Morphe Patcher 2.7 / Batch Chat Select & Restricted Chat Alerts
 
 package app.zaxor.patches.messenger.conversations
 

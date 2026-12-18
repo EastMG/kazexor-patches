@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/setup/X0rCallCaptionsBridgePatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Live Call Subtitles & Car/MicroG Compatibility Bridge
+// Kotlin / Morphe Patcher 2.7 / Live Call Subtitles & Car/MicroG Compatibility Bridge
 
 package app.zaxor.patches.messenger.setup
 

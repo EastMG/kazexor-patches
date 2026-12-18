@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitleCleaner.java
-// Java / Android API 26+ / Clean-room Native Subtitle CC/SDH Noise Filter & Xiaomi HyperOS Anti-Dim Guard
+// Java / Android API 26+ / Native Subtitle CC/SDH Noise Filter & Xiaomi HyperOS Anti-Dim Guard
 
 package app.zaxor.extension.netflix;
 

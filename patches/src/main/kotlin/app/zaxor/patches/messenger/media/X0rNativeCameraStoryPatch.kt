@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/media/X0rNativeCameraStoryPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Native System Camera & Extended Story Video Length
+// Kotlin / Morphe Patcher 2.7 / Native System Camera & Extended Story Video Length
 
 package app.zaxor.patches.messenger.media
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/InlineTranslatePatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room Inline Message Translator
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Inline Message Translator
 
 package app.zaxor.patches.messenger.conversations
 

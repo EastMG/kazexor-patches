@@ -32,7 +32,7 @@ import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
- * 100% clean-room KazeXor UI declutter, multi-touch pinch zoom controls,
+ * KazeXor UI declutter, multi-touch pinch zoom controls,
  * review-badge helper, and diagnostic log exporter for Google Maps.
  *
  * <p>Operates strictly via standard Android {@link ViewGroup} traversal and
@@ -289,7 +289,7 @@ public final class MapsViewDeclutterAndZoomEngine {
     }
 
     // -------------------------------------------------------------------------
-    // Clean-Room Multi-Touch Pinch Zoom Synthesizer (+ / -)
+    // Multi-Touch Pinch Zoom Synthesizer (+ / -)
     // -------------------------------------------------------------------------
 
     private static void attachZoomOverlay(final Activity activity) {
@@ -525,7 +525,7 @@ public final class MapsViewDeclutterAndZoomEngine {
     }
 
     // -------------------------------------------------------------------------
-    // Clean-Room Debug Log Export
+    // Debug Log Export
     // -------------------------------------------------------------------------
 
     public static File exportDebugSnapshot(Context ctx) {

@@ -31,7 +31,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger X0R Wave C B-Tier features:
+ * runtime engine for KazeXor Messenger X0R Wave C B-Tier features:
  * <ol>
  *   <li>Keyword Message Shield ({@code x0r_keyword_shield})</li>
  *   <li>Stranger First-Send Guard ({@code x0r_stranger_send_guard})</li>

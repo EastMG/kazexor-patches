@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/MessengerWaveOPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave O: FULL APEX iOS 27.3 RC + Daily Utility Suite (6 curated patches covering 12 Hub toggles -> 200 total Messenger patches)
+// Kotlin / Morphe Patcher 2.7 / Wave O: FULL APEX iOS 27.3 RC + Daily Utility Suite (6 curated patches covering 12 Hub toggles -> 200 total Messenger patches)
 
 package app.zaxor.patches.messenger.appearance
 

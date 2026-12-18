@@ -31,7 +31,7 @@ import java.util.zip.ZipOutputStream;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Clean-room Media, Document Scan &amp; Voice Privacy engine bundling 5 high-value offline tools
+ * Media, Document Scan &amp; Voice Privacy engine bundling 5 high-value offline tools
  * inside existing Zalo Flagship Suites (keeps portfolio at exactly 50 patches):
  * <ol>
  *   <li>Multi-Preset Watermark Studio (CCCD / Shop + SĐT / Internal Doc)</li>

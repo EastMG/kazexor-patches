@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/setup/SpotifySetupExtrasPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Third-Party/MIUI Launcher Widgets & Custom App Name
+// Kotlin / Morphe Patcher 2.7 / Third-Party/MIUI Launcher Widgets & Custom App Name
 
 package app.zaxor.patches.spotify.setup
 

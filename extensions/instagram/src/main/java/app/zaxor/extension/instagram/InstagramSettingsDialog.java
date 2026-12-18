@@ -152,7 +152,7 @@ public final class InstagramSettingsDialog {
 
         TextView heroMeta = new TextView(activity);
         float hz = AuroraMotion.detectRefreshRate(activity);
-        heroMeta.setText(String.format(Locale.US, "459.0.0.47.68 • %.0fHz • 100%% Clean-Room", hz));
+        heroMeta.setText(String.format(Locale.US, "459.0.0.47.68 • %.0fHz", hz));
         heroMeta.setTextColor(0xFF94A3B8);
         heroMeta.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         AuroraTextSafety.configureSubtitle(heroMeta, 2);
@@ -205,7 +205,7 @@ public final class InstagramSettingsDialog {
                 IG_ACCENT_TERTIARY,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v6.0 Spatial Glass Hub (100% Clean-Room, Non-Root)",
+                        "Aurora X0R v6.0 Spatial Glass Hub (Non-Root)",
                         "250 modular patches for Instagram 459.0.0.47.68: Full Atomic Privacy/Ghost Suite, In-Chat Recalled DM Keeper, Flip-to-Hide Panic, 9:16 Safe-Zone, Circadian OLED Shift, DM CRM Notes & Granular UI Hiders"
                 }
         );

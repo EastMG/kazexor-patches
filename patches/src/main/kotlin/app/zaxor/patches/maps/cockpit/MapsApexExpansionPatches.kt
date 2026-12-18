@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/maps/cockpit/MapsApexExpansionPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 100% Clean-Room KazeXor Google Maps 6-Suite Apex Expansion
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / KazeXor Google Maps 6-Suite Apex Expansion
 
 package app.zaxor.patches.maps.cockpit
 

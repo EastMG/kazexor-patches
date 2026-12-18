@@ -30,7 +30,7 @@ import app.zaxor.extension.zalo.passcode.BiometricLock;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-room Stealth Unread Digest (Zero Read Receipts).
+ * Stealth Unread Digest (Zero Read Receipts).
  *
  * <p>Captures an in-memory read-only snapshot of unread conversations observed in Zalo's Messages
  * list and displays them in a single glanceable digest sheet. Tapping any unread item opens

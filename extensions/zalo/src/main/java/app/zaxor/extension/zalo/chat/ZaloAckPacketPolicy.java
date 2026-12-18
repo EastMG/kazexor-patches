@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ZaloAckPacketPolicy.java
-// Java / Android API 26+ / Clean-room KazeXor read/delivery ACK protocol policy engine for Zalo
+// Java / Android API 26+ / KazeXor read/delivery ACK protocol policy engine for Zalo
 
 package app.zaxor.extension.zalo.chat;
 
@@ -11,7 +11,7 @@ import android.content.Context;
 import org.json.JSONObject;
 
 /**
- * Clean-room protocol classifier and live-toggle policy engine for Zalo outgoing read/delivery ACK packets.
+ * protocol classifier and live-toggle policy engine for Zalo outgoing read/delivery ACK packets.
  *
  * <p>Replaces raw Smali command-ID branching previously duplicated across {@code HideReadReceiptsPatch}
  * and {@code HideDeliveryReceiptsPatch} with a single, unit-tested decision state machine.

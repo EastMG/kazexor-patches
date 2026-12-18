@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerWave12Helpers.java
-// Java / Android API 26+ / Clean-Room Wave F 3 Practical Flagship Features (127 -> 129)
+// Java / Android API 26+ / Wave F 3 Practical Flagship Features (127 -> 129)
 package app.zaxor.extension.messenger;
 
 import android.annotation.TargetApi;
@@ -55,7 +55,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger Wave F (3 Real-World Practical Features):
+ * runtime engine for KazeXor Messenger Wave F (3 Real-World Practical Features):
  * <ol>
  *   <li><b>Pre-Send Photo Anti-Fraud Watermark</b> ({@code X0R_PHOTO_WATERMARK}): stamps a crisp
  *       diagonal anti-theft / CCCD-verification watermark directly onto outgoing photos before send.</li>

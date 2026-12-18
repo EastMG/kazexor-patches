@@ -9,7 +9,7 @@ import android.location.LocationManager;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor deep telemetry endpoint filter and Location Provider selector
+ * KazeXor deep telemetry endpoint filter and Location Provider selector
  * (Fused / Hardware GPS-only / Network-UnifiedNlp).
  */
 public final class MapsDeepPrivacyAndLocationEngine {

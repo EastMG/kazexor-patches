@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/feed/InstagramFeedAndDeclutterPatches.kt
-// Kotlin / Morphe Patcher / 5 Clean-Room Instagram Feed, Ads & Declutter patches
+// Kotlin / Morphe Patcher / 5 Instagram Feed, Ads & Declutter patches
 
 package app.zaxor.patches.instagram.feed
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitleTranscript.java
-// Java / Android API 26+ / Clean-room Widevine-L1 Safe Live Native Subtitle Session Transcript & SRT/VTT/TXT/Anki Exporter
+// Java / Android API 26+ / Widevine-L1 Safe Live Native Subtitle Session Transcript & SRT/VTT/TXT/Anki Exporter
 
 package app.zaxor.extension.netflix;
 
@@ -25,7 +25,7 @@ import app.zaxor.aurora.AuroraComponents;
 import app.zaxor.aurora.AuroraTokens;
 
 /**
- * Clean-room, 100% Widevine-L1 &amp; DRM-safe Live Native Subtitle Session Transcript &amp; Exporter.
+ *, 100% Widevine-L1 &amp; DRM-safe Live Native Subtitle Session Transcript &amp; Exporter.
  *
  * <ul>
  *     <li>Captures visible subtitle cues already delivered to Netflix's ExoPlayer

@@ -57,7 +57,7 @@ internal object SoundCloudConstants {
     val COMPATIBILITY = Compatibility(
         name = "SoundCloud",
         packageName = PACKAGE_NAME,
-        description = "SoundCloud 2026.12.04-release with KazeXor clean-room Aurora suite: Audio/Queue & Multi-SDK Ad Shield, 0.5x–2.5x Playback Speed & Pitch Studio, Non-Root 5-Band EQ & Loudness DSP, Clean ?si= Share Sanitizer, Clean Waveform & Repost Filter, Sunset/Lavender Icon Switcher, and Aurora v6.0 Control Hub.",
+        description = "SoundCloud 2026.12.04-release with KazeXor Aurora suite: Audio/Queue & Multi-SDK Ad Shield, 0.5x–2.5x Playback Speed & Pitch Studio, Non-Root 5-Band EQ & Loudness DSP, Clean ?si= Share Sanitizer, Clean Waveform & Repost Filter, Sunset/Lavender Icon Switcher, and Aurora v6.0 Control Hub.",
         appIconColor = 0xFF5500,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(

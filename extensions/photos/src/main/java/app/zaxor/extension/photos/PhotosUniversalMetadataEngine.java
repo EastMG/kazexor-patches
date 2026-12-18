@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosUniversalMetadataEngine.java
-// Java / Android API 26+ / Clean-room 100% Pure-Java Lossless Capture Location & Metadata Engine (JPEG, MP4/MOV, GIF89a, PNG, WebP)
+// Java / Android API 26+ / 100% Pure-Java Lossless Capture Location & Metadata Engine (JPEG, MP4/MOV, GIF89a, PNG, WebP)
 
 package app.zaxor.extension.photos;
 
@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 import java.util.zip.CRC32;
 
 /**
- * Clean-room, zero-dependency, 100% lossless multi-format capture metadata &amp; GPS engine built
+ *, zero-dependency, 100% lossless multi-format capture metadata &amp; GPS engine built
  * specifically so Google Photos Cloud reliably recognizes capture location, address, map pin,
  * capture timestamp, and original camera hardware across ALL common media formats:
  * <ul>

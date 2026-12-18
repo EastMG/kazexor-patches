@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramMediaAndPlaybackEngine.java
-// Java / Android API 26+ / Clean-Room SDR Guard, Smart Naming, Reels Quota, Story Ledger & EXIF Stripper
+// Java / Android API 26+ / SDR Guard, Smart Naming, Reels Quota, Story Ledger & EXIF Stripper
 
 package app.zaxor.extension.instagram;
 
@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Clean-room runtime engine backing Instagram Wave 3 Media, Zoom, Reels Quota, Story & EXIF patches.
+ * runtime engine backing Instagram Wave 3 Media, Zoom, Reels Quota, Story & EXIF patches.
  */
 public final class InstagramMediaAndPlaybackEngine {
 

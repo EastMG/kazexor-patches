@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Clean-room Productivity &amp; Flow engine bundling 5 high-value daily workflows inside existing
+ * Productivity &amp; Flow engine bundling 5 high-value daily workflows inside existing
  * Zalo Flagship Suites (keeps portfolio at exactly 50 patches):
  * <ol>
  *   <li>Smart Group Digest classifier (@mention, Files/PDF, Links, Bank/Money)</li>

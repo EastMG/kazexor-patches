@@ -48,7 +48,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room MediaView One-Tap HD Saver for Messenger X0R.
+ * MediaView One-Tap HD Saver for Messenger X0R.
  *
  * <p>Hooks {@code MediaViewFragment.onViewCreated}, {@code onDestroyView}, and active
  * {@code MediaMessageItem} updates to render a sleek floating {@code ⬇ HD} button that saves the

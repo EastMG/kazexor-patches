@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerWave10Helpers.java
-// Java / Android API 26+ / Clean-Room Wave D 9-Feature Flagship Engine (Liquid Glass)
+// Java / Android API 26+ / Wave D 9-Feature Flagship Engine (Liquid Glass)
 package app.zaxor.extension.messenger;
 
 import android.annotation.TargetApi;
@@ -62,7 +62,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger Wave D (Final 9 Flagship Features):
+ * runtime engine for KazeXor Messenger Wave D (Final 9 Flagship Features):
  * <ol>
  *   <li>Send Any File Attachment Bridge (ACTION_OPEN_DOCUMENT / universal file share)</li>
  *   <li>Quick Macros &amp; Slash Commands (/stk, /dc, /calc 250000*4 + Liquid Glass sheet)</li>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/media/X0rUniversalViewOncePatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Universal View-Once Composer enablement
+// Kotlin / Morphe Patcher 2.7 / Universal View-Once Composer enablement
 
 package app.zaxor.patches.messenger.media
 

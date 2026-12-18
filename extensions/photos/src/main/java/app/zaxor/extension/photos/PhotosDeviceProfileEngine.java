@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosDeviceProfileEngine.java
-// Java / Android API 26+ / Clean-room generation-isolated Pixel device identity & PackageManager capability matrix
+// Java / Android API 26+ / generation-isolated Pixel device identity & PackageManager capability matrix
 
 package app.zaxor.extension.photos;
 
@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Clean-room KazeXor device identity and Android system-feature capability matrix for Google Photos.
+ * KazeXor device identity and Android system-feature capability matrix for Google Photos.
  *
  * <p>Key engineering guarantees over naive Build/feature spoofers:
  * <ul>

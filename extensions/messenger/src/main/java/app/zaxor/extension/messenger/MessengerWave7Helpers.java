@@ -49,7 +49,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger X0R Wave A S-Tier features:
+ * runtime engine for KazeXor Messenger X0R Wave A S-Tier features:
  * <ol>
  *   <li>Ephemeral Capture &amp; Stealth Screenshot (FLAG_SECURE unlock + detection suppression)</li>
  *   <li>Block In-App Play Core Update Nags</li>

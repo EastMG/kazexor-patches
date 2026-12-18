@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ZaloRecalledMessageKeeper.java
-// Java / Android API 26+ / Clean-room incoming recalled-message keeper & 120Hz chat badge renderer
+// Java / Android API 26+ / incoming recalled-message keeper & 120Hz chat badge renderer
 
 package app.zaxor.extension.zalo.chat;
 

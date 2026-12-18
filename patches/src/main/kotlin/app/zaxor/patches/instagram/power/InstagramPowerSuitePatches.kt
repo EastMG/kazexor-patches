@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/power/InstagramPowerSuitePatches.kt
-// Kotlin / Morphe Patcher / 5 Clean-Room Flagship Instagram Power Patches (HD Saver, Reels Speed/Story Freeze, Action Guard, Copy/Translate, Recalled DM Vault)
+// Kotlin / Morphe Patcher / 5 Flagship Instagram Power Patches (HD Saver, Reels Speed/Story Freeze, Action Guard, Copy/Translate, Recalled DM Vault)
 
 package app.zaxor.patches.instagram.power
 
@@ -22,7 +22,7 @@ import app.zaxor.patches.instagram.shared.markInstagramFeatureApplied
 @Suppress("unused")
 val instagramHdMediaAvatarSaverPatch = bytecodePatch(
     name = "Instagram HD Media, Reels, Story & Avatar Saver",
-    description = "Adds a clean-room scoped-storage HD downloader for Instagram photos, Reels, Stories, and profile avatars directly into Pictures/InstagramX0R and Movies/InstagramX0R. [Off by default, toggle live in Aurora X0R]",
+    description = "Adds a scoped-storage HD downloader for Instagram photos, Reels, Stories, and profile avatars directly into Pictures/InstagramX0R and Movies/InstagramX0R. [Off by default, toggle live in Aurora X0R]",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_INSTAGRAM)

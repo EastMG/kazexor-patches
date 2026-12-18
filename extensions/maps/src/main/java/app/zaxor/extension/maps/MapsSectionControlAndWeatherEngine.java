@@ -28,7 +28,7 @@ import java.util.Calendar;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Average-Speed Section Control, Target-Arrival Late Guard,
+ * KazeXor Average-Speed Section Control, Target-Arrival Late Guard,
  * Jumbo High-Contrast Turn Banner, Live Open-Meteo Zero-Key Weather Pill,
  * and Pure-Math Offline Solar Azimuth / Sun-Glare Compass.
  */

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/media/MediaViewHdSaverPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room MediaView One-Tap HD Saver
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / MediaView One-Tap HD Saver
 
 package app.zaxor.patches.messenger.media
 

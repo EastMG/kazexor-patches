@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosCleanShareProvider.java
-// Java / Android API 26+ / Clean-room read-only ContentProvider & Auto-EXIF/GPS Share Pipeline (zero FileProvider XML bloat)
+// Java / Android API 26+ / read-only ContentProvider & Auto-EXIF/GPS Share Pipeline (zero FileProvider XML bloat)
 
 package app.zaxor.extension.photos;
 
@@ -38,7 +38,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Clean-room KazeXor read-only {@link ContentProvider} and automatic lossless EXIF/GPS share
+ * KazeXor read-only {@link ContentProvider} and automatic lossless EXIF/GPS share
  * scrubber for Google Photos.
  *
  * <p>Intercepts outgoing {@code ACTION_SEND} / {@code ACTION_SEND_MULTIPLE} share intents carrying

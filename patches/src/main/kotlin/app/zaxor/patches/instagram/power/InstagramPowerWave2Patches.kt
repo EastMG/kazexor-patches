@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/power/InstagramPowerWave2Patches.kt
-// Kotlin / Morphe Patcher / 5 Clean-Room Instagram Wave 2 Patches
+// Kotlin / Morphe Patcher / 5 Instagram Wave 2 Patches
 
 package app.zaxor.patches.instagram.power
 

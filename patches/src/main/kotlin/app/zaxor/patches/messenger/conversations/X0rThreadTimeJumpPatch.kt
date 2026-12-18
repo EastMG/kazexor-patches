@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/X0rThreadTimeJumpPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Thread Time-Machine Jump
+// Kotlin / Morphe Patcher 2.7 / Thread Time-Machine Jump
 
 package app.zaxor.patches.messenger.conversations
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosMediaConverterEngine.java
-// Java / Android API 26+ / Clean-room HEIC/AVIF/WEBP->JPEG Converter & Lossless Hardware MediaExtractor/MediaMuxer Video Trimmer
+// Java / Android API 26+ / HEIC/AVIF/WEBP->JPEG Converter & Lossless Hardware MediaExtractor/MediaMuxer Video Trimmer
 
 package app.zaxor.extension.photos;
 

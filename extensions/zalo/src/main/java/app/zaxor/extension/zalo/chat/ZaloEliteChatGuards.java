@@ -44,7 +44,7 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-Room Zalo Elite Chat Guards & Second-Brain Toolkit:
+ * Zalo Elite Chat Guards & Second-Brain Toolkit:
  * <ol>
  *   <li><b>Wrong-Group &amp; Cross-Chat Paste-Mismatch Guard</b>: alerts before sending into
  *       work/large groups when text matches sensitive keywords or was pasted from another chat

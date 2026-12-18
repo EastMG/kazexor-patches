@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/appearance/InstagramAtomicUiAndDeclutterPatches.kt
-// Kotlin / Morphe Patcher / 29 Atomic Clean-Room Instagram UI, Notes, Stories, Feed & Button Hider patches
+// Kotlin / Morphe Patcher / 29 Atomic Instagram UI, Notes, Stories, Feed & Button Hider patches
 
 package app.zaxor.patches.instagram.appearance
 

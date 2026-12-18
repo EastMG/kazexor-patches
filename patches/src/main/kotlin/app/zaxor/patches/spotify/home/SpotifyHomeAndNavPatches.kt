@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/home/SpotifyHomeAndNavPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Home, Library & Navigation declutter & ergonomics suite
+// Kotlin / Morphe Patcher 2.7 / Home, Library & Navigation declutter & ergonomics suite
 
 package app.zaxor.patches.spotify.home
 

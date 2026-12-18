@@ -65,13 +65,13 @@ public final class FbLiteSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism: 14 chủ đề, Hero AGSL, Bento Dashboard & công tắc vật lý",
-                        "50 bản vá Clean-Room cho Facebook Lite: Chặn quảng cáo, Ghost Chat MSYS, Kho tin chống thu hồi",
+                        "50 bản vá cho Facebook Lite: Chặn quảng cáo, Ghost Chat MSYS, Kho tin chống thu hồi",
                         "Tùy chỉnh trực tiếp cỡ chữ, màng lọc đêm, trần âm lượng, bước tua video & từ khóa lọc ngay trong Hub",
                         "Kiến trúc không cần Root, an toàn Android 14/15 DCL và cô lập quyền Meta Ecosystem"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Hub: 14 themes, AGSL Hero, Bento Dashboard & physics switches",
-                        "50 Clean-Room Facebook Lite patches: Protocol Ad Shield, MSYS Ghost Chat, Recalled Message Vault",
+                        "50 Facebook Lite patches: Protocol Ad Shield, MSYS Ghost Chat, Recalled Message Vault",
                         "Inline live tuning for font scale, bedtime dimmer, ear volume ceiling, seek step & keyword filters",
                         "100% non-root architecture, Android 14/15 DCL read-only safe & Meta Ecosystem Coexistence"
                 };

@@ -152,7 +152,7 @@ public final class BookingHooks {
     }
 
     /**
-     * Clean-room hook for Booking's ReviewSortState.<init>(Filter, String):
+     * hook for Booking's ReviewSortState.<init>(Filter, String):
      * when NEWEST_REVIEWS_FIRST is active and the current sort is default/relevance,
      * resolves the real newest/recent category ID from Filter.getCategories() via AuroraReflectCache.
      */

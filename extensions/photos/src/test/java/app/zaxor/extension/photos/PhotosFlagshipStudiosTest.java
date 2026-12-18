@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/test/java/app/zaxor/extension/photos/PhotosFlagshipStudiosTest.java
-// Java / JUnit 4 / Dedicated tests for all 6 modern clean-room Photos X0R flagship engines
+// Java / JUnit 4 / Dedicated tests for all 6 modern Photos X0R flagship engines
 
 package app.zaxor.extension.photos;
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/PhishingLinkGuardPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room offline Phishing & Punycode Link Guard
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / offline Phishing & Punycode Link Guard
 
 package app.zaxor.patches.messenger.privacy
 

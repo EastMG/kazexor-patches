@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/privacy/InstagramPrivacyPatches.kt
-// Kotlin / Morphe Patcher / 9 Clean-Room Instagram Privacy & Security patches
+// Kotlin / Morphe Patcher / 9 Instagram Privacy & Security patches
 
 package app.zaxor.patches.instagram.privacy
 

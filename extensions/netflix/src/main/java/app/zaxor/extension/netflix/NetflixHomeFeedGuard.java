@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixHomeFeedGuard.java
-// Java / Android API 26+ / Clean-room 2026 Home Feed Deduplicator, Podcasts/Clips Filter & Local Keyword Blacklist
+// Java / Android API 26+ / 2026 Home Feed Deduplicator, Podcasts/Clips Filter & Local Keyword Blacklist
 
 package app.zaxor.extension.netflix;
 

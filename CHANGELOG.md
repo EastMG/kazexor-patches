@@ -1,4 +1,11 @@
-## [1.159.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0...v1.159.0) (2026-12-18)
+## [1.159.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.0-dev.1...v1.159.0-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **photos:** WAL-aware DB selection, exact dedup-key delta, and analytics totals ([603aed9](https://github.com/k4z3x0r/kazexor-patches/commit/603aed9c0cd196f9735c7d0083ad29e4c2b80a03))
+* **spotify,duolingo:** expand OLED surface palette ([#324](https://github.com/k4z3x0r/kazexor-patches/issues/324)) and fix Dalvik localRegs register clobber ([#296](https://github.com/k4z3x0r/kazexor-patches/issues/296)) ([f55181e](https://github.com/k4z3x0r/kazexor-patches/commit/f55181ed815e0966f931d5874618caccfe95075f)), references [#121212](https://github.com/k4z3x0r/kazexor-patches/issues/121212) [#121212](https://github.com/k4z3x0r/kazexor-patches/issues/121212) [d9/#e6121212](https://github.com/k4z3x0r/kazexor-patches/issues/e6121212)
+
+## [1.159.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0...v1.159.0-dev.1) (2026-12-18)
 
 ### ✨ New Features
 

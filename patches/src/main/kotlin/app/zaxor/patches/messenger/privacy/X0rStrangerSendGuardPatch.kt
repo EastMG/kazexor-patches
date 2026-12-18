@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/X0rStrangerSendGuardPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Stranger First-Send Confirmation Guard
+// Kotlin / Morphe Patcher 2.7 / Stranger First-Send Confirmation Guard
 
 package app.zaxor.patches.messenger.privacy
 

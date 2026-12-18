@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/netflix/ads/HideRatingPromptPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor NetflixPolicyBinder rating prompt filter
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / KazeXor NetflixPolicyBinder rating prompt filter
 
 package app.zaxor.patches.netflix.ads
 

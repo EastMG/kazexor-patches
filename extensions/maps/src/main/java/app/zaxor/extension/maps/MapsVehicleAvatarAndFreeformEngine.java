@@ -36,7 +36,7 @@ import android.widget.Toast;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Universal Navigation Vehicle Avatar, Smooth Tunnel Arrow,
+ * KazeXor Universal Navigation Vehicle Avatar, Smooth Tunnel Arrow,
  * Freeform Floating Maps Window Launcher, and Live Battery + Speed-Limit Status Strip.
  */
 public final class MapsVehicleAvatarAndFreeformEngine {

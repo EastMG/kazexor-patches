@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/duolingo/DuolingoPatches.kt
-// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Duolingo
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Patches for Duolingo
 
 package app.zaxor.patches.duolingo
 

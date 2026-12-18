@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloRemoteConfigPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room structural central Remote Config & Legacy Prefs engine
+// Kotlin / Morphe Patcher 2.x / structural central Remote Config & Legacy Prefs engine
 
 package app.zaxor.patches.zalo
 
