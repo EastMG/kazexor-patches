@@ -1,3 +1,14 @@
+## [1.157.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.156.0...v1.157.0) (2026-12-18)
+
+### ✨ New Features
+
+* **zalo:** redesign Settings Hub with collapsible category accordions and 1-tap Turn Off All ([#303](https://github.com/k4z3x0r/kazexor-patches/issues/303)) ([ec42d0b](https://github.com/k4z3x0r/kazexor-patches/commit/ec42d0b7a5e31630ffe3085977769554c492d79b))
+
+### 🐛 Bug Fixes
+
+* **zalo:** hide native Priority/Other tab row when both modes are toggled off in InboxFilter ([#305](https://github.com/k4z3x0r/kazexor-patches/issues/305)) ([fb06f2b](https://github.com/k4z3x0r/kazexor-patches/commit/fb06f2ba4c421697309657e24cbb72c71d46f98f))
+* **zalo:** walk ancestor levels to locate and hide native ZdsTabBar row ([#307](https://github.com/k4z3x0r/kazexor-patches/issues/307)) ([7f8da05](https://github.com/k4z3x0r/kazexor-patches/commit/7f8da050aebdc2ecfc2789e7d27049d9d925cd83))
+
 ## [1.157.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.156.0...v1.157.0-dev.1) (2026-12-17)
 
 ### ✨ New Features
