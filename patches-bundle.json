@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T00:15:35",
-  "description": "## [1.157.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.156.0...v1.157.0) (2026-12-18)\n\n### ✨ New Features\n\n* **zalo:** redesign Settings Hub with collapsible category accordions and 1-tap Turn Off All ([#303](https://github.com/k4z3x0r/kazexor-patches/issues/303)) ([ec42d0b](https://github.com/k4z3x0r/kazexor-patches/commit/ec42d0b7a5e31630ffe3085977769554c492d79b))\n\n### 🐛 Bug Fixes\n\n* **zalo:** hide native Priority/Other tab row when both modes are toggled off in InboxFilter ([#305](https://github.com/k4z3x0r/kazexor-patches/issues/305)) ([fb06f2b](https://github.com/k4z3x0r/kazexor-patches/commit/fb06f2ba4c421697309657e24cbb72c71d46f98f))\n* **zalo:** walk ancestor levels to locate and hide native ZdsTabBar row ([#307](https://github.com/k4z3x0r/kazexor-patches/issues/307)) ([7f8da05](https://github.com/k4z3x0r/kazexor-patches/commit/7f8da050aebdc2ecfc2789e7d27049d9d925cd83))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.157.0/patches-1.157.0.mpp",
+  "created_at": "2026-12-18T00:08:45",
+  "description": "## [1.157.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0-dev.1...v1.157.0-dev.2) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* **zalo:** walk ancestor levels to locate and hide native ZdsTabBar row ([#307](https://github.com/k4z3x0r/kazexor-patches/issues/307)) ([7f8da05](https://github.com/k4z3x0r/kazexor-patches/commit/7f8da050aebdc2ecfc2789e7d27049d9d925cd83))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.157.0-dev.2/patches-1.157.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.157.0"
+  "version": "1.157.0-dev.2"
 }
