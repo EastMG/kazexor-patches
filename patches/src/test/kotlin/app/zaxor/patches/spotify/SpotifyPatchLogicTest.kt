@@ -113,6 +113,9 @@ class SpotifyPatchLogicTest {
     @Test fun oledReplacesOnlyKnownDarkColors() {
         assertEquals(OLED_BLACK, oledReplacement("spotify_black_7", "#ff121212"))
         assertEquals(OLED_BLACK, oledReplacement("gray_7", " #FF121212 "))
+        assertEquals(OLED_BLACK, oledReplacement("dark_base_background_elevated_base", "#ff181818"))
+        assertEquals(OLED_BLACK, oledReplacement("bottom_sheet_background", "#ff282828"))
+        assertEquals(OLED_BLACK, oledReplacement("bottom_navigation_background", "#cc121212"))
         assertNull(oledReplacement("spotify_black_7", "#ff1db954"))
         assertNull(oledReplacement("some_other_color", "#ff121212"))
     }

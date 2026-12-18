@@ -722,7 +722,12 @@ internal fun BytecodePatchContext.ensureDuolingoLoginIntegrityHook() {
             }
             if (!hasLoginMarker) continue
             if (impl.instructions.any { it.toString().contains("DuolingoHooks;->shouldDisableLoginIntegrity") }) continue
-            val localRegs = impl.registerCount - m.parameters.size
+            val isStatic = (m.accessFlags and com.android.tools.smali.dexlib2.AccessFlags.STATIC.value) != 0
+            val paramRegs = (if (isStatic) 0 else 1) + m.parameterTypes.sumOf { t ->
+                val s = t.toString()
+                if (s == "J" || s == "D") 2 else 1
+            }
+            val localRegs = impl.registerCount - paramRegs
             if (localRegs < 1) continue
             idx++
             m.addInstructions(
@@ -762,7 +767,12 @@ internal fun BytecodePatchContext.ensureDuolingoSuperMaxUnlockHook() {
     }
     if (powerUpCheck != null) {
         val impl = powerUpCheck.implementation!!
-        val localRegs = impl.registerCount - powerUpCheck.parameters.size
+        val isStatic = (powerUpCheck.accessFlags and com.android.tools.smali.dexlib2.AccessFlags.STATIC.value) != 0
+        val paramRegs = (if (isStatic) 0 else 1) + powerUpCheck.parameterTypes.sumOf { t ->
+            val s = t.toString()
+            if (s == "J" || s == "D") 2 else 1
+        }
+        val localRegs = impl.registerCount - paramRegs
         if (impl.registerCount <= 16 &&
             localRegs >= 1 &&
             impl.instructions.none { it.toString().contains("DuolingoHooks;->resolvePowerUpUnlocked") }
