@@ -1,3 +1,9 @@
+## [1.158.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.2...v1.158.0-dev.3) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **photos,zalo:** prevent settings overlay on sub-screens ([#317](https://github.com/k4z3x0r/kazexor-patches/issues/317)) and harden Zalo menu context/dismiss across R8 renames ([#314](https://github.com/k4z3x0r/kazexor-patches/issues/314)) ([acd6688](https://github.com/k4z3x0r/kazexor-patches/commit/acd66888cee98fe1194317cc8029e13fc2851541))
+
 ## [1.158.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.1...v1.158.0-dev.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
