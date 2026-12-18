@@ -150,6 +150,10 @@ public class PhotosWave30ProEnginesTest {
     public void recoveryAndCloudBackupCounter_workCorrectly() {
         assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivity"));
         assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivityV2"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.backup.settings.FolderBackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.backup.settings.BackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.AutoBackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.DeviceFoldersActivity"));
         assertFalse(PhotosWindowController.isStockPhotosSettingsClass("app.zaxor.extension.photos.PhotosSettingsActivity"));
         assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.home.HomeActivity"));
 

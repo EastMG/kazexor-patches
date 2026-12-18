@@ -1181,9 +1181,11 @@ public final class PhotosWindowController {
     static boolean isStockPhotosSettingsClass(String className) {
         if (className == null || className.isEmpty()) return false;
         if (className.endsWith("PhotosSettingsActivity")) return false;
-        return className.contains("SettingsActivity")
-                || className.contains("PreferenceActivity")
-                || className.contains(".settings.");
+        int lastDot = className.lastIndexOf('.');
+        String simpleName = lastDot >= 0 ? className.substring(lastDot + 1) : className;
+        return "SettingsActivity".equals(simpleName)
+                || "SettingsActivityV2".equals(simpleName)
+                || "PreferenceActivity".equals(simpleName);
     }
 
     static String buildSettingsEntrySubtitle(
@@ -1379,6 +1381,7 @@ public final class PhotosWindowController {
             attachExclusiveSettingsEntry(activity);
             return;
         }
+        app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
         applyHomeCloudCounterPill(activity, vg, isHome);
         boolean want = isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL);
         if (!want) {
