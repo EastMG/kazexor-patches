@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/warp1111/Warp1111Patches.kt
-// Kotlin / Morphe Patcher / 5 Consolidated Full-Featured Clean-Room Patches for 1.1.1.1 WARP 6.38.12
+// Kotlin / Morphe Patcher / 5 Consolidated Full-Featured Patches for 1.1.1.1 WARP 6.38.12
 
 package app.zaxor.patches.warp1111
 

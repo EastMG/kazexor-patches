@@ -22,7 +22,7 @@ import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 
 /**
- * Clean-room API 33+ KazeXor Prismatic Glass optical renderer with Cauchy chromatic dispersion,
+ * API 33+ KazeXor Prismatic Glass optical renderer with Cauchy chromatic dispersion,
  * Schlick-Fresnel specular rim sheen, and {@link AuroraPerformanceGovernor} thermal tiering.
  */
 @TargetApi(Build.VERSION_CODES.TIRAMISU)

@@ -10,7 +10,7 @@ import android.os.Binder;
 import android.os.IBinder;
 
 /**
- * 100% clean-room KazeXor Car Host bridge service enabling open-source Android Auto
+ * KazeXor Car Host bridge service enabling open-source Android Auto
  * hosts and cloned packages to bind and exchange navigation/alert telemetry safely.
  */
 public final class MapsX0RCarAppService extends Service {

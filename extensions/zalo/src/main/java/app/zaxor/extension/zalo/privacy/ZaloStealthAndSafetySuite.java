@@ -25,7 +25,7 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-Room Zalo Stealth, Hardware Panic, Call Pacer &amp; Senior Safe-Mode Suite:
+ * Zalo Stealth, Hardware Panic, Call Pacer &amp; Senior Safe-Mode Suite:
  * <ol>
  *   <li><b>Auto Streamer / Screen-Record Redact Mode</b>: detects active virtual/presentation
  *       displays (screen recording/casting) and masks names, phone numbers, bank accounts, and

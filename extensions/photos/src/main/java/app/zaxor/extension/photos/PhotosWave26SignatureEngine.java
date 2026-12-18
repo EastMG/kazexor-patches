@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosWave26SignatureEngine.java
-// Java / Android API 26+ / Clean-room Wave 26 Signature Exclusive Engines (Grace Window, Share Profiles, EXIF Restorer, Immich/WebDAV NAS Bridge, Screenshot Auto-Expiry)
+// Java / Android API 26+ / Wave 26 Signature Exclusive Engines (Grace Window, Share Profiles, EXIF Restorer, Immich/WebDAV NAS Bridge, Screenshot Auto-Expiry)
 
 package app.zaxor.extension.photos;
 

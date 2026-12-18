@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosWave26SignatureApexPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room Wave 26 Signature Exclusive Photos Patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Wave 26 Signature Exclusive Photos Patches
 
 package app.zaxor.patches.photos.feed
 

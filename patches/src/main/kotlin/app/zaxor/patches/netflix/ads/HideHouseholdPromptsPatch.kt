@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/netflix/ads/HideHouseholdPromptsPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room CLCS & UMA Household/Travel prompt guard
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / CLCS & UMA Household/Travel prompt guard
 
 package app.zaxor.patches.netflix.ads
 

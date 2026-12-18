@@ -135,7 +135,7 @@ internal object NetflixFeatureId {
     const val NF_THERMAL_PLAYBACK_GOVERNOR = "nf_thermal_playback_governor"
     const val EXPERIMENTS_FLAG_LAB = "experiments_flag_lab"
 
-    // 8 New Clean-Room Features (Consolidated 50-Patch Architecture)
+    // 8 New Features (Consolidated 50-Patch Architecture)
     const val CLONE_PACKAGE = "clone_package"
     const val TRAKT_SCROBBLER = "trakt_scrobbler"
     const val AI_SUB_TRANSLATOR = "ai_sub_translator"

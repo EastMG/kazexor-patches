@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosVideoPlaybackController.java
-// Java / Android API 26+ / Clean-room Media3/ExoPlayer & MediaPlayer Speed, Hold-2x, Loop, Mute & Grid Autoplay Guard
+// Java / Android API 26+ / Media3/ExoPlayer & MediaPlayer Speed, Hold-2x, Loop, Mute & Grid Autoplay Guard
 
 package app.zaxor.extension.photos;
 
@@ -39,7 +39,7 @@ import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
- * Clean-room KazeXor video playback controller for Google Photos.
+ * KazeXor video playback controller for Google Photos.
  *
  * <p>Coordinates:
  * <ul>

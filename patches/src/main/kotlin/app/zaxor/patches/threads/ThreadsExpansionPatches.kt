@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/threads/ThreadsExpansionPatches.kt
-// Kotlin / Morphe Patcher / 11 Clean-Room Expansion Patches for Threads 459.0.0.50.69
+// Kotlin / Morphe Patcher / 11 Expansion Patches for Threads 459.0.0.50.69
 
 package app.zaxor.patches.threads
 

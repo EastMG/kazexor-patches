@@ -54,7 +54,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room multi-layer runtime engine for Messenger X0R Recalled Message Vault.
+ * multi-layer runtime engine for Messenger X0R Recalled Message Vault.
  *
  * <p>Covers all 4 layers independently without any hardcoded obfuscated class/field names:
  * <ol>

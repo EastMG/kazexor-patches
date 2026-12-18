@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixScreenOffGuard.java
-// Java / Android API 26+ / Clean-room Auto-Pause Playback Immediately When Screen Turns Off
+// Java / Android API 26+ / Auto-Pause Playback Immediately When Screen Turns Off
 
 package app.zaxor.extension.netflix;
 

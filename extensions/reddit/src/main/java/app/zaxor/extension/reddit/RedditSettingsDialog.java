@@ -39,13 +39,13 @@ public final class RedditSettingsDialog {
         String[] changelog = vi
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc trực tiếp & lọc isApplied tuyệt đối",
-                        "Bộ 18 bản vá Clean-Room cho Reddit 2026.50.0",
+                        "Bộ 18 bản vá cho Reddit 2026.50.0",
                         "Cây bình luận cầu vồng, Tự cuộn rảnh tay, Phím âm lượng, Dịch & Vault bình luận đã xóa",
                         "100% không cần Root, hỗ trợ cài song song Reddit X0R"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
-                        "18 Clean-Room modular patches for Reddit 2026.50.0",
+                        "18 modular patches for Reddit 2026.50.0",
                         "Rainbow Comment Threads, Auto-Scroll, Volume Stepper, Inline Translator & Deleted Vault",
                         "100% non-root architecture with Side-by-Side Clone coexistence"
                 };

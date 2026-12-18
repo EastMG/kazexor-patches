@@ -29,7 +29,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-room 1-Tap Delete All Chat Media &amp; Per-Chat Media Sweeper for Zalo (Async Anti-ANR).
+ * 1-Tap Delete All Chat Media &amp; Per-Chat Media Sweeper for Zalo (Async Anti-ANR).
  *
  * <p>All directory walks and file deletions run strictly off the UI thread via a dedicated daemon
  * executor so even 30 GB / 50,000-file Zalo caches remain 120fps jank-free and 0% ANR.</p>

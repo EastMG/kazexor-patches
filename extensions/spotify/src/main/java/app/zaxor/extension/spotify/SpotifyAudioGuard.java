@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyAudioGuard.java
-// Java 8 / Android API 26+ / Clean-room Audio Engine: Sleep Timer Pro (fade + shake), Per-Device BT/Wired Profiles,
+// Java 8 / Android API 26+ / Audio Engine: Sleep Timer Pro (fade + shake), Per-Device BT/Wired Profiles,
 // Ear Health Safe Ceiling, Noisy Auto-Pause, Audio Clarity EQ & Offline Listening Stats / Bedtime Curfew.
 
 package app.zaxor.extension.spotify;
@@ -255,7 +255,7 @@ public final class SpotifyAudioGuard {
         }
     }
 
-    // ---- Smart Audio-Ad Auto-Mute (Clean-room metadata watcher) ----
+    // ---- Smart Audio-Ad Auto-Mute (metadata watcher) ----
 
     public static boolean isAdTrackMetadata(String trackId, String trackName, String artistName) {
         if (trackId != null) {

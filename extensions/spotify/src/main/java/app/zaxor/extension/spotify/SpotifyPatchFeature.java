@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyPatchFeature.java
-// Java 8 / Android API 26+ / Clean-room 40-feature catalog synced 1:1 with Kotlin SpotifyFeatureId
+// Java 8 / Android API 26+ / 40-feature catalog synced 1:1 with Kotlin SpotifyFeatureId
 
 package app.zaxor.extension.spotify;
 

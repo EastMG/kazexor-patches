@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifySignatureTrust.java
-// Java 8 / Android API 26+ / Clean-room APK signature trust restoration for re-signed Spotify builds
+// Java 8 / Android API 26+ / APK signature trust restoration for re-signed Spotify builds
 
 package app.zaxor.extension.spotify;
 

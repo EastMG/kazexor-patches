@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/maps/src/main/java/app/zaxor/extension/maps/MapsRegionAndProxy.java
-// Java / Android API 26+ / 100% Clean-Room Map Region/Locale Override & Per-App Java HTTP/SOCKS5 Proxy Router
+// Java / Android API 26+ / Map Region/Locale Override & Per-App Java HTTP/SOCKS5 Proxy Router
 
 package app.zaxor.extension.maps;
 
@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Map Region (ISO-3166-1 alpha-2) Locale override and per-app Java
+ * KazeXor Map Region (ISO-3166-1 alpha-2) Locale override and per-app Java
  * HTTP/SOCKS5 {@link ProxySelector} router (zero root, automatic loopback bypass, Master Pause safe).
  */
 public final class MapsRegionAndProxy {
@@ -41,7 +41,7 @@ public final class MapsRegionAndProxy {
 
     private MapsRegionAndProxy() {}
 
-    /** Applies optional clean-room ISO-2 country region override to process Locale. */
+    /** Applies optional ISO-2 country region override to process Locale. */
     public static void applyRegionOverride() {
         if (originalDefaultLocale == null) {
             originalDefaultLocale = Locale.getDefault();
@@ -67,7 +67,7 @@ public final class MapsRegionAndProxy {
         } catch (Throwable ignored) {}
     }
 
-    /** Installs or updates the clean-room process-local Java ProxySelector with loopback bypass. */
+    /** Installs or updates the process-local Java ProxySelector with loopback bypass. */
     public static synchronized void syncJavaProxySelector() {
         if (originalSelector == null) {
             originalSelector = ProxySelector.getDefault();

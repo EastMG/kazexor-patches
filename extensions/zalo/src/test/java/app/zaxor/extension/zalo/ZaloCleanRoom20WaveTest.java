@@ -55,8 +55,8 @@ import app.zaxor.extension.zalo.sound.NotificationSoundGuard;
 import app.zaxor.extension.zalo.ui.DualPaneFoldableLayout;
 
 /**
- * Clean-room JVM unit tests exercising all 20 Zalo 26.12.01 flagship features
- * introduced in the 2026-12-12 clean-room wave (#1..#20).
+ * JVM unit tests exercising all 20 Zalo 26.12.01 flagship features
+ * introduced in the 2026-12-12 wave (#1..#20).
  */
 public class ZaloCleanRoom20WaveTest {
 
@@ -430,7 +430,7 @@ public class ZaloCleanRoom20WaveTest {
     // #20 Encrypted Full X0R Vault Backup (.kxbackup AES-256-GCM + PBKDF2 + AAD)
     @Test
     public void encryptedFullBackupRoundTripTamperRejectionAndAllowlists() throws Exception {
-        byte[] plaintext = "{\"version\":1,\"notes\":\"KazeXor Clean-Room Vault Test ❤️\"}".getBytes(StandardCharsets.UTF_8);
+        byte[] plaintext = "{\"version\":1,\"notes\":\"KazeXor Vault Test ❤️\"}".getBytes(StandardCharsets.UTF_8);
         char[] pass = "S3cur3-KazeXor!".toCharArray();
 
         byte[] env1 = EncryptedFullBackup.encryptPayload(plaintext, pass);

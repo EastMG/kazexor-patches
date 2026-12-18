@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosAlbumAndAutoArchiveStudio.java
-// Java / Android API 26+ / Clean-room Batch Album .ZIP Exporter (#265) & Pattern Auto-Archiver (#267)
+// Java / Android API 26+ / Batch Album .ZIP Exporter (#265) & Pattern Auto-Archiver (#267)
 
 package app.zaxor.extension.photos;
 
@@ -41,7 +41,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Clean-room KazeXor Studio combining:
+ * KazeXor Studio combining:
  * <ul>
  *   <li><b>Batch Album / Device Folder .ZIP Exporter</b> (Issue #265): Streams every image and video
  *       from any real device MediaStore folder/album into a standard {@code .zip} file in

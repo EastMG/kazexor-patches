@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosBottomNavController.java
-// Java / Android API 26+ / Clean-room Debounced Bottom Navigation Tab Customizer (Zero R8 Hardcoding)
+// Java / Android API 26+ / Debounced Bottom Navigation Tab Customizer (Zero R8 Hardcoding)
 
 package app.zaxor.extension.photos;
 
@@ -30,7 +30,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * Clean-room KazeXor Bottom Navigation Bar tab customizer for Google Photos {@code HomeActivity}.
+ * KazeXor Bottom Navigation Bar tab customizer for Google Photos {@code HomeActivity}.
  *
  * <p>Allows hiding unwanted bottom tabs ({@code ask}, {@code create}, {@code updates},
  * {@code collections}, {@code search}) while strictly protecting the primary {@code Photos} tab

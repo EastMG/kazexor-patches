@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Pro Survey Coordinate Converter (VN-2000 / UTM / MGRS / DMS),
+ * KazeXor Pro Survey Coordinate Converter (VN-2000 / UTM / MGRS / DMS),
  * Multi-Point Spherical Distance & Polygon Area Ruler (m² / ha),
  * Compact Convoy Rendezvous Code Encoder/Decoder, Custom Geo-Zone Voice Reminder,
  * and Shipper Multi-Drop Delivery Checklist.

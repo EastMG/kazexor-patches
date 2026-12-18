@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/maps/src/main/java/app/zaxor/extension/maps/MapsOledPowerSaverActivity.java
-// Java / Android API 26+ / 100% Clean-Room Minimal True-Black #000000 OLED Driving Power-Saver Cockpit
+// Java / Android API 26+ / Minimal True-Black #000000 OLED Driving Power-Saver Cockpit
 
 package app.zaxor.extension.maps;
 
@@ -29,7 +29,7 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * 100% clean-room ultra-minimal true-black ({@code #000000}) OLED Driving Power-Saver screen.
+ * ultra-minimal true-black ({@code #000000}) OLED Driving Power-Saver screen.
  *
  * <p>Keeps OLED pixels off across &gt;92% of the panel while displaying essential highway
  * telemetry (large GPS speedometer, compass bearing, speed-camera/VietMap alert pill, and

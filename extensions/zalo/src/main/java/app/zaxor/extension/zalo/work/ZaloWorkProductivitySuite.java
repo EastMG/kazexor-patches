@@ -54,7 +54,7 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-Room Zalo Work &amp; Productivity Elite Suite:
+ * Zalo Work &amp; Productivity Elite Suite:
  * <ol>
  *   <li><b>Local Scheduled Message Queue</b>: offline scheduled message reminders with 1-tap
  *       copy/prefill at trigger time (zero unauthorized background API calls).</li>

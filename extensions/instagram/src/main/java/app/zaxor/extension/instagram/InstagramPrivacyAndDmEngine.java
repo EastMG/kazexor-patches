@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramPrivacyAndDmEngine.java
-// Java / Android API 26+ / Clean-Room Privacy, Stealth, DM Macros, Bookmarks & Anti-Phishing Engine
+// Java / Android API 26+ / Privacy, Stealth, DM Macros, Bookmarks & Anti-Phishing Engine
 
 package app.zaxor.extension.instagram;
 
@@ -25,7 +25,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine backing Instagram Wave 3 Privacy, Stealth & DM Power patches.
+ * runtime engine backing Instagram Wave 3 Privacy, Stealth & DM Power patches.
  */
 public final class InstagramPrivacyAndDmEngine {
 

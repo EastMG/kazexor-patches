@@ -26,7 +26,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room Smart Auto-Reply &amp; Quiet Mode engine for Messenger X0R.
+ * Smart Auto-Reply &amp; Quiet Mode engine for Messenger X0R.
  *
  * <p>Intercepts incoming message notifications posted through Messenger's
  * {@code NotificationManagerCompat.notify} bridge, evaluates keyword rules, Quiet Mode windows

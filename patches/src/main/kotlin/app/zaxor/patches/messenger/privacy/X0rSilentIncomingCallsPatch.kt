@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/X0rSilentIncomingCallsPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Silent Incoming Call Shield (shares NotificationManagerCompat hook)
+// Kotlin / Morphe Patcher 2.7 / Silent Incoming Call Shield (shares NotificationManagerCompat hook)
 
 package app.zaxor.patches.messenger.privacy
 

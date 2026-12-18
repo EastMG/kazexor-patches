@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/appearance/InstagramAppearancePatches.kt
-// Kotlin / Morphe Patcher / 4 Clean-Room Instagram Appearance patches
+// Kotlin / Morphe Patcher / 4 Instagram Appearance patches
 
 package app.zaxor.patches.instagram.appearance
 

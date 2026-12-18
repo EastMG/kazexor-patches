@@ -46,7 +46,7 @@ public final class Warp1111SettingsDialog {
                         "Live Cloudflare Edge Trace Studio (RTT ms, POP colo city, WARP/TLS/HTTP) with intact TLS trust",
                         "1-Tap Command Deck: Split-Tunnel, Excluded Apps, DNS Logs, Trusted Wi-Fi, Families & Private DNS",
                         "Accidental VPN Disconnect Guard, Double-Back Exit, Pure Black OLED & 120Hz",
-                        "100% non-root clean-room architecture with Side-by-Side Clone coexistence"
+                        "100% non-root architecture with Side-by-Side Clone coexistence"
                 };
         return new AuroraTokens.BrandSpec(
                 "1.1.1.1 X0R",

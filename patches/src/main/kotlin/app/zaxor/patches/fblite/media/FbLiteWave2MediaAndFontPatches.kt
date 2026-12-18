@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/media/FbLiteWave2MediaAndFontPatches.kt
-// Kotlin / Morphe Patcher / 7 Clean-Room Facebook Lite Wave 2 Reels, Download, Profile Routing, System Font & Focus patches
+// Kotlin / Morphe Patcher / 7 Facebook Lite Wave 2 Reels, Download, Profile Routing, System Font & Focus patches
 
 package app.zaxor.patches.fblite.media
 

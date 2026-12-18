@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/MessengerWaveGPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave G: Branding, Disguise & Appearance Studio (130 -> 136)
+// Kotlin / Morphe Patcher 2.7 / Wave G: Branding, Disguise & Appearance Studio (130 -> 136)
 
 package app.zaxor.patches.messenger.appearance
 
@@ -319,7 +319,7 @@ val x0rMetaOneAppIconsPatch = patch(
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.X0R_META_ONE_APP_ICONS)
 
-        // 0) Bundle 5 clean-room KazeXor Original Adaptive Vector Icons + live-switchable LAUNCHER aliases
+        // 0) Bundle 5 KazeXor Original Adaptive Vector Icons + live-switchable LAUNCHER aliases
         val resRoot = resourceFile("res")
         val drawableDir = File(resRoot, "drawable").also { it.mkdirs() }
         val adaptiveDir = File(resRoot, "drawable-anydpi-v26").also { it.mkdirs() }

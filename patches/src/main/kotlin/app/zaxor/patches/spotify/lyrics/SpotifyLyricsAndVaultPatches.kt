@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/lyrics/SpotifyLyricsAndVaultPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Lyrics Keep-Awake, Driving HUD, Offline Track Notes Vault & Listening Stats
+// Kotlin / Morphe Patcher 2.7 / Lyrics Keep-Awake, Driving HUD, Offline Track Notes Vault & Listening Stats
 
 package app.zaxor.patches.spotify.lyrics
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/MessengerWaveNPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave N: Cross-Platform Flagship Finale (8 patches -> 224 total)
+// Kotlin / Morphe Patcher 2.7 / Wave N: Cross-Platform Flagship Finale (8 patches -> 224 total)
 
 package app.zaxor.patches.messenger.privacy
 

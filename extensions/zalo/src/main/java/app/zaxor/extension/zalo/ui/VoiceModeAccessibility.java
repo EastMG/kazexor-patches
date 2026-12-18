@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/VoiceModeAccessibility.java
-// Java 8 / Android API 26+ / Clean-room TalkBack & >=48dp TouchDelegate enhancement for Zalo voice/STT mode switcher (ZALO-05)
+// Java 8 / Android API 26+ / TalkBack & >=48dp TouchDelegate enhancement for Zalo voice/STT mode switcher (ZALO-05)
 
 package app.zaxor.extension.zalo.ui;
 

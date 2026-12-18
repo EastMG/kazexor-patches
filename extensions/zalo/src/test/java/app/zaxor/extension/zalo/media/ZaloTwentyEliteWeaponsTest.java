@@ -32,7 +32,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 /**
- * Comprehensive unit test suite verifying all 20 clean-room power features distributed evenly
+ * Comprehensive unit test suite verifying all 20 power features distributed evenly
  * across the 50 Zalo Flagship Suites.
  */
 @RunWith(RobolectricTestRunner.class)

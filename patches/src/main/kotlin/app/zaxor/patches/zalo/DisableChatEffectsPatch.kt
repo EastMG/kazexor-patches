@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/DisableChatEffectsPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor ZaloPolicyKernel chat effects & GIF autoplay control
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / KazeXor ZaloPolicyKernel chat effects & GIF autoplay control
 
 package app.zaxor.patches.zalo
 

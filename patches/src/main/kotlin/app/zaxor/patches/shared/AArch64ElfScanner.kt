@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/shared/AArch64ElfScanner.kt
-// Kotlin / JVM 11 / Clean-room ELF64 PT_LOAD(PF_X) parser and AArch64 instruction pattern scanner
+// Kotlin / JVM 11 / ELF64 PT_LOAD(PF_X) parser and AArch64 instruction pattern scanner
 
 package app.zaxor.patches.shared
 
 /**
- * Clean-room ELF64 little-endian AArch64 executable-segment parser and instruction decoder.
+ * ELF64 little-endian AArch64 executable-segment parser and instruction decoder.
  *
  * Restricts instruction pattern discovery to executable `PT_LOAD` (`PF_X`) program segments so
  * `.rodata`, `.data`, string tables, and symbol sections can never produce false pattern hits.

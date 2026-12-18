@@ -115,7 +115,7 @@ public final class AuroraAppL10nGenerated {
         "Launches a random title or episode pick with 1 tap from Surprise Me or Player Toolbox.",
         "Lifts Netflix's client-side cellular bandwidth-saver cap (600 kbps) for maximum streaming quality on unlimited 4G/5G.",
         "Line-by-line study auto-pause",
-        "Loads KazeXor's clean-room W^X libkxguard.so at startup so re-signed builds run without root (Widevine L1 preserved).",
+        "Loads KazeXor's W^X libkxguard.so at startup so re-signed builds run without root (Widevine L1 preserved).",
         "Local watch-time binge guard",
         "Local watchlist, episode & timecode notes",
         "Locally tracks continuous high-volume (>= 80%) headphone/Bluetooth playback and alerts or gently steps down -15%.",

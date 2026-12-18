@@ -40,7 +40,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-room OpenGL ES 2.0 Studio Video Call Beauty & Skin-Smoothing Engine for Zalo WebRTC.
+ * OpenGL ES 2.0 Studio Video Call Beauty & Skin-Smoothing Engine for Zalo WebRTC.
  *
  * <p>Intercepts {@code org.webrtc.GlShader} compilation and program activation for local camera
  * {@code samplerExternalOES} fragment shaders ({@code GlRectDrawer}, {@code ZRGBConverter}, and
@@ -570,7 +570,7 @@ public final class VideoCallBeautyFilter {
         return fresh;
     }
 
-    // ==================== Clean-Room GLSL ES 1.00 Shaders ====================
+    // ==================== GLSL ES 1.00 Shaders ====================
 
     /**
      * Generates spec-compliant GLSL ES 1.00 studio beauty functions referencing the global

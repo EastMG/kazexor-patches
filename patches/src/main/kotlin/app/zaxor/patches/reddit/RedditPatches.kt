@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/reddit/RedditPatches.kt
-// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Reddit
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Patches for Reddit
 
 package app.zaxor.patches.reddit
 

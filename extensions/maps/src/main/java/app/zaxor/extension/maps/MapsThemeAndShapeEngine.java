@@ -47,7 +47,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 
 /**
- * 100% clean-room KazeXor AMOLED Black + Material 3 Dynamic Surface Engine,
+ * KazeXor AMOLED Black + Material 3 Dynamic Surface Engine,
  * forced light/mono OLED filter, sharp rectangle card corner styler, and Blue Pin reticle overlay.
  */
 public final class MapsThemeAndShapeEngine {

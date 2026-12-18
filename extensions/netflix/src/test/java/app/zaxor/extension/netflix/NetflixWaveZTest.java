@@ -244,7 +244,7 @@ public final class NetflixWaveZTest {
         assertTrue(NetflixSettings.isPreventTapSeek());
     }
 
-    // ---- 9. Clean-Room CLCS & UMA Household/Travel Prompt Guard ----
+    // ---- 9. CLCS & UMA Household/Travel Prompt Guard ----
 
     @Test
     public void householdPromptGuard_suppressesOnlyHouseholdTravelAndMisdetectionScreens() {

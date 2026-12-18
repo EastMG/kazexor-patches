@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/RecalledMessageVaultPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room zero-obfuscation Zalo recalled-message keeper & local vault
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / zero-obfuscation Zalo recalled-message keeper & local vault
 
 package app.zaxor.patches.zalo
 
@@ -69,7 +69,7 @@ private object RecallSendTextBuilderFingerprint : Fingerprint(
 )
 
 /**
- * Clean-room Zalo recalled-message retention & local searchable vault patch.
+ * Zalo recalled-message retention & local searchable vault patch.
  *
  * <p>Zero hardcoded R8 class/method/field names: every Zalo message entity, control payload,
  * deferred batch handler, message repository lookup, and ChatRow/non-ChatRow footer surface is

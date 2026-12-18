@@ -17,7 +17,7 @@ import org.json.JSONObject;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Universal OBD-II ELM327 PID Telemetry Decoder (RPM, Coolant, Fuel, Voltage),
+ * KazeXor Universal OBD-II ELM327 PID Telemetry Decoder (RPM, Coolant, Fuel, Voltage),
  * GPS Odometer Maintenance Guard (Oil / Tire / Inspection alerts), and 1-Tap Trip Expense Ledger
  * (Toll / Fuel / Parking).
  */

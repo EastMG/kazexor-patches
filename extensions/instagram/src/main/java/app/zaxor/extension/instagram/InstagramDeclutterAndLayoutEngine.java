@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramDeclutterAndLayoutEngine.java
-// Java / Android API 26+ / Clean-Room Persistent Granular Surface & Button Hider, Custom Branding & Layout Engine
+// Java / Android API 26+ / Persistent Granular Surface & Button Hider, Custom Branding & Layout Engine
 
 package app.zaxor.extension.instagram;
 
@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine backing Instagram Wave 4 Tablet Layout, Custom Branding & Granular Surface/Button Hiders.
+ * runtime engine backing Instagram Wave 4 Tablet Layout, Custom Branding & Granular Surface/Button Hiders.
  * Persists user surface and button visibility selections to SharedPreferences across app restarts.
  */
 public final class InstagramDeclutterAndLayoutEngine {

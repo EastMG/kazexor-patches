@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/CompactInboxLayoutPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room compact inbox row density patch
+// Kotlin / Morphe Patcher 2.x / compact inbox row density patch
 
 package app.zaxor.patches.zalo
 

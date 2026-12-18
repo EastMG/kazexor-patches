@@ -30,7 +30,7 @@ internal object WazeConstants {
     val COMPATIBILITY = Compatibility(
         name = "Waze",
         packageName = PACKAGE_NAME,
-        description = "Waze Navigation with KazeXor 14-patch clean-room Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Waze Navigation with KazeXor 14-patch Aurora suite: External Browser Redirect, Ad-ID Telemetry Silencer, Keep Screen Awake Navigation, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
         appIconColor = 0x33CCFF,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(

@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room static bridge invoked by Instagram X0R Morphe bytecode hooks.
+ * static bridge invoked by Instagram X0R Morphe bytecode hooks.
  *
  * <p>Live-broadcast safety invariant: NEVER blocks or mutates {@code /live/} or {@code /broadcast/}
  * endpoints so Instagram Live viewing remains 100% crash-free.

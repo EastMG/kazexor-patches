@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAudioEqStudio.java
-// Java / Android API 26+ / Clean-room 5-Band Parametric Audio Equalizer Studio (-12..+12 dB)
+// Java / Android API 26+ / 5-Band Parametric Audio Equalizer Studio (-12..+12 dB)
 
 package app.zaxor.extension.netflix;
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/feed/FbLiteFeedAndAppearancePatches.kt
-// Kotlin / Morphe Patcher / 14 Clean-Room Facebook Lite Feed Declutter, Appearance, Media & Dev Lab patches
+// Kotlin / Morphe Patcher / 14 Facebook Lite Feed Declutter, Appearance, Media & Dev Lab patches
 
 package app.zaxor.patches.fblite.feed
 

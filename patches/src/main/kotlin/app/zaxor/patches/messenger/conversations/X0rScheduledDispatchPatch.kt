@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/X0rScheduledDispatchPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Scheduled Message Dispatch Queue
+// Kotlin / Morphe Patcher 2.7 / Scheduled Message Dispatch Queue
 
 package app.zaxor.patches.messenger.conversations
 

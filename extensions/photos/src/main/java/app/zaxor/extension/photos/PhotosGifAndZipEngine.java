@@ -33,7 +33,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /**
- * 100% pure-Java clean-room media packaging &amp; motion export engine (zero FFmpeg, zero external
+ * 100% pure-Java media packaging &amp; motion export engine (zero FFmpeg, zero external
  * libraries):
  * <ul>
  *   <li><b>#10A Pure-Java Animated GIF89a LZW Encoder:</b> Encodes frame sequences with a uniform

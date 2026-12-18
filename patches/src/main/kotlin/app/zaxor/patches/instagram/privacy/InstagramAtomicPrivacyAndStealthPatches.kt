@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/privacy/InstagramAtomicPrivacyAndStealthPatches.kt
-// Kotlin / Morphe Patcher / 29 Atomic Clean-Room Instagram Privacy, Stealth, Popup & Notification patches
+// Kotlin / Morphe Patcher / 29 Atomic Instagram Privacy, Stealth, Popup & Notification patches
 
 package app.zaxor.patches.instagram.privacy
 

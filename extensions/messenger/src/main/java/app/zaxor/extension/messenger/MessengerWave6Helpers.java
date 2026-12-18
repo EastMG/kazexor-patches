@@ -16,7 +16,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
 /**
- * Clean-room runtime helpers for Wave 6 conversation UX patches (Confirm before Like 👍).
+ * runtime helpers for Wave 6 conversation UX patches (Confirm before Like 👍).
  *
  * <p>Uses a single reference-equality re-entry token ({@link #allowOnceEvent}) with a short expiry
  * window so intercepting both the composer event bus ({@code ComposerEvent} dispatcher) and the

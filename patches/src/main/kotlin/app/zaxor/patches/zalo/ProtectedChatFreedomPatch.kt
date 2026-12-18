@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ProtectedChatFreedomPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room opt-in capture, screenshot, copy & forward freedom in protected chats
+// Kotlin / Morphe Patcher 2.x / opt-in capture, screenshot, copy & forward freedom in protected chats
 
 package app.zaxor.patches.zalo
 

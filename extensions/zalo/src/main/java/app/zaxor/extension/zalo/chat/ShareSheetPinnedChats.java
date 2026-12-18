@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ShareSheetPinnedChats.java
-// Java / Android API 26+ / Clean-room Share & Forward Sheet Pinned Chats promoter + ChatInfo toggle
+// Java / Android API 26+ / Share & Forward Sheet Pinned Chats promoter + ChatInfo toggle
 
 package app.zaxor.extension.zalo.chat;
 

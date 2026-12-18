@@ -154,7 +154,7 @@ public final class NetflixRuntime {
             nativeLoaded = true;
             try {
                 System.loadLibrary("kxguard");
-                NetflixLogger.info("Loaded libkxguard.so (KazeXor clean-room W^X guard)");
+                NetflixLogger.info("Loaded libkxguard.so (KazeXor W^X guard)");
             } catch (Throwable t) {
                 NetflixLogger.error("Failed to load libkxguard.so", t);
             }

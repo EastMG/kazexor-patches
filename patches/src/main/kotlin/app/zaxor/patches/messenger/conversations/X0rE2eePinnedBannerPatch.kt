@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/X0rE2eePinnedBannerPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room E2EE Pinned Message Floating Banner
+// Kotlin / Morphe Patcher 2.7 / E2EE Pinned Message Floating Banner
 
 package app.zaxor.patches.messenger.conversations
 

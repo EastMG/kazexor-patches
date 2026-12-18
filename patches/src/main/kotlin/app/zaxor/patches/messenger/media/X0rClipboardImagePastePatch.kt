@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/media/X0rClipboardImagePastePatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Clipboard Image Paste Bridge
+// Kotlin / Morphe Patcher 2.7 / Clipboard Image Paste Bridge
 
 package app.zaxor.patches.messenger.media
 

@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Clean-room KazeXor Scoped-Storage Media Hygiene Engine for Google Photos X0R.
+ * KazeXor Scoped-Storage Media Hygiene Engine for Google Photos X0R.
  *
  * <ul>
  *   <li><b>Exact Duplicate Photos:</b> Full gallery scan (up to 50,000 photos) using O(N) byte-size

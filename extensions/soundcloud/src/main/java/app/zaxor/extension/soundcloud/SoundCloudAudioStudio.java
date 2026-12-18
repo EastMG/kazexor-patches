@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/SoundCloudAudioStudio.java
-// Java / Android API 26+ / Clean-room Media3 Speed & Pitch, 5-Band EQ/Bass/Loudness DSP, Logarithmic Sleep Timer & Icon Switcher
+// Java / Android API 26+ / Media3 Speed & Pitch, 5-Band EQ/Bass/Loudness DSP, Logarithmic Sleep Timer & Icon Switcher
 
 package app.zaxor.extension.soundcloud;
 

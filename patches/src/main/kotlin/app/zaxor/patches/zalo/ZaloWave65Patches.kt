@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWave65Patches.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room Wave-65 Zalo internal patches
+// Kotlin / Morphe Patcher 2.x / Wave-65 Zalo internal patches
 
 package app.zaxor.patches.zalo
 

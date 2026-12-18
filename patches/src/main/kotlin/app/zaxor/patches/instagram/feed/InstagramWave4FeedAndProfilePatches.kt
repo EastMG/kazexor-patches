@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/feed/InstagramWave4FeedAndProfilePatches.kt
-// Kotlin / Morphe Patcher / 6 Clean-Room Instagram Profile, Carousel, Comments, Search & Instants patches
+// Kotlin / Morphe Patcher / 6 Instagram Profile, Carousel, Comments, Search & Instants patches
 
 package app.zaxor.patches.instagram.feed
 

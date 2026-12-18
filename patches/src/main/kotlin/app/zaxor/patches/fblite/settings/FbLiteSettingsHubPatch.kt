@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/settings/FbLiteSettingsHubPatch.kt
-// Kotlin / Morphe Patcher / Clean-Room Facebook Lite Aurora Control Hub patch
+// Kotlin / Morphe Patcher / Facebook Lite Aurora Control Hub patch
 
 package app.zaxor.patches.fblite.settings
 

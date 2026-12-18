@@ -21,7 +21,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Exclusive KazeXor Clean-Room Per-Chat Stealth Privacy Override.
+ * Exclusive KazeXor Per-Chat Stealth Privacy Override.
  *
  * <p>Uses an O(1) lock-free {@link ConcurrentHashMap} cache for hot-path Read-Receipt &amp; Typing
  * checks, with per-account isolation and instant cache invalidation on preference/Master-Pause changes.</p>

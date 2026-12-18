@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosRawAndAnalyticsEngine.java
-// Java / Android API 26+ / Clean-room RAW .dng Sidecar Manager (with Orphan Guard) & Offline Gallery Analytics (Photos Wrapped)
+// Java / Android API 26+ / RAW .dng Sidecar Manager (with Orphan Guard) & Offline Gallery Analytics (Photos Wrapped)
 
 package app.zaxor.extension.photos;
 
@@ -37,7 +37,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Dual clean-room GCam / photography intelligence engine:
+ * Dual GCam / photography intelligence engine:
  * <ol>
  *   <li><b>RAW {@code .dng} Sidecar Manager:</b> Scans all local {@code .dng} files across
  *       {@link MediaStore}, pairs them strictly by {@code (folderKey + basename)} against sibling

@@ -39,7 +39,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * 100% clean-room offline QR / VietQR / Phishing decoder and Median-Cut color palette extractor
+ * offline QR / VietQR / Phishing decoder and Median-Cut color palette extractor
  * (zero ML Kit, zero ZXing, zero network calls):
  * <ul>
  *   <li><b>#6 Offline QR / VietQR EMVCo &amp; Phishing Decoder:</b> Integral-image adaptive

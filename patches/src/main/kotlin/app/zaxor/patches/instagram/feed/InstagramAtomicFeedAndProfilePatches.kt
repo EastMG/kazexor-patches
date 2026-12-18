@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/feed/InstagramAtomicFeedAndProfilePatches.kt
-// Kotlin / Morphe Patcher / 29 Atomic Clean-Room Instagram Feed, Reels Filters, Profile & Gesture patches
+// Kotlin / Morphe Patcher / 29 Atomic Instagram Feed, Reels Filters, Profile & Gesture patches
 
 package app.zaxor.patches.instagram.feed
 

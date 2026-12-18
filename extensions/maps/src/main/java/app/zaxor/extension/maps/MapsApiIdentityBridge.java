@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/maps/src/main/java/app/zaxor/extension/maps/MapsApiIdentityBridge.java
-// Java / Android API 26+ / 100% Clean-Room Maps API Header & Self-Certificate Digest Identity Bridge
+// Java / Android API 26+ / Maps API Header & Self-Certificate Digest Identity Bridge
 package app.zaxor.extension.maps;
 
 import android.annotation.TargetApi;
@@ -34,7 +34,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * 100% clean-room KazeXor Google Maps API identity bridge (fixes #84 &amp; #85).
+ * KazeXor Google Maps API identity bridge (fixes #84 &amp; #85).
  *
  * <p>When Google Maps is re-signed or installed as a side-by-side Clone package
  * ({@code com.google.android.apps.maps.x0r}), Google's tile/Paint/Search/Directions RPC backends

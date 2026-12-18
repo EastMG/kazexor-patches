@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/shared/InstagramConstants.kt
-// Kotlin / Morphe Patcher / Clean-Room Instagram Aurora constants & 250-feature IDs
+// Kotlin / Morphe Patcher / Instagram Aurora constants & 250-feature IDs
 
 package app.zaxor.patches.instagram.shared
 
@@ -82,7 +82,7 @@ internal object InstagramFeatureId {
     const val CLIPBOARD_LINK_SANITIZER = "ig_clipboard_link_sanitizer"
     const val EXPLORE_SEARCH_PURGE = "ig_explore_search_purge"
     const val HARDWARE_AV1_DECODE = "ig_hardware_av1_decode"
-    // Wave 3 & Wave 4 Apex Clean-Room Suite (30 modular patches -> 72 total)
+    // Wave 3 & Wave 4 Apex Suite (30 modular patches -> 72 total)
     const val ANONYMOUS_LIVE_INSTANTS = "ig_anonymous_live_instants"
     const val STEALTH_ACTIVE_STATUS = "ig_stealth_active_status"
     const val WATCH_FEED_HISTORY_BLOCKER = "ig_watch_feed_history_blocker"

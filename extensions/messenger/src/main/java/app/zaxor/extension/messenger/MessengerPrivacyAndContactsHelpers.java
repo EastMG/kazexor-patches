@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
  * - Persistent Local Read State (split: Mark-as-read stays on phone vs Mark chats read on open) + Unread Badge
  * - Special Contacts online/typing passive tracker (+ Quiet Mode bypass)
  * - Show Remove Contact menu action & removal worker
- * - Unread & Deleted Message Status Badges (clean-room FacebookGoodies non-root port for 589+ Litho)
+ * - Unread & Deleted Message Status Badges (FacebookGoodies non-root port for 589+ Litho)
  */
 @SuppressWarnings("unused")
 public final class MessengerPrivacyAndContactsHelpers {

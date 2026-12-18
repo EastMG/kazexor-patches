@@ -31,7 +31,7 @@ import java.io.InputStream;
 import java.util.Locale;
 
 /**
- * Clean-room application-wide Custom Font & Typography Studio for Instagram.
+ * application-wide Custom Font & Typography Studio for Instagram.
  * Supports local .ttf / .otf files with SFNT magic-byte validation, Typeface caching,
  * configurable weight & scale (75%–140%), Vietnamese/Unicode/emoji system fallback,
  * live preview, and 1-tap reset to default.

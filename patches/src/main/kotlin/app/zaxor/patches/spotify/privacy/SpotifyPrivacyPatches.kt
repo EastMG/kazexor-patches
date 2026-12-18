@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/privacy/SpotifyPrivacyPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Zero Ad-ID Shield, PBKDF2 App Lock, Recents Privacy & Per-App Proxy
+// Kotlin / Morphe Patcher 2.7 / Zero Ad-ID Shield, PBKDF2 App Lock, Recents Privacy & Per-App Proxy
 
 package app.zaxor.patches.spotify.privacy
 

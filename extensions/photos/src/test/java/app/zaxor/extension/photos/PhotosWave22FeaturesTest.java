@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/test/java/app/zaxor/extension/photos/PhotosWave22FeaturesTest.java
-// Java / JUnit 4 / Exhaustive deterministic verification of ALL 22 clean-room Google Photos X0R features
+// Java / JUnit 4 / Exhaustive deterministic verification of ALL 22 Google Photos X0R features
 
 package app.zaxor.extension.photos;
 
@@ -30,7 +30,7 @@ import java.util.zip.ZipInputStream;
 import static org.junit.Assert.*;
 
 /**
- * Verifies every single one of the 22 clean-room Google Photos features (#1–#22) deterministically
+ * Verifies every single one of the 22 Google Photos features (#1–#22) deterministically
  * on the JVM with real binary protocols (ISO/IEC 18004 QR + GF(256) Reed-Solomon, EMVCo VietQR
  * CRC-16, GIF89a LZW, ITU-T T.81 JPEG COM + GPS IFD, ZIP round-trip, Median-Cut, PBKDF2 Guest PIN).
  */
@@ -629,7 +629,7 @@ public class PhotosWave22FeaturesTest {
     }
 
     /**
-     * Minimal clean-room ISO/IEC 18004 Byte-mode QR Encoder (EC Level M, Mask 0) used strictly in
+     * Minimal ISO/IEC 18004 Byte-mode QR Encoder (EC Level M, Mask 0) used strictly in
      * unit tests to produce genuine real-world QR bitmaps for testing {@link PhotosQrAndPaletteEngine}.
      */
     private static final class TestQrEncoder {

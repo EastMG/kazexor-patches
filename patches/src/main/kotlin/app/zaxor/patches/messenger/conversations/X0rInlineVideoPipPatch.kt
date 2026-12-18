@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/X0rInlineVideoPipPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Inline Floating Video Player for chat video links
+// Kotlin / Morphe Patcher 2.7 / Inline Floating Video Player for chat video links
 
 package app.zaxor.patches.messenger.conversations
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/DualPaneFoldablePatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room adaptive dual-pane split Messages layout for foldables & tablets
+// Kotlin / Morphe Patcher 2.x / adaptive dual-pane split Messages layout for foldables & tablets
 
 package app.zaxor.patches.zalo
 

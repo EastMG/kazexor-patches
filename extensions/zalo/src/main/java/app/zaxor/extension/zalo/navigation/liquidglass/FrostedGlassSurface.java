@@ -18,7 +18,7 @@ import android.view.View;
 import app.zaxor.aurora.AuroraGraphics;
 
 /**
- * Clean-room API 31+ hardware frosted glass surface for KazeXor's Zalo navigation & chat chrome.
+ * API 31+ hardware frosted glass surface for KazeXor's Zalo navigation & chat chrome.
  */
 @TargetApi(Build.VERSION_CODES.S)
 final class FrostedGlassSurface {

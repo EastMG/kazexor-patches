@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/setup/InstagramSetupPatches.kt
-// Kotlin / Morphe Patcher / 3 Clean-Room Instagram Setup & Packaging patches (default = false)
+// Kotlin / Morphe Patcher / 3 Instagram Setup & Packaging patches (default = false)
 
 package app.zaxor.patches.instagram.setup
 

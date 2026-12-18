@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyProAudioSuite.java
-// Java 8 / Android API 26+ / Clean-room Fisher-Yates Shuffle+, Vinyl Pitch & Reverb DSP,
+// Java 8 / Android API 26+ / Fisher-Yates Shuffle+, Vinyl Pitch & Reverb DSP,
 // Custom Accent Theme Studio, and Personal LAN/HTTP Audio Streamer.
 
 package app.zaxor.extension.spotify;

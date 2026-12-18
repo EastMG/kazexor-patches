@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ImproveCameraQualityPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room Pro In-App Camera Capture Quality Engine
+// Kotlin / Morphe Patcher 2.x / Pro In-App Camera Capture Quality Engine
 
 package app.zaxor.patches.zalo
 
