@@ -47,6 +47,11 @@ KazeXor Patches does **not** impose any KazeXor-specific GPL-3.0 §7(b) or §7(c
 - **Sources:** https://sponsor.ajay.app · https://lrclib.net
 - **Used in:** Optional runtime queries in Spotify podcast segment skipping and synced lyrics lookup.
 
+### Unicode Emoji Data (`Unicode License v3`)
+- **Source:** https://unicode.org/Public/emoji/latest/emoji-test.txt (Emoji 18.0) — license: https://www.unicode.org/license.txt
+- **Copyright:** Copyright © 1991–2026 Unicode, Inc.
+- **Used in:** The emoji list of the Zalo "Pick Any Emoji" reaction sheet's "All" tab (`extensions/zalo/.../chat/EmojiCatalog.java`).
+
 ---
 
 ## 3. Upstream Open-Source Patch Bundles (`GPL-3.0`)
