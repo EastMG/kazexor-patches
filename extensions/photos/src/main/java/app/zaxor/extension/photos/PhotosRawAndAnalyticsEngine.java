@@ -176,6 +176,11 @@ public final class PhotosRawAndAnalyticsEngine {
             this.topCameraModels = Collections.unmodifiableList(new ArrayList<>(topCameraModels));
             this.topFocalLengths = Collections.unmodifiableList(new ArrayList<>(topFocalLengths));
         }
+
+        /** Total photos across regular photos, screenshots, and RAW files. */
+        public int totalPhotoCount() {
+            return photoCount + screenshotCount + rawCount;
+        }
     }
 
     private PhotosRawAndAnalyticsEngine() {
@@ -490,6 +495,7 @@ public final class PhotosRawAndAnalyticsEngine {
         try (Cursor c = cr.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, imgProj, null, null,
                 MediaStore.Images.Media.DATE_MODIFIED + " DESC")) {
             if (c != null) {
+                int imgRows = 0;
                 int idCol = c.getColumnIndex(MediaStore.Images.Media._ID);
                 int nameCol = c.getColumnIndex(MediaStore.Images.Media.DISPLAY_NAME);
                 int bCol = c.getColumnIndex(MediaStore.Images.Media.BUCKET_DISPLAY_NAME);
@@ -497,8 +503,9 @@ public final class PhotosRawAndAnalyticsEngine {
                 int sizeCol = c.getColumnIndex(MediaStore.Images.Media.SIZE);
                 int takenCol = c.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN);
                 int modCol = c.getColumnIndex(MediaStore.Images.Media.DATE_MODIFIED);
-                while (c.moveToNext() && allEntries.size() < MAX_SCAN_ROWS) {
+                while (c.moveToNext() && imgRows < MAX_SCAN_ROWS) {
                     if (idCol < 0) break;
+                    imgRows++;
                     long id = c.getLong(idCol);
                     String name = nameCol >= 0 ? c.getString(nameCol) : "";
                     String bucket = bCol >= 0 ? c.getString(bCol) : "";
@@ -528,13 +535,15 @@ public final class PhotosRawAndAnalyticsEngine {
         try (Cursor c = cr.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, vidProj, null, null,
                 MediaStore.Video.Media.DATE_MODIFIED + " DESC")) {
             if (c != null) {
+                int vidRows = 0;
                 int nameCol = c.getColumnIndex(MediaStore.Video.Media.DISPLAY_NAME);
                 int bCol = c.getColumnIndex(MediaStore.Video.Media.BUCKET_DISPLAY_NAME);
                 int mimeCol = c.getColumnIndex(MediaStore.Video.Media.MIME_TYPE);
                 int sizeCol = c.getColumnIndex(MediaStore.Video.Media.SIZE);
                 int takenCol = c.getColumnIndex(MediaStore.Video.Media.DATE_TAKEN);
                 int modCol = c.getColumnIndex(MediaStore.Video.Media.DATE_MODIFIED);
-                while (c.moveToNext() && allEntries.size() < MAX_SCAN_ROWS) {
+                while (c.moveToNext() && vidRows < MAX_SCAN_ROWS) {
+                    vidRows++;
                     String name = nameCol >= 0 ? c.getString(nameCol) : "";
                     String bucket = bCol >= 0 ? c.getString(bCol) : "";
                     String mime = mimeCol >= 0 ? c.getString(mimeCol) : "";
@@ -571,7 +580,9 @@ public final class PhotosRawAndAnalyticsEngine {
         StringBuilder sb = new StringBuilder();
         sb.append(vi ? "📊 PHOTOS WRAPPED NGOẠI TUYẾN\n" : "📊 OFFLINE PHOTOS WRAPPED\n");
         sb.append(vi ? "Tổng thư viện: " : "Total Library: ")
-                .append(r.totalItems).append(vi ? " tệp · " : " items · ")
+                .append(r.totalItems).append(vi ? " tệp (" : " items (")
+                .append(r.totalPhotoCount()).append(vi ? " ảnh · " : " photos · ")
+                .append(r.videoCount).append(vi ? " video) · " : " videos) · ")
                 .append(PhotosStorageHygieneEngine.formatBytes(r.totalBytes)).append("\n\n");
 
         sb.append(vi ? "── Tỷ Lệ Loại Tệp ──\n" : "── Media Breakdown ──\n");

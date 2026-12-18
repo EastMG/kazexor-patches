@@ -396,9 +396,10 @@ public final class PhotosSettingsDialog extends Dialog {
                                 ? "Chưa đồng bộ CSDL Photos (mở lưới ảnh để cập nhật)"
                                 : "Photos DB syncing (open main grid to refresh)");
                     }
+                    String pendingPrefix = delta.exactMatch ? "" : "~";
                     subStat.setText(vi
-                            ? ("Trên máy: " + delta.localTotal + " mục · Chưa sao lưu: ~" + delta.estimatedUnbacked + " · Chạm xem chi tiết")
-                            : ("On device: " + delta.localTotal + " items · Pending: ~" + delta.estimatedUnbacked + " · Tap for details"));
+                            ? ("Trên máy: " + delta.localTotal + " mục · Chưa sao lưu: " + pendingPrefix + delta.estimatedUnbacked + " · Chạm xem chi tiết")
+                            : ("On device: " + delta.localTotal + " items · Pending: " + pendingPrefix + delta.estimatedUnbacked + " · Tap for details"));
                 });
             } catch (Throwable ignored) {
             }
