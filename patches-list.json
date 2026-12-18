@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.159.0-dev.1",
+  "version": "1.159.0-dev.2",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -24461,7 +24461,7 @@
     },
     {
       "name": "True Black OLED Audio Surface",
-      "description": "Replaces Spotify's #121212 dark backgrounds with true black.",
+      "description": "Replaces Spotify's dark grey base, elevated, drawer, settings, and sheet surfaces (#121212–#2a2a2a) with true OLED black (#000000).",
       "default": false,
       "category": "05 · Appearance & OLED",
       "compatiblePackages": [
