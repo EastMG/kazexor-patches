@@ -1,13 +1,10 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/toidicakhia/morphe-app-patches @34a226fd (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/history/KeepReactionAnimationsPatch.kt
-// Kotlin / Morphe Patcher (JVM 11, Android API 26) / Clean-room KazeXor reaction emoji animation policy
+// Kotlin / Morphe Patcher (JVM 11, Android API 26) / KazeXor reaction emoji animation policy
 
 package app.zaxor.patches.locket.history
 

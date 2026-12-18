@@ -1,10 +1,7 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/RyuuseiAkira/locket-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/hermes/CommunityEnhancementsRewriter.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Dynamic structural HBC v96 rewriters for Locket community enhancements
@@ -33,7 +30,7 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes.OP_STRICT_NEQ
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes.OP_UNREACHABLE
 
 /**
- * Clean-room structural HBC v96 rewriters for Locket community enhancements integrated into the
+ * structural HBC v96 rewriters for Locket community enhancements integrated into the
  * single-pass [HermesPatcher] pipeline.
  *
  * Every matcher operates strictly via Hermes v96 instruction decoding, register/dataflow analysis,

@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketBulkSaveManager.java
 // Java / Android API 26+ / Bounded batch Moment downloader with MediaStore API 29+ & DCIM fallback and dedup ledger
@@ -17,6 +13,8 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
@@ -24,6 +22,8 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+
+import app.zaxor.aurora.AuroraReflectCache;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -78,10 +78,11 @@ public final class LocketBulkSaveManager {
     private static final int CONNECT_TIMEOUT_MS = 15_000;
     private static final int READ_TIMEOUT_MS = 30_000;
     private static final int MAX_REDIRECTS = 5;
-    private static final int WORKER_THREADS = 2;
+    private static final int WORKER_THREADS = 8;
     private static final int IO_BUFFER_BYTES = 16 * 1024;
     private static final long MAX_MEDIA_BYTES = 150L * 1024L * 1024L;
-    private static final int MAX_INDEXED_MOMENTS = 25_000;
+    private static final int MAX_INDEXED_MOMENTS = 250_000;
+    private static final long PROGRESS_THROTTLE_MS = 100L;
     private static final int PERMISSION_REQUEST_WRITE_STORAGE = 0x4C53;
     private static final double EPOCH_MS_THRESHOLD = 100_000_000_000.0d;
     private static final String USER_AGENT = "Locket/1.247.3 Android";
@@ -184,6 +185,30 @@ public final class LocketBulkSaveManager {
             indexDelivered = false;
         }
 
+        boolean emitted = LocketJsChannel.emit("moments", "", 0.0d);
+        if (!emitted) {
+            Context appCtx = LocketPatchesSettings.getAppContext();
+            if (appCtx != null) {
+                loadMomentsFromNativeDatabasesAsync(gen, appCtx, listener);
+                return;
+            }
+            if (resolveMainHandler() == null && listener != null) {
+                IndexSummary fallback;
+                synchronized (INDEX_LOCK) {
+                    indexDelivered = true;
+                    pendingIndexListener = null;
+                    fallback = buildIndexSummaryLocked();
+                }
+                listener.onIndexReady(
+                        fallback.totalMoments,
+                        fallback.myCount,
+                        fallback.friendsCount,
+                        fallback.authorUids
+                );
+            }
+            return;
+        }
+
         Handler mainHandler = resolveMainHandler();
         if (mainHandler != null) {
             mainHandler.postDelayed(() -> {
@@ -211,21 +236,799 @@ public final class LocketBulkSaveManager {
                 }
             }, INDEX_TIMEOUT_MS);
         }
+    }
 
-        boolean emitted = LocketJsChannel.emit("moments", "", 0.0d);
-        if (!emitted && mainHandler == null && listener != null) {
-            IndexSummary fallback;
-            synchronized (INDEX_LOCK) {
-                indexDelivered = true;
-                pendingIndexListener = null;
-                fallback = buildIndexSummaryLocked();
+    private static void loadMomentsFromNativeDatabasesAsync(
+            final int gen,
+            final Context appCtx,
+            final IndexListener listener
+    ) {
+        Thread t = new Thread(() -> {
+            String idToken = resolveFirebaseIdToken(appCtx);
+            String authUid = extractUidFromJwt(idToken);
+            if (authUid.isEmpty()) {
+                authUid = resolveNativeAuthUid(appCtx);
             }
-            listener.onIndexReady(
-                    fallback.totalMoments,
-                    fallback.myCount,
-                    fallback.friendsCount,
-                    fallback.authorUids
-            );
+            Map<String, MomentItem> loaded = readMomentsFromNativeDatabases(appCtx);
+            int myAdded = fetchMyMomentsViaRunQuery(authUid, idToken, loaded);
+            if (myAdded == 0) {
+                fetchMomentsFromFirestoreHistory(authUid, idToken, loaded, 400);
+            } else {
+                fetchMomentsFromFirestoreHistory(authUid, idToken, loaded, 3);
+            }
+            if (loaded.isEmpty()) {
+                fetchMomentsFromApiV2(appCtx, loaded);
+            }
+            IndexSummary summary = null;
+            IndexListener target = null;
+            synchronized (INDEX_LOCK) {
+                if (gen == indexRequestGen && !indexDelivered) {
+                    indexDelivered = true;
+                    target = pendingIndexListener != null ? pendingIndexListener : listener;
+                    pendingIndexListener = null;
+                    if (!authUid.isEmpty()) {
+                        currentAuthUid = authUid;
+                    }
+                    if (!loaded.isEmpty()) {
+                        SNAPSHOT_MOMENTS.clear();
+                        SNAPSHOT_MOMENTS.putAll(loaded);
+                    }
+                    summary = buildIndexSummaryLocked();
+                }
+            }
+            if (target != null && summary != null) {
+                final IndexListener finalTarget = target;
+                final IndexSummary finalSummary = summary;
+                postToMainOrRun(() -> finalTarget.onIndexReady(
+                        finalSummary.totalMoments,
+                        finalSummary.myCount,
+                        finalSummary.friendsCount,
+                        finalSummary.authorUids
+                ));
+            }
+        }, "zaxor-native-moments-index");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private static java.lang.reflect.Method resolveGetAccessTokenMethod(Class<?> authCls, Class<?> taskCls) {
+        if (authCls == null || taskCls == null) {
+            return null;
+        }
+        for (java.lang.reflect.Method m : authCls.getMethods()) {
+            if (java.lang.reflect.Modifier.isStatic(m.getModifiers())) {
+                continue;
+            }
+            Class<?>[] params = m.getParameterTypes();
+            if (params.length == 2
+                    && params[1] == boolean.class
+                    && !params[0].isPrimitive()
+                    && params[0] != Object.class
+                    && taskCls.isAssignableFrom(m.getReturnType())) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    private static Object resolveUserFromAuthInstance(Object authInstance, Class<?> authCls, Class<?> taskCls) {
+        if (authInstance == null) {
+            return null;
+        }
+        Object direct = AuroraReflectCache.invoke(authInstance, "getCurrentUser");
+        if (direct != null) {
+            return direct;
+        }
+        java.lang.reflect.Method tokenM = resolveGetAccessTokenMethod(authCls, taskCls);
+        Class<?> userBase = tokenM != null ? tokenM.getParameterTypes()[0] : null;
+        if (userBase == null) {
+            return null;
+        }
+        for (java.lang.reflect.Field f : authCls.getFields()) {
+            if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                continue;
+            }
+            if (!userBase.isAssignableFrom(f.getType())) {
+                continue;
+            }
+            try {
+                Object val = f.get(authInstance);
+                if (val != null) {
+                    return val;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
+    }
+
+    private static Object awaitFirebaseCurrentUser(Context appCtx) {
+        ClassLoader cl = appCtx != null ? appCtx.getClassLoader() : LocketBulkSaveManager.class.getClassLoader();
+        Class<?> authCls = AuroraReflectCache.findClass(cl, "com.google.firebase.auth.FirebaseAuth");
+        if (authCls == null) {
+            return null;
+        }
+        Class<?> taskCls = AuroraReflectCache.findClass(cl, "com.google.android.gms.tasks.Task");
+        for (int attempt = 0; attempt < 16; attempt++) {
+            Object instance = AuroraReflectCache.invokeStatic(authCls, "getInstance", new Class<?>[0], new Object[0]);
+            Object user = resolveUserFromAuthInstance(instance, authCls, taskCls);
+            if (user != null) {
+                return user;
+            }
+            try {
+                Thread.sleep(250L);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static String extractJwtTokenFromResult(Object tokenRes) {
+        if (tokenRes == null) {
+            return "";
+        }
+        Object direct = AuroraReflectCache.invoke(tokenRes, "getToken");
+        if (direct instanceof String && !((String) direct).trim().isEmpty()) {
+            return ((String) direct).trim();
+        }
+        Class<?> resCls = tokenRes.getClass();
+        for (java.lang.reflect.Method m : resCls.getMethods()) {
+            if (java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                    || m.getParameterTypes().length != 0
+                    || m.getReturnType() != String.class) {
+                continue;
+            }
+            try {
+                Object val = m.invoke(tokenRes);
+                if (val instanceof String && ((String) val).startsWith("eyJ")) {
+                    return ((String) val).trim();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        for (java.lang.reflect.Field f : resCls.getFields()) {
+            if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) || f.getType() != String.class) {
+                continue;
+            }
+            try {
+                Object val = f.get(tokenRes);
+                if (val instanceof String && ((String) val).startsWith("eyJ")) {
+                    return ((String) val).trim();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return "";
+    }
+
+    private static String extractUidFromJwt(String jwt) {
+        if (jwt == null || jwt.isEmpty()) {
+            return "";
+        }
+        try {
+            String[] parts = jwt.split("\\.");
+            if (parts.length < 2) {
+                return "";
+            }
+            byte[] decoded = android.util.Base64.decode(parts[1], android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP);
+            org.json.JSONObject payload = new org.json.JSONObject(new String(decoded, java.nio.charset.StandardCharsets.UTF_8));
+            String uid = payload.optString("user_id", "");
+            if (uid.isEmpty()) {
+                uid = payload.optString("sub", "");
+            }
+            return uid.trim();
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    private static String resolveNativeAuthUid(Context appCtx) {
+        try {
+            Object user = awaitFirebaseCurrentUser(appCtx);
+            Object uid = user != null ? AuroraReflectCache.invoke(user, "getUid") : null;
+            if (uid instanceof String && !((String) uid).trim().isEmpty()) {
+                return ((String) uid).trim();
+            }
+            if (user != null) {
+                String token = resolveFirebaseIdToken(appCtx);
+                String jwtUid = extractUidFromJwt(token);
+                if (!jwtUid.isEmpty()) {
+                    return jwtUid;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
+
+    private static String resolveFirebaseIdToken(Context appCtx) {
+        try {
+            ClassLoader cl = appCtx != null ? appCtx.getClassLoader() : LocketBulkSaveManager.class.getClassLoader();
+            Class<?> authCls = AuroraReflectCache.findClass(cl, "com.google.firebase.auth.FirebaseAuth");
+            Class<?> taskCls = AuroraReflectCache.findClass(cl, "com.google.android.gms.tasks.Task");
+            Object user = awaitFirebaseCurrentUser(appCtx);
+            if (user == null) {
+                LocketPatchesLogger.warn("BulkSave", "resolveFirebaseIdToken: FirebaseAuth current user is null after wait");
+                return "";
+            }
+            Class<?> userCls = AuroraReflectCache.findClass(cl, "com.google.firebase.auth.FirebaseUser");
+            java.lang.reflect.Method getIdTokenM = userCls != null
+                    ? AuroraReflectCache.findPublicMethod(userCls, "getIdToken", boolean.class)
+                    : AuroraReflectCache.findPublicMethod(user.getClass(), "getIdToken", boolean.class);
+            Object task = getIdTokenM != null ? getIdTokenM.invoke(user, Boolean.FALSE) : null;
+            if (task == null && authCls != null && taskCls != null) {
+                Object authInstance = AuroraReflectCache.invokeStatic(authCls, "getInstance", new Class<?>[0], new Object[0]);
+                java.lang.reflect.Method accessTokenM = resolveGetAccessTokenMethod(authCls, taskCls);
+                if (authInstance != null && accessTokenM != null) {
+                    task = accessTokenM.invoke(authInstance, user, Boolean.FALSE);
+                }
+            }
+            if (task == null) {
+                LocketPatchesLogger.warn("BulkSave", "resolveFirebaseIdToken: getIdToken(false) returned null (m="
+                        + (getIdTokenM != null) + ")");
+                return "";
+            }
+            Class<?> tasksCls = AuroraReflectCache.findClass(cl, "com.google.android.gms.tasks.Tasks");
+            java.lang.reflect.Method awaitM = (tasksCls != null && taskCls != null)
+                    ? AuroraReflectCache.findPublicMethod(tasksCls, "await", taskCls, long.class, java.util.concurrent.TimeUnit.class)
+                    : null;
+            Object tokenRes = awaitM != null
+                    ? awaitM.invoke(null, task, Long.valueOf(8L), java.util.concurrent.TimeUnit.SECONDS)
+                    : null;
+            String token = extractJwtTokenFromResult(tokenRes);
+            if (!token.isEmpty()) {
+                return token;
+            }
+            LocketPatchesLogger.warn("BulkSave", "Firebase ID token empty (tokenRes=" + (tokenRes != null) + ")");
+        } catch (Throwable t) {
+            LocketPatchesLogger.warn("BulkSave", "resolveFirebaseIdToken failed: " + t.getMessage());
+        }
+        return "";
+    }
+
+    private static String extractFirestoreStringField(JSONObject fields, String... keys) {
+        if (fields == null || keys == null) {
+            return "";
+        }
+        for (String key : keys) {
+            JSONObject valObj = fields.optJSONObject(key);
+            if (valObj == null) {
+                continue;
+            }
+            String s = valObj.optString("stringValue", "").trim();
+            if (!s.isEmpty()) {
+                return s;
+            }
+        }
+        return "";
+    }
+
+    private static long extractFirestoreDateMs(JSONObject fields) {
+        if (fields == null) {
+            return 0L;
+        }
+        String[] keys = new String[] { "date", "created_at", "createdAt" };
+        for (String key : keys) {
+            JSONObject valObj = fields.optJSONObject(key);
+            if (valObj == null) {
+                continue;
+            }
+            if (valObj.has("timestampValue")) {
+                long ms = parseMomentDateMs(valObj.optString("timestampValue", ""));
+                if (ms > 0L) {
+                    return ms;
+                }
+            }
+            if (valObj.has("integerValue")) {
+                long ms = parseMomentDateMs(valObj.optString("integerValue", ""));
+                if (ms > 0L) {
+                    return ms;
+                }
+            }
+            if (valObj.has("doubleValue")) {
+                long ms = parseMomentDateMs(valObj.optDouble("doubleValue", 0.0d));
+                if (ms > 0L) {
+                    return ms;
+                }
+            }
+        }
+        return 0L;
+    }
+
+    private static String extractAuthorFromStorageUrl(String url) {
+        if (url == null || url.isEmpty()) {
+            return "";
+        }
+        String decoded = url.replace("%2F", "/").replace("%2f", "/");
+        int idx = decoded.indexOf("/users/");
+        if (idx < 0) {
+            return "";
+        }
+        int start = idx + 7;
+        int end = decoded.indexOf('/', start);
+        return end > start ? decoded.substring(start, end).trim() : "";
+    }
+
+    private static MomentItem parseFirestoreMomentDoc(JSONObject doc) {
+        if (doc == null) {
+            return null;
+        }
+        JSONObject fields = doc.optJSONObject("fields");
+        if (fields == null) {
+            return null;
+        }
+        String docName = doc.optString("name", "");
+        String docId = "";
+        int slash = docName.lastIndexOf('/');
+        if (slash >= 0 && slash + 1 < docName.length()) {
+            docId = docName.substring(slash + 1).trim();
+        }
+        String uid = firstNonEmpty(
+                extractFirestoreStringField(fields, "canonical_uid", "uid", "moment_uid", "id"),
+                docId
+        );
+        if (uid.isEmpty()) {
+            return null;
+        }
+        String videoUrl = sanitizeHttpUrl(extractFirestoreStringField(fields, "video_url", "videoUrl"));
+        String thumbUrl = sanitizeHttpUrl(extractFirestoreStringField(fields, "thumbnail_url", "thumbnailUrl", "image_url"));
+        if (videoUrl.isEmpty() && thumbUrl.isEmpty()) {
+            return null;
+        }
+        String author = extractFirestoreStringField(fields, "user", "author_uid", "owner_uid", "sender");
+        if (author.isEmpty()) {
+            author = extractAuthorFromStorageUrl(firstNonEmpty(thumbUrl, videoUrl));
+        }
+        long tsMs = extractFirestoreDateMs(fields);
+        String caption = extractFirestoreStringField(fields, "caption", "text");
+        return new MomentItem(uid, author, videoUrl, thumbUrl, tsMs, caption);
+    }
+
+    private static int fetchMyMomentsViaRunQuery(
+            String authUid,
+            String idToken,
+            Map<String, MomentItem> out) {
+        if (authUid == null || authUid.isEmpty() || idToken == null || idToken.isEmpty() || out == null) {
+            return 0;
+        }
+        int totalAdded = 0;
+        String lastDocName = null;
+        String lastDateTs = null;
+        String runQueryUrl = "https://firestore.googleapis.com/v1/projects/locket-4252a/databases/locket/documents/history/"
+                + android.net.Uri.encode(authUid) + ":runQuery";
+        for (int page = 0; page < 250 && out.size() < MAX_INDEXED_MOMENTS; page++) {
+            HttpURLConnection conn = null;
+            try {
+                JSONObject structuredQuery = new JSONObject();
+                structuredQuery.put("from", new JSONArray().put(new JSONObject().put("collectionId", "entries")));
+                JSONObject fieldFilter = new JSONObject()
+                        .put("field", new JSONObject().put("fieldPath", "user"))
+                        .put("op", "EQUAL")
+                        .put("value", new JSONObject().put("stringValue", authUid));
+                structuredQuery.put("where", new JSONObject().put("fieldFilter", fieldFilter));
+                structuredQuery.put("orderBy", new JSONArray()
+                        .put(new JSONObject()
+                                .put("field", new JSONObject().put("fieldPath", "date"))
+                                .put("direction", "DESCENDING"))
+                        .put(new JSONObject()
+                                .put("field", new JSONObject().put("fieldPath", "__name__"))
+                                .put("direction", "DESCENDING")));
+                structuredQuery.put("limit", 1000);
+                if (lastDocName != null && lastDateTs != null) {
+                    structuredQuery.put("startAt", new JSONObject()
+                            .put("values", new JSONArray()
+                                    .put(new JSONObject().put("timestampValue", lastDateTs))
+                                    .put(new JSONObject().put("referenceValue", lastDocName)))
+                            .put("before", false));
+                }
+                byte[] payload = new JSONObject().put("structuredQuery", structuredQuery)
+                        .toString().getBytes(StandardCharsets.UTF_8);
+
+                conn = (HttpURLConnection) new URL(runQueryUrl).openConnection();
+                conn.setRequestMethod("POST");
+                conn.setConnectTimeout(15_000);
+                conn.setReadTimeout(30_000);
+                conn.setDoOutput(true);
+                conn.setRequestProperty("Authorization", "Bearer " + idToken);
+                conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(payload);
+                }
+                int code = conn.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    String errBody = "";
+                    try (InputStream es = conn.getErrorStream()) {
+                        if (es != null) {
+                            byte[] eb = new byte[Math.min(1024, Math.max(256, es.available()))];
+                            int n = es.read(eb);
+                            if (n > 0) errBody = new String(eb, 0, n, StandardCharsets.UTF_8);
+                        }
+                    } catch (Throwable ignored) {}
+                    LocketPatchesLogger.warn("BulkSave", "Firestore runQuery HTTP " + code + " on page " + page + ": " + errBody);
+                    break;
+                }
+                StringBuilder sb = new StringBuilder(65536);
+                try (BufferedReader br = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+                JSONArray rows = new JSONArray(sb.toString());
+                int docsInPage = 0;
+                int addedThisPage = 0;
+                String newestDocName = null;
+                String newestDateTs = null;
+                for (int i = 0; i < rows.length() && out.size() < MAX_INDEXED_MOMENTS; i++) {
+                    JSONObject row = rows.optJSONObject(i);
+                    JSONObject doc = row != null ? row.optJSONObject("document") : null;
+                    if (doc == null) {
+                        continue;
+                    }
+                    docsInPage++;
+                    String name = doc.optString("name", "").trim();
+                    if (!name.isEmpty()) {
+                        newestDocName = name;
+                    }
+                    JSONObject docFields = doc.optJSONObject("fields");
+                    JSONObject dateField = docFields != null ? docFields.optJSONObject("date") : null;
+                    String tsVal = dateField != null ? dateField.optString("timestampValue", "").trim() : "";
+                    if (!tsVal.isEmpty()) {
+                        newestDateTs = tsVal;
+                    }
+                    MomentItem item = parseFirestoreMomentDoc(doc);
+                    if (item != null && !out.containsKey(item.uid)) {
+                        out.put(item.uid, item);
+                        addedThisPage++;
+                        totalAdded++;
+                    }
+                }
+                LocketPatchesLogger.info("BulkSave", "Firestore runQuery(mine) page " + page
+                        + ": docs=" + docsInPage + ", added=" + addedThisPage + ", totalMine=" + totalAdded);
+                if (docsInPage < 1000 || newestDocName == null || newestDocName.equals(lastDocName)) {
+                    break;
+                }
+                lastDocName = newestDocName;
+                lastDateTs = newestDateTs;
+            } catch (Throwable t) {
+                LocketPatchesLogger.warn("BulkSave", "Firestore runQuery error on page " + page + ": " + t.getMessage());
+                break;
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.disconnect();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        return totalAdded;
+    }
+
+    private static void fetchMomentsFromFirestoreHistory(
+            String authUid,
+            String idToken,
+            Map<String, MomentItem> out,
+            int maxPages) {
+        if (authUid == null || authUid.isEmpty() || idToken == null || idToken.isEmpty() || out == null) {
+            return;
+        }
+        String pageToken = null;
+        Set<String> seenTokens = new LinkedHashSet<>();
+        String baseUrl = "https://firestore.googleapis.com/v1/projects/locket-4252a/databases/locket/documents/history/"
+                + android.net.Uri.encode(authUid) + "/entries?pageSize=300";
+        for (int page = 0; page < maxPages && out.size() < MAX_INDEXED_MOMENTS; page++) {
+            HttpURLConnection conn = null;
+            try {
+                String url = pageToken == null
+                        ? baseUrl
+                        : baseUrl + "&pageToken=" + android.net.Uri.encode(pageToken);
+                conn = (HttpURLConnection) new URL(url).openConnection();
+                conn.setRequestMethod("GET");
+                conn.setConnectTimeout(15_000);
+                conn.setReadTimeout(30_000);
+                conn.setRequestProperty("Authorization", "Bearer " + idToken);
+                conn.setRequestProperty("Accept", "application/json");
+                int code = conn.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    String errBody = "";
+                    try (InputStream es = conn.getErrorStream()) {
+                        if (es != null) {
+                            byte[] eb = new byte[Math.min(1024, Math.max(256, es.available()))];
+                            int n = es.read(eb);
+                            if (n > 0) errBody = new String(eb, 0, n, StandardCharsets.UTF_8);
+                        }
+                    } catch (Throwable ignored) {}
+                    LocketPatchesLogger.warn("BulkSave", "Firestore history HTTP " + code + " on page " + page + ": " + errBody);
+                    break;
+                }
+                StringBuilder sb = new StringBuilder(65536);
+                try (BufferedReader br = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+                JSONObject resp = new JSONObject(sb.toString());
+                JSONArray docs = resp.optJSONArray("documents");
+                if (docs == null || docs.length() == 0) {
+                    break;
+                }
+                int addedThisPage = 0;
+                for (int i = 0; i < docs.length() && out.size() < MAX_INDEXED_MOMENTS; i++) {
+                    MomentItem item = parseFirestoreMomentDoc(docs.optJSONObject(i));
+                    if (item != null && !out.containsKey(item.uid)) {
+                        out.put(item.uid, item);
+                        addedThisPage++;
+                    }
+                }
+                String nextToken = resp.optString("nextPageToken", "").trim();
+                if (page == 0 || page % 5 == 0 || nextToken.isEmpty()) {
+                    LocketPatchesLogger.info("BulkSave", "Firestore history page " + page
+                            + ": docs=" + docs.length() + ", added=" + addedThisPage + ", total=" + out.size());
+                }
+                if (nextToken.isEmpty() || !seenTokens.add(nextToken)) {
+                    break;
+                }
+                pageToken = nextToken;
+            } catch (Throwable t) {
+                LocketPatchesLogger.warn("BulkSave", "Firestore history error on page " + page + ": " + t.getMessage());
+                break;
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.disconnect();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+    }
+
+    private static void fetchMomentsFromApiV2(Context appCtx, Map<String, MomentItem> out) {
+        String idToken = resolveFirebaseIdToken(appCtx);
+        if (idToken.isEmpty() || out == null) {
+            return;
+        }
+        String syncToken = null;
+        Set<String> seenTokens = new LinkedHashSet<>();
+        for (int page = 0; page < 200 && out.size() < MAX_INDEXED_MOMENTS; page++) {
+            HttpURLConnection conn = null;
+            try {
+                JSONObject inner = new JSONObject();
+                if (syncToken == null) {
+                    inner.put("last_fetch", 1L);
+                } else {
+                    inner.put("sync_token", syncToken);
+                }
+                inner.put("include_group_moments", true);
+                inner.put("should_count_missed_moments", false);
+                inner.put("fetch_streak", false);
+                JSONObject body = new JSONObject();
+                body.put("data", inner);
+                byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
+
+                conn = (HttpURLConnection) new URL("https://api.locketcamera.com/getLatestMomentV2").openConnection();
+                conn.setRequestMethod("POST");
+                conn.setConnectTimeout(15_000);
+                conn.setReadTimeout(60_000);
+                conn.setDoOutput(true);
+                conn.setRequestProperty("Authorization", "Bearer " + idToken);
+                conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(payload);
+                }
+                int code = conn.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    String errBody = "";
+                    try (InputStream es = conn.getErrorStream()) {
+                        if (es != null) {
+                            byte[] eb = new byte[Math.min(1024, Math.max(256, es.available()))];
+                            int n = es.read(eb);
+                            if (n > 0) errBody = new String(eb, 0, n, StandardCharsets.UTF_8);
+                        }
+                    } catch (Throwable ignored) {}
+                    LocketPatchesLogger.warn("BulkSave", "getLatestMomentV2 HTTP " + code + " on page " + page + ": " + errBody);
+                    break;
+                }
+                StringBuilder sb = new StringBuilder();
+                try (BufferedReader br = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        sb.append(line);
+                    }
+                }
+                JSONObject resp = new JSONObject(sb.toString());
+                JSONObject result = resp.optJSONObject("result");
+                if (result == null) {
+                    result = resp;
+                }
+                JSONArray arr = result.optJSONArray("data");
+                if (arr == null || arr.length() == 0) {
+                    break;
+                }
+                int addedThisPage = 0;
+                for (int i = 0; i < arr.length() && out.size() < MAX_INDEXED_MOMENTS; i++) {
+                    JSONObject obj = arr.optJSONObject(i);
+                    MomentItem item = parseMomentItem(obj);
+                    if (item != null && !out.containsKey(item.uid)) {
+                        out.put(item.uid, item);
+                        addedThisPage++;
+                    }
+                }
+                String nextToken = result.optString("sync_token", "").trim();
+                LocketPatchesLogger.info("BulkSave", "getLatestMomentV2 page " + page
+                        + ": added=" + addedThisPage + ", total=" + out.size());
+                if (nextToken.isEmpty() || "null".equalsIgnoreCase(nextToken)
+                        || addedThisPage == 0 || !seenTokens.add(nextToken)) {
+                    break;
+                }
+                syncToken = nextToken;
+            } catch (Throwable t) {
+                LocketPatchesLogger.warn("BulkSave", "getLatestMomentV2 error on page " + page + ": " + t.getMessage());
+                break;
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.disconnect();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+    }
+
+    private static Map<String, MomentItem> readMomentsFromNativeDatabases(Context appCtx) {
+        Map<String, MomentItem> out = new LinkedHashMap<>();
+        if (appCtx == null) {
+            return out;
+        }
+        String[] dbNames = appCtx.databaseList();
+        if (dbNames == null) {
+            return out;
+        }
+        for (String name : dbNames) {
+            if (name == null || name.endsWith("-wal") || name.endsWith("-shm") || name.endsWith("-journal")) {
+                continue;
+            }
+            String lower = name.toLowerCase(Locale.US);
+            if (lower.startsWith("androidx.") || lower.startsWith("google_") || lower.startsWith("firebase")
+                    || lower.contains("workdb") || lower.contains("exoplayer")) {
+                continue;
+            }
+            File dbFile = appCtx.getDatabasePath(name);
+            if (dbFile == null || !dbFile.isFile()) {
+                continue;
+            }
+            SQLiteDatabase db = null;
+            try {
+                db = SQLiteDatabase.openDatabase(
+                        dbFile.getAbsolutePath(),
+                        null,
+                        SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS
+                );
+                extractMomentsFromSqlite(db, out);
+            } catch (Throwable t) {
+                LocketPatchesLogger.warn("BulkSave", "Native DB scan skipped (" + name + "): " + t.getMessage());
+            } finally {
+                if (db != null) {
+                    try {
+                        db.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    static void extractMomentsFromSqlite(SQLiteDatabase db, Map<String, MomentItem> out) {
+        if (db == null || out == null) {
+            return;
+        }
+        List<String> tables = new ArrayList<>();
+        Cursor tc = null;
+        try {
+            tc = db.rawQuery("SELECT name FROM sqlite_master WHERE type='table'", null);
+            while (tc.moveToNext()) {
+                String tbl = tc.getString(0);
+                if (tbl != null && !"android_metadata".equals(tbl) && !"room_master_table".equals(tbl)
+                        && !"sqlite_sequence".equals(tbl)) {
+                    tables.add(tbl);
+                }
+            }
+        } finally {
+            if (tc != null) tc.close();
+        }
+        for (String table : tables) {
+            Set<String> cols = new LinkedHashSet<>();
+            Cursor cc = null;
+            try {
+                cc = db.rawQuery("PRAGMA table_info(`" + table.replace("`", "") + "`)", null);
+                while (cc.moveToNext()) {
+                    String col = cc.getString(1);
+                    if (col != null) {
+                        cols.add(col.toLowerCase(Locale.US));
+                    }
+                }
+            } finally {
+                if (cc != null) cc.close();
+            }
+            String thumbCol = pickFirstColumn(cols, "thumbnail_url", "image_url", "photo_url", "media_url");
+            String videoCol = pickFirstColumn(cols, "video_url");
+            String idCol = pickFirstColumn(cols, "canonical_uid", "uid", "moment_uid", "moment_id", "id");
+            String dateCol = pickFirstColumn(cols, "date", "creation_date", "created_at", "timestamp");
+            if ((thumbCol == null && videoCol == null) || (idCol == null && dateCol == null)) {
+                continue;
+            }
+            String authorCol = pickFirstColumn(cols, "user_uid", "author_uid", "sender_uid", "user", "author", "sender");
+            String captionCol = pickFirstColumn(cols, "caption", "text");
+            String orderClause = dateCol != null ? " ORDER BY `" + dateCol + "` DESC" : "";
+            String sql = "SELECT * FROM `" + table.replace("`", "") + "`" + orderClause + " LIMIT " + MAX_INDEXED_MOMENTS;
+            Cursor rc = null;
+            try {
+                rc = db.rawQuery(sql, null);
+                int idIdx = idCol != null ? rc.getColumnIndex(idCol) : -1;
+                int authorIdx = authorCol != null ? rc.getColumnIndex(authorCol) : -1;
+                int thumbIdx = thumbCol != null ? rc.getColumnIndex(thumbCol) : -1;
+                int videoIdx = videoCol != null ? rc.getColumnIndex(videoCol) : -1;
+                int dateIdx = dateCol != null ? rc.getColumnIndex(dateCol) : -1;
+                int capIdx = captionCol != null ? rc.getColumnIndex(captionCol) : -1;
+                while (rc.moveToNext() && out.size() < MAX_INDEXED_MOMENTS) {
+                    String uid = idIdx >= 0 ? safeCursorString(rc, idIdx) : "";
+                    String thumb = thumbIdx >= 0 ? safeCursorString(rc, thumbIdx) : "";
+                    String video = videoIdx >= 0 ? safeCursorString(rc, videoIdx) : "";
+                    if (thumb.isEmpty() && video.isEmpty()) {
+                        continue;
+                    }
+                    if (uid.isEmpty()) {
+                        uid = !video.isEmpty() ? video : thumb;
+                    }
+                    String author = authorIdx >= 0 ? safeCursorString(rc, authorIdx) : "";
+                    String caption = capIdx >= 0 ? safeCursorString(rc, capIdx) : "";
+                    long tsMs = dateIdx >= 0 ? parseMomentDateMs(safeCursorDouble(rc, dateIdx)) : 0L;
+                    out.put(uid, new MomentItem(uid, author, video, thumb, tsMs, caption));
+                }
+            } finally {
+                if (rc != null) rc.close();
+            }
+        }
+    }
+
+    private static String pickFirstColumn(Set<String> cols, String... candidates) {
+        for (String c : candidates) {
+            if (cols.contains(c)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private static String safeCursorString(Cursor c, int idx) {
+        try {
+            if (idx < 0 || c.isNull(idx)) {
+                return "";
+            }
+            String v = c.getString(idx);
+            return v != null ? v.trim() : "";
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    private static double safeCursorDouble(Cursor c, int idx) {
+        try {
+            if (idx < 0 || c.isNull(idx)) {
+                return 0.0d;
+            }
+            return c.getDouble(idx);
+        } catch (Throwable ignored) {
+            return 0.0d;
         }
     }
 
@@ -772,8 +1575,13 @@ public final class LocketBulkSaveManager {
         final AtomicInteger downloaded = new AtomicInteger(0);
         final AtomicInteger skipped = new AtomicInteger(0);
         final AtomicInteger failed = new AtomicInteger(0);
+        final java.util.concurrent.atomic.AtomicLong lastProgressEmitMs = new java.util.concurrent.atomic.AtomicLong(0L);
+        final Set<String> existingDiskUidTokens = skipAlreadySaved
+                ? scanExistingDcimUidTokens(appCtx)
+                : Collections.emptySet();
 
-        LocketPatchesLogger.info("BulkSave", "Starting bulk download job (" + total + " candidate moments)");
+        LocketPatchesLogger.info("BulkSave", "Starting bulk download job (" + total
+                + " candidate moments, existingDiskTokens=" + existingDiskUidTokens.size() + ")");
         try {
             List<Future<?>> submitted = new ArrayList<>(total);
             for (final MomentItem item : targets) {
@@ -784,10 +1592,12 @@ public final class LocketBulkSaveManager {
                     if (jobCancelled || Thread.currentThread().isInterrupted()) {
                         return null;
                     }
-                    if (skipAlreadySaved && isMomentSavedInternal(item.uid)) {
+                    if (skipAlreadySaved && (isMomentSavedInternal(item.uid)
+                            || isPresentInExistingTokens(existingDiskUidTokens, item.uid))) {
+                        recordSavedMomentInternal(item.uid);
                         int s = skipped.incrementAndGet();
                         int p = processed.incrementAndGet();
-                        emitProgress(p, total, downloaded.get(), s, failed.get());
+                        emitProgressThrottled(p, total, downloaded.get(), s, failed.get(), lastProgressEmitMs);
                         return null;
                     }
                     boolean ok = downloadSingleMoment(appCtx, item);
@@ -798,11 +1608,11 @@ public final class LocketBulkSaveManager {
                         recordSavedMomentInternal(item.uid);
                         int d = downloaded.incrementAndGet();
                         int p = processed.incrementAndGet();
-                        emitProgress(p, total, d, skipped.get(), failed.get());
+                        emitProgressThrottled(p, total, d, skipped.get(), failed.get(), lastProgressEmitMs);
                     } else {
                         int f = failed.incrementAndGet();
                         int p = processed.incrementAndGet();
-                        emitProgress(p, total, downloaded.get(), skipped.get(), f);
+                        emitProgressThrottled(p, total, downloaded.get(), skipped.get(), f, lastProgressEmitMs);
                     }
                     return null;
                 };
@@ -847,6 +1657,108 @@ public final class LocketBulkSaveManager {
                 postToMainOrRun(() -> doneListener.onFinished(d, s, f, wasCancelled));
             }
         }
+    }
+
+    private static void emitProgressThrottled(
+            final int processed,
+            final int total,
+            final int downloaded,
+            final int skipped,
+            final int failed,
+            final java.util.concurrent.atomic.AtomicLong lastEmitMs
+    ) {
+        long now = System.currentTimeMillis();
+        long prev = lastEmitMs.get();
+        if (processed < total && (now - prev) < PROGRESS_THROTTLE_MS) {
+            return;
+        }
+        if (processed < total && !lastEmitMs.compareAndSet(prev, now)) {
+            return;
+        }
+        emitProgress(processed, total, downloaded, skipped, failed);
+    }
+
+    private static Set<String> scanExistingDcimUidTokens(Context appCtx) {
+        Set<String> tokens = new LinkedHashSet<>();
+        if (appCtx == null) {
+            return tokens;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentResolver cr = appCtx.getContentResolver();
+            Uri[] uris = new Uri[]{
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+            };
+            String[] proj = new String[]{MediaStore.MediaColumns.DISPLAY_NAME};
+            String sel = MEDIASTORE_COL_RELATIVE_PATH + " LIKE ?";
+            String[] args = new String[]{"%" + Environment.DIRECTORY_DCIM + "/" + DCIM_SUBFOLDER + "%"};
+            for (Uri uri : uris) {
+                Cursor c = null;
+                try {
+                    c = cr.query(uri, proj, sel, args, null);
+                    if (c != null) {
+                        while (c.moveToNext()) {
+                            extractUidTokenFromFileName(c.getString(0), tokens);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    if (c != null) {
+                        c.close();
+                    }
+                }
+            }
+        }
+        try {
+            File dcimDir = new File(
+                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
+                    DCIM_SUBFOLDER
+            );
+            File[] files = dcimDir.listFiles();
+            if (files != null) {
+                for (File f : files) {
+                    if (f != null && f.isFile()) {
+                        extractUidTokenFromFileName(f.getName(), tokens);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return tokens;
+    }
+
+    static void extractUidTokenFromFileName(String fileName, Set<String> outTokens) {
+        if (fileName == null || !fileName.startsWith("locket_")) {
+            return;
+        }
+        int dot = fileName.lastIndexOf('.');
+        String stem = dot > 0 ? fileName.substring(0, dot) : fileName;
+        int lastUnderscore = stem.lastIndexOf('_');
+        if (lastUnderscore > 7 && lastUnderscore + 1 < stem.length()) {
+            String token = stem.substring(lastUnderscore + 1);
+            if (!"moment".equals(token)) {
+                outTokens.add(token);
+            }
+        }
+    }
+
+    static boolean isPresentInExistingTokens(Set<String> tokens, String uid) {
+        if (tokens == null || tokens.isEmpty() || uid == null || uid.isEmpty()) {
+            return false;
+        }
+        String safeUid = sanitizeUidToken(uid);
+        return !safeUid.isEmpty() && !"moment".equals(safeUid) && tokens.contains(safeUid);
+    }
+
+    private static String sanitizeUidToken(String uid) {
+        StringBuilder safeUid = new StringBuilder(16);
+        for (int i = 0; i < uid.length() && safeUid.length() < 16; i++) {
+            char c = uid.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_') {
+                safeUid.append(c);
+            }
+        }
+        return safeUid.toString();
     }
 
     private static void emitProgress(
@@ -974,14 +1886,26 @@ public final class LocketBulkSaveManager {
             return false;
         }
         boolean committed = false;
-        try (OutputStream out = resolver.openOutputStream(itemUri)) {
-            if (out == null) {
-                return false;
+        try {
+            try (OutputStream out = resolver.openOutputStream(itemUri)) {
+                if (out == null) {
+                    return false;
+                }
+                if (!copyStreamBounded(in, out)) {
+                    return false;
+                }
+                out.flush();
             }
-            if (!copyStreamBounded(in, out)) {
-                return false;
+            try {
+                File dcimDir = new File(
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
+                        DCIM_SUBFOLDER);
+                File written = new File(dcimDir, fileName);
+                if (written.exists()) {
+                    written.setLastModified(timestampMs);
+                }
+            } catch (Throwable ignored) {
             }
-            out.flush();
             ContentValues finalizeValues = new ContentValues();
             finalizeValues.put(MEDIASTORE_COL_IS_PENDING, Integer.valueOf(0));
             finalizeValues.put(MEDIASTORE_COL_DATE_TAKEN, Long.valueOf(timestampMs));

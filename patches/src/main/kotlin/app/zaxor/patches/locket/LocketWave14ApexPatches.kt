@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/LocketWave14ApexPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Locket Wave 14 Apex Expansion (35 original patches -> 100 total)
@@ -162,76 +158,6 @@ val locketOneHandedShutterShiftPatch = patch(
 }
 
 @Suppress("unused")
-val locketVipQuickReactMacrosPatch = patch(
-    name = "VIP Close-Friends Quick-React Macros",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_PRIVACY)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.VIP_QUICK_REACT_MACROS)
-    }
-}
-
-@Suppress("unused")
-val locketCloseFriendsFeedFilterPatch = patch(
-    name = "Close-Friends Inner Circle Feed Filter",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_PRIVACY)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.CLOSE_FRIENDS_FEED_FILTER)
-    }
-}
-
-@Suppress("unused")
-val locketBirthdayCountdownRibbonPatch = patch(
-    name = "Friend Birthday Countdown Ribbon",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_PRIVACY)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.BIRTHDAY_COUNTDOWN_RIBBON)
-    }
-}
-
-@Suppress("unused")
-val locketFriendNicknameAliasesPatch = patch(
-    name = "Custom Friend Nickname Alias Display",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_PRIVACY)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.FRIEND_NICKNAME_ALIASES)
-    }
-}
-
-@Suppress("unused")
-val locketCaptionBilingualTranslatorPatch = patch(
-    name = "Bilingual Caption Instant Translator",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_PRIVACY)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.CAPTION_BILINGUAL_TRANSLATOR)
-    }
-}
-
-@Suppress("unused")
 val locketMoodAuraRingOverlaysPatch = patch(
     name = "Ambient Mood Aura Ring Overlays",
     description = "Frames your captured moment with a customizable pastel or neon mood aura ring before sending.",
@@ -256,20 +182,6 @@ val locketDailyPhotoPromptSparkPatch = patch(
     dependsOn(locketSettingsMenuPatch)
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.DAILY_PHOTO_PROMPT_SPARK)
-    }
-}
-
-@Suppress("unused")
-val locketSocialStoryCrossSharePatch = patch(
-    name = "One-Tap Social Story Cross-Share",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_CAMERA_MEDIA)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.SOCIAL_STORY_CROSS_SHARE)
     }
 }
 
@@ -438,62 +350,6 @@ val locketPocketShutterTouchLockPatch = patch(
     dependsOn(locketSettingsMenuPatch)
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.POCKET_SHUTTER_TOUCH_LOCK)
-    }
-}
-
-@Suppress("unused")
-val locketPinFavoriteMomentsTopPatch = patch(
-    name = "Pin Favorite Moments to Top of History",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_SYSTEM_TOOLS)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.PIN_FAVORITE_MOMENTS_TOP)
-    }
-}
-
-@Suppress("unused")
-val locketHistoryInstantDateJumperPatch = patch(
-    name = "History Calendar Instant Date Jumper",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_SYSTEM_TOOLS)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.HISTORY_INSTANT_DATE_JUMPER)
-    }
-}
-
-@Suppress("unused")
-val locketPerFriendFolderOrganizerPatch = patch(
-    name = "Per-Friend Gallery Folder & EXIF Organizer",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_SYSTEM_TOOLS)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.PER_FRIEND_FOLDER_ORGANIZER)
-    }
-}
-
-@Suppress("unused")
-val locketMonthlyArchiveExporterPatch = patch(
-    name = "Monthly Moment Archive Bundle Exporter",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_SYSTEM_TOOLS)
-    dependsOn(locketSettingsMenuPatch)
-    execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.MONTHLY_ARCHIVE_EXPORTER)
     }
 }
 

@@ -637,7 +637,7 @@ class ExtensionSyncTest {
             .findAll(patchSources.joinToString("\n") { it.second })
             .map { it.groupValues[1] }
             .toSet()
-        assertEquals(186, markedConsts.size, "All 186 PatchFeatureId constants must be marked applied by patches.")
+        assertEquals(176, markedConsts.size, "All 176 active PatchFeatureId constants must be marked applied by patches (10 unimplemented deferred stubs removed).")
 
         // 4. Every configKey used in runtime-guarded Hermes mutations is declared in LocketPatchFeature or LocketPatchOption.
         val optionEntryRegex = Regex(

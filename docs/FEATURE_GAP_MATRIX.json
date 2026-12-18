@@ -209,26 +209,6 @@
     }
   ],
   "applications": {
-    "com.amazon.mp3": {
-      "app_name": "Amazon Music",
-      "package_name": "com.amazon.mp3",
-      "target_version": null,
-      "target_version_code": null,
-      "our_patch_count": 6,
-      "external_providers_count": 0,
-      "external_providers": [],
-      "candidates": []
-    },
-    "com.alphainventor.filemanager": {
-      "app_name": "File Manager Plus",
-      "package_name": "com.alphainventor.filemanager",
-      "target_version": null,
-      "target_version_code": null,
-      "our_patch_count": 4,
-      "external_providers_count": 0,
-      "external_providers": [],
-      "candidates": []
-    },
     "com.cloudflare.onedotonedotonedotone": {
       "app_name": "1.1.1.1 WARP",
       "package_name": "com.cloudflare.onedotonedotonedotone",
@@ -1441,7 +1421,7 @@
       "target_version": "459.0.0.47.68",
       "target_version_code": 386513489,
       "apk_sha256": "d12d15e633ce9d76ccf903eec5f950e99404c2ca28d62d8ac2c99b89e58c79d3",
-      "our_patch_count": 250,
+      "our_patch_count": 116,
       "external_providers_count": 4,
       "external_providers": [],
       "candidates": [
@@ -1458,14 +1438,12 @@
         },
         {
           "external_patch_name": "[cand-ig-02] Instants / QuickSnap Visible Gallery Upload & Save Triggers (#205) + Persistent Granular Declutter + Dynamic HUD Version",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Morphe / Meta Ecosystem Research Corpus",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "Instagram Instants Gallery Saver & Uploader"
-          ],
-          "rationale": "Clean-room engineered for Instagram 459.0.0.47.68 (modified_by=0). Spec: Surfaces visible Save Instant to Gallery & Upload Instant from Gallery action pills on QuickSnap/Instants screens when toggled ON, persists Granular Surface/Button Hider selections in SharedPreferences, wires atomic Wave 4 sub-switches to Tigon/view-tree engines, and replaces hardcoded '458.0' in Pro Media HUD with live PackageInfo.versionName."
+          "kazexor_patch_names": [],
+          "rationale": "Removed unimplemented DEFERRED_REGISTRATION stub patch ('Instagram Instants Gallery Saver & Uploader') during 2026-12-18 full-repository remediation."
         },
         {
           "external_patch_name": "[cand-ig-03] Friends Map Privacy Hider & Custom Notes Bubble Theme Studio",
@@ -1486,7 +1464,7 @@
       "target_version": "2.5.1",
       "target_version_code": 680,
       "apk_sha256": "629722200af00a0bb5a86c0769e7971cc984a96e0e74db35bb400a5c9b8eb035",
-      "our_patch_count": 113,
+      "our_patch_count": 103,
       "external_providers_count": 4,
       "external_providers": [
         {

@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/test/kotlin/app/zaxor/patches/FloatingPillAndSettingsEntryRuleTest.kt
 // Kotlin / kotlin.test + JUnit 5 / Permanent regression guard for Floating X0R Pill Default OFF + Exclusive Settings Entry
@@ -99,8 +95,6 @@ class FloatingPillAndSettingsEntryRuleTest {
 
         // 8–17. All 10 newer Aurora Hub extensions default KEY_FLOATING_PILL to false and mount AuroraExclusiveSettingsEntry
         val modernSuiteApps = listOf(
-            "amazonmusic" to "AmazonMusic",
-            "filemanager" to "FileManager",
             "booking" to "Booking",
             "duolingo" to "Duolingo",
             "facebook" to "Facebook",

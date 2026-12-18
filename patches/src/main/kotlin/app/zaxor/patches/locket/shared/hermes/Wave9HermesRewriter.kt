@@ -1,13 +1,10 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/toidicakhia/morphe-app-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/hermes/Wave9HermesRewriter.kt
-// Kotlin / Morphe Patcher (JVM 11, Android API 26) / Clean-room KazeXor HBC v96 email-auth, palette & zoom-pill rewriters
+// Kotlin / Morphe Patcher (JVM 11, Android API 26) / KazeXor HBC v96 email-auth, palette & zoom-pill rewriters
 
 package app.zaxor.patches.locket.shared.hermes
 
@@ -17,7 +14,7 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes.OP_LESS
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes.OP_LOAD_CONST_TRUE
 
 /**
- * Clean-room KazeXor Hermes HBC v96 rewriters using zero hardcoded function offsets:
+ * KazeXor Hermes HBC v96 rewriters using zero hardcoded function offsets:
  * - [applyShowEmailLogin]: guards `androidAuthConfig()` behind `RNFBConfigModule` so the bundled
  *   email-first auth configuration stays active on re-signed builds.
  * - [applyCustomGoldColor]: scans Hermes's serialized object-value buffer for the unique Gold

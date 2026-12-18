@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/locket/src/test/java/app/zaxor/extension/locket/LocketHiddenFlags7Test.java
 // Java / JUnit 4 / Unit tests for all 7 remaining Locket 2.2.3 Native Remote Config hidden flags
@@ -114,5 +110,21 @@ public class LocketHiddenFlags7Test {
         assertTrue(overlays.contains("\"color_palette\""));
         assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
                 "music_caption_enabled", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "rewind_2026", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "rewind_annual", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "enable_streak_record", "false", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "widget_streak_visibility_setting_enabled", "false", allOn));
+        assertEquals("false", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "android_invite_link_friend_limit_enabled", "true", allOn));
+        assertEquals("false", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "android_history_ads_early_render_enabled", "true", allOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "android_history_v4_first_snapshot", "false", allOn));
+        assertEquals("false", LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "rewind_2026", "false", allOff));
     }
 }

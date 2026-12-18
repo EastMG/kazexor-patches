@@ -1,20 +1,17 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/toidicakhia/morphe-app-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketAccentColorEngine.java
-// Java / Android API 26+ / Clean-room KazeXor WCAG-contrast palette & accent color engine
+// Java / Android API 26+ / KazeXor WCAG-contrast palette & accent color engine
 
 package app.zaxor.extension.locket;
 
 import java.util.Locale;
 
 /**
- * Clean-room KazeXor accent color & WCAG 2.1 relative-luminance contrast engine powering both
+ * KazeXor accent color & WCAG 2.1 relative-luminance contrast engine powering both
  * build-time palette substitution and live native Studio / VIP Widget Glow / HUD surfaces.
  */
 @SuppressWarnings("unused")

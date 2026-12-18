@@ -20,14 +20,8 @@ class LocketWave14PatchesTest {
         locketOpticalVignetteGlowPatch,
         locketWarmRingLightFillPatch,
         locketOneHandedShutterShiftPatch,
-        locketVipQuickReactMacrosPatch,
-        locketCloseFriendsFeedFilterPatch,
-        locketBirthdayCountdownRibbonPatch,
-        locketFriendNicknameAliasesPatch,
-        locketCaptionBilingualTranslatorPatch,
         locketMoodAuraRingOverlaysPatch,
         locketDailyPhotoPromptSparkPatch,
-        locketSocialStoryCrossSharePatch,
         locketWidgetClockWeatherHudPatch,
         locketWidgetCustomCornerRadiusPatch,
         locketWidgetAmoledNightDimmerPatch,
@@ -40,40 +34,21 @@ class LocketWave14PatchesTest {
         locketWifiOnlyHdUploadGuardPatch,
         locketThermalVideoBitrateShieldPatch,
         locketPocketShutterTouchLockPatch,
-        locketPinFavoriteMomentsTopPatch,
-        locketHistoryInstantDateJumperPatch,
-        locketPerFriendFolderOrganizerPatch,
-        locketMonthlyArchiveExporterPatch,
         locketSmartStorageAutoCleanerPatch,
     )
 
     @Test
-    fun `all 35 Wave 14 patches target Locket 2_5_1 with unique clean names and recommended defaults`() {
-        assertEquals(35, wave14Patches.size)
-        val pending = setOf(
-            locketCaptionBilingualTranslatorPatch,
-            locketCloseFriendsFeedFilterPatch,
-            locketFriendNicknameAliasesPatch,
-            locketBirthdayCountdownRibbonPatch,
-            locketHistoryInstantDateJumperPatch,
-            locketMonthlyArchiveExporterPatch,
-            locketSocialStoryCrossSharePatch,
-            locketPerFriendFolderOrganizerPatch,
-            locketPinFavoriteMomentsTopPatch,
-            locketVipQuickReactMacrosPatch,
-        )
-        assertEquals(10, pending.size)
-        assertTrue(wave14Patches.containsAll(pending))
+    fun `all 25 active Wave 14 patches target Locket 2_6_0 with unique clean names and recommended defaults`() {
+        assertEquals(25, wave14Patches.size)
         val names = mutableSetOf<String>()
         for (p in wave14Patches) {
             val n = assertNotNull(p.name)
             assertTrue(names.add(n), "Duplicate Wave 14 patch name: $n")
             assertTrue(!n.contains("X0R", ignoreCase = true), "Patch name must not contain X0R prefix: $n")
-            assertEquals(p !in pending, p.default, "Unexpected recommendation for $n")
-            assertEquals(p in pending, p.description?.startsWith("Experimental registration only.") == true)
+            assertTrue(p.default, "Unexpected recommendation for $n")
             val compat = p.compatibility?.singleOrNull()
             assertEquals("com.locket.Locket", compat?.packageName)
-            assertTrue(compat?.targets?.any { it.version == "2.5.2" } == true, "Missing 2.5.2 target on $n")
+            assertTrue(compat?.targets?.any { it.version == "2.6.0" } == true, "Missing 2.6.0 target on $n")
         }
     }
 }

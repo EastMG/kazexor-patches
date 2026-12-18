@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketNative223ConfigBridge.java
 // Java / Android API 26+ / O(1) Native 2.2.3+ Remote Config & Feature Flag Bridge
@@ -207,6 +203,20 @@ public final class LocketNative223ConfigBridge {
                         "{\"enabled\":true,\"enable_streak_record\":true,\"minimum_display_count\":0,\"widget_streak_visibility_setting_enabled\":true}"));
         rules.put("rewind_2026_predictions",
                 new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
+        rules.put("rewind_2026",
+                new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
+        rules.put("rewind_annual",
+                new StaticRule(LocketPatchFeature.MONTHLY_REWIND_247, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
+        rules.put("enable_streak_record",
+                new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
+        rules.put("widget_streak_visibility_setting_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, LocketPatchFeature.UNLOCK_OVERLAYS, "true"));
+        rules.put("android_invite_link_friend_limit_enabled",
+                new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "false"));
+        rules.put("android_history_ads_early_render_enabled",
+                new StaticRule(LocketPatchFeature.REMOVE_ADS, "false"));
+        rules.put("android_history_v4_first_snapshot",
+                new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
         rules.put("groups_user_limit",
                 new StaticRule(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL, LocketPatchFeature.UNLOCK_LOCKET_GOLD, "99"));
         rules.put("android_notification_preferences",

@@ -1,10 +1,7 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/RyuuseiAkira/locket-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/DexHookEngine.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Register-safe DEX hook helpers & feature ID constants
@@ -1564,7 +1561,7 @@ internal fun ensureCompatiblePreviewModeHooked() {
 }
 
 /**
- * Clean-room structural Jetpack Compose color interceptor (zero hardcoded R8 names, idempotent):
+ * structural Jetpack Compose color interceptor (zero hardcoded R8 names, idempotent):
  * matches Compose's `AndroidPaint.setColor-8_81llA(J)V` and `AndroidTextPaint.setColor-8_81llA(J)V`
  * (`parameters == ["J"]`, `returnType == "V"`, invokes `Landroid/graphics/Paint;->setColor(I)V`)
  * and performs a 1-for-1 zero-extra-register redirect to `LocketComposeThemeEngine.applyPaintColor`.
@@ -1627,7 +1624,7 @@ internal fun ensureComposePaintColorHookInstalled(): Int {
 }
 
 /**
- * Clean-room structural Jetpack Compose & Widget Canvas font + text-scale interceptor (idempotent):
+ * structural Jetpack Compose & Widget Canvas font + text-scale interceptor (idempotent):
  * 1. Redirects `Paint.setTypeface(Typeface)` across non-extension classes to
  *    `LocketCustomFontManager.applyTypefaceToPaint(Paint, Typeface)`.
  * 2. Inside methods that configure typography via `Paint.setTypeface` (such as Compose
@@ -1725,7 +1722,7 @@ internal fun ensureNative223FontAndScaleHookInstalled(): Int {
 }
 
 /**
- * Clean-room structural Native 2.2.3 App Icon anti-reset guard (idempotent):
+ * structural Native 2.2.3 App Icon anti-reset guard (idempotent):
  * routes `PackageManager.setComponentEnabledSetting(ComponentName, int, int)` calls outside
  * `Lapp/zaxor/` and `Landroidx/` through `LocketAppIconManager.guardedSetComponentEnabledSetting`.
  */
@@ -1786,7 +1783,7 @@ internal fun ensureNative223AppIconGuardInstalled(): Int {
 }
 
 /**
- * Clean-room structural Native 2.2.3 animator-enabled override (idempotent):
+ * structural Native 2.2.3 animator-enabled override (idempotent):
  * redirects `ValueAnimator.areAnimatorsEnabled()Z` calls outside `Lapp/zaxor/` to
  * `LocketNative223ConfigBridge.resolveAnimatorsEnabled()Z` so reaction animations stay fluid
  * even under Android Reduced Motion.
