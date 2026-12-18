@@ -1,3 +1,9 @@
+## [1.158.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0...v1.158.0-dev.1) (2026-12-18)
+
+### ✨ New Features
+
+* **zalo:** add direct Settings toggle to hide native Priority/Other bar ([#309](https://github.com/k4z3x0r/kazexor-patches/issues/309)) ([9a3f24c](https://github.com/k4z3x0r/kazexor-patches/commit/9a3f24cecce2ff9219ba37b21f74eca32b61bd7d))
+
 ## [1.157.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0-dev.1...v1.157.0-dev.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
