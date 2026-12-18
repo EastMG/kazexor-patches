@@ -142,7 +142,6 @@ internal val SPOTIFY_LAB_VISUAL_ICONS_FLAGS = listOf(
     "custom_app_icons_enabled",
     "dynamic_daylist_app_icon_enabled",
     "enable_dynamic_colors",
-    "customizable_widget",
     "folder_stacked_artwork_enabled",
     "home_condensed_shortcuts_enabled",
 )

@@ -57,6 +57,14 @@ public class FacebookExtensionTest {
                 FacebookHooks.filterTigonUrl("https://graph.facebook.com/graphql?doc=story_seen_mutation"));
         assertEquals("https://graph.facebook.com/live_video/stream",
                 FacebookHooks.filterTigonUrl("https://graph.facebook.com/live_video/stream"));
+
+        // Issue #322: clicking a searched profile fires register_recent_search; must not be blocked
+        FacebookSettings.markApplied(FacebookPatchFeature.SEARCH_SUGGEST_CLEANER.id);
+        FacebookSettings.setFeatureEnabled(FacebookPatchFeature.SEARCH_SUGGEST_CLEANER, true);
+        String regUrl = "https://graph.facebook.com/graphql?doc=register_recent_search";
+        assertEquals(regUrl, FacebookHooks.filterTigonUrl(regUrl));
+        assertEquals("https://127.0.0.1:9/x0r-blocked",
+                FacebookHooks.filterTigonUrl("https://graph.facebook.com/graphql?doc=recent_searches_query"));
     }
 
     @Test

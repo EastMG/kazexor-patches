@@ -202,7 +202,7 @@ public final class FacebookHooks {
             return "https://127.0.0.1:9/x0r-blocked";
         }
         if (FacebookSettings.isActive(FacebookPatchFeature.SEARCH_SUGGEST_CLEANER)
-                && (lower.contains("recent_searches") || lower.contains("register_recent_search"))) {
+                && lower.contains("recent_searches") && !lower.contains("register_recent_search")) {
             return "https://127.0.0.1:9/x0r-blocked";
         }
         if (FacebookSettings.isActive(FacebookPatchFeature.TELEMETRY_SHIELD)

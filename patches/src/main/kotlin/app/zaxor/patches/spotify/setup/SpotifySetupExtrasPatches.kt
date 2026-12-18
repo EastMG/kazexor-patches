@@ -24,9 +24,11 @@ import app.zaxor.patches.spotify.shared.hookRemoteConfigBooleanFlags
 import app.zaxor.patches.spotify.shared.markSpotifyFeatureApplied
 import org.w3c.dom.Element
 
+// Keep only standard media-provider widget access; forcing `is_miui_widget_enabled` switches
+// HyperOS/MIUI launchers onto Xiaomi's experimental App Vault card that hides Now Playing and
+// stalls on a green spinner after reboot (Issue #323).
 internal val WIDGET_ACCESS_FLAG_KEYS = listOf(
     "allow_widget_providers_media_provider_access",
-    "is_miui_widget_enabled",
 )
 
 private val customSpotifyAppNameOption = stringOption(
