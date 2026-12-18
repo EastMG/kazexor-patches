@@ -1,3 +1,9 @@
+## [1.157.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0-dev.1...v1.157.0-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **zalo:** walk ancestor levels to locate and hide native ZdsTabBar row ([#307](https://github.com/k4z3x0r/kazexor-patches/issues/307)) ([7f8da05](https://github.com/k4z3x0r/kazexor-patches/commit/7f8da050aebdc2ecfc2789e7d27049d9d925cd83))
+
 ## [1.157.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.156.0...v1.157.0-dev.1) (2026-12-17)
 
 ### ✨ New Features
