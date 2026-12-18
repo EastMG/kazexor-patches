@@ -1,3 +1,9 @@
+## [1.158.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.4...v1.158.0-dev.5) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **messenger:** keep Aurora launcher shortcut alive across OriginOS 7 / Android 17 pauses ([#172](https://github.com/k4z3x0r/kazexor-patches/issues/172)) ([6b518e9](https://github.com/k4z3x0r/kazexor-patches/commit/6b518e94c73124ceca0a74099032854ef94925e4))
+
 ## [1.158.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.3...v1.158.0-dev.4) (2026-12-18)
 
 ### 🐛 Bug Fixes
