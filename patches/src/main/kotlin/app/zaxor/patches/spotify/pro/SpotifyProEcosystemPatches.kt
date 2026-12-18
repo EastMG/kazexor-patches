@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/pro/SpotifyProEcosystemPatches.kt
-// Kotlin / Morphe Patcher 2.7 / 6 Cohesive Clean-Room Ecosystem & Audiophile Flagship Suites
+// Kotlin / Morphe Patcher 2.7 / 6 Cohesive Ecosystem & Audiophile Flagship Suites
 
 package app.zaxor.patches.spotify.pro
 

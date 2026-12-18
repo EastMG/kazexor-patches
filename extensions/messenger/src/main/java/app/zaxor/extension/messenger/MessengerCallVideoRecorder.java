@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerCallVideoRecorder.java
-// Java / Android API 26+ / Clean-Room Non-Root Messenger Call Video + Audio (.mp4) Recorder (Refs #209)
+// Java / Android API 26+ / Non-Root Messenger Call Video + Audio (.mp4) Recorder (Refs #209)
 
 package app.zaxor.extension.messenger;
 
@@ -55,7 +55,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Clean-room 100% Non-Root video + audio call screen recorder for Messenger Aurora (#209).
+ * 100% Non-Root video + audio call screen recorder for Messenger Aurora (#209).
  *
  * <p>Captures the live Messenger call {@link Window} via {@link PixelCopy} (API 26+) without
  * requiring {@code MediaProjection} consent dialogs or root, encodes frames into H.264

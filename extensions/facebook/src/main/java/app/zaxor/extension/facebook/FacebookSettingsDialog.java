@@ -65,13 +65,13 @@ public final class FacebookSettingsDialog {
                 ? new String[]{
                         "Giao diện Aurora v6.0 Glassmorphism với công tắc vật lý & lọc isApplied tuyệt đối",
                         "Đồng bộ & xóa chấm đỏ thông báo Vivo OriginOS / iQOO (#248) không mất thông báo hệ thống",
-                        "52 tính năng Clean-Room cho Facebook 590.1.0.55.111: Tải Media HD Tigon, 10 biểu tượng sẵn & Tương thích Meta",
+                        "52 tính năng cho Facebook 590.1.0.55.111: Tải Media HD Tigon, 10 biểu tượng sẵn & Tương thích Meta",
                         "100% không cần Root, Nền đen OLED, 120Hz, Chống chói HDR & Khóa sinh trắc học"
                 }
                 : new String[]{
                         "Aurora v6.0 Glassmorphism Control Hub with live toggles & strict isApplied gating",
                         "Vivo OriginOS / iQOO launcher badge synchronization (#248) without cancelling notifications",
-                        "52 Clean-Room Facebook 590.1.0.55.111 controls: Tigon HD Media Vault, 10 Built-In Icons & Meta Coexistence",
+                        "52 Facebook 590.1.0.55.111 controls: Tigon HD Media Vault, 10 Built-In Icons & Meta Coexistence",
                         "100% non-root architecture with OLED Pure Black, 120Hz, Force SDR Anti-HDR & Biometric Lock"
                 };
         return new AuroraTokens.BrandSpec(

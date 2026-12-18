@@ -828,7 +828,7 @@ internal fun applyPhotosDefault(key: String, value: String) {
 }
 
 /**
- * 3-Layer Clean-Room Play Protect / GmsDeviceCompliance Guard for Google Photos (Fixes Issue #173):
+ * 3-Layer Play Protect / GmsDeviceCompliance Guard for Google Photos (Fixes Issue #173):
  * 1. Neutralizes GmsDeviceCompliance status objects (ENFORCE / DO_NOT_ENFORCE) to DO_NOT_ENFORCE.
  * 2. Guards startActivity & follow-up finish* inside methods referencing UncertifiedDeviceActivity.
  * 3. Short-circuits UncertifiedDeviceActivity.onCreate(Bundle) right after super.onCreate.

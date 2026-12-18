@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/privacy/FbLiteWave3UtilityPatches.kt
-// Kotlin / Morphe Patcher / 7 Clean-Room Facebook Lite Group A Utility, Privacy & Hardening patches
+// Kotlin / Morphe Patcher / 7 Facebook Lite Group A Utility, Privacy & Hardening patches
 
 package app.zaxor.patches.fblite.privacy
 

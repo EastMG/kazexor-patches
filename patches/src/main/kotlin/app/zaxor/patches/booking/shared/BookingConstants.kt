@@ -30,7 +30,7 @@ internal object BookingConstants {
     val COMPATIBILITY = Compatibility(
         name = "Booking",
         packageName = PACKAGE_NAME,
-        description = "Booking.com with KazeXor 19-patch clean-room Aurora suite: All-Inclusive & Per-Night Rate Engine, Deal Audit & Price Watch, Chronological Reviews, Persistent Sort, Stays-Only Focus, Deep Model Ad/Urgency/Insurance Filter, External Browser & System Theme Sync, Permission Sanitizers, MicroG Bridge, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Booking.com with KazeXor 19-patch Aurora suite: All-Inclusive & Per-Night Rate Engine, Deal Audit & Price Watch, Chronological Reviews, Persistent Sort, Stays-Only Focus, Deep Model Ad/Urgency/Insurance Filter, External Browser & System Theme Sync, Permission Sanitizers, MicroG Bridge, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
         appIconColor = 0x003580,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(

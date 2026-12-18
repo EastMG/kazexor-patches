@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt
-// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Booking
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Patches for Booking
 
 package app.zaxor.patches.booking
 

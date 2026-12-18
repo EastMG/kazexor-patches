@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/HiddenCategoriesActivity.java
-// Java / Android API 26+ / Clean-room KazeXor curated genre explorer with multi-token search & group tabs
+// Java / Android API 26+ / KazeXor curated genre explorer with multi-token search & group tabs
 
 package app.zaxor.extension.netflix;
 
@@ -37,7 +37,7 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Clean-room KazeXor Netflix Genre Explorer backed by {@link NetflixGenreCatalog}
+ * KazeXor Netflix Genre Explorer backed by {@link NetflixGenreCatalog}
  * ({@code assets/kazexor_genre_catalog.json}), providing grouped category tabs,
  * multi-token ranked search, persistent star favorites, and 1-tap Surprise Me launch.
  */

@@ -21,7 +21,7 @@ import android.widget.Toast;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor Floating Virtual GPS Joystick & Route Step Simulator
+ * KazeXor Floating Virtual GPS Joystick & Route Step Simulator
  * plus 1-Tap Ephemeral Privacy Session Auto-Purge on exit.
  */
 public final class MapsJoystickAndEphemeralEngine {

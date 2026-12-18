@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSpoilerGuard.java
-// Java / Android API 26+ / Clean-room Anti-Spoiler Episode Blur/Synopsis Mask + Auto-Title Details IMDb/Fansub Chip
+// Java / Android API 26+ / Anti-Spoiler Episode Blur/Synopsis Mask + Auto-Title Details IMDb/Fansub Chip
 
 package app.zaxor.extension.netflix;
 

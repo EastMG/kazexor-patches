@@ -28,7 +28,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
- * Clean-room declarative DEX bytecode policy binder for Netflix.
+ * declarative DEX bytecode policy binder for Netflix.
  *
  * Centralizes structural bytecode matching and Smali instrumentation across playback,
  * configuration, and profile policy hooks so individual patches express pure intent

@@ -851,7 +851,7 @@ public final class AuroraAppL10nGenerated {
         "Procedural film camera acoustics played on camera capture (honors Force-Silent Shutter)",
         "Projects a soft peach-warm perimeter ring light around the front viewfinder for flattering low-light selfies.",
         "Prompt device fingerprint, face unlock or PIN before removing the Panic Privacy curtain",
-        "Provides a clean-room App Check placeholder fallback and fetchUserV2 friendship lookup on modified builds",
+        "Provides a App Check placeholder fallback and fetchUserV2 friendship lookup on modified builds",
         "Provides one-tap chips to insert Now Playing music, current time, battery level, or location/weather into captions.",
         "Prunes stale temporary thumbnails older than 7 days automatically while strictly preserving login and Vaults.",
         "Pure Amber (#FFB800)",

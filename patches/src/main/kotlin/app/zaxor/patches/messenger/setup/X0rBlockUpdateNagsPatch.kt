@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/setup/X0rBlockUpdateNagsPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Play Core & InAppUpdater nag blocker
+// Kotlin / Morphe Patcher 2.7 / Play Core & InAppUpdater nag blocker
 
 package app.zaxor.patches.messenger.setup
 

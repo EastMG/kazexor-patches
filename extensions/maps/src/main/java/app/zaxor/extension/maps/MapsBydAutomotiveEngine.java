@@ -30,7 +30,7 @@ import app.zaxor.aurora.AuroraReflectCache;
 import java.util.Locale;
 
 /**
- * 100% clean-room KazeXor BYD DiLink / AAOS EV Automotive Suite:
+ * KazeXor BYD DiLink / AAOS EV Automotive Suite:
  * - EV Battery SoC (%) & Range (km) pill embedded cleanly near the navigation card
  * - BYD / AAOS Label & Property Probe diagnostics
  * - BYD GPS anti-flicker filter & configurable update interval stabilizer

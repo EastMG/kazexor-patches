@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLitePatchFeature.java
-// Java / Android API 26+ / 50 Clean-Room Facebook Lite feature descriptors & strict isApplied IDs
+// Java / Android API 26+ / 50 Facebook Lite feature descriptors & strict isApplied IDs
 
 package app.zaxor.extension.fblite;
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/privacy/FbLitePrivacyAndBrowserPatches.kt
-// Kotlin / Morphe Patcher / 6 Clean-Room Facebook Lite Browser, Telemetry, Oxygen & Security patches
+// Kotlin / Morphe Patcher / 6 Facebook Lite Browser, Telemetry, Oxygen & Security patches
 
 package app.zaxor.patches.fblite.privacy
 

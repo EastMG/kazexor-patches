@@ -25,7 +25,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Clean-room on-device Phishing &amp; Punycode Link Guard for Messenger X0R.
+ * on-device Phishing &amp; Punycode Link Guard for Messenger X0R.
  *
  * <p>Evaluates clicked URLs (after unwrapping Meta's {@code l.facebook.com}/{@code l.messenger.com}
  * link shims) purely offline with zero telemetry: detects IDN Punycode ({@code xn--}), mixed-script

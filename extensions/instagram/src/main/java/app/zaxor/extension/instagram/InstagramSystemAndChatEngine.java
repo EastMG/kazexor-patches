@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSystemAndChatEngine.java
-// Java / Android API 26+ / Clean-Room GPS Spoofer, AR Slimmer, MicroG Bridge, Chat-Only & Call Recorder Engine
+// Java / Android API 26+ / GPS Spoofer, AR Slimmer, MicroG Bridge, Chat-Only & Call Recorder Engine
 
 package app.zaxor.extension.instagram;
 
@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine backing Instagram Wave 4 System, GPS Spoofer, Chat-Only & DM Call tools.
+ * runtime engine backing Instagram Wave 4 System, GPS Spoofer, Chat-Only & DM Call tools.
  */
 public final class InstagramSystemAndChatEngine {
 

@@ -35,7 +35,7 @@ import java.util.Collections;
 import java.util.Locale;
 
 /**
- * Clean-room A/B Photo Comparator with synchronized 1x–8x zoom &amp; pan:
+ * A/B Photo Comparator with synchronized 1x–8x zoom &amp; pan:
  * <ul>
  *   <li>Supports both <b>Side-by-Side Split</b> and <b>Before/After Swipe Curtain Divider</b>.</li>
  *   <li>Displays real-time Laplacian Sharpness Score, resolution, file size, and EXIF optics for both

@@ -45,7 +45,7 @@ import java.lang.ref.WeakReference;
 import java.util.Locale;
 
 /**
- * Clean-room live runtime engine operating purely on public Android API 26+ primitives
+ * live runtime engine operating purely on public Android API 26+ primitives
  * (Window.Callback, ScaleGestureDetector, SensorManager, PackageManager, Resource Entry Names):
  * - Real Pinch-to-Zoom on media views
  * - Real Double-Tap Like & Swipe-to-Camera gesture blockers

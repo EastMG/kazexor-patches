@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosIconManager.java
-// Java / Android API 26+ / Clean-room 6-preset Adaptive Launcher Icon live switcher for Photos X0R
+// Java / Android API 26+ / 6-preset Adaptive Launcher Icon live switcher for Photos X0R
 
 package app.zaxor.extension.photos;
 

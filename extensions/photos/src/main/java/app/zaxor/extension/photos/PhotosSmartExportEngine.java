@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Clean-room offline image export &amp; layout studio:
+ * offline image export &amp; layout studio:
  * <ul>
  *   <li><b>Target-KB Binary Search Compressor:</b> Guarantees output {@code <= targetBytes}
  *       (200 KB / 500 KB / 1 MB / 2 MB / 5 MB) via bounded binary search over JPEG quality with

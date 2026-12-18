@@ -30,7 +30,7 @@ internal object RedditConstants {
     val COMPATIBILITY = Compatibility(
         name = "Reddit",
         packageName = PACKAGE_NAME,
-        description = "Reddit with KazeXor 18-patch clean-room Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted & Read Feed Declutter, Rainbow Comment Threads, Auto-Scroll & Volume Nav, Gallery/Redgifs Saver, Mature Gate Bypass, Translator, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Reddit with KazeXor 18-patch Aurora suite: External Browser Redirect, Tracking Link Sanitizer, Promoted & Read Feed Declutter, Rainbow Comment Threads, Auto-Scroll & Volume Nav, Gallery/Redgifs Saver, Mature Gate Bypass, Translator, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
         appIconColor = 0xFF4500,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(

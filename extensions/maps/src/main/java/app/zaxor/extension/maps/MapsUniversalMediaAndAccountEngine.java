@@ -41,7 +41,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * 100% clean-room KazeXor Universal Native Media Panel Bridge (including Morphe/ReVanced YTM),
+ * KazeXor Universal Native Media Panel Bridge (including Morphe/ReVanced YTM),
  * Account Sheet Trimmer, Multi-Account Switcher, Map Data Backup/Restore Vault, Send-to-Car,
  * and Background Position Priority Engine.
  */

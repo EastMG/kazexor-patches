@@ -10,7 +10,7 @@ import android.content.res.Resources;
 import android.util.DisplayMetrics;
 
 /**
- * Clean-room runtime helpers for Google Maps X0R typography, display density (DPI),
+ * runtime helpers for Google Maps X0R typography, display density (DPI),
  * and survey/feedback hygiene controls.
  */
 public final class MapsMapUiTweaks {

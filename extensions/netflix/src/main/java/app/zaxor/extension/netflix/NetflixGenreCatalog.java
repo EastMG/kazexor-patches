@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixGenreCatalog.java
-// Java / Android API 26+ / Clean-room KazeXor JSON genre catalog loader, multi-token indexer & matcher
+// Java / Android API 26+ / KazeXor JSON genre catalog loader, multi-token indexer & matcher
 
 package app.zaxor.extension.netflix;
 
@@ -24,7 +24,7 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Clean-room structured catalog engine for KazeXor's curated Netflix genre explorer.
+ * structured catalog engine for KazeXor's curated Netflix genre explorer.
  * Loads {@code assets/kazexor_genre_catalog.json}, indexes entries by group and folded tokens,
  * and supports multi-token relevance-ranked search, group filtering, and favorite filtering.
  */

@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
- * 100% clean-room KazeXor Navigation Layout Polish & POI Discovery Engine:
+ * KazeXor Navigation Layout Polish & POI Discovery Engine:
  * - Collapsed Search Sheet on startup (one-shot per Activity session, user remains free to expand)
  * - Elevated right-edge navigation action buttons (configurable dp lift)
  * - Hide Google Assistant / Gemini voice trigger button

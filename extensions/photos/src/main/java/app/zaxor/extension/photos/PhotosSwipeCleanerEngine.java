@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSwipeCleanerEngine.java
-// Java / Android API 26+ / Clean-room Tinder-Style Swipe Photo Cleaner (#5) with Undo Stack & Reversible API 30+ System Trash
+// Java / Android API 26+ / Tinder-Style Swipe Photo Cleaner (#5) with Undo Stack & Reversible API 30+ System Trash
 
 package app.zaxor.extension.photos;
 
@@ -45,7 +45,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Clean-room Tinder-style Swipe Photo Cleaner (#5):
+ * Tinder-style Swipe Photo Cleaner (#5):
  * <ul>
  *   <li>Select any calendar Month ({@code YYYY-MM}) or Device Folder ({@code Screenshots}, {@code Camera}, {@code Zalo}…).</li>
  *   <li>Swipe <b>Left</b> to queue for Android 11+ System Trash, <b>Right</b> to Keep, <b>Up</b> to lock into

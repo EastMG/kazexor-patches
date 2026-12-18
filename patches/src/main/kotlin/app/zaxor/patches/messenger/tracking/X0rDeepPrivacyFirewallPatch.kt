@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/tracking/X0rDeepPrivacyFirewallPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Wi-Fi nearby scan & Advertising ID telemetry firewall
+// Kotlin / Morphe Patcher 2.7 / Wi-Fi nearby scan & Advertising ID telemetry firewall
 
 package app.zaxor.patches.messenger.tracking
 

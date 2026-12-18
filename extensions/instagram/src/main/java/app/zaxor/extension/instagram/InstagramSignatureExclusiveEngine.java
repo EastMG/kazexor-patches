@@ -45,7 +45,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Clean-room runtime engine implementing 5 genuine KazeXor-exclusive Instagram features
+ * runtime engine implementing 5 genuine KazeXor-exclusive Instagram features
  * using 100% public Android API 26+ primitives.
  */
 public final class InstagramSignatureExclusiveEngine {

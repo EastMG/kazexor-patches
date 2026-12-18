@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Clean-room Privacy &amp; Defense engine bundling 5 high-value user protections inside existing
+ * Privacy &amp; Defense engine bundling 5 high-value user protections inside existing
  * Zalo Flagship Suites (keeps portfolio at exactly 50 patches):
  * <ol>
  *   <li>Hide Last Message Preview outside Inbox ({@code HIDE_LAST_MSG_PREVIEW})</li>

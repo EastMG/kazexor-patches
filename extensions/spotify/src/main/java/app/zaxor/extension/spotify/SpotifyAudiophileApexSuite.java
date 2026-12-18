@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyAudiophileApexSuite.java
-// Java 8 / Android API 26+ / 20 Original Clean-Room Premium, Audiophile & Cross-Platform Engines:
+// Java 8 / Android API 26+ / 20 Original Premium, Audiophile & Cross-Platform Engines:
 //   - Audiophile DAC/BT Output Telemetry, Smart Track Auto-Skipper & Instant Blacklist,
 //     A-B Loop Repeater, Safe Offline Cache Cleaner, Podcast Episode Bookmarks,
 //     Offline Mini Wrapped & Scrobble CSV, Dedicated BassBoost 0-100%, Fade-In Morning Alarm,

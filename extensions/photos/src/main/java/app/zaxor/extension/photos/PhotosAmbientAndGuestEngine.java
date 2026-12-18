@@ -43,7 +43,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Combines two clean-room display &amp; privacy showcase studios for Google Photos X0R:
+ * Combines two display &amp; privacy showcase studios for Google Photos X0R:
  * <ul>
  *   <li><b>#9 Ambient OLED Photo Frame:</b> Turns the phone on a desk/charger into a pure-black
  *       digital photo frame with deterministic anti-burn-in pixel shifting ({@code +-8px}),

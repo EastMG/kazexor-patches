@@ -38,7 +38,7 @@ import java.util.Set;
 import java.util.TimeZone;
 
 /**
- * Clean-room offline metadata restoration &amp; GPS privacy forensics engine:
+ * offline metadata restoration &amp; GPS privacy forensics engine:
  * <ol>
  *   <li><b>Google Takeout JSON -> Lossless EXIF Restorer:</b> Pairs JPEGs inside a user-picked
  *       SAF Takeout folder with {@code .supplemental-metadata.json} / {@code .json} sidecars

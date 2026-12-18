@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloSharedAnchors.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Unified clean-room DEX anchors for Zalo
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Unified DEX anchors for Zalo
 
 package app.zaxor.patches.zalo
 

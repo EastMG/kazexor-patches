@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/appearance/MessengerWaveIPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave I: Tab Navigation & Layout Studio (3 curated suites covering 14 Hub toggles)
+// Kotlin / Morphe Patcher 2.7 / Wave I: Tab Navigation & Layout Studio (3 curated suites covering 14 Hub toggles)
 
 package app.zaxor.patches.messenger.appearance
 

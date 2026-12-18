@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/X0rPerChatLockPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Per-Chat Biometric Vault Lock
+// Kotlin / Morphe Patcher 2.7 / Per-Chat Biometric Vault Lock
 
 package app.zaxor.patches.messenger.privacy
 

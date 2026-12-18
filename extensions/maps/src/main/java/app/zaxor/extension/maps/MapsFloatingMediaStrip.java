@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/maps/src/main/java/app/zaxor/extension/maps/MapsFloatingMediaStrip.java
-// Java / Android API 26+ / 100% Clean-Room Zero-Permission Playing-Media Strip & Transport Bridge
+// Java / Android API 26+ / Zero-Permission Playing-Media Strip & Transport Bridge
 
 package app.zaxor.extension.maps;
 
@@ -17,7 +17,7 @@ import android.os.SystemClock;
 import android.view.KeyEvent;
 
 /**
- * 100% clean-room compact Now-Playing media bar for Google Maps X0R.
+ * compact Now-Playing media bar for Google Maps X0R.
  *
  * <p>Listens to standard zero-permission Android media metadata broadcasts (Spotify, YouTube Music,
  * ReVanced YT Music, Poweramp, Zing MP3, SoundCloud, Apple Music, Pocket Casts, TIDAL) and

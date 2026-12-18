@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ads/SpotifyFeedAndUpsellPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Home/Browse proto section filters & remote-config upsell suppressors
+// Kotlin / Morphe Patcher 2.7 / Home/Browse proto section filters & remote-config upsell suppressors
 
 package app.zaxor.patches.spotify.ads
 

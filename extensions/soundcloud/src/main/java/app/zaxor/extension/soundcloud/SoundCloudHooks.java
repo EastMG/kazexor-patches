@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/SoundCloudHooks.java
-// Java / Android API 26+ / Clean-Room bytecode hook entrypoints for SoundCloud 2026.12.04-release (Zero Raw Reflection)
+// Java / Android API 26+ / bytecode hook entrypoints for SoundCloud 2026.12.04-release (Zero Raw Reflection)
 
 package app.zaxor.extension.soundcloud;
 

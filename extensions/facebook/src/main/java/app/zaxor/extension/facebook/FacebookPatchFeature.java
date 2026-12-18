@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookPatchFeature.java
-// Java / Android API 26+ / Clean-Room Facebook 589 feature catalog (24 modular patches)
+// Java / Android API 26+ / Facebook 589 feature catalog (24 modular patches)
 
 package app.zaxor.extension.facebook;
 

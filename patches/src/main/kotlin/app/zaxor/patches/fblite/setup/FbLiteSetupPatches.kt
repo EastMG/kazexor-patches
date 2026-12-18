@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/fblite/setup/FbLiteSetupPatches.kt
-// Kotlin / Morphe Patcher / 3 Clean-Room Facebook Lite Setup & Packaging patches (default = false)
+// Kotlin / Morphe Patcher / 3 Facebook Lite Setup & Packaging patches (default = false)
 
 package app.zaxor.patches.fblite.setup
 

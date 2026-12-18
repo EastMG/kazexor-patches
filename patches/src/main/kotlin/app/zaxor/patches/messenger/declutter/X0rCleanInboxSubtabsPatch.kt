@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/declutter/X0rCleanInboxSubtabsPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Inbox Subtabs Declutter & Anti-Spinner Footer Cleaner
+// Kotlin / Morphe Patcher 2.7 / Inbox Subtabs Declutter & Anti-Spinner Footer Cleaner
 
 package app.zaxor.patches.messenger.declutter
 

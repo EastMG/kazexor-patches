@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosMotionPhotoEngine.java
-// Java / Android API 26+ / Clean-room Motion Photo (Pixel/Samsung) Lossless MP4 Extractor & Android 14+ Ultra HDR Gainmap Inspector
+// Java / Android API 26+ / Motion Photo (Pixel/Samsung) Lossless MP4 Extractor & Android 14+ Ultra HDR Gainmap Inspector
 
 package app.zaxor.extension.photos;
 

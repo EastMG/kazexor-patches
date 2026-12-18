@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/setup/SpoofSpotifySignaturePatch.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room APK signature trust restoration for re-signed Spotify builds
+// Kotlin / Morphe Patcher 2.7 / APK signature trust restoration for re-signed Spotify builds
 
 package app.zaxor.patches.spotify.setup
 

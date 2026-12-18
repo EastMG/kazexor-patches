@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/settings/InstagramSettingsHubPatch.kt
-// Kotlin / Morphe Patcher / Clean-Room Instagram X0R Aurora v5.1 Settings Hub patch
+// Kotlin / Morphe Patcher / Instagram X0R Aurora v5.1 Settings Hub patch
 
 package app.zaxor.patches.instagram.settings
 

@@ -34,7 +34,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Clean-room AI Dual-Subtitle Translator (OpenAI-compatible REST) + Inline Word Lookup + Study Auto-Pause + Aspect Zoom.
+ * AI Dual-Subtitle Translator (OpenAI-compatible REST) + Inline Word Lookup + Study Auto-Pause + Aspect Zoom.
  *
  * <p>Uses a bounded 2-worker executor with DiscardOldestPolicy, deduplicates in-flight requests,
  * applies bounded retry backoff on transient errors instead of permanently caching empty strings,

@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 100% clean-room offline utility engines:
+ * offline utility engines:
  * <ul>
  *   <li><b>#3 Offline Receipt, Bank Transfer &amp; Warranty Vault:</b> Isolates banking transfer
  *       screenshots, invoices, VietQR bills, and warranty cards into a searchable local ledger with

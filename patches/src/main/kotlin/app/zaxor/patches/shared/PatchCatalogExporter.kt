@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/shared/PatchCatalogExporter.kt
-// Kotlin / Clean-room KazeXor JSON catalog exporter for Morphe-compatible patches-list.json
+// Kotlin / KazeXor JSON catalog exporter for Morphe-compatible patches-list.json
 
 package app.zaxor.patches.shared
 

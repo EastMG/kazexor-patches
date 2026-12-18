@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/SoundCloudPatches.kt
-// Kotlin / Morphe Patcher / 8 Consolidated & Modular Clean-Room Patches for SoundCloud 2026.12.04-release
+// Kotlin / Morphe Patcher / 8 Consolidated & Modular Patches for SoundCloud 2026.12.04-release
 
 package app.zaxor.patches.soundcloud
 

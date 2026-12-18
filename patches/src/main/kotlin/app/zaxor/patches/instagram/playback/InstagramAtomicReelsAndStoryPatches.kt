@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/playback/InstagramAtomicReelsAndStoryPatches.kt
-// Kotlin / Morphe Patcher / 29 Atomic Clean-Room Instagram Reels, Video & Story Playback patches
+// Kotlin / Morphe Patcher / 29 Atomic Instagram Reels, Video & Story Playback patches
 
 package app.zaxor.patches.instagram.playback
 

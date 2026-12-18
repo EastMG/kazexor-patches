@@ -46,7 +46,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room on-demand Inline Message Translator for Messenger X0R.
+ * on-demand Inline Message Translator for Messenger X0R.
  *
  * <p>Surfaces a floating {@code Dịch (X0R)} pill whenever a user long-presses a text message.
  * Performs translation strictly on explicit user tap (zero background exfiltration), caches up to

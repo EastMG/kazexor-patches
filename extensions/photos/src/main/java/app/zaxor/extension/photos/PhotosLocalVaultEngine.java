@@ -38,7 +38,7 @@ import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * Clean-room portable AES-256-GCM encrypted media vault ({@code .kxv} format) independent of
+ * portable AES-256-GCM encrypted media vault ({@code .kxv} format) independent of
  * Google Locked Folder and MicroG account state.
  *
  * <p><b>KXV1 Authenticated Container Specification:</b></p>

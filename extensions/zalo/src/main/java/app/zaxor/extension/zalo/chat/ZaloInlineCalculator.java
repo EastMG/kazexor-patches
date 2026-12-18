@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ZaloInlineCalculator.java
-// Java / Pure JVM / Clean-room Vietnamese Money & Math Inline Chat Expression Evaluator
+// Java / Pure JVM / Vietnamese Money & Math Inline Chat Expression Evaluator
 
 package app.zaxor.extension.zalo.chat;
 

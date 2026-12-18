@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/appearance/InstagramWave4DeclutterAndLayoutPatches.kt
-// Kotlin / Morphe Patcher / 4 Clean-Room Instagram Tablet Layout, Branding, Granular Surface & Button Hider patches
+// Kotlin / Morphe Patcher / 4 Instagram Tablet Layout, Branding, Granular Surface & Button Hider patches
 
 package app.zaxor.patches.instagram.appearance
 

@@ -52,7 +52,7 @@ import app.zaxor.aurora.AuroraReflectCache;
 import app.zaxor.aurora.AuroraTokens;
 
 /**
- * Clean-room Reddit 2026.50.0 Power Tools Engine:
+ * Reddit 2026.50.0 Power Tools Engine:
  * - Deleted/Removed Comment LRU Vault
  * - Rainbow Comment Depth Guide Bars
  * - Floating Parent-Comment Jumper (↑/↓)

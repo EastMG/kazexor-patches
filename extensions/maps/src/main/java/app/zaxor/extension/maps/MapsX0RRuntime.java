@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import app.zaxor.aurora.AuroraHubRecovery;
 
 /**
- * 100% clean-room KazeXor Google Maps runtime orchestrator.
+ * KazeXor Google Maps runtime orchestrator.
  *
  * <p>Hooks cleanly into {@link Application#onCreate()} and registers standard
  * {@link Application.ActivityLifecycleCallbacks} so every KazeXor feature operates across all
@@ -261,7 +261,7 @@ public final class MapsX0RRuntime {
         } catch (Throwable ignored) {}
     }
 
-    /** Opens the clean-room Aurora X0R v5.1 Settings Hub Activity. */
+    /** Opens the Aurora X0R v5.1 Settings Hub Activity. */
     public static void openSettingsHub(Context ctx) {
         if (ctx == null) return;
         try {
@@ -274,7 +274,7 @@ public final class MapsX0RRuntime {
     }
 
     // -------------------------------------------------------------------------
-    // Clean-Room Android SDK Static Hook Bridges (Zero Hardcoded Obfuscation)
+    // Android SDK Static Hook Bridges (Zero Hardcoded Obfuscation)
     // -------------------------------------------------------------------------
 
     /** Bridges View.performHapticFeedback(int) / (int, int) calls. */

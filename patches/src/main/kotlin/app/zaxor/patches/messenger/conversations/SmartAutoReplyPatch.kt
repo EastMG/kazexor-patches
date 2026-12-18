@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/SmartAutoReplyPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room Smart Auto-Reply & Quiet Mode
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Smart Auto-Reply & Quiet Mode
 
 package app.zaxor.patches.messenger.conversations
 

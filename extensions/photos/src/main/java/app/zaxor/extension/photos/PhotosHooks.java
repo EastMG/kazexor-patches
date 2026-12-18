@@ -883,7 +883,7 @@ public final class PhotosHooks {
         return PhotosTimelineFilter.rewriteTimelineSql(sql);
     }
 
-    // ---- Clean-Room Pixel Device Profile & Capability Matrix ----
+    // ---- Pixel Device Profile & Capability Matrix ----
 
     public static String resolveDeviceManufacturer(String original) {
         return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_MANUFACTURER, original);

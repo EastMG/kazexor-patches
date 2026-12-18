@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerCallIslandOverlay.java
-// Java / Android API 26+ / Clean-Room iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island Overlay
+// Java / Android API 26+ / iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island Overlay
 package app.zaxor.extension.messenger;
 
 import android.animation.Animator;
@@ -65,7 +65,7 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * Clean-room non-root iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island overlay.
+ * non-root iOS 27.3 RC Expandable Liquid Glass Dynamic Call Island overlay.
  *
  * <p>Replaces the stock Android {@code CallStyle} foreground notification with a minimal
  * {@code IMPORTANCE_MIN} {@code CATEGORY_SERVICE} placeholder (keeping VoIP foreground service

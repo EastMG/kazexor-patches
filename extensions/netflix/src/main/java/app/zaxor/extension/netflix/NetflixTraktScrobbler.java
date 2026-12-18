@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 
 /**
- * Clean-room Trakt.tv scrobbler & local watch-progress ledger (API 26+ HttpURLConnection, zero external SDK).
+ * Trakt.tv scrobbler & local watch-progress ledger (API 26+ HttpURLConnection, zero external SDK).
  *
  * <p>Uses a bounded single-thread daemon executor, requires verified credentials before reporting
  * "Connected", and never logs raw OAuth tokens or Client IDs.</p>

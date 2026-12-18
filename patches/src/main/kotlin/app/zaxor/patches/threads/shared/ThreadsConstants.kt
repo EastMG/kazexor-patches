@@ -31,7 +31,7 @@ internal object ThreadsConstants {
     val COMPATIBILITY = Compatibility(
         name = "Threads",
         packageName = PACKAGE_NAME,
-        description = "Threads with KazeXor 19-patch clean-room Aurora suite: Ad-ID Removal, Re-Signed Integrity & Notification Fix, Anti-Screenshot Detection, Incognito Search, SIM Spoofer, Video Autoplay/Looping Control, Max Image Quality, Floating Tab Bar, Hold to Repost, Trust User CA, and Aurora v6.0 Control Hub.",
+        description = "Threads with KazeXor 19-patch Aurora suite: Ad-ID Removal, Re-Signed Integrity & Notification Fix, Anti-Screenshot Detection, Incognito Search, SIM Spoofer, Video Autoplay/Looping Control, Max Image Quality, Floating Tab Bar, Hold to Repost, Trust User CA, and Aurora v6.0 Control Hub.",
         appIconColor = 0x101010,
         signatures = setOf(CERT_1, CERT_2, CERT_3),
         targets = listOf(

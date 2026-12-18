@@ -43,7 +43,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-room Anti-Expiry Chat File Keeper for Zalo (10/10 Performance Edition).
+ * Anti-Expiry Chat File Keeper for Zalo (10/10 Performance Edition).
  *
  * <p>Features:
  * <ul>

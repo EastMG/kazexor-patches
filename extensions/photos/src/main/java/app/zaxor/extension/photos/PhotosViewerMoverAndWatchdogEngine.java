@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 100% clean-room runtime ops &amp; quota-safety suite:
+ * runtime ops &amp; quota-safety suite:
  * <ul>
  *   <li><b>#7 Viewer Quick Folder Mover:</b> 1-tap in-place folder relocation via Android API 29+
  *       {@code MediaStore.MediaColumns.RELATIVE_PATH} + API 30+ {@code MediaStore.createWriteRequest}

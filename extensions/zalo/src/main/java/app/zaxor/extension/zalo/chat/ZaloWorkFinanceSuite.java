@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Clean-room Work, Finance &amp; CRM engine bundling 5 high-value offline workflows inside
+ * Work, Finance &amp; CRM engine bundling 5 high-value offline workflows inside
  * existing Zalo Flagship Suites (keeps portfolio at exactly 50 patches):
  * <ol>
  *   <li>Offline Bank Slip OCR Ledger + UTF-8 BOM CSV Export ({@code BANK_SLIP_LEDGER})</li>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/waze/WazePatches.kt
-// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Clean-Room Patches for Waze
+// Kotlin / Morphe Patcher / 6 Consolidated Full-Featured Patches for Waze
 
 package app.zaxor.patches.waze
 

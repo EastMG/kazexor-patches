@@ -15,7 +15,7 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Unit tests for the distilled 100% Clean-Room Google Maps essence engines:
+ * Unit tests for the distilled Google Maps essence engines:
  * - {@link MapsLocalPlacesVault} (Vietnamese diacritic search, Home/Work priority, KML/GPX/Takeout)
  * - {@link MapsSpeedCameraRadar} (OSM/CSV/GPX parser, ±45° heading-cone filter, speeding chime)
  * - {@link MapsOledPowerSaverActivity}, {@link MapsFloatingMediaStrip}, {@link MapsRegionAndProxy}

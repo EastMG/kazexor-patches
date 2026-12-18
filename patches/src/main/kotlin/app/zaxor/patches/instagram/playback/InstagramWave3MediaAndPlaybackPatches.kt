@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/playback/InstagramWave3MediaAndPlaybackPatches.kt
-// Kotlin / Morphe Patcher / 10 Clean-Room Instagram Media, Zoom, Reels & Story Power patches
+// Kotlin / Morphe Patcher / 10 Instagram Media, Zoom, Reels & Story Power patches
 
 package app.zaxor.patches.instagram.playback
 

@@ -17,7 +17,7 @@ import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
- * 100% clean-room KazeXor Timeline Region / SIM Country Unlocker (non-root TelephonyManager bridge),
+ * KazeXor Timeline Region / SIM Country Unlocker (non-root TelephonyManager bridge),
  * Ultra-Clean Full-Bleed Map Canvas (hide bottom navigation bar, category chips, Live View AR),
  * and Smart Auto-Recenter controller.
  */

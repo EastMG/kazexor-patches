@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerWave14Helpers.java
-// Java / Android API 26+ / Clean-Room Wave I, J, K (152 -> 193 Complete Messenger X0R Suite)
+// Java / Android API 26+ / Wave I, J, K (152 -> 193 Complete Messenger X0R Suite)
 package app.zaxor.extension.messenger;
 
 import android.app.Activity;
@@ -51,7 +51,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger Wave I (Tab Navigation &amp; Layout Studio),
+ * runtime engine for KazeXor Messenger Wave I (Tab Navigation &amp; Layout Studio),
  * Wave J (Deep Declutter &amp; KillSwitch Surgeon), Wave K (Utilities, Contacts &amp; Telemetry Firewall),
  * and full enhancements to version spoofing, GmsCore detection, incoming typing, date jump, and audio studio.
  */

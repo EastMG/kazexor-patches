@@ -54,7 +54,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger X0R Wave B A-Tier features:
+ * runtime engine for KazeXor Messenger X0R Wave B A-Tier features:
  * <ol>
  *   <li>Scheduled Dispatch Queue ({@code x0r_scheduled_dispatch})</li>
  *   <li>Thread Time-Machine Jump ({@code x0r_thread_time_jump})</li>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/conversations/MessengerWaveEPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-Room Wave E 6 Exclusive Flagship Patches (120 -> 125)
+// Kotlin / Morphe Patcher 2.7 / Wave E 6 Exclusive Flagship Patches (120 -> 125)
 
 package app.zaxor.patches.messenger.conversations
 

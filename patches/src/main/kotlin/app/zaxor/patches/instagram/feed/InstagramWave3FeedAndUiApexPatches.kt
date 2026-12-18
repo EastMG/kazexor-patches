@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/feed/InstagramWave3FeedAndUiApexPatches.kt
-// Kotlin / Morphe Patcher / 10 Clean-Room Instagram Feed, Social, Navigation, Liquid Glass & Eco patches
+// Kotlin / Morphe Patcher / 10 Instagram Feed, Social, Navigation, Liquid Glass & Eco patches
 
 package app.zaxor.patches.instagram.feed
 

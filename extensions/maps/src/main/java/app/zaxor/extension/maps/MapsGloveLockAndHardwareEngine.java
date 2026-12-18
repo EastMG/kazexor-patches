@@ -22,7 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * 100% clean-room KazeXor Rain & Glove Touch Lock (blocks stray raindrops on motorcycle rides,
+ * KazeXor Rain & Glove Touch Lock (blocks stray raindrops on motorcycle rides,
  * unlocks via 2-second hold on corner badge), Hardware Volume-Key Map Zoom, and Stationary
  * Red-Light Auto-Dimmer (dims screen after 45s at 0 km/h and restores instantly above 5 km/h).
  */

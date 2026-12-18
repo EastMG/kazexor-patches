@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 100% clean-room KazeXor C5 External Display Turn-by-Turn Bridge,
+ * KazeXor C5 External Display Turn-by-Turn Bridge,
  * Pokémon GO Auto-Catcher Telemetry Counter Strip, and Android Auto Pro Controller
  * (Any Travel Mode, Always Two-Wheeler, Template-Only Host, Skip Private Car Prompt, Find Hub People).
  */

@@ -30,7 +30,7 @@ internal object TinderConstants {
     val COMPATIBILITY = Compatibility(
         name = "Tinder",
         packageName = PACKAGE_NAME,
-        description = "Tinder with KazeXor 14-patch clean-room Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
+        description = "Tinder with KazeXor 14-patch Aurora suite: Ad SDK Interstitial Blocker, Upsell Card Declutter, Tracking Link Sanitizer, OLED Pure Black, 120Hz, Biometric App Lock, and Aurora v6.0 Control Hub.",
         appIconColor = 0xFE3C72,
         signatures = setOf(CERT_1, CERT_2),
         targets = listOf(

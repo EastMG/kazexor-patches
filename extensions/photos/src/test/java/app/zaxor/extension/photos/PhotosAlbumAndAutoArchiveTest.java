@@ -24,7 +24,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 /**
- * Unit tests for clean-room Batch Album .ZIP Exporter (#265) and Pattern Auto-Archiver (#267).
+ * Unit tests for Batch Album .ZIP Exporter (#265) and Pattern Auto-Archiver (#267).
  */
 public class PhotosAlbumAndAutoArchiveTest {
 

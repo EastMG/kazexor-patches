@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ShareSheetPinnedPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room Share & Forward Sheet Pinned Chats hook on ShareView
+// Kotlin / Morphe Patcher 2.x / Share & Forward Sheet Pinned Chats hook on ShareView
 
 package app.zaxor.patches.zalo
 

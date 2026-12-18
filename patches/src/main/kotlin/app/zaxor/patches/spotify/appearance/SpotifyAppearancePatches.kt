@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/appearance/SpotifyAppearancePatches.kt
-// Kotlin / Morphe Patcher 2.7 / Clean-room Visual Comfort, Canvas Loop Killer, 120Hz Lock & Haptic Mute
+// Kotlin / Morphe Patcher 2.7 / Visual Comfort, Canvas Loop Killer, 120Hz Lock & Haptic Mute
 
 package app.zaxor.patches.spotify.appearance
 

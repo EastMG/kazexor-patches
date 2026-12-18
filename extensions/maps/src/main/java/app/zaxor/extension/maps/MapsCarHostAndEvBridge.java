@@ -17,7 +17,7 @@ import app.zaxor.aurora.AuroraReflectCache;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * 100% clean-room KazeXor Android Auto / Open-Source Car Host unlocker,
+ * KazeXor Android Auto / Open-Source Car Host unlocker,
  * third-party alert broadcast receiver, and EV/BYD automotive telemetry companion.
  */
 public final class MapsCarHostAndEvBridge {

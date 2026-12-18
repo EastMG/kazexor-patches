@@ -21,7 +21,7 @@ import java.nio.ByteBuffer;
 import java.util.Locale;
 
 /**
- * Clean-room Android Hardware Target-MB Video Compressor with 100% Lossless GPS/EXIF Preservation.
+ * Android Hardware Target-MB Video Compressor with 100% Lossless GPS/EXIF Preservation.
  *
  * <p>Solves a top real-world mobile pain point: shrinks heavy 4K/60fps camera videos down to a
  * chat-friendly size budget (&lt;15 MB, &lt;25 MB, or &lt;50 MB) using stock Android

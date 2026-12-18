@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/setup/InstagramWave4SystemAndApkPatches.kt
-// Kotlin / Morphe Patcher / 7 Clean-Room Instagram System, Manifest, GPS, Font/Emoji & Slimmer patches
+// Kotlin / Morphe Patcher / 7 Instagram System, Manifest, GPS, Font/Emoji & Slimmer patches
 
 package app.zaxor.patches.instagram.setup
 

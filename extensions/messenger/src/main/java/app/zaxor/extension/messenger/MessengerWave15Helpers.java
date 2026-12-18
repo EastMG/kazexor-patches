@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerWave15Helpers.java
-// Java / Android API 26+ / Clean-Room Wave L & Wave M (194 -> 214 Exclusive Flagship Suite)
+// Java / Android API 26+ / Wave L & Wave M (194 -> 214 Exclusive Flagship Suite)
 package app.zaxor.extension.messenger;
 
 import android.app.Activity;
@@ -48,7 +48,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Clean-room runtime engine for KazeXor Messenger Wave L (Smart Productivity &amp; Media Powerhouse)
+ * runtime engine for KazeXor Messenger Wave L (Smart Productivity &amp; Media Powerhouse)
  * and Wave M (Everyday Power Utilities &amp; Anti-Scam) — bringing KazeXor Messenger to 214 patches.
  */
 @SuppressWarnings("unused")

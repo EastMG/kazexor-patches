@@ -14,7 +14,7 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 
 /**
- * Clean-room Pro In-App Camera Capture Quality Engine for Zalo.
+ * Pro In-App Camera Capture Quality Engine for Zalo.
  *
  * <p>Upgrades both the hardware Camera2/CameraX {@code CaptureRequest.JPEG_QUALITY} byte and
  * Zalo's server-driven photo/camera JPEG quality JSON configuration so in-app camera captures

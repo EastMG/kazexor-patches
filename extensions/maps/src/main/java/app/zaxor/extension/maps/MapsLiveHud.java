@@ -130,7 +130,7 @@ public final class MapsLiveHud {
         }
     }
 
-    /** True iff any clean-room GPS telemetry engine currently needs foreground location updates. */
+    /** True iff any GPS telemetry engine currently needs foreground location updates. */
     public static boolean hasAnyTelemetrySubscriber(Activity activity) {
         if (ZaxorMapsPrefs.isMasterPaused()) return false;
         if (ZaxorMapsPrefs.liveHudPatched() && ZaxorMapsPrefs.LIVE_HUD) return true;

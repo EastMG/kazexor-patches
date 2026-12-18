@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Clean-room KazeXor Timeline Folder Filter v2.
+ * KazeXor Timeline Folder Filter v2.
  *
  * <p>Supports BOTH {@code BLOCKLIST} ({@code NOT IN}) and {@code ALLOWLIST} ({@code IN}) SQLite
  * lexical query rewriting via {@link PhotosTimelineSqlRewriter}, backed by live Scoped-Storage

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/MinimalMediaButtonsPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room opt-in hiding of quick-forward/share & quick-heart bubble icons
+// Kotlin / Morphe Patcher 2.x / opt-in hiding of quick-forward/share & quick-heart bubble icons
 
 package app.zaxor.patches.zalo
 

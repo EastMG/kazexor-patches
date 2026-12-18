@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/netflix/privacy/SanitizeShareLinksPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor NetflixPolicyBinder share URL sanitizer
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / KazeXor NetflixPolicyBinder share URL sanitizer
 
 package app.zaxor.patches.netflix.privacy
 

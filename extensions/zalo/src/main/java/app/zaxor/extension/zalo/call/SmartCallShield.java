@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/SmartCallShield.java
-// Java / Android API 26+ / Clean-room Smart Stranger & Quiet-Hours Call Shield
+// Java / Android API 26+ / Smart Stranger & Quiet-Hours Call Shield
 
 package app.zaxor.extension.zalo.call;
 
@@ -55,7 +55,7 @@ import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Clean-room opt-in Smart Stranger &amp; Quiet-Hours Call Shield for Zalo X0R.
+ * opt-in Smart Stranger &amp; Quiet-Hours Call Shield for Zalo X0R.
  *
  * <p>Defaults strictly to OFF ({@link ZaxorPrefs#CALL_SHIELD_ENABLED}) so incoming calls behave
  * identically to stock Zalo until explicitly enabled. Supports safe ringer muting (auto-restored

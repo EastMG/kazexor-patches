@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/zalo/ChatPeekPreviewPatch.kt
-// Kotlin / Morphe Patcher 2.x / Clean-room Read-Only Liquid Glass Peek & Pop Chat Preview patch
+// Kotlin / Morphe Patcher 2.x / Read-Only Liquid Glass Peek & Pop Chat Preview patch
 
 package app.zaxor.patches.zalo
 

@@ -41,7 +41,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Clean-room on-device store for Messenger X0R Recalled Message Vault.
+ * on-device store for Messenger X0R Recalled Message Vault.
  *
  * <p>Architecture:
  * <ul>
