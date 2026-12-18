@@ -3396,6 +3396,7 @@ public final class ZaxorSettingsPage {
             }
             try {
                 setupCleanAccordionAndQuickReset(realList, context, darkMode, vietnamese, refreshHeroRef[0]);
+                if (searchRefreshHook[0] != null) searchRefreshHook[0].run();
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "accordion setup failed", failure);
             }
@@ -3437,7 +3438,7 @@ public final class ZaxorSettingsPage {
         return sum;
     }
 
-    private static final int TAG_ACCORDION_COLLAPSED = 0x5A584143;
+    private static final int TAG_ACCORDION_COLLAPSED = SettingsSearch.ACCORDION_COLLAPSED_KEY;
 
     private static void setupCleanAccordionAndQuickReset(
             LinearLayout realList, Context context, boolean darkMode, boolean vietnamese, Runnable refreshHero) {
@@ -3483,6 +3484,7 @@ public final class ZaxorSettingsPage {
         final java.util.function.BiConsumer<Integer, Boolean> applySectionState = (idx, open) -> {
             expanded.set(idx, open);
             for (View row : sectionRows.get(idx)) {
+                SettingsSearch.clearSearchHidden(row);
                 if (open) {
                     row.setTag(TAG_ACCORDION_COLLAPSED, null);
                     row.setVisibility(View.VISIBLE);

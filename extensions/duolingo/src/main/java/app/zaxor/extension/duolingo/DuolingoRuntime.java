@@ -350,7 +350,16 @@ public final class DuolingoRuntime {
         if (v instanceof TextView) {
             CharSequence cs = ((TextView) v).getText();
             if (cs != null && shouldFilterText(cs.toString())) {
-                View target = v.getParent() instanceof View ? (View) v.getParent() : v;
+                View target = v;
+                if (v.getParent() instanceof ViewGroup) {
+                    ViewGroup parent = (ViewGroup) v.getParent();
+                    // Never hide root/content/large layout containers (prevents blanking HomeActivity #296).
+                    if (parent.getId() != android.R.id.content
+                            && parent.getChildCount() <= 6
+                            && !parent.getClass().getName().contains("DecorView")) {
+                        target = parent;
+                    }
+                }
                 target.setVisibility(View.GONE);
                 return;
             }

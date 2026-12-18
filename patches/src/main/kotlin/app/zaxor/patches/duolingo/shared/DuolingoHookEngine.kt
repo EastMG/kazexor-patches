@@ -34,9 +34,15 @@ internal fun BytecodePatchContext.ensureDuolingoAppCreateHook() {
     } ?: appCls.methods.firstOrNull {
         it.name == "attachBaseContext" && it.returnType == "V" && it.implementation != null
     } ?: return
-    if (onCreate.implementation!!.instructions.any { it.toString().contains("DuolingoHooks;->onApplicationCreate") }) return
+    val insns = onCreate.implementation!!.instructions.toList()
+    if (insns.any { it.toString().contains("DuolingoHooks;->onApplicationCreate") }) return
+    val superIdx = insns.indexOfFirst { insn ->
+        (insn.opcode == Opcode.INVOKE_SUPER || insn.opcode == Opcode.INVOKE_SUPER_RANGE) &&
+            ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.name == onCreate.name
+    }
+    val insertAt = if (superIdx >= 0) superIdx + 1 else 0
     onCreate.addInstructions(
-        0,
+        insertAt,
         """
             invoke-static/range {p0 .. p0}, $HOOKS_CLASS->onApplicationCreate(Landroid/app/Application;)V
         """.trimIndent(),
@@ -105,11 +111,13 @@ internal fun BytecodePatchContext.ensureDuolingoAdActivityHook() {
 }
 
 internal fun BytecodePatchContext.ensureDuolingoSdkTelemetryAndAdShieldHook() {
+    // Only suppress pure analytics/ad-event dispatch methods; never short-circuit SDK lifecycle
+    // init/start/onCreate calls (SentryAndroid.init, AppsFlyerLib.start, Adjust.onCreate) because
+    // Duolingo 6.109.5+ startup DI/coroutines can hang on the loading screen if init never completes (#296).
     val sdkTargets = listOf(
-        "Lio/sentry/android/core/SentryAndroid;" to setOf("init"),
         "Lcom/google/firebase/analytics/FirebaseAnalytics;" to setOf("logEvent", "setCurrentScreen"),
-        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent", "start"),
-        "Lcom/adjust/sdk/Adjust;" to setOf("trackEvent", "onCreate"),
+        "Lcom/appsflyer/AppsFlyerLib;" to setOf("logEvent"),
+        "Lcom/adjust/sdk/Adjust;" to setOf("trackEvent"),
         "Lcom/google/android/gms/ads/AdLoader;" to setOf("loadAd", "loadAds"),
         "Lcom/facebook/appevents/AppEventsLogger;" to setOf("logEvent"),
     )
