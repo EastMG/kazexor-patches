@@ -1,3 +1,9 @@
+## [1.158.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.3...v1.158.0-dev.4) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **spotify,facebook:** fix HyperOS launcher widget stall ([#323](https://github.com/k4z3x0r/kazexor-patches/issues/323)) and profile search tap hijacking ([#322](https://github.com/k4z3x0r/kazexor-patches/issues/322)) ([986ea7a](https://github.com/k4z3x0r/kazexor-patches/commit/986ea7aadf73fcb7593fe6b02cefa964c6e29d2b))
+
 ## [1.158.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.2...v1.158.0-dev.3) (2026-12-18)
 
 ### 🐛 Bug Fixes
