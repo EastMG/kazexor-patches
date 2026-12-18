@@ -33,7 +33,7 @@ A repository-wide forensic provenance audit across 1,541 commits (`efc20d2c`, `e
 | **Google Photos** | `com.google.android.apps.photos` | `8.4.0.1038368332` | 35 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | Akash-Sriram/morphe-google-photos, bearinmindcat/morphe-patches, lokesh-sparrow/loki-patches (+4 more) |
 | **Instagram** | `com.instagram.android` | `459.1.0.56.68` | 116 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
 | **Threads** | `com.instagram.barcelona` | `459.0.0.50.69` | 19 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
-| **Locket Widget** | `com.locket.Locket` | `2.6.0` | 103 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | RyuuseiAkira/locket-patches, toidicakhia/morphe-app-patches |
+| **Locket Widget** | `com.locket.Locket` | `2.6.0` | 50 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (rebuilt independently from scratch for Native 2.6.0; all legacy Hermes/upstream files removed) |
 | **Netflix** | `com.netflix.mediaclient` | `9.96.1 build 16 74920` | 50 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | semicoloncolonel/mobile-morphe-patches, ajstrick81/morphe-androidtv-patches |
 | **Reddit** | `com.reddit.frontpage` | `2026.50.0` | 18 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
 | **SoundCloud** | `com.soundcloud.android` | `2026.12.04-release` | 11 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | Allvoid/arsound, longthree1/morphe-patches |

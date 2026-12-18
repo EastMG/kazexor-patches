@@ -18,7 +18,7 @@ When copying, modifying, forking, or redistributing KazeXor Patches (source code
 1. **Preserve License & Notices (GPL-3.0 §4):** Keep verbatim copies of [`LICENSE`](../LICENSE), [`NOTICE`](../NOTICE), [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), and all existing copyright headers in source files.
 2. **Mark Modifications (GPL-3.0 §5(a)):** Clearly mark modified files as changed (for example, adding a `Modified by <your-repo-url>` line beneath the existing copyright/attribution header).
 3. **Share-Alike Copyleft & Corresponding Source (GPL-3.0 §5(c), §6):** Distribute modified works under `GPL-3.0-or-later` and provide the complete Corresponding Source for any distributed binary bundle (`.mpp` / `.mpe`).
-4. **Preserve Upstream Attribution:** Never strip or replace copyright notices belonging to upstream authors (`Nezumi-2711`, `zeldrisho`, `RyuuseiAkira`, `toidicakhia`, `semicoloncolonel`, `Akash-Sriram`, `bearinmindcat`, `SysAdminDoc`, `ShindouAris`, `pandadog`, `MorpheApp`, and other contributors documented in [`docs/UPSTREAM.md`](UPSTREAM.md)).
+4. **Preserve Upstream Attribution:** Never strip or replace copyright notices belonging to upstream authors (`Nezumi-2711`, `zeldrisho`, `semicoloncolonel`, `Akash-Sriram`, `bearinmindcat`, `SysAdminDoc`, `ShindouAris`, `pandadog`, `MorpheApp`, and other contributors documented in [`docs/UPSTREAM.md`](UPSTREAM.md)).
 
 ## Example File Header for Modified Upstream-Derived Files
 

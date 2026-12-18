@@ -53,7 +53,6 @@ Portions of KazeXor Patches are derived from or adapted from GPL-3.0 community M
 
 - **Framework:** `MorpheApp/morphe-patcher`, `MorpheApp/morphe-patches`
 - **Zalo:** `Nezumi-2711/morphe-patches` (`@cf07fe6f` / `@84c0faae`), `zeldrisho/morphe-patches`, `PATCoder97/morphe-zalo-tp75`, `rustybrozen/anhpan-patches`, `segfawlt/morphe-patches-zalo`, `MrZen287/zensetting-patches`, `mnhqngl/quang-patches`, `ElectroHeavenVN/morphe-patches`, `QWEA0/Liquid-Glass-Android` (MIT)
-- **Locket Widget:** `RyuuseiAkira/locket-patches` (`@ee5b2ef4`), `toidicakhia/morphe-app-patches` (PR `#69`, `@34a226fd`)
 - **Netflix:** `semicoloncolonel/mobile-morphe-patches`, `ajstrick81/morphe-androidtv-patches`
 - **Google Photos:** `Akash-Sriram/morphe-google-photos` (`@bed01b4c`), `bearinmindcat/morphe-patches`, `lokesh-sparrow/loki-patches`, `RookieEnough/De-Vanced`, `rushiforai/morphe-patches`, `hmy0901/GPhotos-MediaScanner`
 - **Messenger:** `SysAdminDoc/HushMessenger`, `SysAdminDoc/HushFacebook`, `andrewliang25/morphe-patches`, `mnhqngl/quang-patches`, `RookieEnough/De-Vanced`, `QWEA0/Liquid-Glass-Android` (MIT)

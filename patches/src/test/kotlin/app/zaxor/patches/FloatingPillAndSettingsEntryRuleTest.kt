@@ -93,6 +93,14 @@ class FloatingPillAndSettingsEntryRuleTest {
         val fbRt = File(root, "extensions/fblite/src/main/java/app/zaxor/extension/fblite/FbLiteRuntime.java").readText()
         assertTrue(fbRt.contains("AuroraExclusiveSettingsEntry.attachToSettingsActivity"), "Facebook Lite must mount AuroraExclusiveSettingsEntry in Settings")
 
+        // 7b. Locket Widget: isFloatingPillEnabled defaults false + live toggle + uses AuroraExclusiveSettingsEntry
+        val lkSettings = File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettings.java").readText()
+        assertTrue(lkSettings.contains("getBool(KEY_FLOATING_PILL, false)"), "Locket KEY_FLOATING_PILL must default false")
+        val lkDialog = File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java").readText()
+        assertTrue(lkDialog.contains("LocketSettings.isFloatingPillEnabled()"), "Locket Hub must expose live Floating Pill toggle")
+        val lkRt = File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java").readText()
+        assertTrue(lkRt.contains("AuroraExclusiveSettingsEntry.attachToSettingsActivity"), "Locket must mount AuroraExclusiveSettingsEntry in Settings")
+
         // 8–17. All 10 newer Aurora Hub extensions default KEY_FLOATING_PILL to false and mount AuroraExclusiveSettingsEntry
         val modernSuiteApps = listOf(
             "booking" to "Booking",

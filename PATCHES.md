@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.158.0-dev.4** (`dev`) · **847 patches** across **18 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.158.0-dev.4** (`dev`) · **794 patches** across **18 apps** · back to [README](README.md)
 
 ---
 
@@ -400,109 +400,56 @@
 
 | Patch | Details |
 |---|---|
-| **120Hz Refresh Lock, Start Tab &amp; Mute Haptics** | Locks smooth 120Hz display refresh rate, sets your preferred initial startup tab, and optionally silences haptic vibrations.<br><sub>Options: Display refresh rate mode, Default start tab</sub> |
-| **24/7 Camera Overlays &amp; Endless Caption Studio** | Unlocks all camera overlays 24/7 with granular category filters, unlimited multi-line caption lengths, and quick caption templates.<br><sub>Options: Max caption lines, Max multiline caption length, Max single-line caption length</sub> |
-| **35mm Half-Frame Diptych &amp; 4-Shot Photobooth** | Composes Olympus Pen F 35mm half-frame side-by-side diptychs and live 4-shot burst photobooth film strips. |
-| **3D QR Friend Code, Groups Chat &amp; @Handles** | Unlocks 3D QR friend scanner, Groups chat &amp; Rollcall, displays @handles in friend lists, and adds cached @username lookup fallback. |
-| **9:16 Story Card &amp; Aesthetic Text Status Studio** | Generates share-ready 9:16 Instagram/TikTok Story Cards and minimalist gradient/clock Text-Only status moments. |
-| **AMOLED Night Dimmer for Home Widgets** | Gently dims bright white Home Screen Locket photos at night to prevent eye strain on OLED displays. |
-| **Accidental Pocket-Shutter Touch Lock** | Requires a deliberate touch confirmation when proximity or orientation indicates the phone is in a pocket. |
-| **Ad-Free History &amp; Zero-Telemetry Blocker** | Removes Nimbus history/feed ads and blocks AppsFlyer, Amplitude, Sentry, and Firebase analytics telemetry. |
-| **Adaptive Wi-Fi Video Autoplay Control** | Configures Wi-Fi-only or tap-to-play video autoplay and start-muted playback to save mobile data and battery. |
-| **Ambient Mood Aura Ring Overlays** | Frames your captured moment with a customizable pastel or neon mood aura ring before sending. |
-| **Analog 35mm Organic Film Grain Engine** | Synthesizes natural fine 35mm luminance grain onto captured moments for authentic analog film texture. |
-| **App icon studio (35 icons)** | [35 Icons] • Visual 35-Icon Launcher Picker (Gold, 3D Pastel, Neon, Waves, Flowers, Gems &amp; Year of the Horse) live inside Settings + prevents auto icon reset |
-| **Auto-Apply Apex Studio FX on Capture** | Automatically applies your active Apex Studio skin tone, Black Mist glow, and Polaroid frame right after capture. |
-| **Auto-Save Sent, VIP Friends &amp; Batch Exporter** | Auto-saves your sent moments and incoming VIP friends' moments, plus batch gallery exporter, HD avatar viewer/saver, offline chat transcripts, and account link export. |
-| **BeReal-Style Dual-Camera PiP Studio** | Captures simultaneous front-and-rear picture-in-picture moments with customizable corner placement, border style, scale, and lens swap. |
-| **Biometric App Lock &amp; Panic Privacy Blur** | Protects Locket &amp; chats with fail-closed biometric/PIN lock plus instant shake-to-lock panic screen blur. |
-| **Camera Film Styles &amp; Theme Studio** | Unlocks Locket's native camera theme gate and adds 6 curated film styles (Classic, 90s Disposable, CineStill, Pastel, Noir, Sunset). |
-| **Camera Roll Video Moment Uploader** | Expands the gallery picker to select MP4 videos up to 60 seconds and stages them cleanly into Locket's video upload flow. |
-| **Catch Up Recap Deck &amp; 24/7 Monthly Rewind** | Unlocks the Catch Up friend recap deck and keeps Monthly Rewind accessible 24/7 all month long. |
-| **CineStill 800T Halation &amp; Light Leak FX** | Applies analog CineStill 800T red halation bloom, vintage light leaks, grain, and chromatic RGB film effects. |
-| **Cinema Aspect-Ratio Viewfinder Masks** | Adds toggleable 2.39:1 Anamorphic, 16:9 Cinema, and 4:5 Portrait framing guides over the square camera preview. |
-| **Composition Grid, Horizon &amp; Outdoor HUD** | Overlays Rule-of-Thirds / Golden Ratio grids, haptic virtual horizon level, sensor telemetry, and high-contrast outdoor HUD. |
-| **Custom .cube 3D LUT Cinema Grading** | Imports and renders standard .cube 3D LUT cinema color grading files with adjustable intensity in real time. |
-| **Custom EXIF Camera Model Signature** | Writes a custom camera model tag (e.g. Leica M11, Fujifilm X100VI) into locally exported Locket photos. |
-| **Custom Home Widget Corner Radius** | Adjusts the Home Screen Locket widget rounding cleanly between sharp 8dp cards and pill-soft 40dp frames. |
-| **Custom Image Widget Frame Uploader** | Lets you pick any custom PNG or JPG image from your gallery to wrap Locket moments and widget frames. |
-| **Custom Streak Counter Spoofer** | Overrides local streak configuration and dynamic streak badge counts with your chosen custom streak number. |
-| **Daily Creative Photo Prompt Spark** | Shows an optional daily bilingual creative photography prompt inside the Hub to inspire fresh moments. |
-| **EXIF &amp; GPS Photo Privacy Scrubber** | Automatically strips GPS coordinates and camera model EXIF metadata from outgoing moments before upload. |
-| **Exact Timestamps, Caption Copy &amp; Keep Awake** | Replaces vague relative times with exact clock/date timestamps, enables long-press caption copy, and keeps the screen awake while browsing. |
-| **Foldable Cover Screen &amp; Compact Viewfinder** | Adapts camera viewfinder spacing and control margins automatically for foldable cover screens, compact phones, and split-screen windows. |
-| **Forced-Update Skip &amp; Email Sign-In** | Skips forced version-wall prompts on patched builds and always shows the direct Email sign-in button on login. |
-| **Freehand Doodle &amp; Privacy Mosaic Editor** | Draws freehand ink annotations and pixelates sensitive faces, plates, or text with adjustable privacy mosaic blocks before sending. |
-| **Friend Mute, Retract Sent &amp; Secret Moment Vault** | Locally hides selected friends from feed, mutes per-friend alerts, unlocks retract/unsend on sent items, and adds offline moment search &amp; biometric vault. |
-| **Front-Camera Warm Ring-Light Fill** | Projects a soft peach-warm perimeter ring light around the front viewfinder for flattering low-light selfies. |
-| **GPU Video Filters &amp; Retro Stamp Sync** | Syncs your active GPU film filter, retro quartz date stamp, and no-crop aspect fit seamlessly onto recorded videos. |
-| **Gallery Still-Photo Upload &amp; Flash Swap** | Uploads existing still photos straight from your gallery with optional Flash-to-Gallery button swap and auto-shutter handoff. |
-| **Ghost Friends Radar &amp; Locket Wrapped Studio** | Tracks inactive friend activity offline, builds Locket Wrapped stats &amp; charts, and exports Polaroid 3x3 / 9:16 / 35mm Bestie Collage posters. |
-| **Global Custom .ttf/.otf Font Studio** | Applies 8 curated fonts or imported .ttf/.otf files, bold weight, and 85%–125% UI text scaling live across Locket Compose 2.2.3+ UI, widgets, and captions.<br><sub>Options: Default global app font, Crisp bold weight, UI text size scale (%)</sub> |
-| **Gold Accent Palette, AMOLED &amp; Backdrop Blur** | Live Native 2.2.3+ Jetpack Compose &amp; RN theming: 12 WCAG Gold/accent swatches + custom #HEX, true-black AMOLED + 10 curated dark backdrops, 5 card/chat surface styles, Android 12+ backdrop blur, and local self star badge.<br><sub>Options: Dark backdrop theme (or #RRGGBB), Card &amp; chat surface style, Gold &amp; brand accent color (or #RRGGBB)</sub> |
-| **Gradient &amp; Glass Caption Pill Studio** | Brings WebApp-style custom gradient, neon, and liquid-glass caption pills with emoji prefixes directly into Locket. |
-| **Hardware H.264 Boomerang &amp; Photo Reels** | Encodes smooth hardware H.264 boomerang loops and multi-photo kinetic slideshow reels ready to send directly to Locket. |
-| **Hide Upsells, Rollcall &amp; Streak Nudge Banners** | Declutters your feed by hiding Gold referral banners, Rollcall prompts, friend recommendation cards, and daily streak nudges. |
-| **High-Clarity Media &amp; 92% JPEG Upload** | Upgrades photo resolution, 92% JPEG clarity, 1080p video capture bitrate/duration, and forces clean JPEG encoding.<br><sub>Options: Photo upload size (px), Photo JPEG quality (%), Video recording resolution, +1 more</sub> |
-| **History Emoji Reactions &amp; Custom Quick-React** | Restores history emoji reactions, preserves smooth reaction particle animations on Native 2.2.3+ &amp; RN, and lets you customize your pinned quick-react emoji bar.<br><sub>Options: Custom quick-react emojis</sub> |
-| **Hold-to-Torch LED &amp; Viewfinder Mic Mute** | Enables continuous hold-to-torch LED lighting on the camera icon plus a 1-tap microphone mute toggle during video capture. |
-| **Home Widget Clock &amp; Weather Mini-HUD** | Renders a compact time and temperature pill in the corner of your Home Screen Locket widget. |
-| **Home Widget Scheduler, Minimal &amp; VIP Slideshow** | Configures 1–720m widget sync interval with battery throttle, clean frameless minimal widget mode, and VIP home slideshow frames.<br><sub>Options: Widget sync interval (min), VIP Widget frame style</sub> |
-| **Instant Shutter &amp; Snapshot Fallback** | Cuts camera shutter latency, adds fast preview snapshot fallback on slow HAL devices, and prevents accidental double-shutter captures. |
-| **Integrity Attestation &amp; TLS Pinning Guard** | Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass. |
-| **Interactive 0.5x–5x Zoom Bar &amp; Tap Stops** | Keeps the optical zoom pill always visible with hardware-clamped 0.5x–5x tap stops and a smooth interactive zoom picker.<br><sub>Options: Zoom tap stops</sub> |
-| **Interactive Sticker &amp; PNG Cutout Editor** | Places, drags, pinches, and rotates custom stickers and transparent PNG cutouts right on top of your Locket canvas. |
-| **Landscape Viewfinder &amp; Home Gallery Preview** | Unlocks smooth landscape camera orientation rotation and shows your latest camera-roll thumbnail directly on the home viewfinder. |
-| **Live Focus Peaking &amp; Sharpness Assist** | Highlights crisp in-focus edges in the camera viewfinder so close-up and night shots stay razor sharp. |
-| **Live Remote Config Flag Explorer** | Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket Aurora Settings. |
-| **Live Viewfinder Pro Color Tone Lab** | Adjusts color temperature, contrast, saturation, film fade, and live LUT preview directly on the Locket camera pipeline. |
-| **Local Offline Camera Drafts Vault** | Saves unfinished photo/caption drafts locally with optional auto-archiving so you can polish and send them later. |
-| **Locket Core &amp; Aurora Hub** | Firebase Release Signature Compatibility + Aurora v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios &amp; Undo, Safe Mode, Live Hook Health, Crash Flight Recorder &amp; Portable .kxprof Backup). |
-| **Locket Gold Suite &amp; Anytime Message Retract** | Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window. |
-| **Locket Play Store update shield** | [Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app |
-| **Locket custom app name** | [Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket Aurora / Locket Gold) without changing package ID<br><sub>Options: Launcher app name, Side-by-side clone package ID</sub> |
-| **Manual Kelvin White-Balance Tuner** | Fine-tunes camera warmth and coolness continuously from 2500K tungsten to 8500K crisp daylight. |
-| **Memories Calendar, Streak Guard &amp; Send Queue** | Browse saved moments on a visual Memories calendar with favorites, daily streak guard reminders, and a scheduled Locket send queue. |
-| **Moment Capture Timestamp Spoofer** | Lets you pin a custom HH:mm time or apply an hour offset to retro date stamps and time overlay badges. |
-| **Moment Recall Vault, Unsent Chat &amp; Screenshot** | Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots. |
-| **Motion Photo Live-Video Extractor** | Detects Google/Samsung/Xiaomi Motion Photos picked from the gallery, extracts the embedded MP4 stream, and stages it as a video moment. |
-| **Native UI Polish &amp; Upload Size HUD** | Adds live JPEG/MP4 upload payload size HUD diagnostics and native UX polish toggles (QR tooltips, username suggestions, festive icon). |
-| **No-Crop Gallery Blur Fit &amp; Polaroid Frame** | Fits vertical and wide gallery photos cleanly inside square Locket frames with blurred backdrop padding or classic Polaroid borders. |
-| **On This Day Offline Memory Deck** | Surfaces saved Locket photos from this exact day in previous months or years offline in a scrollable memory deck. |
-| **One-Handed Reachability Shutter Shift** | Shifts the shutter and zoom bar comfortably toward the left or right thumb for effortless one-handed capture. |
-| **One-Tap Close-Friend Send Circles** | Saves named recipient circles locally so you can select close friends, partner, or family in a single tap. |
-| **Optical 0.5x Fisheye, Bokeh &amp; Auto-HDR FX** | Simulates 0.5x fisheye wide-angle distortion, creamy optical lens bokeh, and balanced local Auto-HDR tone mapping. |
-| **Optical Lens Vignette &amp; Soft Edge Glow** | Applies subtle radial optical lens falloff and soft peripheral glow to draw focus toward the subject. |
-| **Per-Friend Custom Widget Border Palette** | Color-codes your Home Screen Locket widget border automatically based on which friend sent the latest moment. |
-| **Poll, Streak, Live Badges &amp; Music/Weather Spoofer** | Adds interactive Poll/Streak/Zodiac caption cards, live battery/love-days/music photo badges, custom Now-Playing Music &amp; 12-Zodiac spoofers, reliable Weather/Location spoofing, and offline caption/music history. |
-| **Private Only-Me Journal Posting Mode** | Adds a one-tap Only-Me privacy mode in Apex Studio to keep personal daily photo logs strictly private. |
-| **Pro Exposure EV, Focus Ring &amp; Night Boost** | Adds live viewfinder EV exposure slider, tap focus ring HUD, low-light night boost, smooth autofocus, and optical distortion correction. |
-| **Quiet-Hours Notification DND Scheduler** | Silences non-VIP Locket push chimes automatically during your configured night or study quiet hours. |
-| **Real-Time GPU Film Filters &amp; Recipe Book** | 15 real-time GPU iOS/film viewfinder filters, Fujifilm-style Film Recipe Book (8 curated looks + .kxfilm share codes), Pro-Mist glow, Leica frames, and Laplacian Best-Shot sharpness ranker.<br><sub>Options: Default live camera filter, Filter blend intensity (%)</sub> |
-| **Rear Camera Default &amp; Unmirrored Selfie** | Optionally launches directly onto the rear lens and unmirrors front-camera selfies so text reads naturally. |
-| **Recents Thumbnail &amp; Lockscreen Push Shield** | Blanks Locket previews in Android Recents and redacts sender/caption content on lockscreen push notifications. |
-| **Retro Film Date Stamp &amp; EXIF Signature** | Stamps authentic quartz film dates and real EXIF lens/focal-length/ISO camera signatures onto captured moments.<br><sub>Options: Date stamp style, Date stamp corner, Date stamp LED color</sub> |
-| **Selfie Screen Flash &amp; Viewfinder Brightness** | Adds a warm/cool soft-box front screen flash for low-light selfies and automatic viewfinder brightness boost. |
-| **Settings Contact &amp; PII Masker** | Masks personal email addresses and phone numbers in Settings and exported diagnostics so screenshots stay private. |
-| **Silent Shutter &amp; Mechanical Shutter Sounds** | Silences forced OEM shutter sounds or plays crisp mechanical film-camera shutter audio profiles (Leica / Nikon / Polaroid). |
-| **Smart Gallery Video Trimmer &amp; Compressor** | Trims long gallery videos up to 60 seconds and compresses them under Locket's 6 MiB upload budget automatically. |
-| **Smart Locket Storage Quota &amp; Auto-Cleaner** | Prunes stale temporary thumbnails older than 7 days automatically while strictly preserving login and Vaults. |
-| **Smart Quick-Fill Caption Chips** | Provides one-tap chips to insert Now Playing music, current time, battery level, or location/weather into captions. |
-| **Smart Widget Night &amp; Low-Battery Guard** | Pauses background widget refreshes during sleeping hours (00:00–06:00) or when battery drops below 15%. |
-| **Smooth Camera UI &amp; Photo Resolution Cap** | Boosts viewfinder UI frame smoothness and lets you cap high-megapixel camera captures for fast, crisp uploads. |
-| **Soft-Skin &amp; Portrait Glow Enhancer** | Applies an adjustable natural soft-skin smoothing and warm portrait lighting pass to captured Locket photos. |
-| **Split-Screen &amp; Freeform Multi-Window** | Enables Android split-screen, freeform, and foldable multi-window support across Locket activities. |
-| **Stealth Moment &amp; Chat Ghost Mode** | Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control. |
-| **Synced Music Lyrics Photo Card** | Overlays live synced song lyrics onto captured Locket moments when Apple Music, Spotify, or YouTube Music is playing. |
-| **Thermal-Aware Long-Video Bitrate Shield** | Adapts 30s–60s video encoder bitrate automatically when device temperature rises to prevent frame drops. |
-| **Video Slow-Mo, 2x Speed, BGM &amp; Voice FX** | Controls video export speed (slow-motion / 2x), mute audio export, fun Voice FX presets, and custom MP3/M4A background music mixing. |
-| **Vietnamese Viral &amp; Seasonal Caption Packs** | Adds curated caption presets, keeps holiday/seasonal overlays unlocked year-round, and includes the Vietnamese viral caption pack. |
-| **Volume-Key Zoom, Self-Timer &amp; Remote Shutter** | Binds hardware volume buttons to optical zoom or capture, adds a 1–60s self-timer, Bluetooth headset remote shutter, and shake gestures.<br><sub>Options: Volume rocker action, Default self-timer (s)</sub> |
-| **Watermark-Free Moment &amp; Clean Share Downloads** | Downloads any photo or MP4 video moment directly in full quality without Locket share watermarks. |
-| **Wi-Fi-Only Deferred HD Upload Guard** | Automatically steps down cellular upload bitrate on 4G/5G while preserving full HD quality over Wi-Fi. |
-| **Widget Privacy Blur, Quick Tiles &amp; Encrypted Backup** | Adds tap-to-shuffle &amp; privacy blur on home widgets, Quick Settings tiles, launcher shortcuts, and encrypted .zaxor backup. |
-| **Zero-Recrop Square Video Passthrough** | Preserves crisp square video quality without destructive double-recropping or aggressive re-compression. |
-| **iOS-Smooth History &amp; 120Hz FlashList Gallery** | Unlocks fluid iOS-style history scrolling, 120Hz FlashList grid rendering, and expanded 60-month history cache &amp; friend limits. |
+| **Locket 120Hz Refresh &amp; Awake Engine** | Locks preferred high display refresh rates, keeps the screen awake on camera, and optionally mutes haptics. |
+| **Locket AMOLED &amp; Glass Backdrop Studio** | Applies pure OLED black system bars, frosted glass surfaces, and custom gold/accent palettes. |
+| **Locket Ad-Free History &amp; Nimbus Shield** | Blocks Nimbus ad SDK initialization in Locket 2.6.0 so history and friend feeds remain ad-free. |
+| **Locket Analog Film Filters &amp; Grain Lab** | Adds curated analog film presets (Classic, CineStill, Pastel, Noir) and organic 35mm film grain. |
+| **Locket Aurora Control Hub** | Installs Firebase release signature compatibility, exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF).<br><sub>Options: Release Signing SHA-1</sub> |
+| **Locket Biometric &amp; PIN Vault Lock** | Locks Locket behind a local PIN gate when returning from background with panic blur protection. |
+| **Locket CameraX Zoom Stops &amp; Bar** | Adds customizable 0.5x–5x tap zoom stops and smooth CameraX zoom transitions. |
+| **Locket Catch-Up Deck &amp; Annual Rewind** | Unlocks Catch-Up recap decks, On This Day offline memories, and monthly/annual rewind summaries. |
+| **Locket Custom 3D LUT Color Grading** | Applies local .cube 3D LUT color grading profiles alongside Kelvin warmth and contrast tuning. |
+| **Locket Custom Launcher Label** | Changes Locket's home-screen launcher label at patch time.<br><sub>Options: Launcher label</sub> |
+| **Locket Custom Quick Emoji Reactions** | Customizes the quick-reaction emoji bar and preserves animated reaction bursts in history. |
+| **Locket Doodle Mosaic &amp; Sticker Studio** | Provides freehand doodle drawing, privacy mosaic blur brushes, and PNG sticker overlays. |
+| **Locket Dual-Lens PiP &amp; Photobooth Mode** | Combines dual-camera PiP layouts, 35mm half-frame diptychs, and 4-frame photobooth strips. |
+| **Locket EXIF &amp; GPS Metadata Scrubber** | Losslessly strips GPS coordinates, camera serials, and EXIF metadata before photo upload. |
+| **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
+| **Locket Endless Captions &amp; 24/7 Overlays** | Removes local caption length ceilings and keeps weather, location, music, and mood overlays available anytime. |
+| **Locket Exact Timestamps &amp; Text Copy** | Shows exact HH:mm:ss capture timestamps on moments and enables copying any caption or bio text. |
+| **Locket Exposure EV &amp; Focus Ring HUD** | Exposes live exposure compensation controls, focus reticle feedback, and low-light boost. |
+| **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
+| **Locket Friend Mute, Lookup &amp; Quiet DND** | Mutes per-friend streak nudges, schedules quiet-hours DND, and enhances @username lookup. |
+| **Locket Gallery Photo &amp; Video Importer** | Imports gallery photos, MP4 clips, and Motion Photo videos with optional no-crop framing. |
+| **Locket Global Custom Font Studio** | Applies custom .ttf/.otf typefaces and live font scaling across Locket screens. |
+| **Locket High-Clarity 92% JPEG Pipeline** | Raises capture photo clarity and preserves crisp 92% JPEG upload encoding. |
+| **Locket Instant Zero-Lag Shutter** | Reduces camera shutter response delay and guards against accidental double-taps. |
+| **Locket Landscape Capture &amp; Pocket Lock** | Allows landscape camera orientation and protects against accidental pocket shutter presses. |
+| **Locket Live Flag Lab** | Inspects and overrides local Remote Config flags live inside the Aurora Control Hub without re-patching. |
+| **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
+| **Locket Minimal &amp; Privacy Blur Widget** | Adds privacy blur, AMOLED night dimming, and clean caption-free home-screen widgets. |
+| **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
+| **Locket Multi-Window &amp; Foldable Mode** | Enables Android split-screen, freeform windows, and compact foldable layouts across all Locket activities. |
+| **Locket Offline Camera Drafts Vault** | Stores unfinished camera drafts offline and queues scheduled sends locally. |
+| **Locket Play Store Update Shield** | Raises the APK versionCode so Google Play Store never auto-overwrites your patched Locket build. |
+| **Locket Quick Tile &amp; Shortcut Launcher** | Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access. |
+| **Locket Rear Lens Default &amp; True Selfie** | Defaults viewfinder startup to the rear camera and keeps front-camera selfies unmirrored. |
+| **Locket Recents Veil &amp; Push Privacy** | Applies FLAG_SECURE in Recent Apps and masks sender previews on lockscreen push notifications. |
+| **Locket Retro Date Stamp &amp; EXIF Badge** | Stamps vintage quartz film dates and optional camera model signatures onto captured moments. |
+| **Locket Screenshot Unblock &amp; PII Masker** | Allows screenshots cleanly and masks personal email and phone rows inside Settings. |
+| **Locket Seasonal &amp; Viral Caption Packs** | Provides quick-fill holiday, seasonal, and Vietnamese viral caption templates plus aesthetic story cards. |
+| **Locket Selfie Screen Fill Light** | Adds warm front-screen fill light for night selfies and boosts outdoor viewfinder brightness. |
+| **Locket Silent Capture &amp; Shutter Sounds** | Intercepts MediaActionSound shutter tones so captures stay silent or use subtle click profiles. |
+| **Locket Stealth Moment &amp; Chat Ghost** | Suppresses moment view and typing beacons and supports private Only-Me journal posting. |
+| **Locket TLS Pinning &amp; Integrity Guard** | Optionally bypasses OkHttp CertificatePinner and Play Integrity checks for local inspection. |
+| **Locket Torch Hold &amp; Viewfinder Mic Mute** | Keeps the rear LED torch on while framing and provides a quick microphone mute switch for video. |
+| **Locket Video Passthrough &amp; Audio FX** | Preserves square video streams without forced re-crop and adds slow-mo, 2x speed, and mute tools. |
+| **Locket Viewfinder Grid &amp; Horizon Level** | Overlays 3x3 / golden-ratio composition grids and a real-time tilt horizon indicator. |
+| **Locket Volume Shutter &amp; Self-Timer** | Maps hardware volume keys to shutter or zoom and adds 3s/5s/10s self-timer countdowns. |
+| **Locket Watermark-Free Clean Downloader** | Saves full-resolution moments, avatars, and VIP friend posts cleanly without watermarks. |
+| **Locket Wi-Fi Autoplay &amp; Storage Guard** | Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup. |
+| **Locket Widget Refresh &amp; Battery Guard** | Throttles background home-widget refresh intervals and pauses refreshes during night/low-battery windows. |
+| **Locket Zero-Telemetry &amp; Sentry Blocker** | Disables AppsFlyer attribution, Sentry crash uploaders, and background analytics beacons. |
 
 ---
 

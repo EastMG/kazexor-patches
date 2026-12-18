@@ -58,9 +58,9 @@
 - **Provenance Summary:** Independent KazeXor implementation targeting 459.0.0.50.69 (6-activity BrowserLite router, location shield, lossless JPEG EXIF scrubber, Tigon media vault).
 - **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
-### 11. Locket Widget (`com.locket.Locket` · `2.6.0` · 103 patches · `VERIFIED_UPSTREAM_DERIVED`)
-- **Provenance Summary:** HBC v96 foundation and 10 Wave-9/accent/lookup components derived from RyuuseiAkira/locket-patches and toidicakhia/morphe-app-patches (GPL-3.0; PR #69, @34a226fd), combined with original KazeXor native 2.x Compose bridge, Coil 3 cache, Camera/LUT/Photobooth studios. 10 unimplemented stub registrations removed.
-- **Attributed Upstream Repositories:** [RyuuseiAkira/locket-patches](https://github.com/RyuuseiAkira/locket-patches), [toidicakhia/morphe-app-patches](https://github.com/toidicakhia/morphe-app-patches)
+### 11. Locket Widget (`com.locket.Locket` · `2.6.0` · 50 patches · `VERIFIED_INDEPENDENT`)
+- **Provenance Summary:** Independent KazeXor Native 2.6.0 implementation built from scratch for `com.locket.Locket` (versionCode 684): pure Kotlin/Compose/CameraX/OkHttp3/Firebase DEX hooks, Aurora v6.0 Control Hub, lossless JPEG EXIF scrubber, Nimbus/AppsFlyer/Sentry blockers, and 55+ offline localization. All legacy Hermes HBC v96 and upstream-derived Locket files were completely removed.
+- **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
 ### 12. Netflix (`com.netflix.mediaclient` · `9.96.1 build 16 74920` · 50 patches · `VERIFIED_UPSTREAM_DERIVED`)
 - **Provenance Summary:** 10 playback/tamper/category patch & extension files derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0); native/kxguard/ (libkxguard.so), kazexor_genre_catalog.json, and player studios are original KazeXor implementations.

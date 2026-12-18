@@ -19,7 +19,7 @@ Prior revisions improperly appended KazeXor-specific GPL-3.0 Section 7(b) and 7(
 | :--- | :--- | :---: | :--- |
 | KazeXor original code (`shared-ui`, `native/kxguard`, original patches) | `GPL-3.0-or-later` | Yes | Standard GPL-3.0-or-later headers; no §7(b)/(c) clauses. |
 | Morphe Patcher & Morphe Patches (`MorpheApp/*`) | `GPL-3.0` + Morphe §7(c) | Yes | Morphe §7(c) Project Name Restriction preserved verbatim in `NOTICE`. |
-| Upstream GPL-3.0 Morphe/ReVanced patch suites (`Nezumi-2711`, `zeldrisho`, `RyuuseiAkira`, `toidicakhia`, `semicoloncolonel`, `Akash-Sriram`, `bearinmindcat`, `lokesh-sparrow`, `SysAdminDoc`, `ShindouAris`, `mnhqngl`, `spicetify`, `Allvoid`, etc.) | `GPL-3.0` | Yes | Restored upstream source attribution + `Modified by https://github.com/k4z3x0r/kazexor-patches` (GPL-3.0 §5(a)) across all 340 derived files. |
+| Upstream GPL-3.0 Morphe/ReVanced patch suites (`Nezumi-2711`, `zeldrisho`, `semicoloncolonel`, `Akash-Sriram`, `bearinmindcat`, `lokesh-sparrow`, `SysAdminDoc`, `ShindouAris`, `mnhqngl`, `spicetify`, `Allvoid`, etc.) | `GPL-3.0` | Yes | Restored upstream source attribution + `Modified by https://github.com/k4z3x0r/kazexor-patches` (GPL-3.0 §5(a)) across all 340 derived files. |
 | `QWEA0/Liquid-Glass-Android` (`LiquidGlassView.java`, `MessengerLiquidGlassView.java`) | `MIT` | Yes (one-way into GPL-3.0) | Restored verbatim MIT license text and `Copyright (c) 2025-2026 pandadog` + `Modified by` in both active files. |
 | `MorpheApp/MicroG-RE` | `Apache-2.0` | Yes (compatible with GPL-3.0) | Credited in `NOTICE`, `THIRD_PARTY_NOTICES.md`, `docs/UPSTREAM.md`. |
 | `ClearURLs/Rules` | `LGPL-3.0` | Yes | Credited as tracking-parameter reference taxonomy. |

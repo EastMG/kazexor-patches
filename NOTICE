@@ -80,15 +80,6 @@ Zalo (com.zing.zalo):
 - ElectroHeavenVN/morphe-patches (https://github.com/ElectroHeavenVN/morphe-patches, GPL-3.0)
 - amarinne/zalo-patch, longkrichamp-sketch/ZaloX, ncdai/zadark (MPL-2.0 reference only)
 
-Locket Widget (com.locket.Locket):
-- RyuuseiAkira/locket-patches (https://github.com/RyuuseiAkira/locket-patches, GPL-3.0):
-  Core Locket HBC v96 patch foundation, settings, Gold/camera/privacy/history/widget
-  patches, bulk save, chat export, and RC explorer (@ee5b2ef4).
-- toidicakhia/morphe-app-patches (https://github.com/toidicakhia/morphe-app-patches, GPL-3.0):
-  AlwaysShowZoomButtonPatch (PR #69), KeepHolidayCaptionsPatch, CustomGoldColorPatch,
-  KeepReactionAnimationsPatch (@34a226fd), ShowEmailLoginPatch, UsernameLookupBypassPatch,
-  Wave9HermesRewriter, LocketAccentColorEngine, LocketUsernameLookup, LocketCustomFontManager.
-
 Netflix (com.netflix.mediaclient):
 - semicoloncolonel/mobile-morphe-patches (https://github.com/semicoloncolonel/mobile-morphe-patches,
   GPL-3.0): HiddenCategoriesPatch, AutoSkipPatch, BackgroundPlaybackPatch,
