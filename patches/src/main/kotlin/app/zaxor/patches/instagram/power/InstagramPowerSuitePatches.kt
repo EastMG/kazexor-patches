@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/instagram/power/InstagramPowerSuitePatches.kt
 // Kotlin / Morphe Patcher / 5 Clean-Room Flagship Instagram Power Patches (HD Saver, Reels Speed/Story Freeze, Action Guard, Copy/Translate, Recalled DM Vault)
@@ -60,19 +56,6 @@ val instagramAccidentalActionGuardPatch = bytecodePatch(
     dependsOn(instagramSettingsHubPatch)
     extendWith(EXTENSION_FILE)
     execute { markInstagramFeatureApplied(InstagramFeatureId.ACCIDENTAL_ACTION_GUARD) }
-}
-
-@Suppress("unused")
-val instagramCopyAndTranslatePatch = bytecodePatch(
-    name = "Instagram Bio, Comment Copy & Inline Translator",
-    description = "Experimental registration only. No runtime behavior or in-app switch is available in this build.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_STUDIOS)
-    dependsOn(instagramSettingsHubPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markInstagramFeatureApplied(InstagramFeatureId.COPY_TRANSLATE_STUDIO) }
 }
 
 @Suppress("unused")

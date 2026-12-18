@@ -1,4 +1,28 @@
-## [1.158.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0...v1.158.0) (2026-12-18)
+## [1.158.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.4...v1.158.0-dev.5) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **messenger:** keep Aurora launcher shortcut alive across OriginOS 7 / Android 17 pauses ([#172](https://github.com/k4z3x0r/kazexor-patches/issues/172)) ([6b518e9](https://github.com/k4z3x0r/kazexor-patches/commit/6b518e94c73124ceca0a74099032854ef94925e4))
+
+## [1.158.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.3...v1.158.0-dev.4) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **spotify,facebook:** fix HyperOS launcher widget stall ([#323](https://github.com/k4z3x0r/kazexor-patches/issues/323)) and profile search tap hijacking ([#322](https://github.com/k4z3x0r/kazexor-patches/issues/322)) ([986ea7a](https://github.com/k4z3x0r/kazexor-patches/commit/986ea7aadf73fcb7593fe6b02cefa964c6e29d2b))
+
+## [1.158.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.2...v1.158.0-dev.3) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **photos,zalo:** prevent settings overlay on sub-screens ([#317](https://github.com/k4z3x0r/kazexor-patches/issues/317)) and harden Zalo menu context/dismiss across R8 renames ([#314](https://github.com/k4z3x0r/kazexor-patches/issues/314)) ([acd6688](https://github.com/k4z3x0r/kazexor-patches/commit/acd66888cee98fe1194317cc8029e13fc2851541))
+
+## [1.158.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.1...v1.158.0-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **zalo,duolingo:** fix Aurora smart filter chips ([#311](https://github.com/k4z3x0r/kazexor-patches/issues/311)), Quick-Hub dock overlap ([#312](https://github.com/k4z3x0r/kazexor-patches/issues/312)), and Duolingo startup hang ([#296](https://github.com/k4z3x0r/kazexor-patches/issues/296)) ([361bda2](https://github.com/k4z3x0r/kazexor-patches/commit/361bda2df55716a1d1db020187f1f981d420f321))
+
+## [1.158.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0...v1.158.0-dev.1) (2026-12-18)
 
 ### ✨ New Features
 

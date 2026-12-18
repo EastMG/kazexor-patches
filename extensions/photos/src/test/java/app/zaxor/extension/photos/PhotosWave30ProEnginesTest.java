@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/photos/src/test/java/app/zaxor/extension/photos/PhotosWave30ProEnginesTest.java
 
@@ -150,6 +146,10 @@ public class PhotosWave30ProEnginesTest {
     public void recoveryAndCloudBackupCounter_workCorrectly() {
         assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivity"));
         assertTrue(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.SettingsActivityV2"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.backup.settings.FolderBackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.backup.settings.BackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.AutoBackupSettingsActivity"));
+        assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.settings.DeviceFoldersActivity"));
         assertFalse(PhotosWindowController.isStockPhotosSettingsClass("app.zaxor.extension.photos.PhotosSettingsActivity"));
         assertFalse(PhotosWindowController.isStockPhotosSettingsClass("com.google.android.apps.photos.home.HomeActivity"));
 

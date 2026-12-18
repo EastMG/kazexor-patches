@@ -1,10 +1,6 @@
 /*
- * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
- * Any redistribution, fork, or derivative work MUST preserve this notice
- * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosWindowController.java
 // Java / Android API 26+ / Lean AMOLED, Cached 120Hz Thermal Guard, Viewer Brightness, Keep Screen On, OLED Dimmer, Double-Back, Floating X0R Pill & Symlink-Safe Cache Cleaner
@@ -1181,9 +1177,11 @@ public final class PhotosWindowController {
     static boolean isStockPhotosSettingsClass(String className) {
         if (className == null || className.isEmpty()) return false;
         if (className.endsWith("PhotosSettingsActivity")) return false;
-        return className.contains("SettingsActivity")
-                || className.contains("PreferenceActivity")
-                || className.contains(".settings.");
+        int lastDot = className.lastIndexOf('.');
+        String simpleName = lastDot >= 0 ? className.substring(lastDot + 1) : className;
+        return "SettingsActivity".equals(simpleName)
+                || "SettingsActivityV2".equals(simpleName)
+                || "PreferenceActivity".equals(simpleName);
     }
 
     static String buildSettingsEntrySubtitle(
@@ -1379,6 +1377,7 @@ public final class PhotosWindowController {
             attachExclusiveSettingsEntry(activity);
             return;
         }
+        app.zaxor.aurora.AuroraExclusiveSettingsEntry.detachFromActivity(activity);
         applyHomeCloudCounterPill(activity, vg, isHome);
         boolean want = isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_SETTINGS_PILL);
         if (!want) {
