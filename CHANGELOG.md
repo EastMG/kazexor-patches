@@ -1,3 +1,9 @@
+## [1.158.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.1...v1.158.0-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **zalo,duolingo:** fix Aurora smart filter chips ([#311](https://github.com/k4z3x0r/kazexor-patches/issues/311)), Quick-Hub dock overlap ([#312](https://github.com/k4z3x0r/kazexor-patches/issues/312)), and Duolingo startup hang ([#296](https://github.com/k4z3x0r/kazexor-patches/issues/296)) ([361bda2](https://github.com/k4z3x0r/kazexor-patches/commit/361bda2df55716a1d1db020187f1f981d420f321))
+
 ## [1.158.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0...v1.158.0-dev.1) (2026-12-18)
 
 ### ✨ New Features
