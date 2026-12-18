@@ -5,126 +5,32 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 18,
-    "totalPatches": 794,
+    "totalApplications": 2,
+    "totalPatches": 115,
     "upstreamDerivedSourceFiles": 198,
     "removedApplications": [
+      "com.alphainventor.filemanager",
       "com.amazon.mp3",
-      "com.alphainventor.filemanager"
+      "com.booking",
+      "com.cloudflare.onedotonedotonedotone",
+      "com.duolingo",
+      "com.facebook.katana",
+      "com.facebook.lite",
+      "com.facebook.orca",
+      "com.google.android.apps.maps",
+      "com.google.android.apps.photos",
+      "com.instagram.android",
+      "com.instagram.barcelona",
+      "com.netflix.mediaclient",
+      "com.reddit.frontpage",
+      "com.soundcloud.android",
+      "com.spotify.music",
+      "com.tinder",
+      "com.waze"
     ],
     "removedNoOpStubPatches": 144
   },
   "applications": [
-    {
-      "slug": "booking",
-      "appName": "Booking",
-      "packageName": "com.booking",
-      "targetVersion": "71.8.1",
-      "patchCount": 20,
-      "classification": "VERIFIED_ORIGINAL",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Original KazeXor implementation targeting 71.8.1 (BookingTravelStudio 35-currency converter, VAT/tax calculator, full-screen Taxi Driver card, share URL sanitizer)."
-    },
-    {
-      "slug": "warp1111",
-      "appName": "1.1.1.1 WARP",
-      "packageName": "com.cloudflare.onedotonedotonedotone",
-      "targetVersion": "6.38.12",
-      "patchCount": 5,
-      "classification": "VERIFIED_ORIGINAL",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Original KazeXor implementation targeting 6.38.12 (Warp1111TraceStudio /cdn-cgi/trace POP inspector, accidental disconnect guard, OLED studio). Physical device verified."
-    },
-    {
-      "slug": "duolingo",
-      "appName": "Duolingo",
-      "packageName": "com.duolingo",
-      "targetVersion": "6.109.5",
-      "patchCount": 14,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 6.109.5 (DuolingoStudyStudio script magnifier, LoudnessEnhancer, Pomodoro HUD, ad/telemetry shield)."
-    },
-    {
-      "slug": "facebook",
-      "appName": "Facebook",
-      "packageName": "com.facebook.katana",
-      "targetVersion": "591.1.0.61.56",
-      "patchCount": 10,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 591.1.0.61.56 (non-clone permission coexistence, Vivo badge sync, BrowserLite router, telemetry guard)."
-    },
-    {
-      "slug": "fblite",
-      "appName": "Facebook Lite",
-      "packageName": "com.facebook.lite",
-      "targetVersion": "543.0.0.6.108",
-      "patchCount": 50,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 543.0.0.6.108 (primary-DEX telemetry shield, BrowserLite router, Reels/media/font studios)."
-    },
-    {
-      "slug": "messenger",
-      "appName": "Messenger",
-      "packageName": "com.facebook.orca",
-      "targetVersion": "590.0.0.61.199",
-      "patchCount": 200,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "maps",
-      "appName": "Google Maps",
-      "packageName": "com.google.android.apps.maps",
-      "targetVersion": "26.50.01.1037654286",
-      "patchCount": 50,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "photos",
-      "appName": "Google Photos",
-      "packageName": "com.google.android.apps.photos",
-      "targetVersion": "8.4.0.1038368332",
-      "patchCount": 35,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "instagram",
-      "appName": "Instagram",
-      "packageName": "com.instagram.android",
-      "targetVersion": "459.1.0.56.68",
-      "patchCount": 116,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 459.1.0.56.68 (ecosystem feature concepts credited in UPSTREAM.md). All 134 unimplemented DEFERRED_REGISTRATION stub patches removed."
-    },
-    {
-      "slug": "threads",
-      "appName": "Threads",
-      "packageName": "com.instagram.barcelona",
-      "targetVersion": "459.0.0.50.69",
-      "patchCount": 19,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 459.0.0.50.69 (6-activity BrowserLite router, location shield, lossless JPEG EXIF scrubber, Tigon media vault)."
-    },
     {
       "slug": "locket",
       "appName": "Locket Widget",
@@ -135,72 +41,6 @@
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
       "evidence": "Independent KazeXor Native 2.6.0 implementation built from scratch for com.locket.Locket (versionCode 684): pure Kotlin/Compose/CameraX/OkHttp3/Firebase DEX hooks, Aurora v6.0 Control Hub, lossless JPEG EXIF scrubber, Nimbus/AppsFlyer/Sentry blockers, and 55+ offline localization. All legacy Hermes HBC v96 and upstream-derived Locket files were completely removed."
-    },
-    {
-      "slug": "netflix",
-      "appName": "Netflix",
-      "packageName": "com.netflix.mediaclient",
-      "targetVersion": "9.96.1 build 16 74920",
-      "patchCount": 50,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "reddit",
-      "appName": "Reddit",
-      "packageName": "com.reddit.frontpage",
-      "targetVersion": "2026.50.0",
-      "patchCount": 18,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 2026.50.0 (RedditFeedFilterStudio offline keyword/flair filter, clean media download, /s/ URL sanitizer)."
-    },
-    {
-      "slug": "soundcloud",
-      "appName": "SoundCloud",
-      "packageName": "com.soundcloud.android",
-      "targetVersion": "2026.12.04-release",
-      "patchCount": 11,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "spotify",
-      "appName": "Spotify",
-      "packageName": "com.spotify.music",
-      "targetVersion": "9.2.8.2987",
-      "patchCount": 49,
-      "classification": "PENDING_INDEPENDENT_REBUILD",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "All previously credited upstream-derived source files were removed on 2026-12-19 per owner directive pending independent rebuild (see removedComponents)."
-    },
-    {
-      "slug": "tinder",
-      "appName": "Tinder",
-      "packageName": "com.tinder",
-      "targetVersion": "17.47.0",
-      "patchCount": 14,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 17.47.0 (accidental Super-Like/Boost/Unmatch guard, mi<->km converter, share sanitizer). Physical device verified."
-    },
-    {
-      "slug": "waze",
-      "appName": "Waze",
-      "packageName": "com.waze",
-      "targetVersion": "5.30.0.0",
-      "patchCount": 18,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor implementation targeting 5.30.0.0 (WazeWindshieldHudOverlay mirrored OLED HUD, AdsNativeManagerBase shield, geo: bridge). Physical device verified."
     },
     {
       "slug": "zalo",
@@ -282,6 +122,28 @@
         "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt",
         "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "Owner directive: narrow repository strictly to Zalo and Locket; remove all other 16 applications and non-Zalo/non-Locket third-party sources.",
+      "applicationsRemoved": [
+        "com.booking",
+        "com.cloudflare.onedotonedotonedotone",
+        "com.duolingo",
+        "com.facebook.katana",
+        "com.facebook.lite",
+        "com.facebook.orca",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.photos",
+        "com.instagram.android",
+        "com.instagram.barcelona",
+        "com.netflix.mediaclient",
+        "com.reddit.frontpage",
+        "com.soundcloud.android",
+        "com.spotify.music",
+        "com.tinder",
+        "com.waze"
+      ]
     }
   ],
   "upstreamDerivedFiles": [
@@ -306,8 +168,7 @@
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches",
-        "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report\""
+        "https://github.com/Nezumi-2711/morphe-patches"
       ]
     },
     {
@@ -387,8 +248,7 @@
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches",
-        "https://help.zalo.me/\""
+        "https://github.com/Nezumi-2711/morphe-patches"
       ]
     },
     {
