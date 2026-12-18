@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T00:38:51",
-  "description": "## [1.158.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.157.0...v1.158.0-dev.1) (2026-12-18)\n\n### ✨ New Features\n\n* **zalo:** add direct Settings toggle to hide native Priority/Other bar ([#309](https://github.com/k4z3x0r/kazexor-patches/issues/309)) ([9a3f24c](https://github.com/k4z3x0r/kazexor-patches/commit/9a3f24cecce2ff9219ba37b21f74eca32b61bd7d))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.158.0-dev.1/patches-1.158.0-dev.1.mpp",
+  "created_at": "2026-12-18T03:46:56",
+  "description": "## [1.158.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.158.0-dev.1...v1.158.0-dev.2) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* **zalo,duolingo:** fix Aurora smart filter chips ([#311](https://github.com/k4z3x0r/kazexor-patches/issues/311)), Quick-Hub dock overlap ([#312](https://github.com/k4z3x0r/kazexor-patches/issues/312)), and Duolingo startup hang ([#296](https://github.com/k4z3x0r/kazexor-patches/issues/296)) ([361bda2](https://github.com/k4z3x0r/kazexor-patches/commit/361bda2df55716a1d1db020187f1f981d420f321))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.158.0-dev.2/patches-1.158.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.158.0-dev.1"
+  "version": "1.158.0-dev.2"
 }
