@@ -91,7 +91,7 @@
 
   <!-- Title & Tagline -->
   <text x="178" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="1.5" fill="url(#title-grad)">KAZEXOR PATCHES</text>
-  <text x="180" y="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#CBD5E1">100% Non-Root &amp; Clean-Room Android Research  ·  Spatial Glass UI  ·  Morphe Native</text>
+  <text x="180" y="150" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#CBD5E1">100% Non-Root Android Patch Ecosystem  ·  Spatial Glass UI  ·  Morphe Native</text>
 
   <!-- Modern Glass Pills -->
   <g transform="translate(180, 178)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600">
