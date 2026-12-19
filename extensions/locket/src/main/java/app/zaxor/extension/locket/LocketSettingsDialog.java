@@ -108,6 +108,8 @@ public final class LocketSettingsDialog {
             host.setBackground(AuroraGraphics.makeCanvasBackground(liveP));
             if (dialog.getWindow() != null) {
                 AuroraMotion.applyWindowChrome(dialog.getWindow(), liveP, liveCfg);
+                // The fullscreen dialog owns a separate Android window.
+                LocketRuntime.applyWindowPreferences(activity, dialog.getWindow());
             }
             host.addView(buildHubContent(activity, dialog, brand, liveP, vi, searchQuery, rebuildRef[0]));
         };
