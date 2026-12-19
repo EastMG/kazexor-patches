@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 2,
     "totalPatches": 115,
-    "upstreamDerivedSourceFiles": 198,
+    "upstreamDerivedSourceFiles": 201,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -126,7 +126,7 @@
         "https://github.com/mnhqngl/quang-patches",
         "https://github.com/ElectroHeavenVN/morphe-patches"
       ],
-      "evidence": "Core Zalo foundation and MicroG/Drive/LiquidGlass components derived from GPL-3.0/MIT community repositories (commit efc20d2c, ef7fd346) combined with original KazeXor Vietnamese studios (VietQR, Bill Splitter, Local AES-256-GCM .kxv Vault, Privacy Mosaic, Pure-Java Call Recorder, Aurora Hub)."
+      "evidence": "Core Zalo foundation and MicroG/Drive/LiquidGlass components derived from GPL-3.0/MIT community repositories (commit efc20d2c, ef7fd346) combined with original KazeXor Vietnamese studios (VietQR, Bill Splitter, Local AES-256-GCM .kxv Vault, Privacy Mosaic, Aurora Hub). The Java audio capture session and portions of the recalled-message implementation retain Nezumi-2711 lineage through the initial Zalo import."
     }
   ],
   "removedComponents": [
@@ -1794,6 +1794,30 @@
     },
     {
       "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/video/VideoAds.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Nezumi-2711/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/JavaAudioCaptureSession.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Nezumi-2711/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ZaloRecalledMessageKeeper.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Nezumi-2711/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/RecalledMessageVaultPatch.kt",
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [

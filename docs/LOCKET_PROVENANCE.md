@@ -53,7 +53,7 @@ Bỏ tùy chọn `--cache ../mpp-cache` nếu chỉ kiểm tra cây Git. Lệnh 
 
 So từ khai báo package đến cuối tệp với các mốc trong sổ nguồn gốc, bảy tệp khớp hoàn toàn. Ba tệp LocketAccentColorEngine.java, LocketUsernameLookup.java và Wave9HermesRewriter.kt chỉ khác một dòng chú thích mỗi tệp. CapCameraPhotoResolutionPatch.kt khác cả phần triển khai. Đây là so sánh giữa hai mốc KazeXor, không phải phép đo mức sao chép từ dự án khác. Ghi công bổ sung trong ghi chú phát hành không thay đổi mã hoặc tệp nhị phân cũ.
 
-Kiểm tra cả 198 tệp đã đăng ký nguồn gốc trong cây hiện tại. Đã bổ sung ba ghi nhận nguồn trung gian của Zalo sau khi đối chiếu mã đối tượng tại [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f). Kiểm tra tự động yêu cầu từng địa chỉ đã đăng ký xuất hiện ở đầu tệp. Không suy ra toàn bộ nguồn lịch sử đã được xác định.
+Đợt đầu kiểm tra 198 tệp. [Đối chiếu lịch sử Zalo](../engineering/2026-12-20-zalo-lineage.md) bổ sung ba tệp, nâng tổng số lên 201. Đã bổ sung ba ghi nhận nguồn trung gian của Zalo sau khi đối chiếu mã đối tượng tại [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f). Kiểm tra tự động yêu cầu từng địa chỉ đã đăng ký xuất hiện ở đầu tệp. Không suy ra toàn bộ nguồn lịch sử đã được xác định.
 
 ## Đối chiếu bản phát hành và thông báo trong gói
 

@@ -171,14 +171,24 @@ def audit_repository(root: Path, *, review_only: bool = False) -> dict[str, Any]
             fpath = f_entry.get("path")
             cls = f_entry.get("classification")
             lic = f_entry.get("license")
-            if fpath:
-                registry_derived_files[fpath] = f_entry
+            if not isinstance(fpath, str) or not fpath.strip():
+                errors.append("Missing derived file path in provenance registry")
+                continue
+            if fpath in registry_derived_files:
+                errors.append(f"Duplicate derived file in provenance registry: {fpath}")
+                continue
+            registry_derived_files[fpath] = f_entry
             if cls not in ALLOWED_DISTRIBUTABLE_CLASSES:
                 errors.append(f"Invalid classification '{cls}' for derived file {fpath}")
             if lic not in GPL3_COMPATIBLE_LICENSES:
                 errors.append(f"Incompatible license '{lic}' for derived file {fpath}")
             if not f_entry.get("upstreamRepos"):
                 errors.append(f"Missing upstreamRepos for derived file {fpath}")
+
+        declared_count = reg.get("summary", {}).get("upstreamDerivedSourceFiles")
+        if declared_count is not None and declared_count != len(registry_derived_files):
+            errors.append(f"upstreamDerivedSourceFiles={declared_count}, "
+                          f"found {len(registry_derived_files)} distinct paths")
 
     # 2. Scan all production source files
     source_roots = [
@@ -222,6 +232,8 @@ def audit_repository(root: Path, *, review_only: bool = False) -> dict[str, Any]
 
             if mod_count == 1:
                 derived_with_modified_by += 1
+                if rel not in registry_derived_files:
+                    errors.append(f"Source with Modified by is not registered: {rel}")
             else:
                 pre_comments = extract_pre_package_comments(text.splitlines())
                 joined_pre = "\n".join(pre_comments)
@@ -232,7 +244,7 @@ def audit_repository(root: Path, *, review_only: bool = False) -> dict[str, Any]
     for rel, meta in sorted(registry_derived_files.items()):
         fp = root / rel
         if not fp.is_file():
-            warnings.append(f"Registered upstream-derived file not found on disk: {rel}")
+            errors.append(f"Registered upstream-derived file not found on disk: {rel}")
             continue
         head = "\n".join(fp.read_text(encoding="utf-8", errors="replace").splitlines()[:45])
         if MORPHE_MODIFIED_BY not in head:
