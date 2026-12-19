@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketViewfinderOverlay.java
-// Java / Android API 26+ / Independent Canvas Viewfinder Grid, Accelerometer Horizon Bar, Selfie Fill Light & Self-Timer HUD
+// Java / Android API 26+ / Canvas Viewfinder Grid, Accelerometer Horizon Bar, Selfie Fill Light & Self-Timer HUD
 
 package app.zaxor.extension.locket;
 

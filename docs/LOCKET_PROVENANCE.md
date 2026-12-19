@@ -1,0 +1,48 @@
+# Locket 1.x — Ghi công và phạm vi rà soát
+
+KazeXor ghi nhận đóng góp trong các phiên bản Locket trước đây từ [toidicakhia/morphe-app-patches](https://github.com/toidicakhia/morphe-app-patches/tree/d7bef8e20202db7e930a3a9f2de481f7b140a549) và [RyuuseiAkira/locket-patches](https://github.com/RyuuseiAkira/locket-patches/tree/e06358319609defb765e98fba2b85e7d6976c00c). Xem [thông báo bản quyền](../THIRD_PARTY_NOTICES.md) và [GPL](../LICENSE). Tuyên bố độc lập tuyệt đối trước đây được rút lại. Phân loại hiện tại là **UNVERIFIED**. Bản sửa này chưa thay đổi các gói đã tải lên.
+
+## Lịch sử thay đổi của KazeXor
+
+| Ngày theo Git | Bản sửa | Phạm vi |
+|---|---|---|
+| 06/12/2026 | [0f6faa4f](https://github.com/k4z3x0r/kazexor-patches/commit/0f6faa4f) | Ghi nguồn trong hộp thoại và mã camera |
+| 07/12/2026 | [c2d99276](https://github.com/k4z3x0r/kazexor-patches/commit/c2d99276) | Bỏ ghi nhận trong giao diện và thêm kiểm thử phủ định tên |
+| 10/12/2026 | [cffadd13](https://github.com/k4z3x0r/kazexor-patches/commit/cffadd13) | Bỏ chú thích về nguồn cảm hứng trong mã camera |
+| 18/12/2026 | [262b1a14](https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14) | Khôi phục ghi nhận trong mười tệp Locket |
+| 18/12/2026 | [7fc19aeb](https://github.com/k4z3x0r/kazexor-patches/commit/7fc19aeb) | Thay bộ Locket cũ bằng bộ 2.6.0, thêm kiểm thử cấm tên |
+| 19/12/2026 UTC | [3405ac51](https://github.com/k4z3x0r/kazexor-patches/commit/3405ac51) và bản sửa ghi công | Bỏ hai tên khỏi kiểm thử, bổ sung ghi công lịch sử và thu hồi tuyên bố chưa đủ bằng chứng |
+
+## Kiểm kê và thứ tự xử lý
+
+[Sổ phát hành](../engineering/locket-credits.tsv) gồm 379 thẻ, 374 bản công bố và 5 thẻ không có bản công bố tại thời điểm kiểm tra. Đã đối chiếu 374 mã SHA-256 của MPP với GitHub và kiểm tra phần mở rộng Locket trong từng gói. Có 42 gói chứa URL dự án. Trong 332 gói còn lại, 270 thẻ có dấu hiệu kiểm thử phủ định tên và 62 thẻ không có dấu hiệu này. Chuỗi trong DEX không xác nhận giao diện thực tế.
+
+[Bảng theo phiên bản](../engineering/locket-release-review.tsv) đối chiếu đúng 11 đường dẫn trong [sổ nguồn gốc](provenance-registry.json). Các nhóm dưới đây loại trừ lẫn nhau.
+
+| Ưu tiên | Số bản | Phạm vi kiểm tra thủ công |
+|---|---:|---|
+| 1 | 56 | Có tệp, thiếu tên dự án trong cả tệp được xét và NOTICE |
+| 2 | 192 | Có tệp, tên xuất hiện trong NOTICE nhưng không thấy trong các tệp được xét |
+| 3 | 116 | Có ghi nguồn trong ít nhất một tệp. Đối chiếu bản quyền, ngày sửa, giấy phép và thông báo đi kèm |
+| 4 | 10 | Không có đường dẫn đã ghim. Kiểm tra đổi tên, tách tệp và mã thay thế, bao gồm hai bản mới nhất |
+
+Không phát hiện dòng chứa đồng thời từ copyright và tên toidicakhia trong 11 đường dẫn được xét. Phép tìm này bỏ sót thông báo nhiều dòng và các tệp khác. Không dùng số liệu để kết luận số vụ vi phạm.
+
+[Đối chiếu mã](../engineering/locket-source-review.tsv) xét 11 tệp lịch sử và 22 tệp hiện hành. So sánh các dòng khác nhau dài từ 40 ký tự sau khi bỏ khoảng trắng hai đầu, loại dòng chú thích, import và package. Các điểm trùng gồm thao tác giao diện Android, đọc JSON và xử lý dấu JPEG. Cần xem lại ngữ cảnh LocketUsernameLookup và LocketCameraStudioEngine. Mốc upstream d7bef8e2 chỉ là bản so sánh, có thể ra sau mã được xét. Phương pháp này không xác định tác giả hoặc loại trừ việc chuyển mã.
+
+## Điều kiện trước khi tiếp tục phân phối
+
+Đối chiếu từng nhóm tệp với phiên bản upstream tại thời điểm tích hợp, giữ thông báo bản quyền, giấy phép, miễn bảo hành và ngày sửa thích hợp. Kiểm tra khả năng nhận đúng mã nguồn tương ứng gồm cả tập lệnh dựng gói. Ghi kết quả và đường dẫn đính chính theo từng phiên bản. Nếu không thể xác nhận hoặc khắc phục, trình chủ kho quyết định rút gói liên quan. Giữ thẻ, lịch sử và bằng chứng. Chỉ cập nhật phân loại khi đã đủ bằng chứng.
+
+## Tái kiểm tra
+
+Dùng kho KazeXor đủ lịch sử và bản lưu ZIP tạo bằng Git từ kho upstream.
+
+~~~sh
+git -C ../morphe-app-patches archive --format=zip -o ../locket-upstream.zip d7bef8e20202db7e930a3a9f2de481f7b140a549 -- extensions patches
+python scripts/compare_locket_sources.py ../locket-upstream.zip
+python scripts/locket_release_review.py --cache ../mpp-cache
+python scripts/check_locket_credits.py
+~~~
+
+Bỏ tùy chọn `--cache ../mpp-cache` nếu chỉ kiểm tra cây Git. Lệnh cuối dùng gói đã biên dịch trong patches/build/libs. Đối chiếu URL và bản quyền trong gói là một kiểm tra bổ sung. Việc phê duyệt phát hành vẫn phụ thuộc vào sổ nguồn gốc.

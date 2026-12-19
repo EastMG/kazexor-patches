@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java
-// Java / Android API 26+ / Independent Native 2.6.0 lifecycle runtime, Exclusive Settings Entry & opt-in Floating Pill
+// Java / Android API 26+ / Native 2.6.0 lifecycle runtime, Exclusive Settings Entry & opt-in Floating Pill
 
 package app.zaxor.extension.locket;
 

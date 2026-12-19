@@ -37,10 +37,75 @@
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.0",
       "patchCount": 50,
-      "classification": "VERIFIED_INDEPENDENT",
+      "classification": "UNVERIFIED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
-      "evidence": "Independent KazeXor Native 2.6.0 implementation built from scratch for com.locket.Locket (versionCode 684): pure Kotlin/Compose/CameraX/OkHttp3/Firebase DEX hooks, Aurora v6.0 Control Hub, lossless JPEG EXIF scrubber, Nimbus/AppsFlyer/Sentry blockers, and 55+ offline localization. All legacy Hermes HBC v96 and upstream-derived Locket files were completely removed."
+      "evidence": "Native 2.6.0 replaced the earlier Locket implementation in 7fc19aeb. File lineage, applicable notices and corresponding source remain under review. See docs/LOCKET_PROVENANCE.md.",
+      "historicalAttribution": {
+        "repository": "https://github.com/toidicakhia/morphe-app-patches",
+        "comparisonRevision": "d7bef8e20202db7e930a3a9f2de481f7b140a549",
+        "files": [
+          {
+            "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketAccentColorEngine.java",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketCustomFontManager.java",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketUsernameLookup.java",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/AlwaysShowZoomButtonPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/KeepHolidayCaptionsPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/gold/CustomGoldColorPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/history/KeepReactionAnimationsPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/network/ShowEmailLoginPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/UsernameLookupBypassPatch.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/hermes/Wave9HermesRewriter.kt",
+            "revision": "262b1a14b330ceb414a092ef64b72b136b202e41",
+            "evidence": "source credit"
+          },
+          {
+            "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/CapCameraPhotoResolutionPatch.kt",
+            "revision": "95e71b91b969f1e2921bbc011b79776a344cbdcf",
+            "evidence": "inspiration comment"
+          }
+        ],
+        "otherCredits": [
+          "https://github.com/RyuuseiAkira/locket-patches"
+        ],
+        "releaseInventory": "engineering/locket-credits.tsv"
+      }
     },
     {
       "slug": "zalo",

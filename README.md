@@ -151,3 +151,15 @@ Thank you to the **Morphe Admins & Maintainers** and the open-source Android com
 - [**@longkrichamp-sketch**](https://github.com/longkrichamp-sketch/ZaloX) · [**@ncdai**](https://github.com/ncdai/zadark)
 
 </details>
+
+## Historical Locket attribution (2026-12-19)
+
+Earlier KazeXor Locket releases drew on work from
+https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
+and https://github.com/RyuuseiAkira/locket-patches.
+KazeXor contributors modified the Locket implementation. This revision restores historical credits
+and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
+not be relied on. The scope of reuse in individual releases remains under review.
+See the upstream notices, the GNU GPL in LICENSE and the historical record at
+https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
+[Locket review and dated changes](docs/LOCKET_PROVENANCE.md).

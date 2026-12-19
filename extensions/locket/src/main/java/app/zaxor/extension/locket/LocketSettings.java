@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettings.java
-// Java / Android API 26+ / Independent live-toggleable preference store for Locket 2.6.0 with strict isApplied gating
+// Java / Android API 26+ / live-toggleable preference store for Locket 2.6.0 with strict isApplied gating
 
 package app.zaxor.extension.locket;
 

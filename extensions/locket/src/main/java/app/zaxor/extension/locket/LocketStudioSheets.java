@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioSheets.java
-// Java / Android API 26+ / Independent interactive tuning studios (Camera/Media, Flag Lab, Caption Packs, Profile Import)
+// Java / Android API 26+ / interactive tuning studios (Camera/Media, Flag Lab, Caption Packs, Profile Import)
 
 package app.zaxor.extension.locket;
 

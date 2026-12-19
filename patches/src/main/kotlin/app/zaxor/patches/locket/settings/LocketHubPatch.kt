@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketHubPatch.kt
-// Kotlin / Morphe Patcher 2.7 / Independent Locket Aurora Control Hub & Firebase Release Signature Bridge
+// Kotlin / Morphe Patcher 2.7 / Locket Aurora Control Hub & Firebase Release Signature Bridge
 
 package app.zaxor.patches.locket.settings
 

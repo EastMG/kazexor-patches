@@ -1,4 +1,6 @@
-# KazeXor Patches — Complete Provenance Audit
+# KazeXor Patches — Historical Provenance Audit
+
+> The December 18 findings describe an earlier tree. The [Locket review](LOCKET_PROVENANCE.md) supersedes earlier claims of independent implementation.
 
 > **Audit Date:** 2026-12-18 · **Baseline Commit:** `6b518e94` (`dev`) · **Machine-Readable Registry:** [`docs/provenance-registry.json`](provenance-registry.json)
 
@@ -33,7 +35,7 @@ A repository-wide forensic provenance audit across 1,541 commits (`efc20d2c`, `e
 | **Google Photos** | `com.google.android.apps.photos` | `8.4.0.1038368332` | 35 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | Akash-Sriram/morphe-google-photos, bearinmindcat/morphe-patches, lokesh-sparrow/loki-patches (+4 more) |
 | **Instagram** | `com.instagram.android` | `459.1.0.56.68` | 116 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
 | **Threads** | `com.instagram.barcelona` | `459.0.0.50.69` | 19 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
-| **Locket Widget** | `com.locket.Locket` | `2.6.0` | 50 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (rebuilt independently from scratch for Native 2.6.0; all legacy Hermes/upstream files removed) |
+| **Locket Widget** | `com.locket.Locket` | `2.6.0` | 50 | `UNVERIFIED` | `GPL-3.0-or-later` | [Historical credits and scope](LOCKET_PROVENANCE.md) |
 | **Netflix** | `com.netflix.mediaclient` | `9.96.1 build 16 74920` | 50 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | semicoloncolonel/mobile-morphe-patches, ajstrick81/morphe-androidtv-patches |
 | **Reddit** | `com.reddit.frontpage` | `2026.50.0` | 18 | `VERIFIED_INDEPENDENT` | `GPL-3.0-or-later` | None (original/independent) |
 | **SoundCloud** | `com.soundcloud.android` | `2026.12.04-release` | 11 | `VERIFIED_UPSTREAM_DERIVED` | `GPL-3.0-or-later` | Allvoid/arsound, longthree1/morphe-patches |
@@ -293,3 +295,15 @@ All upstream-derived source files are tracked in [`docs/provenance-registry.json
 | `extensions/zalo/src/main/java/app/zaxor/extension/zalo/video/VideoAds.java` | `GPL-3.0-or-later` | Nezumi-2711/morphe-patches |
 
 Additionally, **192 surviving `efc20d2c` Zalo core files** (`Nezumi-2711/morphe-patches` & Zalo community, GPL-3.0) and **109 surviving `efc20d2c` Locket core files** (`RyuuseiAkira/locket-patches`, GPL-3.0) carry restored upstream attribution and `Modified by https://github.com/k4z3x0r/kazexor-patches` headers.
+
+## Historical Locket attribution (2026-12-19)
+
+Earlier KazeXor Locket releases drew on work from
+https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
+and https://github.com/RyuuseiAkira/locket-patches.
+KazeXor contributors modified the Locket implementation. This revision restores historical credits
+and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
+not be relied on. The scope of reuse in individual releases remains under review.
+See the upstream notices, the GNU GPL in LICENSE and the historical record at
+https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
+[Locket review and dated changes](LOCKET_PROVENANCE.md).

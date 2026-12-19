@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java
-// Java / Android API 26+ / Independent Aurora v6.0 Spatial Glass Control Hub for Locket 2.6.0
+// Java / Android API 26+ / Aurora v6.0 Spatial Glass Control Hub for Locket 2.6.0
 
 package app.zaxor.extension.locket;
 
@@ -57,13 +57,13 @@ public final class LocketSettingsDialog {
         String hostVer = AuroraHubChrome.resolveHostVersion(context);
         String[] changelog = vi
                 ? new String[]{
-                        "Kiến trúc KazeXor Native 2.6.0 hoàn toàn độc lập: 50 bản vá thuần Android, 0% mã nguồn bên ngoài",
+                        "KazeXor cho Locket 2.6.0 trên Android",
                         "Giao diện Aurora v6.0 Glassmorphism: 222+ ngôn ngữ, Trung tâm Hỗ trợ & công tắc sống",
                         "CameraX Pro, 3D LUT, Gold cục bộ, Chặn quảng cáo Nimbus & AppsFlyer/Sentry",
                         "Hoạt động 100% không cần Root, nút nổi X0R mặc định TẮT và ẩn hoàn toàn mô-đun chưa vá"
                 }
                 : new String[]{
-                        "100% independent KazeXor Native 2.6.0 architecture: 50 pure Android patches",
+                        "KazeXor for Locket 2.6.0 on Android",
                         "Aurora v6.0 Glassmorphism Hub: 222+ languages, Support Center & live toggles",
                         "CameraX Pro, 3D LUT, Local Gold, Nimbus Ad Shield & AppsFlyer/Sentry blocker",
                         "100% non-root, opt-in floating pill (default OFF), strict isApplied-gated controls"
@@ -245,6 +245,24 @@ public final class LocketSettingsDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         heroLp.bottomMargin = AuroraMotion.dp(activity, 12);
         root.addView(heroCard, heroLp);
+
+        // Historical attribution restored by KazeXor contributors on 2026-12-19.
+        TextView legalNotices = new TextView(activity);
+        legalNotices.setAutoLinkMask(android.text.util.Linkify.WEB_URLS);
+        legalNotices.setText((vi ? "Nguồn tham khảo và đóng góp cho các bản Locket trước đây"
+                                 : "Earlier Locket versions used work from")
+                + "\nhttps://github.com/toidicakhia/morphe-app-patches"
+                + "\nCopyright (C) 2026 toidicakhia"
+                + "\nhttps://github.com/RyuuseiAkira/locket-patches"
+                + (vi ? "\nKazeXor đã sửa đổi. Được phép phân phối lại theo GPLv3 hoặc mới hơn. Không bảo hành."
+                      : "\nModified by KazeXor. Redistribution permitted under GPLv3 or later. No warranty.")
+                + "\nhttps://www.gnu.org/licenses/gpl-3.0.html");
+        legalNotices.setTextColor(p.textSecondary);
+        legalNotices.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        legalNotices.setLinksClickable(true);
+        legalNotices.setPadding(0, AuroraMotion.dp(activity, 12), 0, AuroraMotion.dp(activity, 12));
+        root.addView(legalNotices, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // 3. Support Diagnostics Registration
         AuroraSupportCenterDialog.registerDiagnosticsProvider(

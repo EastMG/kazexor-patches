@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Transparent upstream attribution directory for all **18 active applications** (**847 verified patches**, **340 attributed upstream-derived source files**).  
+> **Scope:** Historical inventory. See the [current registry](provenance-registry.json) for the two active applications.
 > **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE_AUDIT.md`](PROVENANCE_AUDIT.md) · [`docs/LICENSE_COMPLIANCE.md`](LICENSE_COMPLIANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 ## 1. Framework & Shared Ecosystem Infrastructure
@@ -58,8 +58,8 @@
 - **Provenance Summary:** Independent KazeXor implementation targeting 459.0.0.50.69 (6-activity BrowserLite router, location shield, lossless JPEG EXIF scrubber, Tigon media vault).
 - **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
-### 11. Locket Widget (`com.locket.Locket` · `2.6.0` · 50 patches · `VERIFIED_INDEPENDENT`)
-- **Provenance Summary:** Independent KazeXor Native 2.6.0 implementation built from scratch for `com.locket.Locket` (versionCode 684): pure Kotlin/Compose/CameraX/OkHttp3/Firebase DEX hooks, Aurora v6.0 Control Hub, lossless JPEG EXIF scrubber, Nimbus/AppsFlyer/Sentry blockers, and 55+ offline localization. All legacy Hermes HBC v96 and upstream-derived Locket files were completely removed.
+### 11. Locket Widget (2.6.0, 50 patches, UNVERIFIED)
+- See [historical credits and scope](LOCKET_PROVENANCE.md).
 - **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
 ### 12. Netflix (`com.netflix.mediaclient` · `9.96.1 build 16 74920` · 50 patches · `VERIFIED_UPSTREAM_DERIVED`)
@@ -93,3 +93,15 @@
 ## 3. Historical Attributions (Removed Applications)
 
 Earlier repository revisions (`v1.93.0`, `v1.95.0`, `v1.96.0`, and the 2026-12-18 remediation removing unverified `Amazon Music` and `File Manager Plus`) included additional applications that have been removed from the active source tree and distributable `.mpp` bundles. Historical attributions remain preserved in [`NOTICE`](../NOTICE).
+
+## Historical Locket attribution (2026-12-19)
+
+Earlier KazeXor Locket releases drew on work from
+https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
+and https://github.com/RyuuseiAkira/locket-patches.
+KazeXor contributors modified the Locket implementation. This revision restores historical credits
+and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
+not be relied on. The scope of reuse in individual releases remains under review.
+See the upstream notices, the GNU GPL in LICENSE and the historical record at
+https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
+[Locket review and dated changes](LOCKET_PROVENANCE.md).

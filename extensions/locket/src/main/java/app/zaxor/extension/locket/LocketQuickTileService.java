@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketQuickTileService.java
-// Java / Android API 26+ / Independent Quick Settings Tile launching Locket Aurora Control Hub
+// Java / Android API 26+ / Quick Settings Tile launching Locket Aurora Control Hub
 
 package app.zaxor.extension.locket;
 
