@@ -61,7 +61,7 @@
 
 ### Danh sách ứng dụng
 
-Danh mục liệt kê các bản vá đã khai báo. Xem [kết quả kiểm thử](engineering/2026-12-20-two-app-verification.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm nhập ảnh từ thư viện.
+Bản rà soát Locket hiển thị 15 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-two-app-verification.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm nhập ảnh từ thư viện.
 
 <!-- PATCHES_START_VI -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -106,7 +106,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 ### Supported Applications
 
-Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE.md). The catalog records patch declarations. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-two-app-verification.md) for known gaps, including gallery import.
+Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE.md). The Locket review build exposes 15 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-two-app-verification.md) for known gaps, including gallery import.
 
 <!-- PATCHES_START -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)

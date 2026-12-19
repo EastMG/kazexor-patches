@@ -260,7 +260,7 @@ public final class LocketRuntime {
         }
         boolean vi = LocketSettings.isVietnamese();
         int active = LocketSettings.activeCount();
-        int applied = LocketSettings.appliedCount();
+        int applied = LocketSettings.liveControlCount();
         String sub = vi
                 ? (active + "/" + applied + " tính năng đang bật • Aurora v6.0")
                 : (active + "/" + applied + " features active • Aurora v6.0");

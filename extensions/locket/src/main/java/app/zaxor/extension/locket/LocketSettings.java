@@ -91,6 +91,39 @@ public final class LocketSettings {
                 || isApplied(LocketPatchFeature.FRIEND_DND);
     }
 
+    // A marker only records patch selection. Expose switches with a connected consumer.
+    static boolean hasLiveControl(LocketPatchFeature feature) {
+        if (!isApplied(feature)) return false;
+        switch (feature) {
+            case SILENT_SHUTTER:
+            case GRID_HORIZON:
+            case SELFIE_FLASH:
+            case HQ_MEDIA:
+            case AD_SHIELD:
+            case CAPTION_PACKS:
+            case TIMESTAMPS_COPY:
+            case TELEMETRY_SHIELD:
+            case APP_LOCK:
+            case RECENTS_PUSH:
+            case EXIF_SCRUBBER:
+            case FRIEND_DND:
+            case AMOLED_THEME:
+            case CUSTOM_FONT:
+            case REFRESH_AWAKE:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    static int liveControlCount() {
+        int count = 0;
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            if (hasLiveControl(feature)) count++;
+        }
+        return count;
+    }
+
     public static int appliedCount() {
         return APPLIED_IDS.size();
     }
@@ -131,9 +164,8 @@ public final class LocketSettings {
     }
 
     public static boolean isActive(LocketPatchFeature feature) {
-        if (feature == null) return false;
-        if (isMasterPaused() && feature != LocketPatchFeature.AURORA_HUB) return false;
-        return isApplied(feature) && isEnabled(feature);
+        // Saved settings from older builds must not activate invisible controls.
+        return hasLiveControl(feature) && !isMasterPaused() && isEnabled(feature);
     }
 
     public static boolean isActiveById(String featureId) {
@@ -294,7 +326,7 @@ public final class LocketSettings {
             root.put("film_preset", getFilmPreset());
             JSONObject feats = new JSONObject();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
-                if (isApplied(f)) {
+                if (hasLiveControl(f)) {
                     feats.put(f.id, isEnabled(f));
                 }
             }
@@ -323,7 +355,7 @@ public final class LocketSettings {
                 while (it.hasNext()) {
                     String k = it.next();
                     LocketPatchFeature f = LocketPatchFeature.fromId(k);
-                    if (f != null) {
+                    if (hasLiveControl(f)) {
                         setEnabled(f, feats.optBoolean(k, f.defaultEnabled));
                     }
                 }

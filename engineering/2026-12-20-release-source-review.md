@@ -21,3 +21,13 @@ Trong 225 tệp Zalo chưa khai báo nguồn phái sinh, 41 tệp có ít nhất
 ## Đối chứng Locket 2.6.2 (688)
 
 Morphe đọc đủ bốn phần của bộ cài, bỏ qua 50 bản vá do không tương thích và vẫn tạo APK với mã thoát 0. Kiểm tra danh mục từ chối kết quả này. Đã thêm kiểm thử hồi quy và thông báo rõ hơn. Không cài APK đầu ra hoặc mở rộng danh sách hỗ trợ.
+
+## Đối chiếu màn hình và trạng thái công tắc
+
+[Bảng 115 bản vá](patch-runtime-review.tsv) liên kết từng tên trong patches-list.json với tệp và dòng khai báo. REVIEW gồm 65 bản Zalo chờ đánh giá riêng. Với 50 bản Locket, LIVE_CONTROL gồm 15 công tắc có đường xử lý, ACTION_OR_STATIC gồm sáu mục cài đặt, tác vụ hoặc thay đổi đóng gói, HIDDEN gồm 29 mục chưa xác minh được đường gọi hoặc hành vi đúng như mô tả. Ví dụ, dọn bộ nhớ đệm vẫn là tác vụ riêng, chưa có bằng chứng giới hạn tự phát video theo Wi-Fi. Không dùng trạng thái chọn trong Morphe để khẳng định hành vi trọn vẹn.
+
+Bản dựng cục bộ trên nền a09a6b2b có SHA-256 MPP `5a15fa2e6a911847c2ef89d552d705b516398b4dc19a0247de27c8a42d5ce62d`. Gradle, kiểm tra API và đối chiếu 48 bản mặc định trên Locket 2.6.0 (684) đều đạt. Chữ ký thử v3 và căn chỉnh APK hợp lệ.
+
+Máy ảo sạch API 35 x86_64 hỗ trợ ARM64 khởi động nguội trong 5065 ms và giữ cùng tiến trình qua sáu mẫu cách nhau 5 giây. Trang cài đặt mở trong 1534 ms. UI Automator xác nhận cả hai URL nguồn lịch sử, GPLv3, nút nổi tắt và bộ đếm 4/15 → 0/15 → 4/15 khi tạm dừng rồi bật lại. Đối chiếu toàn bộ 50 tiêu đề tiếng Anh khi cuộn cho kết quả đúng 15 tiêu đề, không thiếu hoặc dư. Đã đối chiếu SHA-256 trước khi gỡ gói thử và tắt máy ảo. Chưa xác minh toàn bộ hành vi được mô tả của từng mục, đặc biệt các luồng cần tài khoản và phần cứng camera.
+
+Trạng thái phát hành vẫn bị chặn. Giao diện thử nghiệm không thay đổi các gói đã phát hành và không thay thế việc rà soát danh mục Morphe trước khi xuất bản.

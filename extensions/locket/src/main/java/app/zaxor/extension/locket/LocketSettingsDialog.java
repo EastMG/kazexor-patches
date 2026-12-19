@@ -59,13 +59,13 @@ public final class LocketSettingsDialog {
                 ? new String[]{
                         "KazeXor cho Locket 2.6.0 trên Android",
                         "Giao diện Aurora v6.0 Glassmorphism: 222+ ngôn ngữ, Trung tâm Hỗ trợ & công tắc sống",
-                        "CameraX Pro, 3D LUT, Gold cục bộ, Chặn quảng cáo Nimbus & AppsFlyer/Sentry",
+                        "Lưới máy ảnh, chất lượng JPEG, mẫu chú thích và giờ yên lặng",
                         "Hoạt động 100% không cần Root, nút nổi X0R mặc định TẮT và ẩn hoàn toàn mô-đun chưa vá"
                 }
                 : new String[]{
                         "KazeXor for Locket 2.6.0 on Android",
                         "Aurora v6.0 Glassmorphism Hub: 222+ languages, Support Center & live toggles",
-                        "CameraX Pro, 3D LUT, Local Gold, Nimbus Ad Shield & AppsFlyer/Sentry blocker",
+                        "Camera grid, JPEG quality, caption templates and quiet hours",
                         "100% non-root, opt-in floating pill (default OFF), strict isApplied-gated controls"
                 };
         return new AuroraTokens.BrandSpec(
@@ -230,7 +230,7 @@ public final class LocketSettingsDialog {
 
         TextView heroStats = new TextView(activity);
         int active = LocketSettings.activeCount();
-        int applied = LocketSettings.appliedCount();
+        int applied = LocketSettings.liveControlCount();
         heroStats.setText(vi
                 ? (active + "/" + applied + " tính năng đang bật • " + AuroraHookHealth.totalHookHits() + " lượt hook")
                 : (active + "/" + applied + " modules active • " + AuroraHookHealth.totalHookHits() + " hook hits"));
@@ -271,7 +271,7 @@ public final class LocketSettingsDialog {
                     @Override
                     public String getNonSensitiveFlagsSummary() {
                         return "active=" + LocketSettings.activeCount()
-                                + "/" + LocketSettings.appliedCount()
+                                + "/" + LocketSettings.liveControlCount()
                                 + " paused=" + LocketSettings.isMasterPaused()
                                 + " floatingPill=" + LocketSettings.isFloatingPillEnabled()
                                 + " hookHits=" + AuroraHookHealth.totalHookHits();
@@ -328,7 +328,7 @@ public final class LocketSettingsDialog {
                         activity,
                         brand,
                         LocketSettings.activeCount(),
-                        LocketSettings.appliedCount(),
+                        LocketSettings.liveControlCount(),
                         vi ? "vi" : "en")
         ));
 
@@ -387,18 +387,6 @@ public final class LocketSettingsDialog {
                     LocketSettings.isApplied(LocketPatchFeature.HQ_MEDIA)
                             ? LocketSettings.getJpegQualityPct() + "%" : "›",
                     v -> LocketStudioSheets.showProTuningDialog(activity, rebuildAll)
-            ));
-        }
-
-        if (LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) {
-            bentoTiles.add(AuroraComponents.makeBentoTile(
-                    activity, p,
-                    AuroraGraphics.Icon.BOLT,
-                    0xFFEC4899,
-                    vi ? "Ghi đè cờ Remote Config" : "Override Remote Config",
-                    vi ? "Phòng Cờ Sống" : "Live Flag Lab",
-                    String.valueOf(LocketSettings.getRemoteFlagOverrides().size()),
-                    v -> LocketStudioSheets.showFlagLabDialog(activity)
             ));
         }
 
@@ -517,7 +505,7 @@ public final class LocketSettingsDialog {
             List<LocketPatchFeature> matching = new ArrayList<>();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
                 if (f.section != section) continue;
-                if (!LocketSettings.isApplied(f)) continue; // Strict Zero Dead Hub Controls
+                if (!LocketSettings.hasLiveControl(f)) continue; // Strict Zero Dead Hub Controls
                 if (!f.matchesQuery(query)) continue;
                 matching.add(f);
             }
