@@ -84,6 +84,13 @@ public final class LocketSettings {
         return featureId != null && APPLIED_IDS.contains(featureId);
     }
 
+    static boolean hasProTuning() {
+        return isApplied(LocketPatchFeature.HQ_MEDIA)
+                || isApplied(LocketPatchFeature.CUSTOM_FONT)
+                || isApplied(LocketPatchFeature.REFRESH_AWAKE)
+                || isApplied(LocketPatchFeature.FRIEND_DND);
+    }
+
     public static int appliedCount() {
         return APPLIED_IDS.size();
     }
