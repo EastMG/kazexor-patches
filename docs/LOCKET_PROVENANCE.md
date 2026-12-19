@@ -70,3 +70,5 @@ Bản dựng phục vụ rà soát đóng gói LICENSE, NOTICE, THIRD_PARTY_NOTI
 ## Bổ sung đối chiếu theo thời điểm
 
 [Báo cáo 99 phép đối chiếu](../engineering/2026-12-20-locket-chronology.md) lần theo 11 đường dẫn lịch sử và 22 tệp tại mốc viết lại. Dữ liệu dịch cũ đã được thay trong bản rà soát. Giữ nguyên phân loại UNVERIFIED và điều kiện kiểm tra trước khi phát hành.
+
+[Đối chiếu đầu và thân tệp](../engineering/2026-12-20-historical-headers.md) xác định 22 thẻ chỉ ghi nguồn trong thân tệp và hai dẫn chiếu trực tiếp đến bản sửa upstream.
