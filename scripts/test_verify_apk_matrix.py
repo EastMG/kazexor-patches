@@ -24,6 +24,12 @@ class MatrixTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(log + "\nERROR: unrelated", patches, 35)
 
+    def test_saved_apk_without_compatible_patches(self):
+        log = self.log.replace("test.app v1.0", "com.locket.Locket v2.6.2").replace(
+            "INFO: Applied: A", "INFO: Skipping A: incompatible with com.locket.Locket 2.6.2")
+        with self.assertRaisesRegex(ValueError, "com[.]locket[.]Locket 2[.]6[.]2: .*áp dụng 0"):
+            verify(log, self.patches)
+
     def test_rejects_drift(self):
         for log in (self.log.replace("v1.0", "v2.0"), self.log.replace("Applied: A", "Applied: B"),
                     self.log + "\nINFO: Applied: A", self.log + "\nERROR: failed",
