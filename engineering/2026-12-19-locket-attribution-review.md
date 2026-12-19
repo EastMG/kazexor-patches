@@ -18,3 +18,7 @@ Bản sửa ban đầu dựa trên e6ee46b93dd1d59f5fd5e9f0d700245f4ae3b9cb. Ch�
 - PASS cho kiểm tra ghi công trong gói, 3 kiểm thử hồi quy, kiểm tra tài liệu, danh mục, bản địa hóa, mã bytecode và 5 kiểm thử công cụ kiểm toán nguồn.
 - FAIL theo dự kiến cho provenance_attribution_gate.py --strict. Locket UNVERIFIED chặn phát hành toàn bộ gói. Không bỏ qua kiểm tra này.
 - REAL_DEVICE_TEST_REQUIRED cho việc hiển thị ghi công. Chưa xác minh mã nguồn tương ứng và thông báo áp dụng cho từng gói. Chưa thay đổi thẻ hoặc tệp tải về.
+
+## Đính chính kết quả kiểm tra Locket
+
+Lượt đầu CLI thoát 0 nhưng báo ERROR do minSdk 26 khác mức 29 của APK Locket 2.6.0 (684). Đã tích hợp thay đổi minSdk và kiểm thử từ thư mục công việc hai ứng dụng, tạo lại danh mục và xác nhận chỉ 50 mục Locket đổi từ 26 lên 29. Lượt sau Gradle test, buildAndroid, checkAndroidApi, generatePatchesList và Morphe --validate --unsigned cho Locket đều PASS, không còn dòng ERROR hoặc WARN. Mức API 26 của AnimalSniffer vẫn giữ nguyên.

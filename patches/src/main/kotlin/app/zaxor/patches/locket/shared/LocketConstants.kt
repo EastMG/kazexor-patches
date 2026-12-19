@@ -32,7 +32,7 @@ internal object LocketConstants {
         packageName = PACKAGE_LOCKET,
         appIconColor = 0xFFB800,
         targets = listOf(
-            AppTarget(version = "2.6.0", minSdk = 26),
+            AppTarget(version = "2.6.0", minSdk = 29),
         ),
     )
 }
