@@ -65,7 +65,7 @@
 Toàn bộ danh mục đã loại bỏ các bản đăng ký thử nghiệm chưa có mã xử lý và các ứng dụng chưa xác minh APK mục tiêu. Xem báo cáo nguồn gốc chi tiết tại [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md).
 
 <!-- PATCHES_START_VI -->
-> **[v1.159.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.159.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -110,7 +110,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 All unimplemented stub registrations and unverified-target applications have been removed from the distributable bundle. See [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md) and [`docs/PATCH_INVENTORY.md`](docs/PATCH_INVENTORY.md) for the full patch-by-patch classification ledger.
 
 <!-- PATCHES_START -->
-> **[v1.159.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.159.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
