@@ -1,3 +1,9 @@
+## [1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.1...v1.159.1-dev.2) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **locket:** align Android requirements and gate live studio controls ([94bad88](https://github.com/k4z3x0r/kazexor-patches/commit/94bad88888e18329cfb612ecff003d6e7053f6c1))
+
 ## [1.159.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.0...v1.159.1-dev.1) (2026-12-19)
 
 ### 🐛 Bug Fixes
