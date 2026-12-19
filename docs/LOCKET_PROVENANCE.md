@@ -54,3 +54,15 @@ Bỏ tùy chọn `--cache ../mpp-cache` nếu chỉ kiểm tra cây Git. Lệnh 
 So từ khai báo package đến cuối tệp với các mốc trong sổ nguồn gốc, bảy tệp khớp hoàn toàn. Ba tệp LocketAccentColorEngine.java, LocketUsernameLookup.java và Wave9HermesRewriter.kt chỉ khác một dòng chú thích mỗi tệp. CapCameraPhotoResolutionPatch.kt khác cả phần triển khai. Đây là so sánh giữa hai mốc KazeXor, không phải phép đo mức sao chép từ dự án khác. Ghi công bổ sung trong ghi chú phát hành không thay đổi mã hoặc tệp nhị phân cũ.
 
 Kiểm tra cả 198 tệp đã đăng ký nguồn gốc trong cây hiện tại. Đã bổ sung ba ghi nhận nguồn trung gian của Zalo sau khi đối chiếu mã đối tượng tại [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f). Kiểm tra tự động yêu cầu từng địa chỉ đã đăng ký xuất hiện ở đầu tệp. Không suy ra toàn bộ nguồn lịch sử đã được xác định.
+
+## Đối chiếu bản phát hành và thông báo trong gói
+
+[Bảng 375 bản phát hành](../engineering/release-source-inventory.tsv) đối chiếu mã commit của 380 thẻ từ xa, ID bản phát hành, tên tài sản, SHA-256 trên GitHub và SHA-256 của từng tệp MPP đã tải về. Cả 375 cây Git có LICENSE, NOTICE và bảy tệp cấu hình hoặc tập lệnh dựng gói được liệt kê trong [công cụ kiểm tra](../scripts/release_source_inventory.py). Có 257 cây chứa THIRD_PARTY_NOTICES.md. Bảy tệp chỉ là điều kiện đầu vào, chưa chứng minh mã nguồn đầy đủ hoặc dựng lại thành công.
+
+Khi xét tên mục trong MPP theo các tiền tố LICENSE, NOTICE, THIRD_PARTY_NOTICES và COPYING, 262 gói không có mục khớp. 113 gói còn lại chỉ có giấy phép AndroidX Car. Phép đo này không xét chuỗi trong DEX, giao diện hay tài liệu phân phối riêng. Không dùng các số liệu này để kết luận vi phạm.
+
+Trong ghi chú GitHub, 56 bản có liên kết dạng `/tree/<commit đầy đủ>`. 370 bản nhắc tới cả hai tên nguồn lịch sử. Năm bản còn lại là v1.159.0, v1.159.0-dev.1, v1.159.0-dev.2, v1.159.1-dev.1 và v1.159.1-dev.2. Đây là các bản sau thay đổi cấu trúc Locket. Cần đối chiếu riêng trước khi mô tả phạm vi kế thừa.
+
+Tái tạo với kho Git đầy đủ lịch sử và thư mục lưu MPP gốc bằng `python scripts/release_source_inventory.py --cache <thư-mục>`. Có thể truyền nhiều thư mục. Chương trình dừng nếu danh sách bản phát hành thay đổi hoặc nếu tệp MPP, mã băm, tên tệp, mã thẻ hay ID phát hành không khớp.
+
+Bản dựng phục vụ rà soát đóng gói LICENSE, NOTICE, THIRD_PARTY_NOTICES.md và licenses/Liquid-Glass-Android-MIT.txt trong META-INF. Kiểm tra mỗi mục có đúng một bản sao và trùng từng byte với tệp nguồn của lần dựng đó. Không sửa các gói đã phát hành. Trạng thái Locket vẫn là UNVERIFIED.

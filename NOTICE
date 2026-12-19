@@ -30,13 +30,12 @@ See LICENSE for the full license text.
 
 This repository imposes NO additional Section 7(b) or 7(c) restrictions
 beyond the GNU GPL-3.0 itself and the Morphe Project Name Restriction
-preserved verbatim above. All upstream copyright notices, license headers,
-and author attributions are preserved in full in the corresponding source
-files, in docs/PROVENANCE_AUDIT.md, docs/LICENSE_COMPLIANCE.md,
-docs/UPSTREAM.md, and THIRD_PARTY_NOTICES.md.
+preserved verbatim above. See THIRD_PARTY_NOTICES.md and licenses/Liquid-Glass-Android-MIT.txt.
+The current bundle targets Zalo and Locket Widget. Entries for other apps
+are retained for historical attribution. The Locket review remains open.
 
 ========================================================================
-Active 18-Application Bundle — Upstream & Third-Party Attributions
+Current and historical upstream and third-party attributions
 ========================================================================
 
 Framework, Libraries & Datasets:
@@ -50,8 +49,8 @@ Framework, Libraries & Datasets:
   Spotify, and Zalo Drive/Maps backup.
 - QWEA0/Liquid-Glass-Android (https://github.com/QWEA0/Liquid-Glass-Android, MIT,
   Copyright (c) 2025-2026 pandadog):
-  Active derivative portions in extensions/zalo/.../liquidglass/LiquidGlassView.java
-  and extensions/messenger/.../liquidglass/MessengerLiquidGlassView.java.
+  Current derivative: extensions/zalo/.../liquidglass/LiquidGlassView.java.
+  Historical derivative: extensions/messenger/.../liquidglass/MessengerLiquidGlassView.java.
 - ClearURLs/Rules (https://github.com/ClearURLs/Rules, LGPL-3.0):
   Tracking-parameter reference taxonomy used by URL sanitizers.
 - Unicode CLDR Data (https://www.unicode.org/license.txt, Unicode-3.0,

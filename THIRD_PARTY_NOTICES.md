@@ -1,7 +1,7 @@
 # Third-Party Notices
 
 KazeXor Patches is licensed under the **GNU General Public License v3.0 or later** ([`LICENSE`](LICENSE)).  
-This file preserves required copyright notices, naming restrictions, and third-party license attributions for all upstream code, derivative patches, libraries, and datasets used in the active **18-application** KazeXor Patches bundle.
+The current bundle targets **Zalo and Locket Widget**. Entries for other applications document earlier releases. The [Locket source review](docs/LOCKET_PROVENANCE.md) remains open.
 
 For the full file-level and patch-level provenance audit, see [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md), [`docs/LICENSE_COMPLIANCE.md`](docs/LICENSE_COMPLIANCE.md), [`docs/UPSTREAM.md`](docs/UPSTREAM.md), and [`NOTICE`](NOTICE).
 
@@ -25,8 +25,8 @@ KazeXor Patches does **not** impose any KazeXor-specific GPL-3.0 §7(b) or §7(c
 - **Copyright:** Copyright (c) 2025–2026 pandadog
 - **Used in:**
   - `extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/LiquidGlassView.java`
-  - `extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java`
-- **License Notice:** The original MIT copyright and permission notice are preserved verbatim in both source files.
+  - Historical only: `extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java`
+- **License Notice:** See the [full MIT notice](licenses/Liquid-Glass-Android-MIT.txt), also included under `META-INF/licenses/` in new builds.
 
 ### MicroG-RE (`Apache License 2.0`)
 - **Source:** https://github.com/MorpheApp/MicroG-RE

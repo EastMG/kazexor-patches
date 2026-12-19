@@ -3,9 +3,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import warnings
 from zipfile import ZipFile
 
-from check_locket_credits import check, CREDITS
+from check_locket_credits import BUNDLE_NOTICES, check, CREDITS
 
 
 class LocketCreditsTest(unittest.TestCase):
@@ -20,11 +21,35 @@ class LocketCreditsTest(unittest.TestCase):
         app = {"slug": "locket", "historicalAttribution": {"repository": CREDITS[0]}}
         (self.root / "docs/provenance-registry.json").write_text(json.dumps({"applications": [app]}))
         self.bundle = self.root / "sample.mpp"
+        for name in BUNDLE_NOTICES:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists():
+                path.write_text(name, encoding="utf8")
         self.pack(CREDITS)
 
-    def pack(self, credits):
+    def pack(self, credits, omit=None):
         with ZipFile(self.bundle, "w") as archive:
+            for name in BUNDLE_NOTICES:
+                if name != omit:
+                    archive.write(self.root / name, "META-INF/" + name)
             archive.writestr("extensions/locket.mpe", b"dex\n" + "\n".join(credits).encode())
+
+    def test_bundle_notices(self):
+        for name in BUNDLE_NOTICES:
+            with self.subTest(name=name):
+                self.pack(CREDITS, omit=name)
+                with self.assertRaisesRegex(ValueError, "Thiếu hoặc trùng"):
+                    check(self.root, self.bundle)
+                with ZipFile(self.bundle, "a") as archive:
+                    archive.writestr("META-INF/" + name, b"truncated")
+                with self.assertRaisesRegex(ValueError, "không khớp"):
+                    check(self.root, self.bundle)
+                with warnings.catch_warnings(), ZipFile(self.bundle, "a") as archive:
+                    warnings.simplefilter("ignore", UserWarning)
+                    archive.write(self.root / name, "META-INF/" + name)
+                with self.assertRaisesRegex(ValueError, "Thiếu hoặc trùng"):
+                    check(self.root, self.bundle)
 
     def test_missing_credit(self):
         check(self.root, self.bundle)

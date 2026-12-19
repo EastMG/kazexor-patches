@@ -6,6 +6,7 @@ import re
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+BUNDLE_NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt")
 CREDITS = (
     "https://github.com/toidicakhia/morphe-app-patches",
     "Copyright (C) 2026 toidicakhia",
@@ -35,6 +36,13 @@ def check(root, bundle):
                 if re.search("toidicakhia|RyuuseiAkira", expr, re.I):
                     raise ValueError(f"Kiểm tra phủ định tên nguồn trong {path}")
     with ZipFile(bundle) as z:
+        for source in BUNDLE_NOTICES:
+            entry = "META-INF/" + source
+            if z.namelist().count(entry) != 1:
+                raise ValueError(f"Thiếu hoặc trùng {entry}")
+            expected = (root / source).read_bytes()
+            if not expected.strip() or z.read(entry) != expected:
+                raise ValueError(f"Nội dung {entry} không khớp với tệp nguồn")
         name = "extensions/locket.mpe"
         if z.namelist().count(name) != 1:
             raise ValueError("Thiếu hoặc trùng phần mở rộng Locket")

@@ -35,12 +35,11 @@
 
 [Tra cứu bản vá](https://k4z3x0r.github.io/#android) · [Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs)
 
-**KazeXor Patches** là bộ bản vá Android không cần root tương thích Morphe, kết hợp các tính năng phát triển riêng của KazeXor với các bản vá phái sinh GPL-3.0/MIT từ cộng đồng được ghi công đầy đủ, đi kèm trung tâm cấu hình **Aurora X0R** tích hợp ngay trong cài đặt từng ứng dụng.
+**KazeXor Patches** là bộ bản vá Android không cần root tương thích Morphe, kết hợp các tính năng phát triển riêng của KazeXor với các bản vá phái sinh GPL-3.0/MIT từ cộng đồng, đi kèm trung tâm cấu hình **Aurora X0R** tích hợp ngay trong cài đặt từng ứng dụng.
 
-### Chọn bản phát hành
+### Tình trạng phát hành
 
-- **Dùng hằng ngày** · Chọn [bản ổn định mới nhất](https://github.com/k4z3x0r/kazexor-patches/releases/latest).
-- **Thử thay đổi mới** · Xem các bản có nhãn `Pre-release` trong [danh sách phát hành](https://github.com/k4z3x0r/kazexor-patches/releases).
+Đang tạm dừng phát hành để [rà soát nguồn gốc Locket](docs/LOCKET_PROVENANCE.md). Tra cứu [mã nguồn và SHA-256 theo từng phiên bản](engineering/release-source-inventory.tsv). Các bản đã công bố vẫn giữ nguyên tệp tải về.
 
 Đối chiếu tên gói và phiên bản APK trong [bảng tương thích](#ung-dung-ho-tro), sau đó [kiểm tra tệp tải về](docs/PATCHES.md). Chỉ những dòng ghi **Đã kiểm thử** mới xác nhận đã thử trên thiết bị thật.
 
@@ -50,7 +49,7 @@
 
 <a id="huong-dan-cai-dat"></a>
 
-### Cài đặt nhanh
+### Cài đặt để kiểm thử
 
 1. [Thêm nguồn vào Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) (hoặc **Sources → + → Remote** → `https://github.com/k4z3x0r/kazexor-patches`).
 2. Chuẩn bị APK gốc khớp chính xác **tên gói** và **phiên bản mục tiêu** trong bảng dưới.
@@ -62,7 +61,7 @@
 
 ### Danh sách ứng dụng
 
-Toàn bộ danh mục đã loại bỏ các bản đăng ký thử nghiệm chưa có mã xử lý và các ứng dụng chưa xác minh APK mục tiêu. Xem báo cáo nguồn gốc chi tiết tại [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md).
+Danh mục liệt kê các bản vá đã khai báo. Xem [kết quả kiểm thử](engineering/2026-12-20-two-app-verification.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm nhập ảnh từ thư viện.
 
 <!-- PATCHES_START_VI -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -81,21 +80,21 @@ Toàn bộ danh mục đã loại bỏ các bản đăng ký thử nghiệm chư
 
 ## English
 
-**KazeXor Patches** is a non-root Android patch suite compatible with Morphe, combining original KazeXor engineering with transparently attributed GPL-3.0 and MIT community-derived patches, featuring the **Aurora X0R** in-app settings hub.
+**KazeXor Patches** is a non-root Android patch suite compatible with Morphe, combining original KazeXor engineering with GPL-3.0 and MIT community-derived patches, featuring the **Aurora X0R** in-app settings hub.
 
 - **Single Target Baseline:** Every app maintains one active target APK version, automatically synchronized from a single source of truth ([`docs/compatibility/app-baseline.json`](docs/compatibility/app-baseline.json)) into `patches-list.json`, `PATCHES.md`, and this README.
 - **Honest Compatibility Status:** Target versions verified via stock APK + static REA (`Target · REA`) are explicitly distinguished from physical-device verified builds (`Verified`).
 - **Cumulative Research Archive:** Cross-version architecture maps, historical version records, and compatibility audits live permanently in [`research/INDEX.md`](research/INDEX.md).
 
-### Choose a release
+### Release status
 
-For everyday use, start with the [latest stable release](https://github.com/k4z3x0r/kazexor-patches/releases/latest). To try upcoming changes, look for the `Pre-release` label under [all releases](https://github.com/k4z3x0r/kazexor-patches/releases).
+Releases are paused during the [Locket source review](docs/LOCKET_PROVENANCE.md). The [release inventory](engineering/release-source-inventory.tsv) links each published package to its source revision and SHA-256. Existing downloads are unchanged.
 
 Check the package and APK version in the [compatibility table](#supported-applications) and [verify your download](docs/PATCHES.md). Only rows marked **Verified** indicate physical-device testing.
 
 <a id="installation"></a>
 
-### Quick Start
+### Test installation
 
 1. [Add source to Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) (or paste `https://github.com/k4z3x0r/kazexor-patches` in **Sources → + → Remote**).
 2. Match your stock APK **package name** and **target version** to the table below.
@@ -107,7 +106,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 ### Supported Applications
 
-All unimplemented stub registrations and unverified-target applications have been removed from the distributable bundle. See [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md) and [`docs/PATCH_INVENTORY.md`](docs/PATCH_INVENTORY.md) for the full patch-by-patch classification ledger.
+Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE.md). The catalog records patch declarations. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-two-app-verification.md) for known gaps, including gallery import.
 
 <!-- PATCHES_START -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)

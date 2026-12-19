@@ -10,7 +10,7 @@
 | **Morphe Patcher** | https://github.com/MorpheApp/morphe-patcher | `GPL-3.0` | Core DEX/resource patcher SDK and `app.morphe.patches` Gradle plugin (`2.1.2`). |
 | **Morphe Patches** | https://github.com/MorpheApp/morphe-patches | `GPL-3.0` | Universal patch patterns, compatibility schema, and release workflow conventions. |
 | **MicroG-RE** | https://github.com/MorpheApp/MicroG-RE | `Apache-2.0` | Non-root GmsCore compatibility layer referenced by Google Photos, Google Maps, Spotify, and Zalo Drive/Maps backup. |
-| **Liquid-Glass-Android** | https://github.com/QWEA0/Liquid-Glass-Android | `MIT` | Active derivative base for `LiquidGlassView.java` (Zalo) and `MessengerLiquidGlassView.java` (Messenger); `Copyright (c) 2025-2026 pandadog`. |
+| **Liquid-Glass-Android** | https://github.com/QWEA0/Liquid-Glass-Android | `MIT` | Source for `LiquidGlassView.java` (Zalo) and, historically, `MessengerLiquidGlassView.java` (Messenger); `Copyright (c) 2025-2026 pandadog`. |
 | **ClearURLs Rules** | https://github.com/ClearURLs/Rules | `LGPL-3.0` | Tracking-parameter taxonomy referenced by URL sanitizers. |
 | **Unicode CLDR** | https://www.unicode.org/license.txt | `Unicode-3.0` | ISO 639 / BCP 47 language, script, and territory metadata for localization. |
 | **SponsorBlock API** | https://sponsor.ajay.app | `CC BY-NC-SA 4.0` / `LGPL-3.0` | Optional runtime podcast segment API queried by Spotify podcast skipper. |
