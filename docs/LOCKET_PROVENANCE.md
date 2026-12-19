@@ -66,3 +66,7 @@ Trong ghi chú GitHub, 56 bản có liên kết dạng `/tree/<commit đầy đ�
 Tái tạo với kho Git đầy đủ lịch sử và thư mục lưu MPP gốc bằng `python scripts/release_source_inventory.py --cache <thư-mục>`. Có thể truyền nhiều thư mục. Chương trình dừng nếu danh sách bản phát hành thay đổi hoặc nếu tệp MPP, mã băm, tên tệp, mã thẻ hay ID phát hành không khớp.
 
 Bản dựng phục vụ rà soát đóng gói LICENSE, NOTICE, THIRD_PARTY_NOTICES.md và licenses/Liquid-Glass-Android-MIT.txt trong META-INF. Kiểm tra mỗi mục có đúng một bản sao và trùng từng byte với tệp nguồn của lần dựng đó. Không sửa các gói đã phát hành. Trạng thái Locket vẫn là UNVERIFIED.
+
+## Bổ sung đối chiếu theo thời điểm
+
+[Báo cáo 99 phép đối chiếu](../engineering/2026-12-20-locket-chronology.md) lần theo 11 đường dẫn lịch sử và 22 tệp tại mốc viết lại. Dữ liệu dịch cũ đã được thay trong bản rà soát. Giữ nguyên phân loại UNVERIFIED và điều kiện kiểm tra trước khi phát hành.

@@ -76,10 +76,10 @@ public enum LocketPatchFeature {
     SILENT_SHUTTER(
             "lk_kx_silent_shutter",
             Section.CAMERA_CAPTURE,
-            "Silent Capture & Shutter Sounds",
-            "Chụp im lặng & âm màn trập cơ",
-            "Mutes camera capture sound or plays a subtle mechanical shutter click.",
-            "Tắt tiếng chụp ảnh hoặc phát âm thanh màn trập cơ học nhẹ nhàng.",
+            "Mute shutter sounds",
+            "Tắt tiếng màn trập",
+            "Mute camera sounds played through Android media sound controls.",
+            "Tắt âm thanh máy ảnh phát qua bộ điều khiển âm thanh của Android.",
             false
     ),
     REAR_UNMIRROR(
@@ -112,10 +112,10 @@ public enum LocketPatchFeature {
     GRID_HORIZON(
             "lk_kx_grid_horizon",
             Section.CAMERA_CAPTURE,
-            "Viewfinder Grid & Horizon Level",
-            "Lưới bố cục & đường chân trời",
-            "Overlays rule-of-thirds / golden-ratio guides and a real-time tilt horizon bar.",
-            "Hiển thị lưới bố cục 3x3 / tỷ lệ vàng và thanh cân bằng đường chân trời theo thời gian thực.",
+            "Camera grid and level",
+            "Lưới và thước cân bằng",
+            "Show a rule-of-thirds grid and a tilt indicator.",
+            "Hiện lưới một phần ba và thanh chỉ độ nghiêng.",
             false
     ),
     TORCH_MIC(
@@ -130,10 +130,10 @@ public enum LocketPatchFeature {
     SELFIE_FLASH(
             "lk_kx_selfie_flash",
             Section.CAMERA_CAPTURE,
-            "Selfie Screen Fill Light",
-            "Đèn màn hình trợ sáng selfie",
-            "Illuminates the front screen with warm fill tones and boosts viewfinder brightness outdoors.",
-            "Chiếu sáng màn hình tông ấm cho camera trước và tăng độ sáng khung ngắm ngoài trời.",
+            "Screen fill light",
+            "Ánh sáng viền màn hình",
+            "Draw a warm light around the edges of the screen.",
+            "Hiện viền sáng tông ấm quanh màn hình.",
             false
     ),
     VOLUME_TIMER(
@@ -157,10 +157,10 @@ public enum LocketPatchFeature {
     HQ_MEDIA(
             "lk_kx_hq_media",
             Section.CAMERA_CAPTURE,
-            "High-Clarity 92% JPEG Pipeline",
-            "Ảnh chất lượng cao JPEG 92%",
-            "Raises capture output resolution and preserves crisp 92% JPEG encoding on upload.",
-            "Nâng độ phân giải ảnh đầu ra và giữ chất lượng nén JPEG 92% sắc nét khi tải lên.",
+            "JPEG quality",
+            "Chất lượng JPEG",
+            "Use the JPEG compression quality selected in advanced settings.",
+            "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
             true
     ),
     GALLERY_IMPORT(
@@ -251,10 +251,10 @@ public enum LocketPatchFeature {
     AD_SHIELD(
             "lk_kx_ad_shield",
             Section.FEED_GOLD,
-            "Ad-Free History & Nimbus Shield",
-            "Chặn quảng cáo Nimbus & lịch sử sạch",
-            "Suppresses Nimbus ad SDK initialization and keeps history and friend feeds ad-free.",
-            "Ngăn khởi tạo SDK quảng cáo Nimbus giúp lịch sử và bảng tin bạn bè hoàn toàn sạch.",
+            "Limit Nimbus ads",
+            "Hạn chế quảng cáo Nimbus",
+            "Prevent the Nimbus advertising service from starting.",
+            "Ngăn dịch vụ quảng cáo Nimbus khởi động.",
             true
     ),
     CAPTIONS_OVERLAYS(
@@ -269,19 +269,19 @@ public enum LocketPatchFeature {
     CAPTION_PACKS(
             "lk_kx_caption_packs",
             Section.FEED_GOLD,
-            "Seasonal & Viral Caption Packs",
-            "Kho chú thích lễ hội & tiếng Việt",
-            "Adds quick-fill seasonal, holiday, and Vietnamese viral caption presets plus story cards.",
-            "Bổ sung bộ mẫu chú thích lễ hội, tiếng Việt bắt trend và thẻ trạng thái đẹp mắt.",
+            "Caption templates",
+            "Mẫu chú thích",
+            "Choose a preset caption to copy to the clipboard.",
+            "Chọn một mẫu chú thích để sao chép vào bộ nhớ tạm.",
             false
     ),
     TIMESTAMPS_COPY(
             "lk_kx_timestamps_copy",
             Section.FEED_GOLD,
-            "Exact Timestamps & Text Copy",
-            "Giờ chụp chính xác & sao chép chữ",
-            "Displays exact HH:mm:ss timestamps on moments and lets you copy any caption or bio.",
-            "Hiển thị thời gian chụp chính xác đến giây và cho phép sao chép mọi chú thích.",
+            "Copy the current time",
+            "Sao chép giờ hiện tại",
+            "Add the current time with seconds to the caption menu.",
+            "Thêm giờ hiện tại kèm số giây vào trình đơn chú thích.",
             false
     ),
     QUICK_REACTIONS(
@@ -325,10 +325,10 @@ public enum LocketPatchFeature {
     TELEMETRY_SHIELD(
             "lk_kx_telemetry_shield",
             Section.PRIVACY_SECURITY,
-            "Zero-Telemetry & Sentry Blocker",
-            "Chặn AppsFlyer, Sentry & Telemetry",
-            "Blocks AppsFlyer attribution, Sentry crash uploads, and background analytics beacons.",
-            "Chặn theo dõi AppsFlyer, gửi báo cáo Sentry và các tín hiệu phân tích chạy ngầm.",
+            "Limit analytics",
+            "Hạn chế phân tích dữ liệu",
+            "Block selected analytics services at startup.",
+            "Chặn một số dịch vụ phân tích khi khởi động.",
             true
     ),
     TLS_INTEGRITY(
@@ -352,28 +352,28 @@ public enum LocketPatchFeature {
     APP_LOCK(
             "lk_kx_app_lock",
             Section.PRIVACY_SECURITY,
-            "Biometric & PIN Vault Lock",
-            "Khóa ứng dụng PIN & màn che khẩn cấp",
-            "Protects Locket with a local PIN/biometric gate and shake-to-blur panic privacy curtain.",
-            "Bảo vệ Locket bằng mã PIN cục bộ và màn che làm mờ khẩn cấp khi lắc máy.",
+            "Local PIN prompt",
+            "Yêu cầu mã PIN cục bộ",
+            "Ask for the configured PIN when returning to Locket.",
+            "Hỏi mã PIN đã đặt khi quay lại Locket.",
             false
     ),
     RECENTS_PUSH(
             "lk_kx_recents_push",
             Section.PRIVACY_SECURITY,
-            "Recents Veil & Push Privacy",
-            "Ẩn Đa nhiệm & che thông báo khóa",
-            "Sets FLAG_SECURE in Recent Apps and masks sender text on lockscreen push notifications.",
-            "Gắn FLAG_SECURE ẩn xem trước trong Đa nhiệm và che nội dung thông báo ngoài màn hình khóa.",
+            "Screen and notification privacy",
+            "Riêng tư màn hình và thông báo",
+            "Restrict screenshots and mark public notifications as private.",
+            "Hạn chế chụp màn hình và chuyển thông báo công khai sang riêng tư.",
             false
     ),
     EXIF_SCRUBBER(
             "lk_kx_exif_scrubber",
             Section.PRIVACY_SECURITY,
-            "EXIF & GPS Metadata Scrubber",
-            "Xóa tọa độ GPS & EXIF ảnh",
-            "Strips GPS coordinates, device serial hints, and camera metadata before photo upload.",
-            "Xóa sạch tọa độ GPS và thông tin thiết bị khỏi tệp ảnh trước khi tải lên.",
+            "Remove JPEG metadata",
+            "Xóa siêu dữ liệu JPEG",
+            "Remove EXIF data and comments when encoding JPEG images.",
+            "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
             true
     ),
     SCREENSHOT_PII(
@@ -388,10 +388,10 @@ public enum LocketPatchFeature {
     FRIEND_DND(
             "lk_kx_friend_dnd",
             Section.PRIVACY_SECURITY,
-            "Friend Mute, Lookup & Quiet DND",
-            "Tắt tiếng bạn bè, tra cứu & DND đêm",
-            "Silences per-friend streak nudges, adds quiet-hours DND scheduling, and improves @handle lookup.",
-            "Tắt nhắc nhở từng bạn bè, đặt lịch im lặng ban đêm và hỗ trợ tra cứu @username nhanh.",
+            "Quiet hours",
+            "Giờ yên lặng",
+            "Suppress notifications during the hours set in advanced settings.",
+            "Chặn thông báo trong khoảng giờ đã đặt ở phần tinh chỉnh.",
             false
     ),
 
@@ -399,28 +399,28 @@ public enum LocketPatchFeature {
     AMOLED_THEME(
             "lk_kx_amoled_theme",
             Section.APPEARANCE_PERF,
-            "AMOLED & Glass Backdrop Studio",
-            "Nền đen AMOLED & bảng màu nhấn",
-            "Applies true OLED black surfaces, frosted glass sheets, and custom gold/accent palettes.",
-            "Áp dụng nền đen thuần AMOLED, hiệu ứng kính mờ và bảng màu nhấn tùy biến.",
+            "Black system bars",
+            "Thanh hệ thống màu đen",
+            "Request black status and navigation bars where Android allows it.",
+            "Đặt thanh trạng thái và điều hướng thành màu đen nếu Android hỗ trợ.",
             false
     ),
     CUSTOM_FONT(
             "lk_kx_custom_font",
             Section.APPEARANCE_PERF,
-            "Global Custom Font Studio",
-            "Font chữ tùy chỉnh .ttf/.otf",
-            "Imports local .ttf/.otf typefaces and applies adjustable font scaling across Locket.",
-            "Nhập tệp font .ttf/.otf cục bộ và tùy chỉnh tỷ lệ chữ đồng bộ toàn ứng dụng.",
+            "Text size",
+            "Cỡ chữ",
+            "Apply the text scale selected in advanced settings.",
+            "Áp dụng tỷ lệ cỡ chữ đã chọn trong phần tinh chỉnh.",
             false
     ),
     REFRESH_AWAKE(
             "lk_kx_refresh_awake",
             Section.APPEARANCE_PERF,
-            "120Hz Refresh & Awake Engine",
-            "Khóa 120Hz, giữ sáng & tắt rung",
-            "Locks preferred high display refresh rate, keeps screen awake on camera, and mutes haptics.",
-            "Khóa tần số quét màn hình cao 120Hz, giữ sáng màn hình và tùy chọn tắt rung phản hồi.",
+            "Refresh rate and screen awake",
+            "Tần số quét và giữ sáng",
+            "Request the selected refresh rate, keep the screen on and mute touch feedback.",
+            "Yêu cầu tần số quét đã chọn, giữ sáng màn hình và tắt rung phản hồi.",
             false
     ),
     AUTOPLAY_STORAGE(
@@ -498,7 +498,7 @@ public enum LocketPatchFeature {
         }
 
         public String getLocalizedTitle() {
-            return AuroraI18n.localize("locket.section." + name(), titleEn, titleVi);
+            return AuroraI18n.localize(titleEn, titleVi);
         }
     }
 
@@ -543,11 +543,11 @@ public enum LocketPatchFeature {
     }
 
     public String getTitle() {
-        return AuroraI18n.localize("locket.feat." + id + ".title", titleEn, titleVi);
+        return AuroraI18n.localize(titleEn, titleVi);
     }
 
     public String getDescription() {
-        return AuroraI18n.localize("locket.feat." + id + ".desc", descEn, descVi);
+        return AuroraI18n.localize(descEn, descVi);
     }
 
     public boolean matchesQuery(String query) {

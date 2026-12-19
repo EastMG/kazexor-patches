@@ -88,6 +88,7 @@ public final class LocketSettingsDialog {
     public static void show(final Activity activity, final Runnable onDismiss) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
+        AuroraI18n.syncActiveLanguageMode(AuroraConfig.getLanguageMode(activity));
         final AuroraTokens.BrandSpec brand = brandSpec(activity);
         final AuroraConfig cfg = AuroraConfig.load(activity);
         final AuroraTokens.AuroraPalette p = AuroraTokens.resolve(activity, cfg, brand);
