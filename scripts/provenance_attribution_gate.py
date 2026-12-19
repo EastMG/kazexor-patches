@@ -237,6 +237,9 @@ def audit_repository(root: Path, *, review_only: bool = False) -> dict[str, Any]
         head = "\n".join(fp.read_text(encoding="utf-8", errors="replace").splitlines()[:45])
         if MORPHE_MODIFIED_BY not in head:
             errors.append(f"Registered upstream-derived file stripped of Modified by line: {rel}")
+        for repo in meta.get("upstreamRepos", []):
+            if repo not in head:
+                errors.append(f"Missing registered upstream {repo} in header of {rel}")
         if meta.get("license") == "MIT":
             req_notice = meta.get("requiredCopyright", "Copyright (c) 2025-2026 pandadog")
             if req_notice not in head:

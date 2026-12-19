@@ -21,3 +21,11 @@ not be relied on. The scope of reuse in individual releases remains under review
 See the upstream notices, the GNU GPL in LICENSE and the historical record at
 https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
 [Locket review and dated changes](LOCKET_PROVENANCE.md).
+
+Zalo · 2026-12-20
+-----------------
+
+KazeXor credits https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f
+as an intermediate source for DriveBackupMicroGPatch.kt and ZaloMicroGSupport.java
+from zeldrisho/morphe-patches, and for the Java port of LiquidGlassView.java
+from QWEA0/Liquid-Glass-Android (MIT, Copyright (c) 2025-2026 pandadog).

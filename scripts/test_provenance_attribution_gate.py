@@ -122,6 +122,17 @@ class ProvenanceAttributionGateTest(unittest.TestCase):
                 self.assertEqual(gate.audit_repository(root, review_only=True)["status"], "FAIL")
                 app[key] = original
 
+    def test_missing_intermediate_source(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_minimal_valid_repo(root)
+            path = root / "docs/provenance-registry.json"
+            data = json.loads(path.read_text(encoding="utf8"))
+            data["upstreamDerivedFiles"][0]["upstreamRepos"].append("https://github.com/owner/source")
+            path.write_text(json.dumps(data), encoding="utf8")
+            result = gate.audit_repository(root, review_only=True)
+            self.assertTrue(any("Missing registered upstream" in msg for msg in result["errors"]))
+
     def test_valid_repository_passes(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

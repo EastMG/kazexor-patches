@@ -46,3 +46,11 @@ python scripts/check_locket_credits.py
 ~~~
 
 Bỏ tùy chọn `--cache ../mpp-cache` nếu chỉ kiểm tra cây Git. Lệnh cuối dùng gói đã biên dịch trong patches/build/libs. Đối chiếu URL và bản quyền trong gói là một kiểm tra bổ sung. Việc phê duyệt phát hành vẫn phụ thuộc vào sổ nguồn gốc.
+
+## Đối chiếu bổ sung ngày 20/12/2026
+
+[Bảng 56 bản ưu tiên](../engineering/locket-priority.tsv) ghi mã commit, liên kết nguồn, mã đối tượng Git của NOTICE và LICENSE, cùng số tệp dựng gói đã kiểm tra. Tái tạo bằng `python scripts/locket_priority.py` với đủ thẻ Git. 56 bản dùng chung 11 đối tượng mã nguồn tại các đường dẫn đã xét. Cả 56 có gradlew, settings.gradle.kts và patches/build.gradle.kts. Sự hiện diện của ba tệp chưa chứng minh khả năng dựng lại gói.
+
+So từ khai báo package đến cuối tệp với các mốc trong sổ nguồn gốc, bảy tệp khớp hoàn toàn. Ba tệp LocketAccentColorEngine.java, LocketUsernameLookup.java và Wave9HermesRewriter.kt chỉ khác một dòng chú thích mỗi tệp. CapCameraPhotoResolutionPatch.kt khác cả phần triển khai. Đây là so sánh giữa hai mốc KazeXor, không phải phép đo mức sao chép từ dự án khác. Ghi công bổ sung trong ghi chú phát hành không thay đổi mã hoặc tệp nhị phân cũ.
+
+Kiểm tra cả 198 tệp đã đăng ký nguồn gốc trong cây hiện tại. Đã bổ sung ba ghi nhận nguồn trung gian của Zalo sau khi đối chiếu mã đối tượng tại [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f). Kiểm tra tự động yêu cầu từng địa chỉ đã đăng ký xuất hiện ở đầu tệp. Không suy ra toàn bộ nguồn lịch sử đã được xác định.

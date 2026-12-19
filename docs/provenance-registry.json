@@ -385,7 +385,8 @@
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
-        "https://github.com/zeldrisho/morphe-patches"
+        "https://github.com/zeldrisho/morphe-patches",
+        "https://github.com/Nezumi-2711/morphe-patches"
       ]
     },
     {
@@ -785,7 +786,8 @@
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
-        "https://github.com/zeldrisho/morphe-patches"
+        "https://github.com/zeldrisho/morphe-patches",
+        "https://github.com/Nezumi-2711/morphe-patches"
       ]
     },
     {
@@ -1385,7 +1387,8 @@
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "MIT",
       "upstreamRepos": [
-        "https://github.com/QWEA0/Liquid-Glass-Android"
+        "https://github.com/QWEA0/Liquid-Glass-Android",
+        "https://github.com/Nezumi-2711/morphe-patches"
       ],
       "requiredCopyright": "Copyright (c) 2025-2026 pandadog"
     },

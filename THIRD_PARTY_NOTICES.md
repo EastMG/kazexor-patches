@@ -75,3 +75,11 @@ https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
 [Locket review and dated changes](docs/LOCKET_PROVENANCE.md).
 
 [Upstream GPL](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/LICENSE) · [Upstream notices](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/NOTICE) · [Holiday captions source](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/captions/LocketKeepHolidayCaptionsPatch.kt). The cited file is GPL-3.0-or-later and carries no warranty.
+
+Zalo · 2026-12-20
+-----------------
+
+KazeXor credits https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f
+as an intermediate source for DriveBackupMicroGPatch.kt and ZaloMicroGSupport.java
+from zeldrisho/morphe-patches, and for the Java port of LiquidGlassView.java
+from QWEA0/Liquid-Glass-Android (MIT, Copyright (c) 2025-2026 pandadog).
