@@ -92,6 +92,9 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
                     ViewGroup.LayoutParams.MATCH_PARENT
             ));
         } else {
+            if (existing instanceof LocketViewfinderOverlay) {
+                ((LocketViewfinderOverlay) existing).syncSensor();
+            }
             existing.invalidate();
         }
     }
@@ -141,12 +144,18 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (sensorManager != null && accelerometer != null
-                && LocketSettings.isActive(LocketPatchFeature.GRID_HORIZON)) {
-            try {
+        syncSensor();
+    }
+
+    private void syncSensor() {
+        if (sensorManager == null || accelerometer == null) return;
+        try {
+            if (isAttachedToWindow() && LocketSettings.isActive(LocketPatchFeature.GRID_HORIZON)) {
                 sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
-            } catch (Throwable ignored) {
+            } else {
+                sensorManager.unregisterListener(this);
             }
+        } catch (RuntimeException ignored) {
         }
     }
 

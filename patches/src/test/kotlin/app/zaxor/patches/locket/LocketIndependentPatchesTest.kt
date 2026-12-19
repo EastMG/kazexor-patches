@@ -7,6 +7,7 @@
 
 package app.zaxor.patches.locket
 
+import app.zaxor.patches.locket.shared.LocketConstants
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -14,6 +15,12 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class LocketIndependentPatchesTest {
+
+    @Test
+    fun `Locket 2_6_0 matches the minimum SDK of stock build 684`() {
+        val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.6.0" }
+        assertEquals(29, target.minSdk)
+    }
 
     private fun locateRepoRoot(): File {
         var cur: File? = File(System.getProperty("user.dir")).canonicalFile
