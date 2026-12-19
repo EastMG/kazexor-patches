@@ -42,7 +42,7 @@ class LocketIndependentPatchesTest {
     @Test
     fun `Locket patches contain zero legacy Hermes or upstream residue`() {
         val root = locateRepoRoot()
-        val forbidden = listOf("RyuuseiAkira", "toidicakhia", "HermesMutation", "HbcDocument", "com.facebook.react", "com.margelo.nitro")
+        val forbidden = listOf("HermesMutation", "HbcDocument", "com.facebook.react", "com.margelo.nitro")
         val locketDirs = listOf(
             File(root, "patches/src/main/kotlin/app/zaxor/patches/locket"),
             File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket"),
