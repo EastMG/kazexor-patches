@@ -278,6 +278,7 @@ public final class LocketSettingsDialog {
                 v -> {
                     LocketSettings.setMasterPaused(!LocketSettings.isMasterPaused());
                     LocketRuntime.applyWindowPreferences(activity);
+                    LocketViewfinderOverlay.syncForActivity(activity);
                     rebuildAll.run();
                 }
         ));
@@ -358,15 +359,18 @@ public final class LocketSettingsDialog {
             ));
         }
 
-        bentoTiles.add(AuroraComponents.makeBentoTile(
-                activity, p,
-                AuroraGraphics.Icon.SLIDERS,
-                0xFFF59E0B,
-                vi ? "JPEG, Zoom, Phim, Hz, DND" : "JPEG, Zoom, Film, Hz, DND",
-                vi ? "Tinh chỉnh Pro" : "Pro Tuning Lab",
-                LocketSettings.getJpegQualityPct() + "%",
-                v -> LocketStudioSheets.showProTuningDialog(activity, rebuildAll)
-        ));
+        if (LocketSettings.hasProTuning()) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(
+                    activity, p,
+                    AuroraGraphics.Icon.SLIDERS,
+                    0xFFF59E0B,
+                    vi ? "Tùy chọn đã cài" : "Installed options",
+                    vi ? "Tinh chỉnh Pro" : "Pro Tuning Lab",
+                    LocketSettings.isApplied(LocketPatchFeature.HQ_MEDIA)
+                            ? LocketSettings.getJpegQualityPct() + "%" : "›",
+                    v -> LocketStudioSheets.showProTuningDialog(activity, rebuildAll)
+            ));
+        }
 
         if (LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) {
             bentoTiles.add(AuroraComponents.makeBentoTile(
@@ -380,14 +384,16 @@ public final class LocketSettingsDialog {
             ));
         }
 
-        if (LocketSettings.isApplied(LocketPatchFeature.CAPTION_PACKS)
-                || LocketSettings.isApplied(LocketPatchFeature.TIMESTAMPS_COPY)) {
+        boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
+        boolean stamps = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
+        if (captions || stamps) {
             bentoTiles.add(AuroraComponents.makeBentoTile(
                     activity, p,
                     AuroraGraphics.Icon.CHAT,
                     0xFF06B6D4,
-                    vi ? "Mẫu chú thích & giờ HH:mm:ss" : "Captions & HH:mm:ss stamp",
-                    vi ? "Kho Chú Thích" : "Caption Packs",
+                    captions && stamps ? (vi ? "Mẫu chú thích & giờ HH:mm:ss" : "Captions & HH:mm:ss stamp")
+                            : (vi ? "Sao chép" : "Copy"),
+                    captions ? (vi ? "Kho chú thích" : "Caption Packs") : "HH:mm:ss",
                     "COPY",
                     v -> LocketStudioSheets.showCaptionPacksDialog(activity)
             ));

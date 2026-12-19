@@ -25,6 +25,40 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void captionActionsRespectSelectionSwitchesAndPause() {
+        LocketPatchFeature captions = LocketPatchFeature.CAPTION_PACKS;
+        LocketPatchFeature stamps = LocketPatchFeature.TIMESTAMPS_COPY;
+        LocketSettings.setEnabled(stamps, true);
+        assertEquals(0, LocketStudioSheets.captionItems(false, "12:34:56").length);
+        LocketSettings.markApplied(stamps.id);
+        String[] onlyStamp = LocketStudioSheets.captionItems(false, "12:34:56");
+        assertEquals(1, onlyStamp.length);
+        assertEquals("◷ 12:34:56", onlyStamp[0]);
+        LocketSettings.markApplied(captions.id);
+        LocketSettings.setEnabled(captions, true);
+        int combined = LocketStudioSheets.captionItems(true, "12:34:56").length;
+        assertTrue(combined > 1);
+        LocketSettings.setEnabled(stamps, false);
+        assertEquals(combined - 1, LocketStudioSheets.captionItems(true, "12:34:56").length);
+        LocketSettings.setMasterPaused(true);
+        assertEquals(0, LocketStudioSheets.captionItems(true, "12:34:56").length);
+    }
+
+    @Test
+    public void tuningRequiresAtLeastOneInstalledConsumer() {
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            LocketSettings.resetAllForTests();
+            assertFalse(LocketSettings.hasProTuning());
+            LocketSettings.markApplied(feature.id);
+            boolean supported = feature == LocketPatchFeature.HQ_MEDIA
+                    || feature == LocketPatchFeature.CUSTOM_FONT
+                    || feature == LocketPatchFeature.REFRESH_AWAKE
+                    || feature == LocketPatchFeature.FRIEND_DND;
+            assertEquals(feature.id, supported, LocketSettings.hasProTuning());
+        }
+    }
+
+    @Test
     public void floatingPillDefaultsStrictlyFalse() {
         assertFalse(LocketSettings.isFloatingPillEnabled());
         LocketSettings.setFloatingPillEnabled(true);

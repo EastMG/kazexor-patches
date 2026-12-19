@@ -47,7 +47,7 @@ public final class LocketStudioSheets {
     private LocketStudioSheets() {}
 
     public static void showProTuningDialog(final Activity activity, final Runnable onSaved) {
-        if (activity == null || activity.isFinishing()) return;
+        if (activity == null || activity.isFinishing() || !LocketSettings.hasProTuning()) return;
         final boolean vi = LocketSettings.isVietnamese();
 
         ScrollView scroll = new ScrollView(activity);
@@ -57,39 +57,23 @@ public final class LocketStudioSheets {
         box.setPadding(pad, pad, pad, pad);
         scroll.addView(box);
 
-        final EditText jpegIn = addField(activity, box,
+        final EditText jpegIn = !LocketSettings.isApplied(LocketPatchFeature.HQ_MEDIA) ? null
+                : addField(activity, box,
                 vi ? "Chất lượng JPEG (75–100%)" : "JPEG Upload Quality (75–100%)",
                 String.valueOf(LocketSettings.getJpegQualityPct()),
                 InputType.TYPE_CLASS_NUMBER);
-        final EditText zoomIn = addField(activity, box,
-                vi ? "Các mốc Zoom CameraX (vd: 0.5,1,2,3,5)" : "CameraX Zoom Stops (e.g. 0.5,1,2,3,5)",
-                LocketSettings.getZoomStops(),
-                InputType.TYPE_CLASS_TEXT);
-        final EditText filmIn = addField(activity, box,
-                vi ? "Bộ lọc phim (classic/cinestill/pastel/noir/sunset)" : "Film Preset (classic/cinestill/pastel/noir/sunset)",
-                LocketSettings.getFilmPreset(),
-                InputType.TYPE_CLASS_TEXT);
-        final EditText reactIn = addField(activity, box,
-                vi ? "Thanh cảm xúc nhanh (cách nhau dấu phẩy)" : "Quick Reactions (comma-separated)",
-                LocketSettings.getQuickReactions(),
-                InputType.TYPE_CLASS_TEXT);
-        final EditText accentIn = addField(activity, box,
-                vi ? "Màu nhấn HEX (vd: #FFB800)" : "Accent Color HEX (e.g. #FFB800)",
-                LocketSettings.getAccentHex(),
-                InputType.TYPE_CLASS_TEXT);
-        final EditText fontIn = addField(activity, box,
+        final EditText fontIn = !LocketSettings.isApplied(LocketPatchFeature.CUSTOM_FONT) ? null
+                : addField(activity, box,
                 vi ? "Tỷ lệ cỡ chữ (80–140%)" : "Font Scale (80–140%)",
                 String.valueOf(LocketSettings.getFontScalePct()),
                 InputType.TYPE_CLASS_NUMBER);
-        final EditText hzIn = addField(activity, box,
+        final EditText hzIn = !LocketSettings.isApplied(LocketPatchFeature.REFRESH_AWAKE) ? null
+                : addField(activity, box,
                 vi ? "Tần số quét ưu tiên (60/90/120 Hz)" : "Preferred Refresh Rate (60/90/120 Hz)",
                 String.valueOf(LocketSettings.getPreferredRefreshHz()),
                 InputType.TYPE_CLASS_NUMBER);
-        final EditText widgetIn = addField(activity, box,
-                vi ? "Nhịp làm mới Widget tối thiểu (15–240 phút)" : "Widget Min Refresh Interval (15–240 min)",
-                String.valueOf(LocketSettings.getWidgetIntervalMinutes()),
-                InputType.TYPE_CLASS_NUMBER);
-        final EditText dndIn = addField(activity, box,
+        final EditText dndIn = !LocketSettings.isApplied(LocketPatchFeature.FRIEND_DND) ? null
+                : addField(activity, box,
                 vi ? "Giờ im lặng DND (vd: 23-7)" : "Quiet DND Hours (e.g. 23-7)",
                 LocketSettings.getDndStartHour() + "-" + LocketSettings.getDndEndHour(),
                 InputType.TYPE_CLASS_TEXT);
@@ -98,17 +82,23 @@ public final class LocketStudioSheets {
                 .setTitle(vi ? "Tinh chỉnh Chuyên sâu Locket" : "Locket Pro Tuning Studio")
                 .setView(scroll)
                 .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
-                    LocketSettings.setJpegQualityPct(parseIntSafe(jpegIn.getText().toString(), 92));
-                    LocketSettings.setZoomStops(zoomIn.getText().toString());
-                    LocketSettings.setFilmPreset(filmIn.getText().toString());
-                    LocketSettings.setQuickReactions(reactIn.getText().toString());
-                    LocketSettings.setAccentHex(accentIn.getText().toString());
-                    LocketSettings.setFontScalePct(parseIntSafe(fontIn.getText().toString(), 100));
-                    LocketSettings.setPreferredRefreshHz(parseIntSafe(hzIn.getText().toString(), 120));
-                    LocketSettings.setWidgetIntervalMinutes(parseIntSafe(widgetIn.getText().toString(), 30));
-                    String[] parts = dndIn.getText().toString().trim().split("-");
-                    if (parts.length == 2) {
-                        LocketSettings.setDndWindow(parseIntSafe(parts[0], 23), parseIntSafe(parts[1], 7));
+                    if (jpegIn != null) {
+                        LocketSettings.setJpegQualityPct(parseIntSafe(jpegIn.getText().toString(), LocketSettings.getJpegQualityPct()));
+                    }
+                    if (fontIn != null) {
+                        LocketSettings.setFontScalePct(parseIntSafe(fontIn.getText().toString(), LocketSettings.getFontScalePct()));
+                    }
+                    if (hzIn != null) {
+                        int hz = parseIntSafe(hzIn.getText().toString(), LocketSettings.getPreferredRefreshHz());
+                        if (hz == 60 || hz == 90 || hz == 120) LocketSettings.setPreferredRefreshHz(hz);
+                    }
+                    if (dndIn != null) {
+                        String[] parts = dndIn.getText().toString().trim().split("-", -1);
+                        if (parts.length == 2) {
+                            int start = parseIntSafe(parts[0], -1);
+                            int end = parseIntSafe(parts[1], -1);
+                            if (start >= 0 && start < 24 && end >= 0 && end < 24) LocketSettings.setDndWindow(start, end);
+                        }
                     }
                     LocketRuntime.applyWindowPreferences(activity);
                     Toast.makeText(activity,
@@ -160,14 +150,23 @@ public final class LocketStudioSheets {
                 .show();
     }
 
+    static String[] captionItems(boolean vi, String now) {
+        boolean stamp = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
+        boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
+        String[] base = vi ? CAPTION_PRESETS_VI : CAPTION_PRESETS_EN;
+        int offset = stamp ? 1 : 0;
+        String[] items = new String[offset + (captions ? base.length : 0)];
+        if (stamp) items[0] = "◷ " + now;
+        if (captions) System.arraycopy(base, 0, items, offset, base.length);
+        return items;
+    }
+
     public static void showCaptionPacksDialog(final Activity activity) {
         if (activity == null || activity.isFinishing()) return;
         final boolean vi = LocketSettings.isVietnamese();
         String now = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
-        String[] base = vi ? CAPTION_PRESETS_VI : CAPTION_PRESETS_EN;
-        final String[] items = new String[base.length + 1];
-        items[0] = "◷ " + now;
-        System.arraycopy(base, 0, items, 1, base.length);
+        final String[] items = captionItems(vi, now);
+        if (items.length == 0) return;
 
         new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Kho Chú thích & Giờ chính xác" : "Caption Packs & Exact Timestamp")
