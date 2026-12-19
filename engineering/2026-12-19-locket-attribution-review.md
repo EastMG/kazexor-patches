@@ -22,3 +22,9 @@ Bản sửa ban đầu dựa trên e6ee46b93dd1d59f5fd5e9f0d700245f4ae3b9cb. Ch�
 ## Đính chính kết quả kiểm tra Locket
 
 Lượt đầu CLI thoát 0 nhưng báo ERROR do minSdk 26 khác mức 29 của APK Locket 2.6.0 (684). Đã tích hợp thay đổi minSdk và kiểm thử từ thư mục công việc hai ứng dụng, tạo lại danh mục và xác nhận chỉ 50 mục Locket đổi từ 26 lên 29. Lượt sau Gradle test, buildAndroid, checkAndroidApi, generatePatchesList và Morphe --validate --unsigned cho Locket đều PASS, không còn dòng ERROR hoặc WARN. Mức API 26 của AnimalSniffer vẫn giữ nguyên.
+
+## Kiểm kê ngày 20/12/2026
+
+Đã tích hợp dev tại 0292d277. Phiên bản v1.159.1-dev.2 xuất hiện sau lần chốt sổ đầu. Đã kiểm tra lại 375 gói và 380 thẻ. Mã băm MPP bản bổ sung khớp GitHub. Không thấy tên toidicakhia trong MPE của bản này.
+
+Đã tạm dừng quy trình Release trên GitHub. CI kiểm tra mã với --strict --review-only và báo rõ Locket chưa đủ điều kiện. Quy trình phát hành vẫn dùng --strict, từ chối UNVERIFIED. Sáu kiểm thử công cụ nguồn gốc, Gradle, API 26 và kiểm tra ghi công trong gói mới đều đạt. Không mở lại phát hành khi chưa xử lý xong hồ sơ.

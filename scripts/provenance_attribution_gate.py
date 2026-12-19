@@ -124,7 +124,7 @@ def extract_pre_package_comments(lines: list[str]) -> list[str]:
     return out
 
 
-def audit_repository(root: Path) -> dict[str, Any]:
+def audit_repository(root: Path, *, review_only: bool = False) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -138,6 +138,7 @@ def audit_repository(root: Path) -> dict[str, Any]:
 
     # 1. Load and validate machine-readable provenance registry
     registry_path = root / "docs" / "provenance-registry.json"
+    release_holds: list[str] = []
     registry_apps: dict[str, Any] = {}
     registry_derived_files: dict[str, dict[str, Any]] = {}
     if not registry_path.is_file():
@@ -154,7 +155,11 @@ def audit_repository(root: Path) -> dict[str, Any]:
             lic = app_entry.get("license")
             if pkg:
                 registry_apps[pkg] = app_entry
-            if cls not in ALLOWED_DISTRIBUTABLE_CLASSES:
+            if (review_only and cls == "UNVERIFIED" and pkg == "com.locket.Locket"
+                    and app_entry.get("historicalAttribution", {}).get("repository")
+                    == "https://github.com/toidicakhia/morphe-app-patches"):
+                release_holds.append(pkg)
+            elif cls not in ALLOWED_DISTRIBUTABLE_CLASSES:
                 errors.append(
                     f"Non-distributable or invalid classification '{cls}' for active app {pkg} in provenance-registry.json"
                 )
@@ -307,6 +312,7 @@ def audit_repository(root: Path) -> dict[str, Any]:
         "status": "PASS" if not errors else "FAIL",
         "total_main_sources": total_sources,
         "attributed_modified_sources": derived_with_modified_by,
+        "release_holds": release_holds,
         "registered_apps": len(registry_apps),
         "registered_derived_files": len(registry_derived_files),
         "live_patches_checked": live_patch_count,
@@ -322,9 +328,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=Path("."), help="Repository root directory")
     parser.add_argument("--strict", action="store_true", help="Fail on warnings as well as errors")
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+    parser.add_argument("--review-only", action="store_true",
+                        help="Check the working tree while reporting the documented Locket distribution hold")
     args = parser.parse_args(argv)
 
-    result = audit_repository(args.root.resolve())
+    result = audit_repository(args.root.resolve(), review_only=args.review_only)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:
@@ -336,6 +344,8 @@ def main(argv: list[str] | None = None) -> int:
             f"patches={result['live_patches_checked']} "
             f"errors={len(result['errors'])} warnings={len(result['warnings'])}"
         )
+        for pkg in result["release_holds"]:
+            print(f"  RELEASE BLOCKED: {pkg} remains UNVERIFIED")
         for w in result["warnings"]:
             print(f"  WARN: {w}")
         for e in result["errors"][:50]:

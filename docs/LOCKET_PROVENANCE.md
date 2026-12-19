@@ -15,7 +15,7 @@ KazeXor ghi nhận đóng góp trong các phiên bản Locket trước đây t�
 
 ## Kiểm kê và thứ tự xử lý
 
-[Sổ phát hành](../engineering/locket-credits.tsv) gồm 379 thẻ, 374 bản công bố và 5 thẻ không có bản công bố tại thời điểm kiểm tra. Đã đối chiếu 374 mã SHA-256 của MPP với GitHub và kiểm tra phần mở rộng Locket trong từng gói. Có 42 gói chứa URL dự án. Trong 332 gói còn lại, 270 thẻ có dấu hiệu kiểm thử phủ định tên và 62 thẻ không có dấu hiệu này. Chuỗi trong DEX không xác nhận giao diện thực tế.
+[Sổ phát hành](../engineering/locket-credits.tsv) gồm 380 thẻ, 375 bản công bố và 5 thẻ không có bản công bố tại thời điểm kiểm tra. Đã đối chiếu 375 mã SHA-256 của MPP với GitHub và kiểm tra phần mở rộng Locket trong từng gói. Có 42 gói chứa URL dự án. Trong 333 gói còn lại, 270 thẻ có dấu hiệu kiểm thử phủ định tên và 63 thẻ không có dấu hiệu này. Chuỗi trong DEX không xác nhận giao diện thực tế.
 
 [Bảng theo phiên bản](../engineering/locket-release-review.tsv) đối chiếu đúng 11 đường dẫn trong [sổ nguồn gốc](provenance-registry.json). Các nhóm dưới đây loại trừ lẫn nhau.
 
@@ -24,7 +24,7 @@ KazeXor ghi nhận đóng góp trong các phiên bản Locket trước đây t�
 | 1 | 56 | Có tệp, thiếu tên dự án trong cả tệp được xét và NOTICE |
 | 2 | 192 | Có tệp, tên xuất hiện trong NOTICE nhưng không thấy trong các tệp được xét |
 | 3 | 116 | Có ghi nguồn trong ít nhất một tệp. Đối chiếu bản quyền, ngày sửa, giấy phép và thông báo đi kèm |
-| 4 | 10 | Không có đường dẫn đã ghim. Kiểm tra đổi tên, tách tệp và mã thay thế, bao gồm hai bản mới nhất |
+| 4 | 11 | Không có đường dẫn đã ghim. Kiểm tra đổi tên, tách tệp và mã thay thế, bao gồm v1.159.1-dev.2 |
 
 Không phát hiện dòng chứa đồng thời từ copyright và tên toidicakhia trong 11 đường dẫn được xét. Phép tìm này bỏ sót thông báo nhiều dòng và các tệp khác. Không dùng số liệu để kết luận số vụ vi phạm.
 
