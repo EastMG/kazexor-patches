@@ -13,7 +13,7 @@ Patcher 2.7.0 và plugin Gradle 2.1.2 được xác định từ gradle/libs.ver
 
 ## Cách đọc và kiểm tra
 
-Trong Zalo, mở phần giới thiệu của trung tâm cài đặt bản vá. Trong Locket, mở trang cài đặt bản vá. Chọn **Giấy phép và ghi công** để đọc ngoại tuyến. Bản tiếng Anh gốc được giữ nguyên. [Giấy phép GPL](../LICENSE), [thông báo chung](../NOTICE), [ghi công bên thứ ba](../THIRD_PARTY_NOTICES.md), bốn tệp Morphe và [giấy phép MIT](../licenses/Liquid-Glass-Android-MIT.txt) được đóng gói dưới META-INF trong MPP mới.
+Trong Zalo, mở phần giới thiệu của trung tâm cài đặt bản vá và chọn **Giấy phép và ghi công** để đọc ngoại tuyến. Với Locket, xem [ghi công trên GitHub](../THIRD_PARTY_NOTICES.md) hoặc các tệp trong gói MPP. Trang cài đặt Locket không hiển thị phần ghi công. Bản tiếng Anh gốc được giữ nguyên. [Giấy phép GPL](../LICENSE), [thông báo chung](../NOTICE), [ghi công bên thứ ba](../THIRD_PARTY_NOTICES.md), bốn tệp Morphe và [giấy phép MIT](../licenses/Liquid-Glass-Android-MIT.txt) được đóng gói dưới META-INF trong MPP mới.
 
 Chạy `python scripts/check_locket_credits.py` sau khi dựng MPP. Cổng kiểm tra đối chiếu nội dung và số bản sao trong gói, cùng văn bản Morphe trong hai phần mở rộng. Chạy `python scripts/provenance_attribution_gate.py --strict` trước khi phân phối. Chế độ rà soát của CI không cấp quyền phát hành.
 

@@ -20,11 +20,7 @@ DOCUMENT_CREDITS = (
     "https://github.com/RyuuseiAkira/locket-patches",
     "Copyright (C) 2026 RyuuseiAkira",
 )
-CREDITS = DOCUMENT_CREDITS + (
-    "The current feature lookup uses code from RyuuseiAkira.",
-    "Bảng tra tính năng hiện tại kế thừa mã của RyuuseiAkira.",
-    "https://www.gnu.org/licenses/gpl-3.0.html",
-)
+LOOKUP_NOTICE = "LocketPatchFeature.java retains the feature lookup from"
 
 
 def check(root, bundle):
@@ -35,9 +31,11 @@ def check(root, bundle):
         for credit in DOCUMENT_CREDITS:
             if credit not in text:
                 raise ValueError(f"{name} thiếu {credit}")
+        if name in ("NOTICE", "THIRD_PARTY_NOTICES.md") and LOOKUP_NOTICE not in text:
+            raise ValueError(f"{name} thiếu {LOOKUP_NOTICE}")
     registry = json.loads((root / "docs/provenance-registry.json").read_text("utf8"))
     app = next(a for a in registry["applications"] if a["slug"] == "locket")
-    if app["historicalAttribution"]["repository"] != CREDITS[0]:
+    if app["historicalAttribution"]["repository"] != DOCUMENT_CREDITS[0]:
         raise ValueError("Thiếu ghi công lịch sử Locket")
     for base in ("patches/src/test", "extensions/locket/src/test"):
         for path in (root / base).rglob("*"):
@@ -74,13 +72,6 @@ def check(root, bundle):
             for path, raw in zip(MORPHE_FILES, notices):
                 if raw not in data:
                     raise ValueError(f"{name} thiếu {path}")
-            if app_name == "locket":
-                # The plugin license also contains the GPL URL. Check the app's credit separately.
-                for raw in notices:
-                    data = data.replace(raw, b"")
-                for credit in CREDITS:
-                    if credit.encode() not in data:
-                        raise ValueError(f"{name} thiếu {credit}")
 
 
 if __name__ == "__main__":

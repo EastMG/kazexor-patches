@@ -6,7 +6,7 @@ import unittest
 import warnings
 from zipfile import ZipFile
 
-from check_locket_credits import BUNDLE_NOTICES, check, CREDITS, MORPHE_FILES, ROOT
+from check_locket_credits import BUNDLE_NOTICES, check, DOCUMENT_CREDITS, LOOKUP_NOTICE, MORPHE_FILES, ROOT
 
 
 class LocketCreditsTest(unittest.TestCase):
@@ -17,8 +17,8 @@ class LocketCreditsTest(unittest.TestCase):
         (self.root / "docs").mkdir()
         for name in ("NOTICE", "README.md", "THIRD_PARTY_NOTICES.md", "docs/UPSTREAM.md",
                      "docs/PROVENANCE.md", "docs/PROVENANCE_AUDIT.md"):
-            (self.root / name).write_text("\n".join(CREDITS), encoding="utf8")
-        app = {"slug": "locket", "historicalAttribution": {"repository": CREDITS[0]}}
+            (self.root / name).write_text("\n".join((*DOCUMENT_CREDITS, LOOKUP_NOTICE)), encoding="utf8")
+        app = {"slug": "locket", "historicalAttribution": {"repository": DOCUMENT_CREDITS[0]}}
         (self.root / "docs/provenance-registry.json").write_text(json.dumps({"applications": [app]}))
         self.bundle = self.root / "sample.mpp"
         for name in BUNDLE_NOTICES:
@@ -31,41 +31,40 @@ class LocketCreditsTest(unittest.TestCase):
         self.texts = [(self.root / name).read_bytes() for name in MORPHE_FILES]
         with (self.root / "NOTICE").open("ab") as notice:
             notice.write(b"\n".join(self.texts))
-        self.pack(CREDITS)
+        self.pack()
 
-    def pack(self, credits, omit=None, omit_runtime=None):
+    def pack(self, omit=None, omit_runtime=None):
         with ZipFile(self.bundle, "w") as archive:
             for name in BUNDLE_NOTICES:
                 if name != omit:
                     archive.write(self.root / name, "META-INF/" + name)
             for app in ("locket", "zalo"):
                 text = b"".join(raw for raw in self.texts if (app, raw) != omit_runtime)
-                extra = "\n".join(credits).encode() if app == "locket" else b""
-                archive.writestr(f"extensions/{app}.mpe", b"dex\n" + text + extra)
+                archive.writestr(f"extensions/{app}.mpe", b"dex\n" + text)
 
     def test_upstream_text_required_in_both_apps(self):
         for app in ("locket", "zalo"):
             for raw in self.texts:
-                self.pack(CREDITS, omit_runtime=(app, raw))
+                self.pack(omit_runtime=(app, raw))
                 with self.assertRaisesRegex(ValueError, app + r"\.mpe"):
                     check(self.root, self.bundle)
 
     def test_reject_changed_upstream_text_even_if_packaged(self):
         (self.root / next(iter(MORPHE_FILES))).write_bytes(b"replaced")
-        self.pack(CREDITS)
+        self.pack()
         with self.assertRaisesRegex(ValueError, "mã băm"):
             check(self.root, self.bundle)
 
     def test_notice_must_include_upstream_text(self):
-        (self.root / "NOTICE").write_bytes("\n".join(CREDITS).encode())
-        self.pack(CREDITS)
+        (self.root / "NOTICE").write_bytes("\n".join((*DOCUMENT_CREDITS, LOOKUP_NOTICE)).encode())
+        self.pack()
         with self.assertRaisesRegex(ValueError, "NOTICE thiếu"):
             check(self.root, self.bundle)
 
     def test_bundle_notices(self):
         for name in BUNDLE_NOTICES:
             with self.subTest(name=name):
-                self.pack(CREDITS, omit=name)
+                self.pack(omit=name)
                 with self.assertRaisesRegex(ValueError, "Thiếu hoặc trùng"):
                     check(self.root, self.bundle)
                 with ZipFile(self.bundle, "a") as archive:
@@ -81,23 +80,24 @@ class LocketCreditsTest(unittest.TestCase):
     def test_both_copyright_notices_required_in_docs(self):
         path = self.root / "docs/UPSTREAM.md"
         original = path.read_text("utf8")
-        for line in CREDITS:
+        for line in DOCUMENT_CREDITS:
             if line.startswith("Copyright"):
                 path.write_text(original.replace(line, ""), encoding="utf8")
                 with self.assertRaisesRegex(ValueError, "UPSTREAM"):
                     check(self.root, self.bundle)
 
-    def test_missing_credit(self):
+    def test_credits_are_distributed_without_settings_text(self):
         check(self.root, self.bundle)
-        for credit in CREDITS:
-            self.pack([c for c in CREDITS if c != credit])
-            with self.assertRaises(ValueError):
-                check(self.root, self.bundle)
 
     def test_historical_credits_alone_are_insufficient(self):
-        self.pack([line for line in CREDITS if "lookup" not in line])
-        with self.assertRaisesRegex(ValueError, "feature lookup"):
-            check(self.root, self.bundle)
+        for name in ("NOTICE", "THIRD_PARTY_NOTICES.md"):
+            path = self.root / name
+            original = path.read_bytes()
+            path.write_bytes(original.replace(LOOKUP_NOTICE.encode(), b""))
+            self.pack()
+            with self.assertRaisesRegex(ValueError, "feature lookup"):
+                check(self.root, self.bundle)
+            path.write_bytes(original)
 
     def test_reject_name_bans(self):
         test = self.root / "extensions/locket/src/test/Example.java"

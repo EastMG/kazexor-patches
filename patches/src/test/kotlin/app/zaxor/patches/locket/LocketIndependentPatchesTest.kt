@@ -64,18 +64,18 @@ class LocketIndependentPatchesTest {
     }
 
     @Test
-    fun historicalLocketNoticesRemainVisible() {
+    fun locketCreditsStayInNoticesOutsideSettings() {
         val root = locateRepoRoot()
         val dialog = File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java").readText()
-        val upstream = "https://github.com/toidicakhia/morphe-app-patches"
-        for (credit in listOf(upstream, "Copyright (C) 2026 toidicakhia",
-                "https://github.com/RyuuseiAkira/locket-patches", "https://www.gnu.org/licenses/gpl-3.0.html")) {
-            assertTrue(dialog.contains(credit), "Missing Locket notice: $credit")
-        }
-        assertTrue(dialog.contains("root.addView(legalNotices"))
+        assertFalse(dialog.contains("root.addView(legalNotices"))
+        assertFalse(dialog.contains("AuroraLicenseNotices.addTo("))
         for (path in listOf("NOTICE", "THIRD_PARTY_NOTICES.md", "README.md", "docs/UPSTREAM.md",
                 "docs/PROVENANCE.md", "docs/PROVENANCE_AUDIT.md")) {
-            assertTrue(File(root, path).readText().contains(upstream), "Missing upstream in $path")
+            val text = File(root, path).readText()
+            for (source in listOf("https://github.com/toidicakhia/morphe-app-patches",
+                    "https://github.com/RyuuseiAkira/locket-patches")) {
+                assertTrue(text.contains(source), "Missing upstream in $path: $source")
+            }
         }
     }
 
