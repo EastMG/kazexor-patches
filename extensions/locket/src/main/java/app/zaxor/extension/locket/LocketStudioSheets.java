@@ -78,36 +78,57 @@ public final class LocketStudioSheets {
                 LocketSettings.getDndStartHour() + "-" + LocketSettings.getDndEndHour(),
                 InputType.TYPE_CLASS_TEXT);
 
-        new AlertDialog.Builder(activity)
+        AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Tinh chỉnh Chuyên sâu Locket" : "Locket Pro Tuning Studio")
                 .setView(scroll)
-                .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
-                    if (jpegIn != null) {
-                        LocketSettings.setJpegQualityPct(parseIntSafe(jpegIn.getText().toString(), LocketSettings.getJpegQualityPct()));
-                    }
-                    if (fontIn != null) {
-                        LocketSettings.setFontScalePct(parseIntSafe(fontIn.getText().toString(), LocketSettings.getFontScalePct()));
-                    }
-                    if (hzIn != null) {
-                        int hz = parseIntSafe(hzIn.getText().toString(), LocketSettings.getPreferredRefreshHz());
-                        if (hz == 60 || hz == 90 || hz == 120) LocketSettings.setPreferredRefreshHz(hz);
-                    }
-                    if (dndIn != null) {
-                        String[] parts = dndIn.getText().toString().trim().split("-", -1);
-                        if (parts.length == 2) {
-                            int start = parseIntSafe(parts[0], -1);
-                            int end = parseIntSafe(parts[1], -1);
-                            if (start >= 0 && start < 24 && end >= 0 && end < 24) LocketSettings.setDndWindow(start, end);
-                        }
-                    }
-                    LocketRuntime.applyWindowPreferences(activity);
-                    Toast.makeText(activity,
-                            vi ? "Đã lưu cấu hình tinh chỉnh!" : "Saved Pro Tuning settings!",
-                            Toast.LENGTH_SHORT).show();
-                    if (onSaved != null) onSaved.run();
-                })
+                .setPositiveButton(vi ? "Lưu" : "Save", null)
                 .setNegativeButton(vi ? "Hủy" : "Cancel", null)
                 .show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            int jpeg = readNumber(jpegIn);
+            int font = readNumber(fontIn);
+            int hz = readNumber(hzIn);
+            if (jpegIn != null && (jpeg < 75 || jpeg > 100)) {
+                showError(jpegIn, vi ? "Nhập từ 75 đến 100" : "Enter 75 to 100");
+                return;
+            }
+            if (fontIn != null && (font < 80 || font > 140)) {
+                showError(fontIn, vi ? "Nhập từ 80 đến 140" : "Enter 80 to 140");
+                return;
+            }
+            if (hzIn != null && hz != 60 && hz != 90 && hz != 120) {
+                showError(hzIn, vi ? "Nhập 60, 90 hoặc 120" : "Enter 60, 90 or 120");
+                return;
+            }
+            if (dndIn != null) {
+                String[] parts = dndIn.getText().toString().trim().split("-", -1);
+                int start = parts.length == 2 ? parseIntSafe(parts[0], -1) : -1;
+                int end = parts.length == 2 ? parseIntSafe(parts[1], -1) : -1;
+                if (start < 0 || start > 23 || end < 0 || end > 23) {
+                    showError(dndIn, vi ? "Nhập hai giờ từ 0 đến 23, ví dụ 23-7"
+                            : "Enter two hours from 0 to 23, e.g. 23-7");
+                    return;
+                }
+                LocketSettings.setDndWindow(start, end);
+            }
+            if (jpegIn != null) LocketSettings.setJpegQualityPct(jpeg);
+            if (fontIn != null) LocketSettings.setFontScalePct(font);
+            if (hzIn != null) LocketSettings.setPreferredRefreshHz(hz);
+            dialog.dismiss();
+            LocketRuntime.applyWindowPreferences(activity);
+            Toast.makeText(activity, vi ? "Đã lưu cấu hình tinh chỉnh!" : "Saved Pro Tuning settings!",
+                    Toast.LENGTH_SHORT).show();
+            if (onSaved != null) onSaved.run();
+        });
+    }
+
+    private static int readNumber(EditText field) {
+        return field == null ? -1 : parseIntSafe(field.getText().toString(), -1);
+    }
+
+    private static void showError(EditText field, String message) {
+        field.requestFocus();
+        field.setError(message);
     }
 
     public static void showFlagLabDialog(final Activity activity) {

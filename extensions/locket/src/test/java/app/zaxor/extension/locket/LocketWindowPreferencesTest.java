@@ -6,6 +6,8 @@ package app.zaxor.extension.locket;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.app.AlertDialog;
+import android.widget.EditText;
 import android.app.Notification;
 import android.graphics.Color;
 import android.view.View;
@@ -238,5 +240,135 @@ public class LocketWindowPreferencesTest {
                 LocketSettings.setEnabled(f, false);
             }
         }
+    }
+
+    @Test public void invalidTuningDoesNotPartiallySaveOrClose() {
+        enable(LocketPatchFeature.HQ_MEDIA);
+        enable(LocketPatchFeature.CUSTOM_FONT);
+        enable(LocketPatchFeature.REFRESH_AWAKE);
+        enable(LocketPatchFeature.FRIEND_DND);
+        int[] saves = {0};
+        LocketStudioSheets.showProTuningDialog(activity, () -> saves[0]++);
+        AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        try {
+            ViewGroup fields = (ViewGroup) findInput(dialog.getWindow().getDecorView()).getParent();
+            String[] good = {"98", "115", "90", "21 - 5"};
+            String[] bad = {"74", "", "75", "25-7"};
+            for (int i = 0; i <= good.length; i++) {
+                for (int j = 0; j < good.length; j++) {
+                    ((EditText) fields.getChildAt(2 * j + 1)).setText(j == i ? bad[j] : good[j]);
+                }
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+                idleMain();
+                if (i == good.length) break;
+                assertTrue(dialog.isShowing());
+                assertTrue(((EditText) fields.getChildAt(2 * i + 1)).getError() != null);
+                assertEquals(0, saves[0]);
+                assertEquals(92, LocketSettings.getJpegQualityPct());
+                assertEquals(100, LocketSettings.getFontScalePct());
+                assertEquals(120, LocketSettings.getPreferredRefreshHz());
+                assertEquals(23, LocketSettings.getDndStartHour());
+            }
+            assertFalse(dialog.isShowing());
+            assertEquals(1, saves[0]);
+            assertEquals(98, LocketSettings.getJpegQualityPct());
+            assertEquals(115, LocketSettings.getFontScalePct());
+            assertEquals(90, LocketSettings.getPreferredRefreshHz());
+            assertEquals(21, LocketSettings.getDndStartHour());
+            assertEquals(5, LocketSettings.getDndEndHour());
+        } finally {
+            dialog.dismiss();
+        }
+    }
+
+    private static void idleMain() {
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+    }
+
+    private boolean hasTimer() {
+        return window.getDecorView().findViewWithTag("kazexor_locket_timer_hud") != null;
+    }
+
+    @Test public void pausingPatchesCancelsRunningAndQueuedCountdowns() {
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        for (boolean queued : new boolean[]{false, true}) {
+            LocketSettings.setMasterPaused(false);
+            LocketViewfinderOverlay.triggerSelfTimerCountdown(activity, 3);
+            if (!queued) {
+                idleMain();
+                assertTrue(hasTimer());
+            }
+            LocketSettings.setMasterPaused(true);
+            LocketViewfinderOverlay.syncForActivity(activity);
+            idleMain();
+            assertFalse(hasTimer());
+        }
+    }
+
+    @Test public void backgroundRemovesGridAndTimerUntilNextResume() {
+        LocketRuntime.install(activity);
+        enable(LocketPatchFeature.GRID_HORIZON);
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        View root = window.getDecorView();
+        LocketViewfinderOverlay.syncForActivity(activity);
+        LocketViewfinderOverlay.triggerSelfTimerCountdown(activity, 3);
+        idleMain();
+        assertTrue(root.findViewWithTag("kazexor_locket_vf_overlay") != null);
+        assertTrue(hasTimer());
+        controller.pause();
+        try {
+            assertTrue(root.findViewWithTag("kazexor_locket_vf_overlay") == null);
+            assertFalse(hasTimer());
+        } finally {
+            controller.resume();
+        }
+        assertTrue(root.findViewWithTag("kazexor_locket_vf_overlay") != null);
+        assertFalse(hasTimer());
+    }
+
+    @Test public void floatingPillSupportsAccessibleClicksAndStaysInsideTheWindow() {
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        LocketSettings.setFloatingPillEnabled(true);
+        LocketRuntime.syncFloatingPill(activity);
+        View root = window.getDecorView();
+        View pill = root.findViewWithTag("kazexor_locket_x0r_pill");
+        root.layout(0, 0, 600, 900);
+        pill.layout(500, 400, 580, 440);
+        sendTouch(pill, android.view.MotionEvent.ACTION_DOWN, 10, 10);
+        sendTouch(pill, android.view.MotionEvent.ACTION_MOVE, -2000, 2000);
+        sendTouch(pill, android.view.MotionEvent.ACTION_UP, -2000, 2000);
+        assertEquals(0f, pill.getX(), 0.01f);
+        assertEquals(860f, pill.getY(), 0.01f);
+        assertTrue(pill.performClick());
+        Dialog hub = ShadowDialog.getLatestDialog();
+        assertTrue(hub.isShowing());
+        hub.dismiss();
+    }
+
+    private static void sendTouch(View view, int action, float x, float y) {
+        android.view.MotionEvent event = android.view.MotionEvent.obtain(0, 0, action, x, y, 0);
+        try {
+            view.dispatchTouchEvent(event);
+        } finally {
+            event.recycle();
+        }
+    }
+
+    @Test public void tuningWithJpegAlonePreservesOtherSettings() {
+        enable(LocketPatchFeature.HQ_MEDIA);
+        LocketSettings.setPreferredRefreshHz(90);
+        LocketSettings.setDndWindow(22, 6);
+        LocketStudioSheets.showProTuningDialog(activity, null);
+        AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        EditText jpeg = findInput(dialog.getWindow().getDecorView());
+        assertEquals(2, ((ViewGroup) jpeg.getParent()).getChildCount());
+        jpeg.setText("100");
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        idleMain();
+        assertFalse(dialog.isShowing());
+        assertEquals(100, LocketSettings.getJpegQualityPct());
+        assertEquals(90, LocketSettings.getPreferredRefreshHz());
+        assertEquals(22, LocketSettings.getDndStartHour());
+        assertEquals(6, LocketSettings.getDndEndHour());
     }
 }

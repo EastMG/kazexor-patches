@@ -84,6 +84,7 @@ public final class LocketRuntime {
 
             @Override
             public void onActivityPaused(Activity activity) {
+                LocketViewfinderOverlay.onPause(activity);
                 resumedActivities = Math.max(0, resumedActivities - 1);
                 if (resumedActivities == 0) {
                     LocketAppLock.onBackground();
@@ -257,6 +258,9 @@ public final class LocketRuntime {
                 Gravity.END | Gravity.CENTER_VERTICAL
         );
         lp.rightMargin = (int) (8 * d);
+        pill.setOnClickListener(v -> LocketSettingsDialog.show(activity, null));
+        pill.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                positionPill(root, v, v.getX(), v.getY()));
         final float[] drag = new float[4];
         pill.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
@@ -267,14 +271,13 @@ public final class LocketRuntime {
                     drag[3] = event.getRawY();
                     return true;
                 case MotionEvent.ACTION_MOVE:
-                    v.setX(event.getRawX() + drag[0]);
-                    v.setY(event.getRawY() + drag[1]);
+                    positionPill(root, v, event.getRawX() + drag[0], event.getRawY() + drag[1]);
                     return true;
                 case MotionEvent.ACTION_UP:
                     float dx = Math.abs(event.getRawX() - drag[2]);
                     float dy = Math.abs(event.getRawY() - drag[3]);
                     if (dx < 10 * d && dy < 10 * d) {
-                        LocketSettingsDialog.show(activity, null);
+                        v.performClick();
                     }
                     return true;
                 default:
@@ -282,6 +285,14 @@ public final class LocketRuntime {
             }
         });
         root.addView(pill, lp);
+    }
+
+    private static void positionPill(View root, View pill, float x, float y) {
+        if (root.getWidth() <= 0 || root.getHeight() <= 0) return;
+        pill.setX(Math.max(root.getPaddingLeft(), Math.min(x,
+                root.getWidth() - root.getPaddingRight() - pill.getWidth())));
+        pill.setY(Math.max(root.getPaddingTop(), Math.min(y,
+                root.getHeight() - root.getPaddingBottom() - pill.getHeight())));
     }
 
     private static void syncExclusiveSettingsEntry(final Activity activity) {

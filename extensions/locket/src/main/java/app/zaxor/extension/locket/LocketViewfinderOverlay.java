@@ -70,7 +70,8 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     public static void syncForActivity(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity == null || activity instanceof LocketSettingsActivity
+                || activity.isFinishing() || activity.isDestroyed()) return;
         Window window = activity.getWindow();
         if (window == null) return;
         View decor = window.getDecorView();
@@ -78,6 +79,7 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
         FrameLayout root = (FrameLayout) decor;
         View existing = root.findViewWithTag(TAG_OVERLAY);
 
+        if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) cancelTimer(root);
         boolean needOverlay = LocketSettings.isActive(LocketPatchFeature.GRID_HORIZON)
                 || LocketSettings.isActive(LocketPatchFeature.SELFIE_FLASH);
 
@@ -100,45 +102,68 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     public static void triggerSelfTimerCountdown(final Activity activity, final int seconds) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity == null || activity instanceof LocketSettingsActivity
+                || activity.isFinishing() || activity.isDestroyed()) return;
         Window window = activity.getWindow();
         if (window == null) return;
         View decor = window.getDecorView();
         if (!(decor instanceof FrameLayout)) return;
         final FrameLayout root = (FrameLayout) decor;
 
-        MAIN.post(() -> {
-            View old = root.findViewWithTag(TAG_TIMER);
-            if (old != null) root.removeView(old);
+        // dispatchKeyEvent chạy trên luồng giao diện. Không xếp thêm lượt tạo sau onPause.
+        cancelTimer(root);
+        if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return;
+        Countdown hud = new Countdown(activity, seconds);
+        root.addView(hud, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        hud.run();
+    }
 
-            final TextView hud = new TextView(activity);
-            hud.setTag(TAG_TIMER);
-            hud.setTextColor(Color.WHITE);
-            hud.setTextSize(54f);
-            hud.setShadowLayer(8f, 0f, 2f, Color.BLACK);
-            hud.setGravity(Gravity.CENTER);
-            root.addView(hud, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.CENTER
-            ));
+    static void onPause(Activity activity) {
+        Window window = activity.getWindow();
+        View decor = window == null ? null : window.peekDecorView();
+        if (!(decor instanceof FrameLayout)) return;
+        FrameLayout root = (FrameLayout) decor;
+        cancelTimer(root);
+        View overlay = root.findViewWithTag(TAG_OVERLAY);
+        if (overlay instanceof LocketViewfinderOverlay) root.removeView(overlay);
+    }
 
-            final int[] rem = { Math.max(1, seconds) };
-            Runnable tick = new Runnable() {
-                @Override
-                public void run() {
-                    if (activity.isFinishing() || activity.isDestroyed()) return;
-                    if (rem[0] <= 0) {
-                        root.removeView(hud);
-                        return;
-                    }
-                    hud.setText(String.valueOf(rem[0]));
-                    rem[0]--;
-                    MAIN.postDelayed(this, 1000L);
-                }
-            };
-            tick.run();
-        });
+    private static void cancelTimer(FrameLayout root) {
+        View timer = root.findViewWithTag(TAG_TIMER);
+        if (timer instanceof Countdown) {
+            MAIN.removeCallbacks((Countdown) timer);
+            root.removeView(timer);
+        }
+    }
+
+    private static final class Countdown extends TextView implements Runnable {
+        private int remaining;
+
+        Countdown(Activity activity, int seconds) {
+            super(activity);
+            remaining = Math.max(1, seconds);
+            setTag(TAG_TIMER);
+            setTextColor(Color.WHITE);
+            setTextSize(54f);
+            setShadowLayer(8f, 0f, 2f, Color.BLACK);
+            setGravity(Gravity.CENTER);
+        }
+
+        @Override public void run() {
+            if (!(getParent() instanceof FrameLayout)) return;
+            if (remaining <= 0 || !LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) {
+                ((FrameLayout) getParent()).removeView(this);
+                return;
+            }
+            setText(String.valueOf(remaining--));
+            MAIN.postDelayed(this, 1000L);
+        }
+
+        @Override protected void onDetachedFromWindow() {
+            MAIN.removeCallbacks(this);
+            super.onDetachedFromWindow();
+        }
     }
 
     @Override
