@@ -17,6 +17,12 @@ import kotlin.test.assertTrue
 class LocketIndependentPatchesTest {
 
     @Test
+    fun `Locket 2_5_1 matches the minimum SDK of stock build 680`() {
+        val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.5.1" }
+        assertEquals(32, target.minSdk)
+    }
+
+    @Test
     fun `Locket 2_6_0 matches the minimum SDK of stock build 684`() {
         val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.6.0" }
         assertEquals(29, target.minSdk)

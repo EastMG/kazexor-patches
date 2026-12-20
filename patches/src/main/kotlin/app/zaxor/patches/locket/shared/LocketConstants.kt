@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 50 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native Locket constants & 50 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -33,6 +33,7 @@ internal object LocketConstants {
         targets = listOf(
             AppTarget(version = "2.6.2", minSdk = 32),
             AppTarget(version = "2.6.0", minSdk = 29),
+            AppTarget(version = "2.5.1", minSdk = 32),
         ),
     )
 }

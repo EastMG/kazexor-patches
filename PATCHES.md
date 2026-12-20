@@ -8,7 +8,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.6.2` `2.6.0`
+**Supported versions:** `2.6.2` `2.6.0` `2.5.1`
 
 | Patch | Details |
 |---|---|

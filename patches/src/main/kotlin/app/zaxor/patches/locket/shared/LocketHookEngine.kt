@@ -385,8 +385,10 @@ internal fun BytecodePatchContext.installNotificationPrivacyHook() {
     }
 }
 
+// 680 trả về mô hình cài đặt cụ thể, 684 và 688 trả về Object.
+// Xác minh hai lời gọi cùng trỏ tới một bộ đọc String bên dưới.
 private val cameraSettingsFingerprint = Fingerprint(
-    returnType = "Ljava/lang/Object;",
+    custom = { method, cls -> method.returnType.startsWith("L") && !cls.type.startsWith("Lapp/zaxor/") },
     strings = listOf("android_camera_selfie_setting_enabled", "android_camera_quality_setting_enabled"),
 )
 

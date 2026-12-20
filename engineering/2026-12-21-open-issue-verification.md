@@ -20,10 +20,10 @@ Các liên kết dưới đây ghi phiên bản thực tế đã thử tại t�
 | #329, #291 | [Cấu hình Locket](2026-12-21-locket-flag-priority.md), hai báo cáo nhắc Gold | Xác minh hiển thị với tài khoản có quyền hợp lệ và phiên bản tương ứng. Không giả quyền, không kết luận từ số lần gọi hook |
 | #278, #321, #282 | [Phục hồi ảnh đệm](2026-12-21-locket-jpeg-header.md), [thử lại](2026-12-21-locket-upload-retry.md) trên 684 và 688 | 682, kiểm tra chọn ảnh sau khi mở lại ứng dụng, gửi và nhận ảnh thử có quyền sử dụng |
 | #297 | [Đăng nhập](2026-12-20-locket-signin-matrix.md) trên 684 và 688, khác biệt khi đổi tên gói | 682 trên Samsung Android 17, đối chiếu tên gói, hoàn tất đăng nhập hoặc đăng ký |
-| #269 | [Đổi bài và cập nhật bản nháp](2026-12-21-locket-music-refresh.md) trên 684 và 688 | 2.5.1, Samsung Android 17, phiên phát trực tuyến và màn hình soạn sau đăng nhập |
+| #269 | [Đổi bài và cập nhật bản nháp](2026-12-21-locket-music-refresh.md) trên 684 và 688, [YouTube Music trên 680](2026-12-21-locket-251-music.md) | Samsung Android 17, phiên phát trực tuyến và màn hình soạn sau đăng nhập |
 | #343, #314 | [Menu](2026-12-21-zalo-native-conversation.md), [dấu trang](2026-12-21-zalo-bookmark-id.md), [dịch](2026-12-21-zalo-translation-owner.md), [ảnh đại diện và nút mắt](2026-12-21-zalo-avatar-and-eyes.md) | 26.12.01 và 26.12.02, nhấn giữ, dịch trực tuyến và đồng bộ thật, kiểm tra cả MagicOS |
 | #270 | [Thanh chuyển chế độ thoại](2026-12-21-zalo-voice-layout.md) | TalkBack và kết quả ghi âm thực tế trong hội thoại |
 | #252 | [Bảng emoji](2026-12-21-zalo-emoji-lifetime.md) | Bong bóng thật trên HyperOS 4, độ tương phản và chọn phản ứng |
 | #243 | [Trả kết quả Drive](2026-12-21-zalo-drive-result.md) | 26.12.01 trên HONOR không root, xác nhận cấp quyền và đối chiếu số ảnh sao lưu |
 
-Gói Android giữ nguyên SHA-256 B2FAA39D22C0B93A5AB4352A29400AD08BA85DD6FDD41B262C7A4C4661C9F9E2. Các kiểm tra trên ứng dụng và hướng quay lui nằm trong [mốc 76497b61](2026-12-21-zalo-bookmark-id.md).
+Gói Android tại mốc 76497b61 có SHA-256 B2FAA39D22C0B93A5AB4352A29400AD08BA85DD6FDD41B262C7A4C4661C9F9E2. Các kiểm tra trên ứng dụng và hướng quay lui nằm trong [mốc 76497b61](2026-12-21-zalo-bookmark-id.md).
