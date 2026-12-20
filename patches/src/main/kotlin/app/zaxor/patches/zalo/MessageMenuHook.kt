@@ -43,7 +43,20 @@ private object SharedMsgMenuBuildFingerprint : Fingerprint(
 private object SharedMsgMenuClickFingerprint : Fingerprint(
     definingClass = MSG_MENU_VIEW,
     returnType = "V",
-    parameters = listOf("I", "L", "L", "Z"),
+    // The adapter dispatches (itemId, message, source). The four-argument overload
+    // is an internal action and never receives taps on extension items.
+    parameters = listOf("I", "L", MSG_STRING),
+    filters = listOf(string("mChatView"), string("csc_msgmenu")),
+)
+
+// Follow the stock Copy row so the adapter applies the same theme-aware icon tint.
+private object MessageIconStyleFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET, name = "default_cm_copy", type = "I"),
+        fieldAccess(opcode = Opcode.SGET, name = "zds_ic_copy_line_32", type = "I"),
+        fieldAccess(opcode = Opcode.SGET, type = "I"),
+        methodCall(parameters = listOf("I", "I", "I", MSG_STRING)),
+    ),
 )
 
 private object SharedMsgTextGateFingerprint : Fingerprint(
@@ -92,7 +105,7 @@ private const val MSG_MENU_CLICK_REF =
 
 /**
  * Idempotently installs the single shared message long-press menu hook into
- * {@code MessageContextMenuView.x6/D6} and bakes the structurally resolved message text field
+ * the native menu builder and action dispatcher and bakes the structurally resolved message text field
  * and local media path getter into {@code MessageMenuRegistry}.
  */
 internal fun installSharedMessageMenuHook(patchId: String) {
@@ -117,6 +130,18 @@ internal fun installSharedMessageMenuHook(patchId: String) {
         }.first()
         val itemClassName = itemClassDescriptor.removePrefix("L").removeSuffix(";").replace('/', '.')
         bakeStringStub(MESSAGE_MENU_REGISTRY, "bakedItemClass", itemClassName)
+
+        if (MessageIconStyleFingerprint.matchAll(0..1).isNotEmpty()) {
+            val style = MessageIconStyleFingerprint.instructionMatches
+            val color = (style[2].instruction as ReferenceInstruction).reference as FieldReference
+            val factory = (style[3].instruction as ReferenceInstruction).reference as MethodReference
+            if (factory.definingClass == itemClassDescriptor && factory.returnType == itemClassDescriptor &&
+                style[3].instruction.opcode == Opcode.INVOKE_STATIC
+            ) {
+                bakeStringStub(MESSAGE_MENU_REGISTRY, "bakedIconFactory", factory.name)
+                bakeStringStub(MESSAGE_MENU_REGISTRY, "bakedIconColor", color.name)
+            }
+        }
 
         // Structurally resolve Lh04 text field and local path getter (zero hardcoded obfuscated names).
         check(SharedMsgTextGateFingerprint.matchAll(1..1).size == 1)
@@ -226,17 +251,21 @@ internal fun installSharedMessageMenuHook(patchId: String) {
     val clickCode = checkNotNull(menuClick.implementation).instructions.toList()
     if (clickCode.none { (it as? ReferenceInstruction)?.reference?.toString() == MSG_MENU_CLICK_REF }) {
         val impl = menuClick.implementation!!
-        check(impl.registerCount >= 6) { "MessageContextMenuView.D6 lacks local register v0" }
-        val clickFirst = clickCode.first()
-        val invokeCall = if (impl.registerCount <= 16) {
-            "invoke-static {p0, p1, p2, p3}, $MSG_MENU_CLICK_REF"
-        } else {
-            "invoke-static/range {p0 .. p3}, $MSG_MENU_CLICK_REF"
+        check(impl.registerCount - 4 >= 4) { "Message action dispatcher requires four local registers" }
+        check(menuClick.parameterTypes[1] == menuBuild.parameterTypes[0]) { "Unexpected message type" }
+        val sessionType = menuBuild.parameterTypes[1].toString()
+        val session = classDefBy(MSG_MENU_VIEW).fields.single {
+            it.type == sessionType && !AccessFlags.STATIC.isSet(it.accessFlags)
         }
+        val clickFirst = clickCode.first()
         menuClick.addInstructionsWithLabels(
             0,
             """
-                $invokeCall
+                move-object/from16 v0, p0
+                move/from16 v1, p1
+                move-object/from16 v2, p2
+                iget-object v3, v0, $MSG_MENU_VIEW->${session.name}:$sessionType
+                invoke-static {v0, v1, v2, v3}, $MSG_MENU_CLICK_REF
                 move-result v0
                 if-eqz v0, :zaxor_native_msg_menu
                 return-void

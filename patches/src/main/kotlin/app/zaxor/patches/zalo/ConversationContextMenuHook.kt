@@ -7,6 +7,8 @@ package app.zaxor.patches.zalo
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
@@ -94,6 +96,23 @@ internal fun installSharedConversationMenuHook(patchId: String) {
             "ConversationContextMenuView.${menuClick.name} register count out of range: " +
                 "${menuClick.implementation!!.registerCount}"
         }
+        val fields = classDefBy(ZALO_CONVERSATION_MENU_VIEW).fields.toList()
+        val row = fields.single { it.type == menuCreate.parameterTypes.single().toString() }
+        val selection = fields.single { field ->
+            field.type.startsWith("L") && classDefByOrNull(field.type)?.methods?.any { method ->
+                val args = method.parameterTypes.map(CharSequence::toString)
+                method.name == "<init>" && args.size == 7 &&
+                    args.take(4) == listOf("I", "Landroid/graphics/drawable/Drawable;", "Ljava/lang/String;", "Z") &&
+                    args[4].startsWith("L") && args[5].startsWith("L") && args[6] == "I"
+            } == true
+        }
+        val close = clickCode.filter { it.opcode == Opcode.INVOKE_VIRTUAL }.mapNotNull {
+            (it as? ReferenceInstruction)?.reference as? MethodReference
+        }.filter { it.returnType == "V" && it.parameterTypes.isEmpty() &&
+            it.definingClass != ZALO_CONVERSATION_MENU_VIEW }.distinct().single()
+        bakeStringStub(CONVERSATION_MENU_REGISTRY, "bakedSelectionField", selection.name)
+        bakeStringStub(CONVERSATION_MENU_REGISTRY, "bakedRowField", row.name)
+        bakeStringStub(CONVERSATION_MENU_REGISTRY, "bakedCloseMethod", close.name)
         val clickFirst = clickCode.first()
         menuClick.addInstructionsWithLabels(
             0,

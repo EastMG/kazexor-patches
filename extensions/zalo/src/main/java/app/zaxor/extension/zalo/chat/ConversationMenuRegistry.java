@@ -99,7 +99,7 @@ public final class ConversationMenuRegistry {
         if (menuView == null) return false;
         try {
             ensureDefaultsRegistered();
-            Field clickedField = findField(menuView.getClass(), "I1");
+            Field clickedField = findField(menuView.getClass(), bakedSelectionField());
             Object clicked = clickedField.get(menuView);
             if (clicked == null) return false;
             Method getId = ZaloReflectCache.findPublicMethod(clicked.getClass(), "getId");
@@ -109,7 +109,7 @@ public final class ConversationMenuRegistry {
             int itemId = (Integer) idObj;
 
             Context context = extractContext(menuView);
-            Object row = findField(menuView.getClass(), "E1").get(menuView);
+            Object row = findField(menuView.getClass(), bakedRowField()).get(menuView);
             String convId = extractConvId(row);
             // Clear Zalo's pending clicked-item field (`I1`) BEFORE invoking contributors so:
             // (1) re-entrant Y6() calls during dialog presentation never re-fire the contributor,
@@ -148,25 +148,28 @@ public final class ConversationMenuRegistry {
         }
     }
 
-    /** Builds a native Zalo popover menu row ({@code hnj}) compatible with 26.12.01. */
+    /** Use the model declared by the pending selection, even when the field is still null. */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static Object createItem(Object menuView, int itemId, Drawable icon, String title) throws Exception {
-        ClassLoader cl = menuView.getClass().getClassLoader();
-        Class<?> itemCls = ZaloReflectCache.findClass(cl, "hnj");
-        Class<?> typeCls = ZaloReflectCache.findClass(cl, "knj");
-        Class<?> badgeCls = ZaloReflectCache.findClass(cl, "v91");
-        if (itemCls == null || typeCls == null || badgeCls == null) {
-            throw new ClassNotFoundException("Missing Zalo popover menu model classes (hnj/knj/v91)");
+        Class<?> model = findField(menuView.getClass(), bakedSelectionField()).getType();
+        Constructor<?> match = null;
+        for (Constructor<?> ctor : model.getDeclaredConstructors()) {
+            Class<?>[] args = ctor.getParameterTypes();
+            if (args.length != 7 || args[0] != int.class || args[1] != Drawable.class
+                    || args[2] != String.class || args[3] != boolean.class || args[4].isPrimitive()
+                    || !args[5].isEnum() || args[6] != int.class) continue;
+            if (match != null) throw new NoSuchMethodException("Ambiguous popover item constructor");
+            match = ctor;
         }
-        Object normalType = Enum.valueOf((Class<Enum>) typeCls, "NORMAL");
-        Constructor<?> ctor = ZaloReflectCache.findConstructor(
-            itemCls, int.class, Drawable.class, String.class, boolean.class, badgeCls, typeCls, int.class
-        );
-        if (ctor == null) {
-            throw new NoSuchMethodException("hnj.<init>(int, Drawable, String, boolean, v91, knj, int)");
-        }
-        return ctor.newInstance(itemId, icon, title, true, null, normalType, 0);
+        if (match == null) throw new NoSuchMethodException("Missing popover item constructor");
+        Object normal = Enum.valueOf((Class<Enum>) match.getParameterTypes()[5], "NORMAL");
+        match.setAccessible(true);
+        return match.newInstance(itemId, icon, title, true, null, normal, 0);
     }
+
+    public static String bakedSelectionField() { return "I1"; }
+    public static String bakedRowField() { return "E1"; }
+    public static String bakedCloseMethod() { return "dismiss"; }
 
     public static Context extractContext(Object menuView) {
         Context nonActivity = null;
@@ -232,13 +235,13 @@ public final class ConversationMenuRegistry {
 
     public static void dismissMenu(Object menuView) {
         if (menuView == null) return;
-        for (String name : new String[] { "K4", "dismiss", "close", "hide" }) {
+        for (String name : new String[] { bakedCloseMethod(), "dismiss", "close", "hide" }) {
             try {
                 findMethod(menuView.getClass(), name).invoke(menuView);
                 return;
             } catch (Throwable ignored) { }
         }
-        for (String name : new String[] { "K4", "dismiss", "close", "hide" }) {
+        for (String name : new String[] { bakedCloseMethod(), "dismiss", "close", "hide" }) {
             try {
                 Method m = ZaloReflectCache.findMethod(menuView.getClass(), name, boolean.class);
                 if (m != null) {

@@ -20,6 +20,28 @@ import org.junit.Test;
 /** Regression tests for Issue #102 (popover slide-select) and Issue #117 (stale clicked item replay). */
 public final class ConversationMenuSlideSelectTest {
 
+    enum ItemKind { NORMAL, SPECIAL }
+    static final class RenamedItem {
+        final String title;
+        final int id;
+        final ItemKind kind;
+        RenamedItem(int id, android.graphics.drawable.Drawable icon, String title, boolean enabled,
+                Object badge, ItemKind kind, int mask) {
+            this.id = id;
+            this.title = title;
+            this.kind = kind;
+        }
+    }
+    static final class RenamedMenu { RenamedItem I1; }
+
+    @Test
+    public void createsNativeRowBeforeAnySelectionWithoutDependingOnClassNames() throws Exception {
+        RenamedItem row = (RenamedItem) ConversationMenuRegistry.createItem(new RenamedMenu(), 83, null, "Ghim");
+        assertEquals(83, row.id);
+        assertEquals("Ghim", row.title);
+        assertEquals(ItemKind.NORMAL, row.kind);
+    }
+
     public static final class FakeMenuItem {
         private final int id;
         FakeMenuItem(int id) { this.id = id; }
@@ -42,7 +64,7 @@ public final class ConversationMenuSlideSelectTest {
             this.E1 = row;
         }
 
-        public void K4() {
+        public void dismiss() {
             dismissCount++;
         }
     }

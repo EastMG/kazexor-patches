@@ -22,7 +22,6 @@ public class MessageMenuRegistryTest {
     public static final class DummyMenuWithActivityField {
         private final Context plainCtx = null;
         private final Activity activity;
-        boolean dismissedBool;
 
         DummyMenuWithActivityField(Activity activity) {
             this.activity = activity;
@@ -32,17 +31,8 @@ public class MessageMenuRegistryTest {
             return plainCtx;
         }
 
-        public void dismiss(boolean animated) {
-            dismissedBool = animated;
-        }
-    }
-
-    public static final class DummyMenuZeroArgDismiss {
         boolean dismissed;
-
-        public void e6() {
-            dismissed = true;
-        }
+        public void dismiss() { dismissed = true; }
     }
 
     public static final class DummyMessage {
@@ -50,23 +40,18 @@ public class MessageMenuRegistryTest {
     }
 
     @Test
-    public void extractContextPrioritizesActivityAndDismissSupportsBooleanFallback() {
+    public void extractContextPrioritizesActivity() {
         Activity fakeActivity = new Activity();
         DummyMenuWithActivityField menu = new DummyMenuWithActivityField(fakeActivity);
         assertSame(fakeActivity, MessageMenuRegistry.extractContext(menu));
-
-        MessageMenuRegistry.dismissMenu(menu);
-        assertTrue(menu.dismissedBool);
-
-        DummyMenuZeroArgDismiss zeroArg = new DummyMenuZeroArgDismiss();
-        MessageMenuRegistry.dismissMenu(zeroArg);
-        assertTrue(zeroArg.dismissed);
     }
 
     @Test
-    public void handleClickDispatchesAndDismissesAndExtractTextReadsBakedField() {
+    public void dispatchPreservesSessionAndLeavesDismissalToNativeAdapter() {
         assertEquals("xin chào", MessageMenuRegistry.extractText(new DummyMessage()));
 
+        Object session = new Object();
+        DummyMessage selected = new DummyMessage();
         AtomicBoolean handled = new AtomicBoolean(false);
         final int customId = 0x5A589999;
         MessageMenuRegistry.register(new MessageMenuRegistry.Contributor() {
@@ -76,17 +61,17 @@ public class MessageMenuRegistryTest {
             @Override
             public boolean handleClick(int itemId, Object menuView, Context context, Object message, Object chatSession) {
                 if (itemId != customId) return false;
-                handled.set(true);
+                handled.set(message == selected && chatSession == session);
                 return true;
             }
         });
 
-        DummyMenuZeroArgDismiss menu = new DummyMenuZeroArgDismiss();
+        DummyMenuWithActivityField menu = new DummyMenuWithActivityField(new Activity());
         assertFalse(MessageMenuRegistry.handleClick(menu, 0x1234, new DummyMessage(), null));
         assertFalse(menu.dismissed);
 
-        assertTrue(MessageMenuRegistry.handleClick(menu, customId, new DummyMessage(), null));
+        assertTrue(MessageMenuRegistry.handleClick(menu, customId, selected, session));
         assertTrue(handled.get());
-        assertTrue(menu.dismissed);
+        assertFalse(menu.dismissed);
     }
 }

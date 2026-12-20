@@ -115,7 +115,7 @@ public final class MessageMenuRegistry {
         }
     }
 
-    /** Hooked at entry of {@code MessageContextMenuView.D6(I, Lh04;, Ldy3;, Z)}. */
+    /** The native adapter closes the menu after dispatching the selected action. */
     public static boolean handleClick(Object menuView, int itemId, Object message, Object chatSession) {
         if (menuView == null) return false;
         try {
@@ -127,7 +127,6 @@ public final class MessageMenuRegistry {
             for (Contributor contributor : CONTRIBUTORS) {
                 try {
                     if (contributor.handleClick(itemId, menuView, context, message, chatSession)) {
-                        dismissMenu(menuView);
                         return true;
                     }
                 } catch (Throwable failure) {
@@ -141,10 +140,33 @@ public final class MessageMenuRegistry {
         }
     }
 
-    /** Constructs a native Zalo message context menu item ({@code Lhb6;(int id, String title, int iconRes)}). */
+    public static String bakedIconFactory() { return ""; }
+    public static String bakedIconColor() { return ""; }
+
+    /** Prefer the native tinted factory. Retain the plain constructor for other host versions. */
     public static Object createItem(Object menuView, int itemId, String title, int iconResId) throws Exception {
         ClassLoader cl = menuView.getClass().getClassLoader();
         Class<?> itemCls = ZaloReflectCache.findClass(cl, bakedItemClass());
+        if (!bakedIconFactory().isEmpty() && iconResId != 0) {
+            try {
+                Context context = extractContext(menuView);
+                int color = context == null ? 0 : context.getResources().getIdentifier(
+                        bakedIconColor(), "color", context.getPackageName());
+                if (color == 0 && context != null) {
+                    color = context.getResources().getIdentifier(bakedIconColor(), "color", "com.zing.zalo");
+                }
+                if (color != 0) {
+                    Method factory = ZaloReflectCache.findMethod(itemCls, bakedIconFactory(),
+                            int.class, int.class, int.class, String.class);
+                    if (factory != null) {
+                        Object row = factory.invoke(null, itemId, iconResId, color, title);
+                        if (itemCls.isInstance(row)) return row;
+                    }
+                }
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                ZaxorLog.swallowedOnce(Patch.CORE, TAG, "menu icon tint unavailable", failure);
+            }
+        }
         Constructor<?> ctor = ZaloReflectCache.findConstructor(itemCls, int.class, String.class, int.class);
         if (ctor == null) {
             throw new NoSuchMethodException(bakedItemClass() + ".<init>(int, String, int)");
@@ -197,22 +219,6 @@ public final class MessageMenuRegistry {
         if (top != null) return top;
         if (nonActivity != null) return nonActivity;
         return ZaloEnv.appContext(Patch.CORE);
-    }
-
-    public static void dismissMenu(Object menuView) {
-        if (menuView == null) return;
-        for (String name : new String[] { "e6", "dismiss", "close", "hide" }) {
-            try {
-                findMethod(menuView.getClass(), name).invoke(menuView);
-                return;
-            } catch (Throwable ignored) { }
-        }
-        for (String name : new String[] { "e6", "dismiss", "close", "hide" }) {
-            try {
-                findMethodWithParam(menuView.getClass(), name, boolean.class).invoke(menuView, true);
-                return;
-            } catch (Throwable ignored) { }
-        }
     }
 
     public static String extractText(Object message) {
