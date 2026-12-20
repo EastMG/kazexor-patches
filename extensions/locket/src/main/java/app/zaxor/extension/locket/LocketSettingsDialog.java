@@ -102,6 +102,7 @@ public final class LocketSettingsDialog {
         final Runnable[] rebuildRef = new Runnable[1];
 
         rebuildRef[0] = () -> {
+            ScrollView previous = (ScrollView) host.getChildAt(0);
             host.removeAllViews();
             final boolean vi = LocketSettings.isVietnamese();
             final AuroraConfig liveCfg = AuroraConfig.load(activity);
@@ -112,7 +113,12 @@ public final class LocketSettingsDialog {
                 // The fullscreen dialog owns a separate Android window.
                 LocketRuntime.applyWindowPreferences(activity, dialog.getWindow());
             }
-            host.addView(buildHubContent(activity, dialog, brand, liveP, vi, searchQuery, rebuildRef[0]));
+            ScrollView next = buildHubContent(activity, dialog, brand, liveP, vi, searchQuery, rebuildRef[0]);
+            restorePosition(previous, next);
+            host.addView(next);
+            // A replacement attached after the window's first inset dispatch needs the same safe area.
+            android.view.WindowInsets insets = host.getRootWindowInsets();
+            if (insets != null) next.dispatchApplyWindowInsets(insets);
         };
 
         rebuildRef[0].run();
@@ -126,7 +132,26 @@ public final class LocketSettingsDialog {
         dialog.show();
     }
 
-    private static View buildHubContent(
+    private static final String FEATURE_LIST = "locket_feature_list";
+
+    private static void restorePosition(ScrollView previous, ScrollView next) {
+        if (previous == null || previous.getScrollY() <= 0) return;
+        int scrollY = previous.getScrollY();
+        View list = previous.findViewWithTag(FEATURE_LIST);
+        // Quick actions above the results may appear or disappear after a toggle.
+        int listTop = list.getTop();
+        boolean viewingResults = listTop < scrollY + previous.getHeight();
+        next.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View view, int l, int t, int r, int b,
+                    int oldL, int oldT, int oldR, int oldB) {
+                view.removeOnLayoutChangeListener(this);
+                int delta = viewingResults ? view.findViewWithTag(FEATURE_LIST).getTop() - listTop : 0;
+                view.scrollTo(0, scrollY + delta);
+            }
+        });
+    }
+
+    private static ScrollView buildHubContent(
             final Activity activity,
             final Dialog dialog,
             final AuroraTokens.BrandSpec brand,
@@ -492,6 +517,7 @@ public final class LocketSettingsDialog {
         root.addView(searchInput, searchLp);
 
         final LinearLayout listHost = new LinearLayout(activity);
+        listHost.setTag(FEATURE_LIST);
         listHost.setOrientation(LinearLayout.VERTICAL);
         root.addView(listHost, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

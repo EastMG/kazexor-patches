@@ -512,6 +512,45 @@ public class LocketWindowPreferencesTest {
         assertFalse(LocketSettings.isFloatingPillEnabled());
     }
 
+    private static android.widget.ScrollView layoutHub(Dialog dialog) {
+        View decor = dialog.getWindow().getDecorView();
+        View view = findInput(decor);
+        while (!(view instanceof android.widget.ScrollView)) view = (View) view.getParent();
+        view.measure(View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(640, View.MeasureSpec.EXACTLY));
+        view.layout(0, 0, 720, 640);
+        return (android.widget.ScrollView) view;
+    }
+
+    @Test public void filteredWidgetSwitchStaysInViewAfterRebuild() {
+        LocketSettings.init(activity);
+        LocketSettings.markApplied(LocketPatchFeature.WIDGET_PRIVACY.id);
+        LocketSettings.markApplied(LocketPatchFeature.WIDGET_BATTERY.id);
+        LocketSettingsDialog.show(activity);
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        try {
+            findInput(dialog.getWindow().getDecorView()).setText("widget");
+            android.widget.ScrollView scroll = layoutHub(dialog);
+            scroll.scrollTo(0, scroll.getChildAt(0).getHeight());
+            assertTrue(scroll.getScrollY() > 0);
+            ViewGroup root = (ViewGroup) scroll.getChildAt(0);
+            ViewGroup list = (ViewGroup) root.getChildAt(root.getChildCount() - 1);
+            View row = list.getChildAt(list.getChildCount() - 1);
+            int before = list.getTop() + row.getTop() - scroll.getScrollY();
+            assertTrue(before >= 0 && before < scroll.getHeight());
+            assertTrue(row.performClick());
+            assertTrue(LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY));
+            scroll = layoutHub(dialog);
+            assertEquals("widget", findInput(scroll).getText().toString());
+            root = (ViewGroup) scroll.getChildAt(0);
+            list = (ViewGroup) root.getChildAt(root.getChildCount() - 1);
+            row = list.getChildAt(list.getChildCount() - 1);
+            assertEquals(before, list.getTop() + row.getTop() - scroll.getScrollY());
+        } finally {
+            dialog.dismiss();
+        }
+    }
+
     @Test public void hidingPhotosReplacesExistingWidgetsOnEnableAndResume() {
         LocketSettings.init(activity);
         android.appwidget.AppWidgetManager manager = android.appwidget.AppWidgetManager.getInstance(activity.getApplicationContext());
