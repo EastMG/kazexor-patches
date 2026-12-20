@@ -1,0 +1,139 @@
+/*
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+package app.zaxor.extension.zalo.backup;
+
+import android.accounts.AccountManager;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import org.junit.After;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+public class DriveAccountResultTest {
+    private static final int DRIVE = ZaloMicroGSupport.REQUEST_CODE_DRIVE_AUTH;
+    private static final String KEY = AccountManager.KEY_ACCOUNT_NAME;
+    private static final String FIRST = "first@example.invalid";
+    private static final String SECOND = "second@example.invalid";
+
+    public static final class Screen {
+        final List<String> calls = new ArrayList<>();
+        public void S6(String account) { calls.add(account); }
+    }
+
+    @After public void clear() {
+        ZaloMicroGSupport.clearPendingAuthAccount();
+    }
+
+    @Test public void selectingAnotherAccountSupersedesQueuedRefresh() {
+        Screen screen = new Screen();
+        ZaloMicroGSupport.scheduleAccountRefresh(screen, FIRST);
+        ZaloMicroGSupport.scheduleAccountRefresh(screen, SECOND);
+        shadowOf(Looper.getMainLooper()).idleFor(300, TimeUnit.MILLISECONDS);
+        assertEquals(Arrays.asList(SECOND), screen.calls);
+    }
+
+    @Test public void cancellationStopsPendingRefresh() {
+        Screen screen = new Screen();
+        ZaloMicroGSupport.scheduleAccountRefresh(screen, FIRST);
+        ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_CANCELED, null);
+        shadowOf(Looper.getMainLooper()).idleFor(300, TimeUnit.MILLISECONDS);
+        assertTrue(screen.calls.isEmpty());
+    }
+
+    @Test public void missingDataStillGoesThroughHostValidation() {
+        Intent empty = ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null);
+        assertNotNull(empty);
+        assertNull(empty.getStringExtra(KEY));
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST);
+        Intent raw = new Intent().putExtra("sentinel", 42);
+        Intent normalized = ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, raw);
+        assertEquals(FIRST, normalized.getStringExtra(KEY));
+        assertEquals(42, normalized.getIntExtra("sentinel", 0));
+        assertFalse(raw.hasExtra(KEY));
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+    }
+
+    @Test public void unrelatedResultDoesNotConsumeSelectionAndCancellationClearsIt() {
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST);
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(99, Activity.RESULT_OK, null));
+        assertEquals(FIRST, ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST);
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_CANCELED, null));
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+    }
+
+    @Test public void explicitAccountWinsAndStaleSelectionIsNotReplayed() {
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST);
+        Intent selected = new Intent().putExtra(KEY, SECOND);
+        assertSame(selected, ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, selected));
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+    }
+
+    public static final class Result {
+        final int state;
+        Result(int state) { this.state = state; }
+    }
+
+    public static final class DelayedRefresh {
+        int calls;
+        final Result initial = new Result(1);
+        public Object refresh(Object request) {
+            calls++;
+            if (calls == 1) {
+                ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_CANCELED, null);
+                return initial;
+            }
+            return new Result(0);
+        }
+    }
+
+    @Test public void cancelledNetworkRequestDoesNotRetryOnWorker() throws Exception {
+        DelayedRefresh useCase = new DelayedRefresh();
+        java.util.concurrent.FutureTask<Object> worker = new java.util.concurrent.FutureTask<>(() -> {
+            try {
+                return DriveTokenRecovery.refresh(useCase, new Object());
+            } catch (Throwable failure) {
+                throw new AssertionError(failure);
+            }
+        });
+        new Thread(worker).start();
+        assertSame(useCase.initial, worker.get(6, TimeUnit.SECONDS));
+        assertEquals(1, useCase.calls);
+    }
+
+    @Test public void missingRouteIsNetworkFailureAndDoesNotLeakAddress() {
+        Throwable error = new java.net.NoRouteToHostException("private.example.invalid");
+        assertTrue(DriveTokenRecovery.isNetworkFailure(error));
+        assertEquals("NoRouteToHostException: NetworkError", DriveTokenRecovery.describe(error));
+    }
+
+    @Test public void consentRequiresAnIdentifiableProviderAndDropsUriGrants() {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        assertNull(ZaloMicroGSupport.sanitizeConsentIntent(context, new Intent("test.no.provider")));
+        assertNull(ZaloMicroGSupport.sanitizeConsentIntent(context, new Intent().setPackage(context.getPackageName())));
+        Intent trusted = new Intent().setPackage(ZaloMicroGSupport.PACKAGE)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        Intent clean = ZaloMicroGSupport.sanitizeConsentIntent(context, trusted);
+        assertNotNull(clean);
+        assertEquals(ZaloMicroGSupport.PACKAGE, clean.getPackage());
+        assertEquals(0, clean.getFlags());
+        assertTrue(trusted.getFlags() != 0);
+    }
+}

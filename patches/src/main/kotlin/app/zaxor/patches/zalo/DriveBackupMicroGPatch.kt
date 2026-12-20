@@ -331,17 +331,14 @@ internal val driveBackupMicroGPatch = patch {
                 m.parameterTypes == listOf("I", "I", "Landroid/content/Intent;") &&
                 m.returnType == "V"
         }
-        val syncImpl = checkNotNull(syncOnActivityResult.implementation) { "Missing Sync onActivityResult body" }
-        check(syncImpl.registerCount >= 5) { "Sync onActivityResult lacks local v0 (regs=${syncImpl.registerCount})" }
-        syncOnActivityResult.addInstructionsWithLabels(
+        val syncImpl = checkNotNull(syncOnActivityResult.implementation)
+        check(syncImpl.registerCount <= 256) { "Drive activity result register exceeds move-result-object range" }
+        syncOnActivityResult.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p3 }, $MICROG_SUPPORT->interceptSyncActivityResult(Ljava/lang/Object;IILandroid/content/Intent;)Z
-                move-result v0
-                if-eqz v0, :kazexor_stock_sync_result
-                return-void
+                invoke-static/range {p1 .. p3}, $MICROG_SUPPORT->normalizeSyncActivityResult(IILandroid/content/Intent;)Landroid/content/Intent;
+                move-result-object p3
             """.trimIndent(),
-            ExternalLabel("kazexor_stock_sync_result", syncImpl.instructions.first()),
         )
         touchedMethods += syncOnActivityResult
 

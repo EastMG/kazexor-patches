@@ -79,16 +79,24 @@ public final class DriveTokenRecovery {
     private static final long NOTIFY_INTERVAL_MS = 60_000L;
     private static final long FOREGROUND_CONSENT_FALLBACK_DELAY_MS = 650L;
     private static final android.os.Handler MAIN = new android.os.Handler(Looper.getMainLooper());
-    private static final java.util.concurrent.atomic.AtomicReference<Intent> LAST_CONSENT_INTENT =
-        new java.util.concurrent.atomic.AtomicReference<>(null);
+    // Mỗi lần làm mới chỉ dùng kết quả cấp quyền từ chính lần gọi đó.
+    private static final class RefreshAttempt {
+        final long generation = ZaloMicroGSupport.refreshGeneration();
+        boolean networkFailure;
+        Intent consent;
+
+        boolean current() {
+            return generation == ZaloMicroGSupport.refreshGeneration();
+        }
+    }
+
+    private static final ThreadLocal<RefreshAttempt> ACTIVE_REFRESH = new ThreadLocal<>();
 
     private static final String MICROG_PACKAGE = "app.revanced.android.gms";
     private static final String GMS_PACKAGE = "com.google.android.gms";
     /** Account type the Drive patch rewrites Zalo's "com.google" accounts to, so microG accepts them. */
     private static final String EXPECTED_ACCOUNT_TYPE = "app.revanced";
 
-    // Only a failure classification is kept, scoped to this synchronous refresh.
-    private static final ThreadLocal<Boolean> NETWORK_FAILURE = new ThreadLocal<>();
     private static long lastNetworkHint;
     private static volatile Method refreshMethod;
     private static volatile Method getTokenMethod;
@@ -148,21 +156,21 @@ public final class DriveTokenRecovery {
             getTokenMethod = method;
         }
         ZaloEnv.ensureActivityTracking(context);
-        if (account != null && account.name != null && !account.name.isEmpty()) {
-            ZaloMicroGSupport.rememberPendingAuthAccount(account.name);
-        }
+        RefreshAttempt attempt = ACTIVE_REFRESH.get();
+        long generation = attempt == null ? ZaloMicroGSupport.refreshGeneration() : attempt.generation;
         wakeMicroGIfStopped(context);
         try {
             return (String) method.invoke(null, args);
         } catch (InvocationTargetException e) {
             Throwable cause = e.getCause() != null ? e.getCause() : e;
-            if (NETWORK_FAILURE.get() != null) NETWORK_FAILURE.set(isNetworkFailure(cause));
+            if (attempt != null) attempt.networkFailure = isNetworkFailure(cause);
             logTokenFailure(context, account, cause);
-            if (isUserRecoverable(cause)) {
+            if (isUserRecoverable(cause) && generation == ZaloMicroGSupport.refreshGeneration()) {
                 Intent consent = ZaloMicroGSupport.sanitizeConsentIntent(context, extractConsentIntent(cause));
                 if (consent != null) {
-                    LAST_CONSENT_INTENT.set(new Intent(consent));
-                    scheduleForegroundConsentFallback(context, consent, System.currentTimeMillis());
+                    if (account != null) ZaloMicroGSupport.rememberPendingAuthAccount(account.name);
+                    if (attempt != null) attempt.consent = new Intent(consent);
+                    scheduleForegroundConsentFallback(context, consent, System.currentTimeMillis(), generation);
                 }
             }
             throw cause;
@@ -218,9 +226,10 @@ public final class DriveTokenRecovery {
      * to launch microG's consent Activity within 650ms (e.g. {@code ContextThemeWrapper} cast failure,
      * ZCloud migration path, or swallowed state=2), launches consent directly on the live Activity.
      */
-    private static void scheduleForegroundConsentFallback(Context context, Intent consent, long requestedAtMs) {
+    private static void scheduleForegroundConsentFallback(Context context, Intent consent, long requestedAtMs, long generation) {
         final Intent copy = new Intent(consent);
         MAIN.postDelayed(() -> {
+            if (generation != ZaloMicroGSupport.refreshGeneration()) return;
             if (!shouldTriggerForegroundConsentFallback(requestedAtMs, ZaloEnv.lastActivityPausedAtMs())) {
                 return;
             }
@@ -326,7 +335,8 @@ public final class DriveTokenRecovery {
     static boolean isNetworkFailure(Throwable error) {
         for (int i = 0; i < 5 && error != null; i++, error = error.getCause()) {
             if (error instanceof java.net.SocketTimeoutException || error instanceof java.net.UnknownHostException
-                    || error instanceof java.net.ConnectException || (error instanceof java.io.IOException
+                    || error instanceof java.net.ConnectException || error instanceof java.net.NoRouteToHostException
+                    || (error instanceof java.io.IOException
                     && "NetworkError".equalsIgnoreCase(error.getMessage()))) return true;
         }
         return false;
@@ -388,17 +398,18 @@ public final class DriveTokenRecovery {
 
     /** Replacement for {@code useCase.p1(request)} in Zalo's Drive token getter. */
     public static Object refresh(Object useCase, Object request) throws Throwable {
-        Boolean previous = NETWORK_FAILURE.get();
+        RefreshAttempt previous = ACTIVE_REFRESH.get();
+        RefreshAttempt attempt = new RefreshAttempt();
         try {
-            NETWORK_FAILURE.set(false);
-            return refreshTracked(useCase, request);
+            ACTIVE_REFRESH.set(attempt);
+            return refreshTracked(useCase, request, attempt);
         } finally {
-            if (previous == null) NETWORK_FAILURE.remove();
-            else NETWORK_FAILURE.set(previous);
+            if (previous == null) ACTIVE_REFRESH.remove();
+            else ACTIVE_REFRESH.set(previous);
         }
     }
 
-    private static Object refreshTracked(Object useCase, Object request) throws Throwable {
+    private static Object refreshTracked(Object useCase, Object request, RefreshAttempt attempt) throws Throwable {
         Object result = invoke(useCase, request);
         try {
             int state = intField(result, -1);
@@ -406,8 +417,9 @@ public final class DriveTokenRecovery {
             int retries = 0;
             if (failed && !isMainThread()) {
                 for (long delay : RETRY_DELAYS_MS) {
+                    if (!attempt.current()) return result;
                     // A transport error does not establish that the user's session is invalid.
-                    boolean network = retryWithoutReset(state, Boolean.TRUE.equals(NETWORK_FAILURE.get()));
+                    boolean network = retryWithoutReset(state, attempt.networkFailure);
                     Object retryRequest = network ? request : forcedRequest(request, result, state);
                     if (retryRequest == null) {
                         logQuietly("Drive token retry skipped: no email in request (state " + state + ")");
@@ -422,33 +434,35 @@ public final class DriveTokenRecovery {
                             continue;
                         }
                     }
-                    NETWORK_FAILURE.set(false);
+                    if (!attempt.current()) return result;
+                    attempt.networkFailure = false;
+                    attempt.consent = null;
                     result = invoke(useCase, retryRequest);
                     retries++;
                     state = intField(result, -1);
                     if (state == STATE_OK || state == STATE_NEEDS_USER) break;
                 }
             }
+            if (!attempt.current()) return result;
             if (failed) logRefreshOutcome(state, retries);
             if (state == STATE_OK) {
-                LAST_CONSENT_INTENT.set(null);
                 ZaloMicroGSupport.clearPendingAuthAccount();
                 cancelConsentNotification();
             } else if (state == STATE_NEEDS_USER) {
                 Intent consent = intentField(result);
                 if (consent == null) {
-                    consent = LAST_CONSENT_INTENT.get();
+                    consent = attempt.consent;
                 }
                 if (consent != null) {
                     Context appCtx = ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG);
                     if (ZaloEnv.resumedActivity(appCtx) != null) {
-                        scheduleForegroundConsentFallback(appCtx, consent, System.currentTimeMillis());
+                        scheduleForegroundConsentFallback(appCtx, consent, System.currentTimeMillis(), attempt.generation);
                     } else {
                         notifyConsentNeeded(consent);
                     }
                 }
             } else if (failed) {
-                if (retryWithoutReset(state, Boolean.TRUE.equals(NETWORK_FAILURE.get()))) showNetworkHint();
+                if (retryWithoutReset(state, attempt.networkFailure)) showNetworkHint();
                 notifyMicroGStoppedIfNeeded();
             }
         } catch (InterruptedException e) {
