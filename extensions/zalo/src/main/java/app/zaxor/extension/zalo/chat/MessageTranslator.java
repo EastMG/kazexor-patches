@@ -236,7 +236,14 @@ public final class MessageTranslator {
             activity.getWindow() == null ? null : activity.getWindow().getDecorView());
         final boolean vi = ZaloEnv.isVietnamese(Patch.INLINE_MESSAGE_TRANSLATOR, activity);
 
-        Dialog dialog = new Dialog(activity);
+        AtomicInteger requestSeq = new AtomicInteger(0);
+        Dialog dialog = new Dialog(activity) {
+            @Override public void dismiss() {
+                // OnDismissListener is posted later. Invalidate queued work before closing.
+                requestSeq.incrementAndGet();
+                super.dismiss();
+            }
+        };
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
         LinearLayout box = new LinearLayout(activity);
@@ -262,36 +269,34 @@ public final class MessageTranslator {
         langBadge.setPadding(0, ZaloUi.px(activity, 4), 0, ZaloUi.px(activity, 10));
         box.addView(langBadge);
 
-        int maxHeight = Math.max(ZaloUi.px(activity, 180),
-            (int) (activity.getResources().getDisplayMetrics().heightPixels * 0.42f));
-        ScrollView scroll = new ScrollView(activity) {
-            @Override
-            protected void onMeasure(int w, int h) {
-                super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.AT_MOST));
-            }
-        };
         GradientDrawable cardBg = new GradientDrawable();
         cardBg.setColor(darkMode ? 0xFF1F2228 : 0xFFF3F5F8);
         cardBg.setCornerRadius(ZaloUi.px(activity, 12));
-        scroll.setBackground(cardBg);
-        scroll.setPadding(ZaloUi.px(activity, 14), ZaloUi.px(activity, 12),
-            ZaloUi.px(activity, 14), ZaloUi.px(activity, 12));
-
         TextView resultView = ZaloUi.text(activity, vi ? "Đang dịch..." : "Translating...", darkMode);
         resultView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         resultView.setLineSpacing(0f, 1.28f);
         resultView.setTextIsSelectable(true);
-        scroll.addView(resultView, new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        box.addView(scroll, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        resultView.setBackground(cardBg);
+        resultView.setPadding(ZaloUi.px(activity, 14), ZaloUi.px(activity, 12),
+            ZaloUi.px(activity, 14), ZaloUi.px(activity, 12));
 
-        LinearLayout actions = new LinearLayout(activity);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout actions = new LinearLayout(activity) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                int required = 0;
+                for (int i = 0; i < getChildCount(); i++) {
+                    TextView button = (TextView) getChildAt(i);
+                    required += (int) Math.ceil(button.getPaint().measureText(button.getText().toString()))
+                            + button.getCompoundPaddingLeft() + button.getCompoundPaddingRight();
+                }
+                setOrientation(View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED
+                        && required > View.MeasureSpec.getSize(widthSpec) ? VERTICAL : HORIZONTAL);
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
         actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        actLp.topMargin = ZaloUi.px(activity, 14);
+        actLp.bottomMargin = ZaloUi.px(activity, 10);
 
         TextView switchLangBtn = makeActionBtn(activity, vi ? "Đổi ngôn ngữ" : "Language",
             ZaloUi.secondaryText(darkMode));
@@ -299,7 +304,6 @@ public final class MessageTranslator {
         TextView closeBtn = makeActionBtn(activity, vi ? "Đóng" : "Close", ZaloUi.secondaryText(darkMode));
 
         Handler main = new Handler(Looper.getMainLooper());
-        AtomicInteger requestSeq = new AtomicInteger(0);
         Runnable showWait = new Runnable() {
             @Override public void run() {
                 if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
@@ -407,16 +411,19 @@ public final class MessageTranslator {
         actions.addView(closeBtn);
         box.addView(actions, actLp);
 
-        dialog.setContentView(box);
+        box.addView(resultView, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Keep actions before long results and allow the entire dialog to scroll in split screen.
+        ScrollView viewport = new ScrollView(activity);
+        viewport.addView(box, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dialog.setContentView(viewport);
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             int width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.90f);
             dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
-        dialog.setOnDismissListener(ignored -> {
-            requestSeq.incrementAndGet();
-            main.removeCallbacks(showWait);
-        });
+        dialog.setOnDismissListener(ignored -> main.removeCallbacks(showWait));
         dialog.show();
         runTranslate.run();
     }
@@ -424,6 +431,8 @@ public final class MessageTranslator {
     private static TextView makeActionBtn(Context ctx, String text, int color) {
         TextView tv = new TextView(ctx);
         tv.setText(text);
+        tv.setMinHeight(ZaloUi.px(ctx, 48));
+        tv.setGravity(Gravity.CENTER);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setTextColor(color);

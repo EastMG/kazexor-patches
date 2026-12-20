@@ -89,6 +89,47 @@ public class MessageTranslationDialogTest {
         calls.remove().run();
     }
 
+    @Test public void cancelBeforeMainLoopDrainsDropsQueuedTranslation() {
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) -> {
+            throw new AssertionError("Cancel must invalidate the request synchronously");
+        });
+        ShadowDialog.getLatestDialog().cancel();
+        calls.remove().run();
+    }
+
+    @Test public void narrowWindowKeepsEveryActionReachable() {
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) ->
+                new MessageTranslator.TranslationResult("long result ".repeat(200), "en"));
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        View root = dialog.findViewById(android.R.id.content);
+        TextView language = find(root, "Language", "Đổi ngôn ngữ");
+        TextView copy = find(root, "Copy", "Sao chép");
+        TextView close = find(root, "Close", "Đóng");
+        float density = screen.get().getResources().getDisplayMetrics().density;
+        int width = Math.round(220 * density);
+        int height = Math.round(190 * density);
+        for (TextView action : new TextView[]{language, copy, close}) action.setTextSize(24);
+        root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, width, height);
+        ViewGroup row = (ViewGroup) close.getParent();
+        for (TextView action : new TextView[]{language, copy, close}) {
+            assertTrue(action.getWidth() > action.getPaddingLeft() + action.getPaddingRight());
+            assertTrue(action.getHeight() >= Math.round(48 * density));
+            assertTrue(action.getLeft() >= 0 && action.getRight() <= row.getWidth());
+        }
+        View ancestor = row;
+        while (!(ancestor instanceof android.widget.ScrollView) && ancestor != root) {
+            ancestor = (View) ancestor.getParent();
+        }
+        assertTrue(ancestor instanceof android.widget.ScrollView);
+        assertTrue(ancestor.canScrollVertically(1));
+        assertTrue(close.performClick());
+        assertFalse(dialog.isShowing());
+    }
+
     private static HttpURLConnection response(int code, String delay) throws Exception {
         return new HttpURLConnection(new URL("https://example.invalid/")) {
             @Override public int getResponseCode() { return code; }
