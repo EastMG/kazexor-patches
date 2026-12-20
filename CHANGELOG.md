@@ -1,3 +1,9 @@
+## [1.159.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.3...v1.159.1-dev.4) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **locket:** keep attribution in repository and bundle notices outside Settings ([9472849](https://github.com/k4z3x0r/kazexor-patches/commit/947284909f0a8e23acf74566d9dc5de4bb98eb96))
+
 ## [1.159.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.2...v1.159.1-dev.3) (2026-12-20)
 
 ### 🐛 Bug Fixes
