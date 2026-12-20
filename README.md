@@ -70,7 +70,7 @@ Khi bật hoặc tiếp tục ẩn ảnh, Locket yêu cầu che ngay các tiện
 Bật **Chú thích nhạc** rồi mở **Đang phát** trong Hub để xem và sao chép tên bài từ YouTube Music hoặc Spotify. Android yêu cầu quyền truy cập thông báo cho Locket. Đây là quyền rộng, chỉ cấp nếu bạn tin tưởng bản cài đặt. Có thể thu hồi trong cài đặt Android. [Cách kiểm tra](engineering/2026-12-21-locket-music.md) dùng phiên phát theo yêu cầu. Chọn **Dùng cho chú thích nhạc tiếp theo** rồi mở chú thích nhạc còn trống trong vòng hai phút. [Bản thử](engineering/2026-12-21-locket-music-draft.md) chỉ chuyển tên bài và nghệ sĩ, không kèm ảnh bìa hoặc liên kết. Mở lại **Đang phát** để bỏ lựa chọn.
 
 <!-- PATCHES_START_VI -->
-> **[v1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.160.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -121,7 +121,7 @@ Enabling or resuming widget privacy requests an immediate replacement of existin
 Enable **Music captions** and open **Now playing** in the Hub to preview and copy a track from YouTube Music or Spotify. Android requires notification access for Locket. This is a broad permission. Grant it only to a build you trust and revoke it in Android settings. [Session lookup](engineering/2026-12-21-locket-music.md) runs on request. Select **Use for next music caption** and open an empty music caption within two minutes. The [experimental handoff](engineering/2026-12-21-locket-music-draft.md) includes the title and artist only. Reopen **Now playing** to clear your choice.
 
 <!-- PATCHES_START -->
-> **[v1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.160.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
