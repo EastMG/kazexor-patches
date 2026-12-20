@@ -197,4 +197,39 @@ public class LocketIndependentExtensionTest {
         assertFalse(LocketHooks.overrideRemoteBoolean("custom_flag", false));
         assertTrue(LocketHooks.overrideRemoteBoolean("custom_flag", true));
     }
+
+    @Test public void profileRestoresQuietHoursAndSupportedFlagsWithoutPin() {
+        for (LocketPatchFeature f : LocketPatchFeature.values()) LocketSettings.markApplied(f.id);
+        String key = LocketSettings.UiFlag.values()[0].key;
+        LocketSettings.setRemoteFlagOverride(key, "false");
+        LocketSettings.setRemoteFlagOverride("unknown_flag", "true");
+        LocketSettings.setDndWindow(21, 5);
+        LocketSettings.setLockPin("482971");
+        String json = LocketSettings.exportProfileJson();
+        assertFalse(json.contains("482971"));
+        assertFalse(json.contains("unknown_flag"));
+        LocketSettings.resetAllForTests();
+        for (LocketPatchFeature f : LocketPatchFeature.values()) LocketSettings.markApplied(f.id);
+        assertTrue(LocketSettings.importProfileJson(json));
+        assertEquals(21, LocketSettings.getDndStartHour());
+        assertEquals(5, LocketSettings.getDndEndHour());
+        assertEquals("false", LocketSettings.getRemoteFlagOverrides().get(key));
+    }
+
+    @Test public void badProfileCannotTurnOffExistingControls() {
+        LocketPatchFeature f = LocketPatchFeature.GRID_HORIZON;
+        LocketSettings.markApplied(f.id);
+        LocketSettings.setEnabled(f, true);
+        LocketSettings.setFloatingPillEnabled(true);
+        for (String raw : new String[]{
+                "{'app':'other','floating_pill':false}",
+                "{'schema':'unknown','floating_pill':false}",
+                "{'floating_pill':false,'features':{'"+f.id+"':null}}",
+                "{'floating_pill':false,'dnd_start_hour':99,'dnd_end_hour':5}",
+                "{'floating_pill':false,'refresh_hz':'invalid'}"}) {
+            assertFalse(LocketSettings.importProfileJson(raw));
+            assertTrue(LocketSettings.isEnabled(f));
+            assertTrue(LocketSettings.isFloatingPillEnabled());
+        }
+    }
 }

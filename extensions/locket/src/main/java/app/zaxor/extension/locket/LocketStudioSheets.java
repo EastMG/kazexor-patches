@@ -199,7 +199,12 @@ public final class LocketStudioSheets {
                             ok ? (vi ? "Đã nhập cấu hình thành công!" : "Imported profile successfully!")
                                     : (vi ? "JSON không hợp lệ!" : "Invalid profile JSON!"),
                             Toast.LENGTH_SHORT).show();
-                    if (ok && onImported != null) onImported.run();
+                    if (ok) {
+                        LocketRuntime.applyWindowPreferences(activity);
+                        LocketViewfinderOverlay.syncForActivity(activity);
+                        LocketRuntime.syncFloatingPill(activity);
+                        if (onImported != null) onImported.run();
+                    }
                 })
                 .setNegativeButton(vi ? "Hủy" : "Cancel", null)
                 .show();

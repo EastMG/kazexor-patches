@@ -171,4 +171,72 @@ public class LocketWindowPreferencesTest {
         LocketRuntime.applyWindowPreferences(activity);
         assertEquals(before, activity.getResources().getConfiguration().fontScale, 0.001f);
     }
+
+    @Test public void shortcutRequiresPinAndDoesNotStackPromptsOnResume() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.APP_LOCK);
+        LocketSettings.setLockPin("3724");
+        LocketAppLock.onBackground();
+        ActivityController<LocketSettingsActivity> shortcut =
+                Robolectric.buildActivity(LocketSettingsActivity.class).setup();
+        try {
+            Dialog prompt = ShadowDialog.getLatestDialog();
+            assertTrue(prompt instanceof android.app.AlertDialog);
+            shortcut.pause().resume();
+            assertTrue(prompt == ShadowDialog.getLatestDialog());
+            android.app.AlertDialog lock = (android.app.AlertDialog) prompt;
+            android.widget.EditText input = findInput(lock.getWindow().getDecorView());
+            input.setText("3724");
+            lock.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick();
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            Dialog hub = ShadowDialog.getLatestDialog();
+            assertTrue(hub != prompt && hub.isShowing());
+            shortcut.pause();
+            LocketAppLock.onBackground();
+            shortcut.resume();
+            assertTrue(ShadowDialog.getLatestDialog() instanceof android.app.AlertDialog);
+        } finally {
+            shortcut.pause().stop().destroy();
+            LocketAppLock.onBackground();
+        }
+    }
+
+    private static android.widget.EditText findInput(View view) {
+        if (view instanceof android.widget.EditText) return (android.widget.EditText) view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                android.widget.EditText field = findInput(group.getChildAt(i));
+                if (field != null) return field;
+            }
+        }
+        return null;
+    }
+
+    @Test public void allLiveSwitchesPersistAcrossReloadAndPause() throws Exception {
+        LocketSettings.init(activity);
+        int count = 0;
+        for (LocketPatchFeature f : LocketPatchFeature.values()) {
+            LocketSettings.markApplied(f.id);
+            if (!LocketSettings.hasLiveControl(f)) continue;
+            count++;
+            LocketSettings.setEnabled(f, true);
+        }
+        assertEquals(17, count);
+        java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
+        cache.setAccessible(true);
+        for (boolean enabled : new boolean[]{true, false}) {
+            ((java.util.Map<?, ?>) cache.get(null)).clear();
+            LocketSettings.init(activity);
+            LocketSettings.setMasterPaused(true);
+            assertEquals(0, LocketSettings.activeCount());
+            LocketSettings.setMasterPaused(false);
+            assertEquals(enabled ? count : 0, LocketSettings.activeCount());
+            for (LocketPatchFeature f : LocketPatchFeature.values()) {
+                if (!LocketSettings.hasLiveControl(f)) continue;
+                assertEquals(enabled, LocketSettings.isEnabled(f));
+                LocketSettings.setEnabled(f, false);
+            }
+        }
+    }
 }
