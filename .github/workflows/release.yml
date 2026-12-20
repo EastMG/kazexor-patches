@@ -54,6 +54,8 @@ jobs:
           python3 .github/scripts/generate_patches_readme.py --check
           python3 scripts/check_docs.py
           python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
+          python3 scripts/localization_quality_gate.py --root . --strict
+          python3 scripts/translation_review_gate.py --root .
           python3 scripts/support_center_gate.py --root . --strict
           python3 scripts/feature_gap_gate.py --root . --strict
           python3 scripts/omega_deep_patch_audit.py --strict
@@ -65,10 +67,10 @@ jobs:
           python3 scripts/npm_security_gate.py --out build/npm-audit-report.json
           npm test
 
-      - name: Verify patch unit tests for release SHA
+      - name: Verify all tests, Android build and API 26 for release SHA
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:test --no-daemon
+        run: ./gradlew test :patches:buildAndroid :patches:checkAndroidApi --no-daemon
 
   release:
     name: Release

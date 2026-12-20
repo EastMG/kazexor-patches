@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import release from '@semantic-release/core';
-import { loadRelease, requireReleaseJob } from './release.mjs';
+import { loadRelease, requireReleaseJob, runRelease } from './release.mjs';
 import { recordRelease, success, SupersededRelease, verifyReleaseHead } from './release-bundle.mjs';
 
 test('reject PR, tag and local publishing attempts', () => {
@@ -185,4 +185,32 @@ test('track both release channels without confusing a prerelease with stable', (
   recordRelease(state, item('1.1.0', false), 'c'.repeat(40), Buffer.from('abc'), 'main');
   assert.equal(state.active_dev_cycle.pull_request, null);
   assert.equal(state.latest_stable_release.tag, 'v1.1.0');
+});
+
+test('retry a timed out Git dry run only before publication and recheck the tested head', async () => {
+  const timeout = Object.assign(new Error('Cannot push'), { code: 'EGITNOPERMISSION' });
+  const calls = [];
+  const invoke = async config => {
+    calls.push('run');
+    if (calls.length === 1) {
+      config.context.logger.error('The command "git push --dry-run --no-verify -- origin HEAD:main" failed with the error message fatal: Connection timed out after 300007 milliseconds.');
+      throw timeout;
+    }
+    return 'published';
+  };
+  const load = async () => ({ context: { logger: { error() {} } } });
+  assert.equal(await runRelease(load, () => calls.push('check'), invoke), 'published');
+  assert.deepEqual(calls, ['run', 'check', 'run']);
+  for (const [code, msg] of [['EGITNOPERMISSION', '403'], ['EPUBLISH', 'Connection timed out']]) {
+    let count = 0;
+    await assert.rejects(runRelease(load, () => assert.fail(), async config => {
+      count++;
+      config.context.logger.error('git push --dry-run ' + msg);
+      throw Object.assign(new Error('stop'), { code });
+    }), /stop/);
+    assert.equal(count, 1);
+  }
+  calls.length = 0;
+  await assert.rejects(runRelease(load, () => { throw new SupersededRelease('stale'); }, invoke), /stale/);
+  assert.deepEqual(calls, ['run']);
 });
