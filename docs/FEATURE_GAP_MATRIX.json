@@ -8,9 +8,9 @@
   "total_live_kazexor_patches": 115,
   "total_unique_external_candidates": 221,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 194,
+    "ALREADY_IMPLEMENTED": 165,
     "DUPLICATE": 2,
-    "EXCLUDED": 22,
+    "EXCLUDED": 51,
     "INCOMPATIBLE": 1,
     "VERIFIED": 2
   },
@@ -328,7 +328,7 @@
       "candidates": [
         {
           "external_patch_name": "Account export & copy link",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -340,10 +340,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Account data export & profile link copy' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Always-on flash (hold icon)",
@@ -421,7 +419,7 @@
         },
         {
           "external_patch_name": "Auto-save sent moments",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -433,14 +431,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Automatic local backup of sent moments' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Avoid duplicate camera capture",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -449,14 +445,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Instant Zero-Lag Shutter"
-          ],
-          "rationale": "Equivalent duplicate shutter & photo fallback guards already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Shorter Shutter Delay does not establish parity. Skip the optional wait before capture. Focus can be less stable."
         },
         {
           "external_patch_name": "Bulk save moments",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -468,10 +462,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Batch moment gallery exporter' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Bypass forced updates",
@@ -573,13 +565,13 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Locket Landscape Capture & Pocket Lock"
+            "Locket Viewfinder Rotation"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Landscape & portrait viewfinder rotation' in patches-list.json."
+          "rationale": "Native configuration option. Allow the viewfinder to follow screen rotation. Host behavior requires device verification."
         },
         {
           "external_patch_name": "Camera roll home preview",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -591,14 +583,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Landscape Capture & Pocket Lock"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Home viewfinder gallery thumbnail' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Viewfinder Rotation does not establish parity. Allow the viewfinder to follow screen rotation."
         },
         {
           "external_patch_name": "Camera zoom picker",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -607,10 +597,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket CameraX Zoom Stops & Bar"
-          ],
-          "rationale": "Equivalent interactive zoom picker bar already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Ultra-Wide Lens does not establish parity. Request the separate ultra-wide lens on supported devices."
         },
         {
           "external_patch_name": "Cap camera photo resolution",
@@ -633,7 +621,7 @@
         },
         {
           "external_patch_name": "Chat conversation export",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -645,14 +633,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Offline chat transcript exporter' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Clamp camera zoom to hardware range",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -661,10 +647,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket CameraX Zoom Stops & Bar"
-          ],
-          "rationale": "Equivalent HybridCameraController.setZoom hardware [minZoom, maxZoom] clamp already implemented in ZoomTapStopsPatch.kt"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Ultra-Wide Lens does not establish parity. Request the separate ultra-wide lens on supported devices."
         },
         {
           "external_patch_name": "Custom font",
@@ -706,7 +690,7 @@
         },
         {
           "external_patch_name": "Default back camera",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -718,10 +702,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Rear Lens Default & True Selfie"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Launch viewfinder on rear lens' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Horizontal Photo Flip does not establish parity. Mirror the selected photo horizontally in the studio."
         },
         {
           "external_patch_name": "Default quick reaction",
@@ -760,7 +742,7 @@
         },
         {
           "external_patch_name": "Default to back camera",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -769,10 +751,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Rear Lens Default & True Selfie"
-          ],
-          "rationale": "Equivalent default back camera already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Horizontal Photo Flip does not establish parity. Mirror the selected photo horizontally in the studio."
         },
         {
           "external_patch_name": "Disable all telemetry",
@@ -881,7 +861,7 @@
         },
         {
           "external_patch_name": "Extended zoom tap stops",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -893,10 +873,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket CameraX Zoom Stops & Bar"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Multi-step optical zoom presets' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Ultra-Wide Lens does not establish parity. Request the separate ultra-wide lens on supported devices."
         },
         {
           "external_patch_name": "Extra caption presets",
@@ -929,13 +907,13 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Locket Instant Zero-Lag Shutter"
+            "Locket Shorter Shutter Delay"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Low-latency instant camera shutter' in patches-list.json."
+          "rationale": "Native configuration option. Skip the optional wait before capture. Focus can be less stable. Host behavior requires device verification."
         },
         {
           "external_patch_name": "Faster photo fallback",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -947,10 +925,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Instant Zero-Lag Shutter"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Quick preview snapshot capture fallback' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Shorter Shutter Delay does not establish parity. Skip the optional wait before capture. Focus can be less stable."
         },
         {
           "external_patch_name": "Fix reactions in History",
@@ -973,7 +949,7 @@
         },
         {
           "external_patch_name": "Fix Weather & Location overlays",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -985,10 +961,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Endless Captions & 24/7 Overlays"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Reliable Weather & Location caption data' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Music Captions does not establish parity. Show the music option in the native caption editor."
         },
         {
           "external_patch_name": "Force crisp JPEG uploads",
@@ -1049,7 +1023,7 @@
         },
         {
           "external_patch_name": "Full-res avatar viewer & save",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1061,10 +1035,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'HD profile avatar inspector & saver' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Ghost mode",
@@ -1404,7 +1376,7 @@
         },
         {
           "external_patch_name": "Lossless square video passthrough",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1416,10 +1388,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Video Passthrough & Audio FX"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Zero-recrop square video passthrough' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Silent Video Copy does not establish parity. Save an MP4 copy of a selected video without its audio track."
         },
         {
           "external_patch_name": "Microphone toggle",
@@ -1461,7 +1431,7 @@
         },
         {
           "external_patch_name": "Mirror front camera",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1470,14 +1440,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Rear Lens Default & True Selfie"
-          ],
-          "rationale": "Equivalent front camera mirror control already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Horizontal Photo Flip does not establish parity. Mirror the selected photo horizontally in the studio."
         },
         {
           "external_patch_name": "Monthly Rewind 24/7",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1489,10 +1457,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Catch-Up Deck & Annual Rewind"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Always-accessible Monthly Rewind' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket History Catch Up does not establish parity. Use the native Catch Up viewer when available."
         },
         {
           "external_patch_name": "Music caption",
@@ -1509,13 +1475,13 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Locket Endless Captions & 24/7 Overlays"
+            "Locket Music Captions"
           ],
-          "rationale": "Equivalent Now Playing music caption already implemented"
+          "rationale": "Native configuration option. Show the music option in the native caption editor. Host behavior requires device verification."
         },
         {
           "external_patch_name": "No-Crop photos & videos",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1527,15 +1493,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Gallery Photo & Video Importer",
-            "Locket Analog Film Filters & Grain Lab"
-          ],
-          "rationale": "Equivalent No-Crop photo & video pipeline already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Gallery Photo Studio, Locket Film Tones does not establish parity. Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting."
         },
         {
           "external_patch_name": "Non-blocking camera overrides",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1544,11 +1507,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Instant Zero-Lag Shutter",
-            "Locket High-Clarity 92% JPEG Pipeline"
-          ],
-          "rationale": "Equivalent async CameraConfigModule.setCaptureOverrides & applyCaptureOverrides HBC96 patch already implemented in SmoothCameraRenderPatch.kt"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Shorter Shutter Delay does not establish parity. Skip the optional wait before capture. Focus can be less stable."
         },
         {
           "external_patch_name": "Notification privacy shield",
@@ -1590,7 +1550,7 @@
         },
         {
           "external_patch_name": "Prevent double shutter firing",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1602,14 +1562,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Instant Zero-Lag Shutter"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Debounce accidental double-shutter taps' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Shorter Shutter Delay does not establish parity. Skip the optional wait before capture. Focus can be less stable."
         },
         {
           "external_patch_name": "Pro exposure (EV) & focus ring",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1621,10 +1579,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Exposure EV & Focus Ring HUD"
-          ],
-          "rationale": "Equivalent Pro EV & focus ring already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Photo Brightness does not establish parity. Lighten or darken a copy of a photo in the studio."
         },
         {
           "external_patch_name": "QR code scanner",
@@ -1644,7 +1600,7 @@
         },
         {
           "external_patch_name": "Record video",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1653,11 +1609,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Video Passthrough & Audio FX",
-            "Locket Video Passthrough & Audio FX"
-          ],
-          "rationale": "Equivalent video camera & upload pipeline already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Silent Video Copy, Locket Silent Video Copy does not establish parity. Save an MP4 copy of a selected video without its audio track."
         },
         {
           "external_patch_name": "Remote Config explorer",
@@ -1699,7 +1652,7 @@
         },
         {
           "external_patch_name": "Remove share watermarks",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1711,14 +1664,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Clean share-card moment exports' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Save & share any moment",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1730,10 +1681,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Watermark-Free Clean Downloader"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Direct moment download & share' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Account Export & ZIP Media Saver does not establish parity. Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket."
         },
         {
           "external_patch_name": "Screenshot & recording privacy",
@@ -1841,7 +1790,7 @@
         },
         {
           "external_patch_name": "Skip redundant video crop",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1850,10 +1799,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Video Passthrough & Audio FX"
-          ],
-          "rationale": "Equivalent lossless video passthrough already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Silent Video Copy does not establish parity. Save an MP4 copy of a selected video without its audio track."
         },
         {
           "external_patch_name": "Smooth camera UI render",
@@ -1911,7 +1858,7 @@
         },
         {
           "external_patch_name": "Unlimited captions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1923,14 +1870,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Endless Captions & 24/7 Overlays"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Extended multi-line caption limits' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Music Captions does not establish parity. Show the music option in the native caption editor."
         },
         {
           "external_patch_name": "Unlock all caption overlays",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1942,10 +1887,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Endless Captions & 24/7 Overlays"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Enable all interactive caption overlays' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Music Captions does not establish parity. Show the music option in the native caption editor."
         },
         {
           "external_patch_name": "Unlock Catch Up deck",
@@ -1962,9 +1905,9 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Locket Catch-Up Deck & Annual Rewind"
+            "Locket History Catch Up"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Enable Catch Up recap deck' in patches-list.json."
+          "rationale": "Native configuration option. Use the native Catch Up viewer when available. Host behavior requires device verification."
         },
         {
           "external_patch_name": "Unlock Gold",
@@ -2018,7 +1961,7 @@
         },
         {
           "external_patch_name": "Unmirror front camera",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -2030,10 +1973,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Rear Lens Default & True Selfie"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Natural unmirrored selfie orientation' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Horizontal Photo Flip does not establish parity. Mirror the selected photo horizontally in the studio."
         },
         {
           "external_patch_name": "Unmute video playback",
@@ -2159,7 +2100,7 @@
         },
         {
           "external_patch_name": "Weather & location overlay spoofer",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -2171,10 +2112,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Endless Captions & 24/7 Overlays"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Custom Weather & Location caption editor' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The legacy implementation is outside the native 2.6.x build. Related functionality in Locket Music Captions does not establish parity. Show the music option in the native caption editor."
         },
         {
           "external_patch_name": "Widget refresh control",
