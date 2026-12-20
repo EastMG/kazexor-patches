@@ -8,6 +8,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -30,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import app.zaxor.aurora.AuroraTokens;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.SimpleJson;
 import app.zaxor.extension.zalo.ui.ZaloUi;
@@ -42,6 +44,10 @@ import app.zaxor.extension.zalo.ui.ZaloUi;
 public final class EmojiReactionDialog {
     private static final int MAX_RECENTS = 18;
     private static final int MAX_EMOJI_UTF16 = 16;
+    private static final int GRID_COLUMNS = 6;
+    private static final int ALL_TAB = 1;
+    /** Barely-there veil so the chat behind stays bright and readable; the theme default (0.6) buried it. */
+    private static final float DIM_AMOUNT = 0.1f;
 
     public interface Callback {
         void onEmojiPicked(String emoji);
@@ -178,6 +184,7 @@ public final class EmojiReactionDialog {
         // Older Android Unicode tables do not yet classify newer pictographs.
         if (cp >= 0x1F300 && cp <= 0x1FAFF) return true;
         return Character.getType(cp) == Character.OTHER_SYMBOL
+                || cp == 0x2139 || (cp >= 0x25FB && cp <= 0x25FE)
                 || cp == 0x203C || cp == 0x2049 || cp == 0x3030 || cp == 0x303D
                 || cp == 0x2194 || cp == 0x2195 || cp == 0x2934 || cp == 0x2935;
     }
@@ -194,8 +201,9 @@ public final class EmojiReactionDialog {
         return null;
     }
 
-    public static int resolveDialogRootBackgroundColor(boolean darkMode) {
-        return darkMode ? 0xEC222938 : 0xFAFFFFFF;
+    /** The sheet is fully opaque, so chat text never bleeds under the emojis (issue #252). */
+    public static int resolveDialogRootBackgroundColor(int surfaceColor) {
+        return surfaceColor | 0xFF000000;
     }
 
     public static void show(Context context, boolean darkMode, boolean vietnamese, Callback callback) {
@@ -218,10 +226,12 @@ public final class EmojiReactionDialog {
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = ZaloUi.px(uiContext, 16);
         root.setPadding(pad, ZaloUi.px(uiContext, 14), pad, pad);
+        AuroraTokens.AuroraPalette palette = ZaloUi.auroraPalette(uiContext, darkMode);
         GradientDrawable rootBg = new GradientDrawable();
         rootBg.setCornerRadius(ZaloUi.px(uiContext, 20));
-        rootBg.setColor(resolveDialogRootBackgroundColor(darkMode));
-        rootBg.setStroke(ZaloUi.px(uiContext, 1), darkMode ? 0x664A5D80 : 0xFFDCE6F7);
+        // Opaque Aurora surface: any see-through lets chat text bleed under the emojis (issue #252).
+        rootBg.setColor(resolveDialogRootBackgroundColor(palette.cardElevated));
+        rootBg.setStroke(ZaloUi.px(uiContext, 1), palette.cardBorder);
         root.setBackground(rootBg);
 
         // Header
@@ -315,7 +325,7 @@ public final class EmojiReactionDialog {
         Window preWin = dialog.getWindow();
         if (preWin != null) {
             preWin.setBackgroundDrawableResource(android.R.color.transparent);
-            preWin.setDimAmount(darkMode ? 0.35f : 0.25f);
+            applyLightBackdrop(preWin);
             if (hostActivity == null && anchor != null && anchor.getWindowToken() != null) {
                 // A bubble can have a window token even when its context has no Activity.
                 WindowManager.LayoutParams attrs = preWin.getAttributes();
@@ -346,27 +356,37 @@ public final class EmojiReactionDialog {
 
         List<String> recents = parseRecents(ZaxorPrefs.of(context).getString(ZaxorPrefs.CUSTOM_EMOJI_RECENTS, ""));
         final int[] activeTab = { 0 };
+        final int[] renderGeneration = { 0 };
         final List<TextView> tabChips = new ArrayList<>();
 
         Runnable renderGrid = () -> {
+            int generation = ++renderGeneration[0];
             content.removeAllViews();
-            if (activeTab[0] == 0 && !recents.isEmpty()) {
-                addSection(content, context, darkMode, vietnamese ? "Gần đây" : "Recent", recents, dispatch);
+            if (activeTab[0] == ALL_TAB) {
+                appendAllGroup(dialog, content, context, darkMode, vietnamese, dispatch, 0, generation, renderGeneration);
+            } else {
+                if (activeTab[0] == 0 && !recents.isEmpty()) {
+                    addSection(content, context, darkMode, vietnamese ? "Gần đây" : "Recent", recents, dispatch);
+                }
+                Category cat = categoryForTab(activeTab[0]);
+                addSection(content, context, darkMode, vietnamese ? cat.labelVi : cat.labelEn,
+                    Arrays.asList(cat.emojis), dispatch);
             }
-            Category cat = CATEGORIES[activeTab[0]];
-            addSection(content, context, darkMode, vietnamese ? cat.labelVi : cat.labelEn,
-                Arrays.asList(cat.emojis), dispatch);
             scroll.scrollTo(0, 0);
             for (int idx = 0; idx < tabChips.size(); idx++) {
                 styleTabChip(tabChips.get(idx), context, darkMode, idx == activeTab[0]);
             }
         };
 
-        for (int idx = 0; idx < CATEGORIES.length; idx++) {
+        for (int idx = 0; idx < CATEGORIES.length + 1; idx++) {
             final int tabIdx = idx;
-            Category cat = CATEGORIES[idx];
             TextView chip = new TextView(context);
-            chip.setText(vietnamese ? cat.labelVi : cat.labelEn);
+            if (idx == ALL_TAB) {
+                chip.setText(vietnamese ? "😀 Tất cả" : "😀 All");
+            } else {
+                Category cat = categoryForTab(idx);
+                chip.setText(vietnamese ? cat.labelVi : cat.labelEn);
+            }
             chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
             chip.setTypeface(Typeface.DEFAULT_BOLD);
             chip.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 6), ZaloUi.px(context, 12), ZaloUi.px(context, 6));
@@ -397,7 +417,51 @@ public final class EmojiReactionDialog {
         Window win = dialog.getWindow();
         if (win != null) {
             win.setBackgroundDrawableResource(android.R.color.transparent);
+            // Again after show(): the dialog theme sets its own dim and blur when the window is laid out.
+            applyLightBackdrop(win);
         }
+    }
+
+    /** No blur (HyperOS tints it dark, leaving the chat murky) and a light dim instead of the theme's 0.6. */
+    private static void applyLightBackdrop(Window win) {
+        win.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+        win.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        win.setDimAmount(DIM_AMOUNT);
+    }
+
+    /** Tab 0 is Popular, then "All", then the remaining curated categories. */
+    private static Category categoryForTab(int tab) {
+        return CATEGORIES[tab == 0 ? 0 : tab - 1];
+    }
+
+    /**
+     * Adds one Unicode group of the "All" tab, then queues the next one for the following frame,
+     * so the ~1,900 emojis never block the tab switch. A newer tab render cancels the chain.
+     */
+    private static void appendAllGroup(AlertDialog dialog, LinearLayout content, Context context, boolean darkMode,
+            boolean vietnamese, Callback onPick, int index, int generation, int[] currentGeneration) {
+        if (!dialog.isShowing() || generation != currentGeneration[0]) return;
+        List<EmojiCatalog.Group> groups = EmojiCatalog.groups();
+        if (index >= groups.size()) return;
+        EmojiCatalog.Group group = groups.get(index);
+        List<String> shown = renderable(group.emojis);
+        if (!shown.isEmpty()) {
+            addSection(content, context, darkMode, vietnamese ? group.labelVi : group.labelEn, shown, onPick);
+        }
+        content.post(() -> appendAllGroup(dialog, content, context, darkMode, vietnamese, onPick,
+            index + 1, generation, currentGeneration));
+    }
+
+    /** Drops emojis this device's fonts cannot draw as one glyph (newer Unicode on older Android). */
+    private static List<String> renderable(String[] emojis) {
+        Paint paint = new Paint();
+        // If even a 2010 emoji reports no glyph, the check itself is unusable here: keep everything.
+        if (!paint.hasGlyph("😀")) return Arrays.asList(emojis);
+        List<String> out = new ArrayList<>(emojis.length);
+        for (String emoji : emojis) {
+            if (paint.hasGlyph(emoji)) out.add(emoji);
+        }
+        return out;
     }
 
     private static void styleTabChip(TextView chip, Context context, boolean darkMode, boolean active) {
@@ -413,7 +477,7 @@ public final class EmojiReactionDialog {
         chip.setBackground(bg);
     }
 
-    private static void addSection(LinearLayout parent, Context context, boolean darkMode,
+    static void addSection(LinearLayout parent, Context context, boolean darkMode,
             String title, List<String> emojis, Callback onPick) {
         TextView hdr = new TextView(context);
         hdr.setText(title);
@@ -426,23 +490,28 @@ public final class EmojiReactionDialog {
         int cellSize = ZaloUi.px(context, 46);
         ViewGroup grid = new ViewGroup(context) {
             private int columns;
-            private int width;
+            private int edge(int column, int available) {
+                return column * available / columns;
+            }
 
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
-                int available = resolveSize(6 * cellSize, widthSpec);
-                columns = Math.max(1, Math.min(6, available / cellSize));
-                width = Math.min(cellSize, available);
+                int available = resolveSize(GRID_COLUMNS * cellSize, widthSpec);
+                columns = Math.max(1, Math.min(GRID_COLUMNS, available / cellSize));
                 int rows = (getChildCount() + columns - 1) / columns;
-                int w = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
                 int h = MeasureSpec.makeMeasureSpec(cellSize, MeasureSpec.EXACTLY);
-                for (int i = 0; i < getChildCount(); i++) getChildAt(i).measure(w, h);
+                for (int i = 0; i < getChildCount(); i++) {
+                    int column = i % columns;
+                    int width = edge(column + 1, available) - edge(column, available);
+                    getChildAt(i).measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), h);
+                }
                 setMeasuredDimension(available, resolveSize(rows * cellSize, heightSpec));
             }
 
             @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
                 boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
                 for (int i = 0; i < getChildCount(); i++) {
-                    int x = (i % columns) * width;
+                    int width = getChildAt(i).getMeasuredWidth();
+                    int x = edge(i % columns, getWidth());
                     if (rtl) x = getWidth() - width - x;
                     int y = (i / columns) * cellSize;
                     getChildAt(i).layout(x, y, x + width, y + cellSize);
@@ -453,10 +522,13 @@ public final class EmojiReactionDialog {
             TextView cell = new TextView(context);
             cell.setText(emoji);
             cell.setTextSize(TypedValue.COMPLEX_UNIT_SP, 23);
+            // Opaque colour: colour emojis inherit the text alpha, and the theme default (~70%) faded them.
+            cell.setTextColor(darkMode ? 0xFFFFFFFF : 0xFF000000);
             cell.setGravity(Gravity.CENTER);
             cell.setOnClickListener(v -> onPick.onEmojiPicked(emoji));
             grid.addView(cell, cellSize, cellSize);
         }
-        parent.addView(grid);
+        parent.addView(grid, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 }

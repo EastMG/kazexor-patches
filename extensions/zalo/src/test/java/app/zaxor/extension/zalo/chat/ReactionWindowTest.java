@@ -155,6 +155,8 @@ public class ReactionWindowTest {
                 var content = (android.view.ViewGroup) find(root, android.widget.ScrollView.class).getChildAt(0);
                 int count = 0;
                 for (int i = 0; i < tabs.getChildCount(); i++) {
+                    // Thẻ Tất cả có bộ kiểm thử riêng cho toàn bộ danh mục Unicode.
+                    if ("😀 All".contentEquals(((android.widget.TextView) tabs.getChildAt(i)).getText())) continue;
                     tabs.getChildAt(i).performClick();
                     var grid = (android.view.ViewGroup) content.getChildAt(content.getChildCount() - 1);
                     for (int j = 0; j < grid.getChildCount(); j++) {
