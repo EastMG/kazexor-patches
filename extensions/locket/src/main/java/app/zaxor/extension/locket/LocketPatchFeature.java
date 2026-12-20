@@ -22,8 +22,8 @@ public enum LocketPatchFeature {
             Section.CORE_HUB,
             "Aurora Control Hub",
             "Trung tâm điều khiển Aurora",
-            "Firebase signature bridge, exclusive native Settings entry, dynamic shortcut, Safe Mode, and opt-in floating pill (default OFF).",
-            "Cầu tương thích chữ ký Firebase, nút cài đặt riêng, phím tắt Launcher, Safe Mode và nút nổi X0R (mặc định TẮT).",
+            "Exclusive native Settings entry, dynamic shortcut, Safe Mode, and opt-in floating pill (default OFF).",
+            "Nút cài đặt riêng, phím tắt Launcher, Safe Mode và nút nổi X0R (mặc định TẮT).",
             true
     ),
     UPDATE_BYPASS(
@@ -49,8 +49,8 @@ public enum LocketPatchFeature {
             Section.CORE_HUB,
             "Live Flag Lab",
             "Phòng thí nghiệm cờ cấu hình",
-            "Inspects and overrides local Remote Config booleans and strings live without re-patching.",
-            "Xem và ghi đè trực tiếp các cờ Remote Config cục bộ mà không cần vá lại APK.",
+            "Choose app defaults or override nine display settings when Locket reloads them.",
+            "Chọn mặc định hoặc điều chỉnh 9 tùy chọn giao diện khi Locket đọc lại cấu hình.",
             false
     ),
     MULTI_WINDOW(
@@ -139,10 +139,10 @@ public enum LocketPatchFeature {
     VOLUME_TIMER(
             "lk_kx_volume_timer",
             Section.CAMERA_CAPTURE,
-            "Volume Shutter & Self-Timer",
-            "Chụp bằng phím âm lượng & hẹn giờ",
-            "Maps hardware volume keys to shutter/zoom and adds 3s/5s/10s self-timer countdowns.",
-            "Gán phím âm lượng để chụp hoặc zoom và thêm hẹn giờ đếm ngược 3s/5s/10s.",
+            "Volume Key Countdown",
+            "Đếm ngược bằng phím âm lượng",
+            "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
+            "Nhấn phím âm lượng trong Locket để đếm ngược 3 giây. Ứng dụng không tự chụp ảnh.",
             false
     ),
     LANDSCAPE_POCKET(

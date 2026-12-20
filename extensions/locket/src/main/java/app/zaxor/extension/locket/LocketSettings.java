@@ -95,6 +95,8 @@ public final class LocketSettings {
     static boolean hasLiveControl(LocketPatchFeature feature) {
         if (!isApplied(feature)) return false;
         switch (feature) {
+            case FLAG_LAB:
+            case VOLUME_TIMER:
             case SILENT_SHUTTER:
             case GRID_HORIZON:
             case SELFIE_FLASH:
@@ -276,6 +278,35 @@ public final class LocketSettings {
         if (preset != null && !preset.trim().isEmpty()) {
             setString(KEY_FILM_PRESET, preset.trim().toLowerCase(Locale.ROOT));
         }
+    }
+
+    enum UiFlag {
+        QUALITY("android_camera_quality_setting_enabled", "Camera quality setting", "Tùy chọn chất lượng ảnh"),
+        SELFIE("android_camera_selfie_setting_enabled", "Selfie camera setting", "Tùy chọn camera trước"),
+        ROTATE("android_orientation_rotation_enabled", "Camera rotation", "Xoay camera"),
+        HAPTICS("android_haptics_enabled", "Haptic feedback", "Phản hồi rung"),
+        CATCH_UP("android_catch_up_enabled", "Catch Up", "Xem nhanh"),
+        FRIEND_CARD("android_history_friend_card_enabled", "Friend cards in history", "Thẻ bạn bè trong lịch sử"),
+        QR("android_qr_code_discovery_tooltips_enabled", "QR tips", "Gợi ý mã QR"),
+        FRAME("android_widget_frame_event_enabled", "Seasonal widget frame", "Khung tiện ích theo mùa"),
+        HORSE("android_year_of_the_horse_icon_enabled", "Year of the Horse icon", "Biểu tượng năm Ngọ");
+
+        final String key, en, vi;
+
+        UiFlag(String key, String en, String vi) {
+            this.key = key;
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    private static final Set<String> UI_KEYS = new java.util.HashSet<>();
+    static {
+        for (UiFlag flag : UiFlag.values()) UI_KEYS.add(flag.key);
+    }
+
+    static boolean supportsUiFlag(String key) {
+        return UI_KEYS.contains(key);
     }
 
     public static Map<String, String> getRemoteFlagOverrides() {

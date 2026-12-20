@@ -133,7 +133,7 @@ val locketSelfieFillLightPatch = bytecodePatch(
 @Suppress("unused")
 val locketVolumeShutterTimerPatch = bytecodePatch(
     name = "Locket Volume Shutter & Self-Timer",
-    description = "Maps hardware volume keys to shutter or zoom and adds 3s/5s/10s self-timer countdowns.",
+    description = "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)

@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_APPEARANCE
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
+import app.zaxor.patches.locket.shared.LocketConstants.PACKAGE_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installHapticsMuteHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
@@ -84,6 +85,14 @@ val locketCustomLauncherLabelPatch = resourcePatch(
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_APPEARANCE)
 
+    val clonePackageName by stringOption(
+        key = "clonePackageName",
+        default = PACKAGE_LOCKET,
+        title = "Installation package",
+        description = "Keep the stock package or use com.locket.Locket.x0r for a separate test installation.",
+        required = true,
+    ) { it == PACKAGE_LOCKET || it == "$PACKAGE_LOCKET.x0r" }
+
     val customLabel by stringOption(
         key = "customLabel",
         default = "Locket X0R",
@@ -97,6 +106,26 @@ val locketCustomLauncherLabelPatch = resourcePatch(
         document("AndroidManifest.xml").use { doc ->
             val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
             app.setAttribute("android:label", label)
+            val target = clonePackageName ?: PACKAGE_LOCKET
+            if (target == PACKAGE_LOCKET) return@use
+            check(doc.documentElement.getAttribute("package") == PACKAGE_LOCKET)
+            doc.documentElement.setAttribute("package", target)
+            val elements = doc.getElementsByTagName("*")
+            for (i in 0 until elements.length) {
+                val element = elements.item(i) as? Element ?: continue
+                val attribute = when (element.tagName) {
+                    "provider" -> "android:authorities"
+                    "permission", "uses-permission", "activity-alias" -> "android:name"
+                    else -> continue
+                }
+                val value = element.getAttribute(attribute)
+                if (value.startsWith("$PACKAGE_LOCKET.")) {
+                    element.setAttribute(attribute, target + value.removePrefix(PACKAGE_LOCKET))
+                }
+                if (element.tagName == "activity-alias" && value.startsWith("$PACKAGE_LOCKET.")) {
+                    element.setAttribute("android:label", label)
+                }
+            }
         }
     }
 }

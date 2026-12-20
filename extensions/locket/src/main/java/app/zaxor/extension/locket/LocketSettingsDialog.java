@@ -57,13 +57,13 @@ public final class LocketSettingsDialog {
         String hostVer = AuroraHubChrome.resolveHostVersion(context);
         String[] changelog = vi
                 ? new String[]{
-                        "KazeXor cho Locket 2.6.0 trên Android",
+                        "KazeXor cho Locket 2.6.2 và 2.6.0 trên Android",
                         "Giao diện Aurora v6.0 Glassmorphism: 222+ ngôn ngữ, Trung tâm Hỗ trợ & công tắc sống",
                         "Lưới máy ảnh, chất lượng JPEG, mẫu chú thích và giờ yên lặng",
                         "Hoạt động 100% không cần Root, nút nổi X0R mặc định TẮT và ẩn hoàn toàn mô-đun chưa vá"
                 }
                 : new String[]{
-                        "KazeXor for Locket 2.6.0 on Android",
+                        "KazeXor for Locket 2.6.2 and 2.6.0 on Android",
                         "Aurora v6.0 Glassmorphism Hub: 222+ languages, Support Center & live toggles",
                         "Camera grid, JPEG quality, caption templates and quiet hours",
                         "100% non-root, opt-in floating pill (default OFF), strict isApplied-gated controls"
@@ -393,6 +393,18 @@ public final class LocketSettingsDialog {
                     LocketSettings.isApplied(LocketPatchFeature.HQ_MEDIA)
                             ? LocketSettings.getJpegQualityPct() + "%" : "›",
                     v -> LocketStudioSheets.showProTuningDialog(activity, rebuildAll)
+            ));
+        }
+
+        if (LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(
+                    activity, p,
+                    AuroraGraphics.Icon.BOLT,
+                    0xFFEC4899,
+                    vi ? "Tùy chọn giao diện" : "Display settings",
+                    vi ? "9 tùy chọn thử nghiệm" : "Live Flag Lab",
+                    String.valueOf(LocketSettings.getRemoteFlagOverrides().keySet().stream().filter(LocketSettings::supportsUiFlag).count()),
+                    v -> LocketStudioSheets.showFlagLabDialog(activity)
             ));
         }
 
