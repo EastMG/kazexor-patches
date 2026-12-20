@@ -17,6 +17,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private object ChatDrawerButtonFingerprint : Fingerprint(
     definingClass = ZALO_CHAT_VIEW,
@@ -67,6 +69,11 @@ internal val hideReadReceiptsPatch = patch {
 
         check(ChatDrawerButtonFingerprint.matchAll(1..1).size == 1)
         val drawerRefresh = ChatDrawerButtonFingerprint.method
+        val drawer = drawerRefresh.implementation!!.instructions.filter { it.opcode == Opcode.IPUT_OBJECT }
+            .mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+            .single { it.definingClass == ZALO_CHAT_VIEW &&
+                it.type == "Lcom/zing/zalo/ui/chat/actionbar/ChatViewActionBarButton;" }
+        bakeStringStub(MARK_AS_READ, "bakedDrawerField", drawer.name)
         check(drawerRefresh.implementation!!.registerCount >= 1)
         drawerRefresh.addInstructions(
             0,

@@ -211,28 +211,23 @@ public final class LiquidGlassNav {
      * Strictly prefers the first Unicode letter so numeric UIDs (e.g. {@code "460900200"})
      * never render a random leading digit on the floating search pill (Issue #114).
      */
-    public static boolean hasLetter(String accountOrName) {
-        if (accountOrName == null) return false;
-        String trimmed = accountOrName.trim();
-        for (int i = 0; i < trimmed.length(); i++) {
-            if (Character.isLetter(trimmed.charAt(i))) {
-                return true;
-            }
+    private static int firstLetter(String text) {
+        if (text == null) return -1;
+        for (int i = 0; i < text.length();) {
+            int codePoint = text.codePointAt(i);
+            if (Character.isLetter(codePoint)) return codePoint;
+            i += Character.charCount(codePoint);
         }
-        return false;
+        return -1;
+    }
+
+    public static boolean hasLetter(String accountOrName) {
+        return firstLetter(accountOrName) >= 0;
     }
 
     public static String resolveMonogram(String accountOrName) {
-        if (accountOrName != null) {
-            String trimmed = accountOrName.trim();
-            for (int i = 0; i < trimmed.length(); i++) {
-                char c = trimmed.charAt(i);
-                if (Character.isLetter(c)) {
-                    return String.valueOf(c).toUpperCase(java.util.Locale.ROOT);
-                }
-            }
-        }
-        return "Z";
+        int letter = firstLetter(accountOrName);
+        return letter < 0 ? "Z" : new String(Character.toChars(Character.toUpperCase(letter)));
     }
 
     /** Pure stroke-width multiplier for {@link CrystalGlassRimDrawable}: slim & refined in Dark mode (#107). */

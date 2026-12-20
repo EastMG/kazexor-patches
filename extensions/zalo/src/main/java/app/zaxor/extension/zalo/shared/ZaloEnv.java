@@ -172,60 +172,24 @@ public final class ZaloEnv {
         }
     }
 
-    /**
-     * Resolves the signed-in Zalo user's real display name (never a raw numeric UID) from Zalo's
-     * live {@code ContactProfile} singleton ({@code nsb.M}/{@code nsb.N} -> {@code d}) or the
-     * persisted {@code CurrentUserExtendProfile} JSON ({@code x8s.R()}). Returns {@code null}
-     * when unavailable or before login hydration finishes (Issue #114).
-     */
+    public static String bakedProfileOwner() { return ""; }
+    public static String bakedProfileGetter() { return ""; }
+
+    /** The native getter reads the current account's profile. Never cache or log the JSON. */
     public static String currentDisplayName(Patch caller) {
-        String uid = currentAccount(caller);
+        if (bakedProfileOwner().isEmpty() || bakedProfileGetter().isEmpty()) return null;
         try {
-            Class<?> globalData = ZaloReflectCache.findClass("nsb");
-            if (globalData != null) {
-                for (String fieldName : new String[] { "M", "N" }) {
-                    java.lang.reflect.Field profileField = ZaloReflectCache.findPublicField(globalData, fieldName);
-                    if (profileField == null) continue;
-                    Object profile = profileField.get(null);
-                    if (profile == null) continue;
-                    java.lang.reflect.Field dpnField = ZaloReflectCache.findPublicField(profile.getClass(), "d");
-                    if (dpnField == null) continue;
-                    Object rawName = dpnField.get(profile);
-                    if (rawName instanceof String) {
-                        String trimmed = ((String) rawName).trim();
-                        if (!trimmed.isEmpty() && (uid == null || !trimmed.equals(uid))) {
-                            // Prefer profile matching active UID when both M and N exist.
-                            if ("N".equals(fieldName) && uid != null && !uid.isEmpty()) {
-                                java.lang.reflect.Field uidField = ZaloReflectCache.findPublicField(profile.getClass(), "c");
-                                Object profUid = uidField != null ? uidField.get(profile) : null;
-                                if (profUid instanceof String && !((String) profUid).isEmpty() && !uid.equals(profUid)) {
-                                    continue;
-                                }
-                            }
-                            return trimmed;
-                        }
-                    }
-                }
-            }
+            Class<?> owner = ZaloReflectCache.findClass(bakedProfileOwner());
+            if (owner == null) return null;
+            java.lang.reflect.Method getter = ZaloReflectCache.findMethod(owner, bakedProfileGetter());
+            if (getter == null || getter.getReturnType() != String.class
+                    || !java.lang.reflect.Modifier.isStatic(getter.getModifiers())) return null;
+            String name = extractDisplayNameFromProfileJson((String) getter.invoke(null));
+            return name != null && !name.equals(currentAccount(caller)) ? name : null;
         } catch (ReflectiveOperationException | RuntimeException failure) {
-            ZaxorLog.swallowedOnce(caller, "ZaloEnv", "current profile display name unavailable (nsb.M)", failure);
+            ZaxorLog.swallowedOnce(caller, "ZaloEnv", "current profile unavailable", failure);
+            return null;
         }
-        try {
-            Class<?> prefCls = ZaloReflectCache.findClass("x8s");
-            java.lang.reflect.Method getter = ZaloReflectCache.findPublicMethod(prefCls, "R");
-            if (getter != null && java.lang.reflect.Modifier.isStatic(getter.getModifiers())) {
-                Object json = getter.invoke(null);
-                if (json instanceof String) {
-                    String parsed = extractDisplayNameFromProfileJson((String) json);
-                    if (parsed != null && !parsed.isEmpty() && (uid == null || !parsed.equals(uid))) {
-                        return parsed;
-                    }
-                }
-            }
-        } catch (ReflectiveOperationException | RuntimeException failure) {
-            ZaxorLog.swallowedOnce(caller, "ZaloEnv", "extended profile display name unavailable (x8s.R)", failure);
-        }
-        return null;
     }
 
     /** Pure JSON display-name extractor for {@code CurrentUserExtendProfile} payloads (unit-testable). */

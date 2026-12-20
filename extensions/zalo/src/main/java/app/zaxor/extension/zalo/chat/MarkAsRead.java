@@ -97,10 +97,12 @@ public final class MarkAsRead {
         }
     }
 
+    public static String bakedDrawerField() { return ""; }
+
     /** Called at the end of ChatView's drawer button refresh (UI thread). */
     public static void attach(Object chatView) {
         try {
-            Object drawerObject = fieldValue(chatView, "y4");
+            Object drawerObject = fieldValue(chatView, bakedDrawerField());
             if (!(drawerObject instanceof View)) return;
             View drawer = (View) drawerObject;
             if (!(drawer.getParent() instanceof ViewGroup)) return;
@@ -108,15 +110,15 @@ public final class MarkAsRead {
             View button = findButton(container);
             View quickSeenBtn = findButtonByTag(container, QUICK_SEEN_TAG);
 
-            Object presenter = fieldValue(chatView, "H1");
             Context context = container.getContext();
-            Method isGroupOrHidden = presenter == null ? null : ZaloReflectCache.findPublicMethod(presenter.getClass(), "I3");
-            boolean normalChat = presenter != null && isGroupOrHidden != null
-                && !Boolean.TRUE.equals(isGroupOrHidden.invoke(presenter))
-                && drawer.getVisibility() == View.VISIBLE;
+            boolean drawerVisible = drawer.getVisibility() == View.VISIBLE;
+            // The two privacy switches depend only on the live toolbar, not the ACK presenter.
+            if (drawerVisible) {
+                app.zaxor.extension.zalo.ui.MessageShield.ensureChatHeaderSynced(container);
+            }
 
             // 1. Optional 1-tap Quick "Hide Seen" stealth toggle button in Chat Header toolbar.
-            boolean showQuickSeen = normalChat && ChatOptions.isQuickSeenToggleShown(context);
+            boolean showQuickSeen = drawerVisible && ChatOptions.isQuickSeenToggleShown(context);
             if (!showQuickSeen) {
                 if (quickSeenBtn != null) {
                     container.removeView(quickSeenBtn);
@@ -145,7 +147,9 @@ public final class MarkAsRead {
             }
 
             // 2. On-demand "Mark as read" button while Hide read receipts is active.
-            boolean show = normalChat
+            Object presenter = fieldValue(chatView, "H1");
+            Method isGroupOrHidden = presenter == null ? null : ZaloReflectCache.findPublicMethod(presenter.getClass(), "I3");
+            boolean show = drawerVisible && isGroupOrHidden != null && !Boolean.TRUE.equals(isGroupOrHidden.invoke(presenter))
                 && ChatOptions.isReadReceiptsHidden(context)
                 && ChatOptions.isMarkAsReadButtonShown(context);
             if (!show) {
@@ -170,12 +174,6 @@ public final class MarkAsRead {
                         }
                     }
                 }
-            }
-            // Always verify the Message Shield header eye button synchronously right after
-            // Zalo's drawer/action-bar refresh (even when QuickSeen/MarkAsRead are OFF and
-            // across 1:1, group, and My Documents chats) with zero flicker if already mounted (#115).
-            if (drawer.getVisibility() == View.VISIBLE) {
-                app.zaxor.extension.zalo.ui.MessageShield.ensureChatHeaderSynced(container);
             }
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Unable to attach mark as read button", error);

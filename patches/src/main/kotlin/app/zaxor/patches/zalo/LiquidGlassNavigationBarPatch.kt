@@ -110,6 +110,13 @@ private object MessagesViewChatLabelHeightFingerprint : Fingerprint(
     strings = listOf("getChatLabelTabHeight = "),
 )
 
+private object CurrentProfileGetterFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    filters = listOf(string("CurrentUserExtendProfile")),
+)
+
 internal val liquidGlassNavigationBarPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
@@ -118,6 +125,11 @@ internal val liquidGlassNavigationBarPatch = patch {
 
     execute {
         registerApplied(PatchId.LIQUID_GLASS_NAVIGATION_BAR)
+        check(CurrentProfileGetterFingerprint.matchAll(1..1).size == 1)
+        val profile = CurrentProfileGetterFingerprint.originalMethod
+        val owner = profile.definingClass.removePrefix("L").removeSuffix(";").replace('/', '.')
+        bakeStringStub(ZALO_ENV, "bakedProfileOwner", owner)
+        bakeStringStub(ZALO_ENV, "bakedProfileGetter", profile.name)
         check(MainTabFrameLayoutLayoutFingerprint.matchAll(1..1).size == 1)
         check(MainTabFrameLayoutMeasureFingerprint.matchAll(1..1).size == 1)
         check(MainTabInsetsFingerprint.matchAll(1..1).size == 1)

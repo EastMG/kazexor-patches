@@ -262,6 +262,9 @@ public class ZaloCleanRoom20WaveTest {
     @Test
     public void liquidGlassHeaderAvatarMonogramResolution() {
         assertEquals("S", LiquidGlassNav.resolveMonogram("SevenK"));
+        assertEquals("Đ", LiquidGlassNav.resolveMonogram("123 đức"));
+        assertTrue(LiquidGlassNav.hasLetter("𐐨"));
+        assertEquals("𐐀", LiquidGlassNav.resolveMonogram("𐐨"));
         assertEquals("T", LiquidGlassNav.resolveMonogram("Tú Kaze"));
         assertEquals("A", LiquidGlassNav.resolveMonogram("   anh_tu "));
         assertEquals("S", LiquidGlassNav.resolveMonogram("123 SevenK"));

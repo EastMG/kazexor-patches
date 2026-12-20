@@ -12,3 +12,9 @@
 
 - Gói thử trên nền c50ffc33 có SHA-256 47f400ef85a3a84d696c01bc16d182e2927e958d2aa0c1757ad022e15e9bc800. Xiaomi 22081212G Android 15 API 35 arm64-v8a có root, không dùng quyền root. Dùng khóa thử cục bộ, zipalign -p 4, apksigner verify v3. Zalo com.zing.zalo.clone khởi động 1379 ms và Locket 688 com.locket.Locket.x0r ở chế độ chẩn đoán 547 ms. Mỗi gói giữ nguyên tiến trình qua 6 mẫu cách nhau 5 giây. Đã kiểm tra SHA-256 trước khi gỡ đúng hai gói thử, giữ nguyên hai ứng dụng chính. Chưa đăng nhập hoặc kiểm tra chức năng trong cuộc trò chuyện.
 - Sau khi đồng bộ dữ liệu phát hành fae09276, Gradle và API 26 đạt, tổng 766 kiểm thử không lỗi hoặc bỏ qua. Gói cục bộ 5fe2428a768aa51097c04e77ade3a283485eb3e777822363c2f1e955b4e9e61e đạt đủ sáu cấu hình Morphe như trên. 30 lệnh Python của CI đạt.
+
+## Thanh chat và chữ đầu tên, #343
+
+- Trường cũ của nút mở danh sách trên 26.12.02 là boolean. Mã mới nhận diện trường chứa nút từ lệnh ghi trong hàm làm mới thanh chat. Đồng bộ nút ẩn đã xem và che mờ khi thanh hiện, không phụ thuộc phương thức cũ của thao tác đánh dấu đã xem. Không thay đổi quy tắc gửi xác nhận đã xem.
+- Đọc tên hiển thị từ hàm lấy CurrentUserExtendProfile theo tài khoản hiện tại. Không lưu hoặc ghi nhật ký nội dung. Xử lý chữ ngoài mặt phẳng Unicode cơ bản. Lần thử đầu không khớp do thiếu cờ PUBLIC, đã sửa và kiểm tra DEX trong APK đầu ra cho cả trường nút và hàm đọc tên.
+- Gói thử 30a9a2ed254f6e7cdc3927223cc30a7591a74cb2d515d45bdd3e56a8473e8204 đạt 766 kiểm thử, API 26, 30 lệnh Python và sáu cấu hình Morphe. Gói Zalo nhân bản ký v3 mở trong 2704 ms trên cùng Xiaomi, giữ nguyên tiến trình đủ sáu mẫu rồi gỡ sau đối chiếu mã băm. Chưa xác minh giao diện bằng tài khoản đã đăng nhập. Chưa xác nhận thao tác đánh dấu đã xem riêng lẻ.
