@@ -94,6 +94,7 @@ jobs:
           npm ci --ignore-scripts --include=dev
           python3 scripts/npm_security_gate.py --out build/npm-audit-report.json
           npm test
+          node --test .github/scripts/issue-triage/app-labels.test.cjs
       - name: Upload npm audit report
         if: always()
         uses: actions/upload-artifact@v7
