@@ -512,6 +512,50 @@ public class LocketWindowPreferencesTest {
         assertFalse(LocketSettings.isFloatingPillEnabled());
     }
 
+    @Test public void hidingPhotosReplacesExistingWidgetsOnEnableAndResume() {
+        LocketSettings.init(activity);
+        android.appwidget.AppWidgetManager manager = android.appwidget.AppWidgetManager.getInstance(activity.getApplicationContext());
+        org.robolectric.shadows.ShadowAppWidgetManager shadow = org.robolectric.Shadows.shadowOf(manager);
+        android.widget.RemoteViews photo = new android.widget.RemoteViews("android", android.R.layout.simple_list_item_1);
+        photo.setTextViewText(android.R.id.text1, "Photo");
+        for (int id : new int[]{41, 42, 43}) {
+            android.appwidget.AppWidgetProviderInfo info = new android.appwidget.AppWidgetProviderInfo();
+            info.provider = new android.content.ComponentName(activity.getPackageName(),
+                    id == 43 ? "unrelated.Widget" : "com.locket.Locket.Widget");
+            shadow.addBoundWidget(id, info);
+            manager.updateAppWidget(id, photo);
+        }
+        LocketPatchFeature privacy = LocketPatchFeature.WIDGET_PRIVACY;
+        LocketSettings.setEnabled(privacy, true);
+        assertEquals("Photo", ((TextView) shadow.getViewFor(41)).getText());
+        LocketSettings.setEnabled(privacy, false);
+        enable(privacy);
+        assertEquals("Locket", ((TextView) shadow.getViewFor(41)).getText());
+        assertEquals("Locket", ((TextView) shadow.getViewFor(42)).getText());
+        assertEquals("Photo", ((TextView) shadow.getViewFor(43)).getText());
+        LocketSettings.setMasterPaused(true);
+        LocketHooks.updateWidget(manager, 41, photo);
+        assertEquals("Photo", ((TextView) shadow.getViewFor(41)).getText());
+        LocketSettings.setMasterPaused(false);
+        assertEquals("Locket", ((TextView) shadow.getViewFor(41)).getText());
+        LocketSettings.setEnabled(privacy, false);
+        LocketHooks.updateWidget(manager, 41, photo);
+        assertEquals("Photo", ((TextView) shadow.getViewFor(41)).getText());
+    }
+
+    @Test public void firstRefreshAfterResumeOrReenableIsNeverThrottled() {
+        LocketPatchFeature battery = LocketPatchFeature.WIDGET_BATTERY;
+        enable(battery);
+        assertFalse(LocketHooks.throttleWidget(71, true, 100));
+        LocketSettings.setMasterPaused(true);
+        LocketSettings.setMasterPaused(false);
+        assertFalse(LocketHooks.throttleWidget(71, true, 101));
+        LocketSettings.setEnabled(battery, false);
+        LocketSettings.setEnabled(battery, true);
+        assertFalse(LocketHooks.throttleWidget(71, true, 102));
+        assertTrue(LocketHooks.throttleWidget(71, true, 103));
+    }
+
     @Test public void batterySaverKeepsFirstUpdateForEachWidget() {
         LocketPatchFeature feature = LocketPatchFeature.WIDGET_BATTERY;
         LocketSettings.markApplied(feature.id);

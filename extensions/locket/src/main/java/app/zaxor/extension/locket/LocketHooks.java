@@ -85,18 +85,44 @@ public final class LocketHooks {
         LocketProfileEntry.schedule();
     }
 
-    public static void updateWidget(android.appwidget.AppWidgetManager manager, int id, android.widget.RemoteViews views) {
+    private static void hideWidget(android.appwidget.AppWidgetManager manager, int id) {
+        widgetUpdates.remove(id);
+        android.widget.RemoteViews placeholder = new android.widget.RemoteViews("android", android.R.layout.simple_list_item_1);
+        placeholder.setTextViewText(android.R.id.text1, "Locket");
+        placeholder.setTextColor(android.R.id.text1, android.graphics.Color.WHITE);
+        placeholder.setInt(android.R.id.text1, "setBackgroundColor", android.graphics.Color.BLACK);
+        manager.updateAppWidget(id, placeholder);
+    }
+
+    static synchronized void hideExistingWidgets() {
+        Context context = LocketSettings.getAppContext();
+        if (context == null || !LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY)) return;
+        android.appwidget.AppWidgetManager manager;
+        int[] ids;
+        try {
+            manager = android.appwidget.AppWidgetManager.getInstance(context);
+            if (manager == null) return;
+            ids = manager.getAppWidgetIds(new android.content.ComponentName(context, "com.locket.Locket.Widget"));
+        } catch (RuntimeException unavailable) {
+            return; // The next ordinary widget update still applies privacy.
+        }
+        for (int id : ids) {
+            try {
+                hideWidget(manager, id);
+            } catch (RuntimeException removed) {
+                // A launcher can remove one instance while others still need masking.
+            }
+        }
+    }
+
+    public static synchronized void updateWidget(android.appwidget.AppWidgetManager manager, int id, android.widget.RemoteViews views) {
         if (views == null) {
+            widgetUpdates.remove(id);
             manager.updateAppWidget(id, (android.widget.RemoteViews) null);
             return;
         }
         if (LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY)) {
-            throttleWidget(id, false, 0);
-            android.widget.RemoteViews placeholder = new android.widget.RemoteViews("android", android.R.layout.simple_list_item_1);
-            placeholder.setTextViewText(android.R.id.text1, "Locket");
-            placeholder.setTextColor(android.R.id.text1, android.graphics.Color.WHITE);
-            placeholder.setInt(android.R.id.text1, "setBackgroundColor", android.graphics.Color.BLACK);
-            manager.updateAppWidget(id, placeholder);
+            hideWidget(manager, id);
             return;
         }
         Context context = LocketSettings.getAppContext();
@@ -105,6 +131,10 @@ public final class LocketHooks {
         if (!throttleWidget(id, power != null && power.isPowerSaveMode(), android.os.SystemClock.elapsedRealtime())) {
             manager.updateAppWidget(id, views);
         }
+    }
+
+    static synchronized void resetWidgetThrottle() {
+        widgetUpdates.clear();
     }
 
     static synchronized boolean throttleWidget(int id, boolean saving, long now) {
