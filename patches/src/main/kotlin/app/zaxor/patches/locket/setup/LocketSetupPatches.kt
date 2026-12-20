@@ -13,7 +13,7 @@ import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_CORE_HUB
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
-import app.zaxor.patches.locket.shared.installLocketUiFlags
+import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 import org.w3c.dom.Element
 
@@ -53,9 +53,8 @@ val locketLiveFlagLabPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CORE_HUB)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(locketConfigReaderPatch)
     execute {
-        installLocketUiFlags()
         markLocketFeatureApplied(LocketFeatureId.FLAG_LAB)
     }
 }

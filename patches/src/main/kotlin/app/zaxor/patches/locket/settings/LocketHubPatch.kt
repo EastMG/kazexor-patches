@@ -16,6 +16,7 @@ import app.zaxor.patches.locket.shared.LocketConstants.SETTINGS_ACTIVITY_CLASS
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.ensureLocketBootHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
+import app.zaxor.patches.locket.shared.installLocketUiFlags
 import org.w3c.dom.Element
 
 internal fun requireUnpatchedLocket(application: Element) {
@@ -55,6 +56,13 @@ private val locketHubManifestPatch = resourcePatch {
 
             act.appendChild(filter)
             appNode.appendChild(act)
+            for (name in listOf("LocketArchiveActivity", "LocketStudioActivity")) {
+                val tool = doc.createElement("activity")
+                tool.setAttribute("android:name", "app.zaxor.extension.locket.$name")
+                tool.setAttribute("android:exported", "false")
+                tool.setAttribute("android:theme", "@android:style/Theme.DeviceDefault.NoActionBar")
+                appNode.appendChild(tool)
+            }
         }
     }
 }
@@ -74,4 +82,9 @@ val locketAuroraHubPatch = bytecodePatch(
         ensureLocketBootHook()
         markLocketFeatureApplied(LocketFeatureId.AURORA_HUB)
     }
+}
+
+internal val locketConfigReaderPatch = bytecodePatch {
+    dependsOn(locketAuroraHubPatch)
+    execute { installLocketUiFlags() }
 }
