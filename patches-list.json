@@ -1482,7 +1482,7 @@
     },
     {
       "name": "Locket Custom Launcher Label",
-      "description": "Changes Locket's home-screen launcher label at patch time.",
+      "description": "Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.",
       "default": false,
       "category": "06 · Appearance & Speed",
       "compatiblePackages": [
@@ -1515,8 +1515,8 @@
       "options": [
         {
           "key": "clonePackageName",
-          "title": "Installation package",
-          "description": "Keep the stock package or use com.locket.Locket.x0r for a separate test installation.",
+          "title": "Package mode",
+          "description": "Keep com.locket.Locket for sign-in. The diagnostic mode creates an isolated .x0r build without working sign-in on 2.6.2.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "com.locket.Locket",

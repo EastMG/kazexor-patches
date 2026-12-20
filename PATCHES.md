@@ -21,7 +21,7 @@
 | **Locket CameraX Zoom Stops &amp; Bar** | Adds customizable 0.5x–5x tap zoom stops and smooth CameraX zoom transitions. |
 | **Locket Catch-Up Deck &amp; Annual Rewind** | Unlocks Catch-Up recap decks, On This Day offline memories, and monthly/annual rewind summaries. |
 | **Locket Custom 3D LUT Color Grading** | Applies local .cube 3D LUT color grading profiles alongside Kelvin warmth and contrast tuning. |
-| **Locket Custom Launcher Label** | Changes Locket's home-screen launcher label at patch time.<br><sub>Options: Installation package, Launcher label</sub> |
+| **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Customizes the quick-reaction emoji bar and preserves animated reaction bursts in history. |
 | **Locket Doodle Mosaic &amp; Sticker Studio** | Provides freehand doodle drawing, privacy mosaic blur brushes, and PNG sticker overlays. |
 | **Locket Dual-Lens PiP &amp; Photobooth Mode** | Combines dual-camera PiP layouts, 35mm half-frame diptychs, and 4-frame photobooth strips. |

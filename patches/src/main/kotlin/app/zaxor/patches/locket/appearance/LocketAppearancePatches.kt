@@ -17,6 +17,7 @@ import app.zaxor.patches.locket.shared.LocketConstants.PACKAGE_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installHapticsMuteHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
+import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 @Suppress("unused")
@@ -79,7 +80,7 @@ val locketWifiAutoplayStoragePatch = bytecodePatch(
 @Suppress("unused")
 val locketCustomLauncherLabelPatch = resourcePatch(
     name = "Locket Custom Launcher Label",
-    description = "Changes Locket's home-screen launcher label at patch time.",
+    description = "Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -88,10 +89,10 @@ val locketCustomLauncherLabelPatch = resourcePatch(
     val clonePackageName by stringOption(
         key = "clonePackageName",
         default = PACKAGE_LOCKET,
-        title = "Installation package",
-        description = "Keep the stock package or use com.locket.Locket.x0r for a separate test installation.",
+        title = "Package mode",
+        description = "Keep com.locket.Locket for sign-in. The diagnostic mode creates an isolated .x0r build without working sign-in on 2.6.2.",
         required = true,
-    ) { it == PACKAGE_LOCKET || it == "$PACKAGE_LOCKET.x0r" }
+    ) { it == PACKAGE_LOCKET || it == "diagnostic" || it == "$PACKAGE_LOCKET.x0r" }
 
     val customLabel by stringOption(
         key = "customLabel",
@@ -104,28 +105,43 @@ val locketCustomLauncherLabelPatch = resourcePatch(
     execute {
         val label = customLabel?.trim().takeUnless { it.isNullOrEmpty() } ?: "Locket X0R"
         document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            app.setAttribute("android:label", label)
-            val target = clonePackageName ?: PACKAGE_LOCKET
-            if (target == PACKAGE_LOCKET) return@use
-            check(doc.documentElement.getAttribute("package") == PACKAGE_LOCKET)
-            doc.documentElement.setAttribute("package", target)
-            val elements = doc.getElementsByTagName("*")
-            for (i in 0 until elements.length) {
-                val element = elements.item(i) as? Element ?: continue
-                val attribute = when (element.tagName) {
-                    "provider" -> "android:authorities"
-                    "permission", "uses-permission", "activity-alias" -> "android:name"
-                    else -> continue
-                }
-                val value = element.getAttribute(attribute)
-                if (value.startsWith("$PACKAGE_LOCKET.")) {
-                    element.setAttribute(attribute, target + value.removePrefix(PACKAGE_LOCKET))
-                }
-                if (element.tagName == "activity-alias" && value.startsWith("$PACKAGE_LOCKET.")) {
-                    element.setAttribute("android:label", label)
-                }
-            }
+            val mode = clonePackageName ?: PACKAGE_LOCKET
+            val diagnostic = mode == "diagnostic"
+            applyLocketLauncherLabel(doc, label, if (diagnostic) "$PACKAGE_LOCKET.x0r" else mode, diagnostic)
+        }
+    }
+}
+
+internal fun applyLocketLauncherLabel(doc: Document, label: String, target: String, diagnostic: Boolean) {
+    require(doc.documentElement.getAttribute("package") == PACKAGE_LOCKET)
+    require(target == if (diagnostic) "$PACKAGE_LOCKET.x0r" else PACKAGE_LOCKET) {
+        "Locket 2.6.2 sign-in is unavailable under .x0r. Keep com.locket.Locket or choose diagnostic for UI tests."
+    }
+    val app = requireNotNull(doc.getElementsByTagName("application").item(0) as? Element)
+    app.setAttribute("android:label", label)
+    val aliases = app.getElementsByTagName("activity-alias")
+    for (i in 0 until aliases.length) {
+        val alias = aliases.item(i) as Element
+        val categories = alias.getElementsByTagName("category")
+        if ((0 until categories.length).any {
+                (categories.item(it) as Element).getAttribute("android:name") == "android.intent.category.LAUNCHER"
+            }) {
+            alias.setAttribute("android:label", label)
+        }
+    }
+    if (!diagnostic) return
+    doc.documentElement.setAttribute("package", target)
+    val elements = doc.getElementsByTagName("*")
+    for (i in 0 until elements.length) {
+        val element = elements.item(i) as? Element ?: continue
+        val attribute = when (element.tagName) {
+            "provider" -> "android:authorities"
+            "permission", "uses-permission", "activity-alias" -> "android:name"
+            else -> continue
+        }
+        val value = element.getAttribute(attribute)
+        if (value.startsWith("$PACKAGE_LOCKET.")) {
+            element.setAttribute(attribute, target + value.removePrefix(PACKAGE_LOCKET))
         }
     }
 }
