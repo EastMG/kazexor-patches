@@ -677,6 +677,50 @@ public class LocketWindowPreferencesTest {
         assertEquals(1, imports[0]);
     }
 
+    @Test public void profileWithOnlyUnavailableOptionsStaysOpenWithoutChangingSettings() {
+        enable(LocketPatchFeature.AURORA_HUB);
+        LocketSettings.init(activity);
+        int[] imports = {0};
+        LocketStudioSheets.showImportProfileDialog(activity, () -> imports[0]++);
+        AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        try {
+            EditText input = findInput(dialog.getWindow().getDecorView());
+            var before = LocketSettings.getPrefs().getAll();
+            for (String raw : new String[]{"{'jpeg_quality_pct':99}", "{'refresh_hz':60}",
+                    "{'font_scale_pct':130}", "{'widget_interval_min':90}",
+                    "{'zoom_stops':'1,2'}", "{'film_preset':'warm'}", "{'accent_hex':'#112233'}"}) {
+                input.setText(raw);
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+                assertTrue(raw, dialog.isShowing());
+                assertTrue(input.getError() != null);
+                assertEquals(0, imports[0]);
+                assertEquals(before, LocketSettings.getPrefs().getAll());
+            }
+        } finally {
+            dialog.dismiss();
+        }
+    }
+
+    @Test public void mixedProfilePreservesSettingsOfOmittedPatches() throws Exception {
+        enable(LocketPatchFeature.HQ_MEDIA);
+        LocketSettings.setPreferredRefreshHz(90);
+        LocketSettings.setFontScalePct(105);
+        LocketSettings.setWidgetIntervalMinutes(45);
+        assertTrue(LocketSettings.importProfileJson("{'jpeg_quality_pct':97,'refresh_hz':60,"
+                + "'font_scale_pct':120,'widget_interval_min':80,'film_preset':'warm','zoom_stops':'1,2'}"));
+        assertEquals(97, LocketSettings.getJpegQualityPct());
+        assertEquals(90, LocketSettings.getPreferredRefreshHz());
+        assertEquals(105, LocketSettings.getFontScalePct());
+        assertEquals(45, LocketSettings.getWidgetIntervalMinutes());
+        assertEquals("classic", LocketSettings.getFilmPreset());
+        assertEquals("0.5,1.0,2.0,3.0,5.0", LocketSettings.getZoomStops());
+        var exported = new org.json.JSONObject(LocketSettings.exportProfileJson());
+        assertEquals(97, exported.getInt("jpeg_quality_pct"));
+        for (String key : new String[]{"refresh_hz", "font_scale_pct", "widget_interval_min", "film_preset", "zoom_stops"}) {
+            assertFalse(key, exported.has(key));
+        }
+    }
+
     @Test public void reactionOnlyProfileRequiresTheSelectedPatch() {
         String raw = "{'quick_reactions':'🌈,🥳'}";
         assertFalse(LocketSettings.importProfileJson(raw));

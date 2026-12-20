@@ -115,6 +115,7 @@ public class LocketIndependentExtensionTest {
     @Test
     public void profileJsonRoundTripPreservesSettings() {
         LocketSettings.markApplied(LocketPatchFeature.HQ_MEDIA.id);
+        LocketSettings.markApplied(LocketPatchFeature.REFRESH_AWAKE.id);
         LocketSettings.setJpegQualityPct(95);
         LocketSettings.setAccentHex("#00E5FF");
         LocketSettings.setPreferredRefreshHz(90);
@@ -122,6 +123,7 @@ public class LocketIndependentExtensionTest {
         String json = LocketSettings.exportProfileJson();
         LocketSettings.resetAllForTests();
         LocketSettings.markApplied(LocketPatchFeature.HQ_MEDIA.id);
+        LocketSettings.markApplied(LocketPatchFeature.REFRESH_AWAKE.id);
 
         assertTrue(LocketSettings.importProfileJson(json));
         assertEquals(95, LocketSettings.getJpegQualityPct());

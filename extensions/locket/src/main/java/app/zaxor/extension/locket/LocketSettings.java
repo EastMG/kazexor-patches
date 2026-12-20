@@ -452,6 +452,7 @@ public final class LocketSettings {
                 }
             }
             root.put("features", feats);
+            removeUnavailableOptions(root);
             return root.toString(2);
         } catch (Throwable t) {
             return "{}";
@@ -497,11 +498,20 @@ public final class LocketSettings {
         return true;
     }
 
+    // Hồ sơ có thể đến từ một APK đã chọn các bản vá khác.
+    private static void removeUnavailableOptions(JSONObject root) {
+        if (!isApplied(LocketPatchFeature.HQ_MEDIA)) root.remove("jpeg_quality_pct");
+        if (!isApplied(LocketPatchFeature.CUSTOM_FONT)) root.remove("font_scale_pct");
+        if (!isApplied(LocketPatchFeature.REFRESH_AWAKE)) root.remove("refresh_hz");
+        if (!isApplied(LocketPatchFeature.WIDGET_BATTERY)) root.remove("widget_interval_min");
+        if (!isApplied(LocketPatchFeature.ZOOM_BAR)) root.remove("zoom_stops");
+        if (!isApplied(LocketPatchFeature.FILM_FILTERS)) root.remove("film_preset");
+    }
+
     private static boolean hasApplicableSettings(JSONObject root) {
-        for (String key : new String[]{"floating_pill", "jpeg_quality_pct", "accent_hex",
-                "font_scale_pct", "refresh_hz", "widget_interval_min", "zoom_stops", "film_preset"}) {
-            if (root.has(key)) return true;
-        }
+        // Các trường cũ về màu, mức thu phóng và bộ lọc chỉ lưu để tương thích.
+        if (root.has("floating_pill") || root.has("jpeg_quality_pct") || root.has("font_scale_pct")
+                || root.has("refresh_hz") || root.has("widget_interval_min")) return true;
         if (root.has("quick_reactions") && isApplied(LocketPatchFeature.QUICK_REACTIONS)) return true;
         if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) return true;
         if (root.has("ui_flags") && isApplied(LocketPatchFeature.FLAG_LAB)) return true;
@@ -521,7 +531,9 @@ public final class LocketSettings {
             Object parsed = tokens.nextValue();
             if (!(parsed instanceof JSONObject) || tokens.nextClean() != 0 || raw.indexOf(0) >= 0) return false;
             JSONObject root = (JSONObject) parsed;
-            if (!validProfile(root) || !hasApplicableSettings(root)) return false;
+            if (!validProfile(root)) return false;
+            removeUnavailableOptions(root);
+            if (!hasApplicableSettings(root)) return false;
             if (root.has("quick_reactions") && isApplied(LocketPatchFeature.QUICK_REACTIONS)) {
                 setQuickReactions(root.getString("quick_reactions"));
             }
