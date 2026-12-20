@@ -38,7 +38,7 @@ public final class VoiceModeAccessibility {
     private static final int MIN_TARGET_DP = 48;
     private static final int TAG_ENHANCED_KEY = 0x7E4E5A71;
     private static final String TAG_ENHANCED = "zaxor_voice_a11y_enhanced";
-    private static final WeakHashMap<View, ViewTreeObserver.OnGlobalLayoutListener> WATCHED_ROOTS =
+    private static final WeakHashMap<View, Boolean> WATCHED_ROOTS =
             new WeakHashMap<>();
 
     private VoiceModeAccessibility() {
@@ -159,26 +159,60 @@ public final class VoiceModeAccessibility {
         try {
             synchronized (WATCHED_ROOTS) {
                 if (!WATCHED_ROOTS.containsKey(root)) {
-                    ViewTreeObserver.OnGlobalLayoutListener listener = new ViewTreeObserver.OnGlobalLayoutListener() {
-                        private long lastScanMs = 0L;
-
-                        @Override
-                        public void onGlobalLayout() {
-                            long now = SystemClock.uptimeMillis();
-                            if (now - lastScanMs < 400L) return;
-                            lastScanMs = now;
-                            try {
-                                enhanceTree(root);
-                            } catch (Throwable ignored) {
-                            }
-                        }
-                    };
-                    root.getViewTreeObserver().addOnGlobalLayoutListener(listener);
-                    WATCHED_ROOTS.put(root, listener);
+                    // Chỉ View giữ bộ theo dõi. Giá trị trong bảng khóa yếu không được giữ lại View.
+                    LayoutWatcher watcher = new LayoutWatcher(root);
+                    root.addOnAttachStateChangeListener(watcher);
+                    WATCHED_ROOTS.put(root, Boolean.TRUE);
+                    if (root.isAttachedToWindow()) {
+                        watcher.onViewAttachedToWindow(root);
+                        return;
+                    }
                 }
             }
             enhanceTree(root);
-        } catch (Throwable ignored) {
+        } catch (RuntimeException ignored) {
+        }
+    }
+
+    private static final class LayoutWatcher implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnGlobalLayoutListener, Runnable {
+        private static final long INTERVAL_MS = 400L;
+        private final View root;
+        private long nextScan;
+        private boolean pending;
+
+        LayoutWatcher(View root) {
+            this.root = root;
+        }
+
+        @Override public void onViewAttachedToWindow(View view) {
+            root.getViewTreeObserver().addOnGlobalLayoutListener(this);
+            run();
+        }
+
+        @Override public void onViewDetachedFromWindow(View view) {
+            root.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+            root.removeCallbacks(this);
+            pending = false;
+        }
+
+        @Override public void onGlobalLayout() {
+            if (pending || !root.isAttachedToWindow()) return;
+            long delay = nextScan - SystemClock.uptimeMillis();
+            // Giữ lượt cuối nếu thanh chuyển chế độ xuất hiện ngay sau khi mở bảng thoại.
+            if (delay > 0) pending = root.postDelayed(this, delay);
+            else run();
+        }
+
+        @Override public void run() {
+            pending = false;
+            if (!root.isAttachedToWindow()) return;
+            nextScan = SystemClock.uptimeMillis() + INTERVAL_MS;
+            try {
+                enhanceTree(root);
+            } catch (RuntimeException ignored) {
+                // Cây giao diện có thể thay đổi trong lúc ứng dụng chuyển cửa sổ.
+            }
         }
     }
 

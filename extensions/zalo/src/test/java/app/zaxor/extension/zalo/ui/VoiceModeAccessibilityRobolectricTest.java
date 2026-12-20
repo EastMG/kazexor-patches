@@ -72,6 +72,47 @@ public class VoiceModeAccessibilityRobolectricTest {
         assertEquals(0, parentClicks[0]);
     }
 
+    @Test
+    @Config(sdk = {33, 35, 36})
+    public void lateSliderIsEnhancedWithoutAnotherLayout() {
+        FrameLayout root = new FrameLayout(activity);
+        activity.setContentView(root);
+        controller.visible();
+        var main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idleFor(500, java.util.concurrent.TimeUnit.MILLISECONDS);
+        VoiceModeAccessibility.attachToRoot(root);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        VoiceRecordSwitchModeView slider = new VoiceRecordSwitchModeView(activity);
+        root.addView(slider, 400, 100);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        main.idleFor(450, java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertNotNull(slider.getContentDescription());
+        assertTrue(slider.performAccessibilityAction(
+                android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK, null));
+        assertEquals(1, slider.changes);
+    }
+
+    @Test
+    public void detachedVoicePanelIgnoresQueuedScanAndRebindsOnReturn() {
+        FrameLayout host = new FrameLayout(activity);
+        FrameLayout root = new FrameLayout(activity);
+        host.addView(root);
+        activity.setContentView(host);
+        controller.visible();
+        var main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper());
+        main.idleFor(500, java.util.concurrent.TimeUnit.MILLISECONDS);
+        VoiceModeAccessibility.attachToRoot(root);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        VoiceRecordSwitchModeView slider = new VoiceRecordSwitchModeView(activity);
+        root.addView(slider);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        host.removeView(root);
+        main.idleFor(500, java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertEquals(null, slider.getContentDescription());
+        host.addView(root);
+        assertNotNull(slider.getContentDescription());
+    }
+
     private ActivityController<Activity> controller;
     private Activity activity;
 
