@@ -5,6 +5,7 @@
 package app.zaxor.extension.zalo.chat;
 
 import android.app.Activity;
+import com.zing.zalocore.CoreUtility;
 import android.app.Dialog;
 import android.os.Looper;
 import android.view.View;
@@ -38,6 +39,7 @@ public class MessageTranslationDialogTest {
     }
 
     @After public void stop() throws Exception {
+        CoreUtility.i = null;
         screen.pause().stop().destroy();
         // Robolectric resets the elapsed clock between cases but reuses application statics.
         java.lang.reflect.Field deadline = MessageTranslator.class.getDeclaredField("retryAt");
@@ -78,6 +80,56 @@ public class MessageTranslationDialogTest {
         assertNotNull(find(root, "translated", "translated"));
         assertTrue(find(root, "Copy", "Sao chép").isEnabled());
         dialog.dismiss();
+    }
+
+    @Test public void switchingAccountDropsQueuedText() {
+        CoreUtility.i = "accountA";
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) -> {
+            throw new AssertionError("Queued text belongs to the previous account");
+        });
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        CoreUtility.i = "accountB";
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertFalse(dialog.isShowing());
+    }
+
+    @Test public void signingOutDiscardsPendingResult() {
+        CoreUtility.i = "accountA";
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) ->
+                new MessageTranslator.TranslationResult("private result", "en"));
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        calls.remove().run();
+        CoreUtility.i = null;
+        shadowOf(Looper.getMainLooper()).idle();
+        assertFalse(dialog.isShowing());
+    }
+
+    @Test public void switchingAccountPreventsReusingDisplayedTranslation() {
+        CoreUtility.i = "accountA";
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) ->
+                new MessageTranslator.TranslationResult("private result", "en"));
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        CoreUtility.i = "accountB";
+        assertTrue(find(dialog.getWindow().getDecorView(), "Language", "Đổi ngôn ngữ").performClick());
+        assertTrue(calls.isEmpty());
+        assertFalse(dialog.isShowing());
+    }
+
+    @Test public void returningToDialogAfterAccountSwitchHidesOldResult() {
+        CoreUtility.i = "accountA";
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) ->
+                new MessageTranslator.TranslationResult("private result", "en"));
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertTrue(dialog.isShowing());
+        dialog.onWindowFocusChanged(false);
+        CoreUtility.i = "accountB";
+        dialog.onWindowFocusChanged(true);
+        assertFalse(dialog.isShowing());
     }
 
     @Test public void closingDialogDropsQueuedTranslation() {

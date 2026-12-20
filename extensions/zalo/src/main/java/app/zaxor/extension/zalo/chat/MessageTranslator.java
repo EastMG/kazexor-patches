@@ -179,6 +179,7 @@ public final class MessageTranslator {
             @Override
             public boolean handleClick(int itemId, Object menuView, Context context, Object message, Object chatSession) {
                 if (itemId != MENU_ITEM_ID) return false;
+                String owner = translationAccount();
                 String text = MessageMenuRegistry.extractText(message);
                 Context safeCtx = context != null ? context : ZaloEnv.topActivity(null);
                 if (safeCtx == null) safeCtx = ZaloEnv.appContext(Patch.INLINE_MESSAGE_TRANSLATOR);
@@ -187,7 +188,7 @@ public final class MessageTranslator {
                     Hits.inlineMessageTranslator();
                     final Context dialogCtx = safeCtx;
                     final String dialogText = text;
-                    Runnable open = () -> showDialog(dialogCtx, dialogText);
+                    Runnable open = () -> showDialog(dialogCtx, dialogText, EXECUTOR, MessageTranslator::fetchTranslation, owner);
                     if (Looper.myLooper() == Looper.getMainLooper()) {
                         open.run();
                     } else {
@@ -222,7 +223,20 @@ public final class MessageTranslator {
     }
 
     static void showDialog(Context context, String rawText, Executor executor, TranslationClient client) {
-        if (!isEnabled(context) || !isTranslatableText(rawText)) return;
+        showDialog(context, rawText, executor, client, translationAccount());
+    }
+
+    private static String translationAccount() {
+        return ZaloEnv.currentAccount(Patch.INLINE_MESSAGE_TRANSLATOR);
+    }
+
+    private static boolean stillActive(Context context, String owner) {
+        return isEnabled(context) && java.util.Objects.equals(owner, translationAccount());
+    }
+
+    private static void showDialog(Context context, String rawText, Executor executor,
+            TranslationClient client, String owner) {
+        if (!stillActive(context, owner) || !isTranslatableText(rawText)) return;
         Activity activity = ZaloEnv.topActivity(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         String text = rawText.trim();
@@ -238,6 +252,11 @@ public final class MessageTranslator {
 
         AtomicInteger requestSeq = new AtomicInteger(0);
         Dialog dialog = new Dialog(activity) {
+            @Override public void onWindowFocusChanged(boolean hasFocus) {
+                super.onWindowFocusChanged(hasFocus);
+                if (hasFocus && !stillActive(activity, owner)) dismiss();
+            }
+
             @Override public void dismiss() {
                 // OnDismissListener is posted later. Invalidate queued work before closing.
                 requestSeq.incrementAndGet();
@@ -307,6 +326,7 @@ public final class MessageTranslator {
         Runnable showWait = new Runnable() {
             @Override public void run() {
                 if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
+                if (!stillActive(activity, owner)) { dialog.dismiss(); return; }
                 long remaining = retryAt - SystemClock.elapsedRealtime();
                 boolean ready = remaining <= 0;
                 copyBtn.setText(vi ? "Thử lại" : "Retry");
@@ -338,7 +358,7 @@ public final class MessageTranslator {
                 resultView.setText(vi ? "Đang dịch..." : "Translating...");
                 executor.execute(() -> {
                     if (requestSeq.get() != seq || activity.isFinishing() || activity.isDestroyed()) return;
-                    if (!isEnabled(activity)) {
+                    if (!stillActive(activity, owner)) {
                         main.post(dialog::dismiss);
                         return;
                     }
@@ -348,7 +368,7 @@ public final class MessageTranslator {
                     main.post(() -> {
                         if (requestSeq.get() != seq) return;
                         if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
-                        if (!isEnabled(activity)) {
+                        if (!stillActive(activity, owner)) {
                             dialog.dismiss();
                             return;
                         }
@@ -371,6 +391,7 @@ public final class MessageTranslator {
         };
 
         switchLangBtn.setOnClickListener(v -> {
+            if (!stillActive(activity, owner)) { dialog.dismiss(); return; }
             int next = 0;
             for (int i = 0; i < LANG_CODES.length; i++) {
                 if (LANG_CODES[i].equals(currentLang[0])) {
@@ -384,6 +405,7 @@ public final class MessageTranslator {
         });
 
         copyBtn.setOnClickListener(v -> {
+            if (!stillActive(activity, owner)) { dialog.dismiss(); return; }
             String out = latestResult[0];
             if (out == null) {
                 runTranslate.run();
