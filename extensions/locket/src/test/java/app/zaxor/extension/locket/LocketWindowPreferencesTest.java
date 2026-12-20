@@ -512,6 +512,42 @@ public class LocketWindowPreferencesTest {
         assertTrue(LocketSettings.isActive(LocketPatchFeature.APP_LOCK));
     }
 
+    @Config(sdk = {33, 35, 36})
+    @Test public void flagLabRefreshesDisplayChoiceAndRestoresSeparateSwitch() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.FLAG_LAB);
+        enable(LocketPatchFeature.LANDSCAPE_POCKET);
+        LocketSettings.UiFlag flag = LocketSettings.UiFlag.ROTATE;
+        int[] changes = {0};
+        LocketStudioSheets.showFlagLabDialog(activity, () -> changes[0]++);
+        AlertDialog flags = (AlertDialog) ShadowDialog.getLatestDialog();
+        flags.getListView().performItemClick(null, flag.ordinal(), flag.ordinal());
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        AlertDialog choice = (AlertDialog) ShadowDialog.getLatestDialog();
+        assertEquals(0, choice.getListView().getCheckedItemPosition());
+        choice.getListView().performItemClick(null, 2, 2);
+        assertEquals(1, changes[0]);
+        assertEquals("false", LocketHooks.resolveUiFlag(flag.key, "true"));
+        LocketSettingsDialog.show(activity);
+        Dialog hub = ShadowDialog.getLatestDialog();
+        try {
+            View list = hub.getWindow().getDecorView().findViewWithTag("locket_feature_list");
+            StringBuilder labels = new StringBuilder();
+            collectLabels(list, labels);
+            assertTrue(labels.toString(), labels.toString().contains("Flag Lab controls")
+                    || labels.toString().contains("Flag Lab đang điều khiển"));
+            LocketStudioSheets.showFlagChoice(activity, flag, () -> changes[0]++);
+            AlertDialog restore = (AlertDialog) ShadowDialog.getLatestDialog();
+            assertEquals(2, restore.getListView().getCheckedItemPosition());
+            restore.getListView().performItemClick(null, 0, 0);
+            assertEquals(2, changes[0]);
+            assertTrue(LocketSettings.isEnabled(LocketPatchFeature.LANDSCAPE_POCKET));
+            assertEquals("true", LocketHooks.resolveUiFlag(flag.key, "false"));
+        } finally {
+            hub.dismiss();
+        }
+    }
+
     @Test public void studioDialogsRespectScreenPrivacyAndPause() {
         enable(LocketPatchFeature.RECENTS_PUSH);
         enable(LocketPatchFeature.HQ_MEDIA);

@@ -183,6 +183,8 @@ public final class LocketHooks {
 
     public static String resolveUiFlag(String key, String stockValue) {
         if (key == null || LocketSettings.isMasterPaused()) return stockValue;
+        String override = LocketSettings.activeDisplayOverride(key);
+        if (override != null) return override;
         switch (key) {
             case "android_camera_settle_wait":
                 if (LocketSettings.isActive(LocketPatchFeature.FAST_SHUTTER)) return "false";
@@ -208,11 +210,7 @@ public final class LocketHooks {
             default:
                 break;
         }
-        if (!LocketSettings.supportsUiFlag(key) || !LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
-            return stockValue;
-        }
-        String value = LocketSettings.getRemoteFlagOverrides().get(key);
-        return "true".equals(value) || "false".equals(value) ? value : stockValue;
+        return stockValue;
     }
 
     private static String reactionConfig(String stock) {

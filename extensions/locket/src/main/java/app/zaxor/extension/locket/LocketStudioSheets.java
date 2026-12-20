@@ -162,38 +162,55 @@ public final class LocketStudioSheets {
     }
 
     public static void showFlagLabDialog(final Activity activity) {
-        if (activity == null || activity.isFinishing()) return;
-        final boolean vi = LocketSettings.isVietnamese();
-        Map<String, String> existing = LocketSettings.getRemoteFlagOverrides();
+        showFlagLabDialog(activity, null);
+    }
 
+    static void showFlagLabDialog(Activity activity, Runnable onChange) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()
+                || !LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) return;
+        boolean vi = LocketSettings.isVietnamese();
+        Map<String, String> existing = LocketSettings.getRemoteFlagOverrides();
         LocketSettings.UiFlag[] flags = LocketSettings.UiFlag.values();
-        String[] values = vi ? new String[]{"Theo ứng dụng", "Bật", "Tắt"}
-                : new String[]{"App default", "On", "Off"};
         String[] rows = new String[flags.length];
-        int[] selected = new int[flags.length];
         for (int i = 0; i < flags.length; i++) {
-            String current = existing.get(flags[i].key);
-            selected[i] = "true".equals(current) ? 1 : "false".equals(current) ? 2 : 0;
-            rows[i] = (vi ? flags[i].vi : flags[i].en) + " · " + values[selected[i]];
+            LocketSettings.UiFlag flag = flags[i];
+            rows[i] = (vi ? flag.vi : flag.en) + " · "
+                    + flagChoices(flag, vi)[flagIndex(existing.get(flag.key))];
         }
         showDialog(new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Cờ giao diện Locket" : "Locket display flags")
-                .setItems(rows, (dialog, index) -> {
-                    LocketSettings.UiFlag flag = flags[index];
-                    showDialog(new AlertDialog.Builder(activity)
-                            .setTitle(vi ? flag.vi : flag.en)
-                            .setSingleChoiceItems(values, selected[index], (choice, which) -> {
-                                LocketSettings.setRemoteFlagOverride(flag.key,
-                                        which == 0 ? null : Boolean.toString(which == 1));
-                                choice.dismiss();
-                                Toast.makeText(activity, vi
-                                        ? "Có hiệu lực khi bật Flag Lab và Locket đọc lại cấu hình."
-                                        : "Takes effect when Flag Lab is on and Locket reloads settings.",
-                                        Toast.LENGTH_LONG).show();
-                            })
-                            .setNegativeButton(android.R.string.cancel, null));
-                })
+                .setItems(rows, (dialog, index) -> showFlagChoice(activity, flags[index], onChange))
                 .setNegativeButton(vi ? "Đóng" : "Close", null));
+    }
+
+    private static int flagIndex(String value) {
+        return "true".equals(value) ? 1 : "false".equals(value) ? 2 : 0;
+    }
+
+    private static String[] flagChoices(LocketSettings.UiFlag flag, boolean vi) {
+        boolean separate = flag.separateSwitch != null && LocketSettings.isApplied(flag.separateSwitch);
+        return vi ? new String[]{separate ? "Theo công tắc riêng" : "Theo ứng dụng", "Bật", "Tắt"}
+                : new String[]{separate ? "Use separate switch" : "App default", "On", "Off"};
+    }
+
+    static void showFlagChoice(Activity activity, LocketSettings.UiFlag flag, Runnable onChange) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()
+                || !LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) return;
+        boolean vi = LocketSettings.isVietnamese();
+        int selected = flagIndex(LocketSettings.getRemoteFlagOverrides().get(flag.key));
+        showDialog(new AlertDialog.Builder(activity)
+                .setTitle(vi ? flag.vi : flag.en)
+                .setSingleChoiceItems(flagChoices(flag, vi), selected, (choice, which) -> {
+                    LocketSettings.setRemoteFlagOverride(flag.key,
+                            which == 0 ? null : Boolean.toString(which == 1));
+                    choice.dismiss();
+                    if (onChange != null) onChange.run();
+                    Toast.makeText(activity, vi
+                            ? "Có hiệu lực khi bật Flag Lab và Locket đọc lại cấu hình."
+                            : "Takes effect when Flag Lab is on and Locket reloads settings.",
+                            Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton(android.R.string.cancel, null));
     }
 
     static String[] captionItems(boolean vi, String now) {

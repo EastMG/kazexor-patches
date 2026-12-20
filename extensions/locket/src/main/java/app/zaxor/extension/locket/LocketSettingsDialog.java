@@ -416,7 +416,7 @@ public final class LocketSettingsDialog {
                     vi ? "Tùy chọn giao diện" : "Display settings",
                     vi ? "9 tùy chọn thử nghiệm" : "Live Flag Lab",
                     String.valueOf(LocketSettings.getRemoteFlagOverrides().keySet().stream().filter(LocketSettings::supportsUiFlag).count()),
-                    v -> LocketStudioSheets.showFlagLabDialog(activity)
+                    v -> LocketStudioSheets.showFlagLabDialog(activity, rebuildAll)
             ));
         }
 
@@ -572,7 +572,9 @@ public final class LocketSettingsDialog {
             listHost.addView(header);
 
             for (final LocketPatchFeature f : matching) {
-                boolean enabled = LocketSettings.isEnabled(f);
+                LocketSettings.UiFlag flag = LocketSettings.displayFlagFor(f);
+                String override = flag == null ? null : LocketSettings.activeDisplayOverride(flag.key);
+                boolean enabled = override == null ? LocketSettings.isEnabled(f) : "true".equals(override);
                 LinearLayout card = new LinearLayout(activity);
                 card.setOrientation(LinearLayout.HORIZONTAL);
                 card.setGravity(Gravity.CENTER_VERTICAL);
@@ -591,7 +593,9 @@ public final class LocketSettingsDialog {
                 textCol.addView(t);
 
                 TextView d = new TextView(activity);
-                d.setText(f.getDescription());
+                d.setText(override == null ? f.getDescription() : (vi
+                        ? "Flag Lab đang điều khiển mục này. Chạm để đổi hoặc dùng lại công tắc riêng."
+                        : "Flag Lab controls this setting. Tap to change it or use the separate switch."));
                 d.setTextColor(p.textSecondary);
                 d.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
                 d.setPadding(0, AuroraMotion.dp(activity, 3), 0, 0);
@@ -611,6 +615,10 @@ public final class LocketSettingsDialog {
                 card.addView(badge);
 
                 card.setOnClickListener(v -> {
+                    if (override != null) {
+                        LocketStudioSheets.showFlagChoice(activity, flag, rebuildAll);
+                        return;
+                    }
                     if (f == LocketPatchFeature.APP_LOCK && !LocketSettings.isEnabled(f)
                             && LocketSettings.getLockPin().isEmpty()) {
                         LocketAppLock.promptSetPin(activity, rebuildAll);

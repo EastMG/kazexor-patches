@@ -21,6 +21,39 @@ public class LocketNativeConfigTest {
         verify(LocketPatchFeature.CLEAN_SAVE, "android_user_data_export_enabled", "true");
     }
 
+    @Test public void explicitDisplayChoicesTakePriorityOnlyWhileActive() {
+        verifyOverride(LocketSettings.UiFlag.ROTATE, LocketPatchFeature.LANDSCAPE_POCKET);
+        verifyOverride(LocketSettings.UiFlag.CATCH_UP, LocketPatchFeature.CATCHUP_REWIND);
+    }
+
+    private void verifyOverride(LocketSettings.UiFlag flag, LocketPatchFeature feature) {
+        LocketSettings.resetAllForTests();
+        LocketSettings.markApplied(feature.id);
+        LocketSettings.setEnabled(feature, true);
+        LocketSettings.setRemoteFlagOverride(flag.key, "false");
+        LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
+        assertEquals("true", LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.markApplied(LocketPatchFeature.FLAG_LAB.id);
+        assertEquals("false", LocketHooks.resolveUiFlag(flag.key, "true"));
+        assertTrue(LocketSettings.isEnabled(feature));
+        assertFalse(LocketSettings.isActive(feature));
+        LocketSettings.setMasterPaused(true);
+        assertNull(LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.setMasterPaused(false);
+        LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, false);
+        assertEquals("true", LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
+        LocketSettings.setRemoteFlagOverride(flag.key, "invalid");
+        assertEquals("true", LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.setRemoteFlagOverride(flag.key, null);
+        assertEquals("true", LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.setEnabled(feature, false);
+        assertNull(LocketHooks.resolveUiFlag(flag.key, null));
+        LocketSettings.setRemoteFlagOverride(flag.key, "true");
+        assertEquals("true", LocketHooks.resolveUiFlag(flag.key, "false"));
+        assertTrue(LocketSettings.isActive(feature));
+    }
+
     private void verify(LocketPatchFeature feature, String key, String expected) {
         LocketSettings.setEnabled(feature, true);
         assertNull(LocketHooks.resolveUiFlag(key, null));

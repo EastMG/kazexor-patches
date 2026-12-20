@@ -206,7 +206,10 @@ public final class LocketSettings {
 
     public static boolean isActive(LocketPatchFeature feature) {
         // Saved settings from older builds must not activate invisible controls.
-        return hasLiveControl(feature) && !isMasterPaused() && isEnabled(feature);
+        if (!hasLiveControl(feature) || isMasterPaused()) return false;
+        UiFlag flag = displayFlagFor(feature);
+        String override = flag == null ? null : activeDisplayOverride(flag.key);
+        return override == null ? isEnabled(feature) : "true".equals(override);
     }
 
     public static boolean isActiveById(String featureId) {
@@ -336,9 +339,9 @@ public final class LocketSettings {
     enum UiFlag {
         QUALITY("android_camera_quality_setting_enabled", "Camera quality setting", "Tùy chọn chất lượng ảnh"),
         SELFIE("android_camera_selfie_setting_enabled", "Selfie camera setting", "Tùy chọn camera trước"),
-        ROTATE("android_orientation_rotation_enabled", "Camera rotation", "Xoay camera"),
+        ROTATE("android_orientation_rotation_enabled", "Camera rotation", "Xoay camera", LocketPatchFeature.LANDSCAPE_POCKET),
         HAPTICS("android_haptics_enabled", "Haptic feedback", "Phản hồi rung"),
-        CATCH_UP("android_catch_up_enabled", "Catch Up", "Xem nhanh"),
+        CATCH_UP("android_catch_up_enabled", "Catch Up", "Xem nhanh", LocketPatchFeature.CATCHUP_REWIND),
         FRIEND_CARD("android_history_friend_card_enabled", "Friend cards in history", "Thẻ bạn bè trong lịch sử"),
         QR("android_qr_code_discovery_tooltips_enabled", "QR tips", "Gợi ý mã QR"),
         FRAME("android_widget_frame_event_enabled", "Seasonal widget frame", "Khung tiện ích theo mùa"),
@@ -346,7 +349,14 @@ public final class LocketSettings {
 
         final String key, en, vi;
 
+        final LocketPatchFeature separateSwitch;
+
         UiFlag(String key, String en, String vi) {
+            this(key, en, vi, null);
+        }
+
+        UiFlag(String key, String en, String vi, LocketPatchFeature separateSwitch) {
+            this.separateSwitch = separateSwitch;
             this.key = key;
             this.en = en;
             this.vi = vi;
@@ -356,6 +366,18 @@ public final class LocketSettings {
     private static final Set<String> UI_KEYS = new java.util.HashSet<>();
     static {
         for (UiFlag flag : UiFlag.values()) UI_KEYS.add(flag.key);
+    }
+
+    static UiFlag displayFlagFor(LocketPatchFeature feature) {
+        if (feature == UiFlag.ROTATE.separateSwitch) return UiFlag.ROTATE;
+        if (feature == UiFlag.CATCH_UP.separateSwitch) return UiFlag.CATCH_UP;
+        return null;
+    }
+
+    static String activeDisplayOverride(String key) {
+        if (!supportsUiFlag(key) || !isActive(LocketPatchFeature.FLAG_LAB)) return null;
+        String value = getRemoteFlagOverrides().get(key);
+        return "true".equals(value) || "false".equals(value) ? value : null;
     }
 
     static boolean supportsUiFlag(String key) {
