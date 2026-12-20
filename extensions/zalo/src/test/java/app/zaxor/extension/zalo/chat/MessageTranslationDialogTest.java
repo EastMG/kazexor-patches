@@ -12,6 +12,9 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import java.util.ArrayDeque;
 import java.util.Queue;
+import java.util.concurrent.TimeUnit;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -34,8 +37,12 @@ public class MessageTranslationDialogTest {
         screen = Robolectric.buildActivity(Activity.class).setup();
     }
 
-    @After public void stop() {
+    @After public void stop() throws Exception {
         screen.pause().stop().destroy();
+        // Robolectric resets the elapsed clock between cases but reuses application statics.
+        java.lang.reflect.Field deadline = MessageTranslator.class.getDeclaredField("retryAt");
+        deadline.setAccessible(true);
+        deadline.setLong(null, 0L);
     }
 
     private static TextView find(View view, String en, String vi) {
@@ -80,5 +87,54 @@ public class MessageTranslationDialogTest {
         ShadowDialog.getLatestDialog().dismiss();
         shadowOf(Looper.getMainLooper()).idle();
         calls.remove().run();
+    }
+
+    private static HttpURLConnection response(int code, String delay) throws Exception {
+        return new HttpURLConnection(new URL("https://example.invalid/")) {
+            @Override public int getResponseCode() { return code; }
+            @Override public String getHeaderField(String key) {
+                return "Retry-After".equals(key) ? delay : null;
+            }
+            @Override public void disconnect() {}
+            @Override public boolean usingProxy() { return false; }
+            @Override public void connect() { throw new AssertionError("Network must not be used"); }
+        };
+    }
+
+    @Test public void retryHeaderSupportsSecondsDatesAndInvalidValues() throws Exception {
+        assertEquals(7000, MessageTranslator.retryDelay(response(429, "7"), 0));
+        assertEquals(3000, MessageTranslator.retryDelay(response(429, "Thu, 01 Jan 1970 00:00:05 GMT"), 2000));
+        assertEquals(60000, MessageTranslator.retryDelay(response(429, null), 0));
+        assertEquals(60000, MessageTranslator.retryDelay(response(429, "bad"), 0));
+        assertTrue(MessageTranslator.acceptResponse(response(200, null)));
+        assertFalse(MessageTranslator.acceptResponse(response(500, null)));
+    }
+
+    @Test public void rateLimitSurvivesReopeningAndDoesNotResendAutomatically() throws Exception {
+        MessageTranslator.TranslationClient client = (text, language) -> {
+            assertEquals("second", text);
+            return new MessageTranslator.TranslationResult("ok", "en");
+        };
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, client);
+        assertFalse(MessageTranslator.acceptResponse(response(429, "3")));
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        Dialog first = ShadowDialog.getLatestDialog();
+        assertFalse(find(first.getWindow().getDecorView(), "Retry", "Thử lại").isEnabled());
+        first.dismiss();
+        shadowOf(Looper.getMainLooper()).idle();
+        MessageTranslator.showDialog(screen.get(), "second", calls::add, client);
+        Dialog next = ShadowDialog.getLatestDialog();
+        View root = next.getWindow().getDecorView();
+        assertFalse(find(root, "Language", "Đổi ngôn ngữ").isEnabled());
+        assertTrue(calls.isEmpty());
+        shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS);
+        assertTrue(calls.isEmpty());
+        assertTrue(find(root, "Language", "Đổi ngôn ngữ").isEnabled());
+        assertTrue(find(root, "Retry", "Thử lại").performClick());
+        calls.remove().run();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertNotNull(find(root, "ok", "ok"));
+        next.dismiss();
     }
 }

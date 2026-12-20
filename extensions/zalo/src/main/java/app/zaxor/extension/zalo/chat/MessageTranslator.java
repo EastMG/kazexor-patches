@@ -13,6 +13,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -57,6 +58,9 @@ public final class MessageTranslator {
     private static final int MAX_INPUT_CHARS = 3500;
     private static final int CONNECT_TIMEOUT_MS = 6000;
     private static final int READ_TIMEOUT_MS = 8000;
+    private static final long DEFAULT_WAIT_MS = 60_000L;
+    // Only the single translation worker writes this deadline. No message data is retained.
+    private static volatile long retryAt;
 
     public static final String[] LANG_CODES = { "vi", "en", "zh-CN", "ja", "ko", "fr", "de", "th" };
     public static final String[] LANG_LABELS = {
@@ -295,6 +299,24 @@ public final class MessageTranslator {
 
         Handler main = new Handler(Looper.getMainLooper());
         AtomicInteger requestSeq = new AtomicInteger(0);
+        Runnable showWait = new Runnable() {
+            @Override public void run() {
+                if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
+                long remaining = retryAt - SystemClock.elapsedRealtime();
+                boolean ready = remaining <= 0;
+                copyBtn.setText(vi ? "Thử lại" : "Retry");
+                copyBtn.setEnabled(ready);
+                switchLangBtn.setEnabled(ready);
+                if (ready) {
+                    resultView.setText(vi ? "Có thể thử dịch lại." : "You can retry the translation.");
+                    return;
+                }
+                long seconds = 1 + (remaining - 1) / 1000;
+                resultView.setText(vi ? "Dịch vụ dịch đang giới hạn yêu cầu. Thử lại sau " + seconds + " giây."
+                        : "Translation requests are limited. Retry in " + seconds + " seconds.");
+                main.postDelayed(this, Math.min(remaining, 1000L));
+            }
+        };
         Runnable runTranslate = new Runnable() {
             @Override
             public void run() {
@@ -304,10 +326,16 @@ public final class MessageTranslator {
                 copyBtn.setEnabled(false);
                 copyBtn.setText(vi ? "Sao chép" : "Copy");
                 langBadge.setText((vi ? "Đích: " : "Target: ") + langDisplayLabel(tl));
+                if (retryAt > SystemClock.elapsedRealtime()) {
+                    showWait.run();
+                    return;
+                }
                 resultView.setText(vi ? "Đang dịch..." : "Translating...");
                 executor.execute(() -> {
                     if (requestSeq.get() != seq) return;
-                    TranslationResult res = client.translate(sourceText, tl);
+                    // A prior request may have been limited while this one was queued.
+                    TranslationResult res = retryAt > SystemClock.elapsedRealtime()
+                            ? null : client.translate(sourceText, tl);
                     main.post(() -> {
                         if (requestSeq.get() != seq) return;
                         if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
@@ -316,6 +344,8 @@ public final class MessageTranslator {
                             latestResult[0] = res.text;
                             langBadge.setText(res.detectedSource.toUpperCase(Locale.ROOT) + " → " + langDisplayLabel(tl));
                             resultView.setText(res.text);
+                        } else if (retryAt > SystemClock.elapsedRealtime()) {
+                            showWait.run();
                         } else {
                             copyBtn.setText(vi ? "Thử lại" : "Retry");
                             resultView.setText(vi
@@ -374,7 +404,10 @@ public final class MessageTranslator {
             int width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.90f);
             dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
-        dialog.setOnDismissListener(ignored -> requestSeq.incrementAndGet());
+        dialog.setOnDismissListener(ignored -> {
+            requestSeq.incrementAndGet();
+            main.removeCallbacks(showWait);
+        });
         dialog.show();
         runTranslate.run();
     }
@@ -387,6 +420,23 @@ public final class MessageTranslator {
         tv.setTextColor(color);
         tv.setPadding(ZaloUi.px(ctx, 12), ZaloUi.px(ctx, 10), ZaloUi.px(ctx, 12), ZaloUi.px(ctx, 10));
         return tv;
+    }
+
+    static boolean acceptResponse(HttpURLConnection connection) throws java.io.IOException {
+        int code = connection.getResponseCode();
+        if (code == 429 || (code == 503 && connection.getHeaderField("Retry-After") != null)) {
+            long wait = retryDelay(connection, System.currentTimeMillis());
+            retryAt = SystemClock.elapsedRealtime() + wait;
+        }
+        return code == 200;
+    }
+
+    static long retryDelay(HttpURLConnection connection, long now) {
+        int seconds = connection.getHeaderFieldInt("Retry-After", -1);
+        if (seconds >= 0) return Math.max(1000L, seconds * 1000L);
+        long date = connection.getHeaderFieldDate("Retry-After", -1L);
+        if (date <= now) return DEFAULT_WAIT_MS;
+        return date - now;
     }
 
     private static TranslationResult fetchTranslation(String text, String targetLang) {
@@ -407,7 +457,7 @@ public final class MessageTranslator {
             try (OutputStream os = conn.getOutputStream()) {
                 os.write(bodyBytes);
             }
-            if (conn.getResponseCode() != 200) return null;
+            if (!acceptResponse(conn)) return null;
             StringBuilder sb = new StringBuilder();
             try (Reader reader = new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8)) {
                 char[] chunk = new char[4096];

@@ -5359,8 +5359,8 @@ public final class ZaxorSettingsPage {
         View[] childRef = new View[1];
         String label = vietnamese ? "Dịch tin nhắn ngay trong khung chat" : "Inline message translator";
         String note = vietnamese
-            ? "Thêm nút \"Dịch tin nhắn\" khi nhấn giữ vào tin nhắn bất kỳ (hỗ trợ 8 ngôn ngữ)"
-            : "Adds a Translate action to the message long-press menu (8 target languages)";
+            ? "Khi chọn Dịch, nội dung tin nhắn được gửi tới Google Dịch. Hỗ trợ 8 ngôn ngữ."
+            : "Choosing Translate sends the selected message to Google Translate. Supports 8 languages.";
         View master = ZaloUi.toggleRow(group, context, label, "search", enabled, darkMode,
             (b, checked) -> {
                 prefs.edit().putBoolean(ZaxorPrefs.INLINE_TRANSLATOR, checked).apply();
