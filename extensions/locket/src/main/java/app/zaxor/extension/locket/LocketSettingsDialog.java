@@ -249,29 +249,6 @@ public final class LocketSettingsDialog {
         heroLp.bottomMargin = AuroraMotion.dp(activity, 12);
         root.addView(heroCard, heroLp);
 
-        // Historical attribution restored by KazeXor contributors on 2026-12-19.
-        TextView legalNotices = new TextView(activity);
-        legalNotices.setAutoLinkMask(android.text.util.Linkify.WEB_URLS);
-        legalNotices.setText((vi ? "Nguồn đóng góp cho các bản Locket trước đây"
-                                 : "Earlier Locket versions used work from")
-                + "\nhttps://github.com/toidicakhia/morphe-app-patches"
-                + "\nCopyright (C) 2026 toidicakhia"
-                + (vi ? "\nBảng tra tính năng hiện tại kế thừa mã của RyuuseiAkira."
-                      : "\nThe current feature lookup uses code from RyuuseiAkira.")
-                + "\nhttps://github.com/RyuuseiAkira/locket-patches"
-                + "\nCopyright (C) 2026 RyuuseiAkira"
-                + (vi ? "\nKazeXor sửa đổi ngày 20/12/2026. Phân phối lại theo GPLv3. Không bảo hành."
-                      : "\nModified by KazeXor on 2026-12-20. Redistribution permitted under GPLv3. No warranty.")
-                + "\nhttps://www.gnu.org/licenses/gpl-3.0.html");
-        legalNotices.setTextColor(p.textSecondary);
-        legalNotices.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        legalNotices.setLinksClickable(true);
-        legalNotices.setPadding(0, AuroraMotion.dp(activity, 12), 0, AuroraMotion.dp(activity, 12));
-        root.addView(legalNotices, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        app.zaxor.aurora.AuroraLicenseNotices.addTo(activity, root, vi);
-
         // 3. Support Diagnostics Registration
         AuroraSupportCenterDialog.registerDiagnosticsProvider(
                 brand.appName,

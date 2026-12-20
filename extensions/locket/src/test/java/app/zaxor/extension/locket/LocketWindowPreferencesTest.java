@@ -8,7 +8,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.app.Notification;
 import android.graphics.Color;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.TextView;
 import android.view.WindowManager.LayoutParams;
 
 import org.junit.After;
@@ -19,8 +22,14 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowDialog;
+
+import app.zaxor.aurora.AuroraConfig;
+import app.zaxor.aurora.AuroraI18n;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
@@ -44,6 +53,41 @@ public class LocketWindowPreferencesTest {
     private void enable(LocketPatchFeature feature) {
         LocketSettings.markApplied(feature.id);
         LocketSettings.setEnabled(feature, true);
+    }
+
+    @Test public void settingsKeepQuickActionsWithoutInlineCredits() {
+        String previous = AuroraConfig.getLanguageMode(activity);
+        try {
+            for (String lang : new String[]{"vi", "en"}) {
+                AuroraConfig.setLanguageMode(activity, lang);
+                LocketSettings.init(activity);
+                LocketSettingsDialog.show(activity);
+                Dialog dialog = ShadowDialog.getLatestDialog();
+                try {
+                    StringBuilder labels = new StringBuilder();
+                    collectLabels(dialog.getWindow().getDecorView(), labels);
+                    String text = labels.toString();
+                    assertTrue(text.contains("vi".equals(lang) ? "Tạm dừng mọi bản vá" : "Pause all patches"));
+                    assertFalse(text.contains("Giấy phép và ghi công"));
+                    assertFalse(text.contains("Licenses and credits"));
+                    assertFalse(text.contains("Copyright (C)"));
+                    assertFalse(text.contains("https://www.gnu.org/licenses/"));
+                } finally {
+                    dialog.dismiss();
+                }
+            }
+        } finally {
+            AuroraConfig.setLanguageMode(activity, previous);
+            AuroraI18n.syncActiveLanguageMode(previous);
+        }
+    }
+
+    private static void collectLabels(View view, StringBuilder labels) {
+        if (view instanceof TextView) labels.append(((TextView) view).getText()).append('\n');
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) collectLabels(group.getChildAt(i), labels);
+        }
     }
 
     @Test public void notificationPrivacyNeverDowngradesSecretContent() {
