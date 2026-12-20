@@ -66,7 +66,7 @@
 Bản rà soát Locket hiển thị 34 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-tools.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
 
 <!-- PATCHES_START_VI -->
-> **[v1.159.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -113,7 +113,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 The Locket review build exposes 34 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-tools.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
 
 <!-- PATCHES_START -->
-> **[v1.159.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
