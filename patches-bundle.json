@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T13:03:42",
-  "description": "## [1.159.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.5...v1.159.1-dev.6) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **locket:** launch quick settings tile on Android 14 and newer ([cd6c3e3](https://github.com/k4z3x0r/kazexor-patches/commit/cd6c3e3095948ee89d595564fc9fe1b93aeeecb8))\n* preserve Locket controls and PIN checks and select live Zalo menu hosts ([ca7d342](https://github.com/k4z3x0r/kazexor-patches/commit/ca7d342f3f43deb774f4207602def8b042f691bf))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.159.1-dev.6/patches-1.159.1-dev.6.mpp",
+  "created_at": "2026-12-20T13:23:38",
+  "description": "## [1.159.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.6...v1.159.1-dev.7) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **locket:** reject already patched APKs before adding a second settings hub ([36530bd](https://github.com/k4z3x0r/kazexor-patches/commit/36530bddb9412e2f2ac22bcd214c16346d997ba3))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.159.1-dev.7/patches-1.159.1-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.159.1-dev.6"
+  "version": "1.159.1-dev.7"
 }
