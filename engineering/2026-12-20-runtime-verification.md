@@ -20,3 +20,7 @@ Trên Xiaomi 22081212G Android 15 API 35 có root, chạy ứng dụng thử ri�
 Theo [kiểm kê](patch-runtime-review.tsv), Locket có 17 công tắc, 6 mục thao tác hoặc thay đổi tĩnh và 27 mục ẩn. Chưa chứng minh 50 hiệu ứng trong ứng dụng thật. Không bật công tắc thiếu xử lý. Không đóng các báo cáo #348 và #329 từ kết quả mô phỏng.
 
 Đối chiếu tài sản, chứng thực và SHA-256 theo [quy trình phát hành](../docs/RELEASE_CHECKLIST.md). Nếu có hồi quy, giữ bản đối chứng dev.5, sửa trên dev và phát hành lại theo quy trình.
+
+## Ô Cài đặt nhanh
+
+Trước sửa, kiểm thử chọn phương thức mở Settings đạt trên API 33 và thất bại trên API 34, 35. Sau sửa, cả ba đạt. Từ Android 14 dùng PendingIntent bất biến trỏ đích danh đến LocketSettingsActivity theo [tài liệu TileService](https://developer.android.com/reference/android/service/quicksettings/TileService). Bộ thử mô phỏng lời gọi của hệ thống, chưa thao tác trên bảng cài đặt nhanh của người dùng.
