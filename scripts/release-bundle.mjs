@@ -5,6 +5,22 @@ import { join } from 'node:path';
 
 export class SupersededRelease extends Error {}
 
+// Bỏ qua các commit do chính quy trình phát hành tạo khi chạy lại trên cùng bản.
+const releaseSubjects = [
+  /^chore: Publish v\d+\.\d+\.\d+(?:-dev\.\d+)? in patches-bundle\.json \[skip ci\]$/,
+  /^chore: sync v\d+\.\d+\.\d+ to dev \[skip ci\]$/,
+  /^chore: Release v\d+\.\d+\.\d+(?:-dev\.\d+)? \[skip ci\]$/,
+];
+
+export function analyzeCommits(_, { branch, commits }) {
+  if (branch.name !== 'dev') return;
+  // Giữ mức minor hoặc major cao hơn do bộ phân tích chính đề xuất.
+  for (const { message } of commits) {
+    const subject = message.split(/\r?\n/, 1)[0];
+    if (!releaseSubjects.some(pattern => pattern.test(subject))) return 'patch';
+  }
+}
+
 export function verifyReleaseHead({ cwd, env, branch }) {
   const ref = 'refs/heads/' + branch.name;
   if (env.GITHUB_REF !== ref || !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA ?? '')) {
