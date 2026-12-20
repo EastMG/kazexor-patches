@@ -94,6 +94,11 @@ class LocketCreditsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check(self.root, self.bundle)
 
+    def test_historical_credits_alone_are_insufficient(self):
+        self.pack([line for line in CREDITS if "lookup" not in line])
+        with self.assertRaisesRegex(ValueError, "feature lookup"):
+            check(self.root, self.bundle)
+
     def test_reject_name_bans(self):
         test = self.root / "extensions/locket/src/test/Example.java"
         test.parent.mkdir(parents=True)

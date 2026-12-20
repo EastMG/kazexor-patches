@@ -14,11 +14,15 @@ MORPHE_FILES = {
     "licenses/morphe-patches-gradle-plugin.txt": "83186a631636d336c4969e4d1c576bcb83088f31edb17a8c89c2ad74c725df72"
 }
 BUNDLE_NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt", *MORPHE_FILES)
-CREDITS = (
+DOCUMENT_CREDITS = (
     "https://github.com/toidicakhia/morphe-app-patches",
     "Copyright (C) 2026 toidicakhia",
     "https://github.com/RyuuseiAkira/locket-patches",
     "Copyright (C) 2026 RyuuseiAkira",
+)
+CREDITS = DOCUMENT_CREDITS + (
+    "The current feature lookup uses code from RyuuseiAkira.",
+    "Bảng tra tính năng hiện tại kế thừa mã của RyuuseiAkira.",
     "https://www.gnu.org/licenses/gpl-3.0.html",
 )
 
@@ -28,7 +32,7 @@ def check(root, bundle):
             "docs/PROVENANCE.md", "docs/PROVENANCE_AUDIT.md")
     for name in docs:
         text = (root / name).read_text("utf8")
-        for credit in CREDITS[:-1]:
+        for credit in DOCUMENT_CREDITS:
             if credit not in text:
                 raise ValueError(f"{name} thiếu {credit}")
     registry = json.loads((root / "docs/provenance-registry.json").read_text("utf8"))

@@ -22,8 +22,8 @@ public final class AuroraLicenseNotices {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             StringBuilder text = new StringBuilder();
             text.append(vi
-                    ? "KazeXor đã sửa đổi ngày 20/12/2026. Không bảo hành. Có thể phân phối lại theo GPLv3 hoặc mới hơn."
-                    : "Modified by KazeXor on 2026-12-20. No warranty. Redistribution permitted under GPLv3 or later.");
+                    ? "KazeXor đã sửa đổi ngày 20/12/2026. Không bảo hành. Phân phối lại theo GPLv3. Chỉ áp dụng bản mới hơn khi giấy phép thành phần cho phép."
+                    : "Modified by KazeXor on 2026-12-20. No warranty. Redistribution permitted under GPLv3. Later versions apply where the component license permits.");
             text.append("\nhttps://github.com/k4z3x0r/kazexor-patches\nhttps://www.gnu.org/licenses/gpl-3.0.html\n");
             for (String notice : NOTICES) text.append('\n').append(notice);
             new AlertDialog.Builder(activity).setTitle(title).setMessage(text)
