@@ -71,10 +71,10 @@ public enum LocketPatchFeature {
     FAST_SHUTTER(
             "lk_kx_fast_shutter",
             Section.CAMERA_CAPTURE,
-            "Instant Zero-Lag Shutter",
-            "Màn trập tức thì không độ trễ",
-            "Reduces shutter latency and prevents accidental double-captures during fast taps.",
-            "Giảm độ trễ màn trập và chống chụp đúp khi bấm liên tiếp.",
+            "Skip camera settling delay",
+            "Bỏ thời gian chờ camera",
+            "Skip the optional wait before capture. Focus can be less stable.",
+            "Bỏ bước chờ trước khi chụp. Ảnh có thể kém nét.",
             false
     ),
     SILENT_SHUTTER(
@@ -89,28 +89,28 @@ public enum LocketPatchFeature {
     REAR_UNMIRROR(
             "lk_kx_rear_unmirror",
             Section.CAMERA_CAPTURE,
-            "Rear Lens Default & True Selfie",
-            "Mặc định camera sau & bỏ lật selfie",
-            "Opens on the rear lens by default and preserves true unmirrored orientation for selfies.",
-            "Mở mặc định bằng camera sau và giữ đúng chiều thật không lật gương cho ảnh selfie.",
+            "Flip a photo",
+            "Lật ảnh",
+            "Mirror the selected photo horizontally in the studio.",
+            "Lật ngang ảnh đã chọn trong phòng ảnh.",
             false
     ),
     ZOOM_BAR(
             "lk_kx_zoom_bar",
             Section.CAMERA_CAPTURE,
-            "CameraX Zoom Stops & Bar",
-            "Thanh zoom nhanh CameraX",
-            "Adds quick 0.5x–5x tap stops and smooth CameraX zoom transitions.",
-            "Thêm các mốc phóng đại nhanh 0.5x–5x và chuyển zoom CameraX mượt mà.",
+            "Ultra-wide camera",
+            "Camera góc siêu rộng",
+            "Request the separate ultra-wide lens on supported devices.",
+            "Hiện lựa chọn ống kính góc siêu rộng nếu máy hỗ trợ.",
             false
     ),
     EXPOSURE_FOCUS(
             "lk_kx_exposure_focus",
             Section.CAMERA_CAPTURE,
-            "Exposure EV & Focus Ring HUD",
-            "Bù sáng EV & vòng lấy nét",
-            "Displays live exposure compensation controls, focus reticle, and low-light boost.",
-            "Hiển thị thanh bù sáng EV, vòng lấy nét trực tiếp và chế độ tăng sáng thiếu sáng.",
+            "Photo brightness",
+            "Độ sáng ảnh",
+            "Lighten or darken a copy of a photo in the studio.",
+            "Tăng hoặc giảm độ sáng bản sao trong phòng ảnh.",
             false
     ),
     GRID_HORIZON(
@@ -152,10 +152,10 @@ public enum LocketPatchFeature {
     LANDSCAPE_POCKET(
             "lk_kx_landscape_pocket",
             Section.CAMERA_CAPTURE,
-            "Landscape Capture & Pocket Lock",
-            "Chụp ngang & khóa chạm trong túi",
-            "Allows landscape viewfinder rotation and guards against accidental pocket shutter presses.",
-            "Hỗ trợ xoay ngang khung ngắm và chống chạm nhầm màn trập khi bỏ túi.",
+            "Camera rotation",
+            "Xoay camera",
+            "Allow the viewfinder to follow screen rotation.",
+            "Cho phép khung ngắm xoay theo màn hình.",
             false
     ),
     HQ_MEDIA(
@@ -170,10 +170,10 @@ public enum LocketPatchFeature {
     GALLERY_IMPORT(
             "lk_kx_gallery_import",
             Section.CAMERA_CAPTURE,
-            "Gallery Photo & Video Importer",
-            "Nhập ảnh/video & Motion Photo",
-            "Imports photos, videos, and Motion Photo MP4 streams from gallery with no-crop fit.",
-            "Nhập ảnh, video và tách clip từ Motion Photo trong thư viện không bị cắt khung.",
+            "Gallery studio",
+            "Phòng ảnh thư viện",
+            "Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting.",
+            "Xem ảnh thư viện và lưu bản sao JPEG tối đa 2048 px. Không tự đăng ảnh.",
             false
     ),
 
@@ -181,64 +181,64 @@ public enum LocketPatchFeature {
     FILM_FILTERS(
             "lk_kx_film_filters",
             Section.CREATIVE_LAB,
-            "Analog Film Filters & Grain Lab",
-            "Bộ lọc màu phim & hạt phim 35mm",
-            "Applies curated film color curves (Classic, CineStill, Pastel, Noir) and subtle 35mm grain.",
-            "Áp dụng các bộ lọc màu phim chọn lọc (Classic, CineStill, Pastel, Noir) và hạt phim 35mm.",
+            "Film tones",
+            "Tông màu phim",
+            "Apply warm film or monochrome tones to a photo copy.",
+            "Áp tông phim ấm hoặc đen trắng lên bản sao ảnh.",
             false
     ),
     LUT_GRADING(
             "lk_kx_lut_grading",
             Section.CREATIVE_LAB,
-            "Custom 3D LUT Color Grading",
-            "Chỉnh màu 3D LUT & cân bằng trắng",
-            "Loads local .cube 3D LUT profiles with manual Kelvin warmth, fade, and contrast tuning.",
-            "Nhập hồ sơ màu .cube 3D LUT cục bộ kèm chỉnh nhiệt độ màu Kelvin, độ mờ và tương phản.",
+            "Photo LUT",
+            "Bảng màu ảnh",
+            "Apply a local 3D .cube file with a standard input range and a grid of up to 33 points per axis.",
+            "Áp tệp .cube 3D cục bộ có dải đầu vào chuẩn và tối đa 33 điểm mỗi trục.",
             false
     ),
     DUAL_PHOTOBOOTH(
             "lk_kx_dual_photobooth",
             Section.CREATIVE_LAB,
-            "Dual-Lens PiP & Photobooth Mode",
-            "Chụp 2 camera PiP & Photobooth",
-            "Combines front/rear PiP frames, 35mm half-frame diptychs, and 4-shot photobooth strips.",
-            "Kết hợp khung ảnh 2 camera PiP, ghép đôi 35mm và dải ảnh 4 khung Photobooth.",
+            "Two-photo collage",
+            "Ghép hai ảnh",
+            "Place a second photo beside the first in the studio.",
+            "Ghép ảnh thứ hai cạnh ảnh đầu trong phòng ảnh.",
             false
     ),
     DATE_STAMP(
             "lk_kx_date_stamp",
             Section.CREATIVE_LAB,
-            "Retro Date Stamp & EXIF Badge",
-            "Dấu ngày phim cổ điển & chữ ký EXIF",
-            "Burns classic 90s quartz date stamps and custom camera model badges onto moments.",
-            "In dấu ngày kiểu máy phim thập niên 90 và chữ ký thông số máy ảnh lên khoảnh khắc.",
+            "Today’s date stamp",
+            "Đóng dấu ngày hôm nay",
+            "Add the current local date to the photo copy.",
+            "Thêm ngày hiện tại trên máy vào bản sao ảnh.",
             false
     ),
     DOODLE_STICKER(
             "lk_kx_doodle_sticker",
             Section.CREATIVE_LAB,
-            "Doodle Mosaic & Sticker Studio",
-            "Vẽ tay, làm mờ & dán nhãn PNG",
-            "Provides freehand drawing, privacy mosaic blur brushes, and PNG sticker overlays.",
-            "Hỗ trợ vẽ tay, bút làm mờ vùng nhạy cảm và chèn nhãn dán PNG trước khi gửi.",
+            "Draw on a photo",
+            "Vẽ lên ảnh",
+            "Draw with your finger on a photo copy in the studio.",
+            "Dùng ngón tay vẽ lên bản sao trong phòng ảnh.",
             false
     ),
     VIDEO_FX(
             "lk_kx_video_fx",
             Section.CREATIVE_LAB,
-            "Video Passthrough & Audio FX",
-            "Giữ nguyên video vuông & hiệu ứng tiếng",
-            "Preserves square video streams without re-crop and adds slow-mo, 2x speed, and mute.",
-            "Giữ nguyên luồng video vuông không cắt lại và thêm tua chậm, 2x và tắt tiếng.",
+            "Silent video copy",
+            "Bản sao video tắt tiếng",
+            "Save an MP4 copy of a selected video without its audio track.",
+            "Lưu bản sao MP4 của video đã chọn và bỏ phần âm thanh.",
             false
     ),
     DRAFTS_VAULT(
             "lk_kx_drafts_vault",
             Section.CREATIVE_LAB,
-            "Offline Camera Drafts Vault",
-            "Kho bản nháp cục bộ & hẹn giờ gửi",
-            "Saves unfinished moments offline and queues scheduled sends without losing edits.",
-            "Lưu bản nháp khoảnh khắc ngoại tuyến và xếp hàng gửi hẹn giờ an toàn.",
+            "Private photo draft",
+            "Ảnh nháp riêng",
+            "Save one photo draft on this device. Saving again replaces it.",
+            "Lưu một ảnh nháp trên thiết bị. Lần lưu tiếp theo sẽ thay bản nháp trước.",
             false
     ),
 
@@ -264,10 +264,10 @@ public enum LocketPatchFeature {
     CAPTIONS_OVERLAYS(
             "lk_kx_captions_overlays",
             Section.FEED_GOLD,
-            "Endless Captions & 24/7 Overlays",
-            "Chú thích không giới hạn & overlay 24/7",
-            "Lifts caption length caps and unlocks weather, location, music, and mood overlays anytime.",
-            "Gỡ giới hạn ký tự chú thích và mở khóa overlay thời tiết, vị trí, nhạc mọi lúc.",
+            "Music captions",
+            "Chú thích nhạc",
+            "Show the music option in the native caption editor.",
+            "Hiện tùy chọn nhạc trong trình soạn chú thích của Locket.",
             false
     ),
     CAPTION_PACKS(
@@ -291,20 +291,20 @@ public enum LocketPatchFeature {
     QUICK_REACTIONS(
             "lk_kx_quick_reactions",
             Section.FEED_GOLD,
-            "Custom Quick Emoji Reactions",
-            "Thanh biểu cảm nhanh tùy chỉnh",
-            "Customizes your quick-reaction emoji bar and preserves animated reaction bursts.",
-            "Tùy chỉnh danh sách biểu cảm thả nhanh và giữ nguyên hiệu ứng động.",
+            "Quick reactions",
+            "Biểu cảm nhanh",
+            "Edit the default emoji list in the reaction menu. Reopen Locket to reload.",
+            "Sửa danh sách emoji mặc định trong mục Biểu cảm. Mở lại Locket để tải lại.",
             false
     ),
     CLEAN_SAVE(
             "lk_kx_clean_save",
             Section.FEED_GOLD,
-            "Watermark-Free Clean Downloader",
-            "Tải ảnh/video sạch không logo",
-            "Saves full-resolution moments, avatars, and VIP posts cleanly with zero watermarks.",
-            "Tải ảnh, video, ảnh đại diện gốc và tự lưu bài VIP hoàn toàn không dính logo.",
-            true
+            "Request an account archive",
+            "Yêu cầu bản lưu tài khoản",
+            "Show the export option in Locket settings. Locket controls delivery and contents.",
+            "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
+            false
     ),
     RECALL_VAULT(
             "lk_kx_recall_vault",
@@ -318,10 +318,10 @@ public enum LocketPatchFeature {
     CATCHUP_REWIND(
             "lk_kx_catchup_rewind",
             Section.FEED_GOLD,
-            "Catch-Up Deck & Annual Rewind",
-            "Tổng kết Catch-Up & nhìn lại năm",
-            "Unlocks Catch-Up recap decks, On This Day memory cards, and monthly/annual rewind stats.",
-            "Mở khóa thẻ tổng kết Catch-Up, kỷ niệm ngày này năm xưa và thống kê hàng tháng.",
+            "Catch Up in history",
+            "Xem nhanh lịch sử",
+            "Use the native Catch Up viewer when available.",
+            "Dùng chế độ xem nhanh của Locket khi có sẵn.",
             false
     ),
 

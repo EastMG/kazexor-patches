@@ -1209,6 +1209,40 @@
       "options": []
     },
     {
+      "name": "Locket 3D LUT Photo Grading",
+      "description": "Apply a local 3D .cube file with a standard input range and a grid of up to 33 points per axis.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket AMOLED & Glass Backdrop Studio",
       "description": "Applies pure OLED black system bars, frosted glass surfaces, and custom gold/accent palettes.",
       "default": true,
@@ -1243,8 +1277,8 @@
       "options": []
     },
     {
-      "name": "Locket Ad-Free History & Nimbus Shield",
-      "description": "Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free.",
+      "name": "Locket Account Export & ZIP Media Saver",
+      "description": "Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket.",
       "default": true,
       "category": "04 · Feed, Captions & Gold",
       "compatiblePackages": [
@@ -1277,10 +1311,10 @@
       "options": []
     },
     {
-      "name": "Locket Analog Film Filters & Grain Lab",
-      "description": "Adds curated analog film presets (Classic, CineStill, Pastel, Noir) and organic 35mm film grain.",
+      "name": "Locket Ad-Free History & Nimbus Shield",
+      "description": "Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free.",
       "default": true,
-      "category": "03 · Creative FX & Film Lab",
+      "category": "04 · Feed, Captions & Gold",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -1379,108 +1413,6 @@
       "options": []
     },
     {
-      "name": "Locket CameraX Zoom Stops & Bar",
-      "description": "Adds customizable 0.5x–5x tap zoom stops and smooth CameraX zoom transitions.",
-      "default": true,
-      "category": "02 · Camera & Capture Studio",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Catch-Up Deck & Annual Rewind",
-      "description": "Unlocks Catch-Up recap decks, On This Day offline memories, and monthly/annual rewind summaries.",
-      "default": true,
-      "category": "04 · Feed, Captions & Gold",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Custom 3D LUT Color Grading",
-      "description": "Applies local .cube 3D LUT color grading profiles alongside Kelvin warmth and contrast tuning.",
-      "default": true,
-      "category": "03 · Creative FX & Film Lab",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket Custom Launcher Label",
       "description": "Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.",
       "default": false,
@@ -1535,77 +1467,9 @@
     },
     {
       "name": "Locket Custom Quick Emoji Reactions",
-      "description": "Customizes the quick-reaction emoji bar and preserves animated reaction bursts in history.",
+      "description": "Edit the default emoji list in the reaction menu. Reopen Locket to reload.",
       "default": true,
       "category": "04 · Feed, Captions & Gold",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Doodle Mosaic & Sticker Studio",
-      "description": "Provides freehand doodle drawing, privacy mosaic blur brushes, and PNG sticker overlays.",
-      "default": true,
-      "category": "03 · Creative FX & Film Lab",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Dual-Lens PiP & Photobooth Mode",
-      "description": "Combines dual-camera PiP layouts, 35mm half-frame diptychs, and 4-frame photobooth strips.",
-      "default": true,
-      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -1704,40 +1568,6 @@
       "options": []
     },
     {
-      "name": "Locket Endless Captions & 24/7 Overlays",
-      "description": "Removes local caption length ceilings and keeps weather, location, music, and mood overlays available anytime.",
-      "default": true,
-      "category": "04 · Feed, Captions & Gold",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket Exact Timestamps & Text Copy",
       "description": "Shows exact HH:mm:ss capture timestamps on moments and enables copying any caption or bio text.",
       "default": true,
@@ -1772,10 +1602,10 @@
       "options": []
     },
     {
-      "name": "Locket Exposure EV & Focus Ring HUD",
-      "description": "Exposes live exposure compensation controls, focus reticle feedback, and low-light boost.",
+      "name": "Locket Film Tones",
+      "description": "Apply warm film or monochrome tones to a photo copy.",
       "default": true,
-      "category": "02 · Camera & Capture Studio",
+      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -1874,8 +1704,8 @@
       "options": []
     },
     {
-      "name": "Locket Gallery Photo & Video Importer",
-      "description": "Imports gallery photos, MP4 clips, and Motion Photo videos with optional no-crop framing.",
+      "name": "Locket Gallery Photo Studio",
+      "description": "Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
@@ -1976,10 +1806,10 @@
       "options": []
     },
     {
-      "name": "Locket Instant Zero-Lag Shutter",
-      "description": "Reduces camera shutter response delay and guards against accidental double-taps.",
+      "name": "Locket History Catch Up",
+      "description": "Use the native Catch Up viewer when available.",
       "default": true,
-      "category": "02 · Camera & Capture Studio",
+      "category": "04 · Feed, Captions & Gold",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2010,8 +1840,8 @@
       "options": []
     },
     {
-      "name": "Locket Landscape Capture & Pocket Lock",
-      "description": "Allows landscape camera orientation and protects against accidental pocket shutter presses.",
+      "name": "Locket Horizontal Photo Flip",
+      "description": "Mirror the selected photo horizontally in the studio.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
@@ -2048,6 +1878,40 @@
       "description": "Adjusts supported camera, history and widget display flags locally when Locket next reads them.",
       "default": true,
       "category": "01 · Core & Aurora Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Local Date Stamp",
+      "description": "Add the current local date to the photo copy.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2214,8 +2078,76 @@
       "options": []
     },
     {
-      "name": "Locket Offline Camera Drafts Vault",
-      "description": "Stores unfinished camera drafts offline and queues scheduled sends locally.",
+      "name": "Locket Music Captions",
+      "description": "Show the music option in the native caption editor.",
+      "default": true,
+      "category": "04 · Feed, Captions & Gold",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Photo Brightness",
+      "description": "Lighten or darken a copy of a photo in the studio.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Photo Drawing",
+      "description": "Draw with your finger on a photo copy in the studio.",
       "default": true,
       "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
@@ -2282,6 +2214,40 @@
       "options": []
     },
     {
+      "name": "Locket Private Photo Draft",
+      "description": "Save one photo draft on this device. Saving again replaces it.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Quick Tile & Shortcut Launcher",
       "description": "Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access.",
       "default": true,
@@ -2316,78 +2282,10 @@
       "options": []
     },
     {
-      "name": "Locket Rear Lens Default & True Selfie",
-      "description": "Defaults viewfinder startup to the rear camera and keeps front-camera selfies unmirrored.",
-      "default": true,
-      "category": "02 · Camera & Capture Studio",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket Recents Veil & Push Privacy",
       "description": "Applies FLAG_SECURE in Recent Apps and masks sender previews on lockscreen push notifications.",
       "default": true,
       "category": "05 · Privacy & Security",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Retro Date Stamp & EXIF Badge",
-      "description": "Stamps vintage quartz film dates and optional camera model signatures onto captured moments.",
-      "default": true,
-      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2520,10 +2418,78 @@
       "options": []
     },
     {
+      "name": "Locket Shorter Shutter Delay",
+      "description": "Skip the optional wait before capture. Focus can be less stable.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Silent Capture & Shutter Sounds",
       "description": "Intercepts MediaActionSound shutter tones so captures stay silent or use subtle click profiles.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Silent Video Copy",
+      "description": "Save an MP4 copy of a selected video without its audio track.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2656,10 +2622,44 @@
       "options": []
     },
     {
-      "name": "Locket Video Passthrough & Audio FX",
-      "description": "Preserves square video streams without forced re-crop and adds slow-mo, 2x speed, and mute tools.",
+      "name": "Locket Two-Photo Collage",
+      "description": "Place a second photo beside the first in the studio.",
       "default": true,
       "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Ultra-Wide Lens",
+      "description": "Request the separate ultra-wide lens on supported devices.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2724,8 +2724,8 @@
       "options": []
     },
     {
-      "name": "Locket Volume Shutter & Self-Timer",
-      "description": "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
+      "name": "Locket Viewfinder Rotation",
+      "description": "Allow the viewfinder to follow screen rotation.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
@@ -2758,10 +2758,10 @@
       "options": []
     },
     {
-      "name": "Locket Watermark-Free Clean Downloader",
-      "description": "Saves full-resolution moments, avatars, and VIP friend posts cleanly without watermarks.",
+      "name": "Locket Volume Shutter & Self-Timer",
+      "description": "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
       "default": true,
-      "category": "04 · Feed, Captions & Gold",
+      "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",

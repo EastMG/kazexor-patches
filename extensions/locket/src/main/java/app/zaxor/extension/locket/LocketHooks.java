@@ -122,11 +122,51 @@ public final class LocketHooks {
     }
 
     public static String resolveUiFlag(String key, String stockValue) {
+        if (key == null || LocketSettings.isMasterPaused()) return stockValue;
+        switch (key) {
+            case "android_camera_settle_wait":
+                if (LocketSettings.isActive(LocketPatchFeature.FAST_SHUTTER)) return "false";
+                break;
+            case "android_orientation_rotation_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.LANDSCAPE_POCKET)) return "true";
+                break;
+            case "android_catch_up_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.CATCHUP_REWIND)) return "true";
+                break;
+            case "android_music_caption_send_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.CAPTIONS_OVERLAYS)) return "true";
+                break;
+            case "android_standalone_ultrawide_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.ZOOM_BAR)) return "true";
+                break;
+            case "android_user_data_export_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.CLEAN_SAVE)) return "true";
+                break;
+            case "quick_reaction_params":
+                if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) return reactionConfig(stockValue);
+                break;
+            default:
+                break;
+        }
         if (!LocketSettings.supportsUiFlag(key) || !LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
             return stockValue;
         }
         String value = LocketSettings.getRemoteFlagOverrides().get(key);
         return "true".equals(value) || "false".equals(value) ? value : stockValue;
+    }
+
+    private static String reactionConfig(String stock) {
+        String csv = LocketSettings.getQuickReactions();
+        if (!LocketSettings.validReactions(csv) || stock == null || stock.length() > 32768) return stock;
+        try {
+            org.json.JSONObject config = new org.json.JSONObject(stock);
+            if (config.optJSONArray("default_reactions") == null) return stock;
+            config.put("default_reactions", new org.json.JSONArray(LocketCameraStudioEngine.parseQuickReactions(csv)));
+            String result = config.toString();
+            return result.length() <= 32768 ? result : stock;
+        } catch (org.json.JSONException malformed) {
+            return stock;
+        }
     }
 
     public static boolean overrideRemoteBoolean(String key, boolean stockValue) {
