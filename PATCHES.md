@@ -32,6 +32,7 @@
 | **Locket High-Clarity 92% JPEG Pipeline** | Adds an optional JPEG quality setting (92 by default). Boosted uploads over 900 KiB revert to the app's original quality. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |
 | **Locket Horizontal Photo Flip** | Mirror the selected photo horizontally in the studio. |
+| **Locket Image Cache Cleanup** | Clear completed Coil image cache entries on demand without removing pending uploads or archive exports. |
 | **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |
 | **Locket Local Date Stamp** | Add the current local date to the photo copy. |
 | **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
@@ -59,7 +60,6 @@
 | **Locket Viewfinder Grid &amp; Horizon Level** | Overlays 3x3 / golden-ratio composition grids and a real-time tilt horizon indicator. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Shutter &amp; Self-Timer** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
-| **Locket Wi-Fi Autoplay &amp; Storage Guard** | Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup. |
 | **Locket Widget Refresh &amp; Battery Guard** | Throttles background home-widget refresh intervals and pauses refreshes during night/low-battery windows. |
 | **Locket Zero-Telemetry &amp; Sentry Blocker** | Disables AppsFlyer attribution, Sentry crash uploaders, and background analytics beacons. |
 

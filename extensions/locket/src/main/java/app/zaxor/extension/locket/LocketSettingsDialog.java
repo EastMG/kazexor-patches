@@ -350,14 +350,21 @@ public final class LocketSettingsDialog {
                     activity, p,
                     AuroraGraphics.Icon.RESET,
                     0xFF10B981,
-                    vi ? "Giải phóng dung lượng" : "Free temp cache",
+                    vi ? "Chỉ dọn bộ nhớ đệm ảnh Coil" : "Clear only cached Coil images",
                     vi ? "Dọn Cache Ngay" : "Clean Cache Now",
                     "CLEAN",
                     v -> {
-                        long kb = Math.max(0L, LocketRuntime.cleanCacheNow(activity) / 1024L);
-                        Toast.makeText(activity,
-                                vi ? ("Đã dọn " + kb + " KB bộ nhớ đệm!") : ("Cleared " + kb + " KB of cache!"),
-                                Toast.LENGTH_SHORT).show();
+                        v.setEnabled(false);
+                        Context app = activity.getApplicationContext();
+                        new Thread(() -> {
+                            long kb = LocketRuntime.cleanCacheNow(app) / 1024L;
+                            activity.runOnUiThread(() -> {
+                                if (activity.isFinishing() || activity.isDestroyed()) return;
+                                v.setEnabled(true);
+                                Toast.makeText(activity, vi ? "Đã dọn " + kb + " KB bộ nhớ đệm ảnh."
+                                        : "Cleared " + kb + " KB of cached images.", Toast.LENGTH_SHORT).show();
+                            });
+                        }, "LocketImageCache").start();
                     }
             ));
         }

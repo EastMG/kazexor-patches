@@ -1874,6 +1874,40 @@
       "options": []
     },
     {
+      "name": "Locket Image Cache Cleanup",
+      "description": "Clear completed Coil image cache entries on demand without removing pending uploads or archive exports.",
+      "default": true,
+      "category": "06 · Appearance & Speed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Live Flag Lab",
       "description": "Adjusts supported camera, history and widget display flags locally when Locket next reads them.",
       "default": true,
@@ -2762,40 +2796,6 @@
       "description": "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Wi-Fi Autoplay & Storage Guard",
-      "description": "Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup.",
-      "default": true,
-      "category": "06 · Appearance & Speed",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",

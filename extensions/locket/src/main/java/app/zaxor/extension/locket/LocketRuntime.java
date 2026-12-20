@@ -31,6 +31,9 @@ import android.widget.TextView;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.util.regex.Pattern;
 import java.util.WeakHashMap;
 
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
@@ -357,30 +360,38 @@ public final class LocketRuntime {
         }
     }
 
-    public static long cleanCacheNow(Context ctx) {
-        if (ctx == null) return 0L;
-        long freed = 0L;
-        try {
-            File cacheDir = ctx.getCacheDir();
-            if (cacheDir != null && cacheDir.isDirectory()) {
-                freed += deleteDirContents(cacheDir);
-            }
-        } catch (Throwable ignored) {
-        }
-        return freed;
-    }
+    private static final Pattern COIL_METADATA = Pattern.compile("[0-9a-f]{64}[.]0");
 
-    private static long deleteDirContents(File dir) {
+    public static synchronized long cleanCacheNow(Context ctx) {
+        if (ctx == null) return 0L;
         long bytes = 0L;
-        File[] children = dir.listFiles();
-        if (children == null) return 0L;
-        for (File f : children) {
-            if (f.isDirectory()) {
-                bytes += deleteDirContents(f);
-            } else {
-                long len = f.length();
-                if (f.delete()) bytes += len;
+        try {
+            File cache = ctx.getCacheDir();
+            if (cache == null) return 0L;
+            File coil = new File(cache, "coil3_disk_cache");
+            if (!Files.isDirectory(coil.toPath(), LinkOption.NOFOLLOW_LINKS)) return 0L;
+            File[] entries = coil.listFiles();
+            if (entries == null) return 0L;
+            for (File meta : entries) {
+                if (Thread.currentThread().isInterrupted()) break;
+                String name = meta.getName();
+                if (!COIL_METADATA.matcher(name).matches()) continue;
+                String key = name.substring(0, 64);
+                File data = new File(coil, key + ".1");
+                // Leave the journal, incomplete pairs and active edits to Coil.
+                if (!Files.isRegularFile(meta.toPath(), LinkOption.NOFOLLOW_LINKS)
+                        || !Files.isRegularFile(data.toPath(), LinkOption.NOFOLLOW_LINKS)
+                        || new File(coil, key + ".0.tmp").exists()
+                        || new File(coil, key + ".1.tmp").exists()) continue;
+                long metaSize = meta.length();
+                long dataSize = data.length();
+                if (meta.delete()) {
+                    bytes += metaSize;
+                    if (data.delete()) bytes += dataSize;
+                }
             }
+        } catch (SecurityException ignored) {
+            // Never fall back to deleting the host cache.
         }
         return bytes;
     }

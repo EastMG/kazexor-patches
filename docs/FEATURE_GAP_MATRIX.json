@@ -8,9 +8,9 @@
   "total_live_kazexor_patches": 115,
   "total_unique_external_candidates": 221,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 165,
+    "ALREADY_IMPLEMENTED": 163,
     "DUPLICATE": 2,
-    "EXCLUDED": 51,
+    "EXCLUDED": 53,
     "INCOMPATIBLE": 1,
     "VERIFIED": 2
   },
@@ -1978,7 +1978,7 @@
         },
         {
           "external_patch_name": "Unmute video playback",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1987,10 +1987,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Wi-Fi Autoplay & Storage Guard"
-          ],
-          "rationale": "Equivalent unmuted video moment playback & tap-to-unmute already implemented in VideoPlaybackControlPatch.kt"
+          "kazexor_patch_names": [],
+          "rationale": "The current Locket image cache action only removes completed cache entries. Playback and network policy are outside its scope."
         },
         {
           "external_patch_name": "Unsend & delete",
@@ -2062,7 +2060,7 @@
         },
         {
           "external_patch_name": "Video autoplay & data saver",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -2074,10 +2072,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Wi-Fi Autoplay & Storage Guard"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Adaptive video autoplay & bandwidth saver' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "The current Locket image cache action only removes completed cache entries. Playback and network policy are outside its scope."
         },
         {
           "external_patch_name": "Volume zoom & self-timer",

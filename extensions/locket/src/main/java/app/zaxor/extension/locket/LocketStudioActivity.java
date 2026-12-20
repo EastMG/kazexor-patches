@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.graphics.*;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.AtomicFile;
 import android.view.MotionEvent;
 import android.widget.*;
 import java.io.*;
@@ -24,6 +25,7 @@ public final class LocketStudioActivity extends Activity {
     private static final int PICK = 1, SECOND = 2, LUT = 3, SAVE = 4, VIDEO = 5, MUTE = 6;
     private static final LocketPatchFeature[] TOOLS = { GALLERY_IMPORT, REAR_UNMIRROR, EXPOSURE_FOCUS,
             FILM_FILTERS, LUT_GRADING, DUAL_PHOTOBOOTH, DATE_STAMP, DOODLE_STICKER, DRAFTS_VAULT };
+    private static final Object DRAFT_LOCK = new Object();
     private ImageView preview;
     private LinearLayout controls;
     private TextView status;
@@ -79,29 +81,24 @@ public final class LocketStudioActivity extends Activity {
         controls.removeAllViews();
         if (photos()) button(vi ? "Chọn ảnh" : "Choose photo", () -> pick(PICK, "image/*"));
         if (isActive(VIDEO_FX)) button(VIDEO_FX.getTitle(), () -> pick(VIDEO, "video/*"));
-        if (isActive(DRAFTS_VAULT) && draft().isFile()) {
-            button(vi ? "Mở bản nháp" : "Open draft", () -> work(() -> load(Uri.fromFile(draft()))));
+        if (isActive(DRAFTS_VAULT) && hasDraft()) {
+            button(vi ? "Mở bản nháp" : "Open draft", () -> work(this::openDraft));
             button(vi ? "Xóa bản nháp" : "Delete draft", () -> new android.app.AlertDialog.Builder(this)
                     .setMessage(vi ? "Xóa bản nháp?" : "Delete draft?")
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(android.R.string.ok, (d, w) -> {
-                        if (isActive(DRAFTS_VAULT) && draft().delete()) menu();
+                        if (isActive(DRAFTS_VAULT)) work(() -> {
+                            synchronized (DRAFT_LOCK) {
+                                new AtomicFile(draft()).delete();
+                                if (hasDraft()) throw new IOException();
+                            }
+                            return image;
+                        });
                     }).show());
         }
         if (image == null || !photos()) return;
         button(vi ? "Lưu bản sao JPEG" : "Save JPEG copy", () -> create(SAVE, "image/jpeg", ".jpg"));
-        if (isActive(DRAFTS_VAULT)) button(vi ? "Lưu đè bản nháp" : "Replace draft", () -> work(() -> {
-            android.util.AtomicFile file = new android.util.AtomicFile(draft());
-            FileOutputStream out = file.startWrite();
-            try {
-                writePhoto(out);
-                file.finishWrite(out);
-            } catch (IOException | RuntimeException e) {
-                file.failWrite(out);
-                throw e;
-            }
-            return image;
-        }));
+        if (isActive(DRAFTS_VAULT)) button(vi ? "Lưu đè bản nháp" : "Replace draft", () -> work(this::saveDraft));
         if (isActive(REAR_UNMIRROR)) button(REAR_UNMIRROR.getTitle(), () -> work(() -> {
             Matrix mirror = new Matrix();
             mirror.setScale(-1, 1);
@@ -154,6 +151,39 @@ public final class LocketStudioActivity extends Activity {
 
     private File draft() { return new File(getNoBackupFilesDir(), "studio-draft.jpg"); }
 
+    private boolean hasDraft() {
+        File base = draft();
+        return base.isFile() || new File(base.getPath() + ".bak").isFile();
+    }
+
+    Bitmap openDraft() throws IOException {
+        synchronized (DRAFT_LOCK) {
+            // AtomicFile restores the last committed backup before exposing the stream.
+            try (InputStream input = new AtomicFile(draft()).openRead()) {
+                if (input.read() < 0) throw new IOException();
+            }
+            return load(Uri.fromFile(draft()));
+        }
+    }
+
+    private Bitmap saveDraft() throws IOException {
+        synchronized (DRAFT_LOCK) {
+            if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+            AtomicFile file = new AtomicFile(draft());
+            FileOutputStream out = file.startWrite();
+            boolean committed = false;
+            try {
+                writePhoto(out);
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+                file.finishWrite(out);
+                committed = true;
+            } finally {
+                if (!committed) file.failWrite(out);
+            }
+            return image;
+        }
+    }
+
     private void pick(int code, String mime) {
         startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(mime), code);
@@ -203,6 +233,7 @@ public final class LocketStudioActivity extends Activity {
             } catch (IOException | RuntimeException | OutOfMemoryError error) {
                 runOnUiThread(() -> {
                     worker = null;
+                    if (isDestroyed() || isFinishing()) return;
                     status.setText(vi ? "Lỗi đọc hoặc ghi. Kiểm tra tệp và dung lượng." : "Read or write failed. Check file and free space.");
                 });
                 return;
@@ -210,7 +241,7 @@ public final class LocketStudioActivity extends Activity {
             Bitmap next = result;
             runOnUiThread(() -> {
                 worker = null;
-                if (isDestroyed()) return;
+                if (isDestroyed() || isFinishing()) return;
                 image = next;
                 preview.setImageBitmap(image);
                 status.setText(vi ? "Đã xử lý trên máy" : "Processed locally");

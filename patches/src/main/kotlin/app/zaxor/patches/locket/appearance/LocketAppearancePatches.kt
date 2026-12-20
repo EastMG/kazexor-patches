@@ -65,8 +65,8 @@ val locketHighRefreshAwakePatch = bytecodePatch(
 
 @Suppress("unused")
 val locketWifiAutoplayStoragePatch = bytecodePatch(
-    name = "Locket Wi-Fi Autoplay & Storage Guard",
-    description = "Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup.",
+    name = "Locket Image Cache Cleanup",
+    description = "Clear completed Coil image cache entries on demand without removing pending uploads or archive exports.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
