@@ -23,6 +23,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 import java.util.Locale;
 import java.util.WeakHashMap;
@@ -60,6 +61,7 @@ public final class VoiceModeAccessibility {
         String r = resEntryName == null ? "" : resEntryName.toLowerCase(Locale.ROOT);
         String c = classSimpleName == null ? "" : classSimpleName.toLowerCase(Locale.ROOT);
 
+        if (c.equals("voicerecordswitchmodeview")) return VoiceControlRole.SWITCH_VOICE_OR_STT_MODE;
         if (r.contains("btn_show_voice") || r.contains("chat_input_btn_voice")) {
             return VoiceControlRole.OPEN_VOICE_PANEL;
         }
@@ -252,7 +254,14 @@ public final class VoiceModeAccessibility {
                 @Override
                 public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
                     super.onInitializeAccessibilityNodeInfo(host, info);
-                    info.setClassName("android.widget.Button");
+                    Boolean checked = nativeChecked(host);
+                    if (checked != null) {
+                        info.setClassName("android.widget.Switch");
+                        info.setCheckable(true);
+                        info.setChecked(checked);
+                    } else {
+                        info.setClassName("android.widget.Button");
+                    }
                     info.setClickable(true);
                     info.setFocusable(true);
                     info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
@@ -264,6 +273,7 @@ public final class VoiceModeAccessibility {
                 @Override
                 public boolean performAccessibilityAction(View host, int action, Bundle args) {
                     if (action == AccessibilityNodeInfo.ACTION_CLICK) {
+                        if (isNativeSwitch(host)) return toggleNativeSwitch(host);
                         if (activateVoiceControl(host, role, vi)) {
                             return true;
                         }
@@ -283,6 +293,39 @@ public final class VoiceModeAccessibility {
             parent.setTouchDelegate(new TouchDelegate(expanded, view));
         }
         return changed;
+    }
+
+    public static String bakedCheckedField() { return "checked"; }
+
+    private static boolean isNativeSwitch(View host) {
+        return "VoiceRecordSwitchModeView".equals(host.getClass().getSimpleName());
+    }
+
+    private static Boolean nativeChecked(View host) {
+        if (!isNativeSwitch(host)) return null;
+        try {
+            java.lang.reflect.Field field = ZaloReflectCache.findField(host.getClass(), bakedCheckedField());
+            return field != null && field.getType() == boolean.class ? field.getBoolean(host) : null;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return null;
+        }
+    }
+
+    // The two halves select absolute modes. A tap in the middle can select the current mode again.
+    private static boolean toggleNativeSwitch(View host) {
+        if (!host.isEnabled() || host.getVisibility() != View.VISIBLE) return false;
+        Boolean before = nativeChecked(host);
+        if (before == null) return false;
+        try {
+            java.lang.reflect.Method setter = ZaloReflectCache.findPublicMethod(host.getClass(), "setChecked", boolean.class);
+            if (setter == null) return false;
+            setter.invoke(host, !before);
+            if (!Boolean.valueOf(!before).equals(nativeChecked(host))) return false;
+            host.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED);
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return false;
+        }
     }
 
     /**

@@ -4,6 +4,8 @@
  */
 package app.zaxor.extension.zalo.ui;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -36,6 +38,38 @@ public class VoiceModeAccessibilityRobolectricTest {
         public FakeVoiceBoardView(Context context) {
             super(context);
         }
+    }
+
+    public static final class VoiceRecordSwitchModeView extends View {
+        private boolean checked;
+        int changes;
+        VoiceRecordSwitchModeView(Context context) { super(context); }
+        public void setChecked(boolean value) {
+            if (checked != value) changes++;
+            checked = value;
+        }
+    }
+
+    @Test
+    public void nativeVoiceSliderTogglesBothWaysWithoutClickingTheVoiceBoard() {
+        FakeVoiceBoardView board = new FakeVoiceBoardView(activity);
+        VoiceRecordSwitchModeView slider = new VoiceRecordSwitchModeView(activity);
+        int[] parentClicks = {0};
+        board.setOnClickListener(v -> parentClicks[0]++);
+        board.addView(slider);
+        board.layout(0, 0, 600, 300);
+        slider.layout(0, 0, 500, 200);
+        VoiceModeAccessibility.enhanceTree(board);
+        int click = android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK;
+        assertNotNull(slider.getContentDescription());
+        assertTrue(slider.performAccessibilityAction(click, null));
+        assertTrue(slider.checked);
+        assertTrue(slider.performAccessibilityAction(click, null));
+        assertFalse(slider.checked);
+        slider.setEnabled(false);
+        assertFalse(slider.performAccessibilityAction(click, null));
+        assertEquals(2, slider.changes);
+        assertEquals(0, parentClicks[0]);
     }
 
     private ActivityController<Activity> controller;

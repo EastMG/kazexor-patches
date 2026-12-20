@@ -10,6 +10,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -81,6 +82,16 @@ private fun installZaxorCore() {
     }) return
 
     bakeStringStub(ZAXOR_BUILD_INFO, "version", zaxorBundleVersion())
+    val switchType = "Lcom/zing/zalo/uicontrol/voice/ui/components/VoiceRecordSwitchModeView;"
+    val setter = classDefByOrNull(switchType)?.methods?.singleOrNull {
+        it.name == "setChecked" && it.returnType == "V" && it.parameterTypes.map(CharSequence::toString) == listOf("Z")
+    }
+    val fields = setter?.implementation?.instructions?.filter { it.opcode == Opcode.IPUT_BOOLEAN }
+        ?.mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+        ?.filter { it.definingClass == switchType && it.type == "Z" }
+    fields?.singleOrNull()?.let { field ->
+        bakeStringStub("Lapp/zaxor/extension/zalo/ui/VoiceModeAccessibility;", "bakedCheckedField", field.name)
+    }
     // The page's GitHub/report links and the update dialog open pages through Browser.open.
     // Done here rather than as a dependsOn of every settings-row patch; idempotent like browserQueriesPatch.
     addBrowserQueries()
