@@ -280,7 +280,9 @@ public final class MessageBookmarks {
                 out.write(bytes);
                 out.getFD().sync();
             }
-            if (tmp.renameTo(target)) return true;
+            java.nio.file.Files.move(tmp.toPath(), target.toPath(),
+                    java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return true;
         } catch (java.io.IOException failure) {
             ZaxorLog.w(Patch.MESSAGE_BOOKMARKS, TAG, "bookmark write failed");
         }
@@ -302,12 +304,12 @@ public final class MessageBookmarks {
     }
 
     public static boolean toggle(Context context, Entry entry) {
-        return toggle(context, entry, accountSuffix(), null);
+        return toggle(context, entry, accountSuffix(), null, null);
     }
 
     private interface ToggleResult { void finish(boolean success, boolean added, boolean full); }
 
-    private static boolean toggle(Context context, Entry entry, String suffix, ToggleResult result) {
+    private static boolean toggle(Context context, Entry entry, String suffix, Object message, ToggleResult result) {
         if (context == null || entry == null || entry.key.isEmpty() || suffix == null) return false;
         synchronized (LOCK) {
             List<Entry> list = loadLocked(context, suffix);
@@ -315,8 +317,10 @@ public final class MessageBookmarks {
                 if (result != null) result.finish(false, false, false);
                 return false;
             }
-            boolean added = !list.removeIf(e -> entry.key.equals(e.key) && entry.convId.equals(e.convId));
-            if (added) list.add(0, entry);
+            String key = message == null ? entry.key : bookmarkKey(list, message, entry.convId, entry.text);
+            boolean added = !list.removeIf(e -> key.equals(e.key) && entry.convId.equals(e.convId));
+            if (added) list.add(0, key.equals(entry.key) ? entry
+                    : new Entry(key, entry.convId, entry.sender, entry.text, entry.timestamp, entry.savedAt));
             boolean queued = saveLocked(storeFile(context, suffix), list, success -> {
                 if (result != null) result.finish(success, added, false);
                 if (success && added) Hits.messageBookmarks();
@@ -373,6 +377,29 @@ public final class MessageBookmarks {
         }
     }
 
+    // Mã cục bộ chỉ phân biệt tin nhắn của cùng người gửi trong một cuộc trò chuyện.
+    private static String bookmarkKey(List<Entry> entries, Object message, String chat, String text) {
+        String client = MessageMenuRegistry.messageIdPart(message, "a");
+        if (client.isEmpty()) return MessageMenuRegistry.extractMessageKey(message);
+        String global = MessageMenuRegistry.messageIdPart(message, "b");
+        String uid = MessageMenuRegistry.extractSenderUid(message);
+        String local = "local:" + uid.length() + ":" + uid + ":" + client;
+        String sender = MessageMenuRegistry.extractSenderName(message);
+        if (sender.isEmpty()) sender = uid;
+        long timestamp = MessageMenuRegistry.extractTimestamp(message);
+        String matched = null;
+        for (Entry e : entries) {
+            if (!chat.equals(e.convId)) continue;
+            if (e.key.equals(global)) return global;
+            if (e.key.equals(local)) matched = local;
+            // Kho cũ lưu mã trần. Chỉ nhận lại khi cả ba thuộc tính đều khớp.
+            if (matched == null && e.key.equals(client) && e.timestamp == timestamp
+                    && e.sender.equals(sender) && e.text.equals(text.trim())) matched = client;
+        }
+        if (matched != null) return matched;
+        return global.isEmpty() ? local : global;
+    }
+
     public static void registerMessageMenu() {
         MessageMenuRegistry.register(new MessageMenuRegistry.Contributor() {
             @Override
@@ -382,8 +409,10 @@ public final class MessageBookmarks {
                 if (text == null || text.trim().isEmpty()) return;
                 try {
                     boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_BOOKMARKS, context);
-                    String key = MessageMenuRegistry.extractMessageKey(message);
-                    boolean saved = isBookmarked(context, key, MessageMenuRegistry.extractConvId(message, chatSession));
+                    String chat = MessageMenuRegistry.extractConvId(message, chatSession);
+                    List<Entry> entries = loadAll(context);
+                    String key = bookmarkKey(entries, message, chat, text);
+                    boolean saved = entries.stream().anyMatch(e -> key.equals(e.key) && chat.equals(e.convId));
                     int icon = MessageMenuRegistry.resolveDrawableId(context,
                         saved ? "zds_ic_star_solid_24" : "zds_ic_star_line_24",
                         "zds_ic_bookmark_line_24", "zds_ic_pin_line_24");
@@ -405,8 +434,8 @@ public final class MessageBookmarks {
                 if (safeCtx != null) {
                     String text = MessageMenuRegistry.extractText(message);
                     if (text != null && !text.trim().isEmpty()) {
-                        String key = MessageMenuRegistry.extractMessageKey(message);
                         String convId = MessageMenuRegistry.extractConvId(message, chatSession);
+                        String key = MessageMenuRegistry.extractMessageKey(message);
                         String sender = MessageMenuRegistry.extractSenderName(message);
                         if (sender.isEmpty()) sender = MessageMenuRegistry.extractSenderUid(message);
                         long ts = MessageMenuRegistry.extractTimestamp(message);
@@ -420,7 +449,7 @@ public final class MessageBookmarks {
                             return true;
                         }
                         Entry entry = new Entry(key, convId, sender, text.trim(), ts, System.currentTimeMillis());
-                        toggle(safeCtx, entry, suffix, (success, added, full) -> main.post(() -> {
+                        toggle(safeCtx, entry, suffix, message, (success, added, full) -> main.post(() -> {
                             if (!suffix.equals(accountSuffix())) return;
                             String msg = full
                                 ? (vi ? "Kho đã đầy hoặc tin quá dài. Dấu cũ được giữ nguyên."

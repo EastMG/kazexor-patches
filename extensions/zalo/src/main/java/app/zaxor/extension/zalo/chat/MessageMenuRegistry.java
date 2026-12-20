@@ -269,22 +269,24 @@ public final class MessageMenuRegistry {
         return 0L;
     }
 
-    public static String extractMessageKey(Object message) {
+    static String messageIdPart(Object message, String field) {
         if (message == null) return "";
         try {
-            Field f = findField(message.getClass(), "b");
-            Object msgId = f.get(message);
-            if (msgId != null) {
-                Field a = findField(msgId.getClass(), "a");
-                Field b = findField(msgId.getClass(), "b");
-                Object va = a.get(msgId);
-                Object vb = b.get(msgId);
-                String sa = va instanceof String ? (String) va : "";
-                String sb = vb instanceof String ? (String) vb : "";
-                if (!sb.isEmpty() && !"0".equals(sb)) return sb;
-                if (!sa.isEmpty() && !"0".equals(sa)) return sa;
-            }
-        } catch (Throwable ignored) { }
+            Object id = findField(message.getClass(), "b").get(message);
+            if (id == null) return "";
+            Object value = findField(id.getClass(), field).get(id);
+            return value instanceof String && !"0".equals(value) ? (String) value : "";
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            return "";
+        }
+    }
+
+    public static String extractMessageKey(Object message) {
+        if (message == null) return "";
+        String global = messageIdPart(message, "b");
+        if (!global.isEmpty()) return global;
+        String client = messageIdPart(message, "a");
+        if (!client.isEmpty()) return client;
         String txt = extractText(message);
         int textHash = txt == null ? 0 : txt.hashCode();
         return extractConvId(message, null) + ":" + extractTimestamp(message) + ":" + Integer.toHexString(textHash);

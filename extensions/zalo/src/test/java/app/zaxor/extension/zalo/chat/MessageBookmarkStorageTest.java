@@ -99,9 +99,68 @@ public class MessageBookmarkStorageTest {
 
     public static final class Message {
         public Id b = new Id();
+        public String c = "sender";
         public String d = "chat1";
         public String f = "synthetic sample";
         public long k = 100L;
+    }
+
+    private void clickBookmark(Message message) throws Exception {
+        var screen = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup();
+        try {
+            Object menu = new MessageMenuRegistryTest.DummyMenuWithActivityField(screen.get());
+            assertTrue(MessageMenuRegistry.handleClick(menu, MessageBookmarks.MENU_ITEM_ID, message, null));
+            drain();
+        } finally {
+            screen.pause().stop().destroy();
+        }
+    }
+
+    @Test public void syncedMessageRemovesItsPendingBookmarkInsteadOfDuplicatingIt() throws Exception {
+        MessageBookmarks.registerMessageMenu();
+        Message message = new Message();
+        message.b.a = "client";
+        clickBookmark(message);
+        assertEquals(1, MessageBookmarks.countForChat(context, "chat1"));
+        message.b.b = "server";
+        message.k++;
+        CoreUtility.i = "accountB";
+        assertTrue(MessageBookmarks.loadAll(context).isEmpty());
+        CoreUtility.i = "accountA";
+        clickBookmark(message);
+        assertEquals(0, MessageBookmarks.countForChat(context, "chat1"));
+    }
+
+    @Test public void pendingMessagesFromDifferentSendersKeepSeparateBookmarks() throws Exception {
+        MessageBookmarks.registerMessageMenu();
+        Message message = new Message();
+        message.b.a = "shared";
+        clickBookmark(message);
+        message.c = "other";
+        clickBookmark(message);
+        assertEquals(2, MessageBookmarks.countForChat(context, "chat1"));
+        message.b.b = "server";
+        clickBookmark(message);
+        assertEquals(1, MessageBookmarks.countForChat(context, "chat1"));
+        assertEquals("sender", MessageBookmarks.loadAll(context).get(0).sender);
+    }
+
+    @Test public void legacyClientKeyOnlyMatchesTheOriginalMessage() throws Exception {
+        MessageBookmarks.registerMessageMenu();
+        Message message = new Message();
+        message.b.a = "old";
+        message.b.b = "global";
+        MessageBookmarks.saveAll(context, Collections.singletonList(
+                new MessageBookmarks.Entry("old", message.d, message.c, message.f, message.k, 1)));
+        drain();
+        message.c = "other";
+        clickBookmark(message);
+        assertEquals(2, MessageBookmarks.countForChat(context, message.d));
+        clickBookmark(message);
+        assertEquals("old", MessageBookmarks.loadAll(context).get(0).key);
+        message.c = "sender";
+        clickBookmark(message);
+        assertEquals(0, MessageBookmarks.countForChat(context, message.d));
     }
 
     @Test public void placeholderIdsUseMessageFallbackAndValidIdsStillWin() {
