@@ -34,6 +34,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -207,11 +208,24 @@ public final class MessageTranslator {
         });
     }
 
+    interface TranslationClient {
+        TranslationResult translate(String text, String language);
+    }
+
     public static void showDialog(Context context, String rawText) {
+        showDialog(context, rawText, EXECUTOR, MessageTranslator::fetchTranslation);
+    }
+
+    static void showDialog(Context context, String rawText, Executor executor, TranslationClient client) {
+        if (!isTranslatableText(rawText)) return;
         Activity activity = ZaloEnv.topActivity(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         String text = rawText.trim();
-        if (text.length() > MAX_INPUT_CHARS) text = text.substring(0, MAX_INPUT_CHARS);
+        if (text.length() > MAX_INPUT_CHARS) {
+            int end = MAX_INPUT_CHARS;
+            if (Character.isHighSurrogate(text.charAt(end - 1))) end--;
+            text = text.substring(0, end);
+        }
         final String sourceText = text;
         final boolean darkMode = ZaloUi.isDarkMode(activity,
             activity.getWindow() == null ? null : activity.getWindow().getDecorView());
@@ -287,19 +301,23 @@ public final class MessageTranslator {
                 final int seq = requestSeq.incrementAndGet();
                 String tl = currentLang[0];
                 latestResult[0] = null;
+                copyBtn.setEnabled(false);
+                copyBtn.setText(vi ? "Sao chép" : "Copy");
                 langBadge.setText((vi ? "Đích: " : "Target: ") + langDisplayLabel(tl));
                 resultView.setText(vi ? "Đang dịch..." : "Translating...");
-                EXECUTOR.execute(() -> {
+                executor.execute(() -> {
                     if (requestSeq.get() != seq) return;
-                    TranslationResult res = fetchTranslation(sourceText, tl);
+                    TranslationResult res = client.translate(sourceText, tl);
                     main.post(() -> {
                         if (requestSeq.get() != seq) return;
                         if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
+                        copyBtn.setEnabled(true);
                         if (res != null) {
                             latestResult[0] = res.text;
                             langBadge.setText(res.detectedSource.toUpperCase(Locale.ROOT) + " → " + langDisplayLabel(tl));
                             resultView.setText(res.text);
                         } else {
+                            copyBtn.setText(vi ? "Thử lại" : "Retry");
                             resultView.setText(vi
                                 ? "Không thể kết nối máy chủ dịch. Kiểm tra mạng và thử lại."
                                 : "Translation failed. Check network connection and retry.");
@@ -324,7 +342,10 @@ public final class MessageTranslator {
 
         copyBtn.setOnClickListener(v -> {
             String out = latestResult[0];
-            if (out == null || out.isEmpty()) return;
+            if (out == null) {
+                runTranslate.run();
+                return;
+            }
             try {
                 ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm != null) {
@@ -353,6 +374,7 @@ public final class MessageTranslator {
             int width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.90f);
             dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+        dialog.setOnDismissListener(ignored -> requestSeq.incrementAndGet());
         dialog.show();
         runTranslate.run();
     }

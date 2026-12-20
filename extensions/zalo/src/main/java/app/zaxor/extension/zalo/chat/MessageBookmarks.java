@@ -67,7 +67,9 @@ public final class MessageBookmarks {
         t.setDaemon(true);
         return t;
     });
-    private static String cachedAccountSuffix;
+    // Only unfinished writes and the most recently accessed account stay in memory.
+    private static final Map<File, List<Entry>> pending = new LinkedHashMap<>();
+    private static File cachedFile;
     private static List<Entry> cachedEntries;
 
     private MessageBookmarks() { }
@@ -181,7 +183,8 @@ public final class MessageBookmarks {
 
     private static String accountSuffix() {
         String acct = ZaloEnv.currentAccount(Patch.MESSAGE_BOOKMARKS);
-        return (acct == null || acct.isEmpty()) ? "default" : acct.replaceAll("[^a-zA-Z0-9_-]", "_");
+        if (acct == null || "0".equals(acct) || "default".equals(acct) || !acct.matches("[a-zA-Z0-9_-]{1,160}")) return null;
+        return acct;
     }
 
     private static File storeFile(Context context, String suffix) {
@@ -191,38 +194,42 @@ public final class MessageBookmarks {
     public static List<Entry> loadAll(Context context) {
         if (context == null) return new ArrayList<>();
         synchronized (LOCK) {
-            String suffix = accountSuffix();
-            if (suffix.equals(cachedAccountSuffix) && cachedEntries != null) {
-                return new ArrayList<>(cachedEntries);
-            }
-            File f = storeFile(context, suffix);
-            List<Entry> loaded = new ArrayList<>();
-            if (f.isFile() && f.length() > 0L) {
-                if (f.length() > 8L * 1024L * 1024L) {
-                    backupCorruptFile(f);
-                } else {
-                    try (FileInputStream in = new FileInputStream(f)) {
-                        byte[] data = new byte[(int) f.length()];
-                        int read = 0;
-                        while (read < data.length) {
-                            int n = in.read(data, read, data.length - read);
-                            if (n < 0) break;
-                            read += n;
-                        }
-                        String raw = new String(data, 0, read, StandardCharsets.UTF_8);
-                        loaded = parseEntries(raw);
-                        if (loaded.isEmpty() && raw.trim().length() > 2) {
-                            backupCorruptFile(f);
-                        }
-                    } catch (Exception failure) {
-                        ZaxorLog.swallowedOnce(Patch.MESSAGE_BOOKMARKS, TAG, "load bookmarks failed", failure);
+            return loadLocked(context, accountSuffix());
+        }
+    }
+
+    private static List<Entry> loadLocked(Context context, String suffix) {
+        if (suffix == null) return new ArrayList<>();
+        File f = storeFile(context, suffix);
+        List<Entry> queued = pending.get(f);
+        if (queued != null) return new ArrayList<>(queued);
+        if (f.equals(cachedFile) && cachedEntries != null) return new ArrayList<>(cachedEntries);
+        List<Entry> loaded = new ArrayList<>();
+        if (f.isFile() && f.length() > 0L) {
+            if (f.length() > 8L * 1024L * 1024L) {
+                backupCorruptFile(f);
+            } else {
+                try (FileInputStream in = new FileInputStream(f)) {
+                    byte[] data = new byte[(int) f.length()];
+                    int read = 0;
+                    while (read < data.length) {
+                        int n = in.read(data, read, data.length - read);
+                        if (n < 0) break;
+                        read += n;
                     }
+                    String raw = new String(data, 0, read, StandardCharsets.UTF_8);
+                    loaded = parseEntries(raw);
+                    if (loaded.isEmpty() && raw.trim().length() > 2) {
+                        backupCorruptFile(f);
+                    }
+                } catch (Exception failure) {
+                    ZaxorLog.swallowedOnce(Patch.MESSAGE_BOOKMARKS, TAG, "load bookmarks failed", failure);
                 }
             }
-            cachedAccountSuffix = suffix;
-            cachedEntries = new ArrayList<>(loaded);
-            return loaded;
         }
+        cachedFile = f;
+        cachedEntries = new ArrayList<>(loaded);
+        return loaded;
     }
 
     private static void backupCorruptFile(File f) {
@@ -239,104 +246,118 @@ public final class MessageBookmarks {
 
     public static void saveAll(Context context, List<Entry> entries) {
         if (context == null) return;
-        final Context appCtx = context.getApplicationContext();
-        final String suffix;
-        final byte[] bytes;
         synchronized (LOCK) {
-            suffix = accountSuffix();
-            List<Entry> bounded = new ArrayList<>(entries == null ? java.util.Collections.emptyList() : entries);
-            while (bounded.size() > MAX_BOOKMARKS) bounded.remove(bounded.size() - 1);
-            byte[] encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
-            while (encoded.length > MAX_STORE_BYTES && !bounded.isEmpty()) {
-                int dropCount = Math.max(1, bounded.size() / 4);
-                int keep = Math.max(0, bounded.size() - dropCount);
-                bounded.subList(keep, bounded.size()).clear();
-                encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
-            }
-            cachedAccountSuffix = suffix;
-            cachedEntries = bounded;
-            bytes = encoded;
+            String suffix = accountSuffix();
+            if (suffix != null) saveLocked(storeFile(context, suffix), entries, null);
         }
-        IO_EXECUTOR.execute(() -> writeBytesAtomically(storeFile(appCtx, suffix), bytes));
     }
 
-    private static void writeBytesAtomically(File target, byte[] bytes) {
+    private interface Completion { void finish(boolean success); }
+
+    private static void saveLocked(File target, List<Entry> entries, Completion completion) {
+        List<Entry> bounded = new ArrayList<>(entries == null ? java.util.Collections.emptyList() : entries);
+        if (bounded.size() > MAX_BOOKMARKS) bounded.subList(MAX_BOOKMARKS, bounded.size()).clear();
+        byte[] encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
+        while (encoded.length > MAX_STORE_BYTES && !bounded.isEmpty()) {
+            int keep = bounded.size() - Math.max(1, bounded.size() / 4);
+            bounded.subList(keep, bounded.size()).clear();
+            encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
+        }
+        enqueueLocked(target, bounded, encoded, completion);
+    }
+
+    private static void enqueueLocked(File target, List<Entry> snapshot, byte[] bytes, Completion completion) {
+        cachedFile = target;
+        cachedEntries = snapshot;
+        pending.put(target, snapshot);
+        // Enqueue under LOCK so disk order always matches the order seen by callers.
+        IO_EXECUTOR.execute(() -> {
+            boolean success = false;
+            try {
+                success = bytes == null ? !target.exists() || target.delete() : writeBytesAtomically(target, bytes);
+            } catch (RuntimeException failure) {
+                ZaxorLog.w(Patch.MESSAGE_BOOKMARKS, TAG, "bookmark storage unavailable");
+            } finally {
+                synchronized (LOCK) {
+                    if (pending.get(target) == snapshot) pending.remove(target);
+                    if (!success && cachedEntries == snapshot) {
+                        cachedEntries = null;
+                        cachedFile = null;
+                    }
+                }
+                if (completion != null) completion.finish(success);
+            }
+        });
+    }
+
+    private static boolean writeBytesAtomically(File target, byte[] bytes) {
         File tmp = new File(target.getParentFile(), target.getName() + ".tmp");
-        try (FileOutputStream out = new FileOutputStream(tmp)) {
-            out.write(bytes);
-            out.getFD().sync();
-        } catch (Exception failure) {
-            ZaxorLog.e(Patch.MESSAGE_BOOKMARKS, TAG, "write bookmarks temp failed", failure);
-            //noinspection ResultOfMethodCallIgnored
-            tmp.delete();
-            return;
-        }
-        if (!tmp.renameTo(target)) {
-            try (FileOutputStream out = new FileOutputStream(target)) {
+        try {
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
                 out.write(bytes);
-            } catch (Exception ignored) { }
-            //noinspection ResultOfMethodCallIgnored
-            tmp.delete();
+                out.getFD().sync();
+            }
+            if (tmp.renameTo(target)) return true;
+        } catch (java.io.IOException failure) {
+            ZaxorLog.w(Patch.MESSAGE_BOOKMARKS, TAG, "bookmark write failed");
         }
+        // Never truncate the last good copy if replacement fails.
+        if (tmp.isFile()) tmp.delete();
+        return false;
     }
 
     public static boolean isBookmarked(Context context, String key) {
+        return isBookmarked(context, key, null);
+    }
+
+    static boolean isBookmarked(Context context, String key, String chat) {
         if (context == null || key == null || key.isEmpty()) return false;
         for (Entry e : loadAll(context)) {
-            if (key.equals(e.key)) return true;
+            if (key.equals(e.key) && (chat == null || chat.equals(e.convId))) return true;
         }
         return false;
     }
 
-    /** Toggles a bookmark; returns true if added, false if removed. */
     public static boolean toggle(Context context, Entry entry) {
-        if (context == null || entry == null || entry.key.isEmpty()) return false;
+        return toggle(context, entry, accountSuffix(), null);
+    }
+
+    private interface ToggleResult { void finish(boolean success, boolean added); }
+
+    private static boolean toggle(Context context, Entry entry, String suffix, ToggleResult result) {
+        if (context == null || entry == null || entry.key.isEmpty() || suffix == null) return false;
         synchronized (LOCK) {
-            List<Entry> list = loadAll(context);
-            for (int i = 0; i < list.size(); i++) {
-                if (entry.key.equals(list.get(i).key)) {
-                    list.remove(i);
-                    saveAll(context, list);
-                    return false;
-                }
-            }
-            list.add(0, entry);
-            while (list.size() > MAX_BOOKMARKS) list.remove(list.size() - 1);
-            saveAll(context, list);
-            Hits.messageBookmarks();
-            return true;
+            List<Entry> list = loadLocked(context, suffix);
+            boolean added = !list.removeIf(e -> entry.key.equals(e.key) && entry.convId.equals(e.convId));
+            if (added) list.add(0, entry);
+            saveLocked(storeFile(context, suffix), list, success -> {
+                if (result != null) result.finish(success, added);
+                if (success && added) Hits.messageBookmarks();
+            });
+            return added;
         }
     }
 
     public static void remove(Context context, String key) {
-        if (context == null || key == null || key.isEmpty()) return;
+        remove(context, key, null, accountSuffix(), null);
+    }
+
+    private static void remove(Context context, String key, String chat, String suffix, Completion completion) {
+        if (context == null || key == null || key.isEmpty() || suffix == null) return;
         synchronized (LOCK) {
-            List<Entry> list = loadAll(context);
-            boolean changed = false;
-            for (int i = list.size() - 1; i >= 0; i--) {
-                if (key.equals(list.get(i).key)) {
-                    list.remove(i);
-                    changed = true;
-                }
+            List<Entry> list = loadLocked(context, suffix);
+            if (list.removeIf(e -> key.equals(e.key) && (chat == null || chat.equals(e.convId)))) {
+                saveLocked(storeFile(context, suffix), list, completion);
             }
-            if (changed) saveAll(context, list);
         }
     }
 
     public static void clearAll(Context context) {
         if (context == null) return;
-        final File target;
         synchronized (LOCK) {
             String suffix = accountSuffix();
-            target = storeFile(context, suffix);
-            if (suffix.equals(cachedAccountSuffix)) {
-                cachedEntries = new ArrayList<>();
-            }
+            if (suffix != null) enqueueLocked(storeFile(context, suffix), new ArrayList<>(), null, null);
         }
-        IO_EXECUTOR.execute(() -> {
-            //noinspection ResultOfMethodCallIgnored
-            target.delete();
-        });
     }
 
     public static int countForChat(Context context, String convId) {
@@ -350,7 +371,27 @@ public final class MessageBookmarks {
 
     public static void importJson(Context context, String raw) {
         if (context == null || raw == null) return;
-        saveAll(context, parseEntries(raw));
+        if (raw.length() > MAX_STORE_BYTES) return;
+        String owner = accountSuffix();
+        if (owner == null) return;
+        try {
+            List<Object> input = SimpleJson.parseArray(raw);
+            if (input.size() > MAX_BOOKMARKS) return;
+            List<Entry> validated = new ArrayList<>();
+            for (Object item : input) {
+                if (!(item instanceof Map)) return;
+                Entry entry = Entry.fromMap((Map<?, ?>) item);
+                if (entry == null) return;
+                validated.add(entry);
+            }
+            if (serializeEntries(validated).getBytes(StandardCharsets.UTF_8).length <= MAX_STORE_BYTES) {
+                synchronized (LOCK) {
+                    if (owner.equals(accountSuffix())) saveLocked(storeFile(context, owner), validated, null);
+                }
+            }
+        } catch (SimpleJson.ParseException ignored) {
+            // A malformed backup must not act as a request to clear the vault.
+        }
     }
 
     public static void registerMessageMenu() {
@@ -363,7 +404,7 @@ public final class MessageBookmarks {
                 try {
                     boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_BOOKMARKS, context);
                     String key = MessageMenuRegistry.extractMessageKey(message);
-                    boolean saved = isBookmarked(context, key);
+                    boolean saved = isBookmarked(context, key, MessageMenuRegistry.extractConvId(message, chatSession));
                     int icon = MessageMenuRegistry.resolveDrawableId(context,
                         saved ? "zds_ic_star_solid_24" : "zds_ic_star_line_24",
                         "zds_ic_bookmark_line_24", "zds_ic_pin_line_24");
@@ -389,18 +430,24 @@ public final class MessageBookmarks {
                         String sender = MessageMenuRegistry.extractSenderName(message);
                         if (sender.isEmpty()) sender = MessageMenuRegistry.extractSenderUid(message);
                         long ts = MessageMenuRegistry.extractTimestamp(message);
-                        boolean added = toggle(safeCtx, new Entry(key, convId, sender, text.trim(), ts, System.currentTimeMillis()));
-                        boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_BOOKMARKS, safeCtx);
-                        final Context toastCtx = safeCtx;
-                        final String msg = added
-                            ? (vi ? "Đã lưu vào Kho tin nhắn đánh dấu" : "Saved to Message Bookmarks")
-                            : (vi ? "Đã gỡ khỏi Kho tin nhắn đánh dấu" : "Removed from Message Bookmarks");
-                        Runnable show = () -> Toast.makeText(toastCtx, msg, Toast.LENGTH_SHORT).show();
-                        if (Looper.myLooper() == Looper.getMainLooper()) {
-                            show.run();
-                        } else {
-                            new Handler(Looper.getMainLooper()).post(show);
+                        final Context app = safeCtx.getApplicationContext();
+                        final boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_BOOKMARKS, safeCtx);
+                        final String suffix = accountSuffix();
+                        Handler main = new Handler(Looper.getMainLooper());
+                        if (suffix == null || key.isEmpty()) {
+                            main.post(() -> Toast.makeText(app, vi ? "Chưa xác định được tài khoản hoặc tin nhắn"
+                                    : "Account or message unavailable", Toast.LENGTH_SHORT).show());
+                            return true;
                         }
+                        Entry entry = new Entry(key, convId, sender, text.trim(), ts, System.currentTimeMillis());
+                        toggle(safeCtx, entry, suffix, (success, added) -> main.post(() -> {
+                            if (!suffix.equals(accountSuffix())) return;
+                            String msg = !success
+                                ? (vi ? "Không thể cập nhật dấu trang" : "Could not update bookmarks")
+                                : added ? (vi ? "Đã lưu vào Kho tin nhắn đánh dấu" : "Saved to Message Bookmarks")
+                                : (vi ? "Đã gỡ khỏi Kho tin nhắn đánh dấu" : "Removed from Message Bookmarks");
+                            Toast.makeText(app, msg, Toast.LENGTH_SHORT).show();
+                        }));
                     } else {
                         ZaxorLog.swallowedOnce(
                             Patch.MESSAGE_BOOKMARKS,
@@ -466,6 +513,11 @@ public final class MessageBookmarks {
             String convIdFilter, String chatTitle, Runnable onDismiss) {
         Activity activity = ZaloEnv.topActivity(context);
         if (activity == null) return;
+        String owner = accountSuffix();
+        if (owner == null) {
+            Toast.makeText(activity, vi ? "Chưa xác định được tài khoản" : "Account unavailable", Toast.LENGTH_SHORT).show();
+            return;
+        }
         String title = (convIdFilter != null && !convIdFilter.isEmpty())
             ? ((vi ? "Tin đã đánh dấu: " : "Bookmarks: ") + (chatTitle != null && !chatTitle.isEmpty() ? chatTitle : convIdFilter))
             : (vi ? "Kho tin nhắn đã đánh dấu" : "Message Bookmarks");
@@ -503,7 +555,15 @@ public final class MessageBookmarks {
         Runnable[] renderRef = new Runnable[1];
         renderRef[0] = () -> {
             results.removeAllViews();
-            List<Entry> items = filterEntries(loadAll(activity), convIdFilter, search.getText().toString());
+            if (!owner.equals(accountSuffix())) {
+                page.dismiss();
+                return;
+            }
+            List<Entry> snapshot;
+            synchronized (LOCK) {
+                snapshot = loadLocked(activity, owner);
+            }
+            List<Entry> items = filterEntries(snapshot, convIdFilter, search.getText().toString());
             if (items.isEmpty()) {
                 TextView empty = ZaloUi.text(activity,
                     vi ? "Chưa có tin nhắn nào được đánh dấu.\nNhấn giữ vào bất kỳ tin nhắn nào trong đoạn chat rồi chọn \"Đánh dấu tin nhắn\"."
@@ -552,6 +612,7 @@ public final class MessageBookmarks {
                 copy.setTextColor(ZaloUi.accentColor(darkMode));
                 copy.setPadding(0, ZaloUi.px(activity, 4), ZaloUi.px(activity, 18), ZaloUi.px(activity, 4));
                 copy.setOnClickListener(v -> {
+                    if (!owner.equals(accountSuffix())) { page.dismiss(); return; }
                     ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
                         ClipData clip = ClipData.newPlainText("Zaxor Bookmark", e.text);
@@ -568,7 +629,15 @@ public final class MessageBookmarks {
                 del.setTextColor(0xFFE53935);
                 del.setPadding(0, ZaloUi.px(activity, 4), ZaloUi.px(activity, 12), ZaloUi.px(activity, 4));
                 del.setOnClickListener(v -> {
-                    remove(activity, e.key);
+                    if (!owner.equals(accountSuffix())) { page.dismiss(); return; }
+                    remove(activity, e.key, e.convId, owner, success -> {
+                        if (!success) debounce.post(() -> {
+                            if (!page.isShowing() || !owner.equals(accountSuffix())) return;
+                            renderRef[0].run();
+                            Toast.makeText(activity, vi ? "Không thể xóa dấu trang" : "Could not remove bookmark",
+                                    Toast.LENGTH_SHORT).show();
+                        });
+                    });
                     renderRef[0].run();
                 });
                 rowActions.addView(copy);

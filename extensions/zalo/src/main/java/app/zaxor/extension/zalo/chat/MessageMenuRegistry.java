@@ -313,7 +313,7 @@ public final class MessageMenuRegistry {
                 String sa = va instanceof String ? (String) va : "";
                 String sb = vb instanceof String ? (String) vb : "";
                 if (!sb.isEmpty() && !"0".equals(sb)) return sb;
-                if (!sa.isEmpty()) return sa;
+                if (!sa.isEmpty() && !"0".equals(sa)) return sa;
             }
         } catch (Throwable ignored) { }
         String txt = extractText(message);
