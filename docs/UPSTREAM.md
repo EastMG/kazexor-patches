@@ -61,8 +61,7 @@
 - **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
 ### 11. Locket Widget (2.6.0, 50 patches, UNVERIFIED)
-- See [historical credits and scope](LOCKET_PROVENANCE.md).
-- **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
+- Earlier releases contain work from toidicakhia and RyuuseiAkira. See [historical credits and scope](LOCKET_PROVENANCE.md). The current implementation remains under review.
 
 ### 12. Netflix (`com.netflix.mediaclient` · `9.96.1 build 16 74920` · 50 patches · `VERIFIED_UPSTREAM_DERIVED`)
 - **Provenance Summary:** 10 playback/tamper/category patch & extension files derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0); native/kxguard/ (libkxguard.so), kazexor_genre_catalog.json, and player studios are original KazeXor implementations.
@@ -100,7 +99,7 @@ Earlier repository revisions (`v1.93.0`, `v1.95.0`, `v1.96.0`, and the 2026-12-1
 
 Earlier KazeXor Locket releases drew on work from
 https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
-and https://github.com/RyuuseiAkira/locket-patches.
+and https://github.com/RyuuseiAkira/locket-patches (Copyright (C) 2026 RyuuseiAkira).
 KazeXor contributors modified the Locket implementation. This revision restores historical credits
 and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
 not be relied on. The scope of reuse in individual releases remains under review.

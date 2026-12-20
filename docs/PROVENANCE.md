@@ -16,7 +16,7 @@ The current catalog contains 115 patches for Zalo and Locket. Locket distributio
 
 Earlier KazeXor Locket releases drew on work from
 https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
-and https://github.com/RyuuseiAkira/locket-patches.
+and https://github.com/RyuuseiAkira/locket-patches (Copyright (C) 2026 RyuuseiAkira).
 KazeXor contributors modified the Locket implementation. This revision restores historical credits
 and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
 not be relied on. The scope of reuse in individual releases remains under review.

@@ -18,6 +18,7 @@ CREDITS = (
     "https://github.com/toidicakhia/morphe-app-patches",
     "Copyright (C) 2026 toidicakhia",
     "https://github.com/RyuuseiAkira/locket-patches",
+    "Copyright (C) 2026 RyuuseiAkira",
     "https://www.gnu.org/licenses/gpl-3.0.html",
 )
 
@@ -27,7 +28,7 @@ def check(root, bundle):
             "docs/PROVENANCE.md", "docs/PROVENANCE_AUDIT.md")
     for name in docs:
         text = (root / name).read_text("utf8")
-        for credit in CREDITS[:3]:
+        for credit in CREDITS[:-1]:
             if credit not in text:
                 raise ValueError(f"{name} thiếu {credit}")
     registry = json.loads((root / "docs/provenance-registry.json").read_text("utf8"))
