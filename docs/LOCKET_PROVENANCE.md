@@ -78,3 +78,19 @@ Bản dựng phục vụ rà soát đóng gói LICENSE, NOTICE, THIRD_PARTY_NOTI
 [Bảng kết quả 375 bản](../engineering/release-rebuild-results.tsv) ghi commit, SHA-256 công bố và dựng lại, số mục, tệp khác biệt và việc có lưu mã băm từng mục hay không. Đã đối chiếu các thẻ GitHub và nhật ký dựng bằng Gradle ngoại tuyến với các phụ thuộc đã lưu. Tổng cộng 991.988 lượt mục trong MPP, không thiếu hoặc dư mục. Sáu bản chỉ khác trường Timestamp trong manifest. 369 bản còn khác LF và CRLF ở 1.558 lượt tệp văn bản. Không ghi nhận khác biệt nội dung DEX, MPE, class hoặc thư viện .so. Mã băm toàn gói khác bản công bố ở cả 375 bản. Có 365 bản lưu thêm mã băm từng mục khác biệt.
 
 Các phép so sánh này không chứng minh khả năng tải đủ phụ thuộc từ môi trường trống. Trong 375 MPP lịch sử, 113 gói có tệp giấy phép AndroidX Car App, 262 gói không có mục mang tên thông báo được tìm trong phép kiểm kê. Không gói nào có đầy đủ các tệp thông báo của [bản sửa hiện tại](MORPHE_NOTICES.md). Không thay đổi tài sản cũ hoặc kết luận về quyền phân phối chỉ từ tên tệp.
+
+## Đối chiếu toàn tệp trên 375 bản công bố
+
+[Bảng theo đường dẫn và thẻ](../engineering/locket-normalized-matches.tsv) bao gồm các cặp có phần văn bản chuẩn hóa trùng nhau. Truy từ thẻ về commit KazeXor bằng [sổ phiên bản](../engineering/locket-release-review.tsv). Với hai bản sao Git đầy đủ, chạy từ thư mục gốc dự án.
+
+~~~sh
+python scripts/locket_normalized_matches.py ../morphe-app-patches ../locket-patches --check
+~~~
+
+Xét 109.157 lượt tệp Java và Kotlin trong thư mục mã chính của phần mở rộng và bản vá Locket. Với mỗi commit KazeXor, chọn commit có thời gian gần nhất không muộn hơn nó trên chuỗi cha thứ nhất của mỗi mốc đối chiếu. Bỏ khoảng trắng đầu cuối từng dòng, dòng trống, dòng bắt đầu bằng //, package hoặc import. So SHA-256 theo thứ tự các dòng còn lại khi có ít nhất 20 dòng. Không loại bình luận khối.
+
+Có 1.772 cặp thuộc 38 đường dẫn KazeXor trên 122 thẻ trùng với RyuuseiAkira theo tiêu chí trên. Ví dụ tại v1.0.0, Wave4Phase2Rewriter.kt có 3.400 dòng sau chuẩn hóa trùng với [mốc 26581ba3](https://github.com/RyuuseiAkira/locket-patches/tree/26581ba382c4b62ab241ee4021f962f8e5072a91). Không thấy cặp trùng toàn tệp với toidicakhia. Phép so bỏ sót mã đã sửa hoặc tách tệp. Những thẻ không có trong bảng vẫn cần đối chiếu từng phần.
+
+[Thông báo của toidicakhia](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/NOTICE) ghi Copyright (C) 2026 RyuuseiAkira cho các thành phần đã điều chỉnh. [Thông báo của RyuuseiAkira](https://github.com/RyuuseiAkira/locket-patches/blob/e06358319609defb765e98fba2b85e7d6976c00c/NOTICE) cũng ghi nhận cả KazeXor và toidicakhia. Thời điểm commit và nội dung trùng không xác định được hướng chuyển mã. Cần đọc từng bản gốc trước khi xác nhận tác giả, giấy phép hoặc quyền phân phối.
+
+Xem [kiểm thử thông báo trên Android 15](../engineering/2026-12-20-locket-device-credits.md).

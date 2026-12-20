@@ -78,6 +78,15 @@ class LocketCreditsTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Thiếu hoặc trùng"):
                     check(self.root, self.bundle)
 
+    def test_both_copyright_notices_required_in_docs(self):
+        path = self.root / "docs/UPSTREAM.md"
+        original = path.read_text("utf8")
+        for line in CREDITS:
+            if line.startswith("Copyright"):
+                path.write_text(original.replace(line, ""), encoding="utf8")
+                with self.assertRaisesRegex(ValueError, "UPSTREAM"):
+                    check(self.root, self.bundle)
+
     def test_missing_credit(self):
         check(self.root, self.bundle)
         for credit in CREDITS:

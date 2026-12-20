@@ -257,6 +257,7 @@ public final class LocketSettingsDialog {
                 + "\nhttps://github.com/toidicakhia/morphe-app-patches"
                 + "\nCopyright (C) 2026 toidicakhia"
                 + "\nhttps://github.com/RyuuseiAkira/locket-patches"
+                + "\nCopyright (C) 2026 RyuuseiAkira"
                 + (vi ? "\nKazeXor đã sửa đổi. Được phép phân phối lại theo GPLv3 hoặc mới hơn. Không bảo hành."
                       : "\nModified by KazeXor. Redistribution permitted under GPLv3 or later. No warranty.")
                 + "\nhttps://www.gnu.org/licenses/gpl-3.0.html");
