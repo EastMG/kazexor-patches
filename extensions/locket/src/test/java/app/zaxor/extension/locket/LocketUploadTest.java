@@ -41,6 +41,46 @@ public class LocketUploadTest {
         return out.toByteArray();
     }
 
+    @Test public void oversizedTrialDoesNotRetainDiscardedJpeg() {
+        int[] pixels = new Random(368).ints(1920 * 1920).map(x -> x | 0xff000000).toArray();
+        Bitmap image = Bitmap.createBitmap(pixels, 1920, 1920, Bitmap.Config.ARGB_8888);
+        LocketCameraStudioEngine.JpegBuffer trial = LocketCameraStudioEngine.JpegBuffer.uploadTrial();
+        assertTrue(image.compress(Bitmap.CompressFormat.JPEG, 100, trial));
+        assertTrue("retained=" + trial.size(), trial.size() <= 900 * 1024);
+        ByteArrayOutputStream discarded = new ByteArrayOutputStream();
+        assertFalse(trial.writeResult(discarded, false));
+        assertEquals(0, discarded.size());
+        byte[] original = encode(image, Bitmap.CompressFormat.JPEG, 83, false);
+        assertTrue(original.length > 900 * 1024);
+        assertArrayEquals(original, encode(image, Bitmap.CompressFormat.JPEG, 83, true));
+        LocketSettings.markApplied(EXIF_SCRUBBER.id);
+        LocketSettings.setEnabled(EXIF_SCRUBBER, true);
+        assertArrayEquals(LocketCameraStudioEngine.stripJpegMetadata(original),
+                encode(image, Bitmap.CompressFormat.JPEG, 83, true));
+    }
+
+    @Test public void exactBudgetIsAllowedButOverflowCannotLeakATruncatedImage() {
+        LocketCameraStudioEngine.JpegBuffer trial = LocketCameraStudioEngine.JpegBuffer.uploadTrial();
+        byte[] chunk = new byte[900 * 1024];
+        trial.write(chunk, 0, chunk.length - 1);
+        trial.write(1);
+        assertFalse(trial.exceededBudget());
+        assertEquals(chunk.length, trial.size());
+        trial.write(2);
+        trial.write(chunk, 0, chunk.length);
+        assertTrue(trial.exceededBudget());
+        assertEquals(chunk.length, trial.size());
+        ByteArrayOutputStream destination = new ByteArrayOutputStream();
+        assertFalse(trial.writeResult(destination, true));
+        assertFalse(trial.writeResult(destination, false));
+        assertEquals(0, destination.size());
+        trial.restartAtHostQuality();
+        trial.write(chunk, 0, chunk.length);
+        trial.write(3);
+        assertTrue(trial.writeResult(destination, false));
+        assertEquals(chunk.length + 1, destination.size());
+    }
+
     @Test public void detailedPhotoFallsBackBeforeWriting() {
         int[] pixels = new Random(368).ints(1020 * 1020).map(x -> x | 0xff000000).toArray();
         Bitmap image = Bitmap.createBitmap(pixels, 1020, 1020, Bitmap.Config.ARGB_8888);

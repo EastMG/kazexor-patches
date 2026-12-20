@@ -292,9 +292,6 @@ public final class LocketHooks {
         return "v2:kx1:" + (hq ? LocketSettings.getJpegQualityPct() : 0) + ":" + scrub + ":";
     }
 
-    // Local fallback threshold for the send cache. The host still owns image dimensions.
-    private static final int UPLOAD_JPEG_BUDGET = 900 * 1024;
-
     public static boolean compressUploadBitmapWithPolicy(
             Bitmap bitmap, Bitmap.CompressFormat format, int quality, OutputStream out
     ) {
@@ -320,10 +317,12 @@ public final class LocketHooks {
         boolean boosted = upload && effectiveQuality > quality;
         if (!scrub && !boosted) return bitmap.compress(format, effectiveQuality, out);
 
-        LocketCameraStudioEngine.JpegBuffer buffer = new LocketCameraStudioEngine.JpegBuffer();
+        LocketCameraStudioEngine.JpegBuffer buffer = boosted
+                ? LocketCameraStudioEngine.JpegBuffer.uploadTrial()
+                : new LocketCameraStudioEngine.JpegBuffer();
         if (!bitmap.compress(format, effectiveQuality, buffer)) return false;
-        if (boosted && buffer.size() > UPLOAD_JPEG_BUDGET) {
-            buffer.reset();
+        if (buffer.exceededBudget()) {
+            buffer.restartAtHostQuality();
             if (!bitmap.compress(format, quality, buffer)) return false;
         }
         if (!buffer.writeResult(out, scrub)) return false;

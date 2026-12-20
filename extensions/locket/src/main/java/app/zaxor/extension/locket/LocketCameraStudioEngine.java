@@ -29,11 +29,54 @@ public final class LocketCameraStudioEngine {
 
     /** The encoder owns this buffer. Compact it in place before the only destination write. */
     static final class JpegBuffer extends ByteArrayOutputStream {
+        private int limit = Integer.MAX_VALUE;
+        private boolean exceeded;
+
+        static JpegBuffer uploadTrial() {
+            JpegBuffer buffer = new JpegBuffer();
+            buffer.limit = 900 * 1024;
+            return buffer;
+        }
+
+        // Bitmap.compress can keep emitting chunks after the trial has been rejected.
+        private boolean accept(int length) {
+            if (exceeded || length > limit - count) {
+                exceeded = true;
+                return false;
+            }
+            if (limit != Integer.MAX_VALUE && count + length > buf.length && buf.length > limit / 2) {
+                buf = Arrays.copyOf(buf, limit);
+            }
+            return true;
+        }
+
+        @Override public synchronized void write(int value) {
+            if (accept(1)) super.write(value);
+        }
+
+        @Override public synchronized void write(byte[] data, int offset, int length) {
+            if (offset < 0 || length < 0 || offset > data.length - length) {
+                throw new IndexOutOfBoundsException();
+            }
+            if (accept(length)) super.write(data, offset, length);
+        }
+
+        boolean exceededBudget() {
+            return exceeded;
+        }
+
+        void restartAtHostQuality() {
+            reset();
+            limit = Integer.MAX_VALUE;
+            exceeded = false;
+        }
+
         boolean writeScrubbed(OutputStream destination) {
             return writeResult(destination, true);
         }
 
         boolean writeResult(OutputStream destination, boolean scrub) {
+            if (exceeded) return false;
             int size = scrub ? compactJpeg(buf, count) : count;
             if (size < 0) return false;
             try {
