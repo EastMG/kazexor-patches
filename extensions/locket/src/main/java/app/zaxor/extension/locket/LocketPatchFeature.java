@@ -1,6 +1,10 @@
 /*
+ * Portions derived from https://github.com/RyuuseiAkira/locket-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Copyright (C) 2026 RyuuseiAkira
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * 2026-12-18 đến 2026-12-20: thay danh mục, nhóm tính năng và cách tra bản dịch.
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
 // Java / Android API 26+ / 50 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization

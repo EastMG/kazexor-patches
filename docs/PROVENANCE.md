@@ -10,7 +10,7 @@
 > - [`docs/UPSTREAM.md`](UPSTREAM.md)
 > - [`docs/provenance-registry.json`](provenance-registry.json)
 
-The current catalog contains 115 patches for Zalo and Locket. Locket distribution is on hold pending review.
+The current catalog contains 115 patches for Zalo and Locket. The [current Locket registry](../engineering/2026-12-20-locket-current-lineage.md) retains code from RyuuseiAkira under GPLv3.
 
 ## Historical Locket attribution (2026-12-19)
 

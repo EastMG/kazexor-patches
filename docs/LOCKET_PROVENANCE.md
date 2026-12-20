@@ -1,6 +1,6 @@
 # Locket 1.x — Ghi công và phạm vi rà soát
 
-KazeXor ghi nhận đóng góp trong các phiên bản Locket trước đây từ [toidicakhia/morphe-app-patches](https://github.com/toidicakhia/morphe-app-patches/tree/d7bef8e20202db7e930a3a9f2de481f7b140a549) và [RyuuseiAkira/locket-patches](https://github.com/RyuuseiAkira/locket-patches/tree/e06358319609defb765e98fba2b85e7d6976c00c). Xem [thông báo bản quyền](../THIRD_PARTY_NOTICES.md) và [GPL](../LICENSE). Tuyên bố độc lập tuyệt đối trước đây được rút lại. Phân loại hiện tại là **UNVERIFIED**. Bản sửa này chưa thay đổi các gói đã tải lên.
+KazeXor ghi nhận đóng góp trong các phiên bản Locket trước đây từ [toidicakhia/morphe-app-patches](https://github.com/toidicakhia/morphe-app-patches/tree/d7bef8e20202db7e930a3a9f2de481f7b140a549) và [RyuuseiAkira/locket-patches](https://github.com/RyuuseiAkira/locket-patches/tree/e06358319609defb765e98fba2b85e7d6976c00c). Xem [thông báo bản quyền](../THIRD_PARTY_NOTICES.md) và [GPL](../LICENSE). Tuyên bố độc lập tuyệt đối trước đây được rút lại. Bảng tra tính năng trong cây hiện tại có phân loại **VERIFIED_UPSTREAM_DERIVED**. Xem [bằng chứng theo tệp](../engineering/2026-12-20-locket-current-lineage.md). Các trạng thái UNVERIFIED dưới đây ghi lại từng đợt rà soát trước. Việc kiểm kê các bản cũ vẫn tiếp tục. Bản sửa này chưa thay đổi các gói đã tải lên.
 
 ## Lịch sử thay đổi của KazeXor
 
@@ -30,7 +30,7 @@ Không phát hiện dòng chứa đồng thời từ copyright và tên toidicak
 
 [Đối chiếu mã](../engineering/locket-source-review.tsv) xét 11 tệp lịch sử và 22 tệp hiện hành. So sánh các dòng khác nhau dài từ 40 ký tự sau khi bỏ khoảng trắng hai đầu, loại dòng chú thích, import và package. Các điểm trùng gồm thao tác giao diện Android, đọc JSON và xử lý dấu JPEG. Cần xem lại ngữ cảnh LocketUsernameLookup và LocketCameraStudioEngine. Mốc upstream d7bef8e2 chỉ là bản so sánh, có thể ra sau mã được xét. Phương pháp này không xác định tác giả hoặc loại trừ việc chuyển mã.
 
-## Điều kiện trước khi tiếp tục phân phối
+## Điều kiện rà soát lại các gói lịch sử
 
 Đối chiếu từng nhóm tệp với phiên bản upstream tại thời điểm tích hợp, giữ thông báo bản quyền, giấy phép, miễn bảo hành và ngày sửa thích hợp. Kiểm tra khả năng nhận đúng mã nguồn tương ứng gồm cả tập lệnh dựng gói. Ghi kết quả và đường dẫn đính chính theo từng phiên bản. Nếu không thể xác nhận hoặc khắc phục, trình chủ kho quyết định rút gói liên quan. Giữ thẻ, lịch sử và bằng chứng. Chỉ cập nhật phân loại khi đã đủ bằng chứng.
 

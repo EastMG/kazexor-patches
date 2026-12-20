@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 2,
     "totalPatches": 115,
-    "upstreamDerivedSourceFiles": 201,
+    "upstreamDerivedSourceFiles": 202,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -37,10 +37,12 @@
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
       "patchCount": 50,
-      "classification": "UNVERIFIED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "The 2.6.2 port retains the 2.6.0 target. Native 2.6.0 replaced the earlier Locket implementation in 7fc19aeb. File lineage, applicable notices and corresponding source remain under review. See docs/LOCKET_PROVENANCE.md.",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "upstreamRepos": [
+        "https://github.com/RyuuseiAkira/locket-patches"
+      ],
+      "evidence": "LocketPatchFeature retains the BY_ID lookup and fromId from the initial import efc20d2c through the 7fc19aeb rewrite. See engineering/2026-12-20-locket-current-lineage.md for the upstream comparison and scope. Historical releases are tracked separately.",
       "historicalAttribution": {
         "repository": "https://github.com/toidicakhia/morphe-app-patches",
         "comparisonRevision": "d7bef8e20202db7e930a3a9f2de481f7b140a549",
@@ -212,6 +214,17 @@
     }
   ],
   "upstreamDerivedFiles": [
+    {
+      "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "upstreamRepos": [
+        "https://github.com/RyuuseiAkira/locket-patches"
+      ],
+      "upstreamRevision": "bf3834302adb351c7352ab0329616a2224202268",
+      "upstreamPath": "extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java",
+      "upstreamBlob": "f15d7ef1df195cd8bcbd4b7f8b203c30a735f48e"
+    },
     {
       "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/AmoledThemePatch.kt",
       "classification": "VERIFIED_UPSTREAM_DERIVED",

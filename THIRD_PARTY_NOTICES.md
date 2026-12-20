@@ -3,7 +3,7 @@
 > 2026-12-20 · See [component notices](docs/MORPHE_NOTICES.md) and the [Locket review](docs/LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
 
 KazeXor Patches is licensed under the **GNU General Public License v3.0 or later** ([`LICENSE`](LICENSE)).  
-The current bundle targets **Zalo and Locket Widget**. Entries for other applications document earlier releases. The [Locket source review](docs/LOCKET_PROVENANCE.md) remains open.
+The current bundle targets **Zalo and Locket Widget**. Entries for other applications document earlier releases. The [historical Locket review](docs/LOCKET_PROVENANCE.md) remains open.
 
 For the full file-level and patch-level provenance audit, see [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md), [`docs/LICENSE_COMPLIANCE.md`](docs/LICENSE_COMPLIANCE.md), [`docs/UPSTREAM.md`](docs/UPSTREAM.md), and [`NOTICE`](NOTICE).
 
@@ -63,6 +63,15 @@ Portions of KazeXor Patches are derived from or adapted from GPL-3.0 community M
 - **SoundCloud:** `Allvoid/arsound`, `longthree1/morphe-patches`
 
 Historical attributions for removed applications are preserved in [`NOTICE`](NOTICE) and [`docs/UPSTREAM.md`](docs/UPSTREAM.md).
+
+## Locket Widget · 2026-12-20
+
+LocketPatchFeature.java retains the feature lookup from
+https://github.com/RyuuseiAkira/locket-patches/tree/bf3834302adb351c7352ab0329616a2224202268
+Copyright (C) 2026 RyuuseiAkira. Modified by KazeXor contributors on
+2026-12-18 through 2026-12-20 for the feature catalog and localization.
+Distributed under GNU GPL version 3, without warranty. See LICENSE.
+The historical release review is separate from this source attribution.
 
 ## Historical Locket attribution (2026-12-19)
 

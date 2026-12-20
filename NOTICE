@@ -33,7 +33,7 @@ The template notice above and the separate upstream notices below apply to
 their respective components. See THIRD_PARTY_NOTICES.md for attribution.
 Modified by KazeXor contributors on 2026-12-20. No endorsement is implied.
 The current bundle targets Zalo and Locket Widget. Entries for other apps
-are retained for historical attribution. The Locket review remains open.
+are retained for historical attribution. The historical Locket review remains open.
 
 ========================================================================
 Current and historical upstream and third-party attributions
@@ -144,6 +144,15 @@ Git history transparency:
   Truecaller, CamScanner, Netflix Android TV, PicsArt, Brave Browser,
   TikTok Lite, Pinterest, Snapchat, VSCO, Deezer, Alight Motion, InShot,
   Lightroom Mobile, Remini, and KineMaster.
+
+Locket Widget · 2026-12-20
+
+LocketPatchFeature.java retains the feature lookup from
+https://github.com/RyuuseiAkira/locket-patches/tree/bf3834302adb351c7352ab0329616a2224202268
+Copyright (C) 2026 RyuuseiAkira. Modified by KazeXor contributors on
+2026-12-18 through 2026-12-20 for the feature catalog and localization.
+Distributed under GNU GPL version 3, without warranty. See LICENSE.
+The historical release review is separate from this source attribution.
 
 Historical Locket attribution (2026-12-19)
 ------------------------------------------
