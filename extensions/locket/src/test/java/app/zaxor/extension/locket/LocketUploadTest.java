@@ -81,21 +81,41 @@ public class LocketUploadTest {
         assertEquals(1, stream.writes);
     }
 
+    private enum HostFormat {
+        WEBP, JPEG;
+        @Override public String toString() { return "localized"; }
+    }
+
+    @Test public void jpegOptionsLeaveOtherUploadKeysUntouched() {
+        LocketSettings.markApplied(EXIF_SCRUBBER.id);
+        for (boolean hq : new boolean[]{false, true}) {
+            for (boolean scrub : new boolean[]{false, true}) {
+                LocketSettings.setEnabled(HQ_MEDIA, hq);
+                LocketSettings.setEnabled(EXIF_SCRUBBER, scrub);
+                assertEquals("v2:", LocketHooks.uploadCachePrefix(HostFormat.WEBP));
+                assertEquals("v2:", LocketHooks.uploadCachePrefix(Bitmap.CompressFormat.PNG));
+                assertEquals("v2:", LocketHooks.uploadCachePrefix(null));
+                assertEquals("v2:", LocketHooks.uploadCachePrefix("JPEG"));
+                assertEquals(hq || scrub, !"v2:".equals(LocketHooks.uploadCachePrefix(HostFormat.JPEG)));
+            }
+        }
+    }
+
     @Test public void cacheTracksActiveSettingsAndPauseRestoresStock() {
-        String high = LocketHooks.uploadCachePrefix();
+        String high = LocketHooks.uploadCachePrefix(HostFormat.JPEG);
         LocketSettings.setJpegQualityPct(92);
-        String medium = LocketHooks.uploadCachePrefix();
+        String medium = LocketHooks.uploadCachePrefix(HostFormat.JPEG);
         assertNotEquals(high, medium);
         LocketSettings.markApplied(EXIF_SCRUBBER.id);
         LocketSettings.setEnabled(EXIF_SCRUBBER, true);
-        assertNotEquals(medium, LocketHooks.uploadCachePrefix());
+        assertNotEquals(medium, LocketHooks.uploadCachePrefix(HostFormat.JPEG));
         LocketSettings.setMasterPaused(true);
-        assertEquals("v2:", LocketHooks.uploadCachePrefix());
+        assertEquals("v2:", LocketHooks.uploadCachePrefix(HostFormat.JPEG));
         LocketSettings.setMasterPaused(false);
         LocketSettings.setEnabled(HQ_MEDIA, false);
-        assertNotEquals("v2:", LocketHooks.uploadCachePrefix());
+        assertNotEquals("v2:", LocketHooks.uploadCachePrefix(HostFormat.JPEG));
         LocketSettings.setEnabled(EXIF_SCRUBBER, false);
-        assertEquals("v2:", LocketHooks.uploadCachePrefix());
+        assertEquals("v2:", LocketHooks.uploadCachePrefix(HostFormat.JPEG));
         assertFalse(HQ_MEDIA.defaultEnabled);
     }
 }

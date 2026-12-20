@@ -283,7 +283,9 @@ public final class LocketHooks {
         return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
     }
 
-    public static String uploadCachePrefix() {
+    public static String uploadCachePrefix(Object format) {
+        // Only JPEG encoding observes the quality and metadata settings.
+        if (!(format instanceof Enum<?>) || !"JPEG".equals(((Enum<?>) format).name())) return "v2:";
         boolean hq = LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA);
         boolean scrub = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);
         if (!hq && !scrub) return "v2:";

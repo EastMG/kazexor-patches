@@ -247,11 +247,23 @@ internal fun BytecodePatchContext.installJpegCompressionAndExifHook() {
             }
         }
         if (upload && prefix != null) {
+            // The first append after StringBuilder(prefix) carries the host format enum.
             val reg = (insns[prefix] as OneRegisterInstruction).registerA
+            val init = insns.getOrNull(prefix + 1)
+            val append = insns.getOrNull(prefix + 2)
+            val builder = "Ljava/lang/StringBuilder;"
+            check(init is FiveRegisterInstruction && append is FiveRegisterInstruction &&
+                init.opcode == Opcode.INVOKE_DIRECT && append.opcode == Opcode.INVOKE_VIRTUAL &&
+                (init as ReferenceInstruction).reference.toString() == "$builder-><init>(Ljava/lang/String;)V" &&
+                (append as ReferenceInstruction).reference.toString() == "$builder->append(Ljava/lang/Object;)$builder" &&
+                init.registerD == reg && append.registerC == init.registerC
+            ) { "Unexpected Locket upload cache key layout" }
+            val format = append.registerD
+            check(format != reg && format != append.registerC)
             method.addInstructions(
                 prefix + 1,
                 """
-                    invoke-static {}, $HOOKS_CLASS->uploadCachePrefix()Ljava/lang/String;
+                    invoke-static {v$format}, $HOOKS_CLASS->uploadCachePrefix(Ljava/lang/Object;)Ljava/lang/String;
                     move-result-object v$reg
                 """.trimIndent(),
             )
