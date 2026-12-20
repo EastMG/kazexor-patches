@@ -20,3 +20,5 @@ Instrumentation gọi LocketSettingsDialog.show hoặc AuroraAboutDialog.show v�
 | Giới thiệu Zalo | PASS, 4.478 ký tự | PASS, 4.481 ký tự |
 
 Phép thử không đi từ biểu tượng ứng dụng gốc qua đăng nhập và các điểm móc vào cài đặt. Chưa xác nhận bố cục bằng mắt hoặc toàn bộ chức năng trong hai ứng dụng chủ. Trạng thái nguồn gốc Locket vẫn là UNVERIFIED.
+
+Đã đính chính kết luận tại mốc viết lại ngày 18/12. Thay câu khẳng định độc lập mặc định trong công cụ tạo tài liệu và 19 bản nghiên cứu đã sinh bằng liên kết đến sổ nguồn gốc. Các bản nghiên cứu cũ không xác định danh mục đang phân phối.
