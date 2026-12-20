@@ -1,3 +1,10 @@
+## [1.159.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.5...v1.159.1-dev.6) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **locket:** launch quick settings tile on Android 14 and newer ([cd6c3e3](https://github.com/k4z3x0r/kazexor-patches/commit/cd6c3e3095948ee89d595564fc9fe1b93aeeecb8))
+* preserve Locket controls and PIN checks and select live Zalo menu hosts ([ca7d342](https://github.com/k4z3x0r/kazexor-patches/commit/ca7d342f3f43deb774f4207602def8b042f691bf))
+
 ## [1.159.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.4...v1.159.1-dev.5) (2026-12-20)
 
 ## [1.159.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.3...v1.159.1-dev.4) (2026-12-20)
