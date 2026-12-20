@@ -167,18 +167,19 @@ public final class MessageMenuRegistry {
     public static Context extractContext(Object menuView) {
         Context nonActivity = null;
         if (menuView != null) {
-            try {
-                Method m = findMethod(menuView.getClass(), "P5");
-                Object res = m.invoke(menuView);
-                if (res instanceof android.app.Activity) return (Context) res;
-                if (res instanceof Context && nonActivity == null) nonActivity = (Context) res;
-            } catch (Throwable ignored) { }
-            try {
-                Method m = findMethod(menuView.getClass(), "getContext");
-                Object res = m.invoke(menuView);
-                if (res instanceof android.app.Activity) return (Context) res;
-                if (res instanceof Context && nonActivity == null) nonActivity = (Context) res;
-            } catch (Throwable ignored) { }
+            for (String accessor : new String[]{"P5", "getContext"}) {
+                try {
+                    Object value = findMethod(menuView.getClass(), accessor).invoke(menuView);
+                    if (!(value instanceof Context)) continue;
+                    Context context = (Context) value;
+                    android.app.Activity host = ZaloEnv.activityOf(context);
+                    if (host != null) {
+                        if (!host.isFinishing() && !host.isDestroyed()) return host;
+                    } else if (nonActivity == null) {
+                        nonActivity = context;
+                    }
+                } catch (ReflectiveOperationException | RuntimeException ignored) { }
+            }
             // Fallback across Zalo R8 renames (e.g. 26.12.02): scan for any Context/Activity field.
             try {
                 for (Class<?> c = menuView.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
@@ -186,8 +187,13 @@ public final class MessageMenuRegistry {
                         if (Context.class.isAssignableFrom(f.getType())) {
                             f.setAccessible(true);
                             Object val = f.get(menuView);
-                            if (val instanceof android.app.Activity) return (Context) val;
-                            if (val instanceof Context && nonActivity == null) nonActivity = (Context) val;
+                            if (!(val instanceof Context)) continue;
+                            android.app.Activity host = ZaloEnv.activityOf((Context) val);
+                            if (host != null) {
+                                if (!host.isFinishing() && !host.isDestroyed()) return host;
+                            } else if (nonActivity == null) {
+                                nonActivity = (Context) val;
+                            }
                         }
                     }
                 }

@@ -355,9 +355,23 @@ public final class LocketSettings {
             root.put("widget_interval_min", getWidgetIntervalMinutes());
             root.put("zoom_stops", getZoomStops());
             root.put("film_preset", getFilmPreset());
+            if (isApplied(LocketPatchFeature.FRIEND_DND)) {
+                root.put("dnd_start_hour", getDndStartHour());
+                root.put("dnd_end_hour", getDndEndHour());
+            }
+            if (isApplied(LocketPatchFeature.FLAG_LAB)) {
+                JSONObject flags = new JSONObject();
+                for (Map.Entry<String, String> entry : getRemoteFlagOverrides().entrySet()) {
+                    String value = entry.getValue();
+                    if (supportsUiFlag(entry.getKey()) && ("true".equals(value) || "false".equals(value))) {
+                        flags.put(entry.getKey(), Boolean.parseBoolean(value));
+                    }
+                }
+                root.put("ui_flags", flags);
+            }
             JSONObject feats = new JSONObject();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
-                if (hasLiveControl(f)) {
+                if (hasLiveControl(f) && f != LocketPatchFeature.APP_LOCK) {
                     feats.put(f.id, isEnabled(f));
                 }
             }
@@ -368,10 +382,54 @@ public final class LocketSettings {
         }
     }
 
+    private static boolean inRange(JSONObject obj, String key, int min, int max) {
+        if (!obj.has(key)) return true;
+        Object value = obj.opt(key);
+        return value instanceof Integer && (Integer) value >= min && (Integer) value <= max;
+    }
+
+    private static boolean validProfile(JSONObject root) {
+        if (root.has("app") && !"com.locket.Locket".equals(root.opt("app"))) return false;
+        if (root.has("schema") && !"kazexor.locket.native.v1".equals(root.opt("schema"))) return false;
+        if (root.has("floating_pill") && !(root.opt("floating_pill") instanceof Boolean)) return false;
+        if (root.has("dnd_start_hour") != root.has("dnd_end_hour")
+                || !inRange(root, "dnd_start_hour", 0, 23) || !inRange(root, "dnd_end_hour", 0, 23)
+                || !inRange(root, "jpeg_quality_pct", 75, 100) || !inRange(root, "font_scale_pct", 80, 140)
+                || !inRange(root, "widget_interval_min", 15, 240)) return false;
+        if (root.has("refresh_hz")) {
+            Object hz = root.opt("refresh_hz");
+            if (!Integer.valueOf(60).equals(hz) && !Integer.valueOf(90).equals(hz)
+                    && !Integer.valueOf(120).equals(hz)) return false;
+        }
+        if (root.has("accent_hex") && !root.optString("accent_hex").matches("#?[0-9A-Fa-f]{6}")) return false;
+        for (String key : new String[]{"accent_hex", "zoom_stops", "film_preset"}) {
+            if (root.has(key) && (!(root.opt(key) instanceof String) || root.optString(key).trim().isEmpty())) return false;
+        }
+        for (String group : new String[]{"features", "ui_flags"}) {
+            if (!root.has(group)) continue;
+            JSONObject values = root.optJSONObject(group);
+            if (values == null) return false;
+            Iterator<String> keys = values.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                if (!(values.opt(key) instanceof Boolean)) return false;
+                if ("ui_flags".equals(group) && !supportsUiFlag(key)) return false;
+            }
+        }
+        return true;
+    }
+
     public static boolean importProfileJson(String raw) {
         if (raw == null || raw.trim().isEmpty()) return false;
         try {
             JSONObject root = new JSONObject(raw);
+            if (!validProfile(root)) return false;
+            if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) {
+                setDndWindow(root.getInt("dnd_start_hour"), root.getInt("dnd_end_hour"));
+            }
+            if (root.has("ui_flags") && isApplied(LocketPatchFeature.FLAG_LAB)) {
+                setString(KEY_FLAG_OVERRIDES_JSON, root.getJSONObject("ui_flags").toString());
+            }
             if (root.has("floating_pill")) setFloatingPillEnabled(root.optBoolean("floating_pill", false));
             if (root.has("jpeg_quality_pct")) setJpegQualityPct(root.optInt("jpeg_quality_pct", 92));
             if (root.has("accent_hex")) setAccentHex(root.optString("accent_hex", "#FFB800"));
@@ -386,7 +444,7 @@ public final class LocketSettings {
                 while (it.hasNext()) {
                     String k = it.next();
                     LocketPatchFeature f = LocketPatchFeature.fromId(k);
-                    if (hasLiveControl(f)) {
+                    if (hasLiveControl(f) && f != LocketPatchFeature.APP_LOCK) {
                         setEnabled(f, feats.optBoolean(k, f.defaultEnabled));
                     }
                 }
