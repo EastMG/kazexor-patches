@@ -11,6 +11,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import org.json.JSONObject;
+import org.json.JSONTokener;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -419,11 +420,30 @@ public final class LocketSettings {
         return true;
     }
 
+    private static boolean hasApplicableSettings(JSONObject root) {
+        for (String key : new String[]{"floating_pill", "jpeg_quality_pct", "accent_hex",
+                "font_scale_pct", "refresh_hz", "widget_interval_min", "zoom_stops", "film_preset"}) {
+            if (root.has(key)) return true;
+        }
+        if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) return true;
+        if (root.has("ui_flags") && isApplied(LocketPatchFeature.FLAG_LAB)) return true;
+        JSONObject features = root.optJSONObject("features");
+        if (features == null) return false;
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            if (feature != LocketPatchFeature.APP_LOCK && hasLiveControl(feature)
+                    && features.has(feature.id)) return true;
+        }
+        return false;
+    }
+
     public static boolean importProfileJson(String raw) {
         if (raw == null || raw.trim().isEmpty()) return false;
         try {
-            JSONObject root = new JSONObject(raw);
-            if (!validProfile(root)) return false;
+            JSONTokener tokens = new JSONTokener(raw);
+            Object parsed = tokens.nextValue();
+            if (!(parsed instanceof JSONObject) || tokens.nextClean() != 0 || raw.indexOf(0) >= 0) return false;
+            JSONObject root = (JSONObject) parsed;
+            if (!validProfile(root) || !hasApplicableSettings(root)) return false;
             if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) {
                 setDndWindow(root.getInt("dnd_start_hour"), root.getInt("dnd_end_hour"));
             }

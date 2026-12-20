@@ -371,4 +371,92 @@ public class LocketWindowPreferencesTest {
         assertEquals(22, LocketSettings.getDndStartHour());
         assertEquals(6, LocketSettings.getDndEndHour());
     }
+
+    @Test public void privateNotificationDoesNotChangeReusableHostObject() {
+        Notification original = new Notification();
+        original.visibility = Notification.VISIBILITY_PUBLIC;
+        original.publicVersion = new Notification();
+        enable(LocketPatchFeature.RECENTS_PUSH);
+        Notification filtered = LocketHooks.filterNotification(original);
+        assertEquals(Notification.VISIBILITY_PRIVATE, filtered.visibility);
+        assertEquals(Notification.VISIBILITY_PUBLIC, original.visibility);
+        assertTrue(filtered.publicVersion == null);
+        assertTrue(original.publicVersion != null);
+        LocketSettings.setMasterPaused(true);
+        assertTrue(original == LocketHooks.filterNotification(original));
+        LocketSettings.setMasterPaused(false);
+        original.visibility = Notification.VISIBILITY_PRIVATE;
+        assertTrue(LocketHooks.filterNotification(original).publicVersion == null);
+        assertTrue(original.publicVersion != null);
+    }
+
+    @Test public void pinEntriesUseSecureWindowsAndForgetInputOnBackground() {
+        enable(LocketPatchFeature.APP_LOCK);
+        LocketSettings.setLockPin("3724");
+        LocketAppLock.onBackground();
+        LocketAppLock.onActivityResumed(activity);
+        AlertDialog prompt = (AlertDialog) ShadowDialog.getLatestDialog();
+        EditText entry = findInput(prompt.getWindow().getDecorView());
+        entry.setText("37");
+        LocketAppLock.onBackground();
+        assertEquals("", entry.getText().toString());
+        assertTrue((prompt.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+        prompt.dismiss();
+        LocketAppLock.promptSetPin(activity, () -> {});
+        Dialog setPin = ShadowDialog.getLatestDialog();
+        assertTrue((setPin.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+        findInput(setPin.getWindow().getDecorView()).setText("19");
+        LocketAppLock.onBackground();
+        assertFalse(setPin.isShowing());
+        assertEquals("3724", LocketSettings.getLockPin());
+        assertTrue(LocketSettings.isActive(LocketPatchFeature.APP_LOCK));
+    }
+
+    @Test public void studioDialogsRespectScreenPrivacyAndPause() {
+        enable(LocketPatchFeature.RECENTS_PUSH);
+        enable(LocketPatchFeature.HQ_MEDIA);
+        enable(LocketPatchFeature.FLAG_LAB);
+        enable(LocketPatchFeature.CAPTION_PACKS);
+        LocketStudioSheets.showCaptionPacksDialog(activity);
+        Dialog captions = ShadowDialog.getLatestDialog();
+        assertTrue((captions.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+        captions.dismiss();
+        for (boolean paused : new boolean[]{false, true}) {
+            LocketSettings.setMasterPaused(paused);
+            for (Runnable show : new Runnable[]{
+                    () -> LocketStudioSheets.showProTuningDialog(activity, null),
+                    () -> LocketStudioSheets.showImportProfileDialog(activity, null),
+                    () -> LocketStudioSheets.showFlagLabDialog(activity)}) {
+                show.run();
+                Dialog dialog = ShadowDialog.getLatestDialog();
+                assertTrue(dialog.isShowing());
+                assertEquals(!paused, (dialog.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+                dialog.dismiss();
+            }
+        }
+    }
+
+    @Test public void invalidProfileCanBeCorrectedBeforeApplying() {
+        enable(LocketPatchFeature.AURORA_HUB);
+        int[] imports = {0};
+        LocketStudioSheets.showImportProfileDialog(activity, () -> imports[0]++);
+        AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        EditText input = findInput(dialog.getWindow().getDecorView());
+        for (String raw : new String[]{"{}", "{'other':true}", "{'features':{'missing':true}}",
+                "{'floating_pill':true} trailing", "{'floating_pill':true,'refresh_hz':15}"}) {
+            input.setText(raw);
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            assertTrue(dialog.isShowing());
+            assertTrue(input.getError() != null);
+            assertEquals(raw, input.getText().toString());
+            assertFalse(LocketSettings.isFloatingPillEnabled());
+            assertEquals(0, imports[0]);
+        }
+        input.setText("{'floating_pill':true}");
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        assertFalse(dialog.isShowing());
+        assertTrue(LocketSettings.isFloatingPillEnabled());
+        assertEquals(1, imports[0]);
+    }
 }

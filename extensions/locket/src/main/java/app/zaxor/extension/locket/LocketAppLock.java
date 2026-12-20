@@ -10,6 +10,7 @@ package app.zaxor.extension.locket;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.text.InputType;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -22,10 +23,31 @@ public final class LocketAppLock {
 
     private static final WeakHashMap<Activity, WeakReference<AlertDialog>> prompts = new WeakHashMap<>();
 
+    private static final WeakHashMap<AlertDialog, WeakReference<EditText>> entries = new WeakHashMap<>();
+
     private LocketAppLock() {}
+
+    private static void showPinDialog(AlertDialog dialog, EditText input) {
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        input.setSaveEnabled(false);
+        dialog.setOnDismissListener(ignored -> {
+            input.getText().clear();
+            entries.remove(dialog);
+        });
+        dialog.show();
+        entries.put(dialog, new WeakReference<>(input));
+    }
 
     public static void onBackground() {
         unlockedInSession = false;
+        for (AlertDialog dialog : entries.keySet().toArray(new AlertDialog[0])) {
+            WeakReference<EditText> ref = entries.get(dialog);
+            EditText input = ref == null ? null : ref.get();
+            if (input != null) input.getText().clear();
+            // Close editors so an empty field cannot clear the saved PIN on return.
+            WeakReference<AlertDialog> prompt = prompts.get(dialog.getOwnerActivity());
+            if ((prompt == null || prompt.get() != dialog) && dialog.isShowing()) dialog.dismiss();
+        }
     }
 
     public static void onActivityResumed(final Activity activity) {
@@ -67,7 +89,8 @@ public final class LocketAppLock {
                 .setNegativeButton(vi ? "Thoát" : "Exit", (d, which) -> activity.finishAffinity())
                 .create();
         try {
-            dialog.show();
+            dialog.setOwnerActivity(activity);
+            showPinDialog(dialog, input);
             prompts.put(activity, new WeakReference<>(dialog));
         } catch (RuntimeException unavailable) {
             activity.finish();
@@ -80,7 +103,7 @@ public final class LocketAppLock {
         final EditText input = new EditText(activity);
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         input.setHint(vi ? "Nhập PIN mới (để trống để tắt)" : "Enter new PIN (blank to clear)");
-        new AlertDialog.Builder(activity)
+        AlertDialog editor = new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Cài đặt mã PIN khóa Locket" : "Configure Locket Lock PIN")
                 .setView(input)
                 .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
@@ -96,6 +119,7 @@ public final class LocketAppLock {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(vi ? "Hủy" : "Cancel", null)
-                .show();
+                .create();
+        showPinDialog(editor, input);
     }
 }

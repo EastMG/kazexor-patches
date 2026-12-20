@@ -112,12 +112,15 @@ public final class LocketHooks {
 
     public static Notification filterNotification(Notification notification) {
         if (notification == null) return null;
-        if (notification.visibility == Notification.VISIBILITY_PUBLIC
-                && LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
-            notification.visibility = Notification.VISIBILITY_PRIVATE;
-            AuroraHookHealth.recordHookHit("locket_push_privacy");
-        }
-        return notification;
+        if (!LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)
+                || notification.visibility == Notification.VISIBILITY_SECRET
+                || (notification.visibility == Notification.VISIBILITY_PRIVATE
+                    && notification.publicVersion == null)) return notification;
+        Notification filtered = notification.clone();
+        filtered.visibility = Notification.VISIBILITY_PRIVATE;
+        filtered.publicVersion = null;
+        AuroraHookHealth.recordHookHit("locket_push_privacy");
+        return filtered;
     }
 
     public static String resolveUiFlag(String key, String stockValue) {

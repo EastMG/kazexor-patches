@@ -13,6 +13,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.text.InputType;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -46,6 +47,15 @@ public final class LocketStudioSheets {
 
     private LocketStudioSheets() {}
 
+    private static AlertDialog showDialog(AlertDialog.Builder builder) {
+        AlertDialog dialog = builder.create();
+        if (LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
+            dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
+        dialog.show();
+        return dialog;
+    }
+
     public static void showProTuningDialog(final Activity activity, final Runnable onSaved) {
         if (activity == null || activity.isFinishing() || !LocketSettings.hasProTuning()) return;
         final boolean vi = LocketSettings.isVietnamese();
@@ -78,12 +88,11 @@ public final class LocketStudioSheets {
                 LocketSettings.getDndStartHour() + "-" + LocketSettings.getDndEndHour(),
                 InputType.TYPE_CLASS_TEXT);
 
-        AlertDialog dialog = new AlertDialog.Builder(activity)
+        AlertDialog dialog = showDialog(new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Tinh chỉnh Chuyên sâu Locket" : "Locket Pro Tuning Studio")
                 .setView(scroll)
                 .setPositiveButton(vi ? "Lưu" : "Save", null)
-                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
-                .show();
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             int jpeg = readNumber(jpegIn);
             int font = readNumber(fontIn);
@@ -146,11 +155,11 @@ public final class LocketStudioSheets {
             selected[i] = "true".equals(current) ? 1 : "false".equals(current) ? 2 : 0;
             rows[i] = (vi ? flags[i].vi : flags[i].en) + " · " + values[selected[i]];
         }
-        new AlertDialog.Builder(activity)
+        showDialog(new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Cờ giao diện Locket" : "Locket display flags")
                 .setItems(rows, (dialog, index) -> {
                     LocketSettings.UiFlag flag = flags[index];
-                    new AlertDialog.Builder(activity)
+                    showDialog(new AlertDialog.Builder(activity)
                             .setTitle(vi ? flag.vi : flag.en)
                             .setSingleChoiceItems(values, selected[index], (choice, which) -> {
                                 LocketSettings.setRemoteFlagOverride(flag.key,
@@ -161,11 +170,9 @@ public final class LocketStudioSheets {
                                         : "Takes effect when Flag Lab is on and Locket reloads settings.",
                                         Toast.LENGTH_LONG).show();
                             })
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .show();
+                            .setNegativeButton(android.R.string.cancel, null));
                 })
-                .setNegativeButton(vi ? "Đóng" : "Close", null)
-                .show();
+                .setNegativeButton(vi ? "Đóng" : "Close", null));
     }
 
     static String[] captionItems(boolean vi, String now) {
@@ -186,7 +193,7 @@ public final class LocketStudioSheets {
         final String[] items = captionItems(vi, now);
         if (items.length == 0) return;
 
-        new AlertDialog.Builder(activity)
+        showDialog(new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Kho Chú thích & Giờ chính xác" : "Caption Packs & Exact Timestamp")
                 .setItems(items, (d, which) -> {
                     try {
@@ -200,8 +207,7 @@ public final class LocketStudioSheets {
                     } catch (Throwable ignored) {
                     }
                 })
-                .setNegativeButton(vi ? "Đóng" : "Close", null)
-                .show();
+                .setNegativeButton(vi ? "Đóng" : "Close", null));
     }
 
     public static void showImportProfileDialog(final Activity activity, final Runnable onImported) {
@@ -211,24 +217,25 @@ public final class LocketStudioSheets {
         input.setHint(vi ? "Dán JSON .kxprof tại đây..." : "Paste .kxprof JSON here...");
         input.setMinLines(4);
 
-        new AlertDialog.Builder(activity)
+        AlertDialog dialog = showDialog(new AlertDialog.Builder(activity)
                 .setTitle(vi ? "Nhập cấu hình .kxprof" : "Import .kxprof Profile")
                 .setView(input)
-                .setPositiveButton(vi ? "Nhập" : "Import", (d, w) -> {
-                    boolean ok = LocketSettings.importProfileJson(input.getText().toString());
-                    Toast.makeText(activity,
-                            ok ? (vi ? "Đã nhập cấu hình thành công!" : "Imported profile successfully!")
-                                    : (vi ? "JSON không hợp lệ!" : "Invalid profile JSON!"),
-                            Toast.LENGTH_SHORT).show();
-                    if (ok) {
-                        LocketRuntime.applyWindowPreferences(activity);
-                        LocketViewfinderOverlay.syncForActivity(activity);
-                        LocketRuntime.syncFloatingPill(activity);
-                        if (onImported != null) onImported.run();
-                    }
-                })
-                .setNegativeButton(vi ? "Hủy" : "Cancel", null)
-                .show();
+                .setPositiveButton(vi ? "Nhập" : "Import", null)
+                .setNegativeButton(vi ? "Hủy" : "Cancel", null));
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (!LocketSettings.importProfileJson(input.getText().toString())) {
+                showError(input, vi ? "Cấu hình không hợp lệ hoặc không có mục áp dụng được."
+                        : "Invalid profile or no applicable settings.");
+                return;
+            }
+            dialog.dismiss();
+            LocketRuntime.applyWindowPreferences(activity);
+            LocketViewfinderOverlay.syncForActivity(activity);
+            LocketRuntime.syncFloatingPill(activity);
+            if (onImported != null) onImported.run();
+            Toast.makeText(activity, vi ? "Đã nhập cấu hình thành công!" : "Imported profile successfully!",
+                    Toast.LENGTH_SHORT).show();
+        });
     }
 
     private static EditText addField(Context ctx, LinearLayout parent, String label, String initial, int inputType) {
