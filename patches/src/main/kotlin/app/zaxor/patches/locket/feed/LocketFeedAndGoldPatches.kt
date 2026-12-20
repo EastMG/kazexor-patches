@@ -8,6 +8,7 @@
 package app.zaxor.patches.locket.feed
 
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.resourcePatch
 import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_FEED_GOLD
@@ -45,6 +46,29 @@ val locketAdFreeNimbusShieldPatch = bytecodePatch(
     }
 }
 
+private val musicAccessManifest = resourcePatch {
+    execute {
+        document("AndroidManifest.xml").use { doc ->
+            val app = checkNotNull(doc.getElementsByTagName("application").item(0))
+            val service = doc.createElement("service")
+            service.setAttribute("android:name", "app.zaxor.extension.locket.LocketMusicAccess")
+            service.setAttribute("android:enabled", "false")
+            service.setAttribute("android:exported", "false")
+            service.setAttribute("android:permission", "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE")
+            val filter = doc.createElement("intent-filter")
+            val action = doc.createElement("action")
+            action.setAttribute("android:name", "android.service.notification.NotificationListenerService")
+            filter.appendChild(action)
+            service.appendChild(filter)
+            val disabled = doc.createElement("meta-data")
+            disabled.setAttribute("android:name", "android.service.notification.disabled_filter_types")
+            disabled.setAttribute("android:value", "conversations|alerting|ongoing|silent")
+            service.appendChild(disabled)
+            app.appendChild(service)
+        }
+    }
+}
+
 @Suppress("unused")
 val locketEndlessCaptionsPatch = bytecodePatch(
     name = "Locket Music Captions",
@@ -53,7 +77,7 @@ val locketEndlessCaptionsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_GOLD)
-    dependsOn(locketConfigReaderPatch)
+    dependsOn(locketConfigReaderPatch, musicAccessManifest)
     execute {
         markLocketFeatureApplied(LocketFeatureId.CAPTIONS_OVERLAYS)
     }

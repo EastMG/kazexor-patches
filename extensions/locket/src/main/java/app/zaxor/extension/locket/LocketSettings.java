@@ -185,6 +185,7 @@ public final class LocketSettings {
     public static void setEnabled(LocketPatchFeature feature, boolean enabled) {
         if (feature == null) return;
         setBool("feat_" + feature.id, enabled);
+        if (!enabled && feature == LocketPatchFeature.CAPTIONS_OVERLAYS) LocketMusicAccess.disable(appContext);
         if (!enabled && feature == LocketPatchFeature.WIDGET_BATTERY) LocketHooks.resetWidgetThrottle();
         if (enabled && feature == LocketPatchFeature.WIDGET_PRIVACY) LocketHooks.hideExistingWidgets();
     }

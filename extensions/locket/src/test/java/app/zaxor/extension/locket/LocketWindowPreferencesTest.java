@@ -609,4 +609,83 @@ public class LocketWindowPreferencesTest {
         LocketSettings.setMasterPaused(true);
         assertFalse(LocketHooks.throttleWidget(2, true, 101));
     }
+
+    @Test public void musicLookupRequiresSelectionAndConsent() {
+        LocketSettings.init(activity);
+        var feature = LocketPatchFeature.CAPTIONS_OVERLAYS;
+        LocketSettings.setEnabled(feature, true);
+        Dialog previous = ShadowDialog.getLatestDialog();
+        LocketMusicAccess.show(activity);
+        assertTrue(previous == ShadowDialog.getLatestDialog());
+        enable(feature);
+        LocketSettings.setMasterPaused(true);
+        LocketMusicAccess.show(activity);
+        assertTrue(previous == ShadowDialog.getLatestDialog());
+        LocketSettings.setMasterPaused(false);
+        LocketMusicAccess.show(activity);
+        AlertDialog prompt = (AlertDialog) ShadowDialog.getLatestDialog();
+        assertTrue(prompt.isShowing());
+        assertTrue((prompt.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+        var name = new android.content.ComponentName(activity, LocketMusicAccess.class);
+        var pm = activity.getPackageManager();
+        org.robolectric.Shadows.shadowOf(pm).addServiceIfNotPresent(name);
+        assertEquals(0, pm.getComponentEnabledSetting(name));
+        prompt.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        assertEquals(0, pm.getComponentEnabledSetting(name));
+        LocketMusicAccess.show(activity);
+        prompt = (AlertDialog) ShadowDialog.getLatestDialog();
+        prompt.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS,
+                org.robolectric.Shadows.shadowOf(activity).getNextStartedActivity().getAction());
+        assertEquals(1, pm.getComponentEnabledSetting(name));
+        LocketSettings.setEnabled(feature, false);
+        assertEquals(0, pm.getComponentEnabledSetting(name));
+    }
+
+    @Test public void musicCaptionOnlyUsesSupportedPlayersAndBoundedText() {
+        assertTrue(LocketMusicAccess.supported("com.google.android.apps.youtube.music"));
+        assertTrue(LocketMusicAccess.supported("com.spotify.music"));
+        assertFalse(LocketMusicAccess.supported("com.spotify.music.other"));
+        assertFalse(LocketMusicAccess.supported(null));
+        assertEquals("Bài hát — Ca sĩ", LocketMusicAccess.caption(" Bài hát\n", "\u202eCa sĩ"));
+        assertEquals("Track", LocketMusicAccess.caption("Track", null));
+        assertEquals("Track", LocketMusicAccess.caption("Track", "Track"));
+        assertEquals("", LocketMusicAccess.caption(null, "Artist"));
+        assertEquals("", LocketMusicAccess.caption("a".repeat(257), "Artist"));
+    }
+
+    @Test public void musicReadsOnlyCurrentPlaybackAndDoesNotReuseOldTitles() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.CAPTIONS_OVERLAYS);
+        var manager = activity.getSystemService(android.media.session.MediaSessionManager.class);
+        var sessions = org.robolectric.Shadows.shadowOf(manager);
+        var session = new android.media.session.MediaSession(activity, "fixture");
+        try {
+            var player = session.getController();
+            var control = org.robolectric.Shadows.shadowOf(player);
+            sessions.addController(player);
+            control.setMetadata(new android.media.MediaMetadata.Builder()
+                    .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Track A")
+                    .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Artist").build());
+            control.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                    .setState(android.media.session.PlaybackState.STATE_PLAYING, 0, 1).build());
+            control.setPackageName("local.other");
+            assertEquals("", LocketMusicAccess.current(activity));
+            control.setPackageName("com.google.android.apps.youtube.music");
+            assertEquals("Track A — Artist", LocketMusicAccess.current(activity));
+            control.setMetadata(new android.media.MediaMetadata.Builder()
+                    .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, "Track B").build());
+            assertEquals("Track B", LocketMusicAccess.current(activity));
+            LocketSettings.setMasterPaused(true);
+            assertEquals("", LocketMusicAccess.current(activity));
+            LocketSettings.setMasterPaused(false);
+            control.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                    .setState(android.media.session.PlaybackState.STATE_PAUSED, 0, 0).build());
+            assertEquals("", LocketMusicAccess.current(activity));
+        } finally {
+            sessions.clearControllers();
+            session.release();
+        }
+    }
 }

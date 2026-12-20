@@ -65,7 +65,9 @@
 
 Bản rà soát Locket hiển thị 36 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-profile.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
 
-Khi bật hoặc tiếp tục ẩn ảnh, Locket yêu cầu che ngay các tiện ích hiện có. Nếu trình khởi chạy chưa cập nhật, ảnh có thể còn hiện đến lần làm mới tiếp theo. Chú thích nhạc dùng trình chọn gốc của Locket, chưa tự lấy bài đang phát từ YouTube Music.
+Khi bật hoặc tiếp tục ẩn ảnh, Locket yêu cầu che ngay các tiện ích hiện có. Nếu trình khởi chạy chưa cập nhật, ảnh có thể còn hiện đến lần làm mới tiếp theo.
+
+Bật **Chú thích nhạc** rồi mở **Đang phát** trong Hub để xem và sao chép tên bài từ YouTube Music hoặc Spotify. Android yêu cầu quyền truy cập thông báo cho Locket. Đây là quyền rộng, chỉ cấp nếu bạn tin tưởng bản cài đặt. Có thể thu hồi trong cài đặt Android. [Cách kiểm tra](engineering/2026-12-21-locket-music.md) dùng phiên phát theo yêu cầu. Trình chọn gốc không tự chèn bài.
 
 <!-- PATCHES_START_VI -->
 > **[v1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -114,7 +116,9 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 The Locket review build exposes 36 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-profile.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
 
-Enabling or resuming widget privacy requests an immediate replacement of existing Locket widgets. Photos may remain visible until the launcher refreshes. Music captions use Locket’s own picker and do not automatically import the current YouTube Music track.
+Enabling or resuming widget privacy requests an immediate replacement of existing Locket widgets. Photos may remain visible until the launcher refreshes.
+
+Enable **Music captions** and open **Now playing** in the Hub to preview and copy a track from YouTube Music or Spotify. Android requires notification access for Locket. This is a broad permission. Grant it only to a build you trust and revoke it in Android settings. [Session lookup](engineering/2026-12-21-locket-music.md) runs on request. The native picker does not insert the song automatically.
 
 <!-- PATCHES_START -->
 > **[v1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)

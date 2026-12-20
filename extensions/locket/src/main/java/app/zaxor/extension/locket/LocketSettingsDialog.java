@@ -434,6 +434,11 @@ public final class LocketSettingsDialog {
                     LocketSettings.getQuickReactions().replace(",", " "), vi ? "Biểu cảm" : "Reactions",
                     "›", v -> LocketStudioSheets.editReactions(activity, rebuildAll)));
         }
+        if (LocketSettings.isActive(LocketPatchFeature.CAPTIONS_OVERLAYS)) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.CHAT, p.accent,
+                    "YouTube Music · Spotify", vi ? "Đang phát" : "Now playing",
+                    "♫", v -> LocketMusicAccess.show(activity)));
+        }
         boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
         boolean stamps = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
         if (captions || stamps) {
