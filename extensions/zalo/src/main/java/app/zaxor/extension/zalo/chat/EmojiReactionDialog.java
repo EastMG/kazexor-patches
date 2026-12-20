@@ -15,6 +15,7 @@ import android.provider.Settings;
 import android.text.InputFilter;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
@@ -192,6 +193,18 @@ public final class EmojiReactionDialog {
     }
 
     public static void show(Context context, boolean darkMode, boolean vietnamese, Callback callback) {
+        show(context, null, darkMode, vietnamese, callback);
+    }
+
+    static void showAnchored(ViewGroup picker, boolean darkMode, boolean vietnamese, Callback callback) {
+        show(ReactionControls.dialogContext(picker), picker, darkMode, vietnamese, callback);
+    }
+
+    static int accentText(int background) {
+        return android.graphics.Color.luminance(background) > 0.179f ? 0xFF000000 : 0xFFFFFFFF;
+    }
+
+    private static void show(Context context, View anchor, boolean darkMode, boolean vietnamese, Callback callback) {
         if (context == null || callback == null) return;
         Activity hostActivity = resolveHostActivity(context);
         Context uiContext = hostActivity != null ? hostActivity : context;
@@ -247,7 +260,7 @@ public final class EmojiReactionDialog {
         sendBtn.setText(vietnamese ? "Thả ngay" : "React");
         sendBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         sendBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        sendBtn.setTextColor(0xFFFFFFFF);
+        sendBtn.setTextColor(accentText(ZaloUi.accentColor(darkMode)));
         GradientDrawable sendBg = new GradientDrawable();
         sendBg.setCornerRadius(ZaloUi.px(context, 11));
         sendBg.setColor(ZaloUi.accentColor(darkMode));
@@ -295,7 +308,13 @@ public final class EmojiReactionDialog {
         if (preWin != null) {
             preWin.setBackgroundDrawableResource(android.R.color.transparent);
             preWin.setDimAmount(darkMode ? 0.35f : 0.25f);
-            if (hostActivity == null && Build.VERSION.SDK_INT >= 26 && Settings.canDrawOverlays(uiContext)) {
+            if (hostActivity == null && anchor != null && anchor.getWindowToken() != null) {
+                // A bubble can have a window token even when its context has no Activity.
+                WindowManager.LayoutParams attrs = preWin.getAttributes();
+                attrs.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
+                attrs.token = anchor.getWindowToken();
+                preWin.setAttributes(attrs);
+            } else if (hostActivity == null && Build.VERSION.SDK_INT >= 26 && Settings.canDrawOverlays(uiContext)) {
                 preWin.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
             }
         }
@@ -356,6 +375,17 @@ public final class EmojiReactionDialog {
 
         renderGrid.run();
         dialog.show();
+        if (hostActivity == null && anchor != null && anchor.isAttachedToWindow()) {
+            View.OnAttachStateChangeListener cleanup = new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View view) { }
+                @Override public void onViewDetachedFromWindow(View view) {
+                    view.removeOnAttachStateChangeListener(this);
+                    if (dialog.isShowing()) dialog.dismiss();
+                }
+            };
+            anchor.addOnAttachStateChangeListener(cleanup);
+            dialog.setOnDismissListener(ignored -> anchor.removeOnAttachStateChangeListener(cleanup));
+        }
         Window win = dialog.getWindow();
         if (win != null) {
             win.setBackgroundDrawableResource(android.R.color.transparent);
@@ -367,7 +397,7 @@ public final class EmojiReactionDialog {
         bg.setCornerRadius(ZaloUi.px(context, 14));
         if (active) {
             bg.setColor(ZaloUi.accentColor(darkMode));
-            chip.setTextColor(0xFFFFFFFF);
+            chip.setTextColor(accentText(ZaloUi.accentColor(darkMode)));
         } else {
             bg.setColor(darkMode ? 0xFF1F2737 : 0xFFEEF3FA);
             chip.setTextColor(ZaloUi.secondaryText(darkMode));

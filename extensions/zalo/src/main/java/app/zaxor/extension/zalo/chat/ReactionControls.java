@@ -138,7 +138,7 @@ public final class ReactionControls {
                     picker != null && ctx != null)) {
                 boolean dark = ZaloUi.isDarkMode(ctx, picker);
                 boolean vi = ZaloEnv.isVietnamese(Patch.REACTION_CONTROLS, ctx);
-                EmojiReactionDialog.show(dialogContext(picker), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
+                EmojiReactionDialog.showAnchored(picker, dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
                 return;
             }
         } catch (Throwable failure) {
@@ -162,7 +162,7 @@ public final class ReactionControls {
 
     /**
      * Hooked at entry of {@code ReactionPickerContainerView}'s outside-tap dismissal hit test.
-     * Returns {@code true} when {@code event} lands inside our {@code + Emoji báº¥t ká»³} pill so
+     * Returns {@code true} when {@code event} lands inside our {@code + Emoji bất kỳ} pill so
      * Zalo's container does NOT dismiss the popup before the button's {@code OnClickListener} fires.
      */
     public static boolean isTouchOnCustomEmojiButton(ViewGroup container, MotionEvent event) {
@@ -213,7 +213,7 @@ public final class ReactionControls {
         }
     }
 
-    /** Attaches the Aurora "+ Emoji báº¥t ká»³" pill to any {@code ReactionPickerView} with a valid listener. */
+    /** Attaches the Aurora "+ Emoji bất kỳ" pill to any {@code ReactionPickerView} with a valid listener. */
     public static void onContextMenuPickerCreated(View picker) {
         if (!(picker instanceof ViewGroup)) return;
         try {
@@ -230,7 +230,7 @@ public final class ReactionControls {
             boolean vi = ZaloEnv.isVietnamese(Patch.REACTION_CONTROLS, context);
             TextView btn = new TextView(context);
             btn.setTag(BTN_TAG);
-            btn.setText(vi ? "âœ¨ + Emoji báº¥t ká»³" : "âœ¨ + Any emoji");
+            btn.setText(vi ? "✨ + Emoji bất kỳ" : "✨ + Any emoji");
             btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
             btn.setTypeface(Typeface.DEFAULT_BOLD);
             btn.setGravity(Gravity.CENTER);
@@ -323,7 +323,7 @@ public final class ReactionControls {
                 ZaxorLog.w(Patch.REACTION_CONTROLS, TAG, "reaction listener unavailable on picker");
                 return;
             }
-            EmojiReactionDialog.show(dialogContext(picker), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
+            EmojiReactionDialog.showAnchored(picker, dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.REACTION_CONTROLS, TAG, "openEmojiPicker failed", failure);
         }
