@@ -125,7 +125,7 @@ Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE
 
 ## License, Attribution & Acknowledgements
 
-Copyright © 2026 [k4z3x0r](https://github.com/k4z3x0r/kazexor-patches) and respective upstream contributors. Licensed under [GNU GPL-3.0-or-later](LICENSE) (preserving Morphe's §7(c) Project Name Restriction in [NOTICE](NOTICE); no KazeXor-specific §7(b)/(c) additional terms are imposed). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [docs/PROVENANCE_AUDIT.md](docs/PROVENANCE_AUDIT.md), [docs/LICENSE_COMPLIANCE.md](docs/LICENSE_COMPLIANCE.md), [docs/REMEDIATION_REPORT.md](docs/REMEDIATION_REPORT.md), and [docs/UPSTREAM.md](docs/UPSTREAM.md).
+Copyright © 2026 [k4z3x0r](https://github.com/k4z3x0r/kazexor-patches) and respective upstream contributors. Licensed under [GNU GPL-3.0-or-later](LICENSE) (see [component notices](docs/MORPHE_NOTICES.md) and [NOTICE](NOTICE) for the applicable upstream terms). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [docs/PROVENANCE_AUDIT.md](docs/PROVENANCE_AUDIT.md), [docs/LICENSE_COMPLIANCE.md](docs/LICENSE_COMPLIANCE.md), [docs/REMEDIATION_REPORT.md](docs/REMEDIATION_REPORT.md), and [docs/UPSTREAM.md](docs/UPSTREAM.md).
 
 ### Community Acknowledgements & Feature Inspiration
 

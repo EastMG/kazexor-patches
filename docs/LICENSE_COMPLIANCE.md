@@ -1,5 +1,7 @@
 # KazeXor Patches — License Compliance Report
 
+> 2026-12-20 · See [component notices](MORPHE_NOTICES.md) and the [Locket review](LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
+
 > **Repository License:** GNU General Public License v3.0 or later (`GPL-3.0-or-later`) — [`LICENSE`](../LICENSE)  
 > **Companion Notices:** [`NOTICE`](../NOTICE) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`docs/REDISTRIBUTION.md`](REDISTRIBUTION.md)
 

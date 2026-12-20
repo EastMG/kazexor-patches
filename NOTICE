@@ -28,9 +28,10 @@ KazeXor Patches (https://github.com/k4z3x0r/kazexor-patches) is licensed
 under the GNU General Public License version 3 or later (GPL-3.0-or-later).
 See LICENSE for the full license text.
 
-This repository imposes NO additional Section 7(b) or 7(c) restrictions
-beyond the GNU GPL-3.0 itself and the Morphe Project Name Restriction
-preserved verbatim above. See THIRD_PARTY_NOTICES.md and licenses/Liquid-Glass-Android-MIT.txt.
+KazeXor adds no project-specific restrictions under GPLv3 Section 7.
+The template notice above and the separate upstream notices below apply to
+their respective components. See THIRD_PARTY_NOTICES.md for attribution.
+Modified by KazeXor contributors on 2026-12-20. No endorsement is implied.
 The current bundle targets Zalo and Locket Widget. Entries for other apps
 are retained for historical attribution. The Locket review remains open.
 
@@ -164,3 +165,85 @@ KazeXor credits https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c040
 as an intermediate source for DriveBackupMicroGPatch.kt and ZaloMicroGSupport.java
 from zeldrisho/morphe-patches, and for the Java port of LiquidGlassView.java
 from QWEA0/Liquid-Glass-Android (MIT, Copyright (c) 2025-2026 pandadog).
+
+
+morphe-patches
+
+Morphe NOTICE
+
+https://github.com/MorpheApp/morphe-patches
+
+=============
+
+GPLv3 Section 7b: Preservation of User Notices
+
+All derivative works (source code and binaries) must include this
+NOTICE text and provide it to the software user.
+
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
+
+
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
+
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
+
+
+GPLv3 Section 7e: Declining Grant of Trademark Rights
+
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.
+
+
+morphe-patcher
+
+Morphe NOTICE
+
+https://github.com/MorpheApp/morphe-patcher
+
+=============
+
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
+
+
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
+
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
+
+
+GPLv3 Section 7e: Declining Grant of Trademark Rights
+
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.
+
+
+morphe-patches-gradle-plugin
+
+Morphe License
+==============
+
+This project is licensed under the GNU General Public License version 3 (GPLv3).
+You may obtain a copy of the full license text at:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+
+Additional Terms under Section 7
+--------------------------------
+
+
+7c. Project Name Restriction
+----------------------------
+This license does *not* permit the usage of the project name "Morphe".
+Derivative works must use their own completely different identity that is not related
+to or similar to the name "Morphe".

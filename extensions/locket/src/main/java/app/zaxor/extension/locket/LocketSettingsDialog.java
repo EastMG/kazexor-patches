@@ -267,6 +267,8 @@ public final class LocketSettingsDialog {
         root.addView(legalNotices, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        app.zaxor.aurora.AuroraLicenseNotices.addTo(activity, root, vi);
+
         // 3. Support Diagnostics Registration
         AuroraSupportCenterDialog.registerDiagnosticsProvider(
                 brand.appName,

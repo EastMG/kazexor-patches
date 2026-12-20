@@ -1,5 +1,7 @@
 # KazeXor Patches — Historical Provenance Audit
 
+> 2026-12-20 · See [component notices](MORPHE_NOTICES.md) and the [Locket review](LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
+
 > The December 18 findings describe an earlier tree. The [Locket review](LOCKET_PROVENANCE.md) supersedes earlier claims of independent implementation.
 
 > **Audit Date:** 2026-12-18 · **Baseline Commit:** `6b518e94` (`dev`) · **Machine-Readable Registry:** [`docs/provenance-registry.json`](provenance-registry.json)

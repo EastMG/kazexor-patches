@@ -6,7 +6,7 @@ import unittest
 import warnings
 from zipfile import ZipFile
 
-from check_locket_credits import BUNDLE_NOTICES, check, CREDITS
+from check_locket_credits import BUNDLE_NOTICES, check, CREDITS, MORPHE_FILES, ROOT
 
 
 class LocketCreditsTest(unittest.TestCase):
@@ -24,16 +24,43 @@ class LocketCreditsTest(unittest.TestCase):
         for name in BUNDLE_NOTICES:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.exists():
+            if name in MORPHE_FILES:
+                path.write_bytes((ROOT / name).read_bytes())
+            elif not path.exists():
                 path.write_text(name, encoding="utf8")
+        self.texts = [(self.root / name).read_bytes() for name in MORPHE_FILES]
+        with (self.root / "NOTICE").open("ab") as notice:
+            notice.write(b"\n".join(self.texts))
         self.pack(CREDITS)
 
-    def pack(self, credits, omit=None):
+    def pack(self, credits, omit=None, omit_runtime=None):
         with ZipFile(self.bundle, "w") as archive:
             for name in BUNDLE_NOTICES:
                 if name != omit:
                     archive.write(self.root / name, "META-INF/" + name)
-            archive.writestr("extensions/locket.mpe", b"dex\n" + "\n".join(credits).encode())
+            for app in ("locket", "zalo"):
+                text = b"".join(raw for raw in self.texts if (app, raw) != omit_runtime)
+                extra = "\n".join(credits).encode() if app == "locket" else b""
+                archive.writestr(f"extensions/{app}.mpe", b"dex\n" + text + extra)
+
+    def test_upstream_text_required_in_both_apps(self):
+        for app in ("locket", "zalo"):
+            for raw in self.texts:
+                self.pack(CREDITS, omit_runtime=(app, raw))
+                with self.assertRaisesRegex(ValueError, app + r"\.mpe"):
+                    check(self.root, self.bundle)
+
+    def test_reject_changed_upstream_text_even_if_packaged(self):
+        (self.root / next(iter(MORPHE_FILES))).write_bytes(b"replaced")
+        self.pack(CREDITS)
+        with self.assertRaisesRegex(ValueError, "mã băm"):
+            check(self.root, self.bundle)
+
+    def test_notice_must_include_upstream_text(self):
+        (self.root / "NOTICE").write_bytes("\n".join(CREDITS).encode())
+        self.pack(CREDITS)
+        with self.assertRaisesRegex(ValueError, "NOTICE thiếu"):
+            check(self.root, self.bundle)
 
     def test_bundle_notices(self):
         for name in BUNDLE_NOTICES:

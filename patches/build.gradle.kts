@@ -50,7 +50,8 @@ tasks {
     jar {
         into("META-INF") {
             from(rootProject.projectDir) {
-                include("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt")
+                include("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt",
+                    "licenses/morphe-*.txt")
             }
         }
     }

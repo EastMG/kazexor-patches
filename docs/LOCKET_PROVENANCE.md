@@ -72,3 +72,9 @@ Bản dựng phục vụ rà soát đóng gói LICENSE, NOTICE, THIRD_PARTY_NOTI
 [Báo cáo 99 phép đối chiếu](../engineering/2026-12-20-locket-chronology.md) lần theo 11 đường dẫn lịch sử và 22 tệp tại mốc viết lại. Dữ liệu dịch cũ đã được thay trong bản rà soát. Giữ nguyên phân loại UNVERIFIED và điều kiện kiểm tra trước khi phát hành.
 
 [Đối chiếu đầu và thân tệp](../engineering/2026-12-20-historical-headers.md) xác định 22 thẻ chỉ ghi nguồn trong thân tệp và hai dẫn chiếu trực tiếp đến bản sửa upstream.
+
+## Kết quả dựng lại ngày 20/12/2026
+
+[Bảng kết quả 375 bản](../engineering/release-rebuild-results.tsv) ghi commit, SHA-256 công bố và dựng lại, số mục, tệp khác biệt và việc có lưu mã băm từng mục hay không. Đã đối chiếu các thẻ GitHub và nhật ký dựng bằng Gradle ngoại tuyến với các phụ thuộc đã lưu. Tổng cộng 991.988 lượt mục trong MPP, không thiếu hoặc dư mục. Sáu bản chỉ khác trường Timestamp trong manifest. 369 bản còn khác LF và CRLF ở 1.558 lượt tệp văn bản. Không ghi nhận khác biệt nội dung DEX, MPE, class hoặc thư viện .so. Mã băm toàn gói khác bản công bố ở cả 375 bản. Có 365 bản lưu thêm mã băm từng mục khác biệt.
+
+Các phép so sánh này không chứng minh khả năng tải đủ phụ thuộc từ môi trường trống. Trong 375 MPP lịch sử, 113 gói có tệp giấy phép AndroidX Car App, 262 gói không có mục mang tên thông báo được tìm trong phép kiểm kê. Không gói nào có đầy đủ các tệp thông báo của [bản sửa hiện tại](MORPHE_NOTICES.md). Không thay đổi tài sản cũ hoặc kết luận về quyền phân phối chỉ từ tên tệp.

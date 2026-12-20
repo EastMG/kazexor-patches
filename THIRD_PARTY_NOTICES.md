@@ -1,5 +1,7 @@
 # Third-Party Notices
 
+> 2026-12-20 · See [component notices](docs/MORPHE_NOTICES.md) and the [Locket review](docs/LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
+
 KazeXor Patches is licensed under the **GNU General Public License v3.0 or later** ([`LICENSE`](LICENSE)).  
 The current bundle targets **Zalo and Locket Widget**. Entries for other applications document earlier releases. The [Locket source review](docs/LOCKET_PROVENANCE.md) remains open.
 
