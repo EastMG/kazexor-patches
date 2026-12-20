@@ -182,6 +182,7 @@ public final class MessageTranslator {
                 String text = MessageMenuRegistry.extractText(message);
                 Context safeCtx = context != null ? context : ZaloEnv.topActivity(null);
                 if (safeCtx == null) safeCtx = ZaloEnv.appContext(Patch.INLINE_MESSAGE_TRANSLATOR);
+                if (!isEnabled(safeCtx)) return true;
                 if (safeCtx != null && isTranslatableText(text)) {
                     Hits.inlineMessageTranslator();
                     final Context dialogCtx = safeCtx;
@@ -221,7 +222,7 @@ public final class MessageTranslator {
     }
 
     static void showDialog(Context context, String rawText, Executor executor, TranslationClient client) {
-        if (!isTranslatableText(rawText)) return;
+        if (!isEnabled(context) || !isTranslatableText(rawText)) return;
         Activity activity = ZaloEnv.topActivity(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         String text = rawText.trim();
@@ -332,13 +333,21 @@ public final class MessageTranslator {
                 }
                 resultView.setText(vi ? "Đang dịch..." : "Translating...");
                 executor.execute(() -> {
-                    if (requestSeq.get() != seq) return;
+                    if (requestSeq.get() != seq || activity.isFinishing() || activity.isDestroyed()) return;
+                    if (!isEnabled(activity)) {
+                        main.post(dialog::dismiss);
+                        return;
+                    }
                     // A prior request may have been limited while this one was queued.
                     TranslationResult res = retryAt > SystemClock.elapsedRealtime()
                             ? null : client.translate(sourceText, tl);
                     main.post(() -> {
                         if (requestSeq.get() != seq) return;
                         if (!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed()) return;
+                        if (!isEnabled(activity)) {
+                            dialog.dismiss();
+                            return;
+                        }
                         copyBtn.setEnabled(true);
                         if (res != null) {
                             latestResult[0] = res.text;

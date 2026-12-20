@@ -175,4 +175,60 @@ public class MessageBookmarkStorageTest {
             screen.pause().stop().destroy();
         }
     }
+
+    @Test public void fullVaultCannotSilentlyEvictEarlierBookmarks() throws Exception {
+        java.util.List<MessageBookmarks.Entry> all = new java.util.ArrayList<>();
+        for (int i = 0; i < MessageBookmarks.MAX_BOOKMARKS; i++) all.add(entry("chat" + i));
+        MessageBookmarks.saveAll(context, all);
+        drain();
+        File store = new File(context.getFilesDir(), "zaxor_bookmarks_accountA.json");
+        byte[] original = Files.readAllBytes(store.toPath());
+        assertFalse(MessageBookmarks.toggle(context, entry("new")));
+        drain();
+        assertArrayEquals(original, Files.readAllBytes(store.toPath()));
+        assertEquals(1, MessageBookmarks.countForChat(context, "chat1999"));
+        assertFalse(MessageBookmarks.toggle(context, entry("chat0")));
+        assertTrue(MessageBookmarks.toggle(context, entry("new")));
+    }
+
+    @Test public void utf8BudgetRejectsAdditionWithoutDroppingOlderEntries() throws Exception {
+        MessageBookmarks.saveAll(context, Collections.singletonList(entry("original")));
+        drain();
+        File store = new File(context.getFilesDir(), "zaxor_bookmarks_accountA.json");
+        byte[] original = Files.readAllBytes(store.toPath());
+        var huge = new MessageBookmarks.Entry("id", "chat", "", "ệ".repeat(1_200_000), 0, 0);
+        assertFalse(MessageBookmarks.toggle(context, huge));
+        drain();
+        assertArrayEquals(original, Files.readAllBytes(store.toPath()));
+        assertEquals(1, MessageBookmarks.countForChat(context, "original"));
+    }
+
+    @Test public void coldReadPreservesLongMessagesAndIdentity() throws Exception {
+        String text = "a".repeat(3999) + "🔥phần cuối";
+        String id = "x".repeat(161);
+        var longEntry = new MessageBookmarks.Entry(id, "chat", "sender", text, 1, 2);
+        assertTrue(MessageBookmarks.toggle(context, longEntry));
+        drain();
+        CoreUtility.i = "accountB";
+        MessageBookmarks.loadAll(context);
+        CoreUtility.i = "accountA";
+        var loaded = MessageBookmarks.loadAll(context).get(0);
+        assertEquals(text, loaded.text);
+        assertEquals(id, loaded.key);
+        assertFalse(MessageBookmarks.toggle(context, longEntry));
+    }
+
+    @Test public void damagedVaultCannotBeReplacedByAnUnrelatedToggle() throws Exception {
+        File store = new File(context.getFilesDir(), "zaxor_bookmarks_accountA.json");
+        File backup = new File(store.getPath() + ".bak");
+        Files.write(backup.toPath(), "prior backup".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        String raw = "[{\"key\":\"old\",\"text\":\"keep\"},false]";
+        Files.write(store.toPath(), raw.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        assertFalse(MessageBookmarks.toggle(context, entry("new")));
+        drain();
+        assertEquals(raw, new String(Files.readAllBytes(store.toPath()), java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals("prior backup", new String(Files.readAllBytes(backup.toPath()), java.nio.charset.StandardCharsets.UTF_8));
+        Files.write(store.toPath(), MessageBookmarks.serializeEntries(Collections.singletonList(entry("recovered"))).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals(1, MessageBookmarks.countForChat(context, "recovered"));
+    }
 }

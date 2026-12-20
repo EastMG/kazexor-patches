@@ -50,7 +50,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Unlimited private per-account local message bookmarks (never sent to Zalo servers, no 3-pin
+ * Bounded private per-account local message bookmarks (never sent to Zalo servers, no 3-pin
  * cap). Accessible from Message Long-Press Menu, Chat Info, and Zaxor Settings.
  */
 public final class MessageBookmarks {
@@ -104,22 +104,15 @@ public final class MessageBookmarks {
 
         public static Entry fromMap(Map<?, ?> obj) {
             if (obj == null) return null;
-            String key = clamp(asString(obj.get("key")), 160);
-            String text = clamp(asString(obj.get("text")), 4000);
+            String key = asString(obj.get("key"));
+            String text = asString(obj.get("text"));
             if (key.isEmpty() || text.isEmpty()) return null;
-            return new Entry(
-                key,
-                clamp(asString(obj.get("convId")), 160),
-                clamp(asString(obj.get("sender")), 160),
-                text,
-                asLong(obj.get("ts")),
-                asLong(obj.get("savedAt"))
-            );
-        }
-
-        private static String clamp(String s, int maxLen) {
-            if (s == null) return "";
-            return s.length() > maxLen ? s.substring(0, maxLen) : s;
+            if ((obj.containsKey("convId") && !(obj.get("convId") instanceof String))
+                    || (obj.containsKey("sender") && !(obj.get("sender") instanceof String))
+                    || (obj.containsKey("ts") && !(obj.get("ts") instanceof Number))
+                    || (obj.containsKey("savedAt") && !(obj.get("savedAt") instanceof Number))) return null;
+            return new Entry(key, asString(obj.get("convId")), asString(obj.get("sender")),
+                    text, asLong(obj.get("ts")), asLong(obj.get("savedAt")));
         }
 
         private static String asString(Object v) {
@@ -148,20 +141,27 @@ public final class MessageBookmarks {
     }
 
     public static List<Entry> parseEntries(String raw) {
-        List<Entry> out = new ArrayList<>();
-        if (raw == null || raw.trim().isEmpty()) return out;
+        List<Entry> parsed = validatedEntries(raw);
+        return parsed == null ? new ArrayList<>() : parsed;
+    }
+
+    // An unreadable snapshot is not an empty vault. Never write back a partially parsed list.
+    private static List<Entry> validatedEntries(String raw) {
+        if (raw == null || raw.isEmpty()) return null;
         try {
-            List<Object> arr = SimpleJson.parseArray(raw);
-            int limit = Math.min(arr.size(), MAX_BOOKMARKS);
-            for (int i = 0; i < limit; i++) {
-                Object item = arr.get(i);
-                if (item instanceof Map) {
-                    Entry e = Entry.fromMap((Map<?, ?>) item);
-                    if (e != null) out.add(e);
-                }
+            List<Object> input = SimpleJson.parseArray(raw);
+            if (input.size() > MAX_BOOKMARKS) return null;
+            List<Entry> parsed = new ArrayList<>(input.size());
+            for (Object item : input) {
+                if (!(item instanceof Map)) return null;
+                Entry entry = Entry.fromMap((Map<?, ?>) item);
+                if (entry == null) return null;
+                parsed.add(entry);
             }
-        } catch (Exception ignored) { }
-        return out;
+            return parsed;
+        } catch (SimpleJson.ParseException malformed) {
+            return null;
+        }
     }
 
     public static List<Entry> filterEntries(List<Entry> all, String convIdFilter, String query) {
@@ -194,7 +194,8 @@ public final class MessageBookmarks {
     public static List<Entry> loadAll(Context context) {
         if (context == null) return new ArrayList<>();
         synchronized (LOCK) {
-            return loadLocked(context, accountSuffix());
+            List<Entry> entries = loadLocked(context, accountSuffix());
+            return entries == null ? new ArrayList<>() : entries;
         }
     }
 
@@ -205,43 +206,24 @@ public final class MessageBookmarks {
         if (queued != null) return new ArrayList<>(queued);
         if (f.equals(cachedFile) && cachedEntries != null) return new ArrayList<>(cachedEntries);
         List<Entry> loaded = new ArrayList<>();
-        if (f.isFile() && f.length() > 0L) {
-            if (f.length() > 8L * 1024L * 1024L) {
-                backupCorruptFile(f);
-            } else {
-                try (FileInputStream in = new FileInputStream(f)) {
-                    byte[] data = new byte[(int) f.length()];
-                    int read = 0;
-                    while (read < data.length) {
-                        int n = in.read(data, read, data.length - read);
-                        if (n < 0) break;
-                        read += n;
-                    }
-                    String raw = new String(data, 0, read, StandardCharsets.UTF_8);
-                    loaded = parseEntries(raw);
-                    if (loaded.isEmpty() && raw.trim().length() > 2) {
-                        backupCorruptFile(f);
-                    }
-                } catch (Exception failure) {
-                    ZaxorLog.swallowedOnce(Patch.MESSAGE_BOOKMARKS, TAG, "load bookmarks failed", failure);
-                }
+        if (f.exists()) {
+            long size = f.length();
+            if (!f.isFile() || size <= 0 || size > 8L * 1024L * 1024L) return null;
+            try (java.io.DataInputStream in = new java.io.DataInputStream(new FileInputStream(f))) {
+                byte[] bytes = new byte[(int) size];
+                in.readFully(bytes);
+                if (in.read() != -1) return null;
+                String raw = StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString();
+                loaded = validatedEntries(raw);
+                if (loaded == null) return null;
+            } catch (java.io.IOException | SecurityException failure) {
+                ZaxorLog.w(Patch.MESSAGE_BOOKMARKS, TAG, "bookmark storage unavailable");
+                return null;
             }
         }
         cachedFile = f;
         cachedEntries = new ArrayList<>(loaded);
         return loaded;
-    }
-
-    private static void backupCorruptFile(File f) {
-        try {
-            File bak = new File(f.getParentFile(), f.getName() + ".bak");
-            if (bak.exists()) {
-                //noinspection ResultOfMethodCallIgnored
-                bak.delete();
-            }
-            //noinspection ResultOfMethodCallIgnored
-            f.renameTo(bak);
-        } catch (Throwable ignored) { }
     }
 
     public static void saveAll(Context context, List<Entry> entries) {
@@ -254,16 +236,17 @@ public final class MessageBookmarks {
 
     private interface Completion { void finish(boolean success); }
 
-    private static void saveLocked(File target, List<Entry> entries, Completion completion) {
-        List<Entry> bounded = new ArrayList<>(entries == null ? java.util.Collections.emptyList() : entries);
-        if (bounded.size() > MAX_BOOKMARKS) bounded.subList(MAX_BOOKMARKS, bounded.size()).clear();
-        byte[] encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
-        while (encoded.length > MAX_STORE_BYTES && !bounded.isEmpty()) {
-            int keep = bounded.size() - Math.max(1, bounded.size() / 4);
-            bounded.subList(keep, bounded.size()).clear();
-            encoded = serializeEntries(bounded).getBytes(StandardCharsets.UTF_8);
+    private static boolean saveLocked(File target, List<Entry> entries, Completion completion) {
+        if (entries == null || entries.size() > MAX_BOOKMARKS) return false;
+        for (Entry entry : entries) {
+            if (entry == null || entry.key.isEmpty() || entry.text.isEmpty()
+                    || entry.text.length() > MAX_STORE_BYTES) return false;
         }
-        enqueueLocked(target, bounded, encoded, completion);
+        List<Entry> snapshot = new ArrayList<>(entries);
+        byte[] encoded = serializeEntries(snapshot).getBytes(StandardCharsets.UTF_8);
+        if (encoded.length > MAX_STORE_BYTES) return false;
+        enqueueLocked(target, snapshot, encoded, completion);
+        return true;
     }
 
     private static void enqueueLocked(File target, List<Entry> snapshot, byte[] bytes, Completion completion) {
@@ -322,19 +305,24 @@ public final class MessageBookmarks {
         return toggle(context, entry, accountSuffix(), null);
     }
 
-    private interface ToggleResult { void finish(boolean success, boolean added); }
+    private interface ToggleResult { void finish(boolean success, boolean added, boolean full); }
 
     private static boolean toggle(Context context, Entry entry, String suffix, ToggleResult result) {
         if (context == null || entry == null || entry.key.isEmpty() || suffix == null) return false;
         synchronized (LOCK) {
             List<Entry> list = loadLocked(context, suffix);
+            if (list == null) {
+                if (result != null) result.finish(false, false, false);
+                return false;
+            }
             boolean added = !list.removeIf(e -> entry.key.equals(e.key) && entry.convId.equals(e.convId));
             if (added) list.add(0, entry);
-            saveLocked(storeFile(context, suffix), list, success -> {
-                if (result != null) result.finish(success, added);
+            boolean queued = saveLocked(storeFile(context, suffix), list, success -> {
+                if (result != null) result.finish(success, added, false);
                 if (success && added) Hits.messageBookmarks();
             });
-            return added;
+            if (!queued && result != null) result.finish(false, added, true);
+            return queued && added;
         }
     }
 
@@ -346,8 +334,12 @@ public final class MessageBookmarks {
         if (context == null || key == null || key.isEmpty() || suffix == null) return;
         synchronized (LOCK) {
             List<Entry> list = loadLocked(context, suffix);
+            if (list == null) {
+                if (completion != null) completion.finish(false);
+                return;
+            }
             if (list.removeIf(e -> key.equals(e.key) && (chat == null || chat.equals(e.convId)))) {
-                saveLocked(storeFile(context, suffix), list, completion);
+                if (!saveLocked(storeFile(context, suffix), list, completion) && completion != null) completion.finish(false);
             }
         }
     }
@@ -374,23 +366,10 @@ public final class MessageBookmarks {
         if (raw.length() > MAX_STORE_BYTES) return;
         String owner = accountSuffix();
         if (owner == null) return;
-        try {
-            List<Object> input = SimpleJson.parseArray(raw);
-            if (input.size() > MAX_BOOKMARKS) return;
-            List<Entry> validated = new ArrayList<>();
-            for (Object item : input) {
-                if (!(item instanceof Map)) return;
-                Entry entry = Entry.fromMap((Map<?, ?>) item);
-                if (entry == null) return;
-                validated.add(entry);
-            }
-            if (serializeEntries(validated).getBytes(StandardCharsets.UTF_8).length <= MAX_STORE_BYTES) {
-                synchronized (LOCK) {
-                    if (owner.equals(accountSuffix())) saveLocked(storeFile(context, owner), validated, null);
-                }
-            }
-        } catch (SimpleJson.ParseException ignored) {
-            // A malformed backup must not act as a request to clear the vault.
+        List<Entry> validated = validatedEntries(raw);
+        if (validated == null) return;
+        synchronized (LOCK) {
+            if (owner.equals(accountSuffix())) saveLocked(storeFile(context, owner), validated, null);
         }
     }
 
@@ -422,6 +401,7 @@ public final class MessageBookmarks {
                 if (itemId != MENU_ITEM_ID) return false;
                 Context safeCtx = context != null ? context : ZaloEnv.topActivity(null);
                 if (safeCtx == null) safeCtx = ZaloEnv.appContext(Patch.MESSAGE_BOOKMARKS);
+                if (!isEnabled(safeCtx)) return true;
                 if (safeCtx != null) {
                     String text = MessageMenuRegistry.extractText(message);
                     if (text != null && !text.trim().isEmpty()) {
@@ -440,9 +420,12 @@ public final class MessageBookmarks {
                             return true;
                         }
                         Entry entry = new Entry(key, convId, sender, text.trim(), ts, System.currentTimeMillis());
-                        toggle(safeCtx, entry, suffix, (success, added) -> main.post(() -> {
+                        toggle(safeCtx, entry, suffix, (success, added, full) -> main.post(() -> {
                             if (!suffix.equals(accountSuffix())) return;
-                            String msg = !success
+                            String msg = full
+                                ? (vi ? "Kho đã đầy hoặc tin quá dài. Dấu cũ được giữ nguyên."
+                                        : "Vault full or message too long. Existing bookmarks were kept.")
+                                : !success
                                 ? (vi ? "Không thể cập nhật dấu trang" : "Could not update bookmarks")
                                 : added ? (vi ? "Đã lưu vào Kho tin nhắn đánh dấu" : "Saved to Message Bookmarks")
                                 : (vi ? "Đã gỡ khỏi Kho tin nhắn đánh dấu" : "Removed from Message Bookmarks");
@@ -562,6 +545,11 @@ public final class MessageBookmarks {
             List<Entry> snapshot;
             synchronized (LOCK) {
                 snapshot = loadLocked(activity, owner);
+            }
+            if (snapshot == null) {
+                results.addView(ZaloUi.text(activity, vi ? "Không đọc được kho. Dữ liệu gốc được giữ nguyên."
+                        : "Could not read bookmarks. The original file was kept.", darkMode));
+                return;
             }
             List<Entry> items = filterEntries(snapshot, convIdFilter, search.getText().toString());
             if (items.isEmpty()) {

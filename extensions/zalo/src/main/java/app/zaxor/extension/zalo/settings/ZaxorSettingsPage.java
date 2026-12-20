@@ -5396,10 +5396,10 @@ public final class ZaxorSettingsPage {
         LinearLayout group = ZaloUi.linkedRows(list, context, darkMode);
         boolean enabled = prefs.getBoolean(ZaxorPrefs.MESSAGE_BOOKMARKS, true);
         View[] childRef = new View[1];
-        String label = vietnamese ? "Đánh dấu tin nhắn cục bộ (không giới hạn)" : "Local message bookmarks (unlimited)";
+        String label = vietnamese ? "Đánh dấu tin nhắn cục bộ" : "Local message bookmarks";
         String note = vietnamese
-            ? "Nhấn giữ tin nhắn để lưu dấu cục bộ (không báo đối phương, không giới hạn 3 ghim)"
-            : "Long-press messages to bookmark privately on-device with no 3-pin cap";
+            ? "Nhấn giữ để lưu riêng trên máy. Mỗi tài khoản lưu tối đa 2.000 tin và 3.500.000 byte. Khi đầy, kho giữ nguyên các dấu cũ."
+            : "Long-press to save privately on this device. Each account can store up to 2,000 bookmarks and 3,500,000 bytes. A full vault keeps existing bookmarks.";
         View master = ZaloUi.toggleRow(group, context, label, "pin", enabled, darkMode,
             (b, checked) -> {
                 prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_BOOKMARKS, checked).apply();

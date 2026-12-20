@@ -137,4 +137,23 @@ public class MessageTranslationDialogTest {
         assertNotNull(find(root, "ok", "ok"));
         next.dismiss();
     }
+
+    @Test public void destroyedHostDoesNotSendQueuedMessage() {
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) -> {
+            throw new AssertionError("A closed screen must not send a queued message");
+        });
+        screen.pause().stop().destroy();
+        screen = Robolectric.buildActivity(Activity.class).setup();
+        calls.remove().run();
+    }
+
+    @Test public void disablingTranslationCancelsPreviouslyQueuedText() {
+        MessageTranslator.showDialog(screen.get(), "sample", calls::add, (text, language) -> {
+            throw new AssertionError("Disabled translation must not send a queued message");
+        });
+        app.zaxor.extension.zalo.settings.ZaxorPrefs.of(screen.get()).edit()
+                .putBoolean(app.zaxor.extension.zalo.settings.ZaxorPrefs.INLINE_TRANSLATOR, false).commit();
+        calls.remove().run();
+        ShadowDialog.getLatestDialog().dismiss();
+    }
 }

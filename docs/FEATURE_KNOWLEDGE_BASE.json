@@ -14805,7 +14805,7 @@
       "packageName": "com.zing.zalo",
       "targetVersion": "26.12.01",
       "kazexorPatchName": "CRM Contact Notes, Bookmarks, Reminders & Drafts",
-      "functionalSpecification": "Stores searchable offline CRM notes per contact, Group Focus Digest & VN Money Tally, unlimited local message bookmarks, per-chat local follow-up reminders, and auto-saved composer drafts.",
+      "functionalSpecification": "Stores searchable offline CRM notes per contact, Group Focus Digest & VN Money Tally, local message bookmarks (up to 2,000 entries and 3.5 MB per account), per-chat local follow-up reminders, and auto-saved composer drafts.",
       "defaultEnabledInMorphe": true,
       "localOrServerClassification": "LOCAL_CLIENT_RUNTIME",
       "securityAuthorizationAssessment": "COMPLIANT_SECTION_22_NON_ROOT",
