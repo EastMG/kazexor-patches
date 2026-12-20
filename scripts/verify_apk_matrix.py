@@ -4,23 +4,26 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 
 def verify(log, patches, device_api=None):
+    log = log.replace("\r\n", "\n")
     targets = re.findall(r"Filtering patches for (\S+) v(\S+)\.\.\.", log)
     if len(targets) != 1 or "INFO: Saved to " not in log:
         raise ValueError("Nhật ký không hoàn chỉnh hoặc vá thất bại")
     package, version = targets[0]
-    for error in re.findall(r"^ERROR: (.*)$", log, re.M):
+    split_warning = False
+    for level, error in re.findall(r"^(ERROR|SEVERE): (.*)$", log, re.M):
         # Xem docs/APK_SOURCE_VERIFICATION.md. Chỉ chấp nhận đúng biến thể đã biết.
-        if (package == "com.zing.zalo" and version == "26.12.01"
+        if (level == "ERROR" and package == "com.zing.zalo" and version == "26.12.01"
                 and "Merging split APK bundle" in log
                 and error.startswith("AppTarget '26.12.01' of Zalo declares minSdk = 26, "
                                      "but the APK declares minSdkVersion 32,")):
             if device_api is None or device_api < 32:
                 raise ValueError("Bộ split Zalo này yêu cầu API 32. Cần chỉ rõ --device-api phù hợp.")
-            print("Cảnh báo: bộ split Zalo yêu cầu API 32. Chưa kiểm chứng bản phổ thông API 26.")
+            split_warning = True
         else:
             raise ValueError(f"{package} {version}: Morphe báo lỗi. Xem nhật ký cục bộ.")
     expected = {
@@ -36,10 +39,15 @@ def verify(log, patches, device_api=None):
     if set(applied) != expected or len(applied) != len(expected):
         raise ValueError(f"{package} {version}: cần {len(expected)}, nhận {len(applied)}, "
                          f"thiếu {sorted(expected - set(applied))}, dư {sorted(set(applied) - expected)}")
+    if split_warning:
+        print("Cảnh báo: bộ split Zalo yêu cầu API 32. Chưa kiểm chứng bản phổ thông API 26.", file=sys.stderr)
     return package, version, len(expected)
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device-api", type=int)
     parser.add_argument("--cli", type=Path, required=True)

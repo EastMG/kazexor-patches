@@ -137,7 +137,7 @@ internal val reactionControlsPatch = patch {
         bakeStringStub(REACTION_CONTROLS, "bakedListenerDismissMethod", dismissMethod)
         bakeStringStub(REACTION_CONTROLS, "bakedListenerExpandMethod", expandMethod)
 
-        // Hook ReactionPickerContainerView's hit-test method so tapping the "+ Emoji bất kỳ" button
+        // Hook ReactionPickerContainerView's hit-test method so tapping the "+ Emoji báº¥t ká»³" button
         // below the reaction bubble is NOT treated as an outside tap that immediately dismisses the picker.
         val containerCls = mutableClassDefBy(ZALO_REACTION_PICKER_CONTAINER_VIEW)
         val containerHitTest = containerCls.methods.single { m ->
@@ -249,11 +249,9 @@ internal val reactionControlsPatch = patch {
             registeredHooks.add(expandGateMethod)
         }
 
-        // Redirect native '+' expand-reaction listener calls inside ReactionPickerView through
-        // ReactionControls.onNativeExpandListenerCall(listener, source) with zero extra registers
-        // so tapping '+' opens Aurora's free arbitrary emoji picker instead of hitting Zalo's
-        // server-side zStyle paywall/no-op gate.
+        // Truyền trực tiếp khung nhận thao tác để không nhầm cửa sổ chat và bong bóng.
         if (expandMethod.isNotEmpty()) {
+            var redirects = 0
             for (m in pickerMutableCls.methods) {
                 val insns = m.implementation?.instructions?.toList() ?: continue
                 var patched = false
@@ -266,21 +264,28 @@ internal val reactionControlsPatch = patch {
                     if (ref.definingClass != listenerType || ref.name != expandMethod ||
                         ref.returnType != "V" || ref.parameterTypes.map(CharSequence::toString) != listOf("Ljava/lang/String;")
                     ) continue
-                    val call = when (ins) {
-                        is FiveRegisterInstruction -> "invoke-static {v${ins.registerC}, v${ins.registerD}}"
-                        is RegisterRangeInstruction -> "invoke-static/range {v${ins.startRegister} .. v${ins.startRegister + 1}}"
-                        else -> continue
+                    check(m.name == "onTouchEvent" && !AccessFlags.STATIC.isSet(m.accessFlags) &&
+                        m.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/MotionEvent;") &&
+                        m.returnType == "Z" && m.implementation!!.registerCount <= 16
+                    ) { "Unexpected reaction picker dispatch in ${m.name}" }
+                    val args = when (ins) {
+                        is FiveRegisterInstruction -> "v${ins.registerC}, v${ins.registerD}"
+                        is RegisterRangeInstruction -> "v${ins.startRegister}, v${ins.startRegister + 1}"
+                        else -> error("Unsupported reaction picker invocation")
                     }
                     m.replaceInstruction(
                         idx,
-                        "$call, $REACTION_CONTROLS->onNativeExpandListenerCall(Ljava/lang/Object;Ljava/lang/String;)V",
+                        "invoke-static {p0, $args}, $REACTION_CONTROLS->onNativeExpandListenerCall" +
+                            "(Landroid/view/ViewGroup;Ljava/lang/Object;Ljava/lang/String;)V",
                     )
+                    redirects++
                     patched = true
                 }
                 if (patched && m !in registeredHooks) {
                     registeredHooks.add(m)
                 }
             }
+            check(redirects == 1) { "Expected one reaction picker dispatch, found $redirects" }
         }
 
         registerHooks(PatchId.REACTION_CONTROLS, *registeredHooks.toTypedArray())

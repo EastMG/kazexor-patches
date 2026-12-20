@@ -1,3 +1,5 @@
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import unittest
 
 from verify_apk_matrix import verify
@@ -20,7 +22,14 @@ class MatrixTest(unittest.TestCase):
         for api in (None, 26, 31):
             with self.assertRaises(ValueError):
                 verify(log, patches, api)
-        self.assertEqual(verify(log, patches, 32)[2], 1)
+        warning = io.StringIO()
+        with io.TextIOWrapper(io.BytesIO(), encoding="cp1252") as output:
+            with redirect_stdout(output), redirect_stderr(warning):
+                self.assertEqual(verify(log, patches, 32)[2], 1)
+            self.assertEqual(output.tell(), 0)
+        self.assertIn("Cảnh báo", warning.getvalue())
+        with self.assertRaises(ValueError):
+            verify(log.replace("ERROR:", "SEVERE:"), patches, 35)
         with self.assertRaises(ValueError):
             verify(log + "\nERROR: unrelated", patches, 35)
 
@@ -30,9 +39,12 @@ class MatrixTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "com[.]locket[.]Locket 2[.]6[.]2: .*áp dụng 0"):
             verify(log, self.patches)
 
+    def test_windows_line_endings(self):
+        self.assertEqual(verify(self.log.replace("\n", "\r\n"), self.patches), ("test.app", "1.0", 1))
+
     def test_rejects_drift(self):
         for log in (self.log.replace("v1.0", "v2.0"), self.log.replace("Applied: A", "Applied: B"),
-                    self.log + "\nINFO: Applied: A", self.log + "\nERROR: failed",
+                    self.log + "\nINFO: Applied: A", self.log + "\nERROR: failed", self.log + "\nSEVERE: failed",
                     self.log.split("Saved")[0]):
             with self.subTest(log=log), self.assertRaises(ValueError):
                 verify(log, self.patches)

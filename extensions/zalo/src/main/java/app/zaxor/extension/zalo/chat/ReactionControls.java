@@ -15,7 +15,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.TextView;
 
-import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -45,7 +44,6 @@ public final class ReactionControls {
     private static final int UNICODE_REACTION_TYPE = 100;
     private static final String DEFAULT_SOURCE = "csc_msg_bubble";
     private static volatile Method setMeasuredDimensionMethod;
-    private static volatile WeakReference<ViewGroup> lastActivePicker = new WeakReference<>(null);
 
     private ReactionControls() { }
 
@@ -130,10 +128,9 @@ public final class ReactionControls {
      * taps the native '+' button. Routes directly to Aurora's free arbitrary emoji picker when
      * enabled, and falls back cleanly to Zalo's original listener method otherwise.
      */
-    public static void onNativeExpandListenerCall(Object listener, String source) {
+    public static void onNativeExpandListenerCall(ViewGroup picker, Object listener, String source) {
         if (listener == null) return;
         try {
-            ViewGroup picker = lastActivePicker != null ? lastActivePicker.get() : null;
             Context ctx = picker != null ? picker.getContext() : null;
             if (shouldRedirectNativeExpandToCustomEmoji(
                     ctx != null && isReactionBarHidden(ctx),
@@ -141,7 +138,7 @@ public final class ReactionControls {
                     picker != null && ctx != null)) {
                 boolean dark = ZaloUi.isDarkMode(ctx, picker);
                 boolean vi = ZaloEnv.isVietnamese(Patch.REACTION_CONTROLS, ctx);
-                EmojiReactionDialog.show(ctx, dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
+                EmojiReactionDialog.show(dialogContext(picker), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
                 return;
             }
         } catch (Throwable failure) {
@@ -165,7 +162,7 @@ public final class ReactionControls {
 
     /**
      * Hooked at entry of {@code ReactionPickerContainerView}'s outside-tap dismissal hit test.
-     * Returns {@code true} when {@code event} lands inside our {@code + Emoji bất kỳ} pill so
+     * Returns {@code true} when {@code event} lands inside our {@code + Emoji báº¥t ká»³} pill so
      * Zalo's container does NOT dismiss the popup before the button's {@code OnClickListener} fires.
      */
     public static boolean isTouchOnCustomEmojiButton(ViewGroup container, MotionEvent event) {
@@ -206,9 +203,6 @@ public final class ReactionControls {
     public static void onReactionPickerCreated(View picker) {
         if (picker == null) return;
         try {
-            if (picker instanceof ViewGroup) {
-                lastActivePicker = new WeakReference<>((ViewGroup) picker);
-            }
             if (isReactionBarHidden(picker.getContext())) {
                 picker.setVisibility(View.GONE);
                 return;
@@ -219,7 +213,7 @@ public final class ReactionControls {
         }
     }
 
-    /** Attaches the Aurora "+ Emoji bất kỳ" pill to any {@code ReactionPickerView} with a valid listener. */
+    /** Attaches the Aurora "+ Emoji báº¥t ká»³" pill to any {@code ReactionPickerView} with a valid listener. */
     public static void onContextMenuPickerCreated(View picker) {
         if (!(picker instanceof ViewGroup)) return;
         try {
@@ -236,7 +230,7 @@ public final class ReactionControls {
             boolean vi = ZaloEnv.isVietnamese(Patch.REACTION_CONTROLS, context);
             TextView btn = new TextView(context);
             btn.setTag(BTN_TAG);
-            btn.setText(vi ? "✨ + Emoji bất kỳ" : "✨ + Any emoji");
+            btn.setText(vi ? "âœ¨ + Emoji báº¥t ká»³" : "âœ¨ + Any emoji");
             btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
             btn.setTypeface(Typeface.DEFAULT_BOLD);
             btn.setGravity(Gravity.CENTER);
@@ -309,6 +303,18 @@ public final class ReactionControls {
         }
     }
 
+    static Context dialogContext(ViewGroup picker) {
+        Context context = picker.getContext();
+        if (EmojiReactionDialog.resolveHostActivity(context) != null) return context;
+        // Một số khung bong bóng dùng ngữ cảnh ứng dụng dù cửa sổ có Activity.
+        for (ViewParent parent = picker.getParent(); parent instanceof View;
+             parent = parent.getParent()) {
+            Context candidate = ((View) parent).getContext();
+            if (EmojiReactionDialog.resolveHostActivity(candidate) != null) return candidate;
+        }
+        return context;
+    }
+
     private static void openEmojiPicker(ViewGroup picker, boolean dark, boolean vi) {
         try {
             Method getListener = ZaloReflectCache.findMethod(picker.getClass(), "getListener");
@@ -317,7 +323,7 @@ public final class ReactionControls {
                 ZaxorLog.w(Patch.REACTION_CONTROLS, TAG, "reaction listener unavailable on picker");
                 return;
             }
-            EmojiReactionDialog.show(picker.getContext(), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
+            EmojiReactionDialog.show(dialogContext(picker), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.REACTION_CONTROLS, TAG, "openEmojiPicker failed", failure);
         }
