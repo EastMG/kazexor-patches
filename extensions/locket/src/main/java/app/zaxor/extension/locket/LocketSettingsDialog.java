@@ -341,7 +341,7 @@ public final class LocketSettingsDialog {
                     hasPin ? (vi ? "Đã đặt mã PIN" : "PIN configured") : (vi ? "Chưa đặt mã PIN" : "No PIN set"),
                     vi ? "Khóa PIN Locket" : "Locket Lock PIN",
                     hasPin ? "PIN" : "OFF",
-                    v -> LocketAppLock.promptSetPin(activity)
+                    v -> LocketAppLock.promptSetPin(activity, rebuildAll)
             ));
         }
 
@@ -555,6 +555,11 @@ public final class LocketSettingsDialog {
                 card.addView(badge);
 
                 card.setOnClickListener(v -> {
+                    if (f == LocketPatchFeature.APP_LOCK && !LocketSettings.isEnabled(f)
+                            && LocketSettings.getLockPin().isEmpty()) {
+                        LocketAppLock.promptSetPin(activity, rebuildAll);
+                        return;
+                    }
                     LocketSettings.setEnabled(f, !LocketSettings.isEnabled(f));
                     LocketRuntime.applyWindowPreferences(activity);
                     LocketViewfinderOverlay.syncForActivity(activity);
