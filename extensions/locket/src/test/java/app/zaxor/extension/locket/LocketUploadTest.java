@@ -7,6 +7,8 @@ package app.zaxor.extension.locket;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.nio.file.Files;
 import java.util.Random;
 import org.junit.After;
 import org.junit.Before;
@@ -119,6 +121,46 @@ public class LocketUploadTest {
         BrokenStream stream = new BrokenStream();
         assertFalse(LocketHooks.compressUploadBitmapWithPolicy(image, Bitmap.CompressFormat.JPEG, 83, stream));
         assertEquals(1, stream.writes);
+    }
+
+    @Test public void retryRejectsEmptyAndTruncatedJpegWithoutTouchingSource() throws Exception {
+        File cache = File.createTempFile("upload", ".jpg");
+        try {
+            assertFalse(LocketHooks.hasUploadCache(cache));
+            Bitmap photo = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
+            byte[] jpeg = encode(photo, Bitmap.CompressFormat.JPEG, 83, true);
+            Files.write(cache.toPath(), jpeg);
+            assertTrue(LocketHooks.hasUploadCache(cache));
+            byte[] partial = java.util.Arrays.copyOf(jpeg, jpeg.length / 2);
+            Files.write(cache.toPath(), partial);
+            assertFalse(LocketHooks.hasUploadCache(cache));
+            assertArrayEquals(partial, Files.readAllBytes(cache.toPath()));
+            jpeg[0] = 0;
+            Files.write(cache.toPath(), jpeg);
+            assertFalse(LocketHooks.hasUploadCache(cache));
+        } finally {
+            Files.deleteIfExists(cache.toPath());
+        }
+        assertFalse(LocketHooks.hasUploadCache(cache));
+    }
+
+    @Test public void disabledJpegOptionsAndOtherFormatsKeepHostCacheBehavior() throws Exception {
+        File jpeg = File.createTempFile("upload", ".jpg");
+        File webp = File.createTempFile("upload", ".webp");
+        try {
+            assertTrue(LocketHooks.hasUploadCache(webp));
+            LocketSettings.setMasterPaused(true);
+            assertTrue(LocketHooks.hasUploadCache(jpeg));
+            LocketSettings.setMasterPaused(false);
+            LocketSettings.setEnabled(HQ_MEDIA, false);
+            assertTrue(LocketHooks.hasUploadCache(jpeg));
+            LocketSettings.markApplied(EXIF_SCRUBBER.id);
+            LocketSettings.setEnabled(EXIF_SCRUBBER, true);
+            assertFalse(LocketHooks.hasUploadCache(jpeg));
+        } finally {
+            Files.deleteIfExists(jpeg.toPath());
+            Files.deleteIfExists(webp.toPath());
+        }
     }
 
     private enum HostFormat {

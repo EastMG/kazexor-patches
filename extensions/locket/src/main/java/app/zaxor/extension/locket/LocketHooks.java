@@ -17,7 +17,10 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import java.io.File;
+import java.io.IOException;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
 import java.util.Calendar;
 import java.util.Map;
 
@@ -279,6 +282,22 @@ public final class LocketHooks {
 
     public static boolean shouldEnableGhostMode() {
         return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
+    }
+
+    public static boolean hasUploadCache(File file) {
+        if (!file.exists()) return false;
+        if (!file.getName().endsWith(".jpg") || (!LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA)
+                && !LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER))) return true;
+        // The host writes these JPEGs with Bitmap.compress and atomically replaces cache misses.
+        // Never delete the file here: another worker may have replaced it since the lookup.
+        try (RandomAccessFile input = new RandomAccessFile(file, "r")) {
+            long size = input.length();
+            if (size <= 4 || input.readUnsignedShort() != 0xffd8) return false;
+            input.seek(size - 2);
+            return input.readUnsignedShort() == 0xffd9;
+        } catch (IOException | SecurityException unavailable) {
+            return false;
+        }
     }
 
     public static String uploadCachePrefix(Object format) {

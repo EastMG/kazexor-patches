@@ -260,6 +260,22 @@ internal fun BytecodePatchContext.installJpegCompressionAndExifHook() {
                 (append as ReferenceInstruction).reference.toString() == "$builder->append(Ljava/lang/Object;)$builder" &&
                 init.registerD == reg && append.registerC == init.registerC
             ) { "Unexpected Locket upload cache key layout" }
+            // Only replace the encoded-file lookup immediately after File(parent, cacheName).
+            val lookup = insns.indices.singleOrNull { i ->
+                i > prefix && insns[i].opcode == Opcode.INVOKE_VIRTUAL &&
+                    (insns[i] as? ReferenceInstruction)?.reference.toString() == "Ljava/io/File;->exists()Z"
+            } ?: error("Unexpected Locket upload cache lookup")
+            val exists = insns[lookup] as FiveRegisterInstruction
+            val fileInit = insns[lookup - 1]
+            check(fileInit is FiveRegisterInstruction && fileInit.opcode == Opcode.INVOKE_DIRECT &&
+                (fileInit as ReferenceInstruction).reference.toString() ==
+                    "Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V" &&
+                fileInit.registerC == exists.registerC && insns.getOrNull(lookup + 1)?.opcode == Opcode.MOVE_RESULT
+            ) { "Unexpected Locket upload cache file" }
+            method.replaceInstruction(
+                lookup,
+                "invoke-static {v${exists.registerC}}, $HOOKS_CLASS->hasUploadCache(Ljava/io/File;)Z",
+            )
             val format = append.registerD
             check(format != reg && format != append.registerC)
             method.addInstructions(
