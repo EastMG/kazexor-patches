@@ -36,16 +36,16 @@ public class LocketIndependentExtensionTest {
         assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.MULTI_WINDOW));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
-        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
         assertEquals(50, LocketSettings.appliedCount());
         assertFalse(LocketSettings.isActiveById(LocketPatchFeature.SCREENSHOT_PII.id));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(34, LocketSettings.liveControlCount());
-        assertEquals(34, LocketSettings.activeCount());
+        assertEquals(36, LocketSettings.liveControlCount());
+        assertEquals(36, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertEquals(0, LocketSettings.activeCount());
-        assertEquals(34, LocketSettings.liveControlCount());
+        assertEquals(36, LocketSettings.liveControlCount());
     }
 
     @Test

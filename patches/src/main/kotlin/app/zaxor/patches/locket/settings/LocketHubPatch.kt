@@ -17,6 +17,7 @@ import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.ensureLocketBootHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 import app.zaxor.patches.locket.shared.installLocketUiFlags
+import app.zaxor.patches.locket.shared.installProfileEntry
 import org.w3c.dom.Element
 
 internal fun requireUnpatchedLocket(application: Element) {
@@ -80,6 +81,7 @@ val locketAuroraHubPatch = bytecodePatch(
 
     execute {
         ensureLocketBootHook()
+        installProfileEntry()
         markLocketFeatureApplied(LocketFeatureId.AURORA_HUB)
     }
 }

@@ -1976,40 +1976,6 @@
       "options": []
     },
     {
-      "name": "Locket Minimal & Privacy Blur Widget",
-      "description": "Adds privacy blur, AMOLED night dimming, and clean caption-free home-screen widgets.",
-      "default": true,
-      "category": "07 · Widget & Packaging",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "2.6.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket Moment Recall & Deleted Vault",
       "description": "Archives recalled moments and unsent chat messages locally so deleted memories stay viewable.",
       "default": true,
@@ -2218,6 +2184,40 @@
       "description": "Save one photo draft on this device. Saving again replaces it.",
       "default": true,
       "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Private Widget Placeholder",
+      "description": "Replace the next widget update with a private placeholder until disabled and refreshed.",
+      "default": true,
+      "category": "07 · Widget & Packaging",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -2827,7 +2827,7 @@
     },
     {
       "name": "Locket Widget Refresh & Battery Guard",
-      "description": "Throttles background home-widget refresh intervals and pauses refreshes during night/low-battery windows.",
+      "description": "Limit repeated updates separately for each home widget while battery saver is active.",
       "default": true,
       "category": "07 · Widget & Packaging",
       "compatiblePackages": [

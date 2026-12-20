@@ -222,7 +222,7 @@ public class LocketWindowPreferencesTest {
             count++;
             LocketSettings.setEnabled(f, true);
         }
-        assertEquals(34, count);
+        assertEquals(36, count);
         java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
         cache.setAccessible(true);
         for (boolean enabled : new boolean[]{true, false}) {
@@ -238,5 +238,32 @@ public class LocketWindowPreferencesTest {
                 LocketSettings.setEnabled(f, false);
             }
         }
+    }
+
+    @Test public void profileEntryBelongsToOneDialogAndRequiresHub() {
+        android.widget.FrameLayout host = new android.widget.FrameLayout(activity);
+        LocketProfileEntry.add(activity, host);
+        assertEquals(0, host.getChildCount());
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        LocketProfileEntry.add(activity, host);
+        LocketProfileEntry.add(activity, host);
+        assertEquals(1, host.getChildCount());
+        assertEquals("Locket X0R", host.getChildAt(0).getContentDescription());
+        assertFalse(LocketSettings.isFloatingPillEnabled());
+    }
+
+    @Test public void batterySaverKeepsFirstUpdateForEachWidget() {
+        LocketPatchFeature feature = LocketPatchFeature.WIDGET_BATTERY;
+        LocketSettings.markApplied(feature.id);
+        LocketSettings.setEnabled(feature, true);
+        LocketSettings.setWidgetIntervalMinutes(15);
+        assertFalse(LocketHooks.throttleWidget(1, true, 100));
+        assertFalse(LocketHooks.throttleWidget(2, true, 100));
+        assertTrue(LocketHooks.throttleWidget(1, true, 900099));
+        assertFalse(LocketHooks.throttleWidget(1, true, 900100));
+        assertFalse(LocketHooks.throttleWidget(1, false, 900101));
+        assertFalse(LocketHooks.throttleWidget(1, true, 900102));
+        LocketSettings.setMasterPaused(true);
+        assertFalse(LocketHooks.throttleWidget(2, true, 101));
     }
 }
