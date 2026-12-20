@@ -18,7 +18,9 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Display;
 import android.view.Gravity;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -37,7 +39,11 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     private final Paint fillLightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SensorManager sensorManager;
     private final Sensor accelerometer;
-    private volatile float rollDegrees = 0f;
+    // Khi máy gần nằm phẳng, hình chiếu dưới 1 m/s² dễ bị nhiễu lấn át.
+    private static final float MIN_PROJECTION = 1f;
+    private boolean listening;
+    private float sampleX = Float.NaN;
+    private float sampleY = Float.NaN;
 
     public LocketViewfinderOverlay(Context context) {
         super(context);
@@ -173,35 +179,55 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     private void syncSensor() {
-        if (sensorManager == null || accelerometer == null) return;
+        if (!isAttachedToWindow() || !LocketSettings.isActive(LocketPatchFeature.GRID_HORIZON)) {
+            stopSensor();
+            return;
+        }
+        if (listening || sensorManager == null || accelerometer == null) return;
         try {
-            if (isAttachedToWindow() && LocketSettings.isActive(LocketPatchFeature.GRID_HORIZON)) {
-                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
-            } else {
-                sensorManager.unregisterListener(this);
-            }
+            listening = sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
+        } catch (RuntimeException ignored) {
+            listening = false;
+        }
+    }
+
+    private void stopSensor() {
+        sampleX = sampleY = Float.NaN;
+        if (!listening) return;
+        listening = false;
+        try {
+            sensorManager.unregisterListener(this);
         } catch (RuntimeException ignored) {
         }
     }
 
     @Override
     protected void onDetachedFromWindow() {
+        stopSensor();
         super.onDetachedFromWindow();
-        if (sensorManager != null) {
-            try {
-                sensorManager.unregisterListener(this);
-            } catch (Throwable ignored) {
-            }
-        }
     }
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        if (event == null || event.values == null || event.values.length < 2) return;
-        float x = event.values[0];
-        float y = event.values[1];
-        rollDegrees = (float) Math.toDegrees(Math.atan2(x, y));
+        if (!listening || event == null || event.values == null || event.values.length < 2) return;
+        sampleX = event.values[0];
+        sampleY = event.values[1];
         postInvalidateOnAnimation();
+    }
+
+    private float displayRoll() {
+        Display display = getDisplay();
+        float x = sampleX;
+        float y = sampleY;
+        if (display == null || !Float.isFinite(x) || !Float.isFinite(y)
+                || Math.hypot(x, y) < MIN_PROJECTION) return Float.NaN;
+        // Trục cảm biến cố định theo máy, màn hình có thể xoay giữa hai mẫu.
+        switch (display.getRotation()) {
+            case Surface.ROTATION_90: return (float) Math.toDegrees(Math.atan2(-y, x));
+            case Surface.ROTATION_180: return (float) Math.toDegrees(Math.atan2(-x, -y));
+            case Surface.ROTATION_270: return (float) Math.toDegrees(Math.atan2(y, -x));
+            default: return (float) Math.toDegrees(Math.atan2(x, y));
+        }
     }
 
     @Override
@@ -231,6 +257,8 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
             canvas.drawLine(left, top + 2f * third, left + side, top + 2f * third, gridPaint);
 
             // Real-time tilt horizon bar
+            float rollDegrees = displayRoll();
+            if (!Float.isFinite(rollDegrees)) return;
             boolean level = Math.abs(rollDegrees) < 2.0f;
             horizonPaint.setColor(level ? 0xFF10B981 : 0xCCFFB800);
             float cx = w / 2f;
