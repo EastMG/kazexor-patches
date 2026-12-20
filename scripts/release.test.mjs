@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import release from '@semantic-release/core';
+import { checkPublishedState } from './check-release-state.mjs';
 import { loadRelease, requireReleaseJob, runRelease } from './release.mjs';
 import { recordRelease, success, SupersededRelease, verifyReleaseHead } from './release-bundle.mjs';
 
@@ -213,4 +214,33 @@ test('retry a timed out Git dry run only before publication and recheck the test
   calls.length = 0;
   await assert.rejects(runRelease(load, () => { throw new SupersededRelease('stale'); }, invoke), /stale/);
   assert.deepEqual(calls, ['run']);
+});
+
+test('detect stale stable records, moved tags, incorrect digest and leaked prerelease pointers', () => {
+  const state = { active_dev_cycle: { promotion_policy: 'observe' } };
+  const channel = (tag, prerelease) => {
+    const name = 'patches-' + tag.slice(1) + '.mpp';
+    const entry = { tag_name: tag, html_url: 'https://example.test/' + tag, prerelease,
+      published_at: '2026-12-20T13:00:00Z', assets: [{ name, size: 3,
+        browser_download_url: 'https://example.test/' + name,
+        digest: 'sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' }] };
+    recordRelease(state, entry, (prerelease ? 'a' : 'b').repeat(40), Buffer.from('abc'), prerelease ? 'dev' : 'main');
+    return entry;
+  };
+  const stable = channel('v1.0.0', false);
+  const dev = channel('v1.0.1-dev.1', true);
+  const manifest = entry => ({ version: entry.tag_name.slice(1), download_url: entry.assets[0].browser_download_url });
+  const check = (pointer = manifest(dev)) => checkPublishedState(state, pointer, stable, dev,
+    tag => (tag === dev.tag_name ? 'a' : 'b').repeat(40));
+  check();
+  for (const [key, value] of [['tag', 'v0.9.0'], ['commit_sha', 'c'.repeat(40)], ['asset_sha256', '0'.repeat(64)]]) {
+    const old = state.latest_stable_release[key];
+    state.latest_stable_release[key] = value;
+    assert.throws(() => check(), /metadata|asset/);
+    state.latest_stable_release[key] = old;
+  }
+  assert.throws(() => check(manifest(stable)), /pointer/);
+  state.active_dev_cycle.status = 'PROMOTED';
+  check(manifest(stable));
+  assert.throws(() => check(), /pointer/);
 });

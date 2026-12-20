@@ -67,6 +67,11 @@ jobs:
           python3 scripts/npm_security_gate.py --out build/npm-audit-report.json
           npm test
 
+      - name: Check published release channels and bundle pointer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-release-state.mjs
+
       - name: Verify all tests, Android build and API 26 for release SHA
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
