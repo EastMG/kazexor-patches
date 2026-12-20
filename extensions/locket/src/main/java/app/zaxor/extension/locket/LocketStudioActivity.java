@@ -15,7 +15,9 @@ import android.widget.*;
 import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 import static app.zaxor.extension.locket.LocketPatchFeature.*;
 import static app.zaxor.extension.locket.LocketSettings.isActive;
@@ -31,6 +33,25 @@ public final class LocketStudioActivity extends Activity {
     private TextView status;
     private Bitmap image;
     private Uri video;
+    private Set<Uri> sources = new HashSet<>();
+
+    // Keep the edit in memory across configuration changes without parceling a bitmap.
+    private static final class Session {
+        final Bitmap image;
+        final Uri video;
+        final Set<Uri> sources;
+
+        Session(LocketStudioActivity studio) {
+            image = studio.image;
+            video = studio.video;
+            sources = new HashSet<>(studio.sources);
+        }
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        return new Session(this);
+    }
+
     private Thread worker;
     private boolean vi, draw;
     private float lastX, lastY;
@@ -64,6 +85,14 @@ public final class LocketStudioActivity extends Activity {
         scroller.addView(controls);
         body.addView(scroller, new LinearLayout.LayoutParams(-1, 0, 2));
         setContentView(body);
+        Object retained = getLastNonConfigurationInstance();
+        if (retained instanceof Session) {
+            Session session = (Session) retained;
+            image = session.image;
+            video = session.video;
+            sources = session.sources;
+            preview.setImageBitmap(image);
+        }
         menu();
     }
 
@@ -199,6 +228,13 @@ public final class LocketStudioActivity extends Activity {
         if (result != RESULT_OK || data == null || data.getData() == null || worker != null) return;
         Uri uri = data.getData();
         if (!"content".equals(uri.getScheme())) return;
+        Uri document = uri.buildUpon().clearQuery().fragment(null).build();
+        if (code == PICK || code == SECOND || code == LUT || code == VIDEO) {
+            sources.add(document);
+        } else if ((code == SAVE || code == MUTE) && sources.contains(document)) {
+            status.setText(vi ? "Hãy lưu bản sao vào tệp khác." : "Choose a different file for the copy.");
+            return;
+        }
         if (code == PICK && photos()) work(() -> load(uri));
         if (code == SECOND && image != null && isActive(DUAL_PHOTOBOOTH)) work(() -> join(load(uri)));
         if (code == LUT && image != null && isActive(LUT_GRADING)) work(() -> grade(uri));

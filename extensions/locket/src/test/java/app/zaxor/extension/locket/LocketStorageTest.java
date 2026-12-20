@@ -100,6 +100,66 @@ public class LocketStorageTest {
         }
     }
 
+    private static void finishEdit(LocketStudioActivity studio) throws Exception {
+        Thread thread = org.robolectric.util.ReflectionHelpers.getField(studio, "worker");
+        if (thread != null) {
+            thread.join(5000);
+            assertFalse(thread.isAlive());
+        }
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test public void exportProtectsOriginalAndSurvivesRotation() throws Exception {
+        LocketSettings.init(RuntimeEnvironment.getApplication());
+        LocketSettings.markApplied(LocketPatchFeature.GALLERY_IMPORT.id);
+        LocketSettings.setEnabled(LocketPatchFeature.GALLERY_IMPORT, true);
+        ActivityController<LocketStudioActivity> screen =
+                Robolectric.buildActivity(LocketStudioActivity.class).setup();
+        try {
+            android.net.Uri source = android.net.Uri.parse("content://studio/document/one");
+            android.net.Uri copy = android.net.Uri.parse("content://studio/document/two");
+            java.io.ByteArrayOutputStream input = new java.io.ByteArrayOutputStream();
+            java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+            Bitmap photo = Bitmap.createBitmap(32, 21, Bitmap.Config.ARGB_8888);
+            assertTrue(photo.compress(Bitmap.CompressFormat.PNG, 100, input));
+            var resolver = org.robolectric.Shadows.shadowOf(screen.get().getContentResolver());
+            resolver.registerInputStreamSupplier(source, () -> new java.io.ByteArrayInputStream(input.toByteArray()));
+            java.util.concurrent.atomic.AtomicInteger writes = new java.util.concurrent.atomic.AtomicInteger();
+            resolver.registerOutputStreamSupplier(source, () -> {
+                writes.incrementAndGet();
+                return output;
+            });
+            resolver.registerOutputStream(copy, output);
+            screen.get().onActivityResult(1, -1, new android.content.Intent().setData(source));
+            finishEdit(screen.get());
+            assertNotNull(org.robolectric.util.ReflectionHelpers.getField(screen.get(), "image"));
+            screen.get().onActivityResult(4, -1, new android.content.Intent().setData(source));
+            finishEdit(screen.get());
+            assertEquals(0, writes.get());
+            screen.recreate();
+            android.net.Uri variant = source.buildUpon().appendQueryParameter("view", "full").fragment("photo").build();
+            resolver.registerOutputStreamSupplier(variant, () -> {
+                writes.incrementAndGet();
+                return output;
+            });
+            screen.get().onActivityResult(4, -1, new android.content.Intent().setData(variant));
+            finishEdit(screen.get());
+            assertEquals(0, writes.get());
+            screen.get().onActivityResult(4, -1, new android.content.Intent().setData(source));
+            finishEdit(screen.get());
+            assertEquals(0, writes.get());
+            screen.get().onActivityResult(4, -1, new android.content.Intent().setData(copy));
+            finishEdit(screen.get());
+            Bitmap saved = android.graphics.BitmapFactory.decodeByteArray(output.toByteArray(), 0, output.size());
+            assertNotNull(saved);
+            assertEquals(32, saved.getWidth());
+            assertEquals(21, saved.getHeight());
+        } finally {
+            screen.pause().stop().destroy();
+        }
+    }
+
     private boolean hasOpenDraft(View view) {
         if (view instanceof Button) {
             String text = ((Button) view).getText().toString();
