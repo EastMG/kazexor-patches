@@ -1,3 +1,5 @@
+## [1.159.1-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.4...v1.159.1-dev.5) (2026-12-20)
+
 ## [1.159.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.3...v1.159.1-dev.4) (2026-12-20)
 
 ### 🐛 Bug Fixes
