@@ -338,7 +338,10 @@ public final class EmojiReactionDialog {
         }
         closeBtn.setOnClickListener(v -> dialog.dismiss());
 
+        // Thanh cảm xúc có thể ẩn ngay sau khi mở bảng. Theo dõi cửa sổ chứa nó.
+        View owner = anchor != null && anchor.isAttachedToWindow() ? anchor.getRootView() : null;
         Callback dispatch = chosen -> {
+            if (!dialog.isShowing() || (owner != null && !owner.isAttachedToWindow())) return;
             String clean = sanitizeSingleEmoji(chosen);
             if (clean.isEmpty()) {
                 Toast.makeText(context, vietnamese ? "Hãy nhập 1 emoji hợp lệ" : "Enter a valid emoji",
@@ -403,7 +406,7 @@ public final class EmojiReactionDialog {
 
         renderGrid.run();
         dialog.show();
-        if (hostActivity == null && anchor != null && anchor.isAttachedToWindow()) {
+        if (owner != null) {
             View.OnAttachStateChangeListener cleanup = new View.OnAttachStateChangeListener() {
                 @Override public void onViewAttachedToWindow(View view) { }
                 @Override public void onViewDetachedFromWindow(View view) {
@@ -411,8 +414,8 @@ public final class EmojiReactionDialog {
                     if (dialog.isShowing()) dialog.dismiss();
                 }
             };
-            anchor.addOnAttachStateChangeListener(cleanup);
-            dialog.setOnDismissListener(ignored -> anchor.removeOnAttachStateChangeListener(cleanup));
+            owner.addOnAttachStateChangeListener(cleanup);
+            dialog.setOnDismissListener(ignored -> owner.removeOnAttachStateChangeListener(cleanup));
         }
         Window win = dialog.getWindow();
         if (win != null) {

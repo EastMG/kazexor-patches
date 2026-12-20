@@ -88,6 +88,81 @@ public class ReactionWindowTest {
         }
     }
 
+    @Test public void applicationBubbleKeepsPickerOpenWhenOnlyReactionBarHides() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
+            Activity host = controller.get();
+            FrameLayout bubble = new FrameLayout(host.getApplicationContext());
+            FrameLayout picker = new FrameLayout(host.getApplicationContext());
+            bubble.addView(picker);
+            var manager = host.getWindowManager();
+            manager.addView(bubble, new android.view.WindowManager.LayoutParams());
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            var calls = new java.util.ArrayList<String>();
+            EmojiReactionDialog.showAnchored(picker, false, false, calls::add);
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            try {
+                bubble.removeView(picker);
+                assertTrue(dialog.isShowing());
+                var input = find(dialog.getWindow().getDecorView(), android.widget.EditText.class);
+                input.setText("😍");
+                ((android.view.ViewGroup) input.getParent()).getChildAt(1).performClick();
+                assertEquals(java.util.Collections.singletonList("😍"), calls);
+                assertFalse(dialog.isShowing());
+            } finally {
+                dialog.dismiss();
+                manager.removeViewImmediate(bubble);
+            }
+        }
+    }
+
+    @Test public void removingActivityBubbleWindowClosesDialogAndDropsQueuedTap() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
+            Activity host = controller.get();
+            FrameLayout bubble = new FrameLayout(host);
+            FrameLayout picker = new FrameLayout(host);
+            bubble.addView(picker);
+            var manager = host.getWindowManager();
+            manager.addView(bubble, new android.view.WindowManager.LayoutParams());
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            var calls = new java.util.ArrayList<String>();
+            EmojiReactionDialog.showAnchored(picker, false, false, calls::add);
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            try {
+                var input = find(dialog.getWindow().getDecorView(), android.widget.EditText.class);
+                var send = ((android.view.ViewGroup) input.getParent()).getChildAt(1);
+                input.setText("🔥");
+                bubble.removeView(picker);
+                assertTrue("The reaction bar may hide before the selection", dialog.isShowing());
+                manager.removeViewImmediate(bubble);
+                assertFalse(dialog.isShowing());
+                send.performClick();
+                assertTrue(calls.isEmpty());
+            } finally {
+                dialog.dismiss();
+                if (bubble.isAttachedToWindow()) manager.removeViewImmediate(bubble);
+            }
+        }
+    }
+
+    @Test public void queuedTapsCannotDispatchTwiceOrChangeRecentsAfterDismissal() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
+            Activity host = controller.get();
+            var calls = new java.util.ArrayList<String>();
+            EmojiReactionDialog.show(host, false, false, calls::add);
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            var input = find(dialog.getWindow().getDecorView(), android.widget.EditText.class);
+            var send = ((android.view.ViewGroup) input.getParent()).getChildAt(1);
+            input.setText("🔥");
+            send.performClick();
+            assertFalse(dialog.isShowing());
+            input.setText("😍");
+            send.performClick();
+            assertEquals(java.util.Collections.singletonList("🔥"), calls);
+            assertEquals("🔥", EmojiReactionDialog.parseRecents(
+                    ZaxorPrefs.of(host).getString(ZaxorPrefs.CUSTOM_EMOJI_RECENTS, "")).get(0));
+        }
+    }
+
     @Test public void accentLabelsRemainReadableAcrossThemes() {
         for (int color : new int[]{0xFF0068FF, 0xFF3D8BFF, 0xFFFFFFFF, 0xFF080808, 0xFFFFB800}) {
             float fill = android.graphics.Color.luminance(color);
