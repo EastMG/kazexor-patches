@@ -215,6 +215,108 @@ public class LocketWindowPreferencesTest {
         return null;
     }
 
+    @Config(sdk = {33, 35, 36})
+    @Test public void earlyEditsSurviveInitializationWithoutReplacingStoredDefaults() throws Exception {
+        android.content.SharedPreferences store = activity.getSharedPreferences(
+                "kazexor_locket_native_prefs", Activity.MODE_PRIVATE);
+        store.edit().putInt("lk_kx_font_scale_pct", 112).commit();
+        java.lang.reflect.Field field = LocketSettings.class.getDeclaredField("prefs");
+        field.setAccessible(true);
+        field.set(null, null);
+        assertEquals(100, LocketSettings.getFontScalePct());
+        enable(LocketPatchFeature.HQ_MEDIA);
+        LocketSettings.setJpegQualityPct(96);
+        LocketSettings.setQuickReactions("💚,🍀");
+        LocketSettings.init(activity);
+        assertTrue(store.getBoolean("feat_" + LocketPatchFeature.HQ_MEDIA.id, false));
+        assertEquals(96, store.getInt("lk_kx_jpeg_quality_pct", 0));
+        assertEquals("💚,🍀", store.getString("lk_kx_quick_reactions", ""));
+        assertEquals(112, LocketSettings.getFontScalePct());
+        store.edit().putInt("lk_kx_jpeg_quality_pct", 97).apply();
+        LocketSettings.init(activity);
+        assertEquals(97, LocketSettings.getJpegQualityPct());
+    }
+
+    @Config(sdk = {33, 35, 36})
+    @Test public void lateReadCannotUndoNewerToggleOrTuning() throws Exception {
+        LocketSettings.init(activity);
+        LocketSettings.markApplied(LocketPatchFeature.HQ_MEDIA.id);
+        android.content.SharedPreferences store = LocketSettings.getPrefs();
+        java.lang.reflect.Field field = LocketSettings.class.getDeclaredField("prefs");
+        field.setAccessible(true);
+        java.util.Set<String> pending = new java.util.HashSet<>(java.util.Arrays.asList(
+                "feat_" + LocketPatchFeature.HQ_MEDIA.id, "lk_kx_jpeg_quality_pct", "lk_kx_quick_reactions"));
+        Object delayed = java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[]{android.content.SharedPreferences.class}, (proxy, method, args) -> {
+                    Object snapshot = method.invoke(store, args);
+                    // Force a user edit between reading the old value and returning it to the caller.
+                    if (args != null && args.length == 2 && pending.remove(args[0])) {
+                        switch (method.getName()) {
+                            case "getBoolean": LocketSettings.setEnabled(LocketPatchFeature.HQ_MEDIA, true); break;
+                            case "getInt": LocketSettings.setJpegQualityPct(97); break;
+                            case "getString": LocketSettings.setQuickReactions("🔥,🌈"); break;
+                        }
+                    }
+                    return snapshot;
+                });
+        try {
+            field.set(null, delayed);
+            LocketSettings.isEnabled(LocketPatchFeature.HQ_MEDIA);
+            LocketSettings.getJpegQualityPct();
+            LocketSettings.getQuickReactions();
+            assertTrue(pending.isEmpty());
+        } finally {
+            field.set(null, store);
+        }
+        assertTrue(store.getBoolean("feat_" + LocketPatchFeature.HQ_MEDIA.id, false));
+        assertEquals(97, store.getInt("lk_kx_jpeg_quality_pct", 0));
+        assertEquals("🔥,🌈", store.getString("lk_kx_quick_reactions", ""));
+        assertTrue(LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA));
+        assertEquals(97, LocketHooks.resolveJpegQuality(83));
+        assertEquals("🔥,🌈", LocketSettings.getQuickReactions());
+    }
+
+    @Config(sdk = {33, 35, 36})
+    @Test public void nativePreferenceChangesReachRuntimeWithoutRestart() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.HQ_MEDIA);
+        LocketSettings.setJpegQualityPct(91);
+        LocketSettings.setQuickReactions("💚,🍀");
+        assertEquals(91, LocketHooks.resolveJpegQuality(83));
+        LocketSettings.getPrefs().edit().putInt("lk_kx_jpeg_quality_pct", 98)
+                .putString("lk_kx_quick_reactions", "🌈,🔥")
+                .putBoolean("lk_kx_master_pause", true).apply();
+        assertEquals(83, LocketHooks.resolveJpegQuality(83));
+        assertEquals("🌈,🔥", LocketSettings.getQuickReactions());
+        LocketSettings.getPrefs().edit().remove("lk_kx_master_pause").apply();
+        assertEquals(98, LocketHooks.resolveJpegQuality(83));
+        LocketSettings.getPrefs().edit().clear().apply();
+        assertFalse(LocketSettings.isEnabled(LocketPatchFeature.HQ_MEDIA));
+        assertEquals(92, LocketSettings.getJpegQualityPct());
+    }
+
+    @Config(sdk = {33, 35, 36})
+    @Test public void pausedFeatureListDistinguishesSavedSwitchesFromRunningFeatures() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.HQ_MEDIA);
+        LocketSettings.markApplied(LocketPatchFeature.GRID_HORIZON.id);
+        LocketSettings.setMasterPaused(true);
+        LocketSettingsDialog.show(activity);
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        try {
+            View list = dialog.getWindow().getDecorView().findViewWithTag("locket_feature_list");
+            StringBuilder labels = new StringBuilder();
+            collectLabels(list, labels);
+            String text = labels.toString();
+            assertTrue(text, text.contains("PAUSED") || text.contains("TẠM DỪNG"));
+            assertTrue(text, text.contains("OFF") || text.contains("TẮT"));
+            assertEquals(0, LocketSettings.activeCount());
+            assertTrue(LocketSettings.isEnabled(LocketPatchFeature.HQ_MEDIA));
+        } finally {
+            dialog.dismiss();
+        }
+    }
+
     @Test public void allLiveSwitchesPersistAcrossReloadAndPause() throws Exception {
         LocketSettings.init(activity);
         int count = 0;
@@ -225,10 +327,7 @@ public class LocketWindowPreferencesTest {
             LocketSettings.setEnabled(f, true);
         }
         assertEquals(36, count);
-        java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
-        cache.setAccessible(true);
         for (boolean enabled : new boolean[]{true, false}) {
-            ((java.util.Map<?, ?>) cache.get(null)).clear();
             LocketSettings.init(activity);
             LocketSettings.setMasterPaused(true);
             assertEquals(0, LocketSettings.activeCount());
@@ -236,6 +335,7 @@ public class LocketWindowPreferencesTest {
             assertEquals(enabled ? count : 0, LocketSettings.activeCount());
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
                 if (!LocketSettings.hasLiveControl(f)) continue;
+                assertEquals(enabled, LocketSettings.getPrefs().getBoolean("feat_" + f.id, !enabled));
                 assertEquals(enabled, LocketSettings.isEnabled(f));
                 LocketSettings.setEnabled(f, false);
             }

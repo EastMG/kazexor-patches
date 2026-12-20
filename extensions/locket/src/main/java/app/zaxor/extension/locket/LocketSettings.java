@@ -52,14 +52,27 @@ public final class LocketSettings {
 
     private LocketSettings() {}
 
-    public static void init(Context ctx) {
+    public static synchronized void init(Context ctx) {
         if (ctx == null) return;
         Context app = ctx.getApplicationContext();
         appContext = app != null ? app : ctx;
         AuroraFlagLabStore.registerContext(appContext);
         try {
-            prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        } catch (Throwable ignored) {
+            SharedPreferences store = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            if (store == null) return;
+            if (!MEM_BOOLS.isEmpty() || !MEM_INTS.isEmpty() || !MEM_STRINGS.isEmpty()) {
+                // Only explicit edits can be pending. Never migrate defaults from early reads.
+                SharedPreferences.Editor edits = store.edit();
+                MEM_BOOLS.forEach(edits::putBoolean);
+                MEM_INTS.forEach(edits::putInt);
+                MEM_STRINGS.forEach(edits::putString);
+                edits.apply();
+                MEM_BOOLS.clear();
+                MEM_INTS.clear();
+                MEM_STRINGS.clear();
+            }
+            prefs = store;
+        } catch (RuntimeException ignored) {
         }
     }
 
@@ -530,92 +543,62 @@ public final class LocketSettings {
         if (prefs != null) {
             try {
                 prefs.edit().clear().apply();
-            } catch (Throwable ignored) {
+            } catch (RuntimeException ignored) {
             }
         }
+        prefs = null;
+        appContext = null;
     }
 
+    // Android already keeps SharedPreferences in memory. A second read-through cache can
+    // publish stale values after a concurrent edit. Use the maps only before initialization.
     static boolean getBool(String key, boolean defVal) {
-        Boolean cached = MEM_BOOLS.get(key);
-        if (cached != null) return cached;
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                boolean v = p.getBoolean(key, defVal);
-                MEM_BOOLS.put(key, v);
-                return v;
-            } catch (Throwable ignored) {
-            }
+        if (p == null) return MEM_BOOLS.getOrDefault(key, defVal);
+        try {
+            return p.getBoolean(key, defVal);
+        } catch (ClassCastException invalidType) {
+            return defVal;
         }
-        return defVal;
     }
 
-    static void setBool(String key, boolean val) {
-        MEM_BOOLS.put(key, val);
+    static synchronized void setBool(String key, boolean val) {
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                p.edit().putBoolean(key, val).apply();
-            } catch (Throwable ignored) {
-            }
-        }
+        if (p == null) MEM_BOOLS.put(key, val);
+        else p.edit().putBoolean(key, val).apply();
     }
 
     static int getInt(String key, int defVal) {
-        Integer cached = MEM_INTS.get(key);
-        if (cached != null) return cached;
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                int v = p.getInt(key, defVal);
-                MEM_INTS.put(key, v);
-                return v;
-            } catch (Throwable ignored) {
-            }
+        if (p == null) return MEM_INTS.getOrDefault(key, defVal);
+        try {
+            return p.getInt(key, defVal);
+        } catch (ClassCastException invalidType) {
+            return defVal;
         }
-        return defVal;
     }
 
-    static void setInt(String key, int val) {
-        MEM_INTS.put(key, val);
+    static synchronized void setInt(String key, int val) {
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                p.edit().putInt(key, val).apply();
-            } catch (Throwable ignored) {
-            }
-        }
+        if (p == null) MEM_INTS.put(key, val);
+        else p.edit().putInt(key, val).apply();
     }
 
     static String getString(String key, String defVal) {
-        String cached = MEM_STRINGS.get(key);
-        if (cached != null) return cached;
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                String v = p.getString(key, defVal);
-                if (v != null) {
-                    MEM_STRINGS.put(key, v);
-                    return v;
-                }
-            } catch (Throwable ignored) {
-            }
+        if (p == null) return MEM_STRINGS.getOrDefault(key, defVal);
+        try {
+            String value = p.getString(key, defVal);
+            return value == null ? defVal : value;
+        } catch (ClassCastException invalidType) {
+            return defVal;
         }
-        return defVal;
     }
 
-    static void setString(String key, String val) {
-        if (val == null) {
-            MEM_STRINGS.remove(key);
-        } else {
-            MEM_STRINGS.put(key, val);
-        }
+    static synchronized void setString(String key, String val) {
         SharedPreferences p = prefs;
-        if (p != null) {
-            try {
-                p.edit().putString(key, val).apply();
-            } catch (Throwable ignored) {
-            }
-        }
+        if (p != null) p.edit().putString(key, val).apply();
+        else if (val == null) MEM_STRINGS.remove(key);
+        else MEM_STRINGS.put(key, val);
     }
 }

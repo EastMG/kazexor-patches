@@ -250,7 +250,7 @@ public final class LocketSettingsDialog {
         boolean pausedNow = LocketSettings.isMasterPaused();
         heroTop.addView(AuroraComponents.makeMicroPill(
                 activity, p,
-                pausedNow ? (vi ? "SAFE MODE" : "PAUSED") : (vi ? "HOẠT ĐỘNG" : "ACTIVE"),
+                pausedNow ? (vi ? "TẠM DỪNG" : "PAUSED") : (vi ? "HOẠT ĐỘNG" : "ACTIVE"),
                 pausedNow ? p.warning : p.success,
                 true
         ));
@@ -300,7 +300,8 @@ public final class LocketSettingsDialog {
                 activity, p,
                 AuroraGraphics.Icon.SHIELD,
                 pausedNow ? p.warning : p.success,
-                vi ? "Tạm dừng mọi bản vá" : "Pause all patches",
+                pausedNow ? (vi ? "Tiếp tục các bản vá" : "Resume patches")
+                        : (vi ? "Tạm dừng mọi bản vá" : "Pause all patches"),
                 vi ? "Chế độ An toàn" : "Safe Mode",
                 pausedNow ? "ON" : "OFF",
                 v -> {
@@ -551,6 +552,7 @@ public final class LocketSettingsDialog {
             final Runnable rebuildAll
     ) {
         listHost.removeAllViews();
+        boolean paused = LocketSettings.isMasterPaused();
         for (LocketPatchFeature.Section section : LocketPatchFeature.Section.values()) {
             List<LocketPatchFeature> matching = new ArrayList<>();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
@@ -601,8 +603,9 @@ public final class LocketSettingsDialog {
 
                 TextView badge = AuroraComponents.makeMicroPill(
                         activity, p,
-                        enabled ? (vi ? "BẬT" : "ON") : (vi ? "TẮT" : "OFF"),
-                        enabled ? p.success : p.textSecondary,
+                        !enabled ? (vi ? "TẮT" : "OFF")
+                                : paused ? (vi ? "TẠM DỪNG" : "PAUSED") : (vi ? "BẬT" : "ON"),
+                        !enabled ? p.textSecondary : paused ? p.warning : p.success,
                         enabled
                 );
                 card.addView(badge);
