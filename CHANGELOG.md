@@ -1,3 +1,9 @@
+## [1.159.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.6...v1.159.1-dev.7) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **locket:** reject already patched APKs before adding a second settings hub ([36530bd](https://github.com/k4z3x0r/kazexor-patches/commit/36530bddb9412e2f2ac22bcd214c16346d997ba3))
+
 ## [1.159.1-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.5...v1.159.1-dev.6) (2026-12-20)
 
 ### 🐛 Bug Fixes
