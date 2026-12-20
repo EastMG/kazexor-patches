@@ -18,15 +18,21 @@ import app.zaxor.patches.locket.shared.ensureLocketBootHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 import org.w3c.dom.Element
 
+internal fun requireUnpatchedLocket(application: Element) {
+    val activities = application.getElementsByTagName("activity")
+    for (i in 0 until activities.length) {
+        val activity = activities.item(i) as? Element ?: continue
+        require(activity.getAttribute("android:name") != SETTINGS_ACTIVITY_CLASS) {
+            "Locket is already patched. Select the original, unmodified Locket APK or APKM instead of the installed app."
+        }
+    }
+}
+
 private val locketHubManifestPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { doc ->
             val appNode = doc.getElementsByTagName("application").item(0) as? Element ?: return@use
-            val activities = appNode.getElementsByTagName("activity")
-            for (i in 0 until activities.length) {
-                val el = activities.item(i) as? Element ?: continue
-                if (el.getAttribute("android:name") == SETTINGS_ACTIVITY_CLASS) return@use
-            }
+            requireUnpatchedLocket(appNode)
             val act = doc.createElement("activity")
             act.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
             act.setAttribute("android:exported", "true")

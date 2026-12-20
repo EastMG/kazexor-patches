@@ -5,6 +5,9 @@
 package app.zaxor.patches.locket
 
 import app.zaxor.patches.locket.appearance.applyLocketLauncherLabel
+import app.zaxor.patches.locket.settings.requireUnpatchedLocket
+import app.zaxor.patches.locket.shared.LocketConstants.SETTINGS_ACTIVITY_CLASS
+import org.w3c.dom.Element
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -23,6 +26,23 @@ class LocketLauncherManifestTest {
             </application>
         </manifest>""".byteInputStream()
     )
+
+    @Test fun rejectExistingHubBeforeAddingAnotherExtension() {
+        val doc = manifest()
+        val app = doc.getElementsByTagName("application").item(0) as Element
+        fun addActivity(name: String) {
+            val activity = doc.createElement("activity")
+            activity.setAttribute("android:name", name)
+            app.appendChild(activity)
+        }
+        addActivity("com.locket.app.MainActivity")
+        addActivity("com.locket.app.LocketSettingsActivity")
+        requireUnpatchedLocket(app)
+        addActivity(SETTINGS_ACTIVITY_CLASS)
+        val error = assertFailsWith<IllegalArgumentException> { requireUnpatchedLocket(app) }
+        kotlin.test.assertTrue(error.message.orEmpty().contains("original"))
+        assertEquals(3, app.getElementsByTagName("activity").length)
+    }
 
     @Test fun labelLeavesPackageAndComponentIdentitiesAlone() {
         val doc = manifest()
