@@ -8,20 +8,20 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `2.6.0`
+**Supported versions:** `2.6.2` `2.6.0`
 
 | Patch | Details |
 |---|---|
 | **Locket 120Hz Refresh &amp; Awake Engine** | Locks preferred high display refresh rates, keeps the screen awake on camera, and optionally mutes haptics. |
 | **Locket AMOLED &amp; Glass Backdrop Studio** | Applies pure OLED black system bars, frosted glass surfaces, and custom gold/accent palettes. |
-| **Locket Ad-Free History &amp; Nimbus Shield** | Blocks Nimbus ad SDK initialization in Locket 2.6.0 so history and friend feeds remain ad-free. |
+| **Locket Ad-Free History &amp; Nimbus Shield** | Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free. |
 | **Locket Analog Film Filters &amp; Grain Lab** | Adds curated analog film presets (Classic, CineStill, Pastel, Noir) and organic 35mm film grain. |
-| **Locket Aurora Control Hub** | Installs Firebase release signature compatibility, exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF).<br><sub>Options: Release Signing SHA-1</sub> |
+| **Locket Aurora Control Hub** | Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF). |
 | **Locket Biometric &amp; PIN Vault Lock** | Locks Locket behind a local PIN gate when returning from background with panic blur protection. |
 | **Locket CameraX Zoom Stops &amp; Bar** | Adds customizable 0.5x–5x tap zoom stops and smooth CameraX zoom transitions. |
 | **Locket Catch-Up Deck &amp; Annual Rewind** | Unlocks Catch-Up recap decks, On This Day offline memories, and monthly/annual rewind summaries. |
 | **Locket Custom 3D LUT Color Grading** | Applies local .cube 3D LUT color grading profiles alongside Kelvin warmth and contrast tuning. |
-| **Locket Custom Launcher Label** | Changes Locket's home-screen launcher label at patch time.<br><sub>Options: Launcher label</sub> |
+| **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Customizes the quick-reaction emoji bar and preserves animated reaction bursts in history. |
 | **Locket Doodle Mosaic &amp; Sticker Studio** | Provides freehand doodle drawing, privacy mosaic blur brushes, and PNG sticker overlays. |
 | **Locket Dual-Lens PiP &amp; Photobooth Mode** | Combines dual-camera PiP layouts, 35mm half-frame diptychs, and 4-frame photobooth strips. |
@@ -37,7 +37,7 @@
 | **Locket High-Clarity 92% JPEG Pipeline** | Raises capture photo clarity and preserves crisp 92% JPEG upload encoding. |
 | **Locket Instant Zero-Lag Shutter** | Reduces camera shutter response delay and guards against accidental double-taps. |
 | **Locket Landscape Capture &amp; Pocket Lock** | Allows landscape camera orientation and protects against accidental pocket shutter presses. |
-| **Locket Live Flag Lab** | Inspects and overrides local Remote Config flags live inside the Aurora Control Hub without re-patching. |
+| **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |
 | **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
 | **Locket Minimal &amp; Privacy Blur Widget** | Adds privacy blur, AMOLED night dimming, and clean caption-free home-screen widgets. |
 | **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
@@ -57,7 +57,7 @@
 | **Locket Torch Hold &amp; Viewfinder Mic Mute** | Keeps the rear LED torch on while framing and provides a quick microphone mute switch for video. |
 | **Locket Video Passthrough &amp; Audio FX** | Preserves square video streams without forced re-crop and adds slow-mo, 2x speed, and mute tools. |
 | **Locket Viewfinder Grid &amp; Horizon Level** | Overlays 3x3 / golden-ratio composition grids and a real-time tilt horizon indicator. |
-| **Locket Volume Shutter &amp; Self-Timer** | Maps hardware volume keys to shutter or zoom and adds 3s/5s/10s self-timer countdowns. |
+| **Locket Volume Shutter &amp; Self-Timer** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
 | **Locket Watermark-Free Clean Downloader** | Saves full-resolution moments, avatars, and VIP friend posts cleanly without watermarks. |
 | **Locket Wi-Fi Autoplay &amp; Storage Guard** | Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup. |
 | **Locket Widget Refresh &amp; Battery Guard** | Throttles background home-widget refresh intervals and pauses refreshes during night/low-battery windows. |

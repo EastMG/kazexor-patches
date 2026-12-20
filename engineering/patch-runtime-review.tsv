@@ -51,7 +51,7 @@ locket	Locket Global Custom Font Studio	true	patches/src/main/kotlin/app/zaxor/p
 locket	Locket High-Clarity 92% JPEG Pipeline	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	164	HQ_MEDIA	LIVE_CONTROL	MANUAL_TEST_REQUIRED
 locket	Locket Instant Zero-Lag Shutter	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	22	FAST_SHUTTER	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Landscape Capture & Pocket Lock	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	150	LANDSCAPE_POCKET	HIDDEN	MANUAL_TEST_REQUIRED
-locket	Locket Live Flag Lab	true	patches/src/main/kotlin/app/zaxor/patches/locket/setup/LocketSetupPatches.kt	49	FLAG_LAB	HIDDEN	MANUAL_TEST_REQUIRED
+locket	Locket Live Flag Lab	true	patches/src/main/kotlin/app/zaxor/patches/locket/setup/LocketSetupPatches.kt	49	FLAG_LAB	LIVE_CONTROL	MANUAL_TEST_REQUIRED
 locket	Locket Local Gold & Upsell Blocker	true	patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt	20	GOLD_SUITE	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Minimal & Privacy Blur Widget	true	patches/src/main/kotlin/app/zaxor/patches/locket/widget/LocketWidgetPatches.kt	36	WIDGET_PRIVACY	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Moment Recall & Deleted Vault	true	patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt	119	RECALL_VAULT	HIDDEN	MANUAL_TEST_REQUIRED
@@ -71,7 +71,7 @@ locket	Locket TLS Pinning & Integrity Guard	true	patches/src/main/kotlin/app/zax
 locket	Locket Torch Hold & Viewfinder Mic Mute	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	107	TORCH_MIC	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Video Passthrough & Audio FX	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCreativeFxPatches.kt	89	VIDEO_FX	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Viewfinder Grid & Horizon Level	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	93	GRID_HORIZON	LIVE_CONTROL	MANUAL_TEST_REQUIRED
-locket	Locket Volume Shutter & Self-Timer	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	135	VOLUME_TIMER	HIDDEN	MANUAL_TEST_REQUIRED
+locket	Locket Volume Shutter & Self-Timer	true	patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt	135	VOLUME_TIMER	LIVE_CONTROL	MANUAL_TEST_REQUIRED
 locket	Locket Watermark-Free Clean Downloader	true	patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt	105	CLEAN_SAVE	HIDDEN	MANUAL_TEST_REQUIRED
 locket	Locket Wi-Fi Autoplay & Storage Guard	true	patches/src/main/kotlin/app/zaxor/patches/locket/appearance/LocketAppearancePatches.kt	66	AUTOPLAY_STORAGE	ACTION_OR_STATIC	MANUAL_TEST_REQUIRED
 locket	Locket Widget Refresh & Battery Guard	true	patches/src/main/kotlin/app/zaxor/patches/locket/widget/LocketWidgetPatches.kt	22	WIDGET_BATTERY	HIDDEN	MANUAL_TEST_REQUIRED

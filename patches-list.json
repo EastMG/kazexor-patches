@@ -1190,6 +1190,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1217,6 +1224,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1230,7 +1244,7 @@
     },
     {
       "name": "Locket Ad-Free History & Nimbus Shield",
-      "description": "Blocks Nimbus ad SDK initialization in Locket 2.6.0 so history and friend feeds remain ad-free.",
+      "description": "Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free.",
       "default": true,
       "category": "04 · Feed, Captions & Gold",
       "compatiblePackages": [
@@ -1243,6 +1257,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1271,6 +1292,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1284,7 +1312,7 @@
     },
     {
       "name": "Locket Aurora Control Hub",
-      "description": "Installs Firebase release signature compatibility, exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages & .kxprof backup), and opt-in floating pill (default OFF).",
+      "description": "Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages & .kxprof backup), and opt-in floating pill (default OFF).",
       "default": true,
       "category": "01 · Core & Aurora Hub",
       "compatiblePackages": [
@@ -1298,6 +1326,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1307,17 +1342,7 @@
           ]
         }
       ],
-      "options": [
-        {
-          "key": "releaseCertSha1",
-          "title": "Release Signing SHA-1",
-          "description": "40-character uppercase SHA-1 sent in Firebase X-Android-Cert headers on re-signed builds.",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "187A27D3D7364A044307F56E66230F973DCCD5B7",
-          "values": null
-        }
-      ]
+      "options": []
     },
     {
       "name": "Locket Biometric & PIN Vault Lock",
@@ -1334,6 +1359,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1362,6 +1394,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1388,6 +1427,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1416,6 +1462,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1429,7 +1482,7 @@
     },
     {
       "name": "Locket Custom Launcher Label",
-      "description": "Changes Locket's home-screen launcher label at patch time.",
+      "description": "Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.",
       "default": false,
       "category": "06 · Appearance & Speed",
       "compatiblePackages": [
@@ -1443,6 +1496,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1453,6 +1513,15 @@
         }
       ],
       "options": [
+        {
+          "key": "clonePackageName",
+          "title": "Package mode",
+          "description": "Keep com.locket.Locket for sign-in. The diagnostic mode creates an isolated .x0r build without working sign-in on 2.6.2.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.locket.Locket",
+          "values": null
+        },
         {
           "key": "customLabel",
           "title": "Launcher label",
@@ -1479,6 +1548,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1507,6 +1583,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1533,6 +1616,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1561,6 +1651,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1587,6 +1684,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1615,6 +1719,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1641,6 +1752,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1669,6 +1787,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1695,6 +1820,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1723,6 +1855,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1749,6 +1888,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1777,6 +1923,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1803,6 +1956,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1831,6 +1991,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1858,6 +2025,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1871,7 +2045,7 @@
     },
     {
       "name": "Locket Live Flag Lab",
-      "description": "Inspects and overrides local Remote Config flags live inside the Aurora Control Hub without re-patching.",
+      "description": "Adjusts supported camera, history and widget display flags locally when Locket next reads them.",
       "default": true,
       "category": "01 · Core & Aurora Hub",
       "compatiblePackages": [
@@ -1884,6 +2058,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1912,6 +2093,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1938,6 +2126,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -1966,6 +2161,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1992,6 +2194,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2020,6 +2229,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2046,6 +2262,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2074,6 +2297,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2100,6 +2330,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2128,6 +2365,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2154,6 +2398,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2182,6 +2433,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2208,6 +2466,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2236,6 +2501,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2262,6 +2534,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2290,6 +2569,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2316,6 +2602,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2344,6 +2637,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2370,6 +2670,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2398,6 +2705,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2411,7 +2725,7 @@
     },
     {
       "name": "Locket Volume Shutter & Self-Timer",
-      "description": "Maps hardware volume keys to shutter or zoom and adds 3s/5s/10s self-timer countdowns.",
+      "description": "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
@@ -2424,6 +2738,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2452,6 +2773,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2478,6 +2806,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,
@@ -2506,6 +2841,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "2.6.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2532,6 +2874,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
             {
               "version": "2.6.0",
               "versionCodes": null,

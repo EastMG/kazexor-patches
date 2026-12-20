@@ -61,14 +61,16 @@
 
 ### Danh sách ứng dụng
 
-Bản rà soát Locket hiển thị 15 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-two-app-verification.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm nhập ảnh từ thư viện.
+[Locket 2.6.2](engineering/2026-12-20-locket-262-integration.md) cần giữ tên gói gốc để hiện biểu mẫu đăng nhập trong thử nghiệm. Bản .x0r chỉ dành cho kiểm tra giao diện. APK ký khác khóa không thể cập nhật bản Play Store.
+
+Bản rà soát Locket hiển thị 17 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-two-app-verification.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm nhập ảnh từ thư viện.
 
 <!-- PATCHES_START_VI -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.0` | `Mục tiêu · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.2` | `Mục tiêu · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
 | 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Mục tiêu · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
@@ -106,14 +108,16 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 ### Supported Applications
 
-Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE.md). The Locket review build exposes 15 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-two-app-verification.md) for known gaps, including gallery import.
+Distribution is on hold during the [Locket source review](docs/LOCKET_PROVENANCE.md). [Locket 2.6.2 tests](engineering/2026-12-20-locket-262-integration.md) reached the sign-in form with the original package name. The .x0r variant is for UI diagnostics only. An APK signed with another key cannot update the Play Store installation.
+
+The Locket review build exposes 17 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-two-app-verification.md) for known gaps, including gallery import.
 
 <!-- PATCHES_START -->
 > **[v1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.0` | `Target · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.2` | `Target · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
 | 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Target · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 

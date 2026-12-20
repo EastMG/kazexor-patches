@@ -13,6 +13,7 @@ import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_CORE_HUB
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
+import app.zaxor.patches.locket.shared.installLocketUiFlags
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 import org.w3c.dom.Element
 
@@ -47,13 +48,14 @@ val locketEmailLoginUnlockerPatch = bytecodePatch(
 @Suppress("unused")
 val locketLiveFlagLabPatch = bytecodePatch(
     name = "Locket Live Flag Lab",
-    description = "Inspects and overrides local Remote Config flags live inside the Aurora Control Hub without re-patching.",
+    description = "Adjusts supported camera, history and widget display flags locally when Locket next reads them.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CORE_HUB)
     dependsOn(locketAuroraHubPatch)
     execute {
+        installLocketUiFlags()
         markLocketFeatureApplied(LocketFeatureId.FLAG_LAB)
     }
 }

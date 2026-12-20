@@ -34,17 +34,18 @@ public class LocketIndependentExtensionTest {
         assertFalse(LocketSettings.hasLiveControl(null));
         assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.GALLERY_IMPORT));
         assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.MULTI_WINDOW));
-        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
         assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
         assertEquals(50, LocketSettings.appliedCount());
         assertFalse(LocketSettings.isActiveById(LocketPatchFeature.SCREENSHOT_PII.id));
         assertFalse(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(15, LocketSettings.liveControlCount());
-        assertEquals(15, LocketSettings.activeCount());
+        assertEquals(17, LocketSettings.liveControlCount());
+        assertEquals(17, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertEquals(0, LocketSettings.activeCount());
-        assertEquals(15, LocketSettings.liveControlCount());
+        assertEquals(17, LocketSettings.liveControlCount());
     }
 
     @Test
@@ -154,6 +155,32 @@ public class LocketIndependentExtensionTest {
         List<String> reactions = LocketCameraStudioEngine.parseQuickReactions("🔥,💯,✨");
         assertEquals(3, reactions.size());
         assertEquals("💯", reactions.get(1));
+    }
+
+    @Test
+    public void uiFlagsRespectSelectionPauseAndStockFallback() {
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (LocketSettings.UiFlag flag : LocketSettings.UiFlag.values()) {
+            assertTrue(keys.add(flag.key));
+            assertTrue(LocketSettings.supportsUiFlag(flag.key));
+        }
+        assertEquals(9, keys.size());
+        assertFalse(LocketSettings.supportsUiFlag("gold"));
+        String key = "android_camera_quality_setting_enabled";
+        LocketSettings.setRemoteFlagOverride(key, "true");
+        LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.markApplied(LocketPatchFeature.FLAG_LAB.id);
+        assertEquals("true", LocketHooks.resolveUiFlag(key, null));
+        LocketSettings.setMasterPaused(true);
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.setMasterPaused(false);
+        LocketSettings.setRemoteFlagOverride("feature_gates", "true");
+        assertEquals("original", LocketHooks.resolveUiFlag("feature_gates", "original"));
+        LocketSettings.setRemoteFlagOverride(key, "invalid");
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.setRemoteFlagOverride(key, null);
+        assertEquals(null, LocketHooks.resolveUiFlag(key, null));
     }
 
     @Test

@@ -32,7 +32,7 @@ val locketLocalGoldSuitePatch = bytecodePatch(
 @Suppress("unused")
 val locketAdFreeNimbusShieldPatch = bytecodePatch(
     name = "Locket Ad-Free History & Nimbus Shield",
-    description = "Blocks Nimbus ad SDK initialization in Locket 2.6.0 so history and friend feeds remain ad-free.",
+    description = "Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)

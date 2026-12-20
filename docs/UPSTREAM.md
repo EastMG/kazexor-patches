@@ -60,7 +60,7 @@
 - **Provenance Summary:** Independent KazeXor implementation targeting 459.0.0.50.69 (6-activity BrowserLite router, location shield, lossless JPEG EXIF scrubber, Tigon media vault).
 - **Upstream Code Derivation:** None (original or independent KazeXor implementation; community ecosystem ideas acknowledged in `README.md`).
 
-### 11. Locket Widget (2.6.0, 50 patches, UNVERIFIED)
+### 11. Locket Widget (2.6.2 and 2.6.0, 50 patches, UNVERIFIED)
 - Earlier releases contain work from toidicakhia and RyuuseiAkira. See [historical credits and scope](LOCKET_PROVENANCE.md). The current implementation remains under review.
 
 ### 12. Netflix (`com.netflix.mediaclient` · `9.96.1 build 16 74920` · 50 patches · `VERIFIED_UPSTREAM_DERIVED`)

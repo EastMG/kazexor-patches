@@ -22,6 +22,12 @@ class LocketIndependentPatchesTest {
         assertEquals(29, target.minSdk)
     }
 
+    @Test
+    fun `Locket 2_6_2 matches the minimum SDK of stock build 688`() {
+        val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.6.2" }
+        assertEquals(32, target.minSdk)
+    }
+
     private fun locateRepoRoot(): File {
         var cur: File? = File(System.getProperty("user.dir")).canonicalFile
         repeat(6) {
@@ -31,6 +37,17 @@ class LocketIndependentPatchesTest {
             cur = cur?.parentFile
         }
         error("Could not locate repo root from ${System.getProperty("user.dir")}")
+    }
+
+    @Test
+    fun `Locket hub leaves the installed package and certificate headers to the SDK`() {
+        val sources = File(locateRepoRoot(), "patches/src/main/kotlin/app/zaxor/patches/locket")
+        sources.walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { file ->
+            val source = file.readText()
+            for (header in listOf("X-Android-Cert", "X-Android-Package", "releaseCertSha1", "FBA-PackageInfo", "IntegrityManagerFactory", "getOriginalPackageContext")) {
+                assertFalse(source.contains(header, ignoreCase = true), "Unexpected identity override in ${file.name}")
+            }
+        }
     }
 
     @Test

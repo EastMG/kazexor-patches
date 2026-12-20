@@ -115,36 +115,33 @@ public final class LocketStudioSheets {
         final boolean vi = LocketSettings.isVietnamese();
         Map<String, String> existing = LocketSettings.getRemoteFlagOverrides();
 
-        LinearLayout box = new LinearLayout(activity);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (18 * activity.getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad, pad, pad);
-
-        TextView summary = new TextView(activity);
-        summary.setText((vi ? "Cờ đang ghi đè: " : "Active overrides: ") + existing.size());
-        box.addView(summary);
-
-        final EditText keyIn = addField(activity, box,
-                vi ? "Tên cờ Remote Config" : "Remote Config Key",
-                "",
-                InputType.TYPE_CLASS_TEXT);
-        final EditText valIn = addField(activity, box,
-                vi ? "Giá trị (true/false hoặc chuỗi; để trống để xóa)" : "Value (true/false/string; blank removes)",
-                "true",
-                InputType.TYPE_CLASS_TEXT);
-
+        LocketSettings.UiFlag[] flags = LocketSettings.UiFlag.values();
+        String[] values = vi ? new String[]{"Theo ứng dụng", "Bật", "Tắt"}
+                : new String[]{"App default", "On", "Off"};
+        String[] rows = new String[flags.length];
+        int[] selected = new int[flags.length];
+        for (int i = 0; i < flags.length; i++) {
+            String current = existing.get(flags[i].key);
+            selected[i] = "true".equals(current) ? 1 : "false".equals(current) ? 2 : 0;
+            rows[i] = (vi ? flags[i].vi : flags[i].en) + " · " + values[selected[i]];
+        }
         new AlertDialog.Builder(activity)
-                .setTitle(vi ? "Phòng thí nghiệm Cờ cấu hình" : "Locket Live Flag Lab")
-                .setView(box)
-                .setPositiveButton(vi ? "Áp dụng" : "Apply", (d, w) -> {
-                    String k = keyIn.getText().toString().trim();
-                    String v = valIn.getText().toString().trim();
-                    if (!k.isEmpty()) {
-                        LocketSettings.setRemoteFlagOverride(k, v.isEmpty() ? null : v);
-                        Toast.makeText(activity,
-                                vi ? ("Đã cập nhật cờ: " + k) : ("Updated flag: " + k),
-                                Toast.LENGTH_SHORT).show();
-                    }
+                .setTitle(vi ? "Cờ giao diện Locket" : "Locket display flags")
+                .setItems(rows, (dialog, index) -> {
+                    LocketSettings.UiFlag flag = flags[index];
+                    new AlertDialog.Builder(activity)
+                            .setTitle(vi ? flag.vi : flag.en)
+                            .setSingleChoiceItems(values, selected[index], (choice, which) -> {
+                                LocketSettings.setRemoteFlagOverride(flag.key,
+                                        which == 0 ? null : Boolean.toString(which == 1));
+                                choice.dismiss();
+                                Toast.makeText(activity, vi
+                                        ? "Có hiệu lực khi bật Flag Lab và Locket đọc lại cấu hình."
+                                        : "Takes effect when Flag Lab is on and Locket reloads settings.",
+                                        Toast.LENGTH_LONG).show();
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
                 })
                 .setNegativeButton(vi ? "Đóng" : "Close", null)
                 .show();
