@@ -15,7 +15,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
-import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
@@ -172,38 +171,7 @@ public final class ConversationMenuRegistry {
     public static String bakedCloseMethod() { return "dismiss"; }
 
     public static Context extractContext(Object menuView) {
-        Context nonActivity = null;
-        if (menuView != null) {
-            try {
-                Method m = findMethod(menuView.getClass(), "P5");
-                Object res = m.invoke(menuView);
-                if (res instanceof android.app.Activity) return (Context) res;
-                if (res instanceof Context && nonActivity == null) nonActivity = (Context) res;
-            } catch (Throwable ignored) { }
-            try {
-                Method m = findMethod(menuView.getClass(), "getContext");
-                Object res = m.invoke(menuView);
-                if (res instanceof android.app.Activity) return (Context) res;
-                if (res instanceof Context && nonActivity == null) nonActivity = (Context) res;
-            } catch (Throwable ignored) { }
-            // Fallback across Zalo R8 renames (e.g. 26.12.02): scan for any Context/Activity field.
-            try {
-                for (Class<?> c = menuView.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
-                    for (Field f : c.getDeclaredFields()) {
-                        if (Context.class.isAssignableFrom(f.getType())) {
-                            f.setAccessible(true);
-                            Object val = f.get(menuView);
-                            if (val instanceof android.app.Activity) return (Context) val;
-                            if (val instanceof Context && nonActivity == null) nonActivity = (Context) val;
-                        }
-                    }
-                }
-            } catch (Throwable ignored) { }
-        }
-        android.app.Activity top = ZaloEnv.topActivity(nonActivity);
-        if (top != null) return top;
-        if (nonActivity != null) return nonActivity;
-        return ZaloEnv.appContext(Patch.CORE);
+        return MenuOwner.resolve(menuView);
     }
 
     private static volatile Class<?> cachedConvRowClass;
