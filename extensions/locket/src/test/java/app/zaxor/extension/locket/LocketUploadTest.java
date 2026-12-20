@@ -144,6 +144,24 @@ public class LocketUploadTest {
         assertFalse(LocketHooks.hasUploadCache(cache));
     }
 
+    @Test @Config(sdk = {33, 35, 36})
+    public void retryRejectsBrokenHeadersEvenWithBothJpegMarkers() throws Exception {
+        File cache = File.createTempFile("upload", ".jpg");
+        try {
+            Bitmap photo = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
+            byte[] jpeg = encode(photo, Bitmap.CompressFormat.JPEG, 83, true);
+            Files.write(cache.toPath(), jpeg);
+            assertTrue(LocketHooks.hasUploadCache(cache));
+            java.util.Arrays.fill(jpeg, 2, jpeg.length - 2, (byte) 0);
+            Files.write(cache.toPath(), jpeg);
+            assertNull(BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length));
+            assertFalse(LocketHooks.hasUploadCache(cache));
+            assertArrayEquals(jpeg, Files.readAllBytes(cache.toPath()));
+        } finally {
+            Files.deleteIfExists(cache.toPath());
+        }
+    }
+
     @Test public void disabledJpegOptionsAndOtherFormatsKeepHostCacheBehavior() throws Exception {
         File jpeg = File.createTempFile("upload", ".jpg");
         File webp = File.createTempFile("upload", ".webp");

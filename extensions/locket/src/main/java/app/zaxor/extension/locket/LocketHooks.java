@@ -12,6 +12,7 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.media.MediaActionSound;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -294,7 +295,13 @@ public final class LocketHooks {
             long size = input.length();
             if (size <= 4 || input.readUnsignedShort() != 0xffd8) return false;
             input.seek(size - 2);
-            return input.readUnsignedShort() == 0xffd9;
+            if (input.readUnsignedShort() != 0xffd9) return false;
+            // Đọc kích thước từ cùng tệp đã kiểm tra, không cấp phát bộ đệm điểm ảnh.
+            input.seek(0);
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeFileDescriptor(input.getFD(), null, bounds);
+            return bounds.outWidth > 0 && bounds.outHeight > 0 && "image/jpeg".equals(bounds.outMimeType);
         } catch (IOException | SecurityException unavailable) {
             return false;
         }
