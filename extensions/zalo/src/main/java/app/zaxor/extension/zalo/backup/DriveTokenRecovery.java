@@ -168,7 +168,7 @@ public final class DriveTokenRecovery {
             if (isUserRecoverable(cause) && generation == ZaloMicroGSupport.refreshGeneration()) {
                 Intent consent = ZaloMicroGSupport.sanitizeConsentIntent(context, extractConsentIntent(cause));
                 if (consent != null) {
-                    if (account != null) ZaloMicroGSupport.rememberPendingAuthAccount(account.name);
+                    if (account != null) ZaloMicroGSupport.rememberPendingAuthAccount(account.name, generation);
                     if (attempt != null) attempt.consent = new Intent(consent);
                     scheduleForegroundConsentFallback(context, consent, System.currentTimeMillis(), generation);
                 }
@@ -177,9 +177,18 @@ public final class DriveTokenRecovery {
         }
     }
 
-    /** Clears notification rate-limiting when the user actively restarts Drive setup (#27). */
+    /** Retire notifications and their cooldowns when the user restarts Drive setup (#27). */
     public static void resetConsentNotifyThrottle(Context context) {
         if (context == null) return;
+        try {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.cancel(NOTIFICATION_ID);
+                manager.cancel(STOPPED_NOTIFICATION_ID);
+            }
+        } catch (RuntimeException unavailable) {
+            logQuietly("Drive notification cleanup unavailable");
+        }
         try {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .remove(KEY_LAST_NOTIFIED)
@@ -233,7 +242,8 @@ public final class DriveTokenRecovery {
             if (!shouldTriggerForegroundConsentFallback(requestedAtMs, ZaloEnv.lastActivityPausedAtMs())) {
                 return;
             }
-            if (!ZaloMicroGSupport.tryLaunchConsentActivity(context, copy)) {
+            if (!ZaloMicroGSupport.tryLaunchConsentActivity(context, copy, generation)
+                    && generation == ZaloMicroGSupport.refreshGeneration()) {
                 notifyConsentNeeded(copy);
             }
         }, FOREGROUND_CONSENT_FALLBACK_DELAY_MS);
@@ -350,8 +360,9 @@ public final class DriveTokenRecovery {
         return state == 1 || (state == 4 && networkFailure);
     }
 
-    private static void showNetworkHint() {
+    private static void showNetworkHint(long generation) {
         MAIN.post(() -> {
+            if (generation != ZaloMicroGSupport.refreshGeneration()) return;
             try {
                 Context app = ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG);
                 if (app == null || ZaloEnv.resumedActivity(app) == null) return;
@@ -446,8 +457,7 @@ public final class DriveTokenRecovery {
             if (!attempt.current()) return result;
             if (failed) logRefreshOutcome(state, retries);
             if (state == STATE_OK) {
-                ZaloMicroGSupport.clearPendingAuthAccount();
-                cancelConsentNotification();
+                if (ZaloMicroGSupport.finishRefresh(attempt.generation)) cancelConsentNotification();
             } else if (state == STATE_NEEDS_USER) {
                 Intent consent = intentField(result);
                 if (consent == null) {
@@ -458,12 +468,17 @@ public final class DriveTokenRecovery {
                     if (ZaloEnv.resumedActivity(appCtx) != null) {
                         scheduleForegroundConsentFallback(appCtx, consent, System.currentTimeMillis(), attempt.generation);
                     } else {
-                        notifyConsentNeeded(consent);
+                        Intent pending = new Intent(consent);
+                        MAIN.post(() -> {
+                            if (attempt.current()) notifyConsentNeeded(pending);
+                        });
                     }
                 }
             } else if (failed) {
-                if (retryWithoutReset(state, attempt.networkFailure)) showNetworkHint();
-                notifyMicroGStoppedIfNeeded();
+                if (retryWithoutReset(state, attempt.networkFailure)) showNetworkHint(attempt.generation);
+                MAIN.post(() -> {
+                    if (attempt.current()) notifyMicroGStoppedIfNeeded();
+                });
             }
         } catch (InterruptedException e) {
             ZaxorLog.w(Patch.DRIVE_BACKUP_VIA_MICROG, TAG, "Drive token retry interrupted");
@@ -728,14 +743,6 @@ public final class DriveTokenRecovery {
     }
 
     private static void cancelConsentNotification() {
-        Context context = ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG);
-        if (context == null) return;
-        NotificationManager manager = context.getSystemService(NotificationManager.class);
-        if (manager != null) {
-            manager.cancel(NOTIFICATION_ID);
-            manager.cancel(STOPPED_NOTIFICATION_ID);
-        }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .remove(KEY_LAST_NOTIFIED).remove(KEY_LAST_STOPPED_NOTIFIED).apply();
+        resetConsentNotifyThrottle(ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG));
     }
 }

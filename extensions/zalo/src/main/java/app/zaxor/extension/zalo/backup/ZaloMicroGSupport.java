@@ -34,8 +34,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.atomic.AtomicReference;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -45,7 +43,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
 /**
  * KazeXor microG-RE Drive OAuth coordinator for Zalo:
  * - Zero-register-bloat {@link #openAccountPicker(Object)} entry point for Drive setup views
- * - Immutable {@link PendingSession} atomic tracking for OAuth consent recovery
+ * - Session-scoped tracking for OAuth consent recovery
  * - Allowlisted {@link #sanitizeConsentIntent(Context, Intent)} guarding against Intent redirection
  * - BAL-safe foreground consent launch with automatic notification fallback
  */
@@ -73,9 +71,9 @@ public final class ZaloMicroGSupport {
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean VISIBILITY_HINT_POSTED = new AtomicBoolean(false);
-    private static final AtomicReference<PendingSession> PENDING_SESSION = new AtomicReference<>(null);
-    private static final AtomicLong REFRESH_GENERATION = new AtomicLong();
-    private static final AtomicLong LAST_CONSENT_DISPATCH_MS = new AtomicLong(0L);
+    private static PendingSession pendingSession;
+    private static volatile long generationId;
+    private static long lastConsentDispatchMs = -1L;
 
     enum MicroGState {
         MISSING,
@@ -184,7 +182,7 @@ public final class ZaloMicroGSupport {
         if (activity == null) return true;
         ZaloEnv.ensureActivityTracking(activity);
         DriveTokenRecovery.resetConsentNotifyThrottle(activity);
-        LAST_CONSENT_DISPATCH_MS.set(0L);
+        resetConsentDispatch();
         try {
             PackageInfo pkg = activity.getPackageManager().getPackageInfo(PACKAGE, 0);
             boolean ready = pkg != null && (pkg.applicationInfo == null || pkg.applicationInfo.enabled);
@@ -320,10 +318,14 @@ public final class ZaloMicroGSupport {
 
     /** Records the active Drive account email currently running through microG OAuth consent. */
     public static void rememberPendingAuthAccount(String email) {
-        if (email == null) return;
+        rememberPendingAuthAccount(email, refreshGeneration());
+    }
+
+    static synchronized void rememberPendingAuthAccount(String email, long generation) {
+        if (generation != generationId || email == null) return;
         String clean = email.trim();
         if (clean.isEmpty()) return;
-        PENDING_SESSION.set(new PendingSession(clean, android.os.SystemClock.elapsedRealtime()));
+        pendingSession = new PendingSession(clean, android.os.SystemClock.elapsedRealtime());
     }
 
     /** Pure fallback arbiter for OAuth consent RESULT_OK callbacks missing KEY_ACCOUNT_NAME. */
@@ -347,12 +349,43 @@ public final class ZaloMicroGSupport {
     }
 
     static long refreshGeneration() {
-        return REFRESH_GENERATION.get();
+        return generationId;
+    }
+
+    private static synchronized void resetConsentDispatch() {
+        lastConsentDispatchMs = -1L;
+    }
+
+    private static synchronized boolean reserveConsentDispatch(long generation) {
+        if (generation != generationId) return false;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (lastConsentDispatchMs >= 0 && now - lastConsentDispatchMs < CONSENT_DEBOUNCE_MS) return false;
+        lastConsentDispatchMs = now;
+        return true;
+    }
+
+    private static synchronized PendingSession endSelection() {
+        PendingSession previous = pendingSession;
+        pendingSession = null;
+        lastConsentDispatchMs = -1L;
+        generationId++;
+        return previous;
     }
 
     static void clearPendingAuthAccount() {
-        REFRESH_GENERATION.incrementAndGet();
-        PENDING_SESSION.set(null);
+        endSelection();
+    }
+
+    static synchronized boolean finishRefresh(long generation) {
+        if (generation != generationId) return false;
+        endSelection();
+        return true;
+    }
+
+    private static synchronized long selectAccount(String accountName) {
+        endSelection();
+        rememberPendingAuthAccount(accountName, generationId);
+        return generationId;
     }
 
     private static String resolveSoleVisibleAccount(Context context) {
@@ -375,12 +408,14 @@ public final class ZaloMicroGSupport {
             clearPendingAuthAccount();
             return data;
         }
-        REFRESH_GENERATION.incrementAndGet();
-        PendingSession snap = PENDING_SESSION.getAndSet(null);
+        PendingSession snap = endSelection();
         String explicit = null;
         if (data != null) {
             try {
-                explicit = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);
+                android.os.Bundle extras = data.getExtras();
+                Object value = extras == null ? null : extras.get(AccountManager.KEY_ACCOUNT_NAME);
+                if (value != null && !(value instanceof String)) return new Intent();
+                explicit = (String) value;
             } catch (RuntimeException malformed) {
                 // Không chuyển tiếp gói dữ liệu hỏng hoặc suy đoán tài khoản cho kết quả này.
                 return new Intent();
@@ -434,6 +469,10 @@ public final class ZaloMicroGSupport {
 
     /** Launches OAuth consent directly on the resumed foreground Activity (BAL-safe on API 29-36). */
     public static boolean tryLaunchConsentActivity(Context context, Intent consent) {
+        return tryLaunchConsentActivity(context, consent, refreshGeneration());
+    }
+
+    static boolean tryLaunchConsentActivity(Context context, Intent consent, long generation) {
         final Intent safeIntent = sanitizeConsentIntent(context, consent);
         if (safeIntent == null) return false;
         ZaloEnv.ensureActivityTracking(context);
@@ -441,15 +480,7 @@ public final class ZaloMicroGSupport {
         if (liveHost == null || liveHost.isFinishing() || liveHost.isDestroyed()) {
             return false;
         }
-        long now = System.currentTimeMillis();
-        long last = LAST_CONSENT_DISPATCH_MS.get();
-        if (now - last < CONSENT_DEBOUNCE_MS) {
-            return true;
-        }
-        if (!LAST_CONSENT_DISPATCH_MS.compareAndSet(last, now)) {
-            return true;
-        }
-        final long generation = refreshGeneration();
+        if (!reserveConsentDispatch(generation)) return true;
         final WeakReference<Activity> hostRef = new WeakReference<>(liveHost);
         final Context appCtx = context.getApplicationContext();
         MAIN_HANDLER.post(() -> {
@@ -484,11 +515,10 @@ public final class ZaloMicroGSupport {
 
     public static void scheduleAccountRefresh(Object view, String accountName) {
         if (view == null || accountName == null || accountName.isEmpty()) return;
-        final long generation = REFRESH_GENERATION.incrementAndGet();
-        rememberPendingAuthAccount(accountName);
+        final long generation = selectAccount(accountName);
         final WeakReference<Object> targetRef = new WeakReference<>(view);
         MAIN_HANDLER.postDelayed(() -> {
-            if (generation != REFRESH_GENERATION.get()) return;
+            if (generation != refreshGeneration()) return;
             Object target = targetRef.get();
             if (target == null) return;
             String methodName = refreshMethodName();

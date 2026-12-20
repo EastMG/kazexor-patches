@@ -124,6 +124,73 @@ public class DriveAccountResultTest {
         assertEquals("NoRouteToHostException: NetworkError", DriveTokenRecovery.describe(error));
     }
 
+    @Test public void cancelledConsentDoesNotSuppressTheNextSelection() {
+        android.app.Application application = org.robolectric.RuntimeEnvironment.getApplication();
+        app.zaxor.extension.zalo.shared.ZaloEnv.ensureActivityTracking(application);
+        org.robolectric.android.controller.ActivityController<Activity> controller =
+                org.robolectric.Robolectric.buildActivity(Activity.class).setup();
+        try {
+            Activity host = controller.get();
+            Intent first = new Intent("test.first").setPackage(ZaloMicroGSupport.PACKAGE);
+            Intent second = new Intent("test.second").setPackage(ZaloMicroGSupport.PACKAGE);
+            assertTrue(ZaloMicroGSupport.tryLaunchConsentActivity(host, first));
+            ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_CANCELED, null);
+            assertTrue(ZaloMicroGSupport.tryLaunchConsentActivity(host, second));
+            assertTrue(ZaloMicroGSupport.tryLaunchConsentActivity(host, second));
+            shadowOf(Looper.getMainLooper()).idle();
+            Intent launched = shadowOf(host).getNextStartedActivity();
+            assertNotNull(launched);
+            assertEquals("test.second", launched.getAction());
+            assertNull(shadowOf(host).getNextStartedActivity());
+        } finally {
+            controller.pause().stop().destroy();
+        }
+    }
+
+    @Test public void restartingSetupRemovesOnlyDriveRecoveryNotifications() {
+        android.app.Application application = org.robolectric.RuntimeEnvironment.getApplication();
+        android.app.NotificationManager manager = application.getSystemService(android.app.NotificationManager.class);
+        String channel = "drive-test";
+        manager.createNotificationChannel(new android.app.NotificationChannel(channel, channel,
+                android.app.NotificationManager.IMPORTANCE_DEFAULT));
+        android.app.Notification sample = new android.app.Notification.Builder(application, channel)
+                .setSmallIcon(android.R.drawable.ic_dialog_info).build();
+        int consent = 0x4e5a_4401;
+        manager.notify(consent, sample);
+        manager.notify(consent + 1, sample);
+        manager.notify(99, sample);
+        try {
+            DriveTokenRecovery.resetConsentNotifyThrottle(application);
+            assertNull(shadowOf(manager).getNotification(consent));
+            assertNull(shadowOf(manager).getNotification(consent + 1));
+            assertNotNull(shadowOf(manager).getNotification(99));
+        } finally {
+            manager.cancelAll();
+            manager.deleteNotificationChannel(channel);
+        }
+    }
+
+    @Test public void staleWorkerCannotReplaceOrClearNewSelection() {
+        long stale = ZaloMicroGSupport.refreshGeneration();
+        Screen screen = new Screen();
+        ZaloMicroGSupport.scheduleAccountRefresh(screen, SECOND);
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST, stale);
+        assertFalse(ZaloMicroGSupport.finishRefresh(stale));
+        assertEquals(SECOND, ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+        assertTrue(ZaloMicroGSupport.finishRefresh(ZaloMicroGSupport.refreshGeneration()));
+    }
+
+    @Test public void malformedExplicitAccountCannotSelectRememberedAccount() {
+        ZaloMicroGSupport.rememberPendingAuthAccount(FIRST);
+        Intent malformed = new Intent().putExtra(KEY, 42);
+        Intent normalized = ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, malformed);
+        assertFalse(normalized.hasExtra(KEY));
+        assertEquals(42, malformed.getIntExtra(KEY, 0));
+        assertNull(ZaloMicroGSupport.normalizeSyncActivityResult(DRIVE, Activity.RESULT_OK, null)
+                .getStringExtra(KEY));
+    }
+
     @Test public void consentRequiresAnIdentifiableProviderAndDropsUriGrants() {
         android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
         assertNull(ZaloMicroGSupport.sanitizeConsentIntent(context, new Intent("test.no.provider")));
