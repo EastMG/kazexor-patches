@@ -472,8 +472,19 @@ public final class ZaloMicroGSupport {
         return tryLaunchConsentActivity(context, consent, refreshGeneration());
     }
 
+    static Intent foregroundConsentIntent(Context context, Intent consent) {
+        Intent safe = sanitizeConsentIntent(context, consent);
+        if (safe != null) {
+            // Màn hình cấp quyền phải trả kết quả về chính Activity đã chọn tài khoản.
+            safe.removeFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+                    | Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_FORWARD_RESULT
+                    | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        }
+        return safe;
+    }
+
     static boolean tryLaunchConsentActivity(Context context, Intent consent, long generation) {
-        final Intent safeIntent = sanitizeConsentIntent(context, consent);
+        final Intent safeIntent = foregroundConsentIntent(context, consent);
         if (safeIntent == null) return false;
         ZaloEnv.ensureActivityTracking(context);
         final Activity liveHost = ZaloEnv.resumedActivity(context);

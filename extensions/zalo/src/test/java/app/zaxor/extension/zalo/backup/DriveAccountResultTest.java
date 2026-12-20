@@ -124,6 +124,34 @@ public class DriveAccountResultTest {
         assertEquals("NoRouteToHostException: NetworkError", DriveTokenRecovery.describe(error));
     }
 
+    @Config(sdk = 34)
+    @Test public void foregroundConsentKeepsResultOnRequestingActivity() {
+        android.app.Application application = org.robolectric.RuntimeEnvironment.getApplication();
+        app.zaxor.extension.zalo.shared.ZaloEnv.ensureActivityTracking(application);
+        org.robolectric.android.controller.ActivityController<Activity> controller =
+                org.robolectric.Robolectric.buildActivity(Activity.class).setup();
+        try {
+            Activity host = controller.get();
+            int disruptive = Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+                    | Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_FORWARD_RESULT
+                    | Intent.FLAG_ACTIVITY_CLEAR_TASK;
+            Intent original = new Intent("test.consent").setPackage(ZaloMicroGSupport.PACKAGE)
+                    .addFlags(disruptive | Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                    .putExtra("sentinel", 42);
+            assertTrue(ZaloMicroGSupport.tryLaunchConsentActivity(host, original));
+            shadowOf(Looper.getMainLooper()).idle();
+            org.robolectric.shadows.ShadowActivity.IntentForResult launch =
+                    shadowOf(host).getNextStartedActivityForResult();
+            assertNotNull(launch);
+            assertEquals(DRIVE, launch.requestCode);
+            assertEquals(Intent.FLAG_ACTIVITY_NO_ANIMATION, launch.intent.getFlags());
+            assertEquals(42, launch.intent.getIntExtra("sentinel", 0));
+            assertEquals(disruptive | Intent.FLAG_ACTIVITY_NO_ANIMATION, original.getFlags());
+        } finally {
+            controller.pause().stop().destroy();
+        }
+    }
+
     @Test public void cancelledConsentDoesNotSuppressTheNextSelection() {
         android.app.Application application = org.robolectric.RuntimeEnvironment.getApplication();
         app.zaxor.extension.zalo.shared.ZaloEnv.ensureActivityTracking(application);
