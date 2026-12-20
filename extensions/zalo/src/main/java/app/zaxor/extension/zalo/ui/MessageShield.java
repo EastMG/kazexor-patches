@@ -572,13 +572,18 @@ public final class MessageShield {
      * action bar in 1:1 or group chats (Issue #115).
      */
     public static void ensureChatHeaderSynced(ViewGroup container) {
+        ensureChatHeaderSynced(container, true);
+    }
+
+    public static void ensureChatHeaderSynced(ViewGroup container, boolean drawerVisible) {
         if (container == null) return;
         try {
+            container.setTag(HEADER_HIDDEN_TAG_KEY, drawerVisible ? null : Boolean.TRUE);
             Context context = container.getContext();
             if (context == null) return;
             boolean master = isEnabled(context);
             boolean chatScope = ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_SHIELD_CHAT, true);
-            boolean wantHeader = shouldShowChatHeaderToggle(master, chatScope,
+            boolean wantHeader = drawerVisible && shouldShowChatHeaderToggle(master, chatScope,
                 ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_SHIELD_CHAT_HEADER, true));
             View existing = findDirectChildByTag(container, CHAT_HEADER_TAG);
             if (!wantHeader) {
@@ -608,6 +613,7 @@ public final class MessageShield {
         }
     }
 
+    private static final int HEADER_HIDDEN_TAG_KEY = 0x5A584D54;
     private static final int HEADER_STATE_TAG_KEY = 0x5A584D53;
 
     private static View findDirectChildByTag(ViewGroup container, Object tag) {
@@ -649,8 +655,20 @@ public final class MessageShield {
         updateChatHeaderButtonVisual(button, context, shieldActive);
         button.setTag(HEADER_STATE_TAG_KEY, shieldActive);
         button.setOnClickListener(v -> {
+            if (!(v.getParent() instanceof ViewGroup)) return;
+            ViewGroup bar = (ViewGroup) v.getParent();
+            boolean visible = !Boolean.TRUE.equals(bar.getTag(HEADER_HIDDEN_TAG_KEY));
+            if (!visible || !isChatShieldEnabled(context) || !isChatHeaderToggleEnabled(context)) {
+                ensureChatHeaderSynced(bar, visible);
+                return;
+            }
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             toggleActive();
+            // The toolbar may be ready before the chat content registers with refreshAll().
+            if (v.getParent() == bar && !Boolean.valueOf(shieldActive).equals(v.getTag(HEADER_STATE_TAG_KEY))) {
+                updateChatHeaderButtonVisual(v, context, shieldActive);
+                v.setTag(HEADER_STATE_TAG_KEY, shieldActive);
+            }
             Context ctx = v.getContext();
             if (ctx != null) {
                 boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_SHIELD, ctx);
@@ -678,6 +696,11 @@ public final class MessageShield {
             }
 
             ViewGroup container = findChatActionBarContainer(root);
+            if (container != null && Boolean.TRUE.equals(container.getTag(HEADER_HIDDEN_TAG_KEY))) {
+                if (existing != null && existing.getParent() == container) container.removeView(existing);
+                host.setHeaderButton(null);
+                return false;
+            }
             if (container == null) {
                 if (!host.headerRetryScheduled && root != null) {
                     host.headerRetryScheduled = true;

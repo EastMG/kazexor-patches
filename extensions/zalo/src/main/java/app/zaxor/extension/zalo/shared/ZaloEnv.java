@@ -194,61 +194,17 @@ public final class ZaloEnv {
 
     /** Pure JSON display-name extractor for {@code CurrentUserExtendProfile} payloads (unit-testable). */
     public static String extractDisplayNameFromProfileJson(String rawJson) {
-        if (rawJson == null) return null;
-        String trimmed = rawJson.trim();
-        if (trimmed.isEmpty() || trimmed.charAt(0) != '{') return null;
-        for (String key : new String[] { "dpn", "displayName", "display_name", "zaloName", "zalo_name", "name" }) {
-            String value = extractJsonStringValue(trimmed, key);
-            if (value != null) {
-                String clean = value.trim();
-                if (!clean.isEmpty()) return clean;
+        if (rawJson == null || rawJson.isEmpty()) return null;
+        try {
+            java.util.Map<String, Object> profile = SimpleJson.parseObject(rawJson);
+            for (String key : new String[] { "dpn", "displayName", "display_name", "zaloName", "zalo_name", "name" }) {
+                Object value = profile.get(key);
+                if (!(value instanceof String)) continue;
+                String name = ((String) value).trim();
+                if (name.codePoints().anyMatch(Character::isLetter)) return name;
             }
-        }
-        return null;
-    }
-
-    private static String extractJsonStringValue(String json, String key) {
-        String needle = "\"" + key + "\"";
-        int idx = 0;
-        while ((idx = json.indexOf(needle, idx)) >= 0) {
-            int pos = idx + needle.length();
-            while (pos < json.length() && Character.isWhitespace(json.charAt(pos))) pos++;
-            if (pos >= json.length() || json.charAt(pos) != ':') {
-                idx += needle.length();
-                continue;
-            }
-            pos++;
-            while (pos < json.length() && Character.isWhitespace(json.charAt(pos))) pos++;
-            if (pos >= json.length() || json.charAt(pos) != '"') {
-                idx += needle.length();
-                continue;
-            }
-            pos++;
-            StringBuilder out = new StringBuilder();
-            boolean escaped = false;
-            while (pos < json.length()) {
-                char c = json.charAt(pos++);
-                if (escaped) {
-                    if (c == 'u' && pos + 4 <= json.length()) {
-                        try {
-                            out.append((char) Integer.parseInt(json.substring(pos, pos + 4), 16));
-                            pos += 4;
-                        } catch (NumberFormatException ignored) {
-                            out.append(c);
-                        }
-                    } else {
-                        out.append(c);
-                    }
-                    escaped = false;
-                } else if (c == '\\') {
-                    escaped = true;
-                } else if (c == '"') {
-                    return out.toString();
-                } else {
-                    out.append(c);
-                }
-            }
-            return null;
+        } catch (SimpleJson.ParseException ignored) {
+            // A partial profile is retried later. Do not log personal data.
         }
         return null;
     }

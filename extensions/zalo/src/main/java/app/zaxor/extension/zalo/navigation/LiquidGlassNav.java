@@ -1277,9 +1277,6 @@ public final class LiquidGlassNav {
             final int[] hostLoc = new int[2];
             final int[] searchLoc = new int[2];
             final int pillGap = dp(search, 8);
-            final boolean[] avatarResolved = { false };
-            final int[] avatarProbeCount = { 0 };
-            final long[] lastAvatarProbeMs = { 0L };
             final ViewTreeObserver.OnPreDrawListener preDraw = () -> {
                 if (!glass.isShown()) return true;
                 int minRightBtnLeft = Integer.MAX_VALUE;
@@ -1332,22 +1329,6 @@ public final class LiquidGlassNav {
                             float avDy = targetCenterY - (avatarBadge.getTop() + avatarBadge.getHeight() / 2f);
                             if (Math.abs(avatarBadge.getTranslationY() - avDy) >= 0.5f) {
                                 avatarBadge.setTranslationY(avDy);
-                            }
-                            if (!avatarResolved[0] && avatarBadge instanceof TextView && avatarProbeCount[0] < 8) {
-                                long now = android.os.SystemClock.uptimeMillis();
-                                if (now - lastAvatarProbeMs[0] >= 500L) {
-                                    lastAvatarProbeMs[0] = now;
-                                    avatarProbeCount[0]++;
-                                    String liveName = ZaloEnv.currentDisplayName(Patch.LIQUID_GLASS_NAVIGATION_BAR);
-                                    if (hasLetter(liveName)) {
-                                        String nextMono = resolveMonogram(liveName);
-                                        TextView tv = (TextView) avatarBadge;
-                                        if (!nextMono.contentEquals(tv.getText())) {
-                                            tv.setText(nextMono);
-                                        }
-                                        avatarResolved[0] = true;
-                                    }
-                                }
                             }
                         }
                     }
@@ -1474,6 +1455,60 @@ public final class LiquidGlassNav {
         }
     }
 
+    /** Retry late profiles independently of drawing, only while the badge is visible. */
+    static final class HeaderAvatar extends TextView {
+        private final java.util.function.Supplier<String> displayName;
+        private final Runnable refresh = this::refreshName;
+        private int retries;
+        private boolean visible;
+
+        HeaderAvatar(Context context, java.util.function.Supplier<String> displayName) {
+            super(context);
+            this.displayName = displayName;
+            setText("Z");
+        }
+
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            visible = isShown() && getWindowVisibility() == View.VISIBLE;
+            restart();
+        }
+
+        @Override public void onVisibilityAggregated(boolean isVisible) {
+            super.onVisibilityAggregated(isVisible);
+            if (visible == isVisible) return;
+            visible = isVisible;
+            restart();
+        }
+
+        @Override public void onWindowFocusChanged(boolean focused) {
+            super.onWindowFocusChanged(focused);
+            if (focused) restart();
+        }
+
+        @Override protected void onDetachedFromWindow() {
+            visible = false;
+            removeCallbacks(refresh);
+            super.onDetachedFromWindow();
+        }
+
+        private void restart() {
+            removeCallbacks(refresh);
+            retries = 0;
+            if (visible && isAttachedToWindow()) refreshName();
+        }
+
+        private void refreshName() {
+            if (!visible || !isAttachedToWindow()) return;
+            String name = displayName.get();
+            String initial = resolveMonogram(name);
+            if (!initial.contentEquals(getText())) setText(initial);
+            if (!hasLetter(name) && retries < 7) {
+                postDelayed(refresh, 500L << retries++);
+            }
+        }
+    }
+
     private static void installHeaderAvatarIfEnabled(ViewGroup actionBar, View search, LiquidGlassView glass, boolean dark) {
         if (actionBar == null || search == null) return;
         Context context = search.getContext();
@@ -1481,9 +1516,9 @@ public final class LiquidGlassNav {
         if (actionBar.findViewWithTag(TAG_HEADER_AVATAR) != null) return;
         try {
             int size = dp(search, 28);
-            TextView badge = new TextView(context);
+            TextView badge = new HeaderAvatar(context,
+                    () -> ZaloEnv.currentDisplayName(Patch.LIQUID_GLASS_NAVIGATION_BAR));
             badge.setTag(TAG_HEADER_AVATAR);
-            badge.setText(resolveMonogram(ZaloEnv.currentDisplayName(Patch.LIQUID_GLASS_NAVIGATION_BAR)));
             badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
             badge.setTypeface(Typeface.DEFAULT_BOLD);
             badge.setGravity(Gravity.CENTER);

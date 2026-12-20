@@ -280,6 +280,25 @@ public class ZaloCleanRoom20WaveTest {
         assertNull(ZaloEnv.extractDisplayNameFromProfileJson("not json"));
     }
 
+    @Test public void headerDoesNotReadNestedContactName() {
+        assertEquals("Đức", ZaloEnv.extractDisplayNameFromProfileJson(
+                "{\"contact\":{\"dpn\":\"Lan\"},\"displayName\":\"Đức\"}"));
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("{\"group\":{\"name\":\"Team\"}}"));
+    }
+
+    @Test public void numericOrBlankPrimaryNameFallsThroughToDisplayName() {
+        assertEquals("Hà", ZaloEnv.extractDisplayNameFromProfileJson(
+                "{\"dpn\":\"12345\",\"display_name\":\"Hà\"}"));
+        assertEquals("Minh", ZaloEnv.extractDisplayNameFromProfileJson(
+                "{\"dpn\":\"\\n\\t\",\"name\":\"Minh\"}"));
+    }
+
+    @Test public void incompleteProfileCannotSupplyAnInitial() {
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("{\"dpn\":\"Old\""));
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("{\"dpn\":\"Old\"}junk"));
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("{\"dpn\":\"\\uXXXX\"}"));
+    }
+
     // #14 Adaptive Dual-Pane Foldable Layout Width & Host Math
     @Test
     public void dualPaneFoldableWidthThresholdAndSplitRatios() {

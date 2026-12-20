@@ -113,9 +113,7 @@ public final class MarkAsRead {
             Context context = container.getContext();
             boolean drawerVisible = drawer.getVisibility() == View.VISIBLE;
             // The two privacy switches depend only on the live toolbar, not the ACK presenter.
-            if (drawerVisible) {
-                app.zaxor.extension.zalo.ui.MessageShield.ensureChatHeaderSynced(container);
-            }
+            app.zaxor.extension.zalo.ui.MessageShield.ensureChatHeaderSynced(container, drawerVisible);
 
             // 1. Optional 1-tap Quick "Hide Seen" stealth toggle button in Chat Header toolbar.
             boolean showQuickSeen = drawerVisible && ChatOptions.isQuickSeenToggleShown(context);
