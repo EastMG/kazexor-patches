@@ -1,3 +1,9 @@
+## [1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.1...v1.160.0-dev.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **Locket:** open Aurora from the profile dialog and handle widget updates ([104949d](https://github.com/k4z3x0r/kazexor-patches/commit/104949d1522d9be5172cbd63335a8ae0bee07ae9))
+
 ## [1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.7...v1.160.0-dev.1) (2026-12-20)
 
 ### ✨ New Features
