@@ -165,7 +165,7 @@ public enum LocketPatchFeature {
             "Chất lượng JPEG",
             "Use the JPEG compression quality selected in advanced settings.",
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
-            true
+            false
     ),
     GALLERY_IMPORT(
             "lk_kx_gallery_import",

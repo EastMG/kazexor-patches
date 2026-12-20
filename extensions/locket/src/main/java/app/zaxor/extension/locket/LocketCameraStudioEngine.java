@@ -30,7 +30,11 @@ public final class LocketCameraStudioEngine {
     /** The encoder owns this buffer. Compact it in place before the only destination write. */
     static final class JpegBuffer extends ByteArrayOutputStream {
         boolean writeScrubbed(OutputStream destination) {
-            int size = compactJpeg(buf, count);
+            return writeResult(destination, true);
+        }
+
+        boolean writeResult(OutputStream destination, boolean scrub) {
+            int size = scrub ? compactJpeg(buf, count) : count;
             if (size < 0) return false;
             try {
                 destination.write(buf, 0, size);

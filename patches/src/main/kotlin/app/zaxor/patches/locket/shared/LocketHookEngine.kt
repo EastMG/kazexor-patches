@@ -212,6 +212,15 @@ internal fun BytecodePatchContext.installJpegCompressionAndExifHook() {
         val cls = mutableClassDefByOrNull(clsType) ?: continue
         val method = cls.methods.firstOrNull { it.name == mName && it.parameterTypes == params } ?: continue
         val insns = method.implementation?.instructions?.toList() ?: continue
+        fun literal(index: Int) =
+            ((insns[index] as? ReferenceInstruction)?.reference as? StringReference)?.string
+        val prefix = insns.indices.singleOrNull { literal(it) == "v2:" }
+        val upload = prefix != null && insns.indices.any { literal(it) == ".pending" } &&
+            insns.any {
+                val call = (it as? ReferenceInstruction)?.reference as? MethodReference
+                call?.definingClass == "Ljava/io/FileDescriptor;" && call.name == "sync"
+            }
+        val hook = if (upload) "compressUploadBitmapWithPolicy" else "compressBitmapWithPolicy"
         for (i in insns.indices.reversed()) {
             val ins = insns[i]
             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: continue
@@ -222,7 +231,7 @@ internal fun BytecodePatchContext.installJpegCompressionAndExifHook() {
                     method.replaceInstruction(
                         i,
                         "invoke-static {v${f.registerC}, v${f.registerD}, v${f.registerE}, v${f.registerF}}, " +
-                            "$HOOKS_CLASS->compressBitmapWithPolicy(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
+                            "$HOOKS_CLASS->$hook(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
                     )
                 }
                 Opcode.INVOKE_VIRTUAL_RANGE -> {
@@ -231,11 +240,21 @@ internal fun BytecodePatchContext.installJpegCompressionAndExifHook() {
                     method.replaceInstruction(
                         i,
                         "invoke-static/range {v${r.startRegister} .. v$endReg}, " +
-                            "$HOOKS_CLASS->compressBitmapWithPolicy(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
+                            "$HOOKS_CLASS->$hook(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap\$CompressFormat;ILjava/io/OutputStream;)Z",
                     )
                 }
                 else -> Unit
             }
+        }
+        if (upload && prefix != null) {
+            val reg = (insns[prefix] as OneRegisterInstruction).registerA
+            method.addInstructions(
+                prefix + 1,
+                """
+                    invoke-static {}, $HOOKS_CLASS->uploadCachePrefix()Ljava/lang/String;
+                    move-result-object v$reg
+                """.trimIndent(),
+            )
         }
     }
 }

@@ -34,7 +34,7 @@
 | **Locket Friend Mute, Lookup &amp; Quiet DND** | Mutes per-friend streak nudges, schedules quiet-hours DND, and enhances @username lookup. |
 | **Locket Gallery Photo &amp; Video Importer** | Imports gallery photos, MP4 clips, and Motion Photo videos with optional no-crop framing. |
 | **Locket Global Custom Font Studio** | Applies custom .ttf/.otf typefaces and live font scaling across Locket screens. |
-| **Locket High-Clarity 92% JPEG Pipeline** | Raises capture photo clarity and preserves crisp 92% JPEG upload encoding. |
+| **Locket High-Clarity 92% JPEG Pipeline** | Adds an optional JPEG quality setting (92 by default). Boosted uploads over 900 KiB revert to the app's original quality. |
 | **Locket Instant Zero-Lag Shutter** | Reduces camera shutter response delay and guards against accidental double-taps. |
 | **Locket Landscape Capture &amp; Pocket Lock** | Allows landscape camera orientation and protects against accidental pocket shutter presses. |
 | **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |

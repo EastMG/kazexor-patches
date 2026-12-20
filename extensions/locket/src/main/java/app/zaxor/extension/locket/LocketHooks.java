@@ -182,24 +182,50 @@ public final class LocketHooks {
         return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
     }
 
+    public static String uploadCachePrefix() {
+        boolean hq = LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA);
+        boolean scrub = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);
+        if (!hq && !scrub) return "v2:";
+        return "v2:kx1:" + (hq ? LocketSettings.getJpegQualityPct() : 0) + ":" + scrub + ":";
+    }
+
+    // Local fallback threshold for the send cache. The host still owns image dimensions.
+    private static final int UPLOAD_JPEG_BUDGET = 900 * 1024;
+
+    public static boolean compressUploadBitmapWithPolicy(
+            Bitmap bitmap, Bitmap.CompressFormat format, int quality, OutputStream out
+    ) {
+        return compress(bitmap, format, quality, out, true);
+    }
+
     public static boolean compressBitmapWithPolicy(
             Bitmap bitmap,
             Bitmap.CompressFormat format,
             int quality,
             OutputStream out
     ) {
+        return compress(bitmap, format, quality, out, false);
+    }
+
+    private static boolean compress(
+            Bitmap bitmap, Bitmap.CompressFormat format, int quality, OutputStream out, boolean upload
+    ) {
         if (bitmap == null || format == null || out == null) return false;
-        int effectiveQuality = (format == Bitmap.CompressFormat.JPEG)
-                ? resolveJpegQuality(quality)
-                : quality;
-        if (format == Bitmap.CompressFormat.JPEG
-                && LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER)) {
-            LocketCameraStudioEngine.JpegBuffer buffer = new LocketCameraStudioEngine.JpegBuffer();
-            if (!bitmap.compress(format, effectiveQuality, buffer) || !buffer.writeScrubbed(out)) return false;
-            AuroraHookHealth.recordHookHit("locket_exif_scrub");
-            return true;
+        if (format != Bitmap.CompressFormat.JPEG) return bitmap.compress(format, quality, out);
+        int effectiveQuality = resolveJpegQuality(quality);
+        boolean scrub = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);
+        boolean boosted = upload && effectiveQuality > quality;
+        if (!scrub && !boosted) return bitmap.compress(format, effectiveQuality, out);
+
+        LocketCameraStudioEngine.JpegBuffer buffer = new LocketCameraStudioEngine.JpegBuffer();
+        if (!bitmap.compress(format, effectiveQuality, buffer)) return false;
+        if (boosted && buffer.size() > UPLOAD_JPEG_BUDGET) {
+            buffer.reset();
+            if (!bitmap.compress(format, quality, buffer)) return false;
         }
-        return bitmap.compress(format, effectiveQuality, out);
+        if (!buffer.writeResult(out, scrub)) return false;
+        if (scrub) AuroraHookHealth.recordHookHit("locket_exif_scrub");
+        return true;
     }
 
     public static boolean performHapticIfAllowed(View view, int feedbackConstant) {

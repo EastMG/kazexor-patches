@@ -1943,7 +1943,7 @@
     },
     {
       "name": "Locket High-Clarity 92% JPEG Pipeline",
-      "description": "Raises capture photo clarity and preserves crisp 92% JPEG upload encoding.",
+      "description": "Adds an optional JPEG quality setting (92 by default). Boosted uploads over 900 KiB revert to the app's original quality.",
       "default": true,
       "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
