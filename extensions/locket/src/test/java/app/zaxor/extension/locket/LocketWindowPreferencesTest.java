@@ -759,6 +759,54 @@ public class LocketWindowPreferencesTest {
         }
     }
 
+    @Test @Config(sdk = {33, 35, 36})
+    public void settingsEntryFollowsLastLayoutInBurst() {
+        LocketRuntime.install(activity);
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        TextView header = new TextView(activity);
+        header.setText("Camera");
+        activity.setContentView(header);
+        controller.pause().resume();
+        View root = window.getDecorView();
+        String tag = app.zaxor.aurora.AuroraExclusiveSettingsEntry.ENTRY_TAG;
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        idleMain();
+        assertTrue(root.findViewWithTag(tag) == null);
+        header.setText("Settings");
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                .idleFor(400, java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertTrue("missing entry", root.findViewWithTag(tag) != null);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        idleMain();
+        header.setText("Camera");
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                .idleFor(400, java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertTrue("stale entry", root.findViewWithTag(tag) == null);
+    }
+
+    @Test public void settingsEntryIgnoresPendingLayoutWhilePaused() {
+        LocketRuntime.install(activity);
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        TextView header = new TextView(activity);
+        activity.setContentView(header);
+        controller.pause().resume();
+        View root = window.getDecorView();
+        String tag = app.zaxor.aurora.AuroraExclusiveSettingsEntry.ENTRY_TAG;
+        header.setText("Settings");
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        controller.pause();
+        try {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                    .idleFor(500, java.util.concurrent.TimeUnit.MILLISECONDS);
+            assertTrue(root.findViewWithTag(tag) == null);
+        } finally {
+            controller.resume();
+        }
+        assertTrue(root.findViewWithTag(tag) != null);
+    }
+
     @Test public void profileEntryBelongsToOneDialogAndRequiresHub() {
         android.widget.FrameLayout host = new android.widget.FrameLayout(activity);
         LocketProfileEntry.add(activity, host);

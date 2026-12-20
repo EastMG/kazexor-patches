@@ -50,7 +50,7 @@ public final class LocketRuntime {
     static Activity foregroundActivity() { return foreground.get(); }
     private static volatile int resumedActivities = 0;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static final WeakHashMap<Activity, ViewTreeObserver.OnGlobalLayoutListener> SETTINGS_WATCHERS = new WeakHashMap<>();
+    private static final WeakHashMap<Activity, SettingsWatcher> SETTINGS_WATCHERS = new WeakHashMap<>();
 
     private LocketRuntime() {}
 
@@ -99,6 +99,7 @@ public final class LocketRuntime {
 
             @Override
             public void onActivityPaused(Activity activity) {
+                stopSettingsWatcher(activity);
                 LocketViewfinderOverlay.onPause(activity);
                 if (foreground.get() == activity) foreground.clear();
                 resumedActivities = Math.max(0, resumedActivities - 1);
@@ -115,9 +116,7 @@ public final class LocketRuntime {
 
             @Override
             public void onActivityDestroyed(Activity activity) {
-                synchronized (SETTINGS_WATCHERS) {
-                    SETTINGS_WATCHERS.remove(activity);
-                }
+                stopSettingsWatcher(activity);
             }
         });
     }
@@ -347,21 +346,42 @@ public final class LocketRuntime {
         AuroraExclusiveSettingsEntry.attachToSettingsActivity(activity, spec);
     }
 
-    private static void installSettingsWatcher(final Activity activity) {
-        Window w = activity.getWindow();
-        final View decor = w != null ? w.getDecorView() : null;
-        if (decor == null) return;
-        synchronized (SETTINGS_WATCHERS) {
-            if (SETTINGS_WATCHERS.containsKey(activity)) return;
-            final long[] lastCheckMs = new long[]{0L};
-            ViewTreeObserver.OnGlobalLayoutListener listener = () -> {
-                long now = System.currentTimeMillis();
-                if (now - lastCheckMs[0] < 350L) return;
-                lastCheckMs[0] = now;
-                MAIN.post(() -> evaluateExclusiveSettingsEntry(activity));
-            };
-            decor.getViewTreeObserver().addOnGlobalLayoutListener(listener);
-            SETTINGS_WATCHERS.put(activity, listener);
+    private static void installSettingsWatcher(Activity activity) {
+        if (SETTINGS_WATCHERS.containsKey(activity)) return;
+        SettingsWatcher watcher = new SettingsWatcher(activity);
+        activity.getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(watcher);
+        SETTINGS_WATCHERS.put(activity, watcher);
+    }
+
+    private static void stopSettingsWatcher(Activity activity) {
+        SettingsWatcher watcher = SETTINGS_WATCHERS.remove(activity);
+        if (watcher == null) return;
+        MAIN.removeCallbacks(watcher);
+        ViewTreeObserver observer = activity.getWindow().getDecorView().getViewTreeObserver();
+        if (observer.isAlive()) observer.removeOnGlobalLayoutListener(watcher);
+    }
+
+    private static final class SettingsWatcher implements ViewTreeObserver.OnGlobalLayoutListener, Runnable {
+        private final WeakReference<Activity> owner;
+        private long nextCheck;
+        private boolean pending;
+
+        SettingsWatcher(Activity activity) {
+            owner = new WeakReference<>(activity);
+        }
+
+        @Override public void onGlobalLayout() {
+            // Gộp các lần đổi bố cục, luôn đọc trạng thái cuối của cửa sổ.
+            if (pending) return;
+            pending = MAIN.postAtTime(this, Math.max(android.os.SystemClock.uptimeMillis(), nextCheck));
+        }
+
+        @Override public void run() {
+            pending = false;
+            Activity activity = owner.get();
+            if (activity == null || SETTINGS_WATCHERS.get(activity) != this) return;
+            nextCheck = android.os.SystemClock.uptimeMillis() + 350L;
+            evaluateExclusiveSettingsEntry(activity);
         }
     }
 
