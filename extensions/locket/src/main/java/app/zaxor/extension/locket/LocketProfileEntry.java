@@ -59,8 +59,7 @@ final class LocketProfileEntry {
         background.setColor(Color.rgb(255, 193, 32));
         entry.setBackground(background);
         entry.setElevation(5 * density);
-        entry.setOnClickListener(v -> LocketAppLock.requireUnlock(activity,
-                () -> LocketSettingsDialog.show(activity, null)));
+        entry.setOnClickListener(v -> LocketSettingsDialog.show(activity));
         FrameLayout.LayoutParams layout = new FrameLayout.LayoutParams(Math.round(64 * density),
                 Math.round(44 * density), Gravity.TOP | Gravity.START);
         layout.setMarginStart(Math.round(16 * density));

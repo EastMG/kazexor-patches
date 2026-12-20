@@ -86,6 +86,10 @@ public final class LocketSettingsDialog {
     }
 
     public static void show(final Activity activity, final Runnable onDismiss) {
+        LocketAppLock.requireUnlock(activity, () -> showUnlocked(activity, onDismiss));
+    }
+
+    private static void showUnlocked(final Activity activity, final Runnable onDismiss) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
         AuroraI18n.syncActiveLanguageMode(AuroraConfig.getLanguageMode(activity));

@@ -174,6 +174,42 @@ public class LocketWindowPreferencesTest {
         assertEquals(before, activity.getResources().getConfiguration().fontScale, 0.001f);
     }
 
+    @Config(sdk = {33, 35, 36})
+    @Test public void lockedHubChecksEveryEntryBeforeRenderingAndPreservesDismissAction() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.APP_LOCK);
+        LocketSettings.setLockPin("3724");
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        LocketSettings.setFloatingPillEnabled(true);
+        LocketRuntime.syncFloatingPill(activity);
+        View pill = window.getDecorView().findViewWithTag("kazexor_locket_x0r_pill");
+        int[] dismissed = {0};
+        try {
+            for (int entry = 0; entry < 2; entry++) {
+                LocketAppLock.onBackground();
+                if (entry == 0) assertTrue(pill.performClick());
+                else LocketSettingsDialog.show(activity, () -> dismissed[0]++);
+                Dialog first = ShadowDialog.getLatestDialog();
+                assertTrue(first instanceof AlertDialog);
+                assertTrue((first.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+                assertTrue(first.getWindow().getDecorView().findViewWithTag("locket_feature_list") == null);
+                LocketSettingsDialog.show(activity);
+                assertTrue(first == ShadowDialog.getLatestDialog());
+                findInput(first.getWindow().getDecorView()).setText("3724");
+                ((AlertDialog) first).getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+                idleMain();
+                Dialog hub = ShadowDialog.getLatestDialog();
+                assertTrue(hub != first && hub.isShowing());
+                assertTrue(hub.getWindow().getDecorView().findViewWithTag("locket_feature_list") != null);
+                hub.dismiss();
+                idleMain();
+                assertEquals(entry, dismissed[0]);
+            }
+        } finally {
+            LocketAppLock.onBackground();
+        }
+    }
+
     @Test public void shortcutRequiresPinAndDoesNotStackPromptsOnResume() {
         LocketSettings.init(activity);
         enable(LocketPatchFeature.APP_LOCK);
