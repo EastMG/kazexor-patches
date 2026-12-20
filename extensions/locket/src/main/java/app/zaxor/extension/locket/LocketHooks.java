@@ -17,7 +17,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
-import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.util.Calendar;
 import java.util.Map;
@@ -195,17 +194,10 @@ public final class LocketHooks {
                 : quality;
         if (format == Bitmap.CompressFormat.JPEG
                 && LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER)) {
-            try {
-                ByteArrayOutputStream buf = new ByteArrayOutputStream();
-                boolean ok = bitmap.compress(format, effectiveQuality, buf);
-                if (ok) {
-                    byte[] cleaned = LocketCameraStudioEngine.stripJpegMetadata(buf.toByteArray());
-                    out.write(cleaned);
-                    AuroraHookHealth.recordHookHit("locket_exif_scrub");
-                    return true;
-                }
-            } catch (Throwable ignored) {
-            }
+            LocketCameraStudioEngine.JpegBuffer buffer = new LocketCameraStudioEngine.JpegBuffer();
+            if (!bitmap.compress(format, effectiveQuality, buffer) || !buffer.writeScrubbed(out)) return false;
+            AuroraHookHealth.recordHookHit("locket_exif_scrub");
+            return true;
         }
         return bitmap.compress(format, effectiveQuality, out);
     }

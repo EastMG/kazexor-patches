@@ -8,6 +8,9 @@
 package app.zaxor.extension.locket;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -16,62 +19,63 @@ public final class LocketCameraStudioEngine {
 
     private LocketCameraStudioEngine() {}
 
-    /**
-     * Losslessly removes APP1 (EXIF/XMP) and APP13 (IPTC) metadata segments from a JPEG byte stream
-     * while preserving SOS image entropy data and quantization tables intact.
-     */
+    /** Keep callers' input intact. Truncated JPEGs must never be returned as scrubbed. */
     public static byte[] stripJpegMetadata(byte[] jpeg) {
-        if (jpeg == null || jpeg.length < 4) return jpeg;
-        if ((jpeg[0] & 0xFF) != 0xFF || (jpeg[1] & 0xFF) != 0xD8) return jpeg;
+        if (jpeg == null || jpeg.length < 2 || (jpeg[0] & 255) != 255 || (jpeg[1] & 255) != 216) return jpeg;
+        byte[] copy = jpeg.clone();
+        int size = compactJpeg(copy, copy.length);
+        return size < 0 ? null : size == copy.length ? copy : Arrays.copyOf(copy, size);
+    }
 
-        ByteArrayOutputStream out = new ByteArrayOutputStream(jpeg.length);
-        out.write(0xFF);
-        out.write(0xD8);
-
-        int pos = 2;
-        while (pos + 1 < jpeg.length) {
-            if ((jpeg[pos] & 0xFF) != 0xFF) {
-                out.write(jpeg, pos, jpeg.length - pos);
-                break;
+    /** The encoder owns this buffer. Compact it in place before the only destination write. */
+    static final class JpegBuffer extends ByteArrayOutputStream {
+        boolean writeScrubbed(OutputStream destination) {
+            int size = compactJpeg(buf, count);
+            if (size < 0) return false;
+            try {
+                destination.write(buf, 0, size);
+                return true;
+            } catch (IOException failure) {
+                // A partially written image cannot be safely retried on the same stream.
+                return false;
             }
-            while (pos < jpeg.length && (jpeg[pos] & 0xFF) == 0xFF) {
-                pos++;
-            }
-            if (pos >= jpeg.length) break;
-            int marker = jpeg[pos] & 0xFF;
-            pos++;
-
-            if (marker == 0xDA || marker == 0xD9) {
-                out.write(0xFF);
-                out.write(marker);
-                if (pos < jpeg.length) {
-                    out.write(jpeg, pos, jpeg.length - pos);
-                }
-                break;
-            }
-            if ((marker >= 0xD0 && marker <= 0xD7) || marker == 0x01) {
-                out.write(0xFF);
-                out.write(marker);
-                continue;
-            }
-            if (pos + 2 > jpeg.length) break;
-            int segLen = ((jpeg[pos] & 0xFF) << 8) | (jpeg[pos + 1] & 0xFF);
-            if (segLen < 2 || pos + segLen > jpeg.length) {
-                out.write(0xFF);
-                out.write(marker);
-                out.write(jpeg, pos, jpeg.length - pos);
-                break;
-            }
-
-            boolean strip = (marker == 0xE1 || marker == 0xED || marker == 0xFE);
-            if (!strip) {
-                out.write(0xFF);
-                out.write(marker);
-                out.write(jpeg, pos, segLen);
-            }
-            pos += segLen;
         }
-        return out.toByteArray();
+    }
+
+    private static int compactJpeg(byte[] bytes, int size) {
+        if (size < 4 || (bytes[0] & 255) != 0xff || (bytes[1] & 255) != 0xd8) return -1;
+        int pos = 2;
+        int start = 0;
+        int written = 0;
+        boolean scan = false;
+        while (pos < size) {
+            if (scan) {
+                while (pos < size && (bytes[pos] & 255) != 0xff) pos++;
+            }
+            if (pos >= size || (bytes[pos] & 255) != 0xff) return -1;
+            int markerStart = pos;
+            while (pos < size && (bytes[pos] & 255) == 0xff) pos++;
+            if (pos >= size) return -1;
+            int marker = bytes[pos++] & 255;
+            if (scan && (marker == 0 || (marker >= 0xd0 && marker <= 0xd7))) continue;
+            if (marker == 0xd9) {
+                System.arraycopy(bytes, start, bytes, written, pos - start);
+                return written + pos - start;
+            }
+            if (marker == 0x01) continue;
+            if (marker == 0 || (marker >= 0xd0 && marker <= 0xd8) || size - pos < 2) return -1;
+            int length = ((bytes[pos] & 255) << 8) | (bytes[pos + 1] & 255);
+            if (length < 2 || length > size - pos) return -1;
+            pos += length;
+            if (marker == 0xe1 || marker == 0xed || marker == 0xfe) {
+                System.arraycopy(bytes, start, bytes, written, markerStart - start);
+                written += markerStart - start;
+                start = pos;
+            }
+            // DNL can occur within a scan. Other variable-length markers start a new segment.
+            scan = marker == 0xda || (scan && marker == 0xdc);
+        }
+        return -1;
     }
 
     public static List<Float> parseZoomStops(String csv) {

@@ -146,6 +146,41 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void jpegScrubRemovesBetweenScanCommentsWithoutChangingStuffedBytesOrRestartMarkers() {
+        byte[] input = java.util.HexFormat.of().parseHex(
+                "ffd8ffe100040102ffda0004112233ff0044ffd055fffe00046566ffed00040102ffda0004112277ffd9");
+        byte[] expected = java.util.HexFormat.of().parseHex("ffd8ffda0004112233ff0044ffd055ffda0004112277ffd9");
+        byte[] original = input.clone();
+        org.junit.Assert.assertArrayEquals(expected, LocketCameraStudioEngine.stripJpegMetadata(input));
+        org.junit.Assert.assertArrayEquals(original, input);
+    }
+
+    @Test
+    public void jpegScrubRejectsTruncatedMetadataAndMissingEndMarker() {
+        for (String hex : new String[] { "ffd8ffe1000845786966", "ffd8ffda0004112200", "ffd8fffe0001ffd9" }) {
+            org.junit.Assert.assertNull(LocketCameraStudioEngine.stripJpegMetadata(java.util.HexFormat.of().parseHex(hex)));
+        }
+    }
+
+    @Test
+    public void jpegDestinationFailureNeverRetriesOrWritesInvalidInput() throws Exception {
+        LocketCameraStudioEngine.JpegBuffer buffer = new LocketCameraStudioEngine.JpegBuffer();
+        final int[] attempts = {0};
+        java.io.OutputStream broken = new java.io.OutputStream() {
+            @Override public void write(int b) throws java.io.IOException {
+                if (++attempts[0] >= 2) throw new java.io.IOException("full");
+            }
+        };
+        buffer.write(java.util.HexFormat.of().parseHex("ffd8ffe100050102"));
+        assertFalse(buffer.writeScrubbed(broken));
+        assertEquals(0, attempts[0]);
+        buffer.reset();
+        buffer.write(java.util.HexFormat.of().parseHex("ffd8ffda0004112200ffd9"));
+        assertFalse(buffer.writeScrubbed(broken));
+        assertEquals(2, attempts[0]);
+    }
+
+    @Test
     public void zoomStopsAndReactionsParsersHandleDefaultsAndCustomValues() {
         List<Float> stops = LocketCameraStudioEngine.parseZoomStops("0.5x, 1, 2.5, 5x");
         assertEquals(4, stops.size());
