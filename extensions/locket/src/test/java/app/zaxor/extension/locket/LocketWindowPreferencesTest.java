@@ -861,6 +861,74 @@ public class LocketWindowPreferencesTest {
         }
     }
 
+    private static View useMusicButton(View view) {
+        if (view instanceof android.widget.Button) {
+            String label = ((TextView) view).getText().toString();
+            if (label.equals("Use for next music caption") || label.equals("Dùng cho chú thích nhạc tiếp theo")) return view;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View button = useMusicButton(group.getChildAt(i));
+                if (button != null) return button;
+            }
+        }
+        return null;
+    }
+
+    @Config(sdk = {33, 35, 36})
+    @Test public void musicChoiceRechecksPlaybackBeforeArmingDraft() {
+        LocketSettings.init(activity);
+        enable(LocketPatchFeature.CAPTIONS_OVERLAYS);
+        var name = new android.content.ComponentName(activity, LocketMusicAccess.class);
+        var pm = activity.getPackageManager();
+        org.robolectric.Shadows.shadowOf(pm).addServiceIfNotPresent(name);
+        pm.setComponentEnabledSetting(name, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                android.content.pm.PackageManager.DONT_KILL_APP);
+        var sessions = org.robolectric.Shadows.shadowOf(
+                activity.getSystemService(android.media.session.MediaSessionManager.class));
+        var session = new android.media.session.MediaSession(activity, "fixture");
+        try {
+            var player = session.getController();
+            var control = org.robolectric.Shadows.shadowOf(player);
+            control.setPackageName("com.google.android.apps.youtube.music");
+            sessions.addController(player);
+            control.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                    .setState(android.media.session.PlaybackState.STATE_PLAYING, 0, 1).build());
+            control.setMetadata(new android.media.MediaMetadata.Builder()
+                    .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Track A").build());
+            LocketMusicAccess.show(activity);
+            Dialog first = ShadowDialog.getLatestDialog();
+            control.setMetadata(new android.media.MediaMetadata.Builder()
+                    .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Track B").build());
+            assertTrue(useMusicButton(first.getWindow().getDecorView()).performClick());
+            Object state = new Object();
+            assertTrue(LocketMusicAccess.selection(state, null) == null);
+            Dialog refreshed = ShadowDialog.getLatestDialog();
+            assertTrue(refreshed != first && refreshed.isShowing());
+            assertTrue((refreshed.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+            StringBuilder labels = new StringBuilder();
+            collectLabels(refreshed.getWindow().getDecorView(), labels);
+            assertTrue(labels.toString().contains("Track B"));
+            assertTrue(useMusicButton(refreshed.getWindow().getDecorView()).performClick());
+            assertEquals("Track B", LocketMusicAccess.selection(state, null)[0]);
+            LocketMusicAccess.clearChoice();
+            LocketMusicAccess.show(activity);
+            Dialog last = ShadowDialog.getLatestDialog();
+            control.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                    .setState(android.media.session.PlaybackState.STATE_PAUSED, 0, 0).build());
+            assertTrue(useMusicButton(last.getWindow().getDecorView()).performClick());
+            assertTrue(LocketMusicAccess.selection(state, null) == null);
+            Dialog stopped = ShadowDialog.getLatestDialog();
+            assertTrue(stopped.isShowing() && useMusicButton(stopped.getWindow().getDecorView()) == null);
+            stopped.dismiss();
+        } finally {
+            sessions.clearControllers();
+            session.release();
+            LocketSettings.setEnabled(LocketPatchFeature.CAPTIONS_OVERLAYS, false);
+        }
+    }
+
     @Test public void musicDraftRequiresMatchingPreviewAndNeverReplacesAProviderSong() {
         enable(LocketPatchFeature.CAPTIONS_OVERLAYS);
         Object first = new Object(), second = new Object(), song = new Object(), stock = new Object();

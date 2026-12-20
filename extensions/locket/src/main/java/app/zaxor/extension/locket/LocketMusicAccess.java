@@ -160,6 +160,10 @@ public final class LocketMusicAccess extends NotificationListenerService {
     }
 
     static void show(Activity host) {
+        show(host, null);
+    }
+
+    private static void show(Activity host, String[] expected) {
         if (!active() || host == null || host.isFinishing() || host.isDestroyed()) return;
         boolean vi = LocketSettings.isVietnamese();
         AlertDialog.Builder builder = new AlertDialog.Builder(host)
@@ -171,12 +175,21 @@ public final class LocketMusicAccess extends NotificationListenerService {
             if (host.getPackageManager().getComponentEnabledSetting(component(host))
                     != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) throw new SecurityException();
             String[] song = playing(host);
+            if (expected != null && java.util.Arrays.equals(expected, song)) {
+                select(song[0], song[1]);
+                Toast.makeText(host, vi ? "Mở chú thích nhạc trống trong 2 phút tới."
+                        : "Open an empty music caption within 2 minutes.", Toast.LENGTH_LONG).show();
+                return;
+            }
             if (song == null) {
                 builder.setMessage(vi ? "Hãy phát một bài trên YouTube Music hoặc Spotify rồi thử lại."
                         : "Play a song in YouTube Music or Spotify, then try again.");
             } else {
                 String text = caption(song[0], song[1]);
-                builder.setMessage(text).setPositiveButton(vi ? "Sao chép" : "Copy", (dialog, which) -> {
+                String message = expected == null ? text : (vi
+                        ? "Bài hát đã đổi. Xác nhận lại bài đang phát.\n\n"
+                        : "The track changed. Confirm the new track.\n\n") + text;
+                builder.setMessage(message).setPositiveButton(vi ? "Sao chép" : "Copy", (dialog, which) -> {
                     if (!active()) return;
                     try {
                         ClipboardManager clipboard = host.getSystemService(ClipboardManager.class);
@@ -206,11 +219,11 @@ public final class LocketMusicAccess extends NotificationListenerService {
         if (displayed != null) {
             String[] selected = displayed;
             use.setOnClickListener(view -> {
-                if (!active()) return;
-                select(selected[0], selected[1]);
+                if (!dialog.isShowing() || !active()) return;
                 dialog.dismiss();
-                Toast.makeText(host, vi ? "Mở chú thích nhạc trống trong 2 phút tới."
-                        : "Open an empty music caption within 2 minutes.", Toast.LENGTH_LONG).show();
+                // Xác nhận lại phiên phát khi người dùng yêu cầu thay bài, không theo dõi nền.
+                clearChoice();
+                show(host, selected);
             });
         }
         dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
