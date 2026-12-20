@@ -95,4 +95,88 @@ public class ReactionWindowTest {
             assertTrue((Math.max(fill, text) + 0.05f) / (Math.min(fill, text) + 0.05f) >= 4.5f);
         }
     }
+
+    private static <T extends android.view.View> T find(android.view.View view, Class<T> type) {
+        if (type.isInstance(view)) return type.cast(view);
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                T found = find(group.getChildAt(i), type);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    @Test public void narrowPickerKeepsEveryCellAndCloseButtonReachableAfterResizing() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
+            EmojiReactionDialog.show(controller.get(), false, false, emoji -> {});
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            try {
+                var input = find(dialog.getWindow().getDecorView(), android.widget.EditText.class);
+                var root = (android.widget.LinearLayout) input.getParent().getParent();
+                var scroll = find(root, android.widget.ScrollView.class);
+                var content = (android.view.ViewGroup) scroll.getChildAt(0);
+                var grid = (android.view.ViewGroup) content.getChildAt(content.getChildCount() - 1);
+                assertEquals(24, grid.getChildCount());
+                var close = root.getChildAt(root.getChildCount() - 1);
+                float density = root.getResources().getDisplayMetrics().density;
+                for (int dp : new int[]{224, 360, 300, 224}) {
+                    int w = Math.round(dp * density), h = Math.round(340 * density);
+                    root.measure(android.view.View.MeasureSpec.makeMeasureSpec(w, android.view.View.MeasureSpec.EXACTLY),
+                            android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.AT_MOST));
+                    root.layout(0, 0, root.getMeasuredWidth(), root.getMeasuredHeight());
+                    for (int i = 0; i < grid.getChildCount(); i++) {
+                        var cell = grid.getChildAt(i);
+                        assertTrue(dp + " dp, cell " + i + " right " + cell.getRight() + " width " + grid.getWidth(),
+                                cell.getLeft() >= 0 && cell.getRight() <= grid.getWidth());
+                        assertTrue(cell.getBottom() <= grid.getHeight());
+                    }
+                    assertTrue(scroll.getHeight() > 0);
+                    assertTrue("Close bottom " + close.getBottom() + " height " + h,
+                            close.getHeight() > 0 && close.getBottom() <= h);
+                }
+            } finally {
+                dialog.dismiss();
+            }
+        }
+    }
+
+    @Test public void everyPresetWorksAndPastedClustersAreNeverSplit() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
+            String[] picked = {null};
+            EmojiReactionDialog.show(controller.get(), false, false, emoji -> picked[0] = emoji);
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            try {
+                var input = find(dialog.getWindow().getDecorView(), android.widget.EditText.class);
+                var row = (android.view.ViewGroup) input.getParent();
+                var root = (android.view.ViewGroup) row.getParent();
+                var tabs = (android.view.ViewGroup) find(root, android.widget.HorizontalScrollView.class).getChildAt(0);
+                var content = (android.view.ViewGroup) find(root, android.widget.ScrollView.class).getChildAt(0);
+                int count = 0;
+                for (int i = 0; i < tabs.getChildCount(); i++) {
+                    tabs.getChildAt(i).performClick();
+                    var grid = (android.view.ViewGroup) content.getChildAt(content.getChildCount() - 1);
+                    for (int j = 0; j < grid.getChildCount(); j++) {
+                        String emoji = ((android.widget.TextView) grid.getChildAt(j)).getText().toString();
+                        assertEquals(emoji, EmojiReactionDialog.sanitizeSingleEmoji(emoji));
+                        count++;
+                    }
+                }
+                assertEquals(144, count);
+                input.setText("👨‍👩‍👧‍👦‍👩‍👦");
+                assertEquals("", input.getText().toString());
+                input.setText("🔥💀");
+                row.getChildAt(1).performClick();
+                assertNull(picked[0]);
+                assertTrue(dialog.isShowing());
+                input.setText("👩🏿‍💻");
+                row.getChildAt(1).performClick();
+                assertEquals("👩🏿‍💻", picked[0]);
+                assertFalse(dialog.isShowing());
+            } finally {
+                dialog.dismiss();
+            }
+        }
+    }
 }

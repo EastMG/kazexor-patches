@@ -43,4 +43,15 @@ public class ReactionControlsFixTest {
         assertEquals("t4", ReactionControls.bakedListenerSendMethod());
         assertEquals("c2", ReactionControls.bakedListenerDismissMethod());
     }
+
+    @Test public void rejectsPartialOrMultipleReactionsWithoutTruncating() {
+        for (String invalid : new String[]{"🔥💀", "🔥1", "🔥中", "🇻", "🇻🇳🇯", "🏽", "👍🏽🏾",
+                "🔥\u200D", "\u200D🔥", "🔥\u200D\u200D🔥", "🔥\uD800", "1\uFE0F",
+                "👨‍👩‍👧‍👦‍👩‍👦", "🔥\u2066"}) {
+            assertEquals(invalid, "", EmojiReactionDialog.sanitizeSingleEmoji(invalid));
+        }
+        for (String valid : new String[]{"✌🏽", "👩🏿‍💻", "👨‍👩‍👧‍👦", "🏳️‍🌈", "#️⃣", "*⃣", "1️⃣", "🇻🇳"}) {
+            assertEquals(valid, EmojiReactionDialog.sanitizeSingleEmoji(valid));
+        }
+    }
 }

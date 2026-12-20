@@ -20,7 +20,6 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
-import android.widget.GridLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -138,42 +137,49 @@ public final class EmojiReactionDialog {
      */
     public static String sanitizeSingleEmoji(String raw) {
         if (raw == null) return "";
-        String trimmed = raw.trim();
-        if (trimmed.isEmpty()) return "";
-        StringBuilder sb = new StringBuilder();
-        boolean hasEmojiSymbol = false;
+        String text = raw.trim();
+        int end = 0;
+        while (end < text.length() && !Character.isWhitespace(text.charAt(end))) {
+            if (++end > MAX_EMOJI_UTF16) return "";
+        }
+        if (end == 0) return "";
+        String token = text.substring(0, end);
+        int first = token.codePointAt(0);
+        if (regional(first)) {
+            return end == 4 && regional(token.codePointAt(2)) ? token : "";
+        }
+        if (first == '#' || first == '*' || (first >= '0' && first <= '9')) {
+            return token.endsWith("\u20E3") && (end == 2 || (end == 3 && token.charAt(1) == '\uFE0F'))
+                    ? token : "";
+        }
         int i = 0;
-        while (i < trimmed.length()) {
-            int cp = trimmed.codePointAt(i);
-            int charCount = Character.charCount(cp);
-            i += charCount;
-            if (Character.isISOControl(cp) || Character.isWhitespace(cp)) break;
-            if (cp == ',' || isDisallowedFormatOrBidi(cp)) return "";
-            if ((cp >= 'a' && cp <= 'z') || (cp >= 'A' && cp <= 'Z')) return "";
-            if (sb.length() + charCount > MAX_EMOJI_UTF16) break;
-            sb.appendCodePoint(cp);
-            int type = Character.getType(cp);
-            if (type == Character.OTHER_SYMBOL
-                    || type == Character.MODIFIER_SYMBOL
-                    || cp == 0x20E3
-                    || (cp >= 0x1F1E6 && cp <= 0x1F1FF)) {
-                hasEmojiSymbol = true;
-            }
+        while (i < end) {
+            int base = token.codePointAt(i);
+            if (!emojiBase(base)) return "";
+            i += Character.charCount(base);
+            if (i < end && (token.charAt(i) == '\uFE0F' || token.charAt(i) == '\uFE0E')) i++;
+            if (i < end && skinTone(token.codePointAt(i))) i += 2;
+            if (i == end) return token;
+            if (token.charAt(i++) != '\u200D') return "";
         }
-        while (sb.length() > 0 && sb.charAt(sb.length() - 1) == '\u200D') {
-            sb.setLength(sb.length() - 1);
-        }
-        return hasEmojiSymbol ? sb.toString() : "";
+        return "";
     }
 
-    private static boolean isDisallowedFormatOrBidi(int cp) {
-        if (cp == 0x200D || cp == 0xFE0F || cp == 0xFE0E) return false; // ZWJ & variation selectors
-        if (cp == 0x061C || cp == 0xFEFF) return true;
-        if (cp >= 0x200B && cp <= 0x200F) return true;
-        if (cp == 0x2028 || cp == 0x2029) return true;
-        if (cp >= 0x202A && cp <= 0x202E) return true;
-        if (cp >= 0x2060 && cp <= 0x206F) return true;
-        return cp >= 0xE0000 && cp <= 0xE007F;
+    private static boolean regional(int cp) {
+        return cp >= 0x1F1E6 && cp <= 0x1F1FF;
+    }
+
+    private static boolean skinTone(int cp) {
+        return cp >= 0x1F3FB && cp <= 0x1F3FF;
+    }
+
+    private static boolean emojiBase(int cp) {
+        if (regional(cp) || skinTone(cp)) return false;
+        // Older Android Unicode tables do not yet classify newer pictographs.
+        if (cp >= 0x1F300 && cp <= 0x1FAFF) return true;
+        return Character.getType(cp) == Character.OTHER_SYMBOL
+                || cp == 0x203C || cp == 0x2049 || cp == 0x3030 || cp == 0x303D
+                || cp == 0x2194 || cp == 0x2195 || cp == 0x2934 || cp == 0x2935;
     }
 
     static Activity resolveHostActivity(Context context) {
@@ -249,7 +255,9 @@ public final class EmojiReactionDialog {
         EditText customInput = new EditText(context);
         customInput.setSingleLine(true);
         customInput.setBackground(null);
-        customInput.setFilters(new InputFilter[] { new InputFilter.LengthFilter(MAX_EMOJI_UTF16) });
+        customInput.setFilters(new InputFilter[] { (source, start, end, dest, dstart, dend) ->
+            dest.length() - (dend - dstart) + (end - start) <= MAX_EMOJI_UTF16
+                    ? null : dest.subSequence(dstart, dend) });
         customInput.setHint(vietnamese ? "Nhập emoji bất kỳ..." : "Type any emoji...");
         customInput.setTextColor(ZaloUi.primaryText(context, darkMode));
         customInput.setHintTextColor(ZaloUi.secondaryText(darkMode));
@@ -284,7 +292,7 @@ public final class EmojiReactionDialog {
         content.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(content);
         LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(context, 280));
+            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(context, 280), 1f);
         scrollLp.topMargin = ZaloUi.px(context, 4);
         root.addView(scroll, scrollLp);
 
@@ -415,19 +423,39 @@ public final class EmojiReactionDialog {
         hdr.setPadding(ZaloUi.px(context, 4), ZaloUi.px(context, 8), 0, ZaloUi.px(context, 6));
         parent.addView(hdr);
 
-        GridLayout grid = new GridLayout(context);
-        grid.setColumnCount(6);
         int cellSize = ZaloUi.px(context, 46);
+        ViewGroup grid = new ViewGroup(context) {
+            private int columns;
+            private int width;
+
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                int available = resolveSize(6 * cellSize, widthSpec);
+                columns = Math.max(1, Math.min(6, available / cellSize));
+                width = Math.min(cellSize, available);
+                int rows = (getChildCount() + columns - 1) / columns;
+                int w = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY);
+                int h = MeasureSpec.makeMeasureSpec(cellSize, MeasureSpec.EXACTLY);
+                for (int i = 0; i < getChildCount(); i++) getChildAt(i).measure(w, h);
+                setMeasuredDimension(available, resolveSize(rows * cellSize, heightSpec));
+            }
+
+            @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+                boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+                for (int i = 0; i < getChildCount(); i++) {
+                    int x = (i % columns) * width;
+                    if (rtl) x = getWidth() - width - x;
+                    int y = (i / columns) * cellSize;
+                    getChildAt(i).layout(x, y, x + width, y + cellSize);
+                }
+            }
+        };
         for (String emoji : emojis) {
             TextView cell = new TextView(context);
             cell.setText(emoji);
             cell.setTextSize(TypedValue.COMPLEX_UNIT_SP, 23);
             cell.setGravity(Gravity.CENTER);
             cell.setOnClickListener(v -> onPick.onEmojiPicked(emoji));
-            GridLayout.LayoutParams glp = new GridLayout.LayoutParams();
-            glp.width = cellSize;
-            glp.height = cellSize;
-            grid.addView(cell, glp);
+            grid.addView(cell, cellSize, cellSize);
         }
         parent.addView(grid);
     }
