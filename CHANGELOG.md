@@ -1,3 +1,9 @@
+## [1.160.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.2...v1.160.0-dev.3) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **zalo:** open emoji picker from chat heads, brighten sheet, add "All" tab ([#252](https://github.com/k4z3x0r/kazexor-patches/issues/252)) ([aed95b9](https://github.com/k4z3x0r/kazexor-patches/commit/aed95b9905dea0497689fe9f11f231e289904d56))
+
 ## [1.160.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.1...v1.160.0-dev.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
