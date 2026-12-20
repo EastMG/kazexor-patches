@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettings.java
-// Java / Android API 26+ / Independent live-toggleable preference store for Locket 2.6.0 with strict isApplied gating
+// Java / Android API 26+ / live-toggleable preference store for Locket 2.6.0 with strict isApplied gating
 
 package app.zaxor.extension.locket;
 
@@ -84,6 +84,48 @@ public final class LocketSettings {
         return featureId != null && APPLIED_IDS.contains(featureId);
     }
 
+    static boolean hasProTuning() {
+        return isApplied(LocketPatchFeature.HQ_MEDIA)
+                || isApplied(LocketPatchFeature.CUSTOM_FONT)
+                || isApplied(LocketPatchFeature.REFRESH_AWAKE)
+                || isApplied(LocketPatchFeature.FRIEND_DND);
+    }
+
+    // A marker only records patch selection. Expose switches with a connected consumer.
+    static boolean hasLiveControl(LocketPatchFeature feature) {
+        if (!isApplied(feature)) return false;
+        switch (feature) {
+            case FLAG_LAB:
+            case VOLUME_TIMER:
+            case SILENT_SHUTTER:
+            case GRID_HORIZON:
+            case SELFIE_FLASH:
+            case HQ_MEDIA:
+            case AD_SHIELD:
+            case CAPTION_PACKS:
+            case TIMESTAMPS_COPY:
+            case TELEMETRY_SHIELD:
+            case APP_LOCK:
+            case RECENTS_PUSH:
+            case EXIF_SCRUBBER:
+            case FRIEND_DND:
+            case AMOLED_THEME:
+            case CUSTOM_FONT:
+            case REFRESH_AWAKE:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    static int liveControlCount() {
+        int count = 0;
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            if (hasLiveControl(feature)) count++;
+        }
+        return count;
+    }
+
     public static int appliedCount() {
         return APPLIED_IDS.size();
     }
@@ -124,9 +166,8 @@ public final class LocketSettings {
     }
 
     public static boolean isActive(LocketPatchFeature feature) {
-        if (feature == null) return false;
-        if (isMasterPaused() && feature != LocketPatchFeature.AURORA_HUB) return false;
-        return isApplied(feature) && isEnabled(feature);
+        // Saved settings from older builds must not activate invisible controls.
+        return hasLiveControl(feature) && !isMasterPaused() && isEnabled(feature);
     }
 
     public static boolean isActiveById(String featureId) {
@@ -239,6 +280,35 @@ public final class LocketSettings {
         }
     }
 
+    enum UiFlag {
+        QUALITY("android_camera_quality_setting_enabled", "Camera quality setting", "Tùy chọn chất lượng ảnh"),
+        SELFIE("android_camera_selfie_setting_enabled", "Selfie camera setting", "Tùy chọn camera trước"),
+        ROTATE("android_orientation_rotation_enabled", "Camera rotation", "Xoay camera"),
+        HAPTICS("android_haptics_enabled", "Haptic feedback", "Phản hồi rung"),
+        CATCH_UP("android_catch_up_enabled", "Catch Up", "Xem nhanh"),
+        FRIEND_CARD("android_history_friend_card_enabled", "Friend cards in history", "Thẻ bạn bè trong lịch sử"),
+        QR("android_qr_code_discovery_tooltips_enabled", "QR tips", "Gợi ý mã QR"),
+        FRAME("android_widget_frame_event_enabled", "Seasonal widget frame", "Khung tiện ích theo mùa"),
+        HORSE("android_year_of_the_horse_icon_enabled", "Year of the Horse icon", "Biểu tượng năm Ngọ");
+
+        final String key, en, vi;
+
+        UiFlag(String key, String en, String vi) {
+            this.key = key;
+            this.en = en;
+            this.vi = vi;
+        }
+    }
+
+    private static final Set<String> UI_KEYS = new java.util.HashSet<>();
+    static {
+        for (UiFlag flag : UiFlag.values()) UI_KEYS.add(flag.key);
+    }
+
+    static boolean supportsUiFlag(String key) {
+        return UI_KEYS.contains(key);
+    }
+
     public static Map<String, String> getRemoteFlagOverrides() {
         Map<String, String> out = new HashMap<>();
         String raw = getString(KEY_FLAG_OVERRIDES_JSON, "{}");
@@ -287,7 +357,7 @@ public final class LocketSettings {
             root.put("film_preset", getFilmPreset());
             JSONObject feats = new JSONObject();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
-                if (isApplied(f)) {
+                if (hasLiveControl(f)) {
                     feats.put(f.id, isEnabled(f));
                 }
             }
@@ -316,7 +386,7 @@ public final class LocketSettings {
                 while (it.hasNext()) {
                     String k = it.next();
                     LocketPatchFeature f = LocketPatchFeature.fromId(k);
-                    if (f != null) {
+                    if (hasLiveControl(f)) {
                         setEnabled(f, feats.optBoolean(k, f.defaultEnabled));
                     }
                 }

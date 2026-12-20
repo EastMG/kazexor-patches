@@ -113,16 +113,25 @@ public final class LocketHooks {
 
     public static Notification filterNotification(Notification notification) {
         if (notification == null) return null;
-        if (LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
+        if (notification.visibility == Notification.VISIBILITY_PUBLIC
+                && LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
             notification.visibility = Notification.VISIBILITY_PRIVATE;
             AuroraHookHealth.recordHookHit("locket_push_privacy");
         }
         return notification;
     }
 
+    public static String resolveUiFlag(String key, String stockValue) {
+        if (!LocketSettings.supportsUiFlag(key) || !LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
+            return stockValue;
+        }
+        String value = LocketSettings.getRemoteFlagOverrides().get(key);
+        return "true".equals(value) || "false".equals(value) ? value : stockValue;
+    }
+
     public static boolean overrideRemoteBoolean(String key, boolean stockValue) {
         if (key == null) return stockValue;
-        if (LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
+        if (LocketSettings.supportsUiFlag(key) && LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
             Map<String, String> overrides = LocketSettings.getRemoteFlagOverrides();
             String raw = overrides.get(key);
             if ("true".equalsIgnoreCase(raw)) return true;
@@ -157,7 +166,7 @@ public final class LocketHooks {
 
     public static String overrideRemoteString(String key, String stockValue) {
         if (key == null) return stockValue;
-        if (LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
+        if (LocketSettings.supportsUiFlag(key) && LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {
             Map<String, String> overrides = LocketSettings.getRemoteFlagOverrides();
             if (overrides.containsKey(key)) {
                 return overrides.get(key);
@@ -245,7 +254,7 @@ public final class LocketHooks {
         if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return false;
         int code = event.getKeyCode();
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                 AuroraHookHealth.recordHookHit("locket_volume_shutter");
                 LocketViewfinderOverlay.triggerSelfTimerCountdown(activity, 3);
             }

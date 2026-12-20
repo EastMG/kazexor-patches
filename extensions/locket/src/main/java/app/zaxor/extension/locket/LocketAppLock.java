@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketAppLock.java
-// Java / Android API 26+ / Independent local PIN lock & panic privacy blur for Locket 2.6.0
+// Java / Android API 26+ / local PIN lock & panic privacy blur for Locket 2.6.0
 
 package app.zaxor.extension.locket;
 

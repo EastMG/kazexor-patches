@@ -25,6 +25,64 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void selectedMarkersAndStaticChangesDoNotInflateLiveControls() {
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            assertFalse(LocketSettings.hasLiveControl(feature));
+            LocketSettings.markApplied(feature.id);
+            LocketSettings.setEnabled(feature, true);
+        }
+        assertFalse(LocketSettings.hasLiveControl(null));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.GALLERY_IMPORT));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.MULTI_WINDOW));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
+        assertEquals(50, LocketSettings.appliedCount());
+        assertFalse(LocketSettings.isActiveById(LocketPatchFeature.SCREENSHOT_PII.id));
+        assertFalse(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
+        assertEquals(17, LocketSettings.liveControlCount());
+        assertEquals(17, LocketSettings.activeCount());
+        LocketSettings.setMasterPaused(true);
+        assertEquals(0, LocketSettings.activeCount());
+        assertEquals(17, LocketSettings.liveControlCount());
+    }
+
+    @Test
+    public void captionActionsRespectSelectionSwitchesAndPause() {
+        LocketPatchFeature captions = LocketPatchFeature.CAPTION_PACKS;
+        LocketPatchFeature stamps = LocketPatchFeature.TIMESTAMPS_COPY;
+        LocketSettings.setEnabled(stamps, true);
+        assertEquals(0, LocketStudioSheets.captionItems(false, "12:34:56").length);
+        LocketSettings.markApplied(stamps.id);
+        String[] onlyStamp = LocketStudioSheets.captionItems(false, "12:34:56");
+        assertEquals(1, onlyStamp.length);
+        assertEquals("◷ 12:34:56", onlyStamp[0]);
+        LocketSettings.markApplied(captions.id);
+        LocketSettings.setEnabled(captions, true);
+        int combined = LocketStudioSheets.captionItems(true, "12:34:56").length;
+        assertTrue(combined > 1);
+        LocketSettings.setEnabled(stamps, false);
+        assertEquals(combined - 1, LocketStudioSheets.captionItems(true, "12:34:56").length);
+        LocketSettings.setMasterPaused(true);
+        assertEquals(0, LocketStudioSheets.captionItems(true, "12:34:56").length);
+    }
+
+    @Test
+    public void tuningRequiresAtLeastOneInstalledConsumer() {
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            LocketSettings.resetAllForTests();
+            assertFalse(LocketSettings.hasProTuning());
+            LocketSettings.markApplied(feature.id);
+            boolean supported = feature == LocketPatchFeature.HQ_MEDIA
+                    || feature == LocketPatchFeature.CUSTOM_FONT
+                    || feature == LocketPatchFeature.REFRESH_AWAKE
+                    || feature == LocketPatchFeature.FRIEND_DND;
+            assertEquals(feature.id, supported, LocketSettings.hasProTuning());
+        }
+    }
+
+    @Test
     public void floatingPillDefaultsStrictlyFalse() {
         assertFalse(LocketSettings.isFloatingPillEnabled());
         LocketSettings.setFloatingPillEnabled(true);
@@ -100,7 +158,33 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
-    public void hooksRespectQuietHoursAndRemoteOverrides() {
+    public void uiFlagsRespectSelectionPauseAndStockFallback() {
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (LocketSettings.UiFlag flag : LocketSettings.UiFlag.values()) {
+            assertTrue(keys.add(flag.key));
+            assertTrue(LocketSettings.supportsUiFlag(flag.key));
+        }
+        assertEquals(9, keys.size());
+        assertFalse(LocketSettings.supportsUiFlag("gold"));
+        String key = "android_camera_quality_setting_enabled";
+        LocketSettings.setRemoteFlagOverride(key, "true");
+        LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.markApplied(LocketPatchFeature.FLAG_LAB.id);
+        assertEquals("true", LocketHooks.resolveUiFlag(key, null));
+        LocketSettings.setMasterPaused(true);
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.setMasterPaused(false);
+        LocketSettings.setRemoteFlagOverride("feature_gates", "true");
+        assertEquals("original", LocketHooks.resolveUiFlag("feature_gates", "original"));
+        LocketSettings.setRemoteFlagOverride(key, "invalid");
+        assertEquals("false", LocketHooks.resolveUiFlag(key, "false"));
+        LocketSettings.setRemoteFlagOverride(key, null);
+        assertEquals(null, LocketHooks.resolveUiFlag(key, null));
+    }
+
+    @Test
+    public void hooksRespectQuietHoursAndIgnoreDisconnectedOverrides() {
         LocketSettings.setDndWindow(23, 7);
         assertTrue(LocketHooks.isWithinQuietHours(23));
         assertTrue(LocketHooks.isWithinQuietHours(3));
@@ -109,6 +193,8 @@ public class LocketIndependentExtensionTest {
         LocketSettings.markApplied(LocketPatchFeature.FLAG_LAB.id);
         LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
         LocketSettings.setRemoteFlagOverride("custom_flag", "true");
-        assertTrue(LocketHooks.overrideRemoteBoolean("custom_flag", false));
+        assertEquals("true", LocketSettings.getRemoteFlagOverrides().get("custom_flag"));
+        assertFalse(LocketHooks.overrideRemoteBoolean("custom_flag", false));
+        assertTrue(LocketHooks.overrideRemoteBoolean("custom_flag", true));
     }
 }

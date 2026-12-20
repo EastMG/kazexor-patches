@@ -15,7 +15,7 @@ group = "app.zaxor.patches"
 patches {
     about {
         name = "KazeXor Patches"
-        description = "Non-root Android patch bundle compatible with Morphe (18 apps: 1.1.1.1 WARP, Booking, Duolingo, Facebook, Facebook Lite, Google Maps, Google Photos, Instagram, Locket Widget, Messenger, Netflix, Reddit, SoundCloud, Spotify, Threads, Tinder, Waze, and Zalo)"
+        description = "Non-root Android patch bundle compatible with Morphe (2 apps: Locket Widget and Zalo)"
         source = "https://github.com/K4Z3X0R/kazexor-patches"
         author = "K4Z3X0R"
         contact = "https://github.com/K4Z3X0R/kazexor-patches/issues"
@@ -47,6 +47,15 @@ animalsniffer {
 }
 
 tasks {
+    jar {
+        into("META-INF") {
+            from(rootProject.projectDir) {
+                include("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt",
+                    "licenses/morphe-*.txt")
+            }
+        }
+    }
+
     val patchesFile = jar.flatMap { it.archiveFile }
 
     test {

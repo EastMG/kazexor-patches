@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Independent Camera & Capture Studio patches (12 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Camera & Capture Studio patches (12 patches) for Locket 2.6.0
 
 package app.zaxor.patches.locket.camera
 
@@ -133,7 +133,7 @@ val locketSelfieFillLightPatch = bytecodePatch(
 @Suppress("unused")
 val locketVolumeShutterTimerPatch = bytecodePatch(
     name = "Locket Volume Shutter & Self-Timer",
-    description = "Maps hardware volume keys to shutter or zoom and adds 3s/5s/10s self-timer countdowns.",
+    description = "Uses either volume key in Locket to display a 3-second countdown without taking a photo.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
