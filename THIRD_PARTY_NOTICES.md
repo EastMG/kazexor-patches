@@ -1,7 +1,9 @@
 # Third-Party Notices
 
+> 2026-12-20 · See [component notices](docs/MORPHE_NOTICES.md) and the [Locket review](docs/LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
+
 KazeXor Patches is licensed under the **GNU General Public License v3.0 or later** ([`LICENSE`](LICENSE)).  
-This file preserves required copyright notices, naming restrictions, and third-party license attributions for all upstream code, derivative patches, libraries, and datasets used in the active **18-application** KazeXor Patches bundle.
+The current bundle targets **Zalo and Locket Widget**. Entries for other applications document earlier releases. The [Locket source review](docs/LOCKET_PROVENANCE.md) remains open.
 
 For the full file-level and patch-level provenance audit, see [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md), [`docs/LICENSE_COMPLIANCE.md`](docs/LICENSE_COMPLIANCE.md), [`docs/UPSTREAM.md`](docs/UPSTREAM.md), and [`NOTICE`](NOTICE).
 
@@ -25,8 +27,8 @@ KazeXor Patches does **not** impose any KazeXor-specific GPL-3.0 §7(b) or §7(c
 - **Copyright:** Copyright (c) 2025–2026 pandadog
 - **Used in:**
   - `extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/LiquidGlassView.java`
-  - `extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java`
-- **License Notice:** The original MIT copyright and permission notice are preserved verbatim in both source files.
+  - Historical only: `extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java`
+- **License Notice:** See the [full MIT notice](licenses/Liquid-Glass-Android-MIT.txt), also included under `META-INF/licenses/` in new builds.
 
 ### MicroG-RE (`Apache License 2.0`)
 - **Source:** https://github.com/MorpheApp/MicroG-RE
@@ -61,3 +63,25 @@ Portions of KazeXor Patches are derived from or adapted from GPL-3.0 community M
 - **SoundCloud:** `Allvoid/arsound`, `longthree1/morphe-patches`
 
 Historical attributions for removed applications are preserved in [`NOTICE`](NOTICE) and [`docs/UPSTREAM.md`](docs/UPSTREAM.md).
+
+## Historical Locket attribution (2026-12-19)
+
+Earlier KazeXor Locket releases drew on work from
+https://github.com/toidicakhia/morphe-app-patches (Copyright (C) 2026 toidicakhia)
+and https://github.com/RyuuseiAkira/locket-patches.
+KazeXor contributors modified the Locket implementation. This revision restores historical credits
+and permits upstream names in source notices. Earlier downloads are unchanged. Prior claims of complete independence should
+not be relied on. The scope of reuse in individual releases remains under review.
+See the upstream notices, the GNU GPL in LICENSE and the historical record at
+https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
+[Locket review and dated changes](docs/LOCKET_PROVENANCE.md).
+
+[Upstream GPL](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/LICENSE) · [Upstream notices](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/NOTICE) · [Holiday captions source](https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/captions/LocketKeepHolidayCaptionsPatch.kt). The cited file is GPL-3.0-or-later and carries no warranty.
+
+Zalo · 2026-12-20
+-----------------
+
+KazeXor credits https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f
+as an intermediate source for DriveBackupMicroGPatch.kt and ZaloMicroGSupport.java
+from zeldrisho/morphe-patches, and for the Java port of LiquidGlassView.java
+from QWEA0/Liquid-Glass-Android (MIT, Copyright (c) 2025-2026 pandadog).

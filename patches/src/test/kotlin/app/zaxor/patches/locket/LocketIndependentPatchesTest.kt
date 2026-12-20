@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/test/kotlin/app/zaxor/patches/locket/LocketIndependentPatchesTest.kt
-// Kotlin / JUnit 5 / 1:1 sync & provenance integrity test for independent Locket 2.6.0 patches
+// Kotlin / JUnit 5 / 1:1 sync & provenance integrity test for Locket 2.6.0 patches
 
 package app.zaxor.patches.locket
 
@@ -47,7 +47,23 @@ class LocketIndependentPatchesTest {
     }
 
     @Test
-    fun `Locket patches contain zero legacy Hermes or upstream residue`() {
+    fun historicalLocketNoticesRemainVisible() {
+        val root = locateRepoRoot()
+        val dialog = File(root, "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java").readText()
+        val upstream = "https://github.com/toidicakhia/morphe-app-patches"
+        for (credit in listOf(upstream, "Copyright (C) 2026 toidicakhia",
+                "https://github.com/RyuuseiAkira/locket-patches", "https://www.gnu.org/licenses/gpl-3.0.html")) {
+            assertTrue(dialog.contains(credit), "Missing Locket notice: $credit")
+        }
+        assertTrue(dialog.contains("root.addView(legalNotices"))
+        for (path in listOf("NOTICE", "THIRD_PARTY_NOTICES.md", "README.md", "docs/UPSTREAM.md",
+                "docs/PROVENANCE.md", "docs/PROVENANCE_AUDIT.md")) {
+            assertTrue(File(root, path).readText().contains(upstream), "Missing upstream in $path")
+        }
+    }
+
+    @Test
+    fun `Locket patches avoid legacy Hermes dependencies`() {
         val root = locateRepoRoot()
         val forbidden = listOf("HermesMutation", "HbcDocument", "com.facebook.react", "com.margelo.nitro")
         val locketDirs = listOf(
@@ -58,7 +74,7 @@ class LocketIndependentPatchesTest {
             dir.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "java") }.forEach { f ->
                 val text = f.readText()
                 for (token in forbidden) {
-                    assertFalse(text.contains(token), "Forbidden legacy/upstream token '$token' found in ${f.path}")
+                    assertFalse(text.contains(token), "Forbidden legacy dependency '$token' found in ${f.path}")
                 }
             }
         }

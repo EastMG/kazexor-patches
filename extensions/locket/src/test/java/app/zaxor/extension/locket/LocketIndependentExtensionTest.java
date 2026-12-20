@@ -25,6 +25,29 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void selectedMarkersAndStaticChangesDoNotInflateLiveControls() {
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            assertFalse(LocketSettings.hasLiveControl(feature));
+            LocketSettings.markApplied(feature.id);
+            LocketSettings.setEnabled(feature, true);
+        }
+        assertFalse(LocketSettings.hasLiveControl(null));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.GALLERY_IMPORT));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.MULTI_WINDOW));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
+        assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
+        assertEquals(50, LocketSettings.appliedCount());
+        assertFalse(LocketSettings.isActiveById(LocketPatchFeature.SCREENSHOT_PII.id));
+        assertFalse(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
+        assertEquals(15, LocketSettings.liveControlCount());
+        assertEquals(15, LocketSettings.activeCount());
+        LocketSettings.setMasterPaused(true);
+        assertEquals(0, LocketSettings.activeCount());
+        assertEquals(15, LocketSettings.liveControlCount());
+    }
+
+    @Test
     public void captionActionsRespectSelectionSwitchesAndPause() {
         LocketPatchFeature captions = LocketPatchFeature.CAPTION_PACKS;
         LocketPatchFeature stamps = LocketPatchFeature.TIMESTAMPS_COPY;
@@ -134,7 +157,7 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
-    public void hooksRespectQuietHoursAndRemoteOverrides() {
+    public void hooksRespectQuietHoursAndIgnoreDisconnectedOverrides() {
         LocketSettings.setDndWindow(23, 7);
         assertTrue(LocketHooks.isWithinQuietHours(23));
         assertTrue(LocketHooks.isWithinQuietHours(3));
@@ -143,6 +166,8 @@ public class LocketIndependentExtensionTest {
         LocketSettings.markApplied(LocketPatchFeature.FLAG_LAB.id);
         LocketSettings.setEnabled(LocketPatchFeature.FLAG_LAB, true);
         LocketSettings.setRemoteFlagOverride("custom_flag", "true");
-        assertTrue(LocketHooks.overrideRemoteBoolean("custom_flag", false));
+        assertEquals("true", LocketSettings.getRemoteFlagOverrides().get("custom_flag"));
+        assertFalse(LocketHooks.overrideRemoteBoolean("custom_flag", false));
+        assertTrue(LocketHooks.overrideRemoteBoolean("custom_flag", true));
     }
 }

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Independent Feed, Captions & Gold patches (9 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Feed, Captions & Gold patches (9 patches) for Locket 2.6.0
 
 package app.zaxor.patches.locket.feed
 

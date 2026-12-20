@@ -113,7 +113,8 @@ public final class LocketHooks {
 
     public static Notification filterNotification(Notification notification) {
         if (notification == null) return null;
-        if (LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
+        if (notification.visibility == Notification.VISIBILITY_PUBLIC
+                && LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {
             notification.visibility = Notification.VISIBILITY_PRIVATE;
             AuroraHookHealth.recordHookHit("locket_push_privacy");
         }

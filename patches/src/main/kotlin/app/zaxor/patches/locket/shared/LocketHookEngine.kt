@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketHookEngine.kt
-// Kotlin / Morphe Patcher 2.7 / Independent Native 2.6.0 DEX hook engine for Locket
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.0 DEX hook engine for Locket
 
 package app.zaxor.patches.locket.shared
 

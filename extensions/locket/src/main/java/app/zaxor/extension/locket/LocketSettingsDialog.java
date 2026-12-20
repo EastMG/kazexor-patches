@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java
-// Java / Android API 26+ / Independent Aurora v6.0 Spatial Glass Control Hub for Locket 2.6.0
+// Java / Android API 26+ / Aurora v6.0 Spatial Glass Control Hub for Locket 2.6.0
 
 package app.zaxor.extension.locket;
 
@@ -57,15 +57,15 @@ public final class LocketSettingsDialog {
         String hostVer = AuroraHubChrome.resolveHostVersion(context);
         String[] changelog = vi
                 ? new String[]{
-                        "Kiến trúc KazeXor Native 2.6.0 hoàn toàn độc lập: 50 bản vá thuần Android, 0% mã nguồn bên ngoài",
+                        "KazeXor cho Locket 2.6.0 trên Android",
                         "Giao diện Aurora v6.0 Glassmorphism: 222+ ngôn ngữ, Trung tâm Hỗ trợ & công tắc sống",
-                        "CameraX Pro, 3D LUT, Gold cục bộ, Chặn quảng cáo Nimbus & AppsFlyer/Sentry",
+                        "Lưới máy ảnh, chất lượng JPEG, mẫu chú thích và giờ yên lặng",
                         "Hoạt động 100% không cần Root, nút nổi X0R mặc định TẮT và ẩn hoàn toàn mô-đun chưa vá"
                 }
                 : new String[]{
-                        "100% independent KazeXor Native 2.6.0 architecture: 50 pure Android patches",
+                        "KazeXor for Locket 2.6.0 on Android",
                         "Aurora v6.0 Glassmorphism Hub: 222+ languages, Support Center & live toggles",
-                        "CameraX Pro, 3D LUT, Local Gold, Nimbus Ad Shield & AppsFlyer/Sentry blocker",
+                        "Camera grid, JPEG quality, caption templates and quiet hours",
                         "100% non-root, opt-in floating pill (default OFF), strict isApplied-gated controls"
                 };
         return new AuroraTokens.BrandSpec(
@@ -88,6 +88,7 @@ public final class LocketSettingsDialog {
     public static void show(final Activity activity, final Runnable onDismiss) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
+        AuroraI18n.syncActiveLanguageMode(AuroraConfig.getLanguageMode(activity));
         final AuroraTokens.BrandSpec brand = brandSpec(activity);
         final AuroraConfig cfg = AuroraConfig.load(activity);
         final AuroraTokens.AuroraPalette p = AuroraTokens.resolve(activity, cfg, brand);
@@ -108,6 +109,8 @@ public final class LocketSettingsDialog {
             host.setBackground(AuroraGraphics.makeCanvasBackground(liveP));
             if (dialog.getWindow() != null) {
                 AuroraMotion.applyWindowChrome(dialog.getWindow(), liveP, liveCfg);
+                // The fullscreen dialog owns a separate Android window.
+                LocketRuntime.applyWindowPreferences(activity, dialog.getWindow());
             }
             host.addView(buildHubContent(activity, dialog, brand, liveP, vi, searchQuery, rebuildRef[0]));
         };
@@ -230,7 +233,7 @@ public final class LocketSettingsDialog {
 
         TextView heroStats = new TextView(activity);
         int active = LocketSettings.activeCount();
-        int applied = LocketSettings.appliedCount();
+        int applied = LocketSettings.liveControlCount();
         heroStats.setText(vi
                 ? (active + "/" + applied + " tính năng đang bật • " + AuroraHookHealth.totalHookHits() + " lượt hook")
                 : (active + "/" + applied + " modules active • " + AuroraHookHealth.totalHookHits() + " hook hits"));
@@ -246,6 +249,26 @@ public final class LocketSettingsDialog {
         heroLp.bottomMargin = AuroraMotion.dp(activity, 12);
         root.addView(heroCard, heroLp);
 
+        // Historical attribution restored by KazeXor contributors on 2026-12-19.
+        TextView legalNotices = new TextView(activity);
+        legalNotices.setAutoLinkMask(android.text.util.Linkify.WEB_URLS);
+        legalNotices.setText((vi ? "Nguồn tham khảo và đóng góp cho các bản Locket trước đây"
+                                 : "Earlier Locket versions used work from")
+                + "\nhttps://github.com/toidicakhia/morphe-app-patches"
+                + "\nCopyright (C) 2026 toidicakhia"
+                + "\nhttps://github.com/RyuuseiAkira/locket-patches"
+                + (vi ? "\nKazeXor đã sửa đổi. Được phép phân phối lại theo GPLv3 hoặc mới hơn. Không bảo hành."
+                      : "\nModified by KazeXor. Redistribution permitted under GPLv3 or later. No warranty.")
+                + "\nhttps://www.gnu.org/licenses/gpl-3.0.html");
+        legalNotices.setTextColor(p.textSecondary);
+        legalNotices.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        legalNotices.setLinksClickable(true);
+        legalNotices.setPadding(0, AuroraMotion.dp(activity, 12), 0, AuroraMotion.dp(activity, 12));
+        root.addView(legalNotices, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        app.zaxor.aurora.AuroraLicenseNotices.addTo(activity, root, vi);
+
         // 3. Support Diagnostics Registration
         AuroraSupportCenterDialog.registerDiagnosticsProvider(
                 brand.appName,
@@ -253,7 +276,7 @@ public final class LocketSettingsDialog {
                     @Override
                     public String getNonSensitiveFlagsSummary() {
                         return "active=" + LocketSettings.activeCount()
-                                + "/" + LocketSettings.appliedCount()
+                                + "/" + LocketSettings.liveControlCount()
                                 + " paused=" + LocketSettings.isMasterPaused()
                                 + " floatingPill=" + LocketSettings.isFloatingPillEnabled()
                                 + " hookHits=" + AuroraHookHealth.totalHookHits();
@@ -310,7 +333,7 @@ public final class LocketSettingsDialog {
                         activity,
                         brand,
                         LocketSettings.activeCount(),
-                        LocketSettings.appliedCount(),
+                        LocketSettings.liveControlCount(),
                         vi ? "vi" : "en")
         ));
 
@@ -369,18 +392,6 @@ public final class LocketSettingsDialog {
                     LocketSettings.isApplied(LocketPatchFeature.HQ_MEDIA)
                             ? LocketSettings.getJpegQualityPct() + "%" : "›",
                     v -> LocketStudioSheets.showProTuningDialog(activity, rebuildAll)
-            ));
-        }
-
-        if (LocketSettings.isApplied(LocketPatchFeature.FLAG_LAB)) {
-            bentoTiles.add(AuroraComponents.makeBentoTile(
-                    activity, p,
-                    AuroraGraphics.Icon.BOLT,
-                    0xFFEC4899,
-                    vi ? "Ghi đè cờ Remote Config" : "Override Remote Config",
-                    vi ? "Phòng Cờ Sống" : "Live Flag Lab",
-                    String.valueOf(LocketSettings.getRemoteFlagOverrides().size()),
-                    v -> LocketStudioSheets.showFlagLabDialog(activity)
             ));
         }
 
@@ -499,7 +510,7 @@ public final class LocketSettingsDialog {
             List<LocketPatchFeature> matching = new ArrayList<>();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
                 if (f.section != section) continue;
-                if (!LocketSettings.isApplied(f)) continue; // Strict Zero Dead Hub Controls
+                if (!LocketSettings.hasLiveControl(f)) continue; // Strict Zero Dead Hub Controls
                 if (!f.matchesQuery(query)) continue;
                 matching.add(f);
             }

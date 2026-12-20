@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Independent Camera & Capture Studio patches (12 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Camera & Capture Studio patches (12 patches) for Locket 2.6.0
 
 package app.zaxor.patches.locket.camera
 

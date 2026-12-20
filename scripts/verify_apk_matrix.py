@@ -30,7 +30,10 @@ def verify(log, patches, device_api=None):
         if target.get("version") == version and not target.get("isExperimental")
     }
     applied = re.findall(r"^INFO: Applied: (.+)$", log, re.M)
-    if not expected or set(applied) != expected or len(applied) != len(expected):
+    if not expected:
+        raise ValueError(f"{package} {version}: danh mục không có bản vá mặc định ổn định "
+                         f"cho phiên bản này. Morphe đã áp dụng {len(applied)} bản vá.")
+    if set(applied) != expected or len(applied) != len(expected):
         raise ValueError(f"{package} {version}: cần {len(expected)}, nhận {len(applied)}, "
                          f"thiếu {sorted(expected - set(applied))}, dư {sorted(set(applied) - expected)}")
     return package, version, len(expected)

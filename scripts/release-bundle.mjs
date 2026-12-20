@@ -41,6 +41,8 @@ export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
   execFileSync('python3', ['scripts/check_docs.py'], opts);
   const bundle = statSync(join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp'));
   if (!bundle.isFile() || !bundle.size) throw new Error('Missing or empty release bundle');
+  execFileSync('python3', ['scripts/check_locket_credits.py',
+    join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp')], opts);
   // Check again after Gradle, immediately before the git plugin commits release files.
   verifyReleaseHead({ cwd, env, branch });
 }
