@@ -95,6 +95,8 @@ public final class LocketSettings {
     static boolean hasLiveControl(LocketPatchFeature feature) {
         if (!isApplied(feature)) return false;
         switch (feature) {
+            case WIDGET_BATTERY:
+            case WIDGET_PRIVACY:
             case GALLERY_IMPORT:
             case REAR_UNMIRROR:
             case EXPOSURE_FOCUS:

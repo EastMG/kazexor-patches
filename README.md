@@ -63,7 +63,7 @@
 
 [Locket 2.6.2](engineering/2026-12-20-locket-262-integration.md) cần giữ tên gói gốc để hiện biểu mẫu đăng nhập trong thử nghiệm. Bản .x0r chỉ dành cho kiểm tra giao diện. APK ký khác khóa không thể cập nhật bản Play Store.
 
-Bản rà soát Locket hiển thị 34 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-tools.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
+Bản rà soát Locket hiển thị 36 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-profile.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
 
 <!-- PATCHES_START_VI -->
 > **[v1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -110,7 +110,7 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 [Earlier Locket releases remain under review](docs/LOCKET_PROVENANCE.md). [Locket 2.6.2 tests](engineering/2026-12-20-locket-262-integration.md) reached the sign-in form with the original package name. The .x0r variant is for UI diagnostics only. An APK signed with another key cannot update the Play Store installation.
 
-The Locket review build exposes 34 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-tools.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
+The Locket review build exposes 36 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-profile.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
 
 <!-- PATCHES_START -->
 > **[v1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)

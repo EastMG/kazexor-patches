@@ -35,7 +35,6 @@
 | **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |
 | **Locket Local Date Stamp** | Add the current local date to the photo copy. |
 | **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
-| **Locket Minimal &amp; Privacy Blur Widget** | Adds privacy blur, AMOLED night dimming, and clean caption-free home-screen widgets. |
 | **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
 | **Locket Multi-Window &amp; Foldable Mode** | Enables Android split-screen, freeform windows, and compact foldable layouts across all Locket activities. |
 | **Locket Music Captions** | Show the music option in the native caption editor. |
@@ -43,6 +42,7 @@
 | **Locket Photo Drawing** | Draw with your finger on a photo copy in the studio. |
 | **Locket Play Store Update Shield** | Raises the APK versionCode so Google Play Store never auto-overwrites your patched Locket build. |
 | **Locket Private Photo Draft** | Save one photo draft on this device. Saving again replaces it. |
+| **Locket Private Widget Placeholder** | Replace the next widget update with a private placeholder until disabled and refreshed. |
 | **Locket Quick Tile &amp; Shortcut Launcher** | Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access. |
 | **Locket Recents Veil &amp; Push Privacy** | Applies FLAG_SECURE in Recent Apps and masks sender previews on lockscreen push notifications. |
 | **Locket Screenshot Unblock &amp; PII Masker** | Allows screenshots cleanly and masks personal email and phone rows inside Settings. |
@@ -60,7 +60,7 @@
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Shutter &amp; Self-Timer** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
 | **Locket Wi-Fi Autoplay &amp; Storage Guard** | Defers heavy HD uploads/autoplay to Wi-Fi and provides 1-tap Coil 3 cache cleanup. |
-| **Locket Widget Refresh &amp; Battery Guard** | Throttles background home-widget refresh intervals and pauses refreshes during night/low-battery windows. |
+| **Locket Widget Refresh &amp; Battery Guard** | Limit repeated updates separately for each home widget while battery saver is active. |
 | **Locket Zero-Telemetry &amp; Sentry Blocker** | Disables AppsFlyer attribution, Sentry crash uploaders, and background analytics beacons. |
 
 ---
