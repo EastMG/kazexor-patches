@@ -1,14 +1,41 @@
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import unittest
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
 
-from verify_apk_matrix import verify
+if __package__:
+    from .verify_apk_matrix import run_aapt2_badging, verify, verify_manifest
+else:
+    from verify_apk_matrix import run_aapt2_badging, verify, verify_manifest
 
 
 class MatrixTest(unittest.TestCase):
     patches = [{"name": "A", "default": True, "compatiblePackages": [
         {"packageName": "test.app", "targets": [{"version": "1.0"}]}]}]
     log = "INFO: Filtering patches for test.app v1.0...\nINFO: Applied: A\nINFO: Saved to test.apk"
+
+    def test_badging_reads_both_minimum_sdk_labels(self):
+        for label in ("minSdkVersion", "sdkVersion"):
+            with self.subTest(label=label):
+                output = f"targetSdkVersion:'36'\n{label}:'32'\n"
+                with patch("subprocess.run", return_value=CompletedProcess([], 0, output)):
+                    info = run_aapt2_badging("aapt2", Path("test.apk"))
+                self.assertEqual(info["minSdk"], 32)
+                self.assertEqual(info["targetSdk"], 36)
+
+    def test_default_output_requires_original_identity_and_compatible_device(self):
+        package = "com.locket.Locket"
+        info = {"aapt2Ok": True, "packageName": package, "versionName": "2.6.2", "minSdk": 32}
+        verify_manifest(info, package, "2.6.2", 32)
+        verify_manifest(info, package, "2.6.2")
+        with self.assertRaisesRegex(ValueError, "API 32"):
+            verify_manifest(info, package, "2.6.2", 31)
+        for change in ({"packageName": package + ".morphe"}, {"packageName": package + ".x0r"},
+                       {"versionName": "2.6.0"}, {"aapt2Ok": False}, {"minSdk": None}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_manifest({**info, **change}, package, "2.6.2", 35)
 
     def test_exact(self):
         self.assertEqual(verify(self.log, self.patches), ("test.app", "1.0", 1))

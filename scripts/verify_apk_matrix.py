@@ -7,6 +7,11 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from .rea_verify_apks import find_sdk_tool, run_aapt2_badging
+else:
+    from rea_verify_apks import find_sdk_tool, run_aapt2_badging
+
 
 def verify(log, patches, device_api=None):
     log = log.replace("\r\n", "\n")
@@ -44,17 +49,30 @@ def verify(log, patches, device_api=None):
     return package, version, len(expected)
 
 
+def verify_manifest(info, package, version, device_api=None):
+    if not info.get("aapt2Ok") or not info.get("minSdk"):
+        raise ValueError("Không đọc được manifest hoặc mức API tối thiểu của APK đầu ra.")
+    if info.get("packageName") != package or info.get("versionName") != version:
+        raise ValueError(f"APK mặc định phải giữ tên gói {package} và phiên bản {version}.")
+    if device_api is not None and device_api < info["minSdk"]:
+        raise ValueError(f"{package} {version} yêu cầu API {info['minSdk']}, máy thử dùng API {device_api}.")
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device-api", type=int)
+    parser.add_argument("--aapt2", help="Đường dẫn aapt2 của Android SDK Build Tools")
     parser.add_argument("--cli", type=Path, required=True)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--catalog", type=Path, required=True)
     parser.add_argument("apk", type=Path, nargs="+")
     args = parser.parse_args()
+    aapt2 = args.aapt2 or find_sdk_tool("aapt2")
+    if not aapt2:
+        parser.error("Không tìm thấy aapt2. Cần đặt ANDROID_HOME hoặc chỉ rõ --aapt2.")
     patches = json.loads(args.catalog.read_text(encoding="utf-8"))["patches"]
     for apk in args.apk:
         with tempfile.TemporaryDirectory() as folder:
@@ -67,7 +85,12 @@ def main():
                 encoding="utf-8", errors="replace", timeout=600)
             if process.returncode or not output.is_file() or not output.stat().st_size:
                 raise SystemExit(f"{apk.name}: Morphe không tạo được APK. Kiểm tra phiên bản và các split.")
-            print(*verify(process.stdout, patches, args.device_api), flush=True)
+            try:
+                result = verify(process.stdout, patches, args.device_api)
+                verify_manifest(run_aapt2_badging(aapt2, output), result[0], result[1], args.device_api)
+            except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+                raise SystemExit(f"{apk.name}: {error}") from error
+            print(*result, flush=True)
 
 
 if __name__ == "__main__":

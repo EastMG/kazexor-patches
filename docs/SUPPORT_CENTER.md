@@ -1,6 +1,6 @@
 # Global In-App Support & Diagnostics Center (`Aurora X0R v3.5`)
 
-Every one of the **15 patched applications** in KazeXor Patches (including **CapCut X0R**) ships an identical, privacy-preserving, **53-language & 4-RTL-aware** **Smart Support & Diagnostics Center** accessible directly from the top-level Aurora Settings Hub and About modal.
+Danh mục hiện tại gồm **Locket và Zalo**. Cả hai tích hợp trung tâm hỗ trợ trong phần cài đặt Aurora. Hãy xem lại nội dung đã che thông tin riêng tư trước khi gửi báo cáo công khai.
 
 ## Verified Support Channels (`AuroraSupportConfig.java`)
 - **GitHub Issues (Bug Reports & Feature Requests)**: `https://github.com/k4z3x0r/kazexor-patches/issues` (new issue composer at `/issues/new`, zero embedded GitHub tokens or credentials).
@@ -9,7 +9,7 @@ Every one of the **15 patched applications** in KazeXor Patches (including **Cap
   - `[Patch Bug Report] <App> (<Version>) — <Summary>`
   - `[Feature Request] <App> (<Version>) — <Summary>`
   - `[Translation Issue] <App> (<Version>) — <Summary>`
-- **Telegram Support**: Intentionally unconfigured (`TELEGRAM_SUPPORT_URL = ""`) because no public official Telegram group, channel, handle, or bot is published in this repository. The UI truthfully renders *"No official Telegram channel configured in this build"* and **never** fabricates placeholder links.
+- **Telegram** dùng [địa chỉ liên hệ đã cấu hình](https://t.me/NguyenNgocAnhTu) trong `AuroraSupportConfig.java`. Nếu bản dựng để trống địa chỉ, giao diện thông báo chưa cấu hình.
 
 ## User Workflows & Fallbacks
 1. **Report a Bug / Request a Feature**:
@@ -29,4 +29,4 @@ Every one of the **15 patched applications** in KazeXor Patches (including **Cap
 - **Multi-Format Export & Deletion:** Supports structured **TXT**, **JSON**, and **ZIP** export (with explicit Android 18 `FLAG_GRANT_READ_URI_PERMISSION` compliance), plus 1-tap **Delete All Saved Diagnostic Reports** and **Safe Recovery Mode** toggle (`KEY_SAFE_RECOVERY`), plus interactive built-in Troubleshooting Guide.
 
 ## Automated Verification (`scripts/support_center_gate.py --strict`)
-CI enforces exact endpoint integrity, zero fabricated Telegram links, full 16-category redactor coverage, and **15/15** app wiring (`CapCut`, `Chess`, `Discord`, `Facebook`, `Instagram`, `Locket`, `Maps`, `Messenger`, `Netflix`, `Photos`, `SoundCloud`, `Spotify`, `Threads`, `Tinder`, `Zalo`).
+CI kiểm tra địa chỉ liên hệ, 16 nhóm mẫu che dữ liệu nhạy cảm và mã kết nối trung tâm hỗ trợ, bộ chọn ngôn ngữ, giao diện từ phải sang trái của từng ứng dụng. Kiểm tra mã nguồn không xác nhận việc gửi báo cáo thành công trên thiết bị.

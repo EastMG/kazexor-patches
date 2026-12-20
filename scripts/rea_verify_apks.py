@@ -107,7 +107,7 @@ def run_aapt2_badging(aapt2: str, apk_path: pathlib.Path) -> Dict[str, Any]:
     m = re.search(r"compileSdkVersion='(\d+)'", out)
     if m:
         info["compileSdkVersion"] = int(m.group(1))
-    m = re.search(r"sdkVersion:'(\d+)'", out)
+    m = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", out, re.M)
     if m:
         info["minSdk"] = int(m.group(1))
     m = re.search(r"targetSdkVersion:'(\d+)'", out)

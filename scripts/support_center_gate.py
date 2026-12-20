@@ -10,7 +10,7 @@ Verifies:
   3. AuroraRedactor.java enforces all required PII & secret redaction categories.
   4. AuroraDiagnosticReport.java uses ACTION_SENDTO mailto:, enforces URL length ceiling fallback,
      supports API 33+ EXTRA_IS_SENSITIVE clipboard masking, and never invokes su/logcat.
-  5. ALL 20 in-scope applications wire BOTH Global 200+-Language + RTL (applyLayoutDirection) AND
+  5. All in-scope applications wire BOTH Global 200+-Language + RTL (applyLayoutDirection) AND
      the Global In-App Support Center (either via AuroraHubChrome.buildHeroDashboard or direct
      AuroraSupportCenterDialog + AuroraLanguagePickerDialog integration).
 """
@@ -70,7 +70,7 @@ def strip_java_comments(text: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="KazeXor Global Support Center & 15-App Wiring Gate")
+    parser = argparse.ArgumentParser(description="KazeXor Global Support Center & App Wiring Gate")
     parser.add_argument("--root", default=".", help="Repository root directory")
     parser.add_argument("--strict", action="store_true", help="Fail on any warning as well as error")
     parser.add_argument("--json", action="store_true", help="Emit JSON summary")
@@ -91,19 +91,21 @@ def main() -> int:
         if not f.is_file():
             errors.append(f"Missing required Support Center source: {f.relative_to(root)}")
 
+    telegram_configured = False
     if cfg_file.is_file():
-        cfg = cfg_file.read_text(encoding="utf-8")
+        cfg = strip_java_comments(cfg_file.read_text(encoding="utf-8"))
         if 'GITHUB_REPO_URL = "https://github.com/k4z3x0r/kazexor-patches"' not in cfg:
             errors.append("AuroraSupportConfig.GITHUB_REPO_URL does not match verified repository URL")
         if 'GITHUB_ISSUES_URL = "https://github.com/k4z3x0r/kazexor-patches/issues"' not in cfg:
             errors.append("AuroraSupportConfig.GITHUB_ISSUES_URL does not match verified issues URL")
         if 'DEVELOPER_EMAIL = "nguyenngocanhtuwork@gmail.com"' not in cfg:
             errors.append("AuroraSupportConfig.DEVELOPER_EMAIL does not match verified developer email")
-        if 'TELEGRAM_SUPPORT_URL = ""' not in cfg and 'TELEGRAM_SUPPORT_URL = "https://t.me/NguyenNgocAnhTu"' not in cfg:
+        telegram_configured = 'TELEGRAM_SUPPORT_URL = "https://t.me/NguyenNgocAnhTu"' in cfg
+        if 'TELEGRAM_SUPPORT_URL = ""' not in cfg and not telegram_configured:
             errors.append("AuroraSupportConfig.TELEGRAM_SUPPORT_URL must stay empty unless an official Telegram channel is verified")
 
     if red_file.is_file():
-        red = red_file.read_text(encoding="utf-8")
+        red = strip_java_comments(red_file.read_text(encoding="utf-8"))
         for marker in REQUIRED_REDACTION_MARKERS:
             if marker not in red:
                 errors.append(f"AuroraRedactor missing mandatory redaction pattern: {marker}")
@@ -121,13 +123,13 @@ def main() -> int:
             errors.append("AuroraDiagnosticReport must not invoke logcat, ProcessBuilder, or Runtime.getRuntime")
 
     if dlg_file.is_file():
-        dlg = dlg_file.read_text(encoding="utf-8")
+        dlg = strip_java_comments(dlg_file.read_text(encoding="utf-8"))
         for req in ("K_SUPPORT_PUBLIC_WARNING", "K_SUPPORT_TELEGRAM_UNCONFIGURED", "AuroraRedactor.redactSecrets", "applyLayoutDirection"):
             if req not in dlg:
                 errors.append(f"AuroraSupportCenterDialog missing mandatory safeguard: {req}")
 
     if hub_file.is_file():
-        hub = hub_file.read_text(encoding="utf-8")
+        hub = strip_java_comments(hub_file.read_text(encoding="utf-8"))
         if "AuroraSupportCenterDialog.show(" not in hub or "AuroraLanguagePickerDialog.show(" not in hub:
             errors.append("AuroraHubChrome must wire both AuroraLanguagePickerDialog and AuroraSupportCenterDialog")
 
@@ -143,7 +145,11 @@ def main() -> int:
             if m and m.group(0).lower() != "https://t.me/nguyenngocanhtu":
                 errors.append(f"Unverified Telegram URL in {p.relative_to(root)}: {m.group(0)}")
 
-    # Verify ALL 15 apps wire RTL + Language Picker + Support Center
+    # Mỗi mô-đun ứng dụng đang hoạt động phải có kiểm tra giao diện riêng.
+    modules = {path.parent.parent.name for path in (root / "extensions").glob("*/src/main")
+               if path.is_dir()}
+    for missing in sorted(modules - REQUIRED_APPS.keys()):
+        errors.append(f"[{missing}] Missing Support Center coverage for extension")
     app_coverage: Dict[str, Dict[str, bool]] = {}
     for app, rel_paths in REQUIRED_APPS.items():
         combined = ""
@@ -152,7 +158,7 @@ def main() -> int:
             if not f.is_file():
                 errors.append(f"[{app}] Missing hub file: {rel}")
             else:
-                combined += f.read_text(encoding="utf-8")
+                combined += strip_java_comments(f.read_text(encoding="utf-8"))
         uses_hero = "AuroraHubChrome.buildHeroDashboard(" in combined
         has_support = uses_hero or ("AuroraSupportCenterDialog.show(" in combined)
         has_picker = uses_hero or ("AuroraLanguagePickerDialog.show(" in combined)
@@ -169,13 +175,16 @@ def main() -> int:
         if not has_rtl:
             errors.append(f"[{app}] Missing AuroraI18n.applyLayoutDirection RTL wiring")
 
+    verified = sum(all(flags.values()) for flags in app_coverage.values())
+    total = len(modules | REQUIRED_APPS.keys())
     status = "PASS" if (not errors and (not args.strict or not warnings)) else "FAIL"
     payload = {
         "status": status,
-        "apps_verified": len(app_coverage),
+        "apps_verified": verified,
+        "apps_total": total,
         "developer_email": "nguyenngocanhtuwork@gmail.com",
         "github_issues": "https://github.com/k4z3x0r/kazexor-patches/issues",
-        "telegram_configured": False,
+        "telegram_configured": telegram_configured,
         "app_coverage": app_coverage,
         "errors": errors,
         "warnings": warnings,
@@ -184,7 +193,7 @@ def main() -> int:
         print(json.dumps(payload, indent=2))
     else:
         print(
-            f"[support_center_gate] {status} — {len(app_coverage)}/{len(REQUIRED_APPS)} apps verified "
+            f"[support_center_gate] {status} — {verified}/{total} apps verified "
             f"(Support Center + 200+-Language Center + RTL + Redaction + Truthful Telegram); "
             f"errors={len(errors)}, warnings={len(warnings)}"
         )
