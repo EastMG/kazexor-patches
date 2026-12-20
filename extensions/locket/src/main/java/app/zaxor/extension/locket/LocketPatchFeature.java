@@ -451,18 +451,18 @@ public enum LocketPatchFeature {
             "lk_kx_widget_battery",
             Section.WIDGET_PACKAGING,
             "Widget Refresh & Battery Guard",
-            "Tiết kiệm pin & nhịp làm mới Widget",
-            "Throttles background widget refresh cadence and pauses updates during night/low battery.",
-            "Điều chỉnh nhịp cập nhật widget nền và tạm dừng làm mới khi pin yếu hoặc ban đêm.",
+            "Giãn cập nhật tiện ích",
+            "Limit repeated widget updates in battery saver mode.",
+            "Giãn cách cập nhật từng tiện ích khi máy bật tiết kiệm pin.",
             false
     ),
     WIDGET_PRIVACY(
             "lk_kx_widget_privacy",
             Section.WIDGET_PACKAGING,
-            "Minimal & Privacy Blur Widget",
-            "Widget tối giản & làm mờ bảo mật",
-            "Adds privacy blur, AMOLED night dimming, and clean caption-free home widgets.",
-            "Bật làm mờ bảo mật, giảm sáng ban đêm AMOLED và giao diện widget tối giản.",
+            "Hide widget photos",
+            "Ẩn ảnh trên tiện ích",
+            "Hide photos and captions on the next widget update.",
+            "Từ lần cập nhật tiếp theo, tiện ích chỉ hiện chữ Locket. Tắt rồi làm mới để xem lại ảnh.",
             false
     ),
     QUICK_TILE(

@@ -45,6 +45,9 @@ public final class LocketRuntime {
     private static final int LOCKET_AMBER = 0xFFFF7A00;
 
     private static WeakReference<Application> installed = new WeakReference<>(null);
+    private static WeakReference<Activity> foreground = new WeakReference<>(null);
+
+    static Activity foregroundActivity() { return foreground.get(); }
     private static volatile int resumedActivities = 0;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final WeakHashMap<Activity, ViewTreeObserver.OnGlobalLayoutListener> SETTINGS_WATCHERS = new WeakHashMap<>();
@@ -76,6 +79,7 @@ public final class LocketRuntime {
             public void onActivityResumed(Activity activity) {
                 if (activity == null) return;
                 resumedActivities++;
+                foreground = new WeakReference<>(activity);
                 if (!(activity instanceof LocketSettingsActivity)) {
                     LocketAppLock.onActivityResumed(activity);
                     applyWindowPreferences(activity);
@@ -96,6 +100,7 @@ public final class LocketRuntime {
             @Override
             public void onActivityPaused(Activity activity) {
                 LocketViewfinderOverlay.onPause(activity);
+                if (foreground.get() == activity) foreground.clear();
                 resumedActivities = Math.max(0, resumedActivities - 1);
                 if (resumedActivities == 0) {
                     LocketAppLock.onBackground();

@@ -25,7 +25,7 @@ import app.zaxor.aurora.AuroraHookHealth;
 
 public final class LocketHooks {
 
-    private static volatile long lastWidgetRefreshMs = 0L;
+    private static final Map<Integer, Long> widgetUpdates = new java.util.HashMap<>();
 
     private LocketHooks() {}
 
@@ -81,15 +81,43 @@ public final class LocketHooks {
         return hourOfDay >= start || hourOfDay < end;
     }
 
-    public static boolean shouldThrottleWidgetRefresh() {
-        if (!LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY)) return false;
-        long now = System.currentTimeMillis();
-        long minIntervalMs = LocketSettings.getWidgetIntervalMinutes() * 60_000L;
-        if (lastWidgetRefreshMs > 0L && (now - lastWidgetRefreshMs) < minIntervalMs) {
-            AuroraHookHealth.recordHookHit("locket_widget_throttle");
+    public static void onProfileContent() {
+        LocketProfileEntry.schedule();
+    }
+
+    public static void updateWidget(android.appwidget.AppWidgetManager manager, int id, android.widget.RemoteViews views) {
+        if (views == null) {
+            manager.updateAppWidget(id, (android.widget.RemoteViews) null);
+            return;
+        }
+        if (LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY)) {
+            throttleWidget(id, false, 0);
+            android.widget.RemoteViews placeholder = new android.widget.RemoteViews("android", android.R.layout.simple_list_item_1);
+            placeholder.setTextViewText(android.R.id.text1, "Locket");
+            placeholder.setTextColor(android.R.id.text1, android.graphics.Color.WHITE);
+            placeholder.setInt(android.R.id.text1, "setBackgroundColor", android.graphics.Color.BLACK);
+            manager.updateAppWidget(id, placeholder);
+            return;
+        }
+        Context context = LocketSettings.getAppContext();
+        android.os.PowerManager power = context != null && LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY)
+                ? context.getSystemService(android.os.PowerManager.class) : null;
+        if (!throttleWidget(id, power != null && power.isPowerSaveMode(), android.os.SystemClock.elapsedRealtime())) {
+            manager.updateAppWidget(id, views);
+        }
+    }
+
+    static synchronized boolean throttleWidget(int id, boolean saving, long now) {
+        if (!saving || !LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY)) {
+            widgetUpdates.remove(id);
+            return false;
+        }
+        Long previous = widgetUpdates.get(id);
+        if (previous != null && now >= previous && now - previous < LocketSettings.getWidgetIntervalMinutes() * 60000L) {
             return true;
         }
-        lastWidgetRefreshMs = now;
+        if (widgetUpdates.size() >= 256) widgetUpdates.clear();
+        widgetUpdates.put(id, now);
         return false;
     }
 

@@ -445,3 +445,55 @@ internal fun BytecodePatchContext.installMainActivityInputHook() {
         ExternalLabel("kx_key_pass", method.instructions.first()),
     )
 }
+
+private val profileContent = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    strings = listOf("profile-avatar", "username-banner"),
+)
+
+internal fun BytecodePatchContext.installProfileEntry() {
+    profileContent.method.addInstructions(0, "invoke-static {}, $HOOKS_CLASS->onProfileContent()V")
+}
+
+private const val WIDGET_MANAGER = "Landroid/appwidget/AppWidgetManager;"
+private const val REMOTE_VIEWS = "Landroid/widget/RemoteViews;"
+
+private fun MethodReference.isWidgetUpdate() = definingClass == WIDGET_MANAGER &&
+    name == "updateAppWidget" && parameterTypes == listOf("I", REMOTE_VIEWS) && returnType == "V"
+
+internal fun BytecodePatchContext.installWidgetUpdates() {
+    val targets = mutableListOf<Triple<String, String, List<CharSequence>>>()
+    classDefForEach { cls ->
+        if (!cls.type.startsWith("Lapp/zaxor/")) {
+            for (method in cls.methods) {
+                if (method.implementation?.instructions?.any {
+                        ((it as? ReferenceInstruction)?.reference as? MethodReference)?.isWidgetUpdate() == true
+                    } == true
+                ) targets += Triple(cls.type, method.name, method.parameterTypes)
+            }
+        }
+    }
+    var count = 0
+    for ((owner, name, params) in targets.distinct()) {
+        val methods = mutableClassDefBy(owner).methods.filter { it.name == name && it.parameterTypes == params }
+        for (method in methods) {
+            val instructions = method.implementation?.instructions?.toList() ?: continue
+            for ((i, ins) in instructions.withIndex()) {
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (!ref.isWidgetUpdate()) continue
+                val call = when (ins.opcode) {
+                    Opcode.INVOKE_VIRTUAL -> with(ins as FiveRegisterInstruction) {
+                        "invoke-static {v$registerC, v$registerD, v$registerE}"
+                    }
+                    Opcode.INVOKE_VIRTUAL_RANGE -> with(ins as RegisterRangeInstruction) {
+                        "invoke-static/range {v$startRegister .. v${startRegister + 2}}"
+                    }
+                    else -> continue
+                }
+                method.replaceInstruction(i, "$call, $HOOKS_CLASS->updateWidget(${WIDGET_MANAGER}I$REMOTE_VIEWS)V")
+                count++
+            }
+        }
+    }
+    check(count > 0) { "No Locket widget updates found" }
+}
