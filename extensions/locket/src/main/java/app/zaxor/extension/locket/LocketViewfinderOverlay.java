@@ -70,7 +70,7 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     public static void syncForActivity(Activity activity) {
-        if (activity == null || activity instanceof LocketSettingsActivity
+        if (activity == null || LocketRuntime.isExtensionScreen(activity)
                 || activity.isFinishing() || activity.isDestroyed()) return;
         Window window = activity.getWindow();
         if (window == null) return;
@@ -102,7 +102,7 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     public static void triggerSelfTimerCountdown(final Activity activity, final int seconds) {
-        if (activity == null || activity instanceof LocketSettingsActivity
+        if (activity == null || LocketRuntime.isExtensionScreen(activity)
                 || activity.isFinishing() || activity.isDestroyed()) return;
         Window window = activity.getWindow();
         if (window == null) return;

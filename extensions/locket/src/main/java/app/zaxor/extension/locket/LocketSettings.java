@@ -96,6 +96,23 @@ public final class LocketSettings {
     static boolean hasLiveControl(LocketPatchFeature feature) {
         if (!isApplied(feature)) return false;
         switch (feature) {
+            case GALLERY_IMPORT:
+            case REAR_UNMIRROR:
+            case EXPOSURE_FOCUS:
+            case FILM_FILTERS:
+            case LUT_GRADING:
+            case DUAL_PHOTOBOOTH:
+            case DATE_STAMP:
+            case DOODLE_STICKER:
+            case DRAFTS_VAULT:
+            case VIDEO_FX:
+            case FAST_SHUTTER:
+            case LANDSCAPE_POCKET:
+            case CATCHUP_REWIND:
+            case CAPTIONS_OVERLAYS:
+            case QUICK_REACTIONS:
+            case CLEAN_SAVE:
+            case ZOOM_BAR:
             case FLAG_LAB:
             case VOLUME_TIMER:
             case SILENT_SHUTTER:
@@ -255,8 +272,22 @@ public final class LocketSettings {
         return getString(KEY_QUICK_REACTIONS, "❤️,🔥,😂,😍,😮,👏");
     }
 
+    static boolean validReactions(String csv) {
+        if (csv == null || csv.length() > 520) return false;
+        String[] items = csv.split(",", -1);
+        if (items.length > 8) return false;
+        Set<String> unique = new java.util.HashSet<>();
+        for (String item : items) {
+            String value = item.trim();
+            if (value.isEmpty() || value.length() > 64 || !unique.add(value)
+                    || value.codePoints().noneMatch(c -> c >= 0x1f000 && c <= 0x1faff
+                        || c >= 0x2300 && c <= 0x2bff || c == 0x20e3 || c == 0xfe0f)) return false;
+        }
+        return true;
+    }
+
     public static void setQuickReactions(String csv) {
-        if (csv != null && !csv.trim().isEmpty()) {
+        if (validReactions(csv)) {
             setString(KEY_QUICK_REACTIONS, csv.trim());
         }
     }
@@ -370,6 +401,7 @@ public final class LocketSettings {
                 }
                 root.put("ui_flags", flags);
             }
+            if (isApplied(LocketPatchFeature.QUICK_REACTIONS)) root.put("quick_reactions", getQuickReactions());
             JSONObject feats = new JSONObject();
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
                 if (hasLiveControl(f) && f != LocketPatchFeature.APP_LOCK) {
@@ -393,6 +425,8 @@ public final class LocketSettings {
         if (root.has("app") && !"com.locket.Locket".equals(root.opt("app"))) return false;
         if (root.has("schema") && !"kazexor.locket.native.v1".equals(root.opt("schema"))) return false;
         if (root.has("floating_pill") && !(root.opt("floating_pill") instanceof Boolean)) return false;
+        if (root.has("quick_reactions") && (!(root.opt("quick_reactions") instanceof String)
+                || !validReactions(root.optString("quick_reactions")))) return false;
         if (root.has("dnd_start_hour") != root.has("dnd_end_hour")
                 || !inRange(root, "dnd_start_hour", 0, 23) || !inRange(root, "dnd_end_hour", 0, 23)
                 || !inRange(root, "jpeg_quality_pct", 75, 100) || !inRange(root, "font_scale_pct", 80, 140)
@@ -425,6 +459,7 @@ public final class LocketSettings {
                 "font_scale_pct", "refresh_hz", "widget_interval_min", "zoom_stops", "film_preset"}) {
             if (root.has(key)) return true;
         }
+        if (root.has("quick_reactions") && isApplied(LocketPatchFeature.QUICK_REACTIONS)) return true;
         if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) return true;
         if (root.has("ui_flags") && isApplied(LocketPatchFeature.FLAG_LAB)) return true;
         JSONObject features = root.optJSONObject("features");
@@ -444,6 +479,9 @@ public final class LocketSettings {
             if (!(parsed instanceof JSONObject) || tokens.nextClean() != 0 || raw.indexOf(0) >= 0) return false;
             JSONObject root = (JSONObject) parsed;
             if (!validProfile(root) || !hasApplicableSettings(root)) return false;
+            if (root.has("quick_reactions") && isApplied(LocketPatchFeature.QUICK_REACTIONS)) {
+                setQuickReactions(root.getString("quick_reactions"));
+            }
             if (root.has("dnd_start_hour") && isApplied(LocketPatchFeature.FRIEND_DND)) {
                 setDndWindow(root.getInt("dnd_start_hour"), root.getInt("dnd_end_hour"));
             }

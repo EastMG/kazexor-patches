@@ -387,6 +387,21 @@ public final class LocketSettingsDialog {
             ));
         }
 
+        if (LocketSettings.isActive(LocketPatchFeature.CLEAN_SAVE)) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.RESET, p.accent,
+                    vi ? "Ảnh và video từ ZIP" : "Photos and videos from ZIP", vi ? "Lưu hàng loạt" : "Bulk save",
+                    "›", v -> activity.startActivity(new android.content.Intent(activity, LocketArchiveActivity.class))));
+        }
+        if (LocketStudioActivity.available()) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.SLIDERS, p.accent,
+                    vi ? "Chỉnh bản sao" : "Edit a copy", vi ? "Phòng ảnh" : "Photo studio",
+                    "›", v -> activity.startActivity(new android.content.Intent(activity, LocketStudioActivity.class))));
+        }
+        if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) {
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.CHAT, p.accent,
+                    LocketSettings.getQuickReactions().replace(",", " "), vi ? "Biểu cảm" : "Reactions",
+                    "›", v -> LocketStudioSheets.editReactions(activity, rebuildAll)));
+        }
         boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
         boolean stamps = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
         if (captions || stamps) {

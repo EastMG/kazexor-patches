@@ -30,6 +30,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import java.io.File;
+import java.lang.ref.WeakReference;
 import java.util.WeakHashMap;
 
 import app.zaxor.aurora.AuroraExclusiveSettingsEntry;
@@ -40,18 +41,24 @@ public final class LocketRuntime {
     private static final int LOCKET_GOLD = 0xFFFFB800;
     private static final int LOCKET_AMBER = 0xFFFF7A00;
 
-    private static volatile boolean installed;
+    private static WeakReference<Application> installed = new WeakReference<>(null);
     private static volatile int resumedActivities = 0;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final WeakHashMap<Activity, ViewTreeObserver.OnGlobalLayoutListener> SETTINGS_WATCHERS = new WeakHashMap<>();
 
     private LocketRuntime() {}
 
-    public static void install(Context ctx) {
-        if (installed || ctx == null) return;
+    static boolean isExtensionScreen(Activity activity) {
+        return activity instanceof LocketSettingsActivity || activity instanceof LocketStudioActivity
+                || activity instanceof LocketArchiveActivity;
+    }
+
+    public static synchronized void install(Context ctx) {
+        if (ctx == null) return;
         Context appCtx = ctx.getApplicationContext();
-        if (!(appCtx instanceof Application)) return;
-        installed = true;
+        if (!(appCtx instanceof Application) || installed.get() == appCtx) return;
+        installed = new WeakReference<>((Application) appCtx);
+        resumedActivities = 0;
 
         ((Application) appCtx).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
@@ -69,6 +76,7 @@ public final class LocketRuntime {
                 if (!(activity instanceof LocketSettingsActivity)) {
                     LocketAppLock.onActivityResumed(activity);
                     applyWindowPreferences(activity);
+                    if (isExtensionScreen(activity)) return;
                     LocketViewfinderOverlay.syncForActivity(activity);
                     syncFloatingPill(activity);
                     syncExclusiveSettingsEntry(activity);
@@ -220,7 +228,7 @@ public final class LocketRuntime {
     }
 
     public static void syncFloatingPill(final Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity == null || isExtensionScreen(activity) || activity.isFinishing() || activity.isDestroyed()) return;
         Window window = activity.getWindow();
         if (window == null) return;
         View decor = window.getDecorView();

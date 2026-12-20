@@ -224,7 +224,7 @@ public class LocketWindowPreferencesTest {
             count++;
             LocketSettings.setEnabled(f, true);
         }
-        assertEquals(17, count);
+        assertEquals(34, count);
         java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
         cache.setAccessible(true);
         for (boolean enabled : new boolean[]{true, false}) {
@@ -417,6 +417,7 @@ public class LocketWindowPreferencesTest {
         enable(LocketPatchFeature.HQ_MEDIA);
         enable(LocketPatchFeature.FLAG_LAB);
         enable(LocketPatchFeature.CAPTION_PACKS);
+        enable(LocketPatchFeature.QUICK_REACTIONS);
         LocketStudioSheets.showCaptionPacksDialog(activity);
         Dialog captions = ShadowDialog.getLatestDialog();
         assertTrue((captions.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
@@ -425,6 +426,7 @@ public class LocketWindowPreferencesTest {
             LocketSettings.setMasterPaused(paused);
             for (Runnable show : new Runnable[]{
                     () -> LocketStudioSheets.showProTuningDialog(activity, null),
+                    () -> LocketStudioSheets.editReactions(activity, () -> {}),
                     () -> LocketStudioSheets.showImportProfileDialog(activity, null),
                     () -> LocketStudioSheets.showFlagLabDialog(activity)}) {
                 show.run();
@@ -458,5 +460,43 @@ public class LocketWindowPreferencesTest {
         assertFalse(dialog.isShowing());
         assertTrue(LocketSettings.isFloatingPillEnabled());
         assertEquals(1, imports[0]);
+    }
+
+    @Test public void reactionOnlyProfileRequiresTheSelectedPatch() {
+        String raw = "{'quick_reactions':'🌈,🥳'}";
+        assertFalse(LocketSettings.importProfileJson(raw));
+        enable(LocketPatchFeature.QUICK_REACTIONS);
+        assertTrue(LocketSettings.importProfileJson(raw));
+        assertEquals("🌈,🥳", LocketSettings.getQuickReactions());
+        assertFalse(LocketSettings.importProfileJson("{'quick_reactions':'🌈,'}"));
+        assertEquals("🌈,🥳", LocketSettings.getQuickReactions());
+    }
+
+    @Test public void mediaToolsKeepPrivacyWithoutCameraOverlays() {
+        LocketRuntime.install(activity);
+        enable(LocketPatchFeature.GRID_HORIZON);
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        enable(LocketPatchFeature.GALLERY_IMPORT);
+        enable(LocketPatchFeature.CLEAN_SAVE);
+        enable(LocketPatchFeature.RECENTS_PUSH);
+        LocketSettings.markApplied(LocketPatchFeature.AURORA_HUB.id);
+        LocketSettings.setFloatingPillEnabled(true);
+        verifyToolWindow(Robolectric.buildActivity(LocketStudioActivity.class).setup());
+        verifyToolWindow(Robolectric.buildActivity(LocketArchiveActivity.class).setup());
+    }
+
+    private void verifyToolWindow(ActivityController<? extends Activity> tool) {
+        try {
+            Activity screen = tool.get();
+            assertFalse(screen.isFinishing());
+            View root = screen.getWindow().getDecorView();
+            LocketViewfinderOverlay.triggerSelfTimerCountdown(screen, 3);
+            assertTrue((screen.getWindow().getAttributes().flags & LayoutParams.FLAG_SECURE) != 0);
+            assertTrue(root.findViewWithTag("kazexor_locket_vf_overlay") == null);
+            assertTrue(root.findViewWithTag("kazexor_locket_timer_hud") == null);
+            assertTrue(root.findViewWithTag("kazexor_locket_x0r_pill") == null);
+        } finally {
+            tool.pause().stop().destroy();
+        }
     }
 }

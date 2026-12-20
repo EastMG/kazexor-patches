@@ -1,3 +1,9 @@
+## [1.160.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.7...v1.160.0-dev.1) (2026-12-20)
+
+### ✨ New Features
+
+* **Locket:** add local media studio, ZIP bulk save and native configuration controls ([660a6e7](https://github.com/k4z3x0r/kazexor-patches/commit/660a6e78d3280e2015f5964c33135539c6446fca))
+
 ## [1.159.1-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.6...v1.159.1-dev.7) (2026-12-20)
 
 ### 🐛 Bug Fixes

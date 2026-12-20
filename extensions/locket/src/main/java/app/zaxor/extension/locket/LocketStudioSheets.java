@@ -140,6 +140,27 @@ public final class LocketStudioSheets {
         field.setError(message);
     }
 
+    static void editReactions(Activity activity, Runnable refresh) {
+        boolean vi = LocketSettings.isVietnamese();
+        EditText input = new EditText(activity);
+        input.setText(LocketSettings.getQuickReactions());
+        AlertDialog dialog = showDialog(new AlertDialog.Builder(activity)
+                .setTitle(vi ? "Biểu cảm nhanh" : "Quick reactions")
+                .setMessage(vi ? "Nhập tối đa 8 emoji, cách nhau bằng dấu phẩy." : "Enter up to 8 emoji separated by commas.")
+                .setView(input).setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(vi ? "Lưu" : "Save", null));
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            String value = input.getText().toString();
+            if (!LocketSettings.validReactions(value)) {
+                input.setError(vi ? "Kiểm tra emoji trống, trùng hoặc không hợp lệ." : "Check for missing, duplicate or invalid emoji.");
+                return;
+            }
+            LocketSettings.setQuickReactions(value);
+            dialog.dismiss();
+            refresh.run();
+        });
+    }
+
     public static void showFlagLabDialog(final Activity activity) {
         if (activity == null || activity.isFinishing()) return;
         final boolean vi = LocketSettings.isVietnamese();
