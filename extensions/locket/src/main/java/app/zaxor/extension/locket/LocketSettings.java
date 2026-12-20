@@ -164,6 +164,7 @@ public final class LocketSettings {
 
     public static void setMasterPaused(boolean paused) {
         setBool(KEY_MASTER_PAUSE, paused);
+        if (paused) LocketMusicAccess.clearChoice();
         if (paused) LocketHooks.resetWidgetThrottle();
         else LocketHooks.hideExistingWidgets();
     }
@@ -521,6 +522,7 @@ public final class LocketSettings {
     }
 
     public static void resetAllForTests() {
+        LocketMusicAccess.clearChoice();
         APPLIED_IDS.clear();
         MEM_BOOLS.clear();
         MEM_INTS.clear();

@@ -15,6 +15,7 @@ import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_FEED_GOLD
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installNimbusAdShieldHook
+import app.zaxor.patches.locket.shared.installMusicDraft
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 
 @Suppress("unused")
@@ -79,6 +80,7 @@ val locketEndlessCaptionsPatch = bytecodePatch(
     category(CATEGORY_FEED_GOLD)
     dependsOn(locketConfigReaderPatch, musicAccessManifest)
     execute {
+        installMusicDraft()
         markLocketFeatureApplied(LocketFeatureId.CAPTIONS_OVERLAYS)
     }
 }

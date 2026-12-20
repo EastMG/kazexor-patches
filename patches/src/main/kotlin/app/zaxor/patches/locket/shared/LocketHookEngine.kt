@@ -27,6 +27,8 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -508,4 +510,125 @@ internal fun BytecodePatchContext.installWidgetUpdates() {
         }
     }
     check(count > 0) { "No Locket widget updates found" }
+}
+
+private val musicState = Fingerprint(strings = listOf("MusicCaptionState(<redacted>)"))
+private val musicSong = Fingerprint(strings = listOf("MusicCaptionSong(<redacted>)"))
+private val musicDraft = Fingerprint(strings = listOf("MusicCaptionDraft(<redacted>)"))
+
+internal fun BytecodePatchContext.installMusicDraft() {
+    val state = musicState.method.definingClass
+    val song = musicSong.method.definingClass
+    val draft = musicDraft.method.definingClass
+    val owner = mutableClassDefBy(state)
+    val access = "Lapp/zaxor/extension/locket/LocketMusicAccess;"
+    val strings = List(6) { "Ljava/lang/String;" }
+    val songArgs = strings + "Ljava/util/List;"
+    check(mutableClassDefBy(song).methods.any { it.name == "<init>" && it.parameterTypes == songArgs })
+    val ctor = owner.methods.single { it.name == "<init>" && it.parameterTypes.getOrNull(1) == song }
+    val args = ctor.parameterTypes.map { it.toString() }
+    check(args.size == 7 && args[0].startsWith("L") && args[4].startsWith("L") &&
+        args.slice(listOf(2, 3, 5, 6)) == listOf("Z", "Z", "Z", "I"))
+    val fields = ctor.instructions.filter { it.opcode in setOf(Opcode.IPUT, Opcode.IPUT_BOOLEAN, Opcode.IPUT_OBJECT) }.map {
+        val registers = it as TwoRegisterInstruction
+        val field = (it as ReferenceInstruction).reference as FieldReference
+        check(registers.registerB == 0 && field.definingClass == state)
+        registers.registerA to field
+    }.toList()
+    check(fields.map { it.first } == (1..7).toList() && fields.map { it.second.type } == args)
+    val track = fields[1].second
+    val classify = owner.methods.single { m ->
+        m.parameterTypes.isEmpty() && m.returnType.startsWith("L") &&
+            (m.implementation?.instructions?.firstOrNull() as? ReferenceInstruction)?.reference == track
+    }
+    val candidates = mutableListOf<MethodReference>()
+    classDefForEach { cls ->
+        if (cls.type != state && !cls.type.startsWith("Lapp/zaxor/")) {
+            for (method in cls.methods) {
+                if (method.implementation?.instructions?.any {
+                        it.opcode == Opcode.IGET_OBJECT && (it as ReferenceInstruction).reference == track
+                    } == true
+                ) candidates += method
+            }
+        }
+    }
+    val readers = candidates.map { ref ->
+        mutableClassDefBy(ref.definingClass).methods.single {
+            it.name == ref.name && it.parameterTypes == ref.parameterTypes && it.returnType == ref.returnType
+        }
+    }
+    val render = readers.single { method ->
+        method.parameterTypes == List(3) { "Ljava/lang/Object;" } &&
+            method.instructions.any { (it as? ReferenceInstruction)?.reference == classify }
+    }
+    val save = readers.single { method ->
+        method.instructions.any {
+            val call = (it as? ReferenceInstruction)?.reference as? MethodReference
+            call?.definingClass == draft && call.name == "<init>" &&
+                call.parameterTypes == listOf(song, "Ljava/lang/String;")
+        }
+    }
+    fun helper(name: String, result: String, registers: Int, code: String) {
+        val method = ImmutableMethod(
+            state, name, listOf(ImmutableMethodParameter(state, null, null)), result,
+            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null, MutableMethodImplementation(registers),
+        ).toMutable()
+        method.addInstructions(0, code.trimIndent())
+        owner.methods.add(method)
+    }
+    // Only the composable receives the copy. The provider and its connection state stay untouched.
+    helper("kxMusicPreview", state, 10, """
+        iget-object v0, p0, $track
+        invoke-static {p0, v0}, $access->selection(Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/String;
+        move-result-object v8
+        if-eqz v8, :stock
+        new-instance v0, $song
+        const/4 v3, 0x0
+        aget-object v1, v8, v3
+        const/4 v3, 0x1
+        aget-object v2, v8, v3
+        const-string v3, ""
+        move-object v4, v3
+        const/4 v5, 0x0
+        move-object v6, v3
+        invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+        move-result-object v7
+        invoke-direct/range {v0 .. v7}, $song-><init>(${songArgs.joinToString("")})V
+        move-object v2, v0
+        invoke-static {p0, v8, v2}, $access->bindPreview(Ljava/lang/Object;[Ljava/lang/String;Ljava/lang/Object;)Z
+        move-result v1
+        if-eqz v1, :stock
+        new-instance v0, $state
+        iget-object v1, p0, ${fields[0].second}
+        iget-boolean v3, p0, ${fields[2].second}
+        iget-boolean v4, p0, ${fields[3].second}
+        iget-object v5, p0, ${fields[4].second}
+        iget-boolean v6, p0, ${fields[5].second}
+        iget v7, p0, ${fields[6].second}
+        invoke-direct/range {v0 .. v7}, $state-><init>(${args.joinToString("")})V
+        return-object v0
+        :stock
+        return-object p0
+    """)
+    helper("kxMusicDraft", song, 2, """
+        iget-object v0, p0, $track
+        invoke-static {p0, v0}, $access->draftSong(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        move-result-object v0
+        check-cast v0, $song
+        return-object v0
+    """)
+    val ui = render.instructions.toList()
+    val at = ui.indices.single { (ui[it] as? ReferenceInstruction)?.reference == classify }
+    val receiver = (ui[at] as FiveRegisterInstruction).registerC
+    val read = ui.indices.single { (ui[it] as? ReferenceInstruction)?.reference == track }
+    check(read > at && (ui[read] as TwoRegisterInstruction).registerB == receiver)
+    render.addInstructions(at, """
+        invoke-static {v$receiver}, $state->kxMusicPreview($state)$state
+        move-result-object v$receiver
+    """.trimIndent())
+    val body = save.instructions.toList()
+    val index = body.indices.single { (body[it] as? ReferenceInstruction)?.reference == track }
+    val load = body[index] as TwoRegisterInstruction
+    save.replaceInstruction(index, "invoke-static {v${load.registerB}}, $state->kxMusicDraft($state)$song")
+    save.addInstructions(index + 1, "move-result-object v${load.registerA}")
 }

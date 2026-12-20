@@ -16,7 +16,11 @@ import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
+import java.lang.ref.WeakReference;
 import android.service.notification.NotificationListenerService;
 import android.view.WindowManager;
 import android.widget.Toast;
@@ -31,7 +35,64 @@ public final class LocketMusicAccess extends NotificationListenerService {
         return new ComponentName(context, LocketMusicAccess.class);
     }
 
+    private static final long LIFETIME = 120_000L;
+    private static String[] choice;
+    private static WeakReference<Object> previewState;
+    private static Object previewSong;
+    private static long expires;
+
+    static synchronized void clearChoice() {
+        choice = null;
+        previewState = null;
+        previewSong = null;
+        expires = 0;
+    }
+
+    static synchronized void select(String title, String artist) {
+        clearChoice();
+        if (!active() || clean(title).isEmpty()) return;
+        choice = new String[]{clean(title), clean(artist)};
+        expires = SystemClock.elapsedRealtime() + LIFETIME;
+        long deadline = expires;
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            synchronized (LocketMusicAccess.class) {
+                if (expires == deadline) clearChoice();
+            }
+        }, LIFETIME);
+    }
+
+    private static synchronized boolean available() {
+        if (choice == null) return false;
+        if (!active() || SystemClock.elapsedRealtime() >= expires) clearChoice();
+        return choice != null;
+    }
+
+    public static synchronized String[] selection(Object state, Object stock) {
+        if (stock != null) clearChoice();
+        if (!available() || state == null || (previewState != null && previewState.get() != state)) return null;
+        return choice;
+    }
+
+    public static synchronized boolean bindPreview(Object state, String[] selected, Object song) {
+        if (selected == null || selected != selection(state, null) || song == null) return false;
+        previewState = new WeakReference<>(state);
+        previewSong = song;
+        return true;
+    }
+
+    public static synchronized Object draftSong(Object state, Object stock) {
+        if (stock != null) {
+            clearChoice();
+            return stock;
+        }
+        if (!available() || state == null || previewState == null || previewState.get() != state) return null;
+        Object result = previewSong;
+        clearChoice();
+        return result;
+    }
+
     static void disable(Context context) {
+        clearChoice();
         if (context == null) return;
         try {
             PackageManager pm = context.getPackageManager();
@@ -61,10 +122,10 @@ public final class LocketMusicAccess extends NotificationListenerService {
         return "com.google.android.apps.youtube.music".equals(player) || "com.spotify.music".equals(player);
     }
 
-    static String current(Context context) {
-        if (!active()) return "";
+    private static String[] playing(Context context) {
+        if (!active()) return null;
         MediaSessionManager manager = context.getSystemService(MediaSessionManager.class);
-        if (manager == null) return "";
+        if (manager == null) return null;
         for (MediaController controller : manager.getActiveSessions(component(context))) {
             if (!supported(controller.getPackageName())) continue;
             PlaybackState state = controller.getPlaybackState();
@@ -75,10 +136,14 @@ public final class LocketMusicAccess extends NotificationListenerService {
             if (clean(title).isEmpty()) title = data.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
             String artist = data.getString(MediaMetadata.METADATA_KEY_ARTIST);
             if (clean(artist).isEmpty()) artist = data.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
-            String text = caption(title, artist);
-            if (!text.isEmpty()) return text;
+            if (!clean(title).isEmpty()) return new String[]{clean(title), clean(artist)};
         }
-        return "";
+        return null;
+    }
+
+    static String current(Context context) {
+        String[] song = playing(context);
+        return song == null ? "" : caption(song[0], song[1]);
     }
 
     private static void settings(Activity host, boolean vi) {
@@ -100,14 +165,17 @@ public final class LocketMusicAccess extends NotificationListenerService {
         AlertDialog.Builder builder = new AlertDialog.Builder(host)
                 .setTitle(vi ? "Đang phát" : "Now playing")
                 .setNegativeButton(android.R.string.cancel, null);
+        android.widget.Button use = new android.widget.Button(host);
+        String[] displayed = null;
         try {
             if (host.getPackageManager().getComponentEnabledSetting(component(host))
                     != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) throw new SecurityException();
-            String text = current(host);
-            if (text.isEmpty()) {
+            String[] song = playing(host);
+            if (song == null) {
                 builder.setMessage(vi ? "Hãy phát một bài trên YouTube Music hoặc Spotify rồi thử lại."
                         : "Play a song in YouTube Music or Spotify, then try again.");
             } else {
+                String text = caption(song[0], song[1]);
                 builder.setMessage(text).setPositiveButton(vi ? "Sao chép" : "Copy", (dialog, which) -> {
                     if (!active()) return;
                     try {
@@ -117,6 +185,10 @@ public final class LocketMusicAccess extends NotificationListenerService {
                         Toast.makeText(host, vi ? "Không sao chép được." : "Cannot copy.", Toast.LENGTH_SHORT).show();
                     }
                 });
+                use.setText(vi ? "Dùng cho chú thích nhạc tiếp theo" : "Use for next music caption");
+                use.setAllCaps(false);
+                builder.setView(use);
+                displayed = song;
             }
             builder.setNeutralButton(vi ? "Cập nhật" : "Refresh", (dialog, which) -> show(host));
         } catch (SecurityException denied) {
@@ -127,7 +199,20 @@ public final class LocketMusicAccess extends NotificationListenerService {
         } catch (RuntimeException unavailable) {
             builder.setMessage(vi ? "Không đọc được phiên nhạc." : "Cannot read the media session.");
         }
+        if (available()) {
+            builder.setNegativeButton(vi ? "Bỏ bài đã chọn" : "Clear track", (d, w) -> clearChoice());
+        }
         AlertDialog dialog = builder.create();
+        if (displayed != null) {
+            String[] selected = displayed;
+            use.setOnClickListener(view -> {
+                if (!active()) return;
+                select(selected[0], selected[1]);
+                dialog.dismiss();
+                Toast.makeText(host, vi ? "Mở chú thích nhạc trống trong 2 phút tới."
+                        : "Open an empty music caption within 2 minutes.", Toast.LENGTH_LONG).show();
+            });
+        }
         dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         dialog.show();
     }

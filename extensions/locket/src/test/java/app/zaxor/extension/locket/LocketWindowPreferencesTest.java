@@ -688,4 +688,47 @@ public class LocketWindowPreferencesTest {
             session.release();
         }
     }
+
+    @Test public void musicDraftRequiresMatchingPreviewAndNeverReplacesAProviderSong() {
+        enable(LocketPatchFeature.CAPTIONS_OVERLAYS);
+        Object first = new Object(), second = new Object(), song = new Object(), stock = new Object();
+        LocketMusicAccess.select("Track", "Artist");
+        assertEquals(null, LocketMusicAccess.draftSong(first, null));
+        String[] choice = LocketMusicAccess.selection(first, null);
+        assertEquals("Track", choice[0]);
+        assertEquals("Artist", choice[1]);
+        assertTrue(LocketMusicAccess.bindPreview(first, choice, song));
+        assertEquals(null, LocketMusicAccess.selection(second, null));
+        assertEquals(null, LocketMusicAccess.draftSong(second, null));
+        assertEquals(song, LocketMusicAccess.draftSong(first, null));
+        assertEquals(null, LocketMusicAccess.draftSong(first, null));
+        LocketMusicAccess.select("New", "Artist");
+        assertFalse(LocketMusicAccess.bindPreview(first, choice, song));
+        assertEquals(null, LocketMusicAccess.selection(first, stock));
+        assertEquals(stock, LocketMusicAccess.draftSong(first, stock));
+        assertEquals(null, LocketMusicAccess.selection(first, null));
+    }
+
+    @Test public void musicDraftExpiresAndIsClearedByPauseOrDisable() {
+        var feature = LocketPatchFeature.CAPTIONS_OVERLAYS;
+        enable(feature);
+        Object state = new Object();
+        for (int action = 0; action < 4; action++) {
+            LocketMusicAccess.select("Track", "Artist");
+            assertTrue(LocketMusicAccess.bindPreview(state, LocketMusicAccess.selection(state, null), new Object()));
+            if (action == 0) {
+                LocketSettings.setMasterPaused(true);
+                LocketSettings.setMasterPaused(false);
+            } else if (action == 1) {
+                LocketSettings.setEnabled(feature, false);
+                LocketSettings.setEnabled(feature, true);
+            } else if (action == 2) {
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                        .idleFor(java.time.Duration.ofMinutes(2));
+            } else {
+                LocketMusicAccess.clearChoice();
+            }
+            assertEquals(null, LocketMusicAccess.draftSong(state, null));
+        }
+    }
 }
