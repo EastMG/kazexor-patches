@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.graphics.*;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.DocumentsContract;
 import android.util.AtomicFile;
 import android.view.MotionEvent;
 import android.widget.*;
@@ -223,12 +224,26 @@ public final class LocketStudioActivity extends Activity {
                 .setType(mime).putExtra(Intent.EXTRA_TITLE, "Locket-" + System.currentTimeMillis() + suffix), code);
     }
 
+    // Chỉ dùng để so sánh. Quyền đọc và ghi vẫn gắn với URI Android trả về.
+    static Uri documentKey(Uri uri) {
+        String authority = uri.getAuthority();
+        if (authority != null && !authority.isEmpty()) {
+            try {
+                // Một tài liệu có thể xuất hiện trực tiếp hoặc trong nhiều cây thư mục.
+                return DocumentsContract.buildDocumentUri(authority, DocumentsContract.getDocumentId(uri));
+            } catch (IllegalArgumentException ignored) {
+                // Một số trình chọn trả về URI nội dung thông thường.
+            }
+        }
+        return uri.buildUpon().clearQuery().fragment(null).build();
+    }
+
     @Override protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
         if (result != RESULT_OK || data == null || data.getData() == null || worker != null) return;
         Uri uri = data.getData();
         if (!"content".equals(uri.getScheme())) return;
-        Uri document = uri.buildUpon().clearQuery().fragment(null).build();
+        Uri document = documentKey(uri);
         if (code == PICK || code == SECOND || code == LUT || code == VIDEO) {
             sources.add(document);
         } else if ((code == SAVE || code == MUTE) && sources.contains(document)) {

@@ -109,7 +109,20 @@ public class LocketStorageTest {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
     }
 
+    @Test public void documentIdentityKeepsProviderAndOpaqueIdSeparate() {
+        android.net.Uri original = android.net.Uri.parse("content://studio/document/a%2Fb");
+        assertEquals(original, LocketStudioActivity.documentKey(
+                android.net.Uri.parse("content://studio/tree/album/document/a%2fb?view=full#fragment")));
+        for (String other : new String[]{"content://other/document/a%2Fb",
+                "content://studio/document/a%252Fb", "content://studio/document/A%2Fb"}) {
+            assertNotEquals(original, LocketStudioActivity.documentKey(android.net.Uri.parse(other)));
+        }
+        assertEquals(android.net.Uri.parse("content://media/images/42"), LocketStudioActivity.documentKey(
+                android.net.Uri.parse("content://media/images/42?size=full#photo")));
+    }
+
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(sdk = {33, 35, 36})
     @Test public void exportProtectsOriginalAndSurvivesRotation() throws Exception {
         LocketSettings.init(RuntimeEnvironment.getApplication());
         LocketSettings.markApplied(LocketPatchFeature.GALLERY_IMPORT.id);
@@ -149,6 +162,16 @@ public class LocketStorageTest {
             screen.get().onActivityResult(4, -1, new android.content.Intent().setData(source));
             finishEdit(screen.get());
             assertEquals(0, writes.get());
+            for (String path : new String[]{"tree/album/document/one", "document/%6Fne", "tree/other/document/one?view=1"}) {
+                android.net.Uri alias = android.net.Uri.parse("content://studio/" + path);
+                resolver.registerOutputStreamSupplier(alias, () -> {
+                    writes.incrementAndGet();
+                    return output;
+                });
+                screen.get().onActivityResult(4, -1, new android.content.Intent().setData(alias));
+                finishEdit(screen.get());
+                assertEquals(path, 0, writes.get());
+            }
             screen.get().onActivityResult(4, -1, new android.content.Intent().setData(copy));
             finishEdit(screen.get());
             Bitmap saved = android.graphics.BitmapFactory.decodeByteArray(output.toByteArray(), 0, output.size());
