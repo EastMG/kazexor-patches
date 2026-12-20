@@ -1,3 +1,16 @@
+## [1.159.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.2...v1.159.1-dev.3) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **locket:** hide disconnected switches and verify the attribution screen ([19abbf7](https://github.com/k4z3x0r/kazexor-patches/commit/19abbf7a9596743780c2dd60c8237a4308a168b5))
+* **locket:** match minimum SDK to stock 2.6.0 build 684 ([832415c](https://github.com/k4z3x0r/kazexor-patches/commit/832415c2395b492336f874a0d44e3f7bbea98007))
+* **locket:** replace stale language pack and honor selected feature language ([cb325c6](https://github.com/k4z3x0r/kazexor-patches/commit/cb325c642f5d7e13c0f87c4a0acec88b3a9497aa))
+* **locket:** restore feature registry attribution and enforce strict provenance in CI ([d6c2c6c](https://github.com/k4z3x0r/kazexor-patches/commit/d6c2c6c3d5e748714a92f5a6048b53167975fa1e))
+* **locket:** restore historical credits and hold distribution pending source review ([bfa8983](https://github.com/k4z3x0r/kazexor-patches/commit/bfa89834bc408fcacab44af9d75575f5af67ce92))
+* **locket:** restore host window settings and preserve secret notification visibility ([dbc59be](https://github.com/k4z3x0r/kazexor-patches/commit/dbc59be0db862e19f628227007ca37a0e58a9ffa))
+* **notices:** package license texts and verify historical release sources ([1789b5f](https://github.com/k4z3x0r/kazexor-patches/commit/1789b5ff3a4f7be5762d6921d12d49c56a9e7eb6))
+* preserve Morphe notices in both apps and document historical Locket credits ([97ba122](https://github.com/k4z3x0r/kazexor-patches/commit/97ba122ece7be9fecdc385569ca6010a2bc44279))
+
 ## [1.159.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.1-dev.1...v1.159.1-dev.2) (2026-12-19)
 
 ### 🐛 Bug Fixes
