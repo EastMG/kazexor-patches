@@ -391,7 +391,9 @@ public final class LocketHooks {
         if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return false;
         int code = event.getKeyCode();
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+            if (event.getAction() == KeyEvent.ACTION_UP) return true;
+            if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+            if (event.getRepeatCount() == 0) {
                 AuroraHookHealth.recordHookHit("locket_volume_shutter");
                 LocketViewfinderOverlay.triggerSelfTimerCountdown(activity, 3);
             }

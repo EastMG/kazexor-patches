@@ -10,6 +10,7 @@ import android.app.AlertDialog;
 import android.widget.EditText;
 import android.app.Notification;
 import android.graphics.Color;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -423,6 +424,48 @@ public class LocketWindowPreferencesTest {
 
     private boolean hasTimer() {
         return window.getDecorView().findViewWithTag("kazexor_locket_timer_hud") != null;
+    }
+
+    @Test public void holdingEitherVolumeKeyDoesNotRestartTheCountdown() {
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        var clock = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper());
+        for (int code : new int[]{KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN}) {
+            assertTrue(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(KeyEvent.ACTION_DOWN, code)));
+            clock.idleFor(1, java.util.concurrent.TimeUnit.SECONDS);
+            assertTrue(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(0, 1000, KeyEvent.ACTION_DOWN, code, 1)));
+            TextView timer = window.getDecorView().findViewWithTag("kazexor_locket_timer_hud");
+            assertEquals("2", timer.getText().toString());
+            clock.idleFor(2, java.util.concurrent.TimeUnit.SECONDS);
+            assertFalse(hasTimer());
+            assertTrue(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(0, 3200, KeyEvent.ACTION_DOWN, code, 2)));
+            assertFalse(hasTimer());
+            assertTrue(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(KeyEvent.ACTION_UP, code)));
+        }
+    }
+
+    @Test public void lateUiFrameSkipsExpiredSecondsInsteadOfExtendingTimer() {
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        LocketViewfinderOverlay.triggerSelfTimerCountdown(activity, 3);
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(2200));
+        idleMain();
+        TextView timer = window.getDecorView().findViewWithTag("kazexor_locket_timer_hud");
+        assertEquals("1", timer.getText().toString());
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(850));
+        idleMain();
+        assertFalse(hasTimer());
+    }
+
+    @Test public void timerLeavesUnrelatedKeysAndInactiveVolumeEventsAlone() {
+        KeyEvent volume = new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_VOLUME_UP);
+        assertFalse(LocketHooks.onDispatchKeyEvent(activity, volume));
+        enable(LocketPatchFeature.VOLUME_TIMER);
+        assertFalse(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_A)));
+        assertFalse(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(KeyEvent.ACTION_MULTIPLE, KeyEvent.KEYCODE_VOLUME_DOWN)));
+        assertFalse(hasTimer());
+        LocketSettings.setMasterPaused(true);
+        assertFalse(LocketHooks.onDispatchKeyEvent(activity, volume));
+        assertFalse(LocketHooks.onDispatchKeyEvent(activity, new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_VOLUME_UP)));
+        assertFalse(hasTimer());
     }
 
     @Test public void pausingPatchesCancelsRunningAndQueuedCountdowns() {

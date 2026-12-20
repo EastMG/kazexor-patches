@@ -18,6 +18,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.Surface;
@@ -144,11 +145,11 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
     }
 
     private static final class Countdown extends TextView implements Runnable {
-        private int remaining;
+        private final long deadlineMs;
 
         Countdown(Activity activity, int seconds) {
             super(activity);
-            remaining = Math.max(1, seconds);
+            deadlineMs = SystemClock.uptimeMillis() + Math.max(1, seconds) * 1000L;
             setTag(TAG_TIMER);
             setTextColor(Color.WHITE);
             setTextSize(54f);
@@ -158,12 +159,15 @@ public final class LocketViewfinderOverlay extends View implements SensorEventLi
 
         @Override public void run() {
             if (!(getParent() instanceof FrameLayout)) return;
+            long remaining = deadlineMs - SystemClock.uptimeMillis();
             if (remaining <= 0 || !LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) {
                 ((FrameLayout) getParent()).removeView(this);
                 return;
             }
-            setText(String.valueOf(remaining--));
-            MAIN.postDelayed(this, 1000L);
+            // Bỏ qua giây đã trôi qua khi luồng giao diện bận.
+            long seconds = (remaining + 999L) / 1000L;
+            setText(String.valueOf(seconds));
+            MAIN.postAtTime(this, deadlineMs - (seconds - 1) * 1000L);
         }
 
         @Override protected void onDetachedFromWindow() {
