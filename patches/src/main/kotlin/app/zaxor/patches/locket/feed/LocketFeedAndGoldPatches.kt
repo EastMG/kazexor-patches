@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Feed, Captions & Gold patches (9 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Feed, Captions & Gold patches for Locket
 
 package app.zaxor.patches.locket.feed
 
@@ -17,20 +17,6 @@ import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installNimbusAdShieldHook
 import app.zaxor.patches.locket.shared.installMusicDraft
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
-
-@Suppress("unused")
-val locketLocalGoldSuitePatch = bytecodePatch(
-    name = "Locket Local Gold & Upsell Blocker",
-    description = "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_GOLD)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.GOLD_SUITE)
-    }
-}
 
 @Suppress("unused")
 val locketAdFreeNimbusShieldPatch = bytecodePatch(
@@ -138,20 +124,6 @@ val locketWatermarkFreeDownloaderPatch = bytecodePatch(
     dependsOn(locketConfigReaderPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.CLEAN_SAVE)
-    }
-}
-
-@Suppress("unused")
-val locketMomentRecallVaultPatch = bytecodePatch(
-    name = "Locket Moment Recall & Deleted Vault",
-    description = "Archives recalled moments and unsent chat messages locally so deleted memories stay viewable.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_FEED_GOLD)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.RECALL_VAULT)
     }
 }
 

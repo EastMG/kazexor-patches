@@ -85,7 +85,7 @@ public final class LocketSettings {
     }
 
     public static void markApplied(String featureId) {
-        if (featureId != null && !featureId.isEmpty()) {
+        if (featureId != null && LocketPatchFeature.fromId(featureId) != null) {
             APPLIED_IDS.add(featureId);
         }
     }

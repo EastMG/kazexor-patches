@@ -25,6 +25,26 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void everyDeclaredFeatureHasALiveControlOrAnExplicitStandaloneAction() {
+        java.util.Set<LocketPatchFeature> standalone = java.util.EnumSet.of(
+                LocketPatchFeature.AURORA_HUB, LocketPatchFeature.MULTI_WINDOW,
+                LocketPatchFeature.AUTOPLAY_STORAGE, LocketPatchFeature.CUSTOM_LABEL,
+                LocketPatchFeature.QUICK_TILE, LocketPatchFeature.PLAY_SHIELD);
+        for (LocketPatchFeature feature : LocketPatchFeature.values()) {
+            LocketSettings.markApplied(feature.id);
+            assertEquals(feature.id, !standalone.contains(feature), LocketSettings.hasLiveControl(feature));
+        }
+    }
+
+    @Test
+    public void unknownAndRetiredMarkersDoNotInflateAppliedCount() {
+        LocketSettings.markApplied("lk_kx_screenshot_pii");
+        LocketSettings.markApplied("lk_kx_unregistered");
+        assertFalse(LocketSettings.isAppliedId("lk_kx_screenshot_pii"));
+        assertEquals(0, LocketSettings.appliedCount());
+    }
+
+    @Test
     public void selectedMarkersAndStaticChangesDoNotInflateLiveControls() {
         for (LocketPatchFeature feature : LocketPatchFeature.values()) {
             assertFalse(LocketSettings.hasLiveControl(feature));
@@ -38,8 +58,8 @@ public class LocketIndependentExtensionTest {
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
-        assertEquals(50, LocketSettings.appliedCount());
-        assertFalse(LocketSettings.isActiveById(LocketPatchFeature.SCREENSHOT_PII.id));
+        assertEquals(42, LocketSettings.appliedCount());
+        assertFalse(LocketSettings.isActiveById("lk_kx_screenshot_pii"));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
         assertEquals(36, LocketSettings.liveControlCount());
         assertEquals(36, LocketSettings.activeCount());
@@ -102,8 +122,8 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
-    public void allFiftyFeaturesHaveUniqueIdsAndLocalizedStrings() {
-        assertEquals(50, LocketPatchFeature.values().length);
+    public void allDeclaredFeaturesHaveUniqueIdsAndLocalizedStrings() {
+        assertEquals(42, LocketPatchFeature.values().length);
         for (LocketPatchFeature f : LocketPatchFeature.values()) {
             assertTrue(f.id.startsWith("lk_kx_"));
             assertNotNull(LocketPatchFeature.fromId(f.id));

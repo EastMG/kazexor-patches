@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Camera & Capture Studio patches (12 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Camera & Capture Studio patches for Locket
 
 package app.zaxor.patches.locket.camera
 
@@ -100,20 +100,6 @@ val locketGridHorizonHudPatch = bytecodePatch(
     dependsOn(locketAuroraHubPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.GRID_HORIZON)
-    }
-}
-
-@Suppress("unused")
-val locketTorchMicControlPatch = bytecodePatch(
-    name = "Locket Torch Hold & Viewfinder Mic Mute",
-    description = "Keeps the rear LED torch on while framing and provides a quick microphone mute switch for video.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_CAMERA)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.TORCH_MIC)
     }
 }
 

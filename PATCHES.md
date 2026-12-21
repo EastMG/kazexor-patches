@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.160.0-dev.4** (`dev`) · **115 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.160.0-dev.4** (`dev`) · **107 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -22,10 +22,8 @@
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
 | **Locket EXIF &amp; GPS Metadata Scrubber** | Losslessly strips GPS coordinates, camera serials, and EXIF metadata before photo upload. |
-| **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
 | **Locket Exact Timestamps &amp; Text Copy** | Shows exact HH:mm:ss capture timestamps on moments and enables copying any caption or bio text. |
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
-| **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
 | **Locket Friend Mute, Lookup &amp; Quiet DND** | Mutes per-friend streak nudges, schedules quiet-hours DND, and enhances @username lookup. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
 | **Locket Global Custom Font Studio** | Applies custom .ttf/.otf typefaces and live font scaling across Locket screens. |
@@ -35,8 +33,6 @@
 | **Locket Image Cache Cleanup** | Clear completed Coil image cache entries on demand without removing pending uploads or archive exports. |
 | **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |
 | **Locket Local Date Stamp** | Add the current local date to the photo copy. |
-| **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
-| **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
 | **Locket Multi-Window &amp; Foldable Mode** | Enables Android split-screen, freeform windows, and compact foldable layouts across all Locket activities. |
 | **Locket Music Captions** | Show the music option in the native caption editor. |
 | **Locket Photo Brightness** | Lighten or darken a copy of a photo in the studio. |
@@ -46,15 +42,11 @@
 | **Locket Private Widget Placeholder** | Replace the next widget update with a private placeholder until disabled and refreshed. |
 | **Locket Quick Tile &amp; Shortcut Launcher** | Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access. |
 | **Locket Recents Veil &amp; Push Privacy** | Applies FLAG_SECURE in Recent Apps and masks sender previews on lockscreen push notifications. |
-| **Locket Screenshot Unblock &amp; PII Masker** | Allows screenshots cleanly and masks personal email and phone rows inside Settings. |
 | **Locket Seasonal &amp; Viral Caption Packs** | Provides quick-fill holiday, seasonal, and Vietnamese viral caption templates plus aesthetic story cards. |
 | **Locket Selfie Screen Fill Light** | Adds warm front-screen fill light for night selfies and boosts outdoor viewfinder brightness. |
 | **Locket Shorter Shutter Delay** | Skip the optional wait before capture. Focus can be less stable. |
 | **Locket Silent Capture &amp; Shutter Sounds** | Intercepts MediaActionSound shutter tones so captures stay silent or use subtle click profiles. |
 | **Locket Silent Video Copy** | Save an MP4 copy of a selected video without its audio track. |
-| **Locket Stealth Moment &amp; Chat Ghost** | Suppresses moment view and typing beacons and supports private Only-Me journal posting. |
-| **Locket TLS Pinning &amp; Integrity Guard** | Optionally bypasses OkHttp CertificatePinner and Play Integrity checks for local inspection. |
-| **Locket Torch Hold &amp; Viewfinder Mic Mute** | Keeps the rear LED torch on while framing and provides a quick microphone mute switch for video. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
 | **Locket Viewfinder Grid &amp; Horizon Level** | Overlays 3x3 / golden-ratio composition grids and a real-time tilt horizon indicator. |

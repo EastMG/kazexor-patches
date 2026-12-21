@@ -142,15 +142,6 @@ internal fun BytecodePatchContext.installTelemetryShieldHooks() {
     }
 }
 
-internal fun BytecodePatchContext.installOkHttpPinningBypassHook() {
-    val cls = mutableClassDefByOrNull("Lokhttp3/CertificatePinner;") ?: return
-    for (m in cls.methods) {
-        if (m.name == "check" && m.returnType == "V") {
-            m.injectVoidGuard("shouldBypassSslPinning")
-        }
-    }
-}
-
 internal fun BytecodePatchContext.installSilentShutterMediaSoundHook() {
     val targets = mutableListOf<Triple<String, String, List<CharSequence>>>()
     classDefForEach { classDef ->

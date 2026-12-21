@@ -59,12 +59,6 @@ public final class LocketHooks {
         return active;
     }
 
-    public static boolean shouldBypassSslPinning() {
-        boolean active = LocketSettings.isActive(LocketPatchFeature.TLS_INTEGRITY);
-        if (active) AuroraHookHealth.recordHookHit("locket_tls_bypass");
-        return active;
-    }
-
     public static boolean shouldSkipDailyReminder() {
         if (LocketSettings.isActive(LocketPatchFeature.FRIEND_DND)) {
             if (isWithinQuietHours(Calendar.getInstance().get(Calendar.HOUR_OF_DAY))) {
@@ -72,7 +66,7 @@ public final class LocketHooks {
                 return true;
             }
         }
-        return LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE);
+        return false;
     }
 
     public static boolean isWithinQuietHours(int hourOfDay) {
@@ -243,18 +237,6 @@ public final class LocketHooks {
                 && key.contains("ads_enabled")) {
             return false;
         }
-        if (LocketSettings.isActive(LocketPatchFeature.UPDATE_BYPASS)
-                && (key.contains("force_update") || key.contains("min_version"))) {
-            return false;
-        }
-        if (LocketSettings.isActive(LocketPatchFeature.EMAIL_LOGIN)
-                && key.contains("email_login")) {
-            return true;
-        }
-        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)
-                && (key.contains("gold") || key.contains("celebrity"))) {
-            return true;
-        }
         if (LocketSettings.isActive(LocketPatchFeature.CAPTIONS_OVERLAYS)
                 && (key.contains("overlay") || key.contains("caption"))) {
             return true;
@@ -275,14 +257,6 @@ public final class LocketHooks {
             }
         }
         return stockValue;
-    }
-
-    public static boolean shouldKeepDeletedHistory() {
-        return LocketSettings.isActive(LocketPatchFeature.RECALL_VAULT);
-    }
-
-    public static boolean shouldEnableGhostMode() {
-        return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
     }
 
     public static boolean hasUploadCache(File file) {

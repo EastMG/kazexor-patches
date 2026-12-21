@@ -1,5 +1,9 @@
 # KazeXor Patches — Provenance Audit
 
+## Phạm vi nhánh sửa sau khi rà soát Locket
+
+[Đối chiếu tám mục không thể kích hoạt](../engineering/2026-12-21-locket-inactive-declarations.md) ghi lý do rút tám khai báo thuộc nhóm “Chưa rõ”. [Kiểm kê nhánh sửa](../engineering/patch-runtime-review.tsv) còn 42 mục Locket và 65 mục Zalo. Bảng bên dưới giữ nguyên lịch sử tại `dc91878a`, kể cả tên cũ. Việc bỏ mục không hoạt động không chứng minh nguồn gốc của các mục còn lại.
+
 ## Đối chiếu từng bản vá ngày 21/12/2026
 
 Mốc `dc91878a` chứa [danh mục 1.160.0-dev.3](../patches-list.json) với 50 mục Locket Widget và 65 mục Zalo. Mỗi liên kết bên dưới trỏ đến dòng khai báo tại mốc đó. Phân loại xét phần triển khai, không tính việc đổi tên, thêm phiên bản, dịch chuỗi hoặc gom nhiều công tắc là sáng tạo độc lập.

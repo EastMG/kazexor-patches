@@ -18,34 +18,6 @@ import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 import org.w3c.dom.Element
 
 @Suppress("unused")
-val locketUpdateBypassPatch = bytecodePatch(
-    name = "Locket Forced-Update Bypass",
-    description = "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_CORE_HUB)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.UPDATE_BYPASS)
-    }
-}
-
-@Suppress("unused")
-val locketEmailLoginUnlockerPatch = bytecodePatch(
-    name = "Locket Email Sign-In Unlocker",
-    description = "Keeps direct Email sign-in visible alongside phone authentication on Locket login screens.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_CORE_HUB)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.EMAIL_LOGIN)
-    }
-}
-
-@Suppress("unused")
 val locketLiveFlagLabPatch = bytecodePatch(
     name = "Locket Live Flag Lab",
     description = "Adjusts supported camera, history and widget display flags locally when Locket next reads them.",

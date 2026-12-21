@@ -19,7 +19,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
-![115 patches · 2 apps](https://img.shields.io/badge/115_patches-2_apps-10B981?style=for-the-badge)
+![107 patches · 2 apps](https://img.shields.io/badge/107_patches-2_apps-10B981?style=for-the-badge)
 
 **Non-root Android patch suite compatible with Morphe · Single-target APK baseline · Transparent GPL-3.0 provenance**
 
@@ -63,18 +63,18 @@
 
 [Locket 2.6.2](engineering/2026-12-20-locket-262-integration.md) cần giữ tên gói gốc để hiện biểu mẫu đăng nhập trong thử nghiệm. Bản .x0r chỉ dành cho kiểm tra giao diện. APK ký khác khóa không thể cập nhật bản Play Store.
 
-Bản rà soát Locket hiển thị 36 công tắc trong số 50 bản vá đã khai báo. [Bảng kiểm tra 115 bản vá](engineering/patch-runtime-review.tsv) ghi riêng thao tác trực tiếp, thay đổi khi đóng gói và công tắc đang ẩn. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-profile.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
+Nhánh sửa đã [rút tám mục không thể kích hoạt](engineering/2026-12-21-locket-inactive-declarations.md). Số lượng bên dưới phản ánh mã trên nhánh này. Gói đã phát hành có thể khác. Bản rà soát Locket hiển thị 36 công tắc và 6 mục thao tác hoặc đóng gói. [Bảng kiểm tra 107 bản vá](engineering/patch-runtime-review.tsv) ghi rõ phạm vi từng mục. Xem [kết quả kiểm thử](engineering/2026-12-20-locket-profile.md) để biết phạm vi đã xác minh và các chức năng cần kiểm tra thêm, bao gồm đăng ảnh từ thư viện. Phòng ảnh lưu bản sao trên máy. Lưu hàng loạt cần tệp ZIP chứa ảnh hoặc video.
 
 Khi bật hoặc tiếp tục ẩn ảnh, Locket yêu cầu che ngay các tiện ích hiện có. Nếu trình khởi chạy chưa cập nhật, ảnh có thể còn hiện đến lần làm mới tiếp theo.
 
 Bật **Chú thích nhạc** rồi mở **Đang phát** trong Hub để xem và sao chép tên bài từ YouTube Music hoặc Spotify. Android yêu cầu quyền truy cập thông báo cho Locket. Đây là quyền rộng, chỉ cấp nếu bạn tin tưởng bản cài đặt. Có thể thu hồi trong cài đặt Android. [Cách kiểm tra](engineering/2026-12-21-locket-music.md) dùng phiên phát theo yêu cầu. Chọn **Dùng cho chú thích nhạc tiếp theo** rồi mở chú thích nhạc còn trống trong vòng hai phút. [Bản thử](engineering/2026-12-21-locket-music-draft.md) chỉ chuyển tên bài và nghệ sĩ, không kèm ảnh bìa hoặc liên kết. Mở lại **Đang phát** để bỏ lựa chọn.
 
 <!-- PATCHES_START_VI -->
-> **[v1.160.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[v1.160.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**107 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.2` | `Mục tiêu · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 42 | `2.6.2` | `Mục tiêu · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
 | 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Mục tiêu · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
@@ -114,18 +114,18 @@ Check the package and APK version in the [compatibility table](#supported-applic
 
 [Earlier Locket releases remain under review](docs/LOCKET_PROVENANCE.md). [Locket 2.6.2 tests](engineering/2026-12-20-locket-262-integration.md) reached the sign-in form with the original package name. The .x0r variant is for UI diagnostics only. An APK signed with another key cannot update the Play Store installation.
 
-The Locket review build exposes 36 switches across 50 patch declarations. The [115-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions, packaging changes and hidden controls. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-profile.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
+This branch [removes eight inactive entries](engineering/2026-12-21-locket-inactive-declarations.md). Counts below refer to this source tree and may differ from the published bundle. The Locket review build exposes 36 switches and six standalone actions or packaging changes. The [107-patch review](engineering/patch-runtime-review.tsv) separates live controls, standalone actions and packaging changes. A successful build does not establish that each switch works on a device. See the [device checks](engineering/2026-12-20-locket-profile.md) for known gaps, including posting from the gallery. Studio edits local copies. Bulk save requires a ZIP containing media files.
 
 Enabling or resuming widget privacy requests an immediate replacement of existing Locket widgets. Photos may remain visible until the launcher refreshes.
 
 Enable **Music captions** and open **Now playing** in the Hub to preview and copy a track from YouTube Music or Spotify. Android requires notification access for Locket. This is a broad permission. Grant it only to a build you trust and revoke it in Android settings. [Session lookup](engineering/2026-12-21-locket-music.md) runs on request. Select **Use for next music caption** and open an empty music caption within two minutes. The [experimental handoff](engineering/2026-12-21-locket-music-draft.md) includes the title and artist only. Reopen **Now playing** to clear your choice.
 
 <!-- PATCHES_START -->
-> **[v1.160.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[v1.160.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.160.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**107 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.2` | `Target · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 42 | `2.6.2` | `Target · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
 | 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Target · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 

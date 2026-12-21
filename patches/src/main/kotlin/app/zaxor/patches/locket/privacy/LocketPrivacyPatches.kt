@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Privacy & Security patches (8 patches) for Locket 2.6.0
+// Kotlin / Morphe Patcher 2.7 / Privacy & Security patches for Locket
 
 package app.zaxor.patches.locket.privacy
 
@@ -14,7 +14,6 @@ import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installJpegCompressionAndExifHook
 import app.zaxor.patches.locket.shared.installNotificationPrivacyHook
-import app.zaxor.patches.locket.shared.installOkHttpPinningBypassHook
 import app.zaxor.patches.locket.shared.installTelemetryShieldHooks
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 
@@ -30,35 +29,6 @@ val locketZeroTelemetryBlockerPatch = bytecodePatch(
     execute {
         markLocketFeatureApplied(LocketFeatureId.TELEMETRY_SHIELD)
         installTelemetryShieldHooks()
-    }
-}
-
-@Suppress("unused")
-val locketTlsIntegrityGuardPatch = bytecodePatch(
-    name = "Locket TLS Pinning & Integrity Guard",
-    description = "Optionally bypasses OkHttp CertificatePinner and Play Integrity checks for local inspection.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.TLS_INTEGRITY)
-        installOkHttpPinningBypassHook()
-    }
-}
-
-@Suppress("unused")
-val locketStealthGhostModePatch = bytecodePatch(
-    name = "Locket Stealth Moment & Chat Ghost",
-    description = "Suppresses moment view and typing beacons and supports private Only-Me journal posting.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.GHOST_MODE)
     }
 }
 
@@ -103,20 +73,6 @@ val locketExifGpsScrubberPatch = bytecodePatch(
     execute {
         markLocketFeatureApplied(LocketFeatureId.EXIF_SCRUBBER)
         installJpegCompressionAndExifHook()
-    }
-}
-
-@Suppress("unused")
-val locketScreenshotPiiMaskerPatch = bytecodePatch(
-    name = "Locket Screenshot Unblock & PII Masker",
-    description = "Allows screenshots cleanly and masks personal email and phone rows inside Settings.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.SCREENSHOT_PII)
     }
 }
 

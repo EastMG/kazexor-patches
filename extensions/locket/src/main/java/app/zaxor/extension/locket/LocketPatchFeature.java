@@ -3,11 +3,11 @@
  * Modified by https://github.com/k4z3x0r/kazexor-patches
  * Copyright (C) 2026 RyuuseiAkira
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
- * 2026-12-18 đến 2026-12-20: thay danh mục, nhóm tính năng và cách tra bản dịch.
+ * 2026-12-18 đến 2026-12-21: thay danh mục, nhóm tính năng và cách tra bản dịch.
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 50 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / Native Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -20,7 +20,7 @@ import app.zaxor.aurora.AuroraI18n;
 
 public enum LocketPatchFeature {
 
-    // 01 · Settings & Core Hub (5)
+    // 01 · Settings & Core Hub
     AURORA_HUB(
             "lk_kx_hub",
             Section.CORE_HUB,
@@ -28,24 +28,6 @@ public enum LocketPatchFeature {
             "Trung tâm điều khiển Aurora",
             "Exclusive native Settings entry, dynamic shortcut, Safe Mode, and opt-in floating pill (default OFF).",
             "Nút cài đặt riêng, phím tắt Launcher, Safe Mode và nút nổi X0R (mặc định TẮT).",
-            true
-    ),
-    UPDATE_BYPASS(
-            "lk_kx_update_bypass",
-            Section.CORE_HUB,
-            "Forced-Update Bypass",
-            "Bỏ qua ép cập nhật",
-            "Dismisses mandatory update walls on patched builds so Locket keeps launching smoothly.",
-            "Bỏ qua màn hình bắt buộc cập nhật trên bản đã vá để Locket mở mượt mà.",
-            true
-    ),
-    EMAIL_LOGIN(
-            "lk_kx_email_login",
-            Section.CORE_HUB,
-            "Email Sign-In Unlocker",
-            "Mở khóa đăng nhập Email",
-            "Always exposes direct Email sign-in alongside phone authentication.",
-            "Luôn hiển thị tùy chọn đăng nhập trực tiếp bằng Email song song với số điện thoại.",
             true
     ),
     FLAG_LAB(
@@ -67,7 +49,7 @@ public enum LocketPatchFeature {
             true
     ),
 
-    // 02 · Camera & Capture Studio (12)
+    // 02 · Camera & Capture Studio
     FAST_SHUTTER(
             "lk_kx_fast_shutter",
             Section.CAMERA_CAPTURE,
@@ -122,15 +104,6 @@ public enum LocketPatchFeature {
             "Hiện lưới một phần ba và thanh chỉ độ nghiêng.",
             false
     ),
-    TORCH_MIC(
-            "lk_kx_torch_mic",
-            Section.CAMERA_CAPTURE,
-            "Torch Hold & Viewfinder Mic Mute",
-            "Giữ đèn pin & tắt mic khung ngắm",
-            "Keeps rear LED torch active while composing and adds a quick mic mute toggle for video.",
-            "Giữ sáng đèn LED khi căn khung và thêm nút tắt mic nhanh khi quay video.",
-            false
-    ),
     SELFIE_FLASH(
             "lk_kx_selfie_flash",
             Section.CAMERA_CAPTURE,
@@ -177,7 +150,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 03 · Creative FX & Film Lab (7)
+    // 03 · Creative FX & Film Lab
     FILM_FILTERS(
             "lk_kx_film_filters",
             Section.CREATIVE_LAB,
@@ -242,16 +215,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 04 · Feed, Captions & Gold Suite (9)
-    GOLD_SUITE(
-            "lk_kx_gold_suite",
-            Section.FEED_GOLD,
-            "Local Gold & Upsell Blocker",
-            "Mở khóa Gold cục bộ & ẩn mời nâng cấp",
-            "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
-            "Bật tiện ích giao diện Gold cục bộ cùng huy hiệu sao và ẩn biểu ngữ mời mua gói.",
-            true
-    ),
+    // 04 · Feed & Captions
     AD_SHIELD(
             "lk_kx_ad_shield",
             Section.FEED_GOLD,
@@ -306,15 +270,6 @@ public enum LocketPatchFeature {
             "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
             false
     ),
-    RECALL_VAULT(
-            "lk_kx_recall_vault",
-            Section.FEED_GOLD,
-            "Moment Recall & Deleted Vault",
-            "Kho chống thu hồi khoảnh khắc",
-            "Archives deleted lockets and unsent chat messages locally so nothing vanishes unexpectedly.",
-            "Lưu trữ cục bộ các khoảnh khắc đã xóa và tin nhắn bị thu hồi.",
-            false
-    ),
     CATCHUP_REWIND(
             "lk_kx_catchup_rewind",
             Section.FEED_GOLD,
@@ -325,7 +280,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 05 · Privacy & Security Shields (8)
+    // 05 · Privacy & Security Shields
     TELEMETRY_SHIELD(
             "lk_kx_telemetry_shield",
             Section.PRIVACY_SECURITY,
@@ -334,24 +289,6 @@ public enum LocketPatchFeature {
             "Block selected analytics services at startup.",
             "Chặn một số dịch vụ phân tích khi khởi động.",
             true
-    ),
-    TLS_INTEGRITY(
-            "lk_kx_tls_integrity",
-            Section.PRIVACY_SECURITY,
-            "TLS Pinning & Integrity Guard",
-            "Bỏ qua TLS Pinning & Play Integrity",
-            "Optionally bypasses OkHttp CertificatePinner and Play Integrity checks for local diagnostics.",
-            "Tùy chọn bỏ qua CertificatePinner của OkHttp và kiểm tra Play Integrity khi phân tích.",
-            false
-    ),
-    GHOST_MODE(
-            "lk_kx_ghost_mode",
-            Section.PRIVACY_SECURITY,
-            "Stealth Moment & Chat Ghost",
-            "Chế độ ẩn thân & đăng chỉ mình tôi",
-            "Suppresses view/typing telemetry in moments and chats and adds private Only-Me journal posting.",
-            "Ẩn trạng thái đã xem/đang nhập và hỗ trợ đăng nhật ký chế độ chỉ mình tôi.",
-            false
     ),
     APP_LOCK(
             "lk_kx_app_lock",
@@ -380,15 +317,6 @@ public enum LocketPatchFeature {
             "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
             true
     ),
-    SCREENSHOT_PII(
-            "lk_kx_screenshot_pii",
-            Section.PRIVACY_SECURITY,
-            "Screenshot Unblock & PII Masker",
-            "Gỡ chặn chụp màn hình & che PII",
-            "Allows screenshots cleanly and masks personal email/phone rows inside Settings.",
-            "Cho phép chụp màn hình thoải mái và tự động che email/SĐT cá nhân trong Cài đặt.",
-            false
-    ),
     FRIEND_DND(
             "lk_kx_friend_dnd",
             Section.PRIVACY_SECURITY,
@@ -399,7 +327,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 06 · Appearance & Performance (5)
+    // 06 · Appearance & Performance
     AMOLED_THEME(
             "lk_kx_amoled_theme",
             Section.APPEARANCE_PERF,
@@ -430,10 +358,10 @@ public enum LocketPatchFeature {
     AUTOPLAY_STORAGE(
             "lk_kx_autoplay_storage",
             Section.APPEARANCE_PERF,
-            "Wi-Fi Autoplay & Storage Guard",
-            "Chỉ tải HD trên Wi-Fi & dọn cache",
-            "Defers heavy HD uploads/autoplay to Wi-Fi and trims Coil 3 disk cache automatically.",
-            "Chỉ tự phát video/tải HD trên Wi-Fi và tự động dọn bộ nhớ đệm Coil 3.",
+            "Image Cache Cleanup",
+            "Dọn bộ nhớ đệm ảnh",
+            "Clear cached Coil images on demand.",
+            "Dọn ảnh trong bộ nhớ đệm Coil khi bạn yêu cầu.",
             false
     ),
     CUSTOM_LABEL(
@@ -446,7 +374,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 07 · Home Widget & Packaging (4)
+    // 07 · Home Widget & Packaging
     WIDGET_BATTERY(
             "lk_kx_widget_battery",
             Section.WIDGET_PACKAGING,
@@ -488,7 +416,7 @@ public enum LocketPatchFeature {
         CORE_HUB("Core & Hub", "Lõi & Trung tâm"),
         CAMERA_CAPTURE("Camera & Capture", "Camera & Chụp ảnh"),
         CREATIVE_LAB("Creative & Film Lab", "Sáng tạo & Phim"),
-        FEED_GOLD("Feed & Gold", "Bảng tin & Gold"),
+        FEED_GOLD("Feed & Captions", "Bảng tin & chú thích"),
         PRIVACY_SECURITY("Privacy & Security", "Riêng tư & Bảo mật"),
         APPEARANCE_PERF("Appearance & Speed", "Giao diện & Tốc độ"),
         WIDGET_PACKAGING("Widget & System", "Widget & Hệ thống");
