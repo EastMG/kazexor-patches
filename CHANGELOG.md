@@ -1,3 +1,9 @@
+## [1.160.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0...v1.160.1-dev.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* verify patch provenance and device launches, correct Photos 8.4 minimum SDK ([31a2ef1](https://github.com/k4z3x0r/kazexor-patches/commit/31a2ef14f841f9407ace7de56dd3d51d8590fc28))
+
 ## [1.160.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.159.0...v1.160.0) (2026-12-21)
 
 ### ✨ New Features
