@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.160.0-dev.4",
+  "version": "1.160.0-dev.5",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -1563,7 +1563,7 @@
     },
     {
       "name": "Custom app name & launcher icons",
-      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
+      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
       "default": false,
       "category": "05 · MicroG & System",
       "compatiblePackages": [
