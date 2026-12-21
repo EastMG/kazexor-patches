@@ -1,3 +1,9 @@
+## [1.160.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.5...v1.160.0-dev.6) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **tests:** exercise opt-in Photos and Zalo settings explicitly ([6953407](https://github.com/k4z3x0r/kazexor-patches/commit/6953407e1631ee8bce92f50cae06bfa20cd587f7))
+
 ## [1.160.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.4...v1.160.0-dev.5) (2026-12-21)
 
 ### ✨ New Features
