@@ -157,10 +157,12 @@ public class PhotosExtensionLogicTest {
         assertFalse(PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.AMOLED_DARK_THEME));
         assertEquals("ckb", PhotosSettings.getLanguage());
 
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.AMOLED_DARK_THEME, true);
+        assertTrue(PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.AMOLED_DARK_THEME));
         PhotosSettings.resetNonSecurityDefaults();
         assertTrue(PhotosAppLock.hasCustomPin());
         assertTrue(PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.BIOMETRIC_APP_LOCK));
-        assertTrue(PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.AMOLED_DARK_THEME));
+        assertFalse(PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.AMOLED_DARK_THEME));
     }
 
     @Test
