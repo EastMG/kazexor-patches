@@ -345,7 +345,7 @@ public final class DriveTokenRecovery {
     static boolean isNetworkFailure(Throwable error) {
         for (int i = 0; i < 5 && error != null; i++, error = error.getCause()) {
             if (error instanceof java.net.SocketTimeoutException || error instanceof java.net.UnknownHostException
-                    || error instanceof java.net.ConnectException || error instanceof java.net.NoRouteToHostException
+                    || error instanceof java.net.SocketException
                     || (error instanceof java.io.IOException
                     && "NetworkError".equalsIgnoreCase(error.getMessage()))) return true;
         }
@@ -431,9 +431,9 @@ public final class DriveTokenRecovery {
                     if (!attempt.current()) return result;
                     // A transport error does not establish that the user's session is invalid.
                     boolean network = retryWithoutReset(state, attempt.networkFailure);
-                    Object retryRequest = network ? request : forcedRequest(request, result, state);
+                    Object retryRequest = retryRequest(request, result, state, network);
                     if (retryRequest == null) {
-                        logQuietly("Drive token retry skipped: no email in request (state " + state + ")");
+                        logQuietly("Drive token retry skipped: unrecognized request or missing account (state " + state + ")");
                         break;
                     }
                     ZaxorLog.w(Patch.DRIVE_BACKUP_VIA_MICROG, TAG, "Drive token refresh failed (state " + state + "), retrying in " + delay + " ms");
@@ -612,24 +612,34 @@ public final class DriveTokenRecovery {
         return found;
     }
 
-    /** Builds request(token, failedState, email, forceRefresh = true) so Zalo clears the token before refetching. */
-    private static Object forcedRequest(Object request, Object result, int failedState)
+    static Object retryRequest(Object request, Object result, int failedState, boolean network)
         throws ReflectiveOperationException {
-        String email = null;
-        String token = null;
-        for (Field field : request.getClass().getDeclaredFields()) {
-            if (Modifier.isStatic(field.getModifiers()) || field.getType() != String.class) continue;
-            field.setAccessible(true);
-            String value = (String) field.get(request);
-            if (value != null && value.indexOf('@') > 0) email = value;
-            else token = value;
-        }
-        if (email == null) return null;
-        String resultToken = stringField(result);
-        if (resultToken != null && !resultToken.isEmpty()) token = resultToken;
+        if (request == null) return null;
         Constructor<?> constructor = ZaloReflectCache.findConstructor(
             request.getClass(), String.class, int.class, String.class, boolean.class);
         if (constructor == null) return null;
+
+        // Xác định hai trường theo vị trí tham số, không đoán tài khoản từ ký tự @.
+        String accountMarker = "drive-probe@example.invalid";
+        String tokenMarker = "drive-probe";
+        Object probe = constructor.newInstance(tokenMarker, STATE_OK, accountMarker, false);
+        Field accountField = null;
+        Field tokenField = null;
+        for (Field field : request.getClass().getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) || field.getType() != String.class) continue;
+            field.setAccessible(true);
+            Object marker = field.get(probe);
+            if (accountMarker.equals(marker) && accountField == null) accountField = field;
+            else if (tokenMarker.equals(marker) && tokenField == null) tokenField = field;
+            else return null;
+        }
+        if (accountField == null || tokenField == null) return null;
+        String email = (String) accountField.get(request);
+        if (email == null || email.trim().isEmpty()) return null;
+        // Zalo lấy mã ngay khi trường mã rỗng. Gửi lại cờ buộc làm mới có thể xóa mã lần nữa.
+        if (network) return constructor.newInstance("", failedState, email, false);
+        String token = stringField(result);
+        if (token == null || token.isEmpty()) token = (String) tokenField.get(request);
         return constructor.newInstance(token == null ? "" : token, failedState, email, true);
     }
 

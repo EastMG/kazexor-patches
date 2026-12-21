@@ -118,6 +118,72 @@ public class DriveAccountResultTest {
         assertEquals(1, useCase.calls);
     }
 
+    public static final class Request {
+        final String token;
+        final int state;
+        final String account;
+        final boolean force;
+
+        public Request(String token, int state, String account, boolean force) {
+            this.token = token;
+            this.state = state;
+            this.account = account;
+            this.force = force;
+        }
+    }
+
+    public static final class NetworkRetry {
+        final List<Request> requests = new ArrayList<>();
+        public Object refresh(Object value) {
+            requests.add((Request) value);
+            return new Result(requests.size() == 1 ? 1 : 0);
+        }
+    }
+
+    @Test public void networkRetryDoesNotReplayForcedInvalidation() throws Exception {
+        NetworkRetry useCase = new NetworkRetry();
+        Request original = new Request("opaque@fixture", 4, SECOND, true);
+        java.util.concurrent.FutureTask<Object> worker = new java.util.concurrent.FutureTask<>(() -> {
+            try {
+                return DriveTokenRecovery.refresh(useCase, original);
+            } catch (Throwable failure) {
+                throw new AssertionError(failure);
+            }
+        });
+        new Thread(worker).start();
+        assertEquals(0, ((Result) worker.get(12, TimeUnit.SECONDS)).state);
+        assertEquals(2, useCase.requests.size());
+        assertSame(original, useCase.requests.get(0));
+        assertTrue(original.force);
+        assertEquals("opaque@fixture", original.token);
+        Request retry = useCase.requests.get(1);
+        assertFalse(retry.force);
+        assertEquals("", retry.token);
+        assertEquals(SECOND, retry.account);
+    }
+
+    @Test public void retryPreservesAccountAndSeparatesAuthFailureFromNetworkFailure() throws Exception {
+        Request original = new Request("opaque@fixture", 0, FIRST, true);
+        Request network = (Request) DriveTokenRecovery.retryRequest(original, null, 4, true);
+        assertEquals(FIRST, network.account);
+        assertEquals(4, network.state);
+        assertFalse(network.force);
+        assertEquals("", network.token);
+        Request auth = (Request) DriveTokenRecovery.retryRequest(original, null, 3, false);
+        assertEquals(FIRST, auth.account);
+        assertEquals("opaque@fixture", auth.token);
+        assertTrue(auth.force);
+        assertNull(DriveTokenRecovery.retryRequest(new Request("opaque@fixture", 4, "", true), null, 4, true));
+        assertNull(DriveTokenRecovery.retryRequest(new Object(), null, 1, true));
+    }
+
+    @Test public void socketResetDoesNotForceDriveSignOut() {
+        Throwable error = new java.io.IOException(new java.net.SocketException("Connection reset"));
+        assertTrue(DriveTokenRecovery.isNetworkFailure(error));
+        assertTrue(DriveTokenRecovery.retryWithoutReset(4, DriveTokenRecovery.isNetworkFailure(error)));
+        assertEquals("IOException: NetworkError", DriveTokenRecovery.describe(error));
+    }
+
     @Test public void missingRouteIsNetworkFailureAndDoesNotLeakAddress() {
         Throwable error = new java.net.NoRouteToHostException("private.example.invalid");
         assertTrue(DriveTokenRecovery.isNetworkFailure(error));
