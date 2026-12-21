@@ -22,3 +22,11 @@ Giữ 36 công tắc và 6 mục gồm Hub, đổi nhãn, dọn ảnh đệm, đ
 ## Kiểm thử và quay lui
 
 Hai ca mới thất bại trên nền cũ. Sau sửa đạt 18/18 `LocketIndependentExtensionTest` trong Gradle riêng với các lớp phụ trợ của bản dựng trước và `org.json:json:20240303` trước Android SDK trên đường dẫn lớp chạy thử. Cổng ghi công đạt 508 nguồn và 202 ghi công, không cảnh báo. Kiểm tra danh mục, gói thực, CI và thiết bị ghi trên PR #368. Khi cần quay lui, dựng lại `58dd9ff0`. Không phục hồi tám mục chỉ dựa trên tên hoặc số lượng. Muốn đưa từng mục trở lại cần chứng minh có xử lý thực, kiểm tra trạng thái bật, tắt, tạm dừng và xác nhận trên ứng dụng tương ứng.
+
+## Đối chiếu sau khi dựng `2caa9aa4`
+
+[Lần chạy 50879848225](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50879848225) tạo gói thử SHA-256 `3932c5073fffc54486f4db2901bea0dbebf271c3aa9a48f283ff297b018b36a4`. Xuất lại JSON bằng `PatchCatalogExporterKt` trong gói và dùng chính tệp xuất để đồng bộ danh mục. Morphe khớp từng tên trên Zalo 26.12.02 (60 đề xuất, 65 đầy đủ), Locket 680, 684, 688 (40 đề xuất, 42 đầy đủ). Kiểm tra ZIP, SHA-256 và giấy phép đạt.
+
+Lặp lại [thử nghiệm Xiaomi](2026-12-21-locket-xiaomi-gallery.md) trên hai bản chẩn đoán. Mỗi bản đọc được 40 mã khi chạy, khôi phục đủ ba tệp JPEG, giữ nguyên nguồn và cho kết quả 83, 98, 83 khi tạm dừng, tiếp tục, tắt. SHA-256 APK 684 là `0e2f4157ab9db45e77bf9d00235156307c68b1726ed88098a2f872b80dde3fdf`, APK 688 là `978bc6bf1b4e4f04781b29c0d48cda6b1e18f4ba8ce14efd9c2a629a731bb375`. Đã gỡ gói thử. Không xác nhận đăng nhập hay gửi ảnh qua mạng.
+
+CI phát hiện 14 liên kết đến tên đã rút, số lượng cũ ở bảng so sánh và kiểm thử tên, cùng gói ngôn ngữ chưa cập nhật. Giữ tiêu chí kiểm tra, sửa danh mục đối chiếu theo hành vi và tạo lại bảng 91 chuỗi × 60 ngôn ngữ. Kiểm thử riêng đạt 18/18 ca chức năng và 3/3 ca ngôn ngữ. Các chuỗi mới chưa được người bản ngữ duyệt. Ma trận Locket còn 13 đối chiếu có hành vi cụ thể, 63 ngoài phạm vi và 33 chưa chứng minh tương đương. Trạng thái BLOCKED được giữ riêng, không tính là đã triển khai. Chưa xác nhận đa số nguyên tác hoặc quyền niêm yết Morphe.

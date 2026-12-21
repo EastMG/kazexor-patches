@@ -1,18 +1,18 @@
 {
   "schema_version": "2.0.0",
-  "wave": "Omega Directive — 18-Application Research & Clean-Room Matrix",
+  "wave": "Đối chiếu chức năng theo danh mục Locket và Zalo",
   "generated_at": "2026-12-16T17:02:17Z",
   "repositories_probed": 400,
   "active_external_providers": 67,
   "portfolio_apps_count": 2,
-  "total_live_kazexor_patches": 115,
+  "total_live_kazexor_patches": 107,
   "total_unique_external_candidates": 221,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 163,
+    "ALREADY_IMPLEMENTED": 114,
+    "BLOCKED": 33,
     "DUPLICATE": 2,
-    "EXCLUDED": 53,
-    "INCOMPATIBLE": 1,
-    "VERIFIED": 2
+    "EXCLUDED": 71,
+    "INCOMPATIBLE": 1
   },
   "owner_removed_apps": [
     {
@@ -311,7 +311,7 @@
       "target_version": "2.5.1",
       "target_version_code": 680,
       "apk_sha256": "629722200af00a0bb5a86c0769e7971cc984a96e0e74db35bb400a5c9b8eb035",
-      "our_patch_count": 50,
+      "our_patch_count": 42,
       "external_providers_count": 4,
       "external_providers": [
         {
@@ -345,7 +345,7 @@
         },
         {
           "external_patch_name": "Always-on flash (hold icon)",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -357,14 +357,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Torch Hold & Viewfinder Mic Mute"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Continuous hold-to-torch LED' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "AMOLED black & custom backdrop theme",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -376,10 +374,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket AMOLED & Glass Backdrop Studio"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'True-black & curated backdrop themes' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "LocketRuntime đổi màu thanh hệ thống, chưa chứng minh đổi toàn bộ nền tùy chỉnh."
         },
         {
           "external_patch_name": "Anti-unsend & keep deleted Lockets",
@@ -400,7 +396,7 @@
         },
         {
           "external_patch_name": "App & chat biometric lock",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -412,10 +408,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Biometric & PIN Vault Lock"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Biometric vault lock for app & chats' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "LocketAppLock kiểm tra PIN ứng dụng. Chưa có bằng chứng khóa sinh trắc từng hội thoại."
         },
         {
           "external_patch_name": "Auto-save sent moments",
@@ -467,7 +461,7 @@
         },
         {
           "external_patch_name": "Bypass forced updates",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -479,14 +473,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Aurora Control Hub"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Skip mandatory version upgrade gates' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Bypass Play Integrity for username search",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -495,10 +487,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Friend Mute, Lookup & Quiet DND"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Cached username lookup fallback' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Bypass remaining reCAPTCHA gates",
@@ -548,7 +538,7 @@
           "kazexor_patch_names": [
             "Locket Viewfinder Grid & Horizon Level"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Viewfinder composition guide grid' in patches-list.json."
+          "rationale": "LocketViewfinderOverlay vẽ lưới trên khung ngắm."
         },
         {
           "external_patch_name": "Camera orientation rotation",
@@ -567,7 +557,7 @@
           "kazexor_patch_names": [
             "Locket Viewfinder Rotation"
           ],
-          "rationale": "Native configuration option. Allow the viewfinder to follow screen rotation. Host behavior requires device verification."
+          "rationale": "Tùy chọn xoay khung ngắm dùng cấu hình hiển thị của Locket."
         },
         {
           "external_patch_name": "Camera roll home preview",
@@ -602,7 +592,7 @@
         },
         {
           "external_patch_name": "Cap camera photo resolution",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -614,10 +604,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket High-Clarity 92% JPEG Pipeline"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Configurable photo capture resolution cap' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Điều chỉnh chất lượng nén JPEG không đặt giới hạn độ phân giải cảm biến."
         },
         {
           "external_patch_name": "Chat conversation export",
@@ -652,7 +640,7 @@
         },
         {
           "external_patch_name": "Custom font",
-          "status": "VERIFIED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -664,10 +652,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Global Custom Font Studio"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Global custom app font' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "LocketRuntime điều chỉnh tỷ lệ chữ. Chưa xác nhận nạp phông chữ tùy ý."
         },
         {
           "external_patch_name": "Custom quick reactions",
@@ -686,7 +672,7 @@
           "kazexor_patch_names": [
             "Locket Custom Quick Emoji Reactions"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Configurable quick-react emoji bar' in patches-list.json."
+          "rationale": "LocketHooks.reactionConfig thay danh sách default_reactions khi có cấu hình hợp lệ."
         },
         {
           "external_patch_name": "Default back camera",
@@ -707,7 +693,7 @@
         },
         {
           "external_patch_name": "Default quick reaction",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -716,14 +702,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Custom Quick Emoji Reactions"
-          ],
-          "rationale": "Equivalent quick reaction customization already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "reactionConfig thay danh sách biểu tượng. Chưa xác nhận lựa chọn mặc định của thao tác nhanh."
         },
         {
           "external_patch_name": "Default start tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -735,10 +719,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket 120Hz Refresh & Awake Engine"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Choose initial startup screen' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Cờ tần số quét không chọn thẻ mở đầu."
         },
         {
           "external_patch_name": "Default to back camera",
@@ -756,7 +738,7 @@
         },
         {
           "external_patch_name": "Disable all telemetry",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -765,14 +747,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Ad-Free History & Nimbus Shield"
-          ],
-          "rationale": "Equivalent telemetry blocker already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Chặn một số SDK chưa chứng minh ngăn toàn bộ dữ liệu đo lường."
         },
         {
           "external_patch_name": "Disable haptic feedback",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -784,10 +764,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket 120Hz Refresh & Awake Engine"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Silence tactile vibration feedback' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Tùy chọn giữ màn hình sáng không điều khiển phản hồi rung."
         },
         {
           "external_patch_name": "Disable History ads",
@@ -803,11 +781,11 @@
           "kazexor_patch_names": [
             "Locket Ad-Free History & Nimbus Shield"
           ],
-          "rationale": "Equivalent ads removal already implemented"
+          "rationale": "Giới hạn ở phần khởi tạo Nimbus qua installNimbusAdShieldHook, không khẳng định chặn mọi quảng cáo."
         },
         {
           "external_patch_name": "Disable tracking and analytics",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -819,14 +797,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Ad-Free History & Nimbus Shield"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Block telemetry & analytics SDKs' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không quy tác dụng ngăn theo dõi cho bộ chặn quảng cáo Nimbus. Cần kiểm tra từng SDK và luồng dữ liệu."
         },
         {
           "external_patch_name": "Enable unsend message",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -835,14 +811,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Moment Recall & Deleted Vault"
-          ],
-          "rationale": "Equivalent unsend message patch already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Exact timestamps",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -854,10 +828,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Exact Timestamps & Text Copy"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Precise clock & date timestamps' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "LocketStudioSheets thêm giờ hiện tại vào danh sách chú thích, chưa xác minh giờ chụp của từng ảnh."
         },
         {
           "external_patch_name": "Extended zoom tap stops",
@@ -878,7 +850,7 @@
         },
         {
           "external_patch_name": "Extra caption presets",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -887,10 +859,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Seasonal & Viral Caption Packs"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Expanded curated caption packs' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Có danh sách mẫu có thể sao chép. Chưa xác minh chèn vào trình soạn của ứng dụng gốc."
         },
         {
           "external_patch_name": "Faster camera shutter",
@@ -909,7 +879,7 @@
           "kazexor_patch_names": [
             "Locket Shorter Shutter Delay"
           ],
-          "rationale": "Native configuration option. Skip the optional wait before capture. Focus can be less stable. Host behavior requires device verification."
+          "rationale": "Bỏ thời gian chờ tùy chọn trước khi chụp. Không cam kết tốc độ phần cứng."
         },
         {
           "external_patch_name": "Faster photo fallback",
@@ -930,7 +900,7 @@
         },
         {
           "external_patch_name": "Fix reactions in History",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -942,10 +912,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Custom Quick Emoji Reactions"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Restore emoji reactions in History' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Thay danh sách phản ứng không xác nhận sửa lỗi trong History."
         },
         {
           "external_patch_name": "Fix Weather & Location overlays",
@@ -981,7 +949,7 @@
           "kazexor_patch_names": [
             "Locket High-Clarity 92% JPEG Pipeline"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'High-clarity JPEG upload encoder' in patches-list.json."
+          "rationale": "LocketHooks.resolveJpegQuality áp dụng chất lượng JPEG. Xem thử nghiệm Xiaomi trong engineering/2026-12-21-locket-xiaomi-gallery.md."
         },
         {
           "external_patch_name": "Force-silent shutter",
@@ -1000,11 +968,11 @@
           "kazexor_patch_names": [
             "Locket Silent Capture & Shutter Sounds"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Silent shutter capture mode' in patches-list.json."
+          "rationale": "Chỉ xử lý âm chụp do MediaActionSound phát. Không thay đổi âm thanh hệ thống."
         },
         {
           "external_patch_name": "Frosted background blur",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1016,10 +984,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket AMOLED & Glass Backdrop Studio"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Translucent frosted backdrop blur' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Đổi màu thanh hệ thống không chứng minh làm mờ nền giao diện gốc."
         },
         {
           "external_patch_name": "Full-res avatar viewer & save",
@@ -1040,7 +1006,7 @@
         },
         {
           "external_patch_name": "Ghost mode",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1052,14 +1018,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Stealth Moment & Chat Ghost"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Stealth moment viewing mode' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Ghost mode for chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1068,14 +1032,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Stealth Moment & Chat Ghost"
-          ],
-          "rationale": "Equivalent chat ghost mode already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Ghost mode for Lockets",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1084,14 +1046,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Stealth Moment & Chat Ghost"
-          ],
-          "rationale": "Equivalent Locket ghost mode already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Gold colour",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1103,14 +1063,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket AMOLED & Glass Backdrop Studio"
-          ],
-          "rationale": "Equivalent Locket Gold palette selector already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Màu nhấn của Hub không xác nhận thay đổi màu Gold trong giao diện gốc."
         },
         {
           "external_patch_name": "Hide History friend suggestions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1122,14 +1080,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Local Gold & Upsell Blocker"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hide friend recommendation cards' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Hide Locket in Recents",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1141,14 +1097,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Recents Veil & Push Privacy"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Blur app preview in Recents switcher' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "FLAG_SECURE hạn chế ảnh chụp, không loại ứng dụng khỏi danh sách gần đây."
         },
         {
           "external_patch_name": "Hide Rollcall banners",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1160,14 +1114,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Local Gold & Upsell Blocker"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hide Rollcall prompt banners' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Hide upgrade and invite prompts",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1179,14 +1131,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Local Gold & Upsell Blocker"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hide upsell & referral banners' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "High refresh rate & fast gallery",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1198,15 +1148,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket 120Hz Refresh & Awake Engine",
-            "Locket 120Hz Refresh & Awake Engine"
-          ],
-          "rationale": "Equivalent 120Hz & FlashList fast gallery already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Đã có lựa chọn tốc độ làm mới. Chưa xác nhận tăng tốc thư viện ảnh."
         },
         {
           "external_patch_name": "High-quality media",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1218,10 +1165,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket High-Clarity 92% JPEG Pipeline"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'High-bitrate photo & video capture' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Điều chỉnh JPEG không chứng minh chất lượng toàn bộ ảnh và video sau tải lên."
         },
         {
           "external_patch_name": "Keep deleted Lockets",
@@ -1253,7 +1198,7 @@
         },
         {
           "external_patch_name": "Keep holiday captions",
-          "status": "VERIFIED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1265,14 +1210,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Seasonal & Viral Caption Packs"
-          ],
-          "rationale": "k4z3x0r/kazexor-patches (clean-room)"
+          "kazexor_patch_names": [],
+          "rationale": "Mẫu chú thích cục bộ không xác nhận duy trì nội dung theo mùa ở dịch vụ gốc."
         },
         {
           "external_patch_name": "Keep reaction animations",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1281,10 +1224,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Custom Quick Emoji Reactions"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Preserve smooth reaction particle motion' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Chỉnh danh sách phản ứng không điều khiển hiệu ứng động."
         },
         {
           "external_patch_name": "Keep screen awake",
@@ -1301,9 +1242,9 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Locket Exact Timestamps & Text Copy"
+            "Locket 120Hz Refresh & Awake Engine"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Prevent display sleep while viewing' in patches-list.json."
+          "rationale": "LocketRuntime.applyWindowPreferences điều khiển cờ giữ màn hình sáng trong REFRESH_AWAKE."
         },
         {
           "external_patch_name": "Keep unsent messages",
@@ -1321,7 +1262,7 @@
         },
         {
           "external_patch_name": "Local friend feed mute",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1333,10 +1274,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Moment Recall & Deleted Vault"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hide selected friends from feed' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Locket Gold ring & badge",
@@ -1357,7 +1296,7 @@
         },
         {
           "external_patch_name": "Long-press copy captions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1369,10 +1308,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Exact Timestamps & Text Copy"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hold caption text to copy' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Sao chép mẫu trong Hub không xác nhận thao tác nhấn giữ chú thích gốc."
         },
         {
           "external_patch_name": "Lossless square video passthrough",
@@ -1393,7 +1330,7 @@
         },
         {
           "external_patch_name": "Microphone toggle",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1405,14 +1342,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Torch Hold & Viewfinder Mic Mute"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'On-viewfinder video mic mute toggle' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Minimalist home-screen widget",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1424,10 +1359,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Widget Refresh & Battery Guard"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Clean frameless home widget layout' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Giới hạn làm mới hoặc ẩn ảnh không tạo bố cục tiện ích tối giản."
         },
         {
           "external_patch_name": "Mirror front camera",
@@ -1477,7 +1410,7 @@
           "kazexor_patch_names": [
             "Locket Music Captions"
           ],
-          "rationale": "Native configuration option. Show the music option in the native caption editor. Host behavior requires device verification."
+          "rationale": "LocketMusicAccess đọc bài đang phát khi có quyền và người dùng chọn thao tác thêm chú thích."
         },
         {
           "external_patch_name": "No-Crop photos & videos",
@@ -1527,11 +1460,11 @@
           "kazexor_patch_names": [
             "Locket Recents Veil & Push Privacy"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Lockscreen push notification redactor' in patches-list.json."
+          "rationale": "Điều chỉnh mức riêng tư thông báo qua installNotificationPrivacyHook. Không khẳng định ẩn toàn bộ nội dung."
         },
         {
           "external_patch_name": "Per-friend notification mute",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1543,10 +1476,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Moment Recall & Deleted Vault"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Selective per-friend alert mute' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Prevent double shutter firing",
@@ -1584,7 +1515,7 @@
         },
         {
           "external_patch_name": "QR code scanner",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1593,10 +1524,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Friend Mute, Lookup & Quiet DND"
-          ],
-          "rationale": "Equivalent QR scanner already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Chưa có bằng chứng quét mã QR trong bộ xử lý giờ yên lặng."
         },
         {
           "external_patch_name": "Record video",
@@ -1614,7 +1543,7 @@
         },
         {
           "external_patch_name": "Remote Config explorer",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1626,14 +1555,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Aurora Control Hub"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Live Remote Config flag inspector' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "LocketSettings chỉ hỗ trợ danh sách cờ hiển thị cụ thể, không cung cấp trình khám phá mọi cấu hình."
         },
         {
           "external_patch_name": "Remove ads",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1645,10 +1572,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Ad-Free History & Nimbus Shield"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Ad-free History & feed' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Chặn khởi tạo Nimbus chưa chứng minh loại bỏ mọi nguồn quảng cáo."
         },
         {
           "external_patch_name": "Remove share watermarks",
@@ -1732,7 +1657,7 @@
           "kazexor_patch_names": [
             "Locket Selfie Screen Fill Light"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Soft-box selfie screen illumination' in patches-list.json."
+          "rationale": "LocketViewfinderOverlay thêm ánh sáng trên màn hình, không điều khiển đèn LED."
         },
         {
           "external_patch_name": "Settings menu",
@@ -1751,11 +1676,11 @@
           "kazexor_patch_names": [
             "Locket Aurora Control Hub"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Aurora X0R settings hub' in patches-list.json."
+          "rationale": "LocketProfileEntry và LocketSettingsActivity mở trung tâm cài đặt. Xem engineering/2026-12-20-locket-profile.md."
         },
         {
           "external_patch_name": "Show email login",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1764,14 +1689,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Aurora Control Hub"
-          ],
-          "rationale": "Equivalent email login option already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Show usernames in friend lists",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1783,10 +1706,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Friend Mute, Lookup & Quiet DND"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Display @handles in friend lists' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Chưa xác minh thay đổi giao diện tên người dùng trong danh sách bạn bè."
         },
         {
           "external_patch_name": "Skip redundant video crop",
@@ -1804,7 +1725,7 @@
         },
         {
           "external_patch_name": "Smooth camera UI render",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1816,14 +1737,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket High-Clarity 92% JPEG Pipeline"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'High-fluidity camera UI rendering' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Chất lượng JPEG không quyết định tốc độ dựng khung hình của camera."
         },
         {
           "external_patch_name": "Spoof Firebase signing certificate",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -1832,14 +1751,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Aurora Control Hub"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Firebase signature header compatibility' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Streak & nudge silencer",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1851,10 +1768,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Local Gold & Upsell Blocker"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Mute daily streak & nudge prompts' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Unlimited captions",
@@ -1892,7 +1807,7 @@
         },
         {
           "external_patch_name": "Unlock Catch Up deck",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1904,10 +1819,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket History Catch Up"
-          ],
-          "rationale": "Native configuration option. Use the native Catch Up viewer when available. Host behavior requires device verification."
+          "kazexor_patch_names": [],
+          "rationale": "Cấu hình Catch Up chỉ yêu cầu trình xem có sẵn. Không xác nhận mở thêm quyền truy cập."
         },
         {
           "external_patch_name": "Unlock Gold",
@@ -1942,7 +1855,7 @@
         },
         {
           "external_patch_name": "Unlock QR code & scanner",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -1954,10 +1867,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Friend Mute, Lookup & Quiet DND"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Enable QR friend code & scanner' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Chưa xác nhận chức năng QR trong bộ xử lý thông báo."
         },
         {
           "external_patch_name": "Unmirror front camera",
@@ -1992,7 +1903,7 @@
         },
         {
           "external_patch_name": "Unsend & delete",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -2004,14 +1915,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Moment Recall & Deleted Vault"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Retract & delete sent items' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Unsend any message",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -2020,14 +1929,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Moment Recall & Deleted Vault"
-          ],
-          "rationale": "Equivalent unsend message patch already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Không cung cấp chức năng này trong danh mục hiện hành. Xem engineering/2026-12-21-locket-inactive-declarations.md. Không dùng đăng ký mã hoặc giao diện Hub làm bằng chứng triển khai."
         },
         {
           "external_patch_name": "Upload size debug",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -2036,10 +1943,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Aurora Control Hub"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Media upload size inspector HUD' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Bộ đếm của Hub không xác nhận có công cụ đo dung lượng tệp gửi."
         },
         {
           "external_patch_name": "Upload videos from camera roll",
@@ -2077,7 +1982,7 @@
         },
         {
           "external_patch_name": "Volume zoom & self-timer",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -2089,10 +1994,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Volume Shutter & Self-Timer"
-          ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Hardware volume-key zoom & countdown timer' in patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "LocketViewfinderOverlay hiển thị đếm ngược. Chưa xác nhận phóng to hoặc chụp tự động bằng phím âm lượng."
         },
         {
           "external_patch_name": "Weather & location overlay spoofer",
@@ -2128,11 +2031,11 @@
           "kazexor_patch_names": [
             "Locket Widget Refresh & Battery Guard"
           ],
-          "rationale": "Clean-room KazeXor LocketPolicyKernel implementation registered as 'Configurable widget sync scheduler' in patches-list.json."
+          "rationale": "Giới hạn cập nhật lặp theo từng tiện ích trong chế độ tiết kiệm pin."
         },
         {
           "external_patch_name": "Widget refresh interval",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "k4z3x0r/kazexor-patches (clean-room)",
           "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -2141,10 +2044,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Widget Refresh & Battery Guard"
-          ],
-          "rationale": "Equivalent widget refresh interval control already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Giới hạn lần cập nhật lặp khi tiết kiệm pin không cung cấp khoảng thời gian tùy chỉnh."
         },
         {
           "external_patch_name": "[C3-EXCL-locket-01] RevenueCat / Firestore / Remote Config Locket Gold entitlement spoofing (birrii/locket-gold-lsposed)",
@@ -2166,25 +2067,21 @@
         },
         {
           "external_patch_name": "[LOCKET-CR-01] Native 2.5.0 Coil 3 Disk Cache & History v4 Architecture Migration",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "Locket Ad-Free History & Nimbus Shield"
-          ],
-          "rationale": "Engineered for Locket Widget 2.5.0. Spec: Completes the Locket 2.5.0 Native Kotlin migration for IosSmoothHistoryBoostPatch: removes legacy Glide LK6/f references, hooks Coil 3 RealDiskCache sizing post-coerceIn in Lpgf;->invoke()Ljava/lang/Object; for true 768 MiB retention on <38 GB free-space phones, makes OkHttp byte-field Dispatcher concurrency live-toggleable, and fixes LocketNative22"
+          "kazexor_patch_names": [],
+          "rationale": "Dọn ảnh đệm Coil theo yêu cầu không chứng minh chuyển đổi kiến trúc History v4 trên bản 2.5.0."
         },
         {
           "external_patch_name": "[LOCKET-CR-02] Native 2.5.0 WidgetPushService Notification Privacy & Silent Shutter Suite",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "BLOCKED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [
-            "Locket Biometric & PIN Vault Lock"
-          ],
-          "rationale": "Engineered for Locket Widget 2.5.0. Spec: Re-binds 7 degraded RN-era Locket patches onto Locket 2.5.0's pure Native Kotlin runtime: hooks WidgetPushService & PushEnrichmentWorker & Lzla;->a for lock-screen notification redaction and per-friend mute, hooks Lbf;->invoke() MediaActionSound.play(I)V for true silent shutter, hooks Lu95;-><init> for live Remote Config Explorer, decouples Media3Ho"
+          "kazexor_patch_names": [],
+          "rationale": "Đường xử lý thông báo và âm chụp cần được kiểm tra riêng trên 2.5.0. Kiểm tra PIN không chứng minh hai hành vi này."
         }
       ]
     },
@@ -4292,5 +4189,6 @@
         }
       ]
     }
-  }
+  },
+  "catalog_review_commit": "2caa9aa4"
 }
