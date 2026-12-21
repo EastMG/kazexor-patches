@@ -1,0 +1,5 @@
+# Đồng bộ PR #368 với dev 016e3cb4
+
+Giữ bản kiểm toán Morphe và ảnh chụp phiên bản từ dev, loại bốn quy tắc LF trùng khi hợp nhất. Không thay mã Android. Hai nhánh cùng sửa cách in cảnh báo bộ split Zalo 26.12.01. Giữ cảnh báo trên stderr để stdout chỉ chứa kết quả, đồng thời giữ cách ghi UTF-8 của dev cho luồng Windows và không đổi cấu hình luồng của bên gọi. Chỉ cảnh báo sau khi danh mục hợp lệ. Giữ kiểm tra SEVERE, CRLF, tên gói, phiên bản và API của PR.
+
+Trước khi kết hợp, thử stderr cp1252 gây UnicodeEncodeError với chữ tiếng Việt. Sau sửa `scripts/test_verify_apk_matrix.py` đạt 7/7 cả khi chạy trực tiếp và bằng unittest, gồm cp1252, UTF-8 và StringIO. Kiểm tra lại nhật ký và manifest bằng aapt2 API thiết bị 35 trên các APK đề xuất từ gói 8a7a718d. Locket 2.5.1, 2.6.0 và 2.6.2 đều khớp 48 bản vá, Zalo 26.12.02 khớp 60. Kiểm tra giấy phép gói đạt và cổng ghi công nghiêm ngặt đạt 508 nguồn, không cảnh báo. Chưa có bằng chứng mới để thay đổi các mục BLOCKED trong bản kiểm toán của dev.

@@ -49,12 +49,19 @@ class MatrixTest(unittest.TestCase):
         for api in (None, 26, 31):
             with self.assertRaises(ValueError):
                 verify(log, patches, api)
-        warning = io.StringIO()
-        with io.TextIOWrapper(io.BytesIO(), encoding="cp1252") as output:
-            with redirect_stdout(output), redirect_stderr(warning):
+        message = "Cảnh báo: bộ split Zalo yêu cầu API 32. Chưa kiểm chứng bản phổ thông API 26."
+        for encoding in ("cp1252", "utf-8"):
+            with self.subTest(encoding=encoding), io.TextIOWrapper(
+                io.BytesIO(), encoding=encoding
+            ) as warning, redirect_stdout(io.StringIO()) as output, redirect_stderr(warning):
                 self.assertEqual(verify(log, patches, 32)[2], 1)
-            self.assertEqual(output.tell(), 0)
-        self.assertIn("Cảnh báo", warning.getvalue())
+                warning.flush()
+                self.assertEqual(warning.encoding, encoding)
+                self.assertEqual(warning.buffer.getvalue().decode("utf-8").strip(), message)
+                self.assertEqual(output.getvalue(), "")
+        with redirect_stderr(io.StringIO()) as warning:
+            self.assertEqual(verify(log, patches, 32)[2], 1)
+            self.assertEqual(warning.getvalue().strip(), message)
         with self.assertRaises(ValueError):
             verify(log.replace("ERROR:", "SEVERE:"), patches, 35)
         with self.assertRaises(ValueError):

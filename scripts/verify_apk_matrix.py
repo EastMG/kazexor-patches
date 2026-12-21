@@ -13,6 +13,17 @@ else:
     from rea_verify_apks import find_sdk_tool, run_aapt2_badging
 
 
+def _print_warning(message):
+    # Giữ nguyên cấu hình stderr của chương trình gọi và hỗ trợ cả StringIO.
+    stream = sys.stderr
+    if hasattr(stream, "buffer") and stream.encoding != "utf-8":
+        stream.flush()
+        stream.buffer.write((message + "\n").encode("utf-8"))
+        stream.buffer.flush()
+    else:
+        print(message, file=stream)
+
+
 def verify(log, patches, device_api=None):
     log = log.replace("\r\n", "\n")
     targets = re.findall(r"Filtering patches for (\S+) v(\S+)\.\.\.", log)
@@ -45,7 +56,7 @@ def verify(log, patches, device_api=None):
         raise ValueError(f"{package} {version}: cần {len(expected)}, nhận {len(applied)}, "
                          f"thiếu {sorted(expected - set(applied))}, dư {sorted(set(applied) - expected)}")
     if split_warning:
-        print("Cảnh báo: bộ split Zalo yêu cầu API 32. Chưa kiểm chứng bản phổ thông API 26.", file=sys.stderr)
+        _print_warning("Cảnh báo: bộ split Zalo yêu cầu API 32. Chưa kiểm chứng bản phổ thông API 26.")
     return package, version, len(expected)
 
 
