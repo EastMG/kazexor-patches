@@ -19,6 +19,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.security.MessageDigest;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.ZipEntry;
@@ -274,6 +275,7 @@ public final class MapsMicroG {
     private static final String MAPBOX_STYLES_CLASS = "org.microg.gms.maps.mapbox.StylesKt";
     private static final String MAPBOX_STYLE_ASSET = "style-microg-normal-mapbox.json";
     private static final String[] MAP_CONTEXT_CLASSES = {
+        "org.microg.gms.maps.mapbox.utils.MapContext",
         "org.microg.gms.maps.mapbox.MapContext",
         "org.microg.gms.maps.MapContext",
     };
@@ -380,10 +382,14 @@ public final class MapsMicroG {
         for (String clsName : MAP_CONTEXT_CLASSES) {
             try {
                 Class<?> cls = remoteLoader.loadClass(clsName);
-                cls.getDeclaredMethod("getAssets");
-                return true;
-            } catch (Throwable ignored) {
-                // Probe next candidate MapContext class
+                Method assets = cls.getDeclaredMethod("getAssets");
+                int flags = assets.getModifiers();
+                return Modifier.isPublic(flags) && !Modifier.isStatic(flags) && !Modifier.isAbstract(flags)
+                    && assets.getReturnType() == android.content.res.AssetManager.class;
+            } catch (ClassNotFoundException absent) {
+                // Chỉ thử tên cũ khi lớp chính không tồn tại.
+            } catch (ReflectiveOperationException | LinkageError | SecurityException incompatible) {
+                return false;
             }
         }
         return false;

@@ -140,11 +140,43 @@ public class MapsMicroGTest {
         assertFalse(MapsMicroG.verifyMapboxStyleAssetsReady(null, null, mapboxLoader, "app.revanced.android.gms"));
     }
 
+    private static ClassLoader providerLoader(Class<?> primary, Class<?> legacy) {
+        return new ClassLoader(null) {
+            @Override public Class<?> loadClass(String name) throws ClassNotFoundException {
+                if ("org.microg.gms.maps.mapbox.utils.MapContext".equals(name) && primary != null) return primary;
+                if ("org.microg.gms.maps.mapbox.MapContext".equals(name) && legacy != null) return legacy;
+                throw new ClassNotFoundException(name);
+            }
+        };
+    }
+
+    @Test public void mapboxUtilsContextExposesModuleAssets() {
+        assertTrue(MapsMicroG.hasMapContextAssetsOverride(providerLoader(DummyMapContextWithAssets.class, null)));
+    }
+
+    @Test public void legacyAliasCannotMaskAnIncompatiblePrimaryContext() {
+        assertFalse(MapsMicroG.hasMapContextAssetsOverride(
+            providerLoader(Object.class, DummyMapContextWithAssets.class)));
+    }
+
+    @Test public void unrelatedGetAssetsMethodsCannotPassPreflight() {
+        assertFalse(MapsMicroG.hasMapContextAssetsOverride(providerLoader(null, WrongAssetType.class)));
+        assertFalse(MapsMicroG.hasMapContextAssetsOverride(providerLoader(null, StaticAssets.class)));
+    }
+
+    private static final class WrongAssetType {
+        public Object getAssets() { return null; }
+    }
+
+    private static final class StaticAssets {
+        public static android.content.res.AssetManager getAssets() { return null; }
+    }
+
     private static final class DummyStylesKt { }
 
     private static final class DummyMapContextWithAssets {
         @SuppressWarnings("unused")
-        public Object getAssets() {
+        public android.content.res.AssetManager getAssets() {
             return null;
         }
     }
