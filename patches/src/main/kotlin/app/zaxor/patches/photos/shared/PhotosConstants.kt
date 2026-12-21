@@ -62,7 +62,7 @@ internal object PhotosConstants {
                 versionCodes = mapOf(
                     SupportedAbi.ARM64_V8A to 52841733,
                 ),
-                minSdk = 26,
+                minSdk = 32,
             ),
             AppTarget(
                 version = null,
