@@ -451,6 +451,8 @@ public final class DriveTokenRecovery {
                     result = invoke(useCase, retryRequest);
                     retries++;
                     state = intField(result, -1);
+                    // Không suy diễn kết quả không đọc được thành lỗi xác thực.
+                    if (state < STATE_OK) return result;
                     if (state == STATE_OK || state == STATE_NEEDS_USER) break;
                 }
             }

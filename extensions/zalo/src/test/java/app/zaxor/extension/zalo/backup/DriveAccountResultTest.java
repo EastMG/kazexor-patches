@@ -140,6 +140,32 @@ public class DriveAccountResultTest {
         }
     }
 
+    public static final class UnknownRetryResult {
+        int calls;
+        final Object unknown = new Object();
+        public Object refresh(Object request) {
+            calls++;
+            if (calls == 1) return new Result(1);
+            if (calls == 2) return unknown;
+            return new Result(0);
+        }
+    }
+
+    @Test public void unreadableRetryResultDoesNotTriggerForcedRefresh() throws Exception {
+        UnknownRetryResult useCase = new UnknownRetryResult();
+        Request original = new Request("fixture", 4, SECOND, true);
+        java.util.concurrent.FutureTask<Object> worker = new java.util.concurrent.FutureTask<>(() -> {
+            try {
+                return DriveTokenRecovery.refresh(useCase, original);
+            } catch (Throwable failure) {
+                throw new AssertionError(failure);
+            }
+        });
+        new Thread(worker).start();
+        assertSame(useCase.unknown, worker.get(15, TimeUnit.SECONDS));
+        assertEquals(2, useCase.calls);
+    }
+
     @Test public void networkRetryDoesNotReplayForcedInvalidation() throws Exception {
         NetworkRetry useCase = new NetworkRetry();
         Request original = new Request("opaque@fixture", 4, SECOND, true);
