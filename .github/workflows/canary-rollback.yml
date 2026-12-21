@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   candidate:
@@ -28,18 +29,28 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
         with:
           cache-disabled: true
-      - name: Build and record candidate provenance
+      - name: Build Android candidate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:buildAndroid --no-daemon --console=plain
+      - name: Record candidate provenance
         env:
           BUILD_MODE: ${{ inputs.mode }}
         run: |
-          ./gradlew :patches:buildAndroid --no-daemon --console=plain
-          mkdir -p candidate
-          cp patches/build/libs/patches-*.mpp candidate/
+          version="$(awk -F= '/^version[[:space:]]*=/ {gsub(/[[:space:]]/, "", $2); print $2}' gradle.properties)"
+          [[ "$version" =~ ^[0-9][0-9A-Za-z.+-]*$ ]]
+          bundle="patches/build/libs/patches-${version}.mpp"
+          test -s "$bundle"
+          mkdir candidate
+          cp "$bundle" candidate/
           git rev-parse HEAD > candidate/source-commit.txt
           printf '%s\n' "$BUILD_MODE" > candidate/mode.txt
-          sha256sum candidate/*.mpp > candidate/SHA256SUMS
+          cd candidate
+          sha256sum *.mpp source-commit.txt mode.txt > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.mode }}-${{ github.run_id }}
           path: candidate/
+          if-no-files-found: error
           retention-days: 30

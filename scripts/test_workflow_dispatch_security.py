@@ -59,6 +59,25 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
         self.assertNotIn("inputs.ref", workflow)
         self.assertIn("git rev-parse HEAD > candidate/source-commit.txt", workflow)
 
+    def test_canary_reads_packages_only_during_build(self):
+        workflow = (ROOT / ".github/workflows/canary-rollback.yml").read_text(encoding="utf-8")
+        permissions = workflow.split("permissions:", 1)[1].split("jobs:", 1)[0]
+        self.assertIn("packages: read", permissions)
+        self.assertNotIn(": write", permissions)
+        build = workflow.split("- name: Build", 1)[1].split("- name:", 1)[0]
+        self.assertIn("GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}", build)
+        self.assertEqual(workflow.count("secrets.GITHUB_TOKEN"), 1)
+        self.assertNotIn("MORPHE_SIGNING_KEY", workflow)
+
+    def test_canary_checksums_are_relative_to_downloaded_artifact(self):
+        workflow = (ROOT / ".github/workflows/canary-rollback.yml").read_text(encoding="utf-8")
+        self.assertNotIn("cp patches/build/libs/patches-*.mpp", workflow)
+        self.assertIn('test -s "$bundle"', workflow)
+        self.assertIn('cp "$bundle" candidate/', workflow)
+        self.assertIn("cd candidate", workflow)
+        self.assertIn("sha256sum *.mpp source-commit.txt mode.txt > SHA256SUMS", workflow)
+        self.assertIn("sha256sum --check SHA256SUMS", workflow)
+
     def test_gradle_action_is_pinned_and_canary_cache_is_disabled(self):
         workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
         self.assertTrue(workflows, "No GitHub Actions workflows found")
