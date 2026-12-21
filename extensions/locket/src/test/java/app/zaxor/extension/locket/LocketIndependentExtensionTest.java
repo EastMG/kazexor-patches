@@ -95,6 +95,8 @@ public class LocketIndependentExtensionTest {
         assertFalse(LocketSettings.isActive(LocketPatchFeature.AD_SHIELD));
         LocketSettings.markApplied(LocketPatchFeature.AD_SHIELD.id);
         assertTrue(LocketSettings.isApplied(LocketPatchFeature.AD_SHIELD));
+        assertFalse(LocketSettings.isActive(LocketPatchFeature.AD_SHIELD));
+        LocketSettings.setEnabled(LocketPatchFeature.AD_SHIELD, true);
         assertTrue(LocketSettings.isActive(LocketPatchFeature.AD_SHIELD));
 
         LocketSettings.setMasterPaused(true);

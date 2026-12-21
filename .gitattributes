@@ -9,6 +9,7 @@
 
 
 /licenses/morphe-*.txt text eol=lf
+/licenses/upstream-*.txt text eol=lf
 # Preserve the exact bytes embedded in META-INF on every platform.
 /LICENSE text eol=lf
 /NOTICE text eol=lf

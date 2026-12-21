@@ -6,7 +6,7 @@ import unittest
 import warnings
 from zipfile import ZipFile
 
-from check_locket_credits import BUNDLE_NOTICES, check, DOCUMENT_CREDITS, LOOKUP_NOTICE, MORPHE_FILES, ROOT
+from check_locket_credits import BUNDLE_NOTICES, check, DOCUMENT_CREDITS, LOOKUP_NOTICE, MORPHE_FILES, UPSTREAM_FILES, ROOT
 
 
 class LocketCreditsTest(unittest.TestCase):
@@ -24,7 +24,7 @@ class LocketCreditsTest(unittest.TestCase):
         for name in BUNDLE_NOTICES:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            if name in MORPHE_FILES:
+            if name in MORPHE_FILES or name in UPSTREAM_FILES:
                 path.write_bytes((ROOT / name).read_bytes())
             elif not path.exists():
                 path.write_text(name, encoding="utf8")
@@ -38,12 +38,19 @@ class LocketCreditsTest(unittest.TestCase):
             for name in BUNDLE_NOTICES:
                 if name != omit:
                     archive.write(self.root / name, "META-INF/" + name)
-            for app in ("locket", "zalo"):
+            for app in ("locket", "zalo", "photos", "netflix"):
                 text = b"".join(raw for raw in self.texts if (app, raw) != omit_runtime)
+                if app == "photos" and omit_runtime != ("photos", b"Loki Patches by Lokesh Sparrow"):
+                    text += b"Loki Patches by Lokesh Sparrow"
                 archive.writestr(f"extensions/{app}.mpe", b"dex\n" + text)
 
-    def test_upstream_text_required_in_both_apps(self):
-        for app in ("locket", "zalo"):
+    def test_photos_requires_loki_credit(self):
+        self.pack(omit_runtime=("photos", b"Loki Patches by Lokesh Sparrow"))
+        with self.assertRaisesRegex(ValueError, "Loki Patches"):
+            check(self.root, self.bundle)
+
+    def test_upstream_text_required_in_all_four_apps(self):
+        for app in ("locket", "zalo", "photos", "netflix"):
             for raw in self.texts:
                 self.pack(omit_runtime=(app, raw))
                 with self.assertRaisesRegex(ValueError, app + r"\.mpe"):

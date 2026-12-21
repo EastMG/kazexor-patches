@@ -10,7 +10,13 @@
 > - [`docs/UPSTREAM.md`](UPSTREAM.md)
 > - [`docs/provenance-registry.json`](provenance-registry.json)
 
-The current catalog contains 115 patches for Zalo and Locket. The [current Locket registry](../engineering/2026-12-20-locket-current-lineage.md) retains code from RyuuseiAkira under GPLv3.
+The development catalog contains 200 patches for four applications. Google Photos (35), Locket Widget (50), Netflix (50), Zalo (65). See the [215 file credits](provenance-registry.json).
+
+Google Photos — [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos), [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches), [lokesh-sparrow/loki-patches](https://github.com/lokesh-sparrow/loki-patches), [rushiforai/morphe-patches](https://github.com/rushiforai/morphe-patches), [RookieEnough/De-Vanced](https://github.com/RookieEnough/De-Vanced), [hmy0901/GPhotos-MediaScanner](https://github.com/hmy0901/GPhotos-MediaScanner), [MorpheApp/MicroG-RE](https://github.com/MorpheApp/MicroG-RE)
+
+Netflix — [semicoloncolonel/mobile-morphe-patches](https://github.com/semicoloncolonel/mobile-morphe-patches), [ajstrick81/morphe-androidtv-patches](https://github.com/ajstrick81/morphe-androidtv-patches)
+
+ The [current Locket registry](../engineering/2026-12-20-locket-current-lineage.md) retains code from RyuuseiAkira under GPLv3.
 
 ## Historical Locket attribution (2026-12-19)
 
