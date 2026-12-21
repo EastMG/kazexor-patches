@@ -164,6 +164,17 @@ public final class MapsMicroG {
                 : "Using custom Google Maps API key (direct, no MicroG required)";
         }
         if (microg) {
+            BridgePhase phase = currentPhase();
+            if (phase == BridgePhase.CIRCUIT_OPEN) {
+                return vi
+                    ? "MicroG không khả dụng trong phiên này. Zalo sẽ thử bản đồ hệ thống. Hãy khởi động lại Zalo sau khi cập nhật MicroG."
+                    : "MicroG unavailable this session. Zalo will try system maps. Restart Zalo after updating MicroG.";
+            }
+            if (phase == BridgePhase.IDLE) {
+                return vi
+                    ? "Đã chọn MicroG, chưa kiểm tra trình cung cấp bản đồ trong phiên này"
+                    : "MicroG selected, map provider not checked this session";
+            }
             return vi
                 ? "Đang bật cầu nối MicroG Dynamite Maps (chống crash 16KB page-size)"
                 : "MicroG Dynamite Maps bridge active (16KB page-size crash guard)";

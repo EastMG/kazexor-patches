@@ -679,7 +679,7 @@ public final class ZaxorSettingsPage {
         }
         if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
             RestartPrompt.track(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
-                prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true));
+                prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, !app.zaxor.extension.zalo.backup.MapsMicroG.hasCustomApiKey()));
         }
         if ((features3 & FEATURE3_HIDDEN_ZALO_FEATURES) != 0) {
             RestartPrompt.track(ZaxorPrefs.HIDDEN_NETWORK_CAMERA,
@@ -3351,7 +3351,7 @@ public final class ZaxorSettingsPage {
                     mapsRowRef[0].post(() -> ZaloUi.setRowNote(ZaloUi.rowTitle(mapsRowRef[0]), mapsLabel, mapsNote, darkMode));
                 });
                 mapsRowRef[0] = ZaloUi.toggleRow(list, context, mapsLabel, "pin",
-                    prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true), darkMode,
+                    prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, !app.zaxor.extension.zalo.backup.MapsMicroG.hasCustomApiKey()), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, checked).apply();
                         RestartPrompt.changed(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, checked);
