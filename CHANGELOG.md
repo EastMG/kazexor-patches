@@ -1,3 +1,9 @@
+## [1.160.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.4...v1.160.0-dev.5) (2026-12-21)
+
+### ✨ New Features
+
+* restore Google Photos and Netflix with four-app attribution and opt-in controls ([d41c0ed](https://github.com/k4z3x0r/kazexor-patches/commit/d41c0ed067e2d8396e234f6274ab7740bbbfcbfb))
+
 ## [1.160.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.3...v1.160.0-dev.4) (2026-12-21)
 
 ## [1.160.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.2...v1.160.0-dev.3) (2026-12-20)
