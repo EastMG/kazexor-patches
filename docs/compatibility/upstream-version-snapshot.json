@@ -3,11 +3,25 @@
   "source": "Per-channel public store or official app page",
   "entries": [
     {
+      "packageName": "com.google.android.apps.photos",
+      "version": "8.4.0.1038368332",
+      "updatedMs": 1797546884875,
+      "available": true,
+      "sourceFingerprint": "1771d384d9ec1e61"
+    },
+    {
       "packageName": "com.locket.Locket",
       "version": "2.6.2",
       "updatedMs": 1797614692000,
       "available": true,
       "sourceFingerprint": ""
+    },
+    {
+      "packageName": "com.netflix.mediaclient",
+      "version": "9.96.1 build 16 74920",
+      "updatedMs": 1797546884875,
+      "available": true,
+      "sourceFingerprint": "f0511d591cec4b66"
     },
     {
       "packageName": "com.zing.zalo",

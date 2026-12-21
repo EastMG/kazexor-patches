@@ -32,8 +32,20 @@ KazeXor adds no project-specific restrictions under GPLv3 Section 7.
 The template notice above and the separate upstream notices below apply to
 their respective components. See THIRD_PARTY_NOTICES.md for attribution.
 Modified by KazeXor contributors on 2026-12-20. No endorsement is implied.
-The current bundle targets Zalo and Locket Widget. Entries for other apps
-are retained for historical attribution. The historical Locket review remains open.
+The development catalog contains 200 patches for four applications.
+Google Photos (35), Locket Widget (50), Netflix (50), Zalo (65).
+Other applications are listed for historical attribution.
+
+Loki Patches by Lokesh Sparrow
+Copyright (C) 2026 Lokesh Sparrow
+Mobile Morphe Patches
+    author = "semicoloncolonel"
+    source = "https://github.com/semicoloncolonel/mobile-morphe-patches"
+Modified by https://github.com/k4z3x0r/kazexor-patches on 2026-12-21.
+Changes include Photos media controls, Netflix settings and player integration,
+and opt-in runtime defaults. Upstream notices and applicable terms are preserved
+in licenses/upstream-*.txt and listed in THIRD_PARTY_NOTICES.md. References in
+those texts describe the respective upstream projects and their own components. The historical Locket review remains open.
 
 ========================================================================
 Current and historical upstream and third-party attributions
@@ -94,8 +106,8 @@ Google Photos (com.google.android.apps.photos):
 - bearinmindcat/morphe-patches (https://github.com/bearinmindcat/morphe-patches, GPL-3.0):
   PhotosCleanAndAiPatches.
 - lokesh-sparrow/loki-patches (https://github.com/lokesh-sparrow/loki-patches, GPL-3.0),
-  rushiforai/morphe-patches (GPL-3.0), RookieEnough/De-Vanced (GPL-3.0),
-  hmy0901/GPhotos-MediaScanner (GPL-3.0): PhotosMediaAndDcimPatches.
+  rushiforai/morphe-patches (https://github.com/rushiforai/morphe-patches, GPL-3.0), RookieEnough/De-Vanced (GPL-3.0),
+  hmy0901/GPhotos-MediaScanner (https://github.com/hmy0901/GPhotos-MediaScanner, GPL-3.0): PhotosMediaAndDcimPatches.
 
 Messenger (com.facebook.orca):
 - SysAdminDoc/HushMessenger (https://github.com/SysAdminDoc/HushMessenger, GPL-3.0),

@@ -130,7 +130,7 @@ public final class MessageBookmarks {
     }
 
     public static boolean isEnabled(Context context) {
-        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_BOOKMARKS, true);
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_BOOKMARKS, false);
     }
 
     /** Pure JSON serializer/parser helpers for unit tests and SettingsBackup. */

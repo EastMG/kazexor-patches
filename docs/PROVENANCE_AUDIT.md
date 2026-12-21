@@ -1,6 +1,17 @@
 # KazeXor Patches — Provenance Audit
 
-## Đối chiếu từng bản vá ngày 21/12/2026
+## Danh mục đang rà soát ngày 21/12/2026
+
+4 ứng dụng, 200 bản vá và [215 tệp phái sinh](provenance-registry.json). Google Photos (35), Locket Widget (50), Netflix (50), Zalo (65). Mốc `254035a3` giữ 115 mục Locket và Zalo. Mốc `ed3a39e3` bổ sung 85 mục sau đợt loại bỏ bản vá rỗng. Bảng 18 ứng dụng bên dưới chỉ là hồ sơ lịch sử.
+
+- Google Photos có 3 tệp phái sinh về dòng thời gian SQL, nguồn ảnh và DCIM. Chủ kho xác nhận quyền dùng có ghi công. Mã tại `bed01b4c` của `TimelineSqlRewriter.java` không có dòng bản quyền riêng. Không suy diễn phạm vi cấp phép từ tên kho.
+- Netflix có 10 tệp phái sinh. Công cụ phát, danh mục thể loại và `native/kxguard` được duy trì trong kho. Tích hợp cài đặt kiểm tra khả năng hiển thị nút nổi, mặc định tắt. Chưa xác minh mức cải tiến của từng mục so với mọi phiên bản nguồn.
+
+Google Photos — [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos), [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches), [lokesh-sparrow/loki-patches](https://github.com/lokesh-sparrow/loki-patches), [rushiforai/morphe-patches](https://github.com/rushiforai/morphe-patches), [RookieEnough/De-Vanced](https://github.com/RookieEnough/De-Vanced), [hmy0901/GPhotos-MediaScanner](https://github.com/hmy0901/GPhotos-MediaScanner), [MorpheApp/MicroG-RE](https://github.com/MorpheApp/MicroG-RE)
+
+Netflix — [semicoloncolonel/mobile-morphe-patches](https://github.com/semicoloncolonel/mobile-morphe-patches), [ajstrick81/morphe-androidtv-patches](https://github.com/ajstrick81/morphe-androidtv-patches)
+
+## Đối chiếu Locket và Zalo ngày 21/12/2026
 
 Mốc `dc91878a` chứa [danh mục 1.160.0-dev.3](../patches-list.json) với 50 mục Locket Widget và 65 mục Zalo. Mỗi liên kết bên dưới trỏ đến dòng khai báo tại mốc đó. Phân loại xét phần triển khai, không tính việc đổi tên, thêm phiên bản, dịch chuỗi hoặc gom nhiều công tắc là sáng tạo độc lập.
 

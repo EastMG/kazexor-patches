@@ -5,9 +5,9 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 2,
-    "totalPatches": 115,
-    "upstreamDerivedSourceFiles": 202,
+    "totalApplications": 4,
+    "totalPatches": 200,
+    "upstreamDerivedSourceFiles": 215,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -18,10 +18,8 @@
       "com.facebook.lite",
       "com.facebook.orca",
       "com.google.android.apps.maps",
-      "com.google.android.apps.photos",
       "com.instagram.android",
       "com.instagram.barcelona",
-      "com.netflix.mediaclient",
       "com.reddit.frontpage",
       "com.soundcloud.android",
       "com.spotify.music",
@@ -129,6 +127,39 @@
         "https://github.com/ElectroHeavenVN/morphe-patches"
       ],
       "evidence": "Core Zalo foundation and MicroG/Drive/LiquidGlass components derived from GPL-3.0/MIT community repositories (commit efc20d2c, ef7fd346) combined with original KazeXor Vietnamese studios (VietQR, Bill Splitter, Local AES-256-GCM .kxv Vault, Privacy Mosaic, Aurora Hub). The Java audio capture session and portions of the recalled-message implementation retain Nezumi-2711 lineage through the initial Zalo import."
+    },
+    {
+      "slug": "photos",
+      "appName": "Google Photos",
+      "packageName": "com.google.android.apps.photos",
+      "targetVersion": "8.4.0.1038368332",
+      "patchCount": 35,
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Akash-Sriram/morphe-google-photos",
+        "https://github.com/bearinmindcat/morphe-patches",
+        "https://github.com/lokesh-sparrow/loki-patches",
+        "https://github.com/rushiforai/morphe-patches",
+        "https://github.com/RookieEnough/De-Vanced",
+        "https://github.com/hmy0901/GPhotos-MediaScanner",
+        "https://github.com/MorpheApp/MicroG-RE"
+      ],
+      "evidence": "Timeline SQL rewriting, clean feed, and DCIM/media hooks derived from credited GPL-3.0 community repos (@bed01b4c), combined with original KazeXor storage hygiene, EXIF HUD, viewer gestures, and MicroG-RE MDD bridge."
+    },
+    {
+      "slug": "netflix",
+      "appName": "Netflix",
+      "packageName": "com.netflix.mediaclient",
+      "targetVersion": "9.96.1 build 16 74920",
+      "patchCount": 50,
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches",
+        "https://github.com/ajstrick81/morphe-androidtv-patches"
+      ],
+      "evidence": "10 playback/tamper/category patch & extension files derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0); native/kxguard/ (libkxguard.so), kazexor_genre_catalog.json, and player studios are original KazeXor implementations."
     }
   ],
   "removedComponents": [
@@ -159,58 +190,6 @@
       "classification": "REDUNDANT",
       "patchCountBefore": 10,
       "reason": "No-op experimental registrations with zero runtime behavior."
-    },
-    {
-      "date": "2026-12-19",
-      "reason": "Owner directive: remove all non-Zalo, non-Locket upstream-derived source files pending independent rebuild.",
-      "filesRemoved": 23,
-      "paths": [
-        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidget.java",
-        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidgetReader.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerMediaHelpers.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerSignature.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java",
-        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
-        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRotationLock.java",
-        "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosTimelineSqlRewriter.java",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/ads/RemoveMetaAiPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/media/FixPhotosPickerPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/setup/RestoreTrustPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/appearance/HiddenCategoriesPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/BackgroundPlaybackPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisablePauseTimeoutPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/EnablePictureInPicturePatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/KeepBrightnessPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/BypassTamperProtectionPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosCleanAndAiPatches.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "reason": "Owner directive: narrow repository strictly to Zalo and Locket; remove all other 16 applications and non-Zalo/non-Locket third-party sources.",
-      "applicationsRemoved": [
-        "com.booking",
-        "com.cloudflare.onedotonedotonedotone",
-        "com.duolingo",
-        "com.facebook.katana",
-        "com.facebook.lite",
-        "com.facebook.orca",
-        "com.google.android.apps.maps",
-        "com.google.android.apps.photos",
-        "com.instagram.android",
-        "com.instagram.barcelona",
-        "com.netflix.mediaclient",
-        "com.reddit.frontpage",
-        "com.soundcloud.android",
-        "com.spotify.music",
-        "com.tinder",
-        "com.waze"
-      ]
     }
   ],
   "upstreamDerivedFiles": [
@@ -1836,6 +1815,175 @@
       "upstreamRepos": [
         "https://github.com/Nezumi-2711/morphe-patches"
       ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/appearance/HiddenCategoriesPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/BackgroundPlaybackPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisablePauseTimeoutPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/EnablePictureInPicturePatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/KeepBrightnessPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/BypassTamperProtectionPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosCleanAndAiPatches.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/RookieEnough/De-Vanced",
+        "https://github.com/hmy0901/GPhotos-MediaScanner",
+        "https://github.com/lokesh-sparrow/loki-patches",
+        "https://github.com/rushiforai/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRotationLock.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/semicoloncolonel/mobile-morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosTimelineSqlRewriter.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Akash-Sriram/morphe-google-photos"
+      ]
     }
-  ]
+  ],
+  "historicalRemovals": [
+    {
+      "date": "2026-12-19",
+      "reason": "Owner directive: remove all non-Zalo, non-Locket upstream-derived source files pending independent rebuild.",
+      "filesRemoved": 23,
+      "paths": [
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidget.java",
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidgetReader.java",
+        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerMediaHelpers.java",
+        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerSignature.java",
+        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java",
+        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
+        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRotationLock.java",
+        "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosTimelineSqlRewriter.java",
+        "patches/src/main/kotlin/app/zaxor/patches/messenger/ads/RemoveMetaAiPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/messenger/media/FixPhotosPickerPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/messenger/setup/RestoreTrustPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/appearance/HiddenCategoriesPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/BackgroundPlaybackPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisablePauseTimeoutPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/EnablePictureInPicturePatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/KeepBrightnessPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/BypassTamperProtectionPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosCleanAndAiPatches.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "Owner directive: narrow repository strictly to Zalo and Locket; remove all other 16 applications and non-Zalo/non-Locket third-party sources.",
+      "applicationsRemoved": [
+        "com.booking",
+        "com.cloudflare.onedotonedotonedotone",
+        "com.duolingo",
+        "com.facebook.katana",
+        "com.facebook.lite",
+        "com.facebook.orca",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.photos",
+        "com.instagram.android",
+        "com.instagram.barcelona",
+        "com.netflix.mediaclient",
+        "com.reddit.frontpage",
+        "com.soundcloud.android",
+        "com.spotify.music",
+        "com.tinder",
+        "com.waze"
+      ]
+    }
+  ],
+  "restoration": {
+    "sourceRevision": "ed3a39e3a1f4fedfb86c97c442dd7269ac22e96b",
+    "applications": [
+      "com.google.android.apps.photos",
+      "com.netflix.mediaclient"
+    ],
+    "restoredDerivedFiles": 13
+  }
 }

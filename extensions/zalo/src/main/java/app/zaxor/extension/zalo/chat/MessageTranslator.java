@@ -72,7 +72,7 @@ public final class MessageTranslator {
     private MessageTranslator() { }
 
     public static boolean isEnabled(Context context) {
-        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.INLINE_TRANSLATOR, true);
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.INLINE_TRANSLATOR, false);
     }
 
     public static String normalizeLang(String code) {
