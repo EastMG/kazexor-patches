@@ -13,7 +13,17 @@ MORPHE_FILES = {
     "licenses/morphe-patches-template.txt": "a22a6e13b1b08b1976a272a5327a7cb1a8d6d45cb45fedc78ab57df593309da4",
     "licenses/morphe-patches-gradle-plugin.txt": "83186a631636d336c4969e4d1c576bcb83088f31edb17a8c89c2ad74c725df72"
 }
-BUNDLE_NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt", *MORPHE_FILES)
+UPSTREAM_FILES = {
+    "licenses/upstream-MrZen287-zensetting-patches.txt": "ab0fc8d5f3cd62199b8c7808bbb03f06496e98f67a2fa6e2cdcea5bfdd1b85ce",
+    "licenses/upstream-Nezumi-2711-morphe-patches.txt": "414e1eba01abcced05145c344dbf7e4894e9153e0a791446b171634e0adcb93e",
+    "licenses/upstream-PATCoder97-morphe-zalo-tp75.txt": "879c729817ff093ba19ded206928b0c6e9dfc4055dded8722939fe19a8c7f681",
+    "licenses/upstream-RyuuseiAkira-locket-patches.txt": "ef78ff50f5d19bc6024c6795ae0acfb8d4e6e473a8b9f911a90c70391be998af",
+    "licenses/upstream-ajstrick81-morphe-androidtv-patches.txt": "f8008d5eb5560255538f868f84ff083a5f121b8bc436b61d447d980d082454cd",
+    "licenses/upstream-lokesh-sparrow-loki-patches.txt": "3816d90618213fcee5aa530c37d32c54aa3822c6163d4f837b0d421198365766",
+    "licenses/upstream-semicoloncolonel-mobile-morphe-patches.txt": "7656e4cf6c3767ffbb7887c8b8afeaa2ef9f9a64da1c9e5648799ce79b18f6fd",
+    "licenses/upstream-semicoloncolonel-mobile-morphe-patches-LICENSE.txt": "eff3f09e57772d9b28781518f5ea3f3981b7893b9d971d90f90f6835ef138785",
+}
+BUNDLE_NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt", *MORPHE_FILES, *UPSTREAM_FILES)
 DOCUMENT_CREDITS = (
     "https://github.com/toidicakhia/morphe-app-patches",
     "Copyright (C) 2026 toidicakhia",
@@ -53,6 +63,9 @@ def check(root, bundle):
             expected = (root / source).read_bytes()
             if not expected.strip() or z.read(entry) != expected:
                 raise ValueError(f"Nội dung {entry} không khớp với tệp nguồn")
+        for path, digest in UPSTREAM_FILES.items():
+            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Sai mã băm thông báo {path}")
         notices = []
         combined = (root / "NOTICE").read_text("utf8")
         for path, digest in MORPHE_FILES.items():
@@ -62,13 +75,15 @@ def check(root, bundle):
             if raw.decode("utf8").strip() not in combined:
                 raise ValueError(f"NOTICE thiếu nội dung {path}")
             notices.append(raw)
-        for app_name in ("locket", "zalo"):
+        for app_name in ("locket", "zalo", "photos", "netflix"):
             name = f"extensions/{app_name}.mpe"
             if z.namelist().count(name) != 1:
                 raise ValueError(f"Thiếu hoặc trùng {name}")
             data = z.read(name)
             if not data.startswith(b"dex\n"):
                 raise ValueError(f"Sai định dạng DEX của {name}")
+            if app_name == "photos" and b"Loki Patches by Lokesh Sparrow" not in data:
+                raise ValueError("photos.mpe thiếu ghi công Loki Patches")
             for path, raw in zip(MORPHE_FILES, notices):
                 if raw not in data:
                     raise ValueError(f"{name} thiếu {path}")

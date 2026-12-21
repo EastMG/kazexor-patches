@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
-  "wave": "Omega Directive — 18-Application Research & Clean-Room Matrix",
+  "wave": "Four-application research matrix",
   "generated_at": "2026-12-16T17:02:17Z",
   "repositories_probed": 400,
-  "active_external_providers": 67,
-  "portfolio_apps_count": 2,
-  "total_live_kazexor_patches": 115,
-  "total_unique_external_candidates": 221,
+  "active_external_providers": 21,
+  "portfolio_apps_count": 4,
+  "total_live_kazexor_patches": 200,
+  "total_unique_external_candidates": 269,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 165,
-    "DUPLICATE": 2,
-    "EXCLUDED": 51,
+    "ALREADY_IMPLEMENTED": 207,
+    "DUPLICATE": 3,
+    "EXCLUDED": 56,
     "INCOMPATIBLE": 1,
     "VERIFIED": 2
   },
@@ -244,12 +244,6 @@
       "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
     },
     {
-      "app_name": "Google Photos",
-      "package_name": "com.google.android.apps.photos",
-      "status": "REMOVED_BY_OWNER",
-      "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
-    },
-    {
       "app_name": "Instagram",
       "package_name": "com.instagram.android",
       "status": "REMOVED_BY_OWNER",
@@ -258,12 +252,6 @@
     {
       "app_name": "Messenger",
       "package_name": "com.facebook.orca",
-      "status": "REMOVED_BY_OWNER",
-      "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
-    },
-    {
-      "app_name": "Netflix",
-      "package_name": "com.netflix.mediaclient",
       "status": "REMOVED_BY_OWNER",
       "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
     },
@@ -308,9 +296,9 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "target_version": "2.5.1",
-      "target_version_code": 680,
-      "apk_sha256": "629722200af00a0bb5a86c0769e7971cc984a96e0e74db35bb400a5c9b8eb035",
+      "target_version": "2.6.2",
+      "target_version_code": 688,
+      "apk_sha256": "1b7b2868c935472312e6373013adf2e58762a803b83b8cb4d7a33c2793972c47",
       "our_patch_count": 50,
       "external_providers_count": 4,
       "external_providers": [
@@ -2195,9 +2183,9 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "target_version": "26.12.01",
-      "target_version_code": 261201901,
-      "apk_sha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
+      "target_version": "26.12.02",
+      "target_version_code": 261202901,
+      "apk_sha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
       "our_patch_count": 65,
       "external_providers_count": 6,
       "external_providers": [
@@ -4293,6 +4281,1012 @@
             "Pure-Java 1:1 & Group Voice/Video Call Recorder"
           ],
           "rationale": "Engineered for Zalo 26.12.01. Spec: Adds a one-tap export button inside Zalo Group Poll detail sheets and Group Reminder attendance sheets to copy or save voter/attendee tallies as clean Markdown or CSV tables for work/class coordination."
+        }
+      ]
+    },
+    "com.google.android.apps.photos": {
+      "app_name": "Google Photos",
+      "package_name": "com.google.android.apps.photos",
+      "target_version": "8.4.0.1038368332",
+      "target_version_code": 52841733,
+      "apk_sha256": "1771d384d9ec1e61e082dcb67491191aafdc76868331d2fc499cc48a63b1e512",
+      "our_patch_count": 35,
+      "external_providers_count": 13,
+      "external_providers": [
+        {
+          "repo": "rushiforai/morphe-patches",
+          "url": "https://github.com/rushiforai/morphe-patches",
+          "head_sha": "13b8a3d714ab",
+          "head_date": "2026-11-16T22:22:12Z",
+          "license": "GPL-3.0",
+          "stars": 1123,
+          "patch_count": 7,
+          "source_files_count": 549
+        },
+        {
+          "repo": "ineednotitle/Proteus-Patches",
+          "url": "https://github.com/ineednotitle/Proteus-Patches",
+          "head_sha": "9d5c9a1bd470",
+          "head_date": "2026-11-25T05:11:05Z",
+          "license": "GPL-3.0",
+          "stars": 33,
+          "patch_count": 7,
+          "source_files_count": 321
+        },
+        {
+          "repo": "Jonas8274/dooms-patches",
+          "url": "https://github.com/Jonas8274/dooms-patches",
+          "head_sha": "91298cb9f014",
+          "head_date": "2026-11-16T22:22:12Z",
+          "license": "GPL-3.0",
+          "stars": 0,
+          "patch_count": 7,
+          "source_files_count": 549
+        },
+        {
+          "repo": "vomw/morphe-patches",
+          "url": "https://github.com/vomw/morphe-patches",
+          "head_sha": "11b727d57cd0",
+          "head_date": "2026-08-19T22:32:49Z",
+          "license": "GPL-3.0",
+          "stars": 3,
+          "patch_count": 6,
+          "source_files_count": 593
+        },
+        {
+          "repo": "RookieEnough/De-Vanced",
+          "url": "https://github.com/RookieEnough/De-Vanced",
+          "head_sha": "2ed98b3ee432",
+          "head_date": "2026-11-29T15:39:55Z",
+          "license": "GPL-3.0",
+          "stars": 1385,
+          "patch_count": 4,
+          "source_files_count": 260
+        },
+        {
+          "repo": "bearinmindcat/morphe-patches",
+          "url": "https://github.com/bearinmindcat/morphe-patches",
+          "head_sha": "304897985853",
+          "head_date": "2026-11-30T16:50:57Z",
+          "license": "GPL-3.0",
+          "stars": 438,
+          "patch_count": 4,
+          "source_files_count": 5671
+        },
+        {
+          "repo": "Akash-Sriram/morphe-google-photos",
+          "url": "https://github.com/Akash-Sriram/morphe-google-photos",
+          "head_sha": "fa0eaec45cc8",
+          "head_date": "2026-12-03T10:39:43Z",
+          "license": "NONE",
+          "stars": 189,
+          "patch_count": 4,
+          "source_files_count": 151
+        },
+        {
+          "repo": "lokesh-sparrow/loki-patches",
+          "url": "https://github.com/lokesh-sparrow/loki-patches",
+          "head_sha": "1499deadeebb",
+          "head_date": "2026-12-06T12:01:19Z",
+          "license": "GPL-3.0",
+          "stars": 123,
+          "patch_count": 4,
+          "source_files_count": 189
+        },
+        {
+          "repo": "SatanMerde/D-moniakPatches",
+          "url": "https://github.com/SatanMerde/D-moniakPatches",
+          "head_sha": "cbb9fb6a4727",
+          "head_date": "2026-11-15T12:35:40Z",
+          "license": "GPL-3.0",
+          "stars": 27,
+          "patch_count": 4,
+          "source_files_count": 358
+        },
+        {
+          "repo": "Jonas8274/De-Vanced",
+          "url": "https://github.com/Jonas8274/De-Vanced",
+          "head_sha": "7344de91a990",
+          "head_date": "2026-11-28T12:28:53Z",
+          "license": "GPL-3.0",
+          "stars": 0,
+          "patch_count": 4,
+          "source_files_count": 259
+        },
+        {
+          "repo": "mjyoke1111/gphotos-ultimate",
+          "url": "https://github.com/mjyoke1111/gphotos-ultimate",
+          "head_sha": "5f6204dbf888",
+          "head_date": "2026-12-07T17:33:06Z",
+          "license": "GPL-3.0",
+          "stars": 0,
+          "patch_count": 4,
+          "source_files_count": 155
+        },
+        {
+          "repo": "abdul-hubbali/Morphe-Fork",
+          "url": "https://github.com/abdul-hubbali/Morphe-Fork",
+          "head_sha": "394abc169c62",
+          "head_date": "2026-03-14T05:38:00Z",
+          "license": "GPL-3.0",
+          "stars": 1,
+          "patch_count": 3,
+          "source_files_count": 117
+        },
+        {
+          "repo": "hmy0901/GPhotos-MediaScanner",
+          "url": "https://github.com/hmy0901/GPhotos-MediaScanner",
+          "head_sha": "c9f557039682",
+          "head_date": "2026-12-03T15:06:27Z",
+          "license": "GPL-3.0",
+          "stars": 2,
+          "patch_count": 1,
+          "source_files_count": 8
+        }
+      ],
+      "candidates": [
+        {
+          "external_patch_name": "Add microG-RE support",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "8.1.0.1016919706"
+          ],
+          "kazexor_patch_names": [
+            "GmsCore / MicroG-RE support"
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
+        },
+        {
+          "external_patch_name": "AMOLED Black & Declutter - Google Photos (Experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "SatanMerde/D-moniakPatches",
+          "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
+          "primary_commit_sha": "cbb9fb6a4727",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "SatanMerde/D-moniakPatches"
+          ],
+          "target_versions": [],
+          "kazexor_patch_names": [
+            "AMOLED pure black dark theme"
+          ],
+          "rationale": "Equivalent AMOLED black dark theme already implemented"
+        },
+        {
+          "external_patch_name": "AMOLED dark theme",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "rushiforai/morphe-patches",
+          "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
+          "primary_commit_sha": "13b8a3d714ab",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "Jonas8274/dooms-patches",
+            "mjyoke1111/gphotos-ultimate",
+            "Akash-Sriram/morphe-google-photos"
+          ],
+          "target_versions": [
+            "7.87.0.957333026",
+            "7.97.0.997578476",
+            "7.98.0.1001971222",
+            "8.1.0.1023737660",
+            "8.2.0.1023899193"
+          ],
+          "kazexor_patch_names": [
+            "AMOLED pure black dark theme"
+          ],
+          "rationale": "Equivalent AMOLED black dark theme already implemented"
+        },
+        {
+          "external_patch_name": "Change package name",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "rushiforai/morphe-patches",
+          "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
+          "primary_commit_sha": "13b8a3d714ab",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "Jonas8274/dooms-patches"
+          ],
+          "target_versions": [
+            "7.87.0.957333026",
+            "7.97.0.997578476",
+            "7.98.0.1001971222"
+          ],
+          "kazexor_patch_names": [
+            "Install beside stock Photos (Clone)"
+          ],
+          "rationale": "Equivalent side-by-side package clone already implemented"
+        },
+        {
+          "external_patch_name": "Custom branding",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "rushiforai/morphe-patches",
+          "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
+          "primary_commit_sha": "13b8a3d714ab",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "Jonas8274/dooms-patches",
+            "mjyoke1111/gphotos-ultimate",
+            "Akash-Sriram/morphe-google-photos"
+          ],
+          "target_versions": [
+            "7.97.0.997578476",
+            "7.98.0.1001971222",
+            "8.1.0.1023737660",
+            "8.2.0.1023899193",
+            "8.2.0.1026567706"
+          ],
+          "kazexor_patch_names": [
+            "Custom app name & launcher icons"
+          ],
+          "rationale": "Equivalent custom app name branding + 6 clean-room Vector Adaptive Launcher Icons implemented"
+        },
+        {
+          "external_patch_name": "Disable Storage Warnings - Google Photos (Experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "SatanMerde/D-moniakPatches",
+          "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
+          "primary_commit_sha": "cbb9fb6a4727",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "SatanMerde/D-moniakPatches"
+          ],
+          "target_versions": [],
+          "kazexor_patch_names": [
+            "Hide Google One, storage & print store promos"
+          ],
+          "rationale": "Equivalent Google One storage warning suppression already implemented"
+        },
+        {
+          "external_patch_name": "Enable DCIM folders backup control",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "RookieEnough/De-Vanced",
+          "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
+          "primary_commit_sha": "2ed98b3ee432",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "RookieEnough/De-Vanced",
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "abdul-hubbali/Morphe-Fork",
+            "Jonas8274/De-Vanced",
+            "Jonas8274/dooms-patches"
+          ],
+          "target_versions": [
+            "7.80.0.929302933",
+            "7.87.0.957333026",
+            "7.92.0.977185651",
+            "7.97.0.997578476",
+            "7.98.0.1001971222"
+          ],
+          "kazexor_patch_names": [
+            "DCIM Camera roll & per-folder backup control"
+          ],
+          "rationale": "Consolidated into unified DCIM & camera backup control patch with live per-subfolder toggles."
+        },
+        {
+          "external_patch_name": "Fix DCIM folder classification",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "rushiforai/morphe-patches",
+          "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
+          "primary_commit_sha": "13b8a3d714ab",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "Jonas8274/dooms-patches"
+          ],
+          "target_versions": [
+            "7.87.0.957333026",
+            "7.97.0.997578476",
+            "7.98.0.1001971222"
+          ],
+          "kazexor_patch_names": [
+            "DCIM Camera roll & per-folder backup control"
+          ],
+          "rationale": "Consolidated into unified DCIM & camera backup control patch with live classification toggle."
+        },
+        {
+          "external_patch_name": "Fix selected account persistence",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "RookieEnough/De-Vanced",
+          "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
+          "primary_commit_sha": "2ed98b3ee432",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "RookieEnough/De-Vanced",
+            "Jonas8274/De-Vanced"
+          ],
+          "target_versions": [
+            "7.80.0.929302933",
+            "7.92.0.977185651"
+          ],
+          "kazexor_patch_names": [
+            "GmsCore / MicroG-RE support"
+          ],
+          "rationale": "Consolidated into unified GmsCore / MicroG-RE support patch (with live account-persistence toggle)."
+        },
+        {
+          "external_patch_name": "GmsCore support",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "RookieEnough/De-Vanced",
+          "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
+          "primary_commit_sha": "2ed98b3ee432",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "RookieEnough/De-Vanced",
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "abdul-hubbali/Morphe-Fork",
+            "Jonas8274/De-Vanced",
+            "Jonas8274/dooms-patches",
+            "mjyoke1111/gphotos-ultimate",
+            "Akash-Sriram/morphe-google-photos"
+          ],
+          "target_versions": [
+            "7.80.0.929302933",
+            "7.87.0.957333026",
+            "7.92.0.977185651",
+            "7.97.0.997578476",
+            "7.98.0.1001971222"
+          ],
+          "kazexor_patch_names": [
+            "GmsCore / MicroG-RE support"
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
+        },
+        {
+          "external_patch_name": "GmsCore support (Google Photos)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "lokesh-sparrow/loki-patches",
+          "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
+          "primary_commit_sha": "1499deadeebb",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "lokesh-sparrow/loki-patches"
+          ],
+          "target_versions": [
+            "8.2.1.1030128190",
+            "8.2.1.1030356022"
+          ],
+          "kazexor_patch_names": [
+            "GmsCore / MicroG-RE support"
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
+        },
+        {
+          "external_patch_name": "Hide AI",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "8.1.0.1016919706"
+          ],
+          "kazexor_patch_names": [
+            "Hide AI & Gemini tools"
+          ],
+          "rationale": "Equivalent AI & Gemini tools hiding already implemented"
+        },
+        {
+          "external_patch_name": "Hide promos",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "8.1.0.1016919706"
+          ],
+          "kazexor_patch_names": [
+            "Hide Google One, storage & print store promos",
+            "Hide Memories nags & top stories carousel",
+            "Hide Google One, storage & print store promos"
+          ],
+          "rationale": "Equivalent Google One, Memories & print promo hiding consolidated into Hide promos, upsells & nags"
+        },
+        {
+          "external_patch_name": "Independent media scanner",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "hmy0901/GPhotos-MediaScanner",
+          "primary_provider_url": "https://github.com/hmy0901/GPhotos-MediaScanner",
+          "primary_commit_sha": "c9f557039682",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "hmy0901/GPhotos-MediaScanner"
+          ],
+          "target_versions": [],
+          "kazexor_patch_names": [
+            "Local, SD card & USB OTG media scanner"
+          ],
+          "rationale": "Equivalent independent local media scanner already implemented"
+        },
+        {
+          "external_patch_name": "Install next to the original (Google Photos)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "lokesh-sparrow/loki-patches",
+          "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
+          "primary_commit_sha": "1499deadeebb",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "lokesh-sparrow/loki-patches"
+          ],
+          "target_versions": [
+            "8.2.1.1030128190",
+            "8.2.1.1030356022"
+          ],
+          "kazexor_patch_names": [
+            "Install beside stock Photos (Clone)"
+          ],
+          "rationale": "Equivalent side-by-side clone already implemented"
+        },
+        {
+          "external_patch_name": "Morphe Core",
+          "status": "DUPLICATE",
+          "primary_provider": "mjyoke1111/gphotos-ultimate",
+          "primary_provider_url": "https://github.com/mjyoke1111/gphotos-ultimate",
+          "primary_commit_sha": "5f6204dbf888",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "mjyoke1111/gphotos-ultimate",
+            "Akash-Sriram/morphe-google-photos"
+          ],
+          "target_versions": [
+            "8.1.0.1023737660",
+            "8.2.0.1023899193",
+            "8.2.0.1026567706",
+            "8.2.1.1030128190",
+            "8.2.1.1030301731"
+          ],
+          "kazexor_patch_names": [],
+          "rationale": "Provider-specific settings/menu entry superseded by unified KazeXor Aurora X0R v2.1 settings hub."
+        },
+        {
+          "external_patch_name": "Only real camera photos count as Camera",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "lokesh-sparrow/loki-patches",
+          "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
+          "primary_commit_sha": "1499deadeebb",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "lokesh-sparrow/loki-patches"
+          ],
+          "target_versions": [
+            "8.2.1.1030128190",
+            "8.2.1.1030356022"
+          ],
+          "kazexor_patch_names": [
+            "DCIM Camera roll & per-folder backup control"
+          ],
+          "rationale": "Equivalent DCIM/Camera classification fix consolidated into DCIM & camera backup control"
+        },
+        {
+          "external_patch_name": "Pixel Spoof for Unlimited Backup - Google Photos (Experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "SatanMerde/D-moniakPatches",
+          "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
+          "primary_commit_sha": "cbb9fb6a4727",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "SatanMerde/D-moniakPatches"
+          ],
+          "target_versions": [],
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
+        },
+        {
+          "external_patch_name": "Remove telemetry",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "8.1.0.1016919706"
+          ],
+          "kazexor_patch_names": [
+            "Photos zero-telemetry privacy shield"
+          ],
+          "rationale": "Equivalent telemetry & analytics removal already implemented"
+        },
+        {
+          "external_patch_name": "Spoof features",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "RookieEnough/De-Vanced",
+          "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
+          "primary_commit_sha": "2ed98b3ee432",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "RookieEnough/De-Vanced",
+            "rushiforai/morphe-patches",
+            "ineednotitle/Proteus-Patches",
+            "vomw/morphe-patches",
+            "abdul-hubbali/Morphe-Fork",
+            "Jonas8274/De-Vanced",
+            "Jonas8274/dooms-patches"
+          ],
+          "target_versions": [
+            "7.80.0.929302933",
+            "7.87.0.957333026",
+            "7.92.0.977185651",
+            "7.97.0.997578476",
+            "7.98.0.1001971222"
+          ],
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
+        },
+        {
+          "external_patch_name": "Unlimited backup (Pixel XL)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "lokesh-sparrow/loki-patches",
+          "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
+          "primary_commit_sha": "1499deadeebb",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "lokesh-sparrow/loki-patches"
+          ],
+          "target_versions": [
+            "8.2.1.1030128190",
+            "8.2.1.1030356022"
+          ],
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
+        },
+        {
+          "external_patch_name": "Unlock Editing Tools - Google Photos (Experimental)",
+          "status": "EXCLUDED",
+          "primary_provider": "SatanMerde/D-moniakPatches",
+          "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
+          "primary_commit_sha": "cbb9fb6a4727",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "SatanMerde/D-moniakPatches"
+          ],
+          "target_versions": [],
+          "kazexor_patch_names": [],
+          "rationale": "Policy-excluded: Pixel/Google One paid server-gated editing tool spoofing"
+        },
+        {
+          "external_patch_name": "[C2-EXCL-photos-01] Pixel XL / Pixel 5 Unlimited Cloud Backup Quota Spoofing (MGP / gphotos-ultimate / GPhotosUnlimited)",
+          "status": "EXCLUDED",
+          "primary_provider": "External Media Ecosystem Audit",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "NOASSERTION",
+          "kazexor_patch_names": [],
+          "rationale": "Excluded under security/entitlement/non-root boundary: Bypasses Google One / Google Account 15 GB cloud storage quota via device identity spoofing; prohibited by ."
+        },
+        {
+          "external_patch_name": "[C2-EXCL-photos-02] Google One Paid Cloud AI Server Entitlement Bypass",
+          "status": "EXCLUDED",
+          "primary_provider": "External Media Ecosystem Audit",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "NOASSERTION",
+          "kazexor_patch_names": [],
+          "rationale": "Excluded under security/entitlement/non-root boundary: Server-gated paid subscription entitlement prohibited by ."
+        },
+        {
+          "external_patch_name": "[photos_issue174_173_206_modernization] Photos 8.4.0 Settings Inset Fix, Days/Months Grid Selector Preservation & Non-Root Backup Readiness Fix",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Open Issues #174, #173, #206 verified against Photos 8.4.0.1038368332 REA",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Photos Aurora Settings Hub"
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Fixes X0R Settings row overlap in AutoBackupSettingsActivity/Settings screens via proper RecyclerView/LinearLayout padding insets, preserves GridControls (Days/Weeks/Months) pill bar visibility when Memories carousel or FloatingTabBarLayout styling is active, prevents Smart Backup guards from stalling initial GetBackupSettingsTask handsha"
+        },
+        {
+          "external_patch_name": "[photos_phenotype_snapshots_diff] Phenotype Flag Snapshots, Risk-Labeled Diff & CrashGuard Rollback Vault",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Clean-room feature concept from mjyoke1111/gphotos-ultimate ('Flag Snapshots & Diff')",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Photos Phenotype & Dynamic Flag Lab"
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Enhances PhotosPhenotypeLabPatch with up to 15 local timestamped JSON snapshots, color-coded diff viewer with domain risk badges (UI / VIEWER / EDITOR / SYNC), 1-tap JSON import/export, and automatic last-known-good rollback if CrashGuard detects 2 consecutive startup crashes."
+        },
+        {
+          "external_patch_name": "[photos_lockfree_scanner_moov_parser] Lock-Free Background Scanner Snapshot & O(1) ISO-BMFF Video Header Indexer",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Clean-room architecture concept from hmy0901/GPhotos-MediaScanner v1.1.0",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "RAW retention & Locked Folder readiness"
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Isolates custom folder / USB OTG / SD / dashcam scanning strictly off the main UI thread using atomic immutable snapshots (preventing FolderBackupSettingsActivity navigation freezes) and parses MP4/MOV/HEIC width, height, duration, and creation timestamps from ISO-BMFF moov/mvhd/tkhd atoms in O(1) RAM."
+        },
+        {
+          "external_patch_name": "[photos_dryrun_storage_rescue_planner] Dry-Run Local Storage Rescue & Verified NAS/USB Offload Planner",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Clean-room concept inspired by Storage Rescue Planner + KazeXor Immich/WebDAV bridge",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "RAW retention & Locked Folder readiness"
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Read-only local storage simulator estimating reclaimable GB across custom retention rules (Keep last 30/90 days on-device, Protect RAW/DNG & Favorites, Flag 4K videos > 200MB) and verifying SHA-256 presence on USB OTG or Immich/WebDAV LAN backup before moving anything to Android 11+ reversible System Trash."
+        },
+        {
+          "external_patch_name": "[photos_flyingsky_lifestory_declutter] Granular FlyingSky LifeStory, Suggestion Bottom-Sheet & Photo-Puzzle Declutter",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "REA discovery of Photos 8.4.0 flyingsky & memories confirmation prompts",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Photos Aurora Settings Hub"
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Provides fine-grained switches to suppress ConfirmSuggestionBottomSheetActivity popups, interactive memory quizzes/puzzles, and FlyingSky prompt banners while keeping the clean chronological photo grid intact."
+        }
+      ]
+    },
+    "com.netflix.mediaclient": {
+      "app_name": "Netflix",
+      "package_name": "com.netflix.mediaclient",
+      "target_version": "9.96.1 build 16 74920",
+      "target_version_code": 74920,
+      "apk_sha256": "f0511d591cec4b6662aaf171505997027a39c5f4e9204e840b3695b455f1fb56",
+      "our_patch_count": 50,
+      "external_providers_count": 4,
+      "external_providers": [
+        {
+          "repo": "semicoloncolonel/mobile-morphe-patches",
+          "url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "head_sha": "ab036ec28350",
+          "head_date": "2026-12-08T01:45:45Z",
+          "license": "GPL-3.0",
+          "stars": 32,
+          "patch_count": 12,
+          "source_files_count": 654
+        }
+      ],
+      "candidates": [
+        {
+          "external_patch_name": "Auto-skip (experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Smart Auto-Skip Intros & Recaps"
+          ],
+          "rationale": "Equivalent auto-skip intro & recap already implemented"
+        },
+        {
+          "external_patch_name": "Browse hidden categories",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "382 Hidden Genre Codes & IMDb/TMDB"
+          ],
+          "rationale": "Equivalent searchable hidden Netflix genres already implemented"
+        },
+        {
+          "external_patch_name": "Bypass tamper protection",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "libkxguard.so Native Launch Guard"
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
+        },
+        {
+          "external_patch_name": "Disable autoplay",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Disable Trailer & Episode Autoplay"
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
+        },
+        {
+          "external_patch_name": "Do not exit the player when paused (experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Disable Player Pause Timeout"
+          ],
+          "rationale": "Equivalent pause timeout disable already implemented"
+        },
+        {
+          "external_patch_name": "Hide device identifiers",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Mask Device IDs, VPN & Bluetooth"
+          ],
+          "rationale": "Equivalent device identifier & VPN hiding already implemented"
+        },
+        {
+          "external_patch_name": "Keep playing in the background (experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Background Audio Playback"
+          ],
+          "rationale": "Equivalent background playback already implemented"
+        },
+        {
+          "external_patch_name": "Keep screen brightness",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Keep Screen Awake, Brightness & Controls Timeout"
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
+        },
+        {
+          "external_patch_name": "Picture-in-Picture always on",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Always-On Picture-in-Picture (PiP)"
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
+        },
+        {
+          "external_patch_name": "Remove bottom tabs",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Remove Unwanted Bottom Nav Tabs"
+          ],
+          "rationale": "Equivalent bottom navigation tab removal already implemented"
+        },
+        {
+          "external_patch_name": "Respect rotation lock",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Player Orientation & System Rotation Lock"
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
+        },
+        {
+          "external_patch_name": "Skip ads (experimental)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "semicoloncolonel/mobile-morphe-patches",
+          "primary_provider_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
+          "primary_commit_sha": "ab036ec28350",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "semicoloncolonel/mobile-morphe-patches"
+          ],
+          "target_versions": [
+            "9.92.0 build 9 74772",
+            "9.93.0 build 8 74808",
+            "9.94.0 build 2 74816"
+          ],
+          "kazexor_patch_names": [
+            "Ad-Free Video & Ad Break Skipper"
+          ],
+          "rationale": "Equivalent opt-in skip video ads already implemented"
+        },
+        {
+          "external_patch_name": "[C2-EXCL-netflix-01] Netflix Paid Plan / Subscription Account Bypass",
+          "status": "EXCLUDED",
+          "primary_provider": "External Media Ecosystem Audit",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "NOASSERTION",
+          "kazexor_patch_names": [],
+          "rationale": "Excluded under security/entitlement/non-root boundary: Paid subscription bypass prohibited by ."
+        },
+        {
+          "external_patch_name": "[C2-EXCL-netflix-02] Widevine L1/L3 DRM Stream Decryption, Screen-Capture Bypass of DRM SurfaceView, or Key Extraction",
+          "status": "EXCLUDED",
+          "primary_provider": "External Media Ecosystem Audit",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "NOASSERTION",
+          "kazexor_patch_names": [],
+          "rationale": "Excluded under security/entitlement/non-root boundary: DRM circumvention prohibited by ."
+        },
+        {
+          "external_patch_name": "[nf_995_zero_obfuscation_hygiene] Netflix 9.95.0 Zero-Obfuscation Symbol Cleanup & CLv2 Structural Telemetry Hardening",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "REA Compatibility Report audit of com.netflix.cl.Logger, o.lfH, and o.ovI",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Zero-Telemetry & Analytics Blocker"
+          ],
+          "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Purges legacy com.netflix.cl.Logger literal and stale Lo/lfH; + Lo/ovI; comment descriptors across Netflix patches, bringing Netflix static REA risk from HIGH down to LOW while hardening ErrorLogger$Companion / MonitoringLogger$Companion hooks on 9.95.0 build 3 74836."
+        },
+        {
+          "external_patch_name": "[nf_video_pause_ads_v2_shield] Modular Video Pause-Ads & Background Ad-Buffer Suppressor (9.95.0 V2)",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "REA discovery of PauseAdsVideoDataResult$Video in Netflix 9.95.0",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Ad-Free Video & Ad Break Skipper"
+          ],
+          "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Extends HidePauseAdsPatch to intercept Netflix 9.95.0's new video pause-ad data models (PauseAdsVideoDataResult & ModularPauseAdsScreen) so video pause ads neither render nor waste bandwidth pre-buffering when playback is paused."
+        },
+        {
+          "external_patch_name": "[nf_episode_anti_spoiler_blur] Unwatched Episode Thumbnail & Synopsis Anti-Spoiler Blur Guard",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Super Netflix & Netflix Extended browser extensions ('Spoiler Blur')",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Declutter Home Feed & Anti-Spoiler Blur"
+          ],
+          "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Blurs unwatched episode thumbnails and plot summaries in season episode lists with a 1-tap 'Reveal Spoiler' toggle per row so binge-watchers never get spoiled by death/twist thumbnails."
+        },
+        {
+          "external_patch_name": "[nf_language_reactor_comprehension_blur] Language Reactor Listening-First Subtitle Auto-Blur & Tap-to-Reveal",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Language Reactor ('Hide/Blur subtitles until hover/replay' listening comprehension mode)",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Custom Subtitle Studio & Dual Subs"
+          ],
+          "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Integrates with KazeXor's existing Study Auto-Pause, A-B Loop, and Dual-Subtitle Studio to optionally frosted-blur subtitle text during live dialogue and reveal it on 1 tap or A-B loop replay for active ear training."
+        },
+        {
+          "external_patch_name": "[nf_widevine_safe_nerd_stats_hud] Widevine-Safe Cinema Nerd Stats & Adaptive Throughput HUD",
+          "status": "ALREADY_IMPLEMENTED",
+          "primary_provider": "Better Netflix Statistics Overlay + REA discovery of ThroughputHistoryPredictorHandler",
+          "primary_commit_sha": "2026-12-15-omega",
+          "license": "GPL-3.0",
+          "kazexor_patch_names": [
+            "Ad-Free Video & Ad Break Skipper"
+          ],
+          "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Optional translucent corner pill inside PlayerActivity displaying live non-DRM adaptive streaming telemetry: estimated throughput (Mbps) from ThroughputHistoryPredictorHandler, audio stream config channels/bitrate, active display refresh rate (Hz), and device thermal headroom."
         }
       ]
     }

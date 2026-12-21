@@ -165,7 +165,7 @@ public enum LocketPatchFeature {
             "Chất lượng JPEG",
             "Use the JPEG compression quality selected in advanced settings.",
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
-            true
+            false
     ),
     GALLERY_IMPORT(
             "lk_kx_gallery_import",
@@ -259,7 +259,7 @@ public enum LocketPatchFeature {
             "Hạn chế quảng cáo Nimbus",
             "Prevent the Nimbus advertising service from starting.",
             "Ngăn dịch vụ quảng cáo Nimbus khởi động.",
-            true
+            false
     ),
     CAPTIONS_OVERLAYS(
             "lk_kx_captions_overlays",
@@ -333,7 +333,7 @@ public enum LocketPatchFeature {
             "Hạn chế phân tích dữ liệu",
             "Block selected analytics services at startup.",
             "Chặn một số dịch vụ phân tích khi khởi động.",
-            true
+            false
     ),
     TLS_INTEGRITY(
             "lk_kx_tls_integrity",
@@ -378,7 +378,7 @@ public enum LocketPatchFeature {
             "Xóa siêu dữ liệu JPEG",
             "Remove EXIF data and comments when encoding JPEG images.",
             "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
-            true
+            false
     ),
     SCREENSHOT_PII(
             "lk_kx_screenshot_pii",
