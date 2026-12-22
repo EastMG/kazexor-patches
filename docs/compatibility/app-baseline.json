@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-21T20:46:46.431421+00:00",
+  "generatedUtc": "2026-12-21T21:33:36.168468+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "catalogVersion": "1.160.0",
+  "catalogVersion": "1.160.1-dev.1",
   "summary": {
-    "totalApps": 4,
-    "totalPatches": 200,
+    "totalApps": 3,
+    "totalPatches": 87,
     "singleTargetPerAppEnforced": false,
-    "reaVerifiedApps": 4,
+    "reaVerifiedApps": 3,
     "deviceVerifiedApps": 0,
-    "deviceTestedApps": 4,
-    "deviceLaunchPassedApps": 3
+    "deviceTestedApps": 1,
+    "deviceLaunchPassedApps": 0
   },
   "apps": [
     {
@@ -31,17 +31,16 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 35,
+        "patchCount": 18,
         "declaredStableVersions": [
           "8.4.0.1038368332"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/photos/shared/PhotosConstants.kt"
       },
       "verification": {
-        "status": "CLONE_LAUNCH_PASSED",
-        "deviceTested": true,
-        "reaCompatibilityRisk": "LOW",
-        "note": "v1.160.0, Android 15 API 35, vi-VN. Isolated clone resumed after 8 seconds. Launch only. CLI reports minSdk 26 vs APK 32."
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Candidate not installed. Prior clone launch evidence is separate in engineering/physical-review.json."
       },
       "historicalVersions": [
         "8.3.0.1035852144"
@@ -66,7 +65,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 50,
+        "patchCount": 42,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"
@@ -74,10 +73,9 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt"
       },
       "verification": {
-        "status": "DIAGNOSTIC_LAUNCH_PASSED",
+        "status": "MANUAL_TEST_REQUIRED",
         "deviceTested": true,
-        "reaCompatibilityRisk": "HIGH",
-        "note": "v1.160.0, Android 15 API 35, vi-VN. Isolated clone resumed after 8 seconds. Launch only. Diagnostic package only. Sign-in unavailable."
+        "note": "INCONCLUSIVE. Both activities resumed after one second, then another application was foreground at four and ten seconds. Locket process remained alive. No final switch result."
       },
       "historicalVersions": [
         "2.4.1",
@@ -87,39 +85,6 @@
     },
     {
       "id": 3,
-      "slug": "netflix",
-      "appName": "Netflix",
-      "packageName": "com.netflix.mediaclient",
-      "activeBaseline": {
-        "versionName": "9.96.1 build 16 74920",
-        "versionCode": 74920,
-        "minSdk": 28,
-        "targetSdk": 37,
-        "baseApkSha256": "f0511d591cec4b6662aaf171505997027a39c5f4e9204e840b3695b455f1fb56",
-        "splitCount": 3,
-        "totalDexCount": 6,
-        "abis": [
-          "arm64-v8a"
-        ]
-      },
-      "patchRegistry": {
-        "patchCount": 50,
-        "declaredStableVersions": [
-          "9.96.1 build 16 74920"
-        ],
-        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/netflix/shared/NetflixConstants.kt"
-      },
-      "verification": {
-        "status": "RUNTIME_LAUNCH_FAILED",
-        "deviceTested": true,
-        "reaCompatibilityRisk": "LOW",
-        "note": "v1.160.0, Android 15 API 35, vi-VN. Clone exited with status 10. No resumed activity after 8 seconds."
-      },
-      "historicalVersions": [],
-      "researchPath": "research/apps/netflix"
-    },
-    {
-      "id": 4,
       "slug": "zalo",
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
@@ -136,7 +101,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 65,
+        "patchCount": 27,
         "declaredStableVersions": [
           "26.12.02",
           "26.12.01"
@@ -144,10 +109,9 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt"
       },
       "verification": {
-        "status": "CLONE_LAUNCH_PASSED",
-        "deviceTested": true,
-        "reaCompatibilityRisk": "LOW",
-        "note": "v1.160.0, Android 15 API 35, vi-VN. Isolated clone resumed after 8 seconds. Launch only."
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Candidate not installed. Prior clone launch evidence is separate in engineering/physical-review.json."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/zalo"
