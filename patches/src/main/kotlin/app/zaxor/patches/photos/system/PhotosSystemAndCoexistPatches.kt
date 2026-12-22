@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Launcher manifest logic adapted from https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt
@@ -1270,7 +1272,7 @@ private fun buildLegacyIconXml(base: String) = """
 
 @Suppress("unused")
 val photosCustomAppNameAndIconsPatch = patch(
-    name = "Custom app name & launcher icons",
+    name = null,
     description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
     default = false,
 ) {

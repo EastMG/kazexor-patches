@@ -1,18 +1,27 @@
 # Development catalog review
 
-The [200-entry baseline](https://github.com/k4z3x0r/kazexor-patches/blob/31a2ef14f841f9407ace7de56dd3d51d8590fc28/docs/PROVENANCE_AUDIT.md) remains available. The [decision ledger](../engineering/catalog-review.json) links each prior entry to implementation anchors, comparison results and its disposition. The [registry](provenance-registry.json) retains 215 file credits, including sources outside the candidate.
+The [200-entry baseline](https://github.com/k4z3x0r/kazexor-patches/blob/31a2ef14f841f9407ace7de56dd3d51d8590fc28/docs/PROVENANCE_AUDIT.md) remains available. The [decision ledger](../engineering/catalog-review.json) links each prior entry to implementation anchors, comparison results and its disposition. The [registry](provenance-registry.json) retains 217 file credits, including sources outside the candidate.
 
 | Application | Candidate | Held | Removed |
 |---|---:|---:|---:|
 | Locket Widget | 42 | 6 | 2 |
-| Google Photos | 18 | 17 | 0 |
-| Zalo | 27 | 38 | 0 |
+| Google Photos | 17 | 18 | 0 |
+| Zalo | 26 | 39 | 0 |
 | Netflix | 0 | 50 | 0 |
-| Total | 87 | 111 | 2 |
+| Total | 85 | 113 | 2 |
 
 All 62 entries previously supported by permission alone are out of the public catalog. Two had only registration code. The other 60 remain quarantined, including six within Netflix. Photos cloning depends on held GmsCore routing. Six other Locket handlers cannot be enabled through the live controls. Netflix is excluded at packaging after the [device failure](../engineering/physical-review.json).
 
-The candidate carries forward 81 local implementation labels and six substantial-change assessments. These are provisional. The comparison covers 11,348 source files from 20 pinned repositories. The ledger records source findings for all 127 local and 11 modified labels, including 204 enclosing source regions, hashes and pinned 21-token comparisons. The Zalo formatting helper matches 59 of 59 windows in the credited upstream implementation. Local calculation logic is assessed separately. Host flags, manifest edits and registration callbacks alone do not establish substantial improvements. A local implementation can share an upstream framework, hook or dependency. A low overlap score cannot establish independent authorship. A high score may reflect common Android code. The registry retains upstream attribution for these boundaries. Photos permission with attribution is reported by the maintainer.
+The candidate carries forward 79 local implementation labels and six substantial-change assessments. These are provisional. The comparison covers 11,348 source files from 20 pinned repositories. The ledger records source findings for all 127 local and 11 modified labels, including 204 enclosing source regions, hashes and pinned 21-token comparisons. The Zalo formatting helper matches 59 of 59 windows in the credited upstream implementation. Local calculation logic is assessed separately. Host flags, manifest edits and registration callbacks alone do not establish substantial improvements. A local implementation can share an upstream framework, hook or dependency. A low overlap score cannot establish independent authorship. A high score may reflect common Android code. The registry retains upstream attribution for these boundaries. Photos permission with attribution is reported by the maintainer.
+
+## Launcher code held after tracing earlier imports
+
+Two baseline ORIGINAL labels are disputed. The ledger preserves the historical labels and records the revised decisions separately. Neither patch is selectable.
+
+- Photos launcher icons follow the [Nezumi alias loop](https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt#L422), including shortcut metadata cloning and ordered insertion. Photos discovers the target dynamically and handles missing icon resources.
+- Zalo launcher naming follows the [Nezumi launcher filter](https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/ClonePackagePatch.kt#L121). The standalone patch adds label validation and reports missing targets.
+
+Both patterns already existed in the local Zalo import at `efc20d2c`. The attribution is conservative. Similar syntax alone cannot establish copying. The archive retains the source credits and the public catalog excludes both entries.
 
 ## Retained changes to upstream work
 
