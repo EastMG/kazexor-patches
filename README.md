@@ -19,7 +19,7 @@
 
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
-![87 patches · 3 apps](https://img.shields.io/badge/87_patches-3_apps-10B981?style=for-the-badge)
+![85 patches · 3 apps](https://img.shields.io/badge/85_patches-3_apps-10B981?style=for-the-badge)
 
 **Non-root Android patch suite compatible with Morphe · Three candidate applications · Transparent GPL-3.0 provenance**
 
@@ -41,14 +41,14 @@ Bản thử nghiệm gồm Aurora, công cụ chỉnh ảnh Locket, kho tin nh�
 
 ### Tình trạng phát hành
 
-[Đối chiếu nguồn](docs/PROVENANCE_AUDIT.md) ghi riêng 200 mục cũ và 87 mục đang xét. Chưa phát hành gói này.
+[Đối chiếu nguồn](docs/PROVENANCE_AUDIT.md) ghi riêng 200 mục cũ và 85 mục đang xét. Đã cách ly hai mục đổi tên và biểu tượng của Zalo và Photos để rà soát phần kế thừa từ Nezumi. Chưa phát hành gói này.
 
 [Bảng tra tính năng Locket](engineering/2026-12-20-locket-current-lineage.md) kế thừa mã của RyuuseiAkira theo GPLv3. Tra cứu [mã nguồn và SHA-256 theo từng phiên bản](engineering/release-source-inventory.tsv). Các bản đã công bố vẫn giữ nguyên tệp tải về.
 
 Đối chiếu tên gói và phiên bản APK trong [bảng tương thích](#ung-dung-ho-tro), sau đó [kiểm tra tệp tải về](docs/PATCHES.md).
 
 - [Phiên bản APK dùng để đối chiếu](docs/compatibility/app-baseline.json)
-- [Thử trên điện thoại](engineering/physical-review.json) ghi riêng bản Locket chẩn đoán mới và các bản cũ. Chưa kiểm tra đăng nhập.
+- [Thử trên điện thoại](engineering/physical-review.json) xác nhận bản Locket chẩn đoán mở được Hub và nút nổi chuyển TẮT → BẬT → TẮT. Chưa kiểm tra đăng nhập.
 - **Kho tri thức nghiên cứu lâu dài:** Tài liệu kiến trúc, lịch sử phiên bản và báo cáo tương thích được lưu trữ tích lũy tại [`research/INDEX.md`](research/INDEX.md).
 
 <a id="huong-dan-cai-dat"></a>
@@ -70,13 +70,13 @@ Bản thử nghiệm gồm Aurora, công cụ chỉnh ảnh Locket, kho tin nh�
 Đã gỡ hai mục Locket chỉ đăng ký tên và cách ly sáu mục không có công tắc hoạt động.
 
 <!-- PATCHES_START_VI -->
-> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**87 bản vá** trên **3 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**85 bản vá** trên **3 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 18 | `8.4.0.1038368332` | `Mục tiêu` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
+| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 17 | `8.4.0.1038368332` | `Mục tiêu` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
 | 2 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 42 | `2.6.2` | `Mục tiêu` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 3 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 27 | `26.12.02` | `Mục tiêu` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 3 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 26 | `26.12.02` | `Mục tiêu` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
 Gói Locket chẩn đoán không hỗ trợ đăng nhập. Google Photos 8.4 yêu cầu API 32 dù danh mục v1.160.0 ghi 26.
@@ -90,14 +90,14 @@ Gói Locket chẩn đoán không hỗ trợ đăng nhập. Google Photos 8.4 yê
 **KazeXor Patches** is a non-root Android patch suite compatible with Morphe, combining original KazeXor engineering with GPL-3.0 and MIT community-derived patches, featuring the **Aurora X0R** in-app settings hub.
 
 - [APK baselines and declared versions](docs/compatibility/app-baseline.json)
-- [Phone observations](engineering/physical-review.json) show a successful Locket switch test on the first diagnostic build. The final foreground check was inconclusive. Zalo and Photos observations are from earlier builds.
+- [Phone observations](engineering/physical-review.json) confirm the Locket diagnostic launcher, Hub and floating switch (off → on → off) on rooted Android 15. Zalo and Photos observations are from earlier builds.
 - **Cumulative Research Archive:** Cross-version architecture maps, historical version records, and compatibility audits live permanently in [`research/INDEX.md`](research/INDEX.md).
 
 KazeXor maintains Aurora, Locket studio, the Zalo recall vault and Photos EXIF tools. The maintainer reports permission with attribution for Google Photos. Credits below include quarantined and historical code.
 
 ### Release status
 
-The [review](docs/PROVENANCE_AUDIT.md) tracks the 200-entry baseline and the 87-entry development candidate. Netflix is excluded after a reproducible Android 15 exit. No candidate release has been published.
+The [review](docs/PROVENANCE_AUDIT.md) tracks the 200-entry baseline and the 85-entry development candidate. Netflix is excluded after a reproducible Android 15 exit. The Photos and Zalo launcher edits are withheld after tracing shared manifest logic to [Nezumi](https://github.com/Nezumi-2711/morphe-patches). No candidate release has been published.
 
 The [Locket feature lookup](engineering/2026-12-20-locket-current-lineage.md) retains code from RyuuseiAkira under GPLv3. The [release inventory](engineering/release-source-inventory.tsv) links each published package to its source revision and SHA-256. Existing downloads are unchanged.
 
@@ -122,13 +122,13 @@ Check the package and APK version in the [compatibility table](#supported-applic
 Two registration-only Locket entries were removed. Six more with unreachable switches are quarantined.
 
 <!-- PATCHES_START -->
-> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**87 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**85 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 18 | `8.4.0.1038368332` | `Target` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
+| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 17 | `8.4.0.1038368332` | `Target` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
 | 2 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 42 | `2.6.2` | `Target` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 3 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 27 | `26.12.02` | `Target` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 3 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 26 | `26.12.02` | `Target` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
 Locket diagnostic mode does not support sign-in. Google Photos 8.4 requires API 32 despite the API 26 label in v1.160.0.

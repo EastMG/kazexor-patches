@@ -5,11 +5,11 @@
   "repositories_probed": 400,
   "active_external_providers": 20,
   "portfolio_apps_count": 3,
-  "total_live_kazexor_patches": 87,
+  "total_live_kazexor_patches": 85,
   "total_unique_external_candidates": 250,
   "global_status_counts": {
-    "EXCLUDED": 204,
-    "ALREADY_IMPLEMENTED": 42,
+    "EXCLUDED": 206,
+    "ALREADY_IMPLEMENTED": 40,
     "DUPLICATE": 3,
     "INCOMPATIBLE": 1
   },
@@ -2234,7 +2234,7 @@
       "target_version": "26.12.02",
       "target_version_code": 261202901,
       "apk_sha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
-      "our_patch_count": 27,
+      "our_patch_count": 26,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -2475,7 +2475,7 @@
         },
         {
           "external_patch_name": "Change Zalo app name",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2488,10 +2488,8 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [
-            "Zalo custom app name"
-          ],
-          "rationale": "Equivalent custom Zalo app name already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Launcher manifest implementation withheld after source review. See engineering/catalog-review.json."
         },
         {
           "external_patch_name": "Change Zalo package name",
@@ -4419,7 +4417,7 @@
       "target_version": "8.4.0.1038368332",
       "target_version_code": 52841733,
       "apk_sha256": "1771d384d9ec1e61e082dcb67491191aafdc76868331d2fc499cc48a63b1e512",
-      "our_patch_count": 18,
+      "our_patch_count": 17,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -4644,7 +4642,7 @@
         },
         {
           "external_patch_name": "Custom branding",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -4663,10 +4661,8 @@
             "8.2.0.1023899193",
             "8.2.0.1026567706"
           ],
-          "kazexor_patch_names": [
-            "Custom app name & launcher icons"
-          ],
-          "rationale": "Equivalent custom app name branding + 6 clean-room Vector Adaptive Launcher Icons implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Launcher manifest implementation withheld after source review. See engineering/catalog-review.json."
         },
         {
           "external_patch_name": "Disable Storage Warnings - Google Photos (Experimental)",

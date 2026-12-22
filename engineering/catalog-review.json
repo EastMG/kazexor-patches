@@ -3616,7 +3616,7 @@
       "packageName": "com.google.android.apps.photos",
       "name": "Custom app name & launcher icons",
       "baselineClass": "ORIGINAL",
-      "decision": "CANDIDATE",
+      "decision": "QUARANTINED",
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
@@ -3636,12 +3636,20 @@
           }
         }
       ],
-      "assessment": "Local implementation anchor confirmed. Independent authorship remains unproven.",
-      "compiledDependencyClosure": [
-        "photosCustomAppNameAndIconsPatch",
-        "photosSettingsMenuPatch"
+      "assessment": "Historical ORIGINAL label disputed. Credited as an adaptation and withheld pending evidence of substantial additional value.",
+      "sourceFinding": "The Photos alias loop follows the imported Zalo icon implementation, including launcher filters, cloned shortcut metadata and ordered insertion. Dynamic target discovery and optional icons are local changes. Substantial independent value remains unverified.",
+      "rationale": "The Photos alias loop follows the imported Zalo icon implementation, including launcher filters, cloned shortcut metadata and ordered insertion. Dynamic target discovery and optional icons are local changes. Substantial independent value remains unverified.",
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt"
       ],
-      "sourceFinding": "Manifest edit checks icon resources before modifying aliases."
+      "priorImport": "https://github.com/k4z3x0r/kazexor-patches/blob/efc20d2cc676d002cdfe096ace9eda07d65f0579/patches/src/main/kotlin/app/zaxor/patches/zalo/CustomAppIconPatch.kt",
+      "reviewedClassification": "UPSTREAM_DERIVED_DELTA_UNPROVEN",
+      "upstreamLine": 422,
+      "structuralEvidence": {
+        "tokens": 84,
+        "source": "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt#L422",
+        "offset": 620
+      }
     },
     {
       "index": 105,
@@ -8256,7 +8264,7 @@
       "packageName": "com.zing.zalo",
       "name": "Zalo custom app name",
       "baselineClass": "ORIGINAL",
-      "decision": "CANDIDATE",
+      "decision": "QUARANTINED",
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChangeAppNamePatch.kt",
@@ -8281,11 +8289,20 @@
           }
         }
       ],
-      "assessment": "Local implementation anchor confirmed. Independent authorship remains unproven.",
-      "compiledDependencyClosure": [
-        "changeAppNamePatch"
+      "assessment": "Historical ORIGINAL label disputed. Credited as an adaptation and withheld pending evidence of substantial additional value.",
+      "sourceFinding": "The nested launcher category search follows the previously imported Zalo clone implementation. Standalone label validation and a missing-target error do not justify a separate listing.",
+      "rationale": "The nested launcher category search follows the previously imported Zalo clone implementation. Standalone label validation and a missing-target error do not justify a separate listing.",
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/ClonePackagePatch.kt"
       ],
-      "sourceFinding": "Common manifest label replacement with explicit missing-target error."
+      "priorImport": "https://github.com/k4z3x0r/kazexor-patches/blob/efc20d2cc676d002cdfe096ace9eda07d65f0579/patches/src/main/kotlin/app/zaxor/patches/zalo/ClonePackagePatch.kt",
+      "reviewedClassification": "UPSTREAM_DERIVED_DELTA_UNPROVEN",
+      "upstreamLine": 121,
+      "structuralEvidence": {
+        "tokens": 79,
+        "source": "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/ClonePackagePatch.kt#L121",
+        "offset": 269
+      }
     },
     {
       "index": 199,
@@ -8329,5 +8346,18 @@
       "rationale": "Suppressing one tracker call and grouping endpoint controls does not substantiate the full claim."
     }
   ],
-  "methodComparison": "For 138 baseline entries, inspect the enclosing Java or Kotlin method, property or field at each implementation site. SHA-256 covers the extracted source bytes. Compare distinct 21-token windows including punctuation after comment filtering. Record up to three pinned files sharing at least five windows. Short regions, trivial switches and shared hooks cannot establish independent authorship. Findings describe source scope, not runtime verification."
+  "methodComparison": "For 138 baseline entries, inspect the enclosing Java or Kotlin method, property or field at each implementation site. SHA-256 covers the extracted source bytes. Compare distinct 21-token windows including punctuation after comment filtering. Record up to three pinned files sharing at least five windows. Short regions, trivial switches and shared hooks cannot establish independent authorship. Findings describe source scope, not runtime verification.",
+  "historicalSiteCheck": {
+    "base": "31a2ef14f841f9407ace7de56dd3d51d8590fc28",
+    "entries": 138,
+    "matchingSites": 342,
+    "scope": "Verified declaration and implementation anchors against original paths and line numbers at ancestor commits. History establishes presence, not independent authorship."
+  },
+  "structuralCheck": {
+    "scope": "Identifiers and literals normalized, comments skipped. Compared contiguous token runs seeded every eight tokens using 38-token seeds across pinned sources. Shorter regions cannot be assessed this way. Matches require contextual review.",
+    "regions": 204,
+    "shortRegions": 29,
+    "matchingRegions": 53,
+    "files": 11348
+  }
 }

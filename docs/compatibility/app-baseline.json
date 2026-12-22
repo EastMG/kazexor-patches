@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-21T21:33:36.168468+00:00",
+  "generatedUtc": "2026-12-22T01:30:37.487480+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "catalogVersion": "1.160.1-dev.1",
   "summary": {
     "totalApps": 3,
-    "totalPatches": 87,
+    "totalPatches": 85,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 3,
     "deviceVerifiedApps": 0,
     "deviceTestedApps": 1,
-    "deviceLaunchPassedApps": 0
+    "deviceLaunchPassedApps": 1
   },
   "apps": [
     {
@@ -31,7 +31,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 18,
+        "patchCount": 17,
         "declaredStableVersions": [
           "8.4.0.1038368332"
         ],
@@ -75,7 +75,7 @@
       "verification": {
         "status": "MANUAL_TEST_REQUIRED",
         "deviceTested": true,
-        "note": "INCONCLUSIVE. Both activities resumed after one second, then another application was foreground at four and ten seconds. Locket process remained alive. No final switch result."
+        "note": "Locket 2.6.2 diagnostic package launched and the Hub pill changed OFF to ON to OFF on API 35. Sign-in and non-root behavior untested. See engineering/physical-review.json diagnostic85."
       },
       "historicalVersions": [
         "2.4.1",
@@ -101,7 +101,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 27,
+        "patchCount": 26,
         "declaredStableVersions": [
           "26.12.02",
           "26.12.01"

@@ -74,7 +74,8 @@ public class PatchTest {
                 fromEnumConsts.add(patch.name());
             }
         }
-        assertEquals("Expected 27 named Zalo patches (26 default ON, 1 opt-in OFF)", 27, namedPatches.size());
+        assertEquals("Expected 26 named Zalo patches, all enabled by default", 26, namedPatches.size());
+        assertTrue("Withheld launcher change must remain unnamed", !namedPatches.contains("Zalo custom app name"));
         assertEquals("BugLogRegistry PatchId ids must match Patch enum 1-to-1", fromEnumIds, registryIds);
         assertEquals("Every active Patch enum constant must be registered via registerApplied(PatchId.*)", fromEnumConsts, registeredConsts);
     }

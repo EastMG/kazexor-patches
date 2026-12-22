@@ -58,6 +58,7 @@ import org.xml.sax.InputSource
 class PhotosExtensionSyncTest {
 
     private val quarantined = setOf(
+        photosCustomAppNameAndIconsPatch,
         photosAmoledDarkThemePatch,
         photosCustomizeBottomNavPatch,
         photosDcimBackupControlPatch,
@@ -122,7 +123,6 @@ class PhotosExtensionSyncTest {
     ).filterNot { it in quarantined }
 
     private val optInPatches = setOf(
-        photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
     )
 
@@ -147,10 +147,10 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(18, allPatches.size, "Expected 18 consolidated Google Photos Studio & Feature patches (16 default ON + 2 opt-in OFF).")
-        assertEquals(18, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(17, allPatches.size, "Expected 17 Google Photos patches (16 default ON + 1 opt-in OFF).")
+        assertEquals(17, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
-        assertEquals(17, quarantined.size)
+        assertEquals(18, quarantined.size)
         assertTrue(quarantined.all { it.name == null })
         for (patch in allPatches) {
             assertTrue(patch.dependencies.none { it in quarantined })
@@ -350,7 +350,7 @@ class PhotosExtensionSyncTest {
         assertTrue(photosVideoUploadCapAndFilterPatch.default)
         assertEquals("-1", photosVideoUploadCapAndFilterPatch.options["videoBackupCapMb"].default)
 
-        assertEquals("Custom app name & launcher icons", photosCustomAppNameAndIconsPatch.name)
+        assertEquals(null, photosCustomAppNameAndIconsPatch.name)
         assertFalse(photosCustomAppNameAndIconsPatch.default)
         assertEquals("stock", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
 

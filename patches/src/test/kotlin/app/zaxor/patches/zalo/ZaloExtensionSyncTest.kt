@@ -157,7 +157,7 @@ class ZaloExtensionSyncTest {
     fun `Zalo Recommended defaults bundle all safe runtime features and reserve default-false strictly for opt-in packaging, static, hardware, or experimental patches`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val patchesRoot = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo")
-        val allowedOptInVars = setOf("changeAppNamePatch")
+        val allowedOptInVars = emptySet<String>()
         val patchDeclRe = Regex("""val\s+(\w+)\s*=\s*patch\s*\(([\s\S]*?)\)\s*\{""")
         val nameRe = Regex("""name\s*=\s*"([^"]+)"""")
         val defaultRe = Regex("""default\s*=\s*(true|false)""")
@@ -176,7 +176,7 @@ class ZaloExtensionSyncTest {
                 }
             }
         }
-        assertTrue(totalNamed == 27, "Expected 27 Zalo patches (26 default ON, 1 opt-in OFF), found $totalNamed")
+        assertTrue(totalNamed == 26, "Expected 26 Zalo patches (all default ON), found $totalNamed")
         assertTrue(
             foundOff == allowedOptInVars,
             "Zalo default=false patches drifted! Expected $allowedOptInVars, found $foundOff",

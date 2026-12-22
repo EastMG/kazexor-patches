@@ -410,72 +410,6 @@
       "options": []
     },
     {
-      "name": "Custom app name & launcher icons",
-      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
-      "default": false,
-      "category": "05 · MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
-            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.4.0.1038368332",
-              "versionCodes": {
-                "ARM64_V8A": 52841733
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "appName",
-          "title": "Custom application label",
-          "description": "Display name shown on the launcher and Android Recents.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "Photos Aurora",
-          "values": null
-        },
-        {
-          "key": "iconPreset",
-          "title": "Initial launcher icon preset",
-          "description": "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "stock",
-          "values": {
-            "Stock Pinwheel (Default)": "stock",
-            "KazeXor Prism Aperture": "prism",
-            "AMOLED Pure Black": "amoled",
-            "Emerald Optical": "emerald",
-            "Cyber Indigo": "indigo",
-            "Stealth Gallery": "stealth"
-          }
-        }
-      ]
-    },
-    {
       "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
       "description": "Losslessly strips GPS/camera EXIF from shared photos, adds Privacy Mosaic & CCCD Anti-Fraud Watermark Studio, and unlocks the Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN.",
       "default": true,
@@ -3317,57 +3251,6 @@
           "required": false,
           "type": "kotlin.String",
           "default": "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report",
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "Zalo custom app name",
-      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
-      "default": false,
-      "category": "09 · Setup & Coexistence",
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "appName",
-          "title": "Launcher app name",
-          "description": "Custom home-screen display name for Zalo.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "Zalo Aurora",
           "values": null
         }
       ]
