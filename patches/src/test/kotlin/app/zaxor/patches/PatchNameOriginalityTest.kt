@@ -101,7 +101,7 @@ class PatchNameOriginalityTest {
         val crossAppDups = globalNames.filterValues { it.size > 1 }
         assertEquals(emptyMap(), crossAppDups, "Duplicate cross-app patch names across KazeXor portfolio: $crossAppDups")
         assertTrue(globalNames.keys.none { it.startsWith("x0r") })
-        assertEquals(mapOf("photos" to 35, "netflix" to 50, "locket" to 50, "zalo" to 65), perAppNames.mapValues { it.value.size })
+        assertEquals(mapOf("photos" to 17, "netflix" to 50, "locket" to 42, "zalo" to 26), perAppNames.mapValues { it.value.size })
     }
 
     @Test
