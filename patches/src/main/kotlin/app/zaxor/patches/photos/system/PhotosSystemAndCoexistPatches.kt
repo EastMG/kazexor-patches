@@ -198,7 +198,8 @@ private val HYBRID_AI_ALLOWLIST_MARKERS = listOf(
 
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
-    name = "Spoof Pixel device profile",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
     default = true,
 ) {
@@ -571,7 +572,8 @@ private val photosMicrogVariantOption = stringOption(
 
 @Suppress("unused")
 val photosGmsCoreSupportPatch = patch(
-    name = "GmsCore / MicroG-RE support",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
     default = true,
 ) {
@@ -956,7 +958,8 @@ private val photosClonePackageOption = stringOption(
 
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
-    name = "Install beside stock Photos (Clone)",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
     default = false,
 ) {
