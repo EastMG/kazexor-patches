@@ -38,7 +38,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
-        expected = {'com.locket.Locket': 42, 'com.google.android.apps.photos': 18, 'com.zing.zalo': 27}
+        expected = {'com.locket.Locket': 42, 'com.google.android.apps.photos': 17, 'com.zing.zalo': 26}
         names = set()
         counts = {}
         for patch in data["patches"]:
@@ -63,6 +63,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(entries), 200)
         self.assertEqual(len({(e["packageName"], e["name"]) for e in entries}), 200)
         self.assertEqual(sum(e["baselineClass"] == "UPSTREAM_PERMITTED" for e in entries), 62)
+        for index in (104, 198):
+            held = entries[index]
+            self.assertEqual(held["baselineClass"], "ORIGINAL")
+            self.assertEqual(held["decision"], "QUARANTINED")
+            self.assertIn("Nezumi-2711/morphe-patches/blob/", held["upstream"][0])
+            self.assertNotIn("compiledDependencyClosure", held)
         allowed = set()
         for entry in entries:
             self.assertIn(entry["decision"], {"CANDIDATE", "QUARANTINED", "REMOVED"})
@@ -79,6 +85,27 @@ class CatalogTests(unittest.TestCase):
             if package["packageName"] == "com.google.android.apps.photos":
                 stable = [t for t in package["targets"] if not t["isExperimental"]]
                 self.assertEqual([(t["version"], t["minSdk"]) for t in stable], [("8.4.0.1038368332", 32)])
+
+    def test_offline_validation_matches_public_catalog(self):
+        evidence = json.loads((ROOT / "engineering/physical-review.json").read_bytes())["offlineCandidate"]
+        catalog = json.loads(self.catalog.read_bytes())["patches"]
+        public = {}
+        for patch in catalog:
+            package, = patch["compatiblePackages"]
+            public.setdefault(package["packageName"], set()).add(patch["name"])
+        self.assertEqual(set(evidence["apps"]), set(public))
+        for package, names in public.items():
+            app = evidence["apps"][package]
+            self.assertTrue(app["passed"])
+            self.assertFalse(app["failed"])
+            self.assertEqual(len(names), app["expected"])
+            self.assertCountEqual(names, app["applied"])
+            self.assertEqual({step["step"] for step in app["steps"] if step["success"]},
+                             {"PATCHING", "REBUILDING"})
+        self.assertEqual(len(evidence["defaultAndAll"]), 2 * len(public))
+        for result in evidence["defaultAndAll"].values():
+            self.assertGreater(result["directCallSites"], 0)
+            self.assertEqual(result["unresolved"], 0)
 
     def test_source_review_coverage(self):
         ledger = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())
