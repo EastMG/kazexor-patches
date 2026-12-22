@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.160.1-dev.1",
+  "version": "1.160.1-dev.2",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -928,7 +928,7 @@
           "title": "Package mode",
           "description": "Keep com.locket.Locket for sign-in. The diagnostic mode creates an isolated .x0r build without working sign-in on 2.6.2.",
           "required": true,
-          "type": "kotlin.String",
+          "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "com.locket.Locket",
           "values": null
         },
@@ -937,7 +937,7 @@
           "title": "Launcher label",
           "description": "Custom application name displayed under the Locket icon on your launcher.",
           "required": true,
-          "type": "kotlin.String",
+          "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "Locket X0R",
           "values": null
         }
@@ -2388,7 +2388,7 @@
           "title": "Default settings language",
           "description": "Initial language for the Photos Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
           "required": true,
-          "type": "kotlin.String",
+          "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "auto",
           "values": {
             "Auto (Follow System)": "auto",
@@ -3092,7 +3092,7 @@
           "title": "Default video playback speed",
           "description": "Initial video playback speed inside Google Photos viewer (switchable live via the compact viewer pill).",
           "required": true,
-          "type": "kotlin.String",
+          "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "100",
           "values": {
             "0.5× (Slow)": "50",
@@ -3108,7 +3108,7 @@
           "title": "Auto-loop videos by default",
           "description": "Automatically loops videos in full-screen viewer (toggleable live).",
           "required": true,
-          "type": "kotlin.Boolean",
+          "type": "boolean (Kotlin reflection is not available)",
           "default": false,
           "values": null
         },
@@ -3117,7 +3117,7 @@
           "title": "Start videos muted",
           "description": "Starts full-screen videos muted until unmuted.",
           "required": true,
-          "type": "kotlin.Boolean",
+          "type": "boolean (Kotlin reflection is not available)",
           "default": false,
           "values": null
         }
@@ -3249,7 +3249,7 @@
           "title": "Feedback gateway URL",
           "description": "Cloudflare Worker endpoint for 1-tap bug reports & feedback.",
           "required": false,
-          "type": "kotlin.String",
+          "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report",
           "values": null
         }
