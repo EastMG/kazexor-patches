@@ -282,7 +282,7 @@ public final class AuroraProfileBackup {
                 : AuroraI18n.zhCnOr(lang, "将 .kxprof 配置分享到其他设备", "Share .kxprof to Another Device"),
             vi ? "Gửi nhanh qua Telegram, Drive, Notes hoặc ghi chú cá nhân"
                 : AuroraI18n.zhCnOr(lang,
-                    "通过系统分享面板发送，以便在重装或更换手机时保留",
+                    "通过系统分享面板发送，以便在重装应用或更换手机后保留",
                     "Send via system Share sheet to keep across reinstalls or new phones"),
             () -> {
                 String code = exportCurrentForApp(activity, appKey);
@@ -339,7 +339,7 @@ public final class AuroraProfileBackup {
                 : AuroraI18n.zhCnOr(lang, "便携配置（.kxprof）", "Portable Profile (.kxprof)"),
             vi ? "Chuyển toàn bộ cài đặt X0R sang máy mới • Tuyệt đối không xuất PIN/bí mật"
                 : AuroraI18n.zhCnOr(lang,
-                    "将 X0R 设置移动到任何地方 • 不导出任何 PIN 或凭据",
+                    "将 X0R 设置迁移到任意设备 • 不导出任何 PIN 或凭据",
                     "Move your X0R settings anywhere • Zero PINs or credentials exported"),
             actions, vi ? "Đóng" : AuroraI18n.zhCnOr(lang, "关闭", "Close"), null);
     }

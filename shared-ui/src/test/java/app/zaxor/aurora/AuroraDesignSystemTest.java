@@ -1049,7 +1049,7 @@ public class AuroraDesignSystemTest {
                     AuroraI18n.s("zh-cn", AuroraGlobalStrings.K_THEME_SYSTEM_AURORA));
             assertEquals("\u4e2d\u6587", AuroraI18n.zhCnOr("zh-cn", "\u4e2d\u6587", "English"));
             assertEquals("English", AuroraI18n.zhCnOr("zh-tw", "\u4e2d\u6587", "English"));
-            assertEquals("\u6781\u81f4\u9690\u79c1\u4e0e\u9690\u8eab",
+            assertEquals("\u6781\u81f4\u9690\u8eab\u4e0e\u9690\u79c1",
                     AuroraPresetProfiles.presetTitle(AuroraPresetProfiles.PRESET_STEALTH, "zh-cn"));
             assertEquals("Stealth Privacy Max",
                     AuroraPresetProfiles.presetTitle(AuroraPresetProfiles.PRESET_STEALTH, "en"));

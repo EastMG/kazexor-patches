@@ -124,14 +124,14 @@ public final class AuroraHookHealth {
                     : (vi ? "Đang được CrashGuard bảo vệ"
                         : AuroraI18n.zhCnOr(lang, "已由 CrashGuard 保护", "Protected by CrashGuard")))).append('\n');
         sb.append("\u2022 ").append(vi ? "Tính năng đang bật: "
-                : AuroraI18n.zhCnOr(lang, "已启用功能/控制：", "Active Suites/Controls: "))
+                : AuroraI18n.zhCnOr(lang, "已启用功能/控制项：", "Active Suites/Controls: "))
             .append(activeCount).append(" / ").append(Math.max(appliedCount, activeCount)).append('\n');
         sb.append("\u2022 ").append(vi ? "Thời gian chạy phiên: "
                 : AuroraI18n.zhCnOr(lang, "本次运行时长：", "Session Uptime: ")).append(upText).append('\n');
         sb.append("\u2022 ").append(vi ? "Lượt hook đã thực thi: "
-                : AuroraI18n.zhCnOr(lang, "已验证 hook 命中：", "Verified Hook Hits: ")).append(hits).append('\n');
+                : AuroraI18n.zhCnOr(lang, "已验证 Hook 命中：", "Verified Hook Hits: ")).append(hits).append('\n');
         sb.append("\u2022 ").append(vi ? "Sự cố CrashGuard đã đỡ: "
-                : AuroraI18n.zhCnOr(lang, "CrashGuard 已保护事件：", "CrashGuard Shielded Events: "))
+                : AuroraI18n.zhCnOr(lang, "CrashGuard 已防护事件：", "CrashGuard Shielded Events: "))
             .append(guarded).append('\n');
 
         if (!CATEGORY_HITS.isEmpty()) {
@@ -149,7 +149,7 @@ public final class AuroraHookHealth {
         List<String> events = recentGuardedEvents();
         if (!events.isEmpty()) {
             sb.append("\u2022 ").append(vi ? "Nhật ký đỡ đạn gần nhất: "
-                    : AuroraI18n.zhCnOr(lang, "最近受保护事件：", "Latest Shielded Event: "))
+                    : AuroraI18n.zhCnOr(lang, "最近受防护事件：", "Latest Shielded Event: "))
                 .append(events.get(events.size() - 1)).append('\n');
         }
         String flightAppendix = AuroraCrashFlightRecorder.buildFlightRecorderAppendix(lang);
@@ -171,14 +171,14 @@ public final class AuroraHookHealth {
 
         return AuroraComponents.showGlassMessageModal(activity, brand,
             vi ? "Khám Bệnh Hook & CrashGuard"
-                : AuroraI18n.zhCnOr(lang, "实时 Hook 健康与 CrashGuard", "Live Hook Health & CrashGuard"),
+                : AuroraI18n.zhCnOr(lang, "实时 Hook 运行状况与 CrashGuard", "Live Hook Health & CrashGuard"),
             vi ? "Đo trực tiếp tại bộ nhớ • Tự động ẩn PII 100%"
                 : AuroraI18n.zhCnOr(lang,
-                    "实时内存遥测 • 100% 自动脱敏 PII",
+                    "实时内存遥测 • 100% PII 脱敏",
                     "Live in-memory telemetry • 100% PII-redacted"),
             report, false,
             vi ? "Chép Báo Cáo Sạch"
-                : AuroraI18n.zhCnOr(lang, "复制纯净报告", "Copy Clean Report"), () -> {
+                : AuroraI18n.zhCnOr(lang, "复制脱敏报告", "Copy Clean Report"), () -> {
                 try {
                     ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
@@ -186,7 +186,7 @@ public final class AuroraHookHealth {
                         Toast.makeText(activity,
                             vi ? "Đã chép báo cáo sức khỏe Hook sạch PII"
                                 : AuroraI18n.zhCnOr(lang,
-                                    "已复制已脱敏的 hook 健康报告",
+                                    "已复制已脱敏的 Hook 运行报告",
                                     "Copied PII-redacted health report"),
                             Toast.LENGTH_SHORT).show();
                     }

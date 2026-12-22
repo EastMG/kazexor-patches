@@ -104,12 +104,12 @@ public final class AuroraSafeMode {
         String whenOn = vi
             ? "Tạm nghỉ toàn bộ hook giao diện & mở rộng không thiết yếu để đưa ứng dụng về trạng thái nhẹ, ổn định tối đa (hữu ích khi gọi gấp hoặc kiểm tra lỗi gốc vs bản vá). Mọi cài đặt đã lưu vẫn được giữ nguyên 100%."
             : AuroraI18n.zhCnOr(lang,
-                "暂时暂停非必要的界面与运行时 hook，使应用回到轻量、最大稳定的状态（适用于紧急通话，或排查原版与修改版行为）。所有已保存的开关和偏好设置都会 100% 保留。",
+                "暂时暂停非必要的视觉与运行时 Hook，让应用恢复到轻量、尽可能稳定的状态（适用于紧急通话，或对比原版与修改版的表现）。所有已保存的开关和偏好设置都会 100% 保留。",
                 "Temporarily pauses non-essential runtime & visual hooks for maximum stability (ideal for urgent calls or isolating stock vs. patched behavior). All saved toggles and preferences stay 100% intact.");
         String whenOff = vi
             ? "Toàn bộ tính năng KazeXor X0R hoạt động đầy đủ theo đúng công tắc bạn đã bật trong bảng điều khiển."
             : AuroraI18n.zhCnOr(lang,
-                "所有已启用的 KazeXor X0R 功能都会按你在控制面板中配置的开关正常运行。",
+                "所有已启用的 KazeXor X0R 功能都会按照您在控制面板中配置的设置和视觉效果正常运行。",
                 "All enabled KazeXor X0R suites run normally with your configured settings and visual effects.");
 
         return AuroraComponents.showFeatureBehaviorModal(activity, brand, title, active, true,
@@ -123,7 +123,7 @@ public final class AuroraSafeMode {
                             "X0R Safe Mode ENABLED — all settings preserved"))
                     : (vi ? "Đã TẮT Chế Độ An Toàn — toàn bộ tính năng X0R hoạt động lại"
                         : AuroraI18n.zhCnOr(lang,
-                            "已关闭 X0R 安全模式——全部 X0R 功能已恢复",
+                            "已关闭 X0R 安全模式——全部 X0R 功能已恢复运行",
                             "X0R Safe Mode DISABLED — full X0R features restored")),
                     Toast.LENGTH_SHORT).show();
                 if (onStateChanged != null) onStateChanged.run();

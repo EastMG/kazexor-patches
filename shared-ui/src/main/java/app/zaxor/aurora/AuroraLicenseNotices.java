@@ -19,7 +19,7 @@ public final class AuroraLicenseNotices {
 
     public static void addTo(Activity activity, LinearLayout parent, boolean vi, String lang) {
         String title = vi ? "Giấy phép và ghi công"
-                : AuroraI18n.zhCnOr(lang, "许可与致谢", "Licenses and credits");
+                : AuroraI18n.zhCnOr(lang, "许可证与致谢", "Licenses and credits");
         Button button = new Button(activity);
         button.setText(title);
         button.setAllCaps(false);
@@ -29,7 +29,7 @@ public final class AuroraLicenseNotices {
             text.append(vi
                     ? "KazeXor đã sửa đổi ngày 20/12/2026. Không bảo hành. Phân phối lại theo GPLv3. Chỉ áp dụng bản mới hơn khi giấy phép thành phần cho phép."
                     : AuroraI18n.zhCnOr(lang,
-                        "KazeXor 于 2026-12-20 修改。不提供任何担保。允许依据 GPLv3 再分发；在组件许可允许的情况下，适用其后续版本。",
+                        "KazeXor 于 2026-12-20 修改。不提供任何担保。允许依据 GPLv3 再分发；若组件许可证允许，则适用其后续版本。",
                         "Modified by KazeXor on 2026-12-20. No warranty. Redistribution permitted under GPLv3. Later versions apply where the component license permits."));
             text.append("\nhttps://github.com/k4z3x0r/kazexor-patches\nhttps://www.gnu.org/licenses/gpl-3.0.html\n");
             text.append("\nGoogle Photos · Loki Patches by Lokesh Sparrow\n")

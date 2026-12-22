@@ -119,7 +119,7 @@ public final class AuroraUpdateRadar {
 
         Toast.makeText(activity,
             vi ? "Đang kiểm tra bản KazeXor X0R mới nhất..."
-                : AuroraI18n.zhCnOr(uiLang, "正在检查最新 KazeXor X0R 版本...",
+                : AuroraI18n.zhCnOr(uiLang, "正在检查最新的 KazeXor X0R 版本…",
                     "Checking latest KazeXor X0R release..."),
             Toast.LENGTH_SHORT).show();
 
@@ -151,11 +151,11 @@ public final class AuroraUpdateRadar {
                             "有新的 X0R 版本：v" + info.version,
                             "New X0R Release: v" + info.version))
                     : (vi ? ("Bạn đang dùng bản mới nhất!")
-                        : AuroraI18n.zhCnOr(uiLang, "你已是最新版本！", "You Are Up to Date!"));
+                        : AuroraI18n.zhCnOr(uiLang, "当前已是最新版本！", "You Are Up to Date!"));
                 String sub = hasUpdate
                     ? (vi ? ("Đang cài v" + currentVer + " \u2192 Mới nhất v" + info.version)
                         : AuroraI18n.zhCnOr(uiLang,
-                            "已安装 v" + currentVer + " → 最新 v" + info.version,
+                            "已安装 v" + currentVer + " → 最新版本 v" + info.version,
                             "Installed v" + currentVer + " \u2192 Latest v" + info.version))
                     : (vi ? ("Phiên bản hiện tại: v" + (currentVer.isEmpty() ? info.version : currentVer))
                         : AuroraI18n.zhCnOr(uiLang,
