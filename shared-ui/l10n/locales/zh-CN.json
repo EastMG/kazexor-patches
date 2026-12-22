@@ -95,7 +95,7 @@
   "imported_ok": "已导入 Aurora 主题 — 点击应用即可保存",
   "import_invalid": "剪贴板中不包含有效的 Aurora 主题 JSON",
   "reset_done": "已恢复默认外观 — 点击应用即可保存",
-  "theme_system_aurora": "跟随系统极光",
+  "theme_system_aurora": "系统极光",
   "theme_app_signature": "X0R 专属签名",
   "theme_aurora_cosmos": "极光星河",
   "theme_amoled_obsidian": "AMOLED 黑曜石",
