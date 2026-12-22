@@ -109,7 +109,7 @@ public final class AuroraAboutDialog {
         LinearLayout t3 = AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.SPARKLE, p.success,
             AuroraI18n.s(lang, AuroraGlobalStrings.K_ABOUT_PATCH_BUNDLE),
             brand.bundleVersion.isEmpty() ? "X0R" : ("v" + AuroraDiagnosticReport.stripLeadingV(brand.bundleVersion)),
-            "Non-Root", null);
+            AuroraI18n.zhCnOr(lang, "免 Root", "Non-Root"), null);
         LinearLayout t4 = AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.INFO, p.info,
             AuroraI18n.s(lang, AuroraGlobalStrings.K_ABOUT_HOST_VERSION),
             brand.hostVersion.isEmpty() ? AuroraI18n.s(lang, AuroraGlobalStrings.K_ABOUT_INSTALLED) : brand.hostVersion,
@@ -151,13 +151,15 @@ public final class AuroraAboutDialog {
         ossCard.setBackground(AuroraGraphics.makeGlassCard(activity, p, false, false, 0));
         TextView ossText = new TextView(activity);
         ossText.setText(AuroraI18n.sf(lang, AuroraGlobalStrings.K_ABOUT_OSS_BODY, brand.repoUrl)
-                + "\n\n• " + ("vi".equals(lang) ? "Tác giả: " : "Author: ") + AuroraSupportConfig.AUTHOR_NAME
-                + "\n• Email: " + AuroraSupportConfig.DEVELOPER_EMAIL);
+                + "\n\n• " + ("vi".equals(lang) ? "Tác giả: "
+                    : AuroraI18n.zhCnOr(lang, "作者：", "Author: ")) + AuroraSupportConfig.AUTHOR_NAME
+                + "\n• " + AuroraI18n.zhCnOr(lang, "邮箱：", "Email: ")
+                + AuroraSupportConfig.DEVELOPER_EMAIL);
         ossText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         ossText.setTextColor(p.textSecondary);
         ossCard.addView(ossText);
         body.addView(ossCard);
-        AuroraLicenseNotices.addTo(activity, body, "vi".equals(lang));
+        AuroraLicenseNotices.addTo(activity, body, "vi".equals(lang), lang);
 
         // --- Author Social Links (Telegram / Facebook / Instagram / TikTok) ---
         LinearLayout socialRow1 = new LinearLayout(activity);

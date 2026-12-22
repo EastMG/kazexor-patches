@@ -93,6 +93,13 @@ public final class AuroraHookHealth {
     /** Builds a structured, PII-redacted diagnostic report ready for Glass display or GitHub export. */
     public static String buildRedactedReport(String appName, int activeCount, int appliedCount,
             boolean safeMode, boolean vi) {
+        return buildRedactedReport(appName, activeCount, appliedCount, safeMode, vi ? "vi" : "en");
+    }
+
+    /** Language-aware report; zh-CN gets curated labels while untranslated modes keep English. */
+    public static String buildRedactedReport(String appName, int activeCount, int appliedCount,
+            boolean safeMode, String lang) {
+        boolean vi = "vi".equals(AuroraI18n.resolveEffective(lang));
         long upSec = Math.max(0L, (System.currentTimeMillis() - PROCESS_START_MS) / 1000L);
         String upText = upSec >= 3600
             ? String.format(Locale.US, "%dh %dm", upSec / 3600, (upSec % 3600) / 60)
@@ -103,18 +110,29 @@ public final class AuroraHookHealth {
 
         StringBuilder sb = new StringBuilder();
         sb.append(score).append("/100\n");
-        sb.append("\u2022 ").append(vi ? "Ứng dụng: " : "Application: ")
+        sb.append("\u2022 ").append(vi ? "Ứng dụng: "
+                : AuroraI18n.zhCnOr(lang, "应用：", "Application: "))
             .append(appName != null ? appName : "KazeXor X0R").append('\n');
-        sb.append("\u2022 ").append(vi ? "Trạng thái vận hành: " : "Runtime State: ")
+        sb.append("\u2022 ").append(vi ? "Trạng thái vận hành: "
+                : AuroraI18n.zhCnOr(lang, "运行状态：", "Runtime State: "))
             .append(safeMode
-                ? (vi ? "Chế Độ An Toàn (Safe Mode)" : "Safe Mode Active")
-                : (guarded == 0 ? (vi ? "Xanh mượt • Ổn định 100%" : "Optimal • Zero Faults")
-                    : (vi ? "Đang được CrashGuard bảo vệ" : "Protected by CrashGuard"))).append('\n');
-        sb.append("\u2022 ").append(vi ? "Tính năng đang bật: " : "Active Suites/Controls: ")
+                ? (vi ? "Chế Độ An Toàn (Safe Mode)"
+                    : AuroraI18n.zhCnOr(lang, "安全模式已启用", "Safe Mode Active"))
+                : (guarded == 0
+                    ? (vi ? "Xanh mượt • Ổn định 100%"
+                        : AuroraI18n.zhCnOr(lang, "状态良好 • 零故障", "Optimal • Zero Faults"))
+                    : (vi ? "Đang được CrashGuard bảo vệ"
+                        : AuroraI18n.zhCnOr(lang, "已由 CrashGuard 保护", "Protected by CrashGuard")))).append('\n');
+        sb.append("\u2022 ").append(vi ? "Tính năng đang bật: "
+                : AuroraI18n.zhCnOr(lang, "已启用功能/控制：", "Active Suites/Controls: "))
             .append(activeCount).append(" / ").append(Math.max(appliedCount, activeCount)).append('\n');
-        sb.append("\u2022 ").append(vi ? "Thời gian chạy phiên: " : "Session Uptime: ").append(upText).append('\n');
-        sb.append("\u2022 ").append(vi ? "Lượt hook đã thực thi: " : "Verified Hook Hits: ").append(hits).append('\n');
-        sb.append("\u2022 ").append(vi ? "Sự cố CrashGuard đã đỡ: " : "CrashGuard Shielded Events: ").append(guarded).append('\n');
+        sb.append("\u2022 ").append(vi ? "Thời gian chạy phiên: "
+                : AuroraI18n.zhCnOr(lang, "本次运行时长：", "Session Uptime: ")).append(upText).append('\n');
+        sb.append("\u2022 ").append(vi ? "Lượt hook đã thực thi: "
+                : AuroraI18n.zhCnOr(lang, "已验证 hook 命中：", "Verified Hook Hits: ")).append(hits).append('\n');
+        sb.append("\u2022 ").append(vi ? "Sự cố CrashGuard đã đỡ: "
+                : AuroraI18n.zhCnOr(lang, "CrashGuard 已保护事件：", "CrashGuard Shielded Events: "))
+            .append(guarded).append('\n');
 
         if (!CATEGORY_HITS.isEmpty()) {
             StringBuilder cats = new StringBuilder();
@@ -125,14 +143,16 @@ public final class AuroraHookHealth {
                 cats.append(e.getKey()).append('=').append(e.getValue().get());
                 shown++;
             }
-            sb.append("\u2022 ").append(vi ? "Nhóm đang sống: " : "Live Categories: ").append(cats).append('\n');
+            sb.append("\u2022 ").append(vi ? "Nhóm đang sống: "
+                    : AuroraI18n.zhCnOr(lang, "活跃分类：", "Live Categories: ")).append(cats).append('\n');
         }
         List<String> events = recentGuardedEvents();
         if (!events.isEmpty()) {
-            sb.append("\u2022 ").append(vi ? "Nhật ký đỡ đạn gần nhất: " : "Latest Shielded Event: ")
+            sb.append("\u2022 ").append(vi ? "Nhật ký đỡ đạn gần nhất: "
+                    : AuroraI18n.zhCnOr(lang, "最近受保护事件：", "Latest Shielded Event: "))
                 .append(events.get(events.size() - 1)).append('\n');
         }
-        String flightAppendix = AuroraCrashFlightRecorder.buildFlightRecorderAppendix(vi);
+        String flightAppendix = AuroraCrashFlightRecorder.buildFlightRecorderAppendix(lang);
         if (!flightAppendix.isEmpty()) {
             sb.append(flightAppendix);
         }
@@ -147,26 +167,35 @@ public final class AuroraHookHealth {
         boolean vi = "vi".equals(lang);
         boolean safeMode = AuroraSafeMode.isEnabled(activity);
         String appName = brand != null && brand.appName != null ? brand.appName : "KazeXor X0R";
-        String report = buildRedactedReport(appName, activeCount, appliedCount, safeMode, vi);
+        String report = buildRedactedReport(appName, activeCount, appliedCount, safeMode, lang);
 
         return AuroraComponents.showGlassMessageModal(activity, brand,
-            vi ? "Khám Bệnh Hook & CrashGuard" : "Live Hook Health & CrashGuard",
-            vi ? "Đo trực tiếp tại bộ nhớ • Tự động ẩn PII 100%" : "Live in-memory telemetry • 100% PII-redacted",
+            vi ? "Khám Bệnh Hook & CrashGuard"
+                : AuroraI18n.zhCnOr(lang, "实时 Hook 健康与 CrashGuard", "Live Hook Health & CrashGuard"),
+            vi ? "Đo trực tiếp tại bộ nhớ • Tự động ẩn PII 100%"
+                : AuroraI18n.zhCnOr(lang,
+                    "实时内存遥测 • 100% 自动脱敏 PII",
+                    "Live in-memory telemetry • 100% PII-redacted"),
             report, false,
-            vi ? "Chép Báo Cáo Sạch" : "Copy Clean Report", () -> {
+            vi ? "Chép Báo Cáo Sạch"
+                : AuroraI18n.zhCnOr(lang, "复制纯净报告", "Copy Clean Report"), () -> {
                 try {
                     ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
                         cm.setPrimaryClip(ClipData.newPlainText("X0R Hook Health", report));
                         Toast.makeText(activity,
-                            vi ? "Đã chép báo cáo sức khỏe Hook sạch PII" : "Copied PII-redacted health report",
+                            vi ? "Đã chép báo cáo sức khỏe Hook sạch PII"
+                                : AuroraI18n.zhCnOr(lang,
+                                    "已复制已脱敏的 hook 健康报告",
+                                    "Copied PII-redacted health report"),
                             Toast.LENGTH_SHORT).show();
                     }
                 } catch (Throwable ignored) { }
             },
-            vi ? "Trung Tâm Hỗ Trợ" : "Support Center",
+            vi ? "Trung Tâm Hỗ Trợ"
+                : AuroraI18n.zhCnOr(lang, "支持中心", "Support Center"),
             () -> AuroraSupportCenterDialog.show(activity, brand, activeCount, appliedCount, lang),
-            vi ? "Đóng" : "Close", null);
+            vi ? "Đóng" : AuroraI18n.zhCnOr(lang, "关闭", "Close"), null);
     }
 
     /** Resets telemetry counters for deterministic unit tests. */

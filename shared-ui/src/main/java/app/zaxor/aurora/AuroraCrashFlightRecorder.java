@@ -175,13 +175,22 @@ public final class AuroraCrashFlightRecorder {
 
     /** Formats a concise, PII-redacted Flight Recorder appendix for Hook Health &amp; Support reports. */
     public static String buildFlightRecorderAppendix(boolean vi) {
+        return buildFlightRecorderAppendix(vi ? "vi" : "en");
+    }
+
+    /** Language-aware appendix; zh-CN gets curated labels while other untranslated modes stay English. */
+    public static String buildFlightRecorderAppendix(String lang) {
+        boolean vi = "vi".equals(AuroraI18n.resolveEffective(lang));
+        boolean zhCn = AuroraI18n.isZhCnMode(lang);
         StringBuilder sb = new StringBuilder();
         if (suspectedFeatureId != null && !suspectedFeatureId.isEmpty()) {
-            sb.append("\u2022 ").append(vi ? "Nghi vấn gây lỗi gần nhất: " : "Suspected Culprit Feature: ")
+            sb.append("\u2022 ").append(vi ? "Nghi vấn gây lỗi gần nhất: "
+                    : AuroraI18n.zhCnOr(lang, "最近疑似引发问题的功能：", "Suspected Culprit Feature: "))
                 .append(suspectedFeatureLabel).append(" [").append(suspectedFeatureId).append("]\n");
         }
         if (lastRedactedCrashSummary != null && !lastRedactedCrashSummary.isEmpty()) {
-            sb.append("\u2022 ").append(vi ? "Hộp đen sự cố gần nhất: " : "Flight Recorder Fault: ")
+            sb.append("\u2022 ").append(vi ? "Hộp đen sự cố gần nhất: "
+                    : AuroraI18n.zhCnOr(lang, "最近记录的黑匣子故障：", "Flight Recorder Fault: "))
                 .append(lastRedactedCrashSummary).append('\n');
         }
         List<ToggleEvent> trail = recentToggles();
@@ -191,9 +200,10 @@ public final class AuroraCrashFlightRecorder {
             for (int i = start; i < trail.size(); i++) {
                 ToggleEvent ev = trail.get(i);
                 if (t.length() > 0) t.append(" -> ");
-                t.append(ev.featureId).append(ev.enabled ? "=ON" : "=OFF");
+                t.append(ev.featureId).append(zhCn ? (ev.enabled ? "=开" : "=关") : (ev.enabled ? "=ON" : "=OFF"));
             }
-            sb.append("\u2022 ").append(vi ? "Chuỗi bật/tắt gần đây: " : "Recent Toggle Trail: ").append(t);
+            sb.append("\u2022 ").append(vi ? "Chuỗi bật/tắt gần đây: "
+                    : AuroraI18n.zhCnOr(lang, "最近开关记录：", "Recent Toggle Trail: ")).append(t);
         }
         return AuroraRedactor.redact(sb.toString().trim());
     }

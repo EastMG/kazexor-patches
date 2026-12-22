@@ -1020,6 +1020,11 @@ public class AuroraDesignSystemTest {
             assertTrue("Expected Japanese auto badge, got: " + jaAutoBadge,
                 jaAutoBadge.startsWith("Auto") && jaAutoBadge.contains("JA"));
 
+            java.util.Locale.setDefault(java.util.Locale.SIMPLIFIED_CHINESE);
+            String zhAutoBadge = AuroraI18n.formatUnifiedLanguageBadge(AuroraI18n.LANG_AUTO);
+            assertTrue("Expected Chinese auto badge, got: " + zhAutoBadge,
+                zhAutoBadge.startsWith("\u81ea\u52a8") && zhAutoBadge.contains("ZH-CN"));
+
             // Explicit overrides show native name + BCP-47 code
             assertEquals("Ti\u1ebfng Vi\u1ec7t \u2022 VI", AuroraI18n.formatUnifiedLanguageBadge("vi"));
             assertEquals("\u65e5\u672c\u8a9e \u2022 JA", AuroraI18n.formatUnifiedLanguageBadge("ja"));
@@ -1042,6 +1047,12 @@ public class AuroraDesignSystemTest {
             assertEquals("\u30d0\u30e9\u30f3\u30b9", AuroraHubChrome.compactPerfBadge("BALANCED \u2022 \u30d0\u30e9\u30f3\u30b9"));
             assertEquals("\u7cfb\u7edf\u6781\u5149",
                     AuroraI18n.s("zh-cn", AuroraGlobalStrings.K_THEME_SYSTEM_AURORA));
+            assertEquals("\u4e2d\u6587", AuroraI18n.zhCnOr("zh-cn", "\u4e2d\u6587", "English"));
+            assertEquals("English", AuroraI18n.zhCnOr("zh-tw", "\u4e2d\u6587", "English"));
+            assertEquals("\u6781\u81f4\u9690\u79c1\u4e0e\u9690\u8eab",
+                    AuroraPresetProfiles.presetTitle(AuroraPresetProfiles.PRESET_STEALTH, "zh-cn"));
+            assertEquals("Stealth Privacy Max",
+                    AuroraPresetProfiles.presetTitle(AuroraPresetProfiles.PRESET_STEALTH, "en"));
         } finally {
             java.util.Locale.setDefault(prev);
         }

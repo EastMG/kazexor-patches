@@ -261,21 +261,29 @@ public final class AuroraProfileBackup {
 
         List<AuroraComponents.SheetAction> actions = new ArrayList<>();
         actions.add(AuroraComponents.SheetAction.of(
-            vi ? "Xuất & Chép hồ sơ .kxprof (Sạch bảo mật)" : "Export & Copy .kxprof Profile",
+            vi ? "Xuất & Chép hồ sơ .kxprof (Sạch bảo mật)"
+                : AuroraI18n.zhCnOr(lang, "导出并复制 .kxprof 配置", "Export & Copy .kxprof Profile"),
             vi ? "Tự lọc bỏ mọi mã PIN, mật khẩu & token • Kèm mã kiểm tra CRC-32"
-                : "Auto-strips PINs, passwords & tokens • CRC-32 integrity verified",
+                : AuroraI18n.zhCnOr(lang,
+                    "自动移除 PIN、密码和令牌 • CRC-32 完整性校验",
+                    "Auto-strips PINs, passwords & tokens • CRC-32 integrity verified"),
             () -> {
                 String code = exportCurrentForApp(activity, appKey);
                 copyToClipboard(activity, "KazeXor .kxprof", code);
                 Toast.makeText(activity,
                     vi ? ("Đã chép hồ sơ .kxprof (" + code.length() + " ký tự)!")
-                        : ("Copied .kxprof profile (" + code.length() + " chars)!"),
+                        : AuroraI18n.zhCnOr(lang,
+                            "已复制 .kxprof 配置（" + code.length() + " 个字符）！",
+                            "Copied .kxprof profile (" + code.length() + " chars)!"),
                     Toast.LENGTH_LONG).show();
             }));
         actions.add(AuroraComponents.SheetAction.of(
-            vi ? "Chia sẻ hồ sơ .kxprof sang máy khác" : "Share .kxprof to Another Device",
+            vi ? "Chia sẻ hồ sơ .kxprof sang máy khác"
+                : AuroraI18n.zhCnOr(lang, "将 .kxprof 配置分享到其他设备", "Share .kxprof to Another Device"),
             vi ? "Gửi nhanh qua Telegram, Drive, Notes hoặc ghi chú cá nhân"
-                : "Send via system Share sheet to keep across reinstalls or new phones",
+                : AuroraI18n.zhCnOr(lang,
+                    "通过系统分享面板发送，以便在重装或更换手机时保留",
+                    "Send via system Share sheet to keep across reinstalls or new phones"),
             () -> {
                 String code = exportCurrentForApp(activity, appKey);
                 try {
@@ -284,40 +292,56 @@ public final class AuroraProfileBackup {
                     send.putExtra(Intent.EXTRA_SUBJECT, appKey + " — KazeXor .kxprof Backup");
                     send.putExtra(Intent.EXTRA_TEXT, code);
                     activity.startActivity(Intent.createChooser(send,
-                        vi ? "Chia sẻ hồ sơ .kxprof" : "Share .kxprof Profile"));
+                        vi ? "Chia sẻ hồ sơ .kxprof"
+                            : AuroraI18n.zhCnOr(lang, "分享 .kxprof 配置", "Share .kxprof Profile")));
                 } catch (Throwable ignored) {
                     copyToClipboard(activity, "KazeXor .kxprof", code);
                 }
             }));
         actions.add(AuroraComponents.SheetAction.of(
-            vi ? "Khôi phục từ mã hồ sơ .kxprof" : "Restore from .kxprof Profile",
+            vi ? "Khôi phục từ mã hồ sơ .kxprof"
+                : AuroraI18n.zhCnOr(lang, "从 .kxprof 配置恢复", "Restore from .kxprof Profile"),
             vi ? "Dán chuỗi KXPROF1:... đã sao lưu để khôi phục giao diện & công tắc"
-                : "Paste a saved KXPROF1:... payload to restore theme & toggles",
+                : AuroraI18n.zhCnOr(lang,
+                    "粘贴已保存的 KXPROF1:... 数据以恢复主题和开关",
+                    "Paste a saved KXPROF1:... payload to restore theme & toggles"),
             () -> AuroraComponents.showGlassInputModal(activity, brand,
-                vi ? "Nhập hồ sơ .kxprof" : "Restore .kxprof Profile",
-                vi ? "Dán nguyên chuỗi bắt đầu bằng KXPROF1:" : "Paste the full KXPROF1:... string",
+                vi ? "Nhập hồ sơ .kxprof"
+                    : AuroraI18n.zhCnOr(lang, "导入 .kxprof 配置", "Restore .kxprof Profile"),
+                vi ? "Dán nguyên chuỗi bắt đầu bằng KXPROF1:"
+                    : AuroraI18n.zhCnOr(lang,
+                        "粘贴以 KXPROF1: 开头的完整字符串",
+                        "Paste the full KXPROF1:... string"),
                 "KXPROF1:...", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE,
-                MAX_IMPORT_CHARS, vi ? "Khôi phục" : "Restore", raw -> {
+                MAX_IMPORT_CHARS, vi ? "Khôi phục"
+                    : AuroraI18n.zhCnOr(lang, "恢复", "Restore"), raw -> {
                     ImportResult res = importIntoApp(activity, appKey, raw);
                     if (res.ok) {
                         Toast.makeText(activity,
                             vi ? ("Đã khôi phục thành công " + res.importedKeys + " thiết lập!")
-                                : ("Restored " + res.importedKeys + " settings successfully!"),
+                                : AuroraI18n.zhCnOr(lang,
+                                    "已成功恢复 " + res.importedKeys + " 项设置！",
+                                    "Restored " + res.importedKeys + " settings successfully!"),
                             Toast.LENGTH_LONG).show();
                         if (onImported != null) onImported.run();
                     } else {
                         Toast.makeText(activity,
                             vi ? ("Hồ sơ .kxprof không hợp lệ: " + res.error)
-                                : ("Invalid .kxprof profile: " + res.error),
+                                : AuroraI18n.zhCnOr(lang,
+                                    ".kxprof 配置无效：" + res.error,
+                                    "Invalid .kxprof profile: " + res.error),
                             Toast.LENGTH_LONG).show();
                     }
                 })));
 
         return AuroraComponents.showGlassActionSheet(activity, brand,
-            vi ? "Sao lưu & Chuyển máy (.kxprof)" : "Portable Profile (.kxprof)",
+            vi ? "Sao lưu & Chuyển máy (.kxprof)"
+                : AuroraI18n.zhCnOr(lang, "便携配置（.kxprof）", "Portable Profile (.kxprof)"),
             vi ? "Chuyển toàn bộ cài đặt X0R sang máy mới • Tuyệt đối không xuất PIN/bí mật"
-                : "Move your X0R settings anywhere • Zero PINs or credentials exported",
-            actions, vi ? "Đóng" : "Close", null);
+                : AuroraI18n.zhCnOr(lang,
+                    "将 X0R 设置移动到任何地方 • 不导出任何 PIN 或凭据",
+                    "Move your X0R settings anywhere • Zero PINs or credentials exported"),
+            actions, vi ? "Đóng" : AuroraI18n.zhCnOr(lang, "关闭", "Close"), null);
     }
 
     static String exportCurrentForApp(Context ctx, String appKey) {

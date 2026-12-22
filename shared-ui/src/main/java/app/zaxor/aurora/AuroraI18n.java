@@ -329,7 +329,16 @@ public final class AuroraI18n {
         if (LANG_AUTO.equals(norm)) {
             String sys = resolveSystemLanguage();
             AuroraGlobalStrings.LocaleInfo info = AuroraGlobalStrings.findLocale(sys);
-            String autoTag = LANG_VI.equals(sys) ? "T\u1ef1 \u0111\u1ed9ng" : "Auto";
+            String autoTag;
+            if (LANG_VI.equals(sys)) {
+                autoTag = "T\u1ef1 \u0111\u1ed9ng";
+            } else if (isZhCnMode(sys)) {
+                autoTag = "\u81ea\u52a8";
+            } else if ("zh-TW".equalsIgnoreCase(sys) || "zh-HK".equalsIgnoreCase(sys)) {
+                autoTag = "\u81ea\u52d5";
+            } else {
+                autoTag = "Auto";
+            }
             return autoTag + " \u2022 " + info.code.toUpperCase(Locale.ROOT);
         }
         AuroraGlobalStrings.LocaleInfo info = AuroraGlobalStrings.findLocale(norm);
@@ -459,6 +468,16 @@ public final class AuroraI18n {
         }
         String translated = AuroraMultiLangDictionary.translate(eff, en);
         return formatDualLanguageIfEnabled(eff, translated, en);
+    }
+
+    /** True when the effective language mode is Simplified Chinese. */
+    public static boolean isZhCnMode(String mode) {
+        return "zh-cn".equalsIgnoreCase(resolveEffective(mode));
+    }
+
+    /** Returns Simplified Chinese copy for zh-CN mode, otherwise the supplied fallback. */
+    public static String zhCnOr(String mode, String zhCn, String fallback) {
+        return isZhCnMode(mode) ? zhCn : fallback;
     }
 
     /** Localizes a feature title or description using the active Aurora language (63+ full-feature languages). */

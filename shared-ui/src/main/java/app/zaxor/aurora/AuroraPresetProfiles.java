@@ -180,41 +180,65 @@ public final class AuroraPresetProfiles {
     }
 
     public static String presetTitle(String presetId, boolean vi) {
+        return presetTitle(presetId, vi ? "vi" : "en");
+    }
+
+    /** Language-aware preset title; zh-CN is curated while untranslated modes keep their English copy. */
+    public static String presetTitle(String presetId, String lang) {
+        boolean vi = "vi".equals(AuroraI18n.resolveEffective(lang));
         if (PRESET_STEALTH.equals(presetId)) {
-            return vi ? "Ẩn Danh & Riêng Tư Tối Đa" : "Stealth Privacy Max";
+            return vi ? "Ẩn Danh & Riêng Tư Tối Đa"
+                    : AuroraI18n.zhCnOr(lang, "极致隐私与隐身", "Stealth Privacy Max");
         }
         if (PRESET_OLED_SMOOTH.equals(presetId)) {
-            return vi ? "OLED Đen Tuyền & Siêu Mượt 120Hz" : "OLED True-Black & 120Hz Smooth";
+            return vi ? "OLED Đen Tuyền & Siêu Mượt 120Hz"
+                    : AuroraI18n.zhCnOr(lang, "OLED 纯黑与 120Hz 流畅", "OLED True-Black & 120Hz Smooth");
         }
         if (PRESET_WORK_FOCUS.equals(presetId)) {
-            return vi ? "Tập Trung Công Việc (Work Focus)" : "Work & Focus Mode";
+            return vi ? "Tập Trung Công Việc (Work Focus)"
+                    : AuroraI18n.zhCnOr(lang, "工作与专注模式", "Work & Focus Mode");
         }
         if (PRESET_BATTERY_SAVER.equals(presetId)) {
-            return vi ? "Tiết Kiệm Pin & Giảm Dữ Liệu" : "Battery & Bandwidth Saver";
+            return vi ? "Tiết Kiệm Pin & Giảm Dữ Liệu"
+                    : AuroraI18n.zhCnOr(lang, "省电与省流量模式", "Battery & Bandwidth Saver");
         }
         return presetId != null ? presetId : "";
     }
 
     public static String presetSubtitle(String presetId, boolean vi) {
+        return presetSubtitle(presetId, vi ? "vi" : "en");
+    }
+
+    /** Language-aware preset subtitle; zh-CN is curated while untranslated modes keep their English copy. */
+    public static String presetSubtitle(String presetId, String lang) {
+        boolean vi = "vi".equals(AuroraI18n.resolveEffective(lang));
         if (PRESET_STEALTH.equals(presetId)) {
             return vi
                 ? "Bật các khiên ẩn danh, chống theo dõi, xóa EXIF, bảo vệ màn hình gần đây & giao diện tối ít lộ sáng"
-                : "Enables applied privacy shields, EXIF scrubbing, recents protection & low-glare AMOLED chrome";
+                : AuroraI18n.zhCnOr(lang,
+                    "启用已应用的隐私防护、EXIF 清理、最近任务保护与低眩光 AMOLED 界面",
+                    "Enables applied privacy shields, EXIF scrubbing, recents protection & low-glare AMOLED chrome");
         }
         if (PRESET_OLED_SMOOTH.equals(presetId)) {
             return vi
                 ? "Đẩy tối đa 120Hz, nền đen thuần OLED #000000 & hiệu ứng Aurora Ultra mượt mà"
-                : "Enables 120Hz high refresh rate, pure #000000 AMOLED surfaces & fluid Aurora Ultra motion";
+                : AuroraI18n.zhCnOr(lang,
+                    "启用 120Hz 高刷新率、纯 #000000 AMOLED 表面与流畅的 Aurora Ultra 动效",
+                    "Enables 120Hz high refresh rate, pure #000000 AMOLED surfaces & fluid Aurora Ultra motion");
         }
         if (PRESET_WORK_FOCUS.equals(presetId)) {
             return vi
                 ? "Ưu tiên tập trung: dọn dẹp rác feed, giảm làm phiền, bật các khiên chống bấm nhầm trong công việc"
-                : "Prioritizes focus: declutters noisy feeds, silences distractions & arms accidental-tap guards";
+                : AuroraI18n.zhCnOr(lang,
+                    "优先专注：精简杂乱信息流、屏蔽干扰，并启用防误触保护",
+                    "Prioritizes focus: declutters noisy feeds, silences distractions & arms accidental-tap guards");
         }
         if (PRESET_BATTERY_SAVER.equals(presetId)) {
             return vi
                 ? "Hạ tải hiệu ứng, tắt tự phát video nặng, ưu tiên nền đen OLED để kéo dài thời lượng pin"
-                : "Reduces animations, curbs heavy video autoplay & favors AMOLED dark surfaces to stretch battery";
+                : AuroraI18n.zhCnOr(lang,
+                    "减少动画、限制高耗流量视频自动播放，并采用 AMOLED 深色界面以延长续航",
+                    "Reduces animations, curbs heavy video autoplay & favors AMOLED dark surfaces to stretch battery");
         }
         return "";
     }
@@ -235,41 +259,56 @@ public final class AuroraPresetProfiles {
         for (final String id : ordered) {
             boolean selected = id.equals(active);
             actions.add(AuroraComponents.SheetAction.choice(
-                presetTitle(id, vi),
-                presetSubtitle(id, vi),
+                presetTitle(id, lang),
+                presetSubtitle(id, lang),
                 selected,
                 () -> {
                     ApplyResult res = applyPreset(activity, appKey, id);
                     if (res.ok) {
-                        Toast.makeText(activity,
-                            vi ? ("Đã kích hoạt kịch bản: " + presetTitle(id, true)
-                                    + (res.appTogglesUpdated > 0 ? " (" + res.appTogglesUpdated + " mục)" : ""))
-                                : ("Applied preset: " + presetTitle(id, false)
-                                    + (res.appTogglesUpdated > 0 ? " (" + res.appTogglesUpdated + " toggles)" : "")),
-                            Toast.LENGTH_SHORT).show();
+                        String msg;
+                        if (vi) {
+                            msg = "Đã kích hoạt kịch bản: " + presetTitle(id, lang)
+                                + (res.appTogglesUpdated > 0 ? " (" + res.appTogglesUpdated + " mục)" : "");
+                        } else if (AuroraI18n.isZhCnMode(lang)) {
+                            msg = "已应用预设：" + presetTitle(id, lang)
+                                + (res.appTogglesUpdated > 0 ? "（更新了 " + res.appTogglesUpdated + " 个开关）" : "");
+                        } else {
+                            msg = "Applied preset: " + presetTitle(id, lang)
+                                + (res.appTogglesUpdated > 0 ? " (" + res.appTogglesUpdated + " toggles)" : "");
+                        }
+                        Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
                         if (onApplied != null) onApplied.run();
                     }
                 }));
         }
 
         String secondaryLabel = hasUndoSnapshot(activity, appKey)
-            ? (vi ? "Hoàn Tác Kịch Bản Trước" : "Undo Last Preset")
-            : (vi ? "Đóng" : "Close");
+            ? (vi ? "Hoàn Tác Kịch Bản Trước"
+                : AuroraI18n.zhCnOr(lang, "撤销上一次预设", "Undo Last Preset"))
+            : (vi ? "Đóng" : AuroraI18n.zhCnOr(lang, "关闭", "Close"));
         Runnable onSecondary = hasUndoSnapshot(activity, appKey)
             ? () -> {
                 AuroraProfileBackup.ImportResult undone = undoLastPreset(activity, appKey);
-                Toast.makeText(activity, undone.ok
-                    ? (vi ? "Đã hoàn tác cấu hình trước khi đổi kịch bản!" : "Restored previous configuration!")
-                    : (vi ? "Không có bản lưu trước để hoàn tác" : "No previous snapshot available"),
-                    Toast.LENGTH_SHORT).show();
+                String msg;
+                if (undone.ok) {
+                    msg = vi ? "Đã hoàn tác cấu hình trước khi đổi kịch bản!"
+                        : AuroraI18n.zhCnOr(lang, "已恢复切换预设前的配置！", "Restored previous configuration!");
+                } else {
+                    msg = vi ? "Không có bản lưu trước để hoàn tác"
+                        : AuroraI18n.zhCnOr(lang, "没有可撤销的上一次快照", "No previous snapshot available");
+                }
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
                 if (undone.ok && onApplied != null) onApplied.run();
             }
             : null;
 
         return AuroraComponents.showGlassActionSheet(activity, brand,
-            vi ? "Kịch Bản Thông Minh 1 Chạm" : "1-Tap Smart Scenarios",
+            vi ? "Kịch Bản Thông Minh 1 Chạm"
+                : AuroraI18n.zhCnOr(lang, "一键智能场景", "1-Tap Smart Scenarios"),
             vi ? "Chuyển nhanh cấu hình theo ngữ cảnh • Tự lưu bản dự phòng để hoàn tác 1 chạm"
-                : "Switch modes in one tap • Auto-saves a rollback snapshot before changing anything",
+                : AuroraI18n.zhCnOr(lang,
+                    "根据场景快速切换配置 • 自动保存可一键撤销的备份",
+                    "Switch modes in one tap • Auto-saves a rollback snapshot before changing anything"),
             actions, secondaryLabel, onSecondary);
     }
 

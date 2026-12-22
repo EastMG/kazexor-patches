@@ -99,13 +99,18 @@ public final class AuroraSafeMode {
         boolean vi = "vi".equals(lang);
         boolean active = isEnabled(activity);
 
-        String title = vi ? "Chế Độ An Toàn 1 Chạm (Safe Mode)" : "1-Tap X0R Safe Mode";
+        String title = vi ? "Chế Độ An Toàn 1 Chạm (Safe Mode)"
+                : AuroraI18n.zhCnOr(lang, "一键 X0R 安全模式", "1-Tap X0R Safe Mode");
         String whenOn = vi
             ? "Tạm nghỉ toàn bộ hook giao diện & mở rộng không thiết yếu để đưa ứng dụng về trạng thái nhẹ, ổn định tối đa (hữu ích khi gọi gấp hoặc kiểm tra lỗi gốc vs bản vá). Mọi cài đặt đã lưu vẫn được giữ nguyên 100%."
-            : "Temporarily pauses non-essential runtime & visual hooks for maximum stability (ideal for urgent calls or isolating stock vs. patched behavior). All saved toggles and preferences stay 100% intact.";
+            : AuroraI18n.zhCnOr(lang,
+                "暂时暂停非必要的界面与运行时 hook，使应用回到轻量、最大稳定的状态（适用于紧急通话，或排查原版与修改版行为）。所有已保存的开关和偏好设置都会 100% 保留。",
+                "Temporarily pauses non-essential runtime & visual hooks for maximum stability (ideal for urgent calls or isolating stock vs. patched behavior). All saved toggles and preferences stay 100% intact.");
         String whenOff = vi
             ? "Toàn bộ tính năng KazeXor X0R hoạt động đầy đủ theo đúng công tắc bạn đã bật trong bảng điều khiển."
-            : "All enabled KazeXor X0R suites run normally with your configured settings and visual effects.";
+            : AuroraI18n.zhCnOr(lang,
+                "所有已启用的 KazeXor X0R 功能都会按你在控制面板中配置的开关正常运行。",
+                "All enabled KazeXor X0R suites run normally with your configured settings and visual effects.");
 
         return AuroraComponents.showFeatureBehaviorModal(activity, brand, title, active, true,
             whenOn, whenOff, () -> {
@@ -113,9 +118,13 @@ public final class AuroraSafeMode {
                 setEnabled(activity, next);
                 Toast.makeText(activity, next
                     ? (vi ? "Đã BẬT Chế Độ An Toàn — cấu hình gốc vẫn được bảo toàn"
-                        : "X0R Safe Mode ENABLED — all settings preserved")
+                        : AuroraI18n.zhCnOr(lang,
+                            "已开启 X0R 安全模式——所有设置均已保留",
+                            "X0R Safe Mode ENABLED — all settings preserved"))
                     : (vi ? "Đã TẮT Chế Độ An Toàn — toàn bộ tính năng X0R hoạt động lại"
-                        : "X0R Safe Mode DISABLED — full X0R features restored"),
+                        : AuroraI18n.zhCnOr(lang,
+                            "已关闭 X0R 安全模式——全部 X0R 功能已恢复",
+                            "X0R Safe Mode DISABLED — full X0R features restored")),
                     Toast.LENGTH_SHORT).show();
                 if (onStateChanged != null) onStateChanged.run();
             });

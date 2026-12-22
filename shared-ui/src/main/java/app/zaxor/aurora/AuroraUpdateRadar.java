@@ -118,7 +118,9 @@ public final class AuroraUpdateRadar {
             : "";
 
         Toast.makeText(activity,
-            vi ? "Đang kiểm tra bản KazeXor X0R mới nhất..." : "Checking latest KazeXor X0R release...",
+            vi ? "Đang kiểm tra bản KazeXor X0R mới nhất..."
+                : AuroraI18n.zhCnOr(uiLang, "正在检查最新 KazeXor X0R 版本...",
+                    "Checking latest KazeXor X0R release..."),
             Toast.LENGTH_SHORT).show();
 
         Thread worker = new Thread(() -> {
@@ -127,32 +129,46 @@ public final class AuroraUpdateRadar {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (!info.ok) {
                     AuroraComponents.showGlassMessageModal(activity, brand,
-                        vi ? "Không thể kiểm tra cập nhật" : "Update Check Failed",
+                        vi ? "Không thể kiểm tra cập nhật"
+                            : AuroraI18n.zhCnOr(uiLang, "无法检查更新", "Update Check Failed"),
                         vi ? "Vui lòng kiểm tra kết nối mạng hoặc mở GitHub trực tiếp"
-                            : "Please check your connection or open GitHub Releases directly",
-                        (vi ? "Chi tiết: " : "Details: ") + info.error, false,
-                        vi ? "Mở GitHub Releases" : "Open GitHub Releases",
+                            : AuroraI18n.zhCnOr(uiLang,
+                                "请检查网络连接，或直接打开 GitHub Releases 页面",
+                                "Please check your connection or open GitHub Releases directly"),
+                        (vi ? "Chi tiết: " : AuroraI18n.zhCnOr(uiLang, "详情：", "Details: ")) + info.error, false,
+                        vi ? "Mở GitHub Releases"
+                            : AuroraI18n.zhCnOr(uiLang, "打开 GitHub Releases", "Open GitHub Releases"),
                         () -> AuroraDiagnosticReport.openHttpsUrl(activity, OFFICIAL_RELEASES_URL, uiLang),
                         null, null,
-                        vi ? "Đóng" : "Close", null);
+                        vi ? "Đóng" : AuroraI18n.zhCnOr(uiLang, "关闭", "Close"), null);
                     return;
                 }
 
                 boolean hasUpdate = !currentVer.isEmpty() && compareSemVer(info.version, currentVer) > 0;
                 String title = hasUpdate
-                    ? (vi ? ("Có bản X0R mới: v" + info.version) : ("New X0R Release: v" + info.version))
-                    : (vi ? ("Bạn đang dùng bản mới nhất!") : ("You Are Up to Date!"));
+                    ? (vi ? ("Có bản X0R mới: v" + info.version)
+                        : AuroraI18n.zhCnOr(uiLang,
+                            "有新的 X0R 版本：v" + info.version,
+                            "New X0R Release: v" + info.version))
+                    : (vi ? ("Bạn đang dùng bản mới nhất!")
+                        : AuroraI18n.zhCnOr(uiLang, "你已是最新版本！", "You Are Up to Date!"));
                 String sub = hasUpdate
                     ? (vi ? ("Đang cài v" + currentVer + " \u2192 Mới nhất v" + info.version)
-                        : ("Installed v" + currentVer + " \u2192 Latest v" + info.version))
+                        : AuroraI18n.zhCnOr(uiLang,
+                            "已安装 v" + currentVer + " → 最新 v" + info.version,
+                            "Installed v" + currentVer + " \u2192 Latest v" + info.version))
                     : (vi ? ("Phiên bản hiện tại: v" + (currentVer.isEmpty() ? info.version : currentVer))
-                        : ("Current bundle: v" + (currentVer.isEmpty() ? info.version : currentVer)));
+                        : AuroraI18n.zhCnOr(uiLang,
+                            "当前版本：v" + (currentVer.isEmpty() ? info.version : currentVer),
+                            "Current bundle: v" + (currentVer.isEmpty() ? info.version : currentVer)));
 
                 StringBuilder body = new StringBuilder();
-                body.append("\u2022 ").append(vi ? "Bản mới nhất trên GitHub: v" : "Latest Official Bundle: v")
+                body.append("\u2022 ").append(vi ? "Bản mới nhất trên GitHub: v"
+                        : AuroraI18n.zhCnOr(uiLang, "GitHub 上的最新版本：v", "Latest Official Bundle: v"))
                     .append(info.version).append('\n');
                 if (!info.createdAt.isEmpty()) {
-                    body.append("\u2022 ").append(vi ? "Ngày phát hành: " : "Published: ")
+                    body.append("\u2022 ").append(vi ? "Ngày phát hành: "
+                            : AuroraI18n.zhCnOr(uiLang, "发布日期：", "Published: "))
                         .append(info.createdAt).append('\n');
                 }
                 if (!info.description.isEmpty()) {
@@ -163,15 +179,18 @@ public final class AuroraUpdateRadar {
                 if (hasUpdate) {
                     body.append("\n\n").append(vi
                         ? "Mở Morphe Manager và cập nhật nguồn bản vá KazeXor để patch lại bản mới nhất."
-                        : "Open Morphe Manager and refresh KazeXor Patches to re-patch with the newest release.");
+                        : AuroraI18n.zhCnOr(uiLang,
+                            "打开 Morphe Manager，刷新 KazeXor 补丁源，然后重新修补到最新版本。",
+                            "Open Morphe Manager and refresh KazeXor Patches to re-patch with the newest release."));
                 }
 
                 AuroraComponents.showGlassMessageModal(activity, brand,
                     title, sub, body.toString().trim(), false,
-                    vi ? "Mở GitHub Releases" : "Open GitHub Releases",
+                    vi ? "Mở GitHub Releases"
+                        : AuroraI18n.zhCnOr(uiLang, "打开 GitHub Releases", "Open GitHub Releases"),
                     () -> AuroraDiagnosticReport.openHttpsUrl(activity, OFFICIAL_RELEASES_URL, uiLang),
                     null, null,
-                    vi ? "Đóng" : "Close", null);
+                    vi ? "Đóng" : AuroraI18n.zhCnOr(uiLang, "关闭", "Close"), null);
             });
         }, "AuroraUpdateRadar");
         worker.setDaemon(true);
