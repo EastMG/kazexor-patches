@@ -1,3 +1,10 @@
+## [1.160.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.1...v1.160.1-dev.2) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* credit and quarantine two launcher edits and verify the 85-patch catalog ([25c1d9b](https://github.com/k4z3x0r/kazexor-patches/commit/25c1d9b861767b5df2b23eefda3dd6c49ed55439))
+* narrow the Morphe catalog and quarantine unverified patches ([214b85f](https://github.com/k4z3x0r/kazexor-patches/commit/214b85f9e482b3dabde08234aa21ef4fcf1ee667))
+
 ## [1.160.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0...v1.160.1-dev.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
