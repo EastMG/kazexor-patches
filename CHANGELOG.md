@@ -1,3 +1,18 @@
+## [1.164.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.13...v1.164.0-dev.14) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** read friends from the per-account friend table ([820e61e](https://github.com/k4z3x0r/kazexor-patches/commit/820e61e63df2918027df1d579b0b3752b8733d35))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa thông báo xóa kết bạn đếm 0 bạn bè
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/NOTICE)
+
 ## [1.164.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.12...v1.164.0-dev.13) (2026-12-25)
 
 ### 🐛 Bug Fixes
