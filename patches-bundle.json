@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T15:28:23",
-  "description": "## [1.164.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.5...v1.164.0-dev.6) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** keep the composer mic icon full size under liquid glass ([f7279db](https://github.com/k4z3x0r/kazexor-patches/commit/f7279dbbb10182ac99b6542a905861757506d95a))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.6/patches-1.164.0-dev.6.mpp",
+  "created_at": "2026-12-25T15:58:27",
+  "description": "## [1.164.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.6...v1.164.0-dev.7) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** add block-calls to the chat menu and accept MicroG-RE maps ([2a43a41](https://github.com/k4z3x0r/kazexor-patches/commit/2a43a41155b49257c249ea5d45481213a3d1d3ee))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.7/patches-1.164.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.6"
+  "version": "1.164.0-dev.7"
 }
