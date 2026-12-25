@@ -794,6 +794,11 @@ public final class ChatScreenGlass {
             for (View view : views) {
                 if (view == null || !(view.getLayoutParams() instanceof LinearLayout.LayoutParams params)) continue;
                 int compact = Math.round(40f * view.getResources().getDisplayMetrics().density);
+                // Zalo pads the mic wider than the others; narrowing past the padding shrinks its icon.
+                if (view instanceof android.widget.ImageView image && image.getDrawable() != null) {
+                    compact = Math.max(compact, view.getPaddingLeft() + view.getPaddingRight()
+                        + image.getDrawable().getIntrinsicWidth());
+                }
                 Width previous = widths.get(view);
                 boolean owned = previous != null && previous.params == params && previous.compact == params.width;
                 if (params.width == compact) {

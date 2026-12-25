@@ -299,6 +299,23 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertEquals(-3f, send.getTranslationX(), 0f);
     }
 
+    /** A padded mic narrowed to 40dp would have almost no room left for its icon. */
+    @Test
+    public void composerActionsKeepRoomForPaddedIcons() {
+        ImageView voice = new ImageView(activity);
+        ColorDrawable icon = new ColorDrawable(0xFFFFFFFF) {
+            @Override public int getIntrinsicWidth() { return 72; }
+        };
+        voice.setImageDrawable(icon);
+        voice.setPadding(51, 0, 51, 0);
+        voice.setLayoutParams(new LinearLayout.LayoutParams(400, 60));
+
+        new ChatScreenGlass.ComposerActionStyle().compact(voice);
+
+        int room = voice.getLayoutParams().width - voice.getPaddingLeft() - voice.getPaddingRight();
+        assertTrue("icon squeezed to " + room + "px", room >= 72);
+    }
+
     @Test
     public void composerActionsDoNotUndoHostRebinding() {
         View button = new View(activity);
