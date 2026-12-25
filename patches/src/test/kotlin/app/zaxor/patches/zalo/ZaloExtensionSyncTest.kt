@@ -171,6 +171,13 @@ class ZaloExtensionSyncTest {
             "readableChatResumePatch",
             "readableMentionJumpPatch",
             "readablePhotoSelectionCountPatch",
+            // Off since the default review: legal, battery or heavy UI impact.
+            "customAppIconPatch",
+            "zaloProtectedChatFreedomPatch",
+            "zaloPureJavaCallRecorderPatch",
+            "zaloPrismGlassAgslChromePatch",
+            "zaloFastPushAcceleratorPatch",
+            "zaloZeroTelemetryTrackersBlockerPatch",
         )
         val patchDeclRe = Regex("""val\s+(\w+)\s*=\s*patch\s*\(([\s\S]*?)\)\s*\{""")
         val nameRe = Regex("""name\s*=\s*"([^"]+)"""")
