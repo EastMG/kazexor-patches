@@ -1,3 +1,18 @@
+## [1.164.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.12...v1.164.0-dev.13) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** retry and explain failed friend list reads ([64ae617](https://github.com/k4z3x0r/kazexor-patches/commit/64ae617cda9467bb18f41fa33f1444a12883071a))
+
+
+### Tiếng Việt
+
+* **zalo:** Lịch sử xóa kết bạn đọc lại danh sách khi mở và báo lý do nếu không đọc được
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/NOTICE)
+
 ## [1.164.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.11...v1.164.0-dev.12) (2026-12-25)
 
 ### 🐛 Bug Fixes
