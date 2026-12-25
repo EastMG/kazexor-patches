@@ -1,3 +1,20 @@
+## [1.164.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.10...v1.164.0-dev.11) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** unfriend alerts, name variable in slash snippets, warm and cool call presets ([eb8340e](https://github.com/k4z3x0r/kazexor-patches/commit/eb8340eedb721ea0b14eb1a24933226a5d995cb3))
+
+
+### Tiếng Việt
+
+* **zalo:** Thông báo khi một người không còn trong danh sách bạn bè, có lịch sử trong Aurora Hub (tắt sẵn)
+* **zalo:** Lệnh / hỗ trợ {name} hoặc {ten} để điền tên người đang chat
+* **zalo:** Thêm tông màu ấm và lạnh cho camera gọi video
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/NOTICE)
+
 ## [1.164.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.9...v1.164.0-dev.10) (2026-12-25)
 
 ### ✨ New Features
