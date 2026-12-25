@@ -1,3 +1,20 @@
+## [1.164.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.9...v1.164.0-dev.10) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** per-chat translation language, per-group switch off, fuller settings backup ([7f96453](https://github.com/k4z3x0r/kazexor-patches/commit/7f96453495a047e4fe87ee611c115f0a46ab7841))
+
+
+### Tiếng Việt
+
+* **zalo:** Dịch tin nhắn nhớ ngôn ngữ theo từng cuộc trò chuyện
+* **zalo:** Nhấn giữ tiêu đề nhóm trong Aurora Hub để tắt riêng nhóm đó
+* **zalo:** Sao lưu cài đặt giữ thêm công tắc Voice DSP, trả lời tự động theo giờ yên lặng, danh sách ghi âm, tab hộp thư
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/NOTICE)
+
 ## [1.164.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.8...v1.164.0-dev.9) (2026-12-25)
 
 ### ✨ New Features
