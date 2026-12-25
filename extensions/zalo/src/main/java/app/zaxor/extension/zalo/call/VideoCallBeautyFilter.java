@@ -70,6 +70,8 @@ public final class VideoCallBeautyFilter {
     public static final int PRESET_SOFT_AIRBRUSH = 4;
     public static final int PRESET_SUBTLE_CLEAN = 5;
     public static final int PRESET_TIKTOK_STUDIO = 6;
+    public static final int PRESET_WARM_TONE = 7;
+    public static final int PRESET_COOL_TONE = 8;
 
     /** { smooth, bright, rosy, warmth, clarity } in 0..100 (warmth 50 = neutral). */
     static final int[][] PRESETS = {
@@ -80,6 +82,8 @@ public final class VideoCallBeautyFilter {
         { 90, 40, 24, 52, 34 }, // Soft Airbrush
         { 32, 18, 10, 52, 50 }, // Subtle Clean
         { 96, 48, 30, 52, 56 }, // TikTok Studio
+        { 40, 26, 14, 82, 40 }, // Warm tone
+        { 40, 26, 14, 18, 40 }, // Cool tone
     };
 
     public static final int DEFAULT_PRESET = PRESET_NATURAL_SILK;
@@ -395,6 +399,8 @@ public final class VideoCallBeautyFilter {
             case PRESET_SOFT_AIRBRUSH: return vi ? "M\u1ecbn t\u1ed1i \u0111a" : "Soft Airbrush";
             case PRESET_SUBTLE_CLEAN: return vi ? "S\u00e1ng nh\u1eb9 HD" : "Subtle Clean";
             case PRESET_TIKTOK_STUDIO: return "TikTok Studio";
+            case PRESET_WARM_TONE: return vi ? "T\u00f4ng \u1ea5m" : "Warm";
+            case PRESET_COOL_TONE: return vi ? "T\u00f4ng l\u1ea1nh" : "Cool";
             default: return vi ? "T\u00f9y ch\u1ec9nh" : "Custom";
         }
     }

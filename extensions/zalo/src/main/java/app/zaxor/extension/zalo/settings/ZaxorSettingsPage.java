@@ -954,6 +954,30 @@ public final class ZaxorSettingsPage {
             ZaloUi.setRowNote(ZaloUi.rowTitle(ghostRow), ghostLabel, ghostNote, darkMode);
             SettingsSearch.tagKeywords(ghostRow, "ghost stealth privacy incognito an danh 1 cham tat ca rieng tu");
         }
+        if (app.zaxor.extension.zalo.buglog.ZaxorLog.isAvailable()) {
+            LinearLayout friendGroup = ZaloUi.linkedRows(list, context, darkMode);
+            String friendLabel = vietnamese ? "Thông báo xóa kết bạn" : "Unfriend alerts";
+            View friendRow = ZaloUi.toggleRow(friendGroup, context, friendLabel, "info",
+                app.zaxor.extension.zalo.privacy.UnfriendDetector.isEnabled(context), darkMode,
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.UNFRIEND_ALERT, checked).apply();
+                    Context appContext = context.getApplicationContext();
+                    if (checked) SETTINGS_BG.execute(() -> app.zaxor.extension.zalo.privacy.UnfriendDetector.check(appContext));
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(friendRow), friendLabel, vietnamese
+                ? "So danh sách bạn bè trên máy khi mở Zalo. Tên mất khỏi danh sách có thể do họ hoặc do bạn xóa"
+                : "Compares the on-device friend list when Zalo opens. A removal may be theirs or yours", darkMode);
+            SettingsSearch.tagKeywords(friendRow, "unfriend xoa ket ban thong bao");
+            String historyTitle = vietnamese ? "Lịch sử xóa kết bạn" : "Unfriend history";
+            View historyRow = ZaloUi.row(context, historyTitle, ZaloUi.zdsIcon(context, "history", darkMode),
+                true, darkMode, null);
+            historyRow.setOnClickListener(v -> new android.app.AlertDialog.Builder(context)
+                .setTitle(historyTitle)
+                .setMessage(app.zaxor.extension.zalo.privacy.UnfriendDetector.history(context, vietnamese))
+                .setPositiveButton(android.R.string.ok, null).show());
+            SettingsSearch.tagKeywords(historyRow, "unfriend history lich su xoa ket ban");
+            friendGroup.addView(historyRow);
+        }
         if ((features3 & FEATURE3_RECALLED_MESSAGE_VAULT) != 0) {
             LinearLayout recallGroup = ZaloUi.linkedRows(list, context, darkMode);
             String recallLabel = vietnamese ? "L\u01b0u tin nh\u1eafn \u0111\u00e3 thu h\u1ed3i" : "Keep recalled messages";
