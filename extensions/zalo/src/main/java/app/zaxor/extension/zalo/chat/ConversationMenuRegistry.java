@@ -505,7 +505,10 @@ public final class ConversationMenuRegistry {
                 if (isChatTagsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.ChatTags", "registerMenuContributor");
                 if (isChatPeekPreviewPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.ChatPeekPreview", "registerConversationMenu");
                 if (isOfficialAccountsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.OfficialAccounts", "registerConversationMenu");
-                if (isCallRecordingPatchApplied()) tryRegister("app.zaxor.extension.zalo.call.RecordingLibrary", "registerConversationMenu");
+                if (isCallRecordingPatchApplied()) {
+                    tryRegister("app.zaxor.extension.zalo.call.RecordingLibrary", "registerConversationMenu");
+                    tryRegister("app.zaxor.extension.zalo.call.SmartCallShield", "registerConversationMenu");
+                }
                 if (isChatMediaPurgerPatchApplied()) tryRegister("app.zaxor.extension.zalo.media.ChatMediaPurger", "registerConversationMenu");
             } finally {
                 defaultsRegistered = true;
