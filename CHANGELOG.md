@@ -1,3 +1,18 @@
+## [1.164.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.7...v1.164.0-dev.8) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** bilingual update dialog, prompt only for releases that change Zalo ([4729ac7](https://github.com/k4z3x0r/kazexor-patches/commit/4729ac78243bc002c5bca9463d83ae854f049bf3))
+
+
+### Tiếng Việt
+
+* **zalo:** Thông báo cập nhật hiện tiếng Việt trước, chỉ nhắc khi bản mới có thay đổi cho Zalo
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/NOTICE)
+
 ## [1.164.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.6...v1.164.0-dev.7) (2026-12-25)
 
 ### 🐛 Bug Fixes
