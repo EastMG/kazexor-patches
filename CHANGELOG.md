@@ -1,3 +1,18 @@
+## [1.164.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.16...v1.164.0-dev.17) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** log why a message menu tap is dropped ([4c9edd6](https://github.com/k4z3x0r/kazexor-patches/commit/4c9edd66ebb8b767b7e965d0d03c81f29e8e6005))
+
+
+### Tiếng Việt
+
+* **zalo:** Ghi nhật ký chẩn đoán khi bấm mục menu tin nhắn không có phản hồi
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/NOTICE)
+
 ## [1.164.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.15...v1.164.0-dev.16) (2026-12-25)
 
 ### ✨ New Features
