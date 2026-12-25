@@ -1,3 +1,15 @@
+## [1.164.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.4...v1.164.0-dev.5) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep a refused settings switch drawn as off ([16ea443](https://github.com/k4z3x0r/kazexor-patches/commit/16ea4430b09e4309ba56900eccaaee587625ee65))
+* **zalo:** stop Ghost Mode from enabling hidden story views on exit ([359cfb9](https://github.com/k4z3x0r/kazexor-patches/commit/359cfb9247fbd26820388a06181e88c538ed83a0))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/NOTICE)
+
 ## [1.164.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.3...v1.164.0-dev.4) (2026-12-25)
 
 ### ✨ New Features
