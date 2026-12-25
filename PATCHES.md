@@ -198,7 +198,7 @@
 
 <img src="https://publicmetadata.co.uk/com.zing.zalo" width="48" height="48" alt="">
 
-**Supported versions:** `26.12.01` `experimental 26.12.02`
+**Supported versions:** `26.12.01` `experimental 26.12.02` `experimental 26.12.02.r1`
 
 | Patch | Details |
 |---|---|

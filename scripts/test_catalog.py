@@ -73,10 +73,16 @@ class CatalogTests(unittest.TestCase):
                 if extra:
                     self.assertIn(patch["name"], preview_contract.PREVIEW_SELECTIONS)
                     self.assertEqual(patch["default"], patch["name"] in preview_contract.DEFAULT_PREVIEW_SELECTIONS)
-                    preview, = extra
+                    preview = extra[0]
                     self.assertEqual((preview["version"], preview["minSdk"], preview["isExperimental"]),
                                      ("26.12.02", 29, True))
                     self.assertEqual(preview["versionCodes"], {"ARM64_V8A": 261202903})
+                    if len(extra) > 1:
+                        self.assertEqual(len(extra), 2)
+                        r1 = extra[1]
+                        self.assertEqual((r1["version"], r1["minSdk"], r1["isExperimental"]),
+                                         ("26.12.02.r1", 24, True))
+                        self.assertEqual(r1["versionCodes"], {"ARM64_V8A": 261202911})
                     preview_zalo.add(patch["name"])
             if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops", "Locket Profile Contact Mask",
                                  "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size", "Locket Photo Upload Size"}:

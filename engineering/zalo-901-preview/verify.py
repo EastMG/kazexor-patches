@@ -15,6 +15,7 @@ UI_SELECTIONS = {
 }
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
+R1_PREVIEW_TARGET = ("26.12.02.r1", 24, True, {"ARM64_V8A": 261202911})
 DEFAULT_PREVIEW_SELECTIONS = {
     "1-Tap Master Ghost Mode & Stealth Receipts",
     "1-Tap Media, Story Saver & Expired Media",
@@ -180,7 +181,7 @@ def verify_catalog(catalog, *, require_preview=False):
             raise ValueError(f"Unexpected stable Zalo target for {name}")
         if preview:
             actual = [(t["version"], t["minSdk"], t["isExperimental"], t.get("versionCodes")) for t in preview]
-            if actual != [PREVIEW_TARGET]:
+            if actual not in ([PREVIEW_TARGET], [PREVIEW_TARGET, R1_PREVIEW_TARGET]):
                 raise ValueError(f"Invalid preview target: {name}")
             preview_names.add(name)
     # The checked-in release snapshot may predate the port; a fresh bundle must
