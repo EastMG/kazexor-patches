@@ -1,3 +1,14 @@
+## [1.164.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.3...v1.164.0-dev.4) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** add 26.12.02.r1 (261202911) target across all 85 patches ([ffdd1a9](https://github.com/k4z3x0r/kazexor-patches/commit/ffdd1a973db067e8f11caf278ed57f8128a24a73))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/NOTICE)
+
 ## [1.164.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.2...v1.164.0-dev.3) (2026-12-25)
 
 ### 🐛 Bug Fixes
