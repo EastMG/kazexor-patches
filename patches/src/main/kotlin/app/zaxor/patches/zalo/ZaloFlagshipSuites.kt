@@ -103,7 +103,7 @@ val zaloRecentsBlurNotifShieldPatch = patch(
 val zaloProtectedChatFreedomPatch = patch(
     name = "Protected Chat Screenshot & Copy Freedom",
     description = "Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("01 · Security & Privacy")
@@ -237,7 +237,7 @@ val zaloHiddenChatShieldSuitePatch = patch(
 val zaloPureJavaCallRecorderPatch = patch(
     name = "Pure-Java 1:1 & Group Voice/Video Call Recorder",
     description = "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("02 · Calls & Media")
@@ -639,7 +639,7 @@ val zaloCustomReactionsThanosDeletePatch = patch(
 val zaloPrismGlassAgslChromePatch = patch(
     name = "PrismGlass AGSL Nav Dock, Chat & Context Menu",
     description = "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("04 · Appearance & Layout")
@@ -809,7 +809,7 @@ val zaloContactsGridFocusReaderMusicPatch = patch(
 val zaloFastPushAcceleratorPatch = patch(
     name = "Non-Root Fast Push Accelerator & Keep-Alive",
     description = "Optional FCM wake budget, bounded reconnect delay, and a separately controlled Keep-Alive service.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("05 · Notifications")
@@ -911,7 +911,7 @@ val zaloAdFreeInboxFeedZVideoPatch = patch(
 val zaloZeroTelemetryTrackersBlockerPatch = patch(
     name = "Zero-Telemetry, Background Trackers & QoS Blocker",
     description = "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("06 · Ads, Telemetry & System")

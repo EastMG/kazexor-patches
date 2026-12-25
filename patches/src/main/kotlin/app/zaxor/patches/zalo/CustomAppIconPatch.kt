@@ -158,7 +158,7 @@ private class CustomImages(
 val customAppIconPatch = patch(
     name = "Adaptive Launcher Icon Studio",
     description = "[15+ Presets] • 11 Adaptive Icons (incl. Black Classic & Black Inverted) + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
-    default = false,
+    default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("04 · Appearance & Layout")

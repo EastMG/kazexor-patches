@@ -17,6 +17,12 @@ UI_SELECTIONS = {
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
 R1_PREVIEW_TARGET = ("26.12.02.r1", 24, True, {"ARM64_V8A": 261202911})
 DEFAULT_PREVIEW_SELECTIONS = {
+    "Protected Chat Screenshot & Copy Freedom",
+    "Pure-Java 1:1 & Group Voice/Video Call Recorder",
+    "Adaptive Launcher Icon Studio",
+    "PrismGlass AGSL Nav Dock, Chat & Context Menu",
+    "Non-Root Fast Push Accelerator & Keep-Alive",
+    "Zero-Telemetry, Background Trackers & QoS Blocker",
     "1-Tap Master Ghost Mode & Stealth Receipts",
     "1-Tap Media, Story Saver & Expired Media",
     "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
@@ -84,16 +90,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Voice Note Mic Gain & Noise Gate DSP",
     "Zalo Core & Aurora Hub",
 }
-# Opt-in since the default review: legal, battery or heavy UI impact.
-OPT_IN_FLAGSHIPS = {
-    "Protected Chat Screenshot & Copy Freedom",
-    "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-    "Adaptive Launcher Icon Studio",
-    "PrismGlass AGSL Nav Dock, Chat & Context Menu",
-    "Non-Root Fast Push Accelerator & Keep-Alive",
-    "Zero-Telemetry, Background Trackers & QoS Blocker",
-}
-PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | OPT_IN_FLAGSHIPS | {
+PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
     "Wristwatch Video Speaker Routing",
     "Google Photos Picker Redirect",
     "Personal Maps SDK Credential",
@@ -170,7 +167,7 @@ def verify_catalog(catalog, *, require_preview=False):
         raise ValueError("Missing or duplicate Zalo research entries")
     opt_in = {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential", "True-Black OLED Static Theme",
               "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
-    if {p["name"] for p in zalo if not p["default"]} != (opt_in | OPT_IN_FLAGSHIPS | UI_SELECTIONS.keys()):
+    if {p["name"] for p in zalo if not p["default"]} != (opt_in | UI_SELECTIONS.keys()):
         raise ValueError("Unexpected Zalo defaults")
     preview_names = set()
     for patch in zalo:

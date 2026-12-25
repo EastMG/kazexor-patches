@@ -40,7 +40,7 @@ public class SelectionReviewTest {
             if (row.origin == SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED) modified++;
         }
         assertEquals(85, names.size());
-        assertEquals(66, recommended);
+        assertEquals(72, recommended);
         assertEquals(29, original);
         assertEquals(5, modified);
     }
