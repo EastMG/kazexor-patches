@@ -1,3 +1,18 @@
+## [1.164.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.15...v1.164.0-dev.16) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** apply Hub-controlled patches by default ([0b5400a](https://github.com/k4z3x0r/kazexor-patches/commit/0b5400a4bd234a013bf855dcdef390b2f2e2e572))
+
+
+### Tiếng Việt
+
+* **zalo:** Bật sẵn lại 6 bản vá điều khiển được trong Hub: chụp màn hình chat bảo vệ, ghi âm cuộc gọi, đổi biểu tượng app, thanh kính PrismGlass, tăng tốc thông báo, chặn theo dõi (mặc định từ 66 lên 72)
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/NOTICE)
+
 ## [1.164.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.14...v1.164.0-dev.15) (2026-12-25)
 
 ### ✨ New Features
