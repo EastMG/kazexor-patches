@@ -3601,6 +3601,24 @@ public final class ZaxorSettingsPage {
             hd.addView(badge);
             sectionBadges.add(badge);
             hd.setClickable(true);
+            hd.setOnLongClickListener(v -> {
+                ZaloUi.confirm(context, darkMode,
+                    vietnamese ? "Tắt cả nhóm này?" : "Turn off this group?",
+                    vietnamese ? "Chỉ tắt các công tắc trong nhóm này. Dữ liệu cá nhân được giữ nguyên."
+                        : "Switches off only this group's toggles. Personal data is kept.",
+                    vietnamese ? "Hủy" : "Cancel",
+                    vietnamese ? "Tắt nhóm" : "Turn off group",
+                    null,
+                    () -> {
+                        int turnedOff = 0;
+                        for (View row : sectionRows.get(idx)) turnedOff += uncheckAllSwitches(row);
+                        updateBadges.run();
+                        if (refreshHero != null) refreshHero.run();
+                        Toast.makeText(context, vietnamese ? "Đã tắt " + turnedOff + " công tắc"
+                            : "Turned off " + turnedOff + " switches", Toast.LENGTH_SHORT).show();
+                    });
+                return true;
+            });
             hd.setOnClickListener(v -> {
                 applySectionState.accept(idx, !expanded.get(idx));
                 updateBadges.run();

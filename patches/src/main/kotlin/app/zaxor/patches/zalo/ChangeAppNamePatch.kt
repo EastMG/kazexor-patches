@@ -15,7 +15,7 @@ import org.w3c.dom.Element
 @Suppress("unused")
 val changeAppNamePatch = patch(
     name = "Zalo custom app name",
-    description = "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
+    description = "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package (requires option)",
     default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)

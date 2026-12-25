@@ -278,7 +278,7 @@ internal fun setPersonalMapsCredential(manifest: Element, key: String) {
 @Suppress("unused")
 val labMaps = patch(
     name = "Personal Maps SDK Credential",
-    description = "Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK.",
+    description = "Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK. (requires option)",
     default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)

@@ -143,7 +143,7 @@ private val clonePackageResources = patch{
 @Suppress("unused")
 val clonePackagePatch = patch(
     name = "Side-by-side app clone",
-    description = "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo",
+    description = "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo (requires option)",
     default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

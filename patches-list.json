@@ -7038,7 +7038,7 @@
     },
     {
       "name": "Personal Maps SDK Credential",
-      "description": "Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK.",
+      "description": "Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK. (requires option)",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -8477,7 +8477,7 @@
     },
     {
       "name": "Side-by-side app clone",
-      "description": "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo",
+      "description": "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo (requires option)",
       "default": false,
       "category": "07 · Setup & Coexistence",
       "compatiblePackages": [
@@ -9907,7 +9907,7 @@
     },
     {
       "name": "Zalo custom app name",
-      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
+      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package (requires option)",
       "default": false,
       "category": "07 · Setup & Coexistence",
       "compatiblePackages": [

@@ -111,6 +111,10 @@ public final class SettingsBackup extends Fragment {
     private static Map<String, String> buildPortablePrefTypes() {
         Map<String, String> map = new HashMap<>();
         String[] boolKeys = {
+            ZaxorPrefs.AUTO_REPLY_LINK_QUIET,
+            ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_ONLY,
+            ZaxorPrefs.HIDE_NATIVE_INBOX_TABS,
+            ZaxorPrefs.VOICE_DSP_ENABLED,
             ZaxorPrefs.HIDE_TYPING,
             ZaxorPrefs.HIDE_VOICE_RECORDING,
             ZaxorPrefs.HIDE_READ_RECEIPTS,
