@@ -12,7 +12,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 import android.os.Bundle;
 import android.os.SystemClock;
 
@@ -20,7 +20,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.File;
+import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -36,6 +36,7 @@ import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
  * Compares Zalo's local friend flags ({@code contact_profile_5.isZaloFriend}) with the last
@@ -152,7 +153,7 @@ public final class UnfriendDetector {
         try {
             String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
             if (account == null || account.isEmpty()) return;
-            Map<String, String> current = readFriends(context, account);
+            Map<String, String> current = readFriends(account);
             // The account may have been switched while reading.
             if (current == null || !account.equals(ZaloEnv.currentAccount(Patch.BUG_LOG))) return;
             List<String> removed = apply(context, account, current);
@@ -162,31 +163,29 @@ public final class UnfriendDetector {
         }
     }
 
-    private static Map<String, String> readFriends(Context context, String account) {
-        File best = null;
-        for (String name : context.databaseList()) {
-            if (name.endsWith("-journal") || name.endsWith("-wal") || name.endsWith("-shm")) continue;
-            File file = context.getDatabasePath(name);
-            boolean own = name.contains(account);
-            if (best != null && best.getName().contains(account) && !own) continue;
-            if (best != null && own == best.getName().contains(account) && file.lastModified() <= best.lastModified()) continue;
-            try (SQLiteDatabase db = SQLiteDatabase.openDatabase(file.getPath(), null, SQLiteDatabase.OPEN_READONLY);
-                 Cursor table = db.rawQuery("select 1 from sqlite_master where type='table' and name='contact_profile_5'", null)) {
-                if (table.moveToFirst()) best = file;
-            } catch (RuntimeException ignored) {
-                // Not a database this app can read.
+    /**
+     * Reads through Zalo's own helper ({@code wa7.I4()} in 26.12.02.r1): a second connection to the
+     * same file fails with SQLITE_IOERR. Never close this database, Zalo owns it.
+     */
+    private static Map<String, String> readFriends(String account) {
+        try {
+            Class<?> helperClass = ZaloReflectCache.findClass("wa7");
+            Method getter = helperClass == null ? null : ZaloReflectCache.findPublicMethod(helperClass, "I4");
+            Object helper = getter == null ? null : getter.invoke(null);
+            if (!(helper instanceof SQLiteOpenHelper)) return null;
+            Map<String, String> friends = new HashMap<>();
+            try (Cursor rows = ((SQLiteOpenHelper) helper).getReadableDatabase()
+                    .rawQuery("select uid, dpn from contact_profile_5 where isZaloFriend = 1", null)) {
+                while (rows.moveToNext()) {
+                    String uid = rows.getString(0);
+                    if (uid != null && !uid.equals(account)) friends.put(uid, rows.getString(1) == null ? "" : rows.getString(1));
+                }
             }
+            return friends;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.BUG_LOG, TAG, "friend table unavailable", failure);
+            return null;
         }
-        if (best == null) return null;
-        Map<String, String> friends = new HashMap<>();
-        try (SQLiteDatabase db = SQLiteDatabase.openDatabase(best.getPath(), null, SQLiteDatabase.OPEN_READONLY);
-             Cursor rows = db.rawQuery("select uid, dpn from contact_profile_5 where isZaloFriend = 1", null)) {
-            while (rows.moveToNext()) {
-                String uid = rows.getString(0);
-                if (uid != null && !uid.equals(account)) friends.put(uid, rows.getString(1) == null ? "" : rows.getString(1));
-            }
-        }
-        return friends;
     }
 
     private static void notifyRemoved(Context context, List<String> names) {
