@@ -12,6 +12,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -128,6 +129,14 @@ public final class UnfriendDetector {
         return names;
     }
 
+    /** This account's friend table. A single unmatched table is used, several are ambiguous. */
+    static String friendTable(List<String> tables, String account) {
+        for (String table : tables) {
+            if (table.equals("contact_profile_friend_" + account)) return table;
+        }
+        return tables.size() == 1 ? tables.get(0) : null;
+    }
+
     /** Text for the Hub dialog. */
     public static String history(Context context, boolean vi) {
         String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
@@ -178,9 +187,17 @@ public final class UnfriendDetector {
             if (!(helper instanceof SQLiteOpenHelper)) {
                 throw new ReflectiveOperationException("wa7.I4 " + (helperClass == null ? "class" : getter == null ? "method" : "value") + " missing");
             }
+            SQLiteDatabase database = ((SQLiteOpenHelper) helper).getReadableDatabase();
+            List<String> tables = new ArrayList<>();
+            try (Cursor names = database.rawQuery(
+                    "select name from sqlite_master where type='table' and name like 'contact_profile_friend_%'", null)) {
+                while (names.moveToNext()) tables.add(names.getString(0));
+            }
+            String table = friendTable(tables, account);
+            if (table == null) throw new ReflectiveOperationException(tables.size() + " friend tables, none for this account");
             Map<String, String> friends = new HashMap<>();
-            try (Cursor rows = ((SQLiteOpenHelper) helper).getReadableDatabase()
-                    .rawQuery("select uid, dpn from contact_profile_5 where isZaloFriend = 1", null)) {
+            try (Cursor rows = database.rawQuery(
+                    "select uid, dpn from \"" + table + "\" where ifnull(isZaloFriend, 1) != 0", null)) {
                 while (rows.moveToNext()) {
                     String uid = rows.getString(0);
                     if (uid != null && !uid.equals(account)) friends.put(uid, rows.getString(1) == null ? "" : rows.getString(1));

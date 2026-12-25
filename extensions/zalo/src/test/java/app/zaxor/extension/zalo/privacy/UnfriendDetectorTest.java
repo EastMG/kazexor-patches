@@ -44,4 +44,12 @@ public class UnfriendDetectorTest {
         assertTrue(UnfriendDetector.apply(context, "a", friends(0, 9)).isEmpty());
         assertTrue(UnfriendDetector.apply(context, "b", friends(20, 30)).isEmpty());
     }
+
+    @Test public void picksOnlyThisAccountsFriendTable() {
+        List<String> two = java.util.Arrays.asList("contact_profile_friend_1", "contact_profile_friend_2");
+        assertEquals("contact_profile_friend_2", UnfriendDetector.friendTable(two, "2"));
+        assertNull(UnfriendDetector.friendTable(two, "3"));
+        assertEquals("contact_profile_friend_x", UnfriendDetector.friendTable(
+            java.util.Collections.singletonList("contact_profile_friend_x"), "3"));
+    }
 }
