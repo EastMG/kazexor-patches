@@ -80,6 +80,8 @@ try {
             "python scripts/bytecode_safety_gate.py --strict",
             "python scripts/provenance_attribution_gate.py --root . --strict"
         )
+        # Windows PowerShell 5.1 turns native stderr into a terminating error under Stop.
+        $ErrorActionPreference = "Continue"
         foreach ($cmd in $gates) {
             $out = Invoke-Expression "$cmd 2>&1"
             if ($LASTEXITCODE -ne 0) {
