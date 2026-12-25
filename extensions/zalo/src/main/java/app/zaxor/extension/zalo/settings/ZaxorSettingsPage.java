@@ -971,10 +971,19 @@ public final class ZaxorSettingsPage {
             String historyTitle = vietnamese ? "Lịch sử xóa kết bạn" : "Unfriend history";
             View historyRow = ZaloUi.row(context, historyTitle, ZaloUi.zdsIcon(context, "history", darkMode),
                 true, darkMode, null);
-            historyRow.setOnClickListener(v -> new android.app.AlertDialog.Builder(context)
-                .setTitle(historyTitle)
-                .setMessage(app.zaxor.extension.zalo.privacy.UnfriendDetector.history(context, vietnamese))
-                .setPositiveButton(android.R.string.ok, null).show());
+            historyRow.setOnClickListener(v -> {
+                Context appContext = context.getApplicationContext();
+                SETTINGS_BG.execute(() -> {
+                    String error = app.zaxor.extension.zalo.privacy.UnfriendDetector.check(appContext);
+                    String text = app.zaxor.extension.zalo.privacy.UnfriendDetector.history(appContext, vietnamese)
+                        + (error == null ? "" : (vietnamese ? "\n\nKhông đọc được: " : "\n\nRead failed: ") + error);
+                    v.post(() -> {
+                        if (v.isAttachedToWindow()) new android.app.AlertDialog.Builder(context)
+                            .setTitle(historyTitle).setMessage(text)
+                            .setPositiveButton(android.R.string.ok, null).show();
+                    });
+                });
+            });
             SettingsSearch.tagKeywords(historyRow, "unfriend history lich su xoa ket ban");
             friendGroup.addView(historyRow);
         }

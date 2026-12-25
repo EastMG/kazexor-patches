@@ -65,7 +65,8 @@ public final class UnfriendDetector {
                 if (!isEnabled(activity)) return;
                 lastCheckMs = now;
                 Context app = activity.getApplicationContext();
-                WORKER.execute(() -> check(app));
+                // A failed read (account not loaded yet, say) retries on the next resume.
+                WORKER.execute(() -> { if (check(app) != null) lastCheckMs = 0; });
             }
             @Override public void onActivityCreated(Activity activity, Bundle state) { }
             @Override public void onActivityStarted(Activity activity) { }
@@ -148,18 +149,21 @@ public final class UnfriendDetector {
         return text.toString();
     }
 
-    /** Reads the friend list now; call off the main thread. */
-    public static void check(Context context) {
+    /** Reads the friend list now; call off the main thread. Returns why it failed, or null. */
+    public static String check(Context context) {
         try {
             String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
-            if (account == null || account.isEmpty()) return;
+            if (account == null || account.isEmpty()) return "no account";
             Map<String, String> current = readFriends(account);
             // The account may have been switched while reading.
-            if (current == null || !account.equals(ZaloEnv.currentAccount(Patch.BUG_LOG))) return;
+            if (!account.equals(ZaloEnv.currentAccount(Patch.BUG_LOG))) return "account changed";
             List<String> removed = apply(context, account, current);
             if (!removed.isEmpty()) notifyRemoved(context, removed);
-        } catch (RuntimeException failure) {
+            return null;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             ZaxorLog.swallowedOnce(Patch.BUG_LOG, TAG, "friend check failed", failure);
+            Throwable cause = failure.getCause() != null ? failure.getCause() : failure;
+            return cause.getClass().getSimpleName() + ": " + cause.getMessage();
         }
     }
 
@@ -167,12 +171,13 @@ public final class UnfriendDetector {
      * Reads through Zalo's own helper ({@code wa7.I4()} in 26.12.02.r1): a second connection to the
      * same file fails with SQLITE_IOERR. Never close this database, Zalo owns it.
      */
-    private static Map<String, String> readFriends(String account) {
-        try {
+    private static Map<String, String> readFriends(String account) throws ReflectiveOperationException {
             Class<?> helperClass = ZaloReflectCache.findClass("wa7");
             Method getter = helperClass == null ? null : ZaloReflectCache.findPublicMethod(helperClass, "I4");
             Object helper = getter == null ? null : getter.invoke(null);
-            if (!(helper instanceof SQLiteOpenHelper)) return null;
+            if (!(helper instanceof SQLiteOpenHelper)) {
+                throw new ReflectiveOperationException("wa7.I4 " + (helperClass == null ? "class" : getter == null ? "method" : "value") + " missing");
+            }
             Map<String, String> friends = new HashMap<>();
             try (Cursor rows = ((SQLiteOpenHelper) helper).getReadableDatabase()
                     .rawQuery("select uid, dpn from contact_profile_5 where isZaloFriend = 1", null)) {
@@ -182,10 +187,6 @@ public final class UnfriendDetector {
                 }
             }
             return friends;
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
-            ZaxorLog.swallowedOnce(Patch.BUG_LOG, TAG, "friend table unavailable", failure);
-            return null;
-        }
     }
 
     private static void notifyRemoved(Context context, List<String> names) {
