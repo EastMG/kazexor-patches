@@ -53,8 +53,14 @@ public final class MessageMenuRegistry {
         }
 
         boolean matches(Object candidate, Object chatSession, String activeAccount) {
-            return candidate != null && chatSession != null && candidate == message.get()
-                && chatSession == session.get() && knownAccount(account) && account.equals(activeAccount);
+            return mismatch(candidate, chatSession, activeAccount) == null;
+        }
+
+        /** Names the failed check only, never the message or account. */
+        String mismatch(Object candidate, Object chatSession, String activeAccount) {
+            if (candidate == null || candidate != message.get()) return "message";
+            if (chatSession == null || chatSession != session.get()) return "session";
+            return knownAccount(account) && account.equals(activeAccount) ? null : "account";
         }
     }
 
@@ -187,7 +193,15 @@ public final class MessageMenuRegistry {
                 scope = SCOPED_MENUS.remove(menuView);
             }
             // Consume our IDs only; a stale item must never reach native action dispatch.
-            if (scope == null || !scope.matches(message, session, ZaloEnv.currentAccount(Patch.CORE))) return true;
+            String stale = scope == null ? "no scope"
+                : scope.mismatch(message, session, ZaloEnv.currentAccount(Patch.CORE));
+            // shortcut: logcat trace for the dead translate item; drop once its cause is fixed.
+            android.util.Log.w("ZaxorMenu", "tap id=" + Integer.toHexString(itemId) + " drop=" + stale);
+            if (stale != null) {
+                ZaxorLog.swallowedOnce(Patch.CORE, TAG, "menu tap dropped: " + stale,
+                    new IllegalStateException(stale));
+                return true;
+            }
         }
         return handleClick(menuView, itemId, message, session) || scoped;
     }
@@ -204,6 +218,10 @@ public final class MessageMenuRegistry {
             for (Contributor contributor : CONTRIBUTORS) {
                 try {
                     if (contributor.handleClick(itemId, menuView, context, message, chatSession)) {
+                        android.util.Log.w("ZaxorMenu", "handled id=" + Integer.toHexString(itemId)
+                            + " account=" + knownAccount(ZaloEnv.currentAccount(Patch.CORE))
+                            + " activity=" + (ZaloEnv.topActivity(context) != null)
+                            + " text=" + (extractText(message) != null));
                         return true;
                     }
                 } catch (Throwable failure) {
