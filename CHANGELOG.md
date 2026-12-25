@@ -1,3 +1,20 @@
+## [1.164.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.14...v1.164.0-dev.15) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** hide online dots, collapse chat header buttons, OSM location picker ([6be3d77](https://github.com/k4z3x0r/kazexor-patches/commit/6be3d77845e83a95aeca9207e5842c776c294db0))
+
+
+### Tiếng Việt
+
+* **zalo:** Thêm công tắc ẩn chấm xanh đang hoạt động trên ảnh đại diện (tắt sẵn)
+* **zalo:** Thêm công tắc thu gọn nút trên đầu khung chat, chỉ giữ nút ⋮ (tắt sẵn)
+* **zalo:** Màn chia sẻ vị trí có nút Bản đồ OSM để chọn điểm hoặc nhập toạ độ và chép link
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/NOTICE)
+
 ## [1.164.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.13...v1.164.0-dev.14) (2026-12-25)
 
 ### 🐛 Bug Fixes
