@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T16:22:47",
-  "description": "## [1.164.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.7...v1.164.0-dev.8) (2026-12-25)\n\n### ✨ New Features\n\n* **zalo:** bilingual update dialog, prompt only for releases that change Zalo ([4729ac7](https://github.com/k4z3x0r/kazexor-patches/commit/4729ac78243bc002c5bca9463d83ae854f049bf3))\n\n\n### Tiếng Việt\n\n* **zalo:** Thông báo cập nhật hiện tiếng Việt trước, chỉ nhắc khi bản mới có thay đổi cho Zalo\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.8/patches-1.164.0-dev.8.mpp",
+  "created_at": "2026-12-25T17:04:53",
+  "description": "## [1.164.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.8...v1.164.0-dev.9) (2026-12-25)\n\n### ✨ New Features\n\n* **zalo:** make six heavy or sensitive patches opt-in and regroup into eight categories ([b3de049](https://github.com/k4z3x0r/kazexor-patches/commit/b3de04989a0f4097c6865696636ff786e6aa6342))\n\n\n### Tiếng Việt\n\n* **zalo:** Tắt mặc định 6 bản vá nhạy cảm hoặc nặng, gom còn 8 nhóm, giữ nguyên tên 85 bản vá\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.9/patches-1.164.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.8"
+  "version": "1.164.0-dev.9"
 }
