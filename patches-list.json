@@ -257,7 +257,7 @@
       "name": "5x2 Contacts Grid, Focus Reader & Profile MP3 Music",
       "description": "Expands search recent contacts to a dense 5x2 grid, adds distraction-free Chat Focus Reader mode, and restores Profile MP3 Music.",
       "default": true,
-      "category": "05 · Layout & Declutter",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -471,7 +471,7 @@
       "name": "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
       "description": "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
       "default": true,
-      "category": "07 · Ads & Telemetry",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -553,8 +553,8 @@
     {
       "name": "Adaptive Launcher Icon Studio",
       "description": "[15+ Presets] • 11 Adaptive Icons (incl. Black Classic & Black Inverted) + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
-      "default": true,
-      "category": "04 · Appearance",
+      "default": false,
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -1032,7 +1032,7 @@
       "name": "Bottom Navigation Customizer & Minimal Top Bar",
       "description": "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
       "default": true,
-      "category": "05 · Layout & Declutter",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -1460,7 +1460,7 @@
       "name": "Clean Search, Private DNS & Block Update/Rating Nags",
       "description": "Removes OA promos from global search, bypasses built-in DoH so Android Private DNS / AdGuard work, and blocks rating & update popups.",
       "default": true,
-      "category": "07 · Ads & Telemetry",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -1770,7 +1770,7 @@
       "name": "Custom & Per-Contact Notification Ringtones",
       "description": "Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection.",
       "default": true,
-      "category": "06 · Notifications",
+      "category": "05 · Notifications",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -1957,7 +1957,7 @@
       "name": "Custom Wallpaper, Typeface, Font Scale & Timestamps",
       "description": "Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%.",
       "default": true,
-      "category": "04 · Appearance",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -2438,7 +2438,7 @@
       "name": "Dynamic Accent Colors, Bubble Text & Avatar Comet",
       "description": "Personalizes header gradients, dynamic accent themes, 5-target chat text & bubble colors, and animated avatar comet rings.",
       "default": true,
-      "category": "04 · Appearance",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -2770,7 +2770,7 @@
       "name": "Google Photos Picker Redirect",
       "description": "Open your chosen Photos picker from Zalo. Falls back to Zalo's original picker path when unavailable.",
       "default": false,
-      "category": "08 · Backup & System",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -2908,7 +2908,7 @@
       "name": "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
       "description": "Adds opt-in controls for partial quotes, pinned messages, GIF search, voice messages, media search, profile shortcuts and one-tap build information alongside the existing client labs. Some features require Zalo services or downloaded modules.",
       "default": true,
-      "category": "10 · Experimental Labs",
+      "category": "08 · Experimental Labs",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -3385,7 +3385,7 @@
       "name": "Inbox Privacy Declutter & Compact Layout",
       "description": "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media & Business boxes.",
       "default": true,
-      "category": "05 · Layout & Declutter",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6046,7 +6046,7 @@
       "name": "MicroG Dynamite Google Maps Location Bridge",
       "description": "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
       "default": true,
-      "category": "08 · Backup & System",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6101,7 +6101,7 @@
       "name": "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
       "description": "Restores Google Drive backup UI, bridges Drive tokens & OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs.",
       "default": true,
-      "category": "08 · Backup & System",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6419,8 +6419,8 @@
     {
       "name": "Non-Root Fast Push Accelerator & Keep-Alive",
       "description": "Optional FCM wake budget, bounded reconnect delay, and a separately controlled Keep-Alive service.",
-      "default": true,
-      "category": "06 · Notifications",
+      "default": false,
+      "category": "05 · Notifications",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6465,7 +6465,7 @@
       "name": "Notification Burst Cooldown & History Log",
       "description": "Adds 500-entry offline notification history log and burst cooldown throttling.",
       "default": true,
-      "category": "06 · Notifications",
+      "category": "05 · Notifications",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6510,7 +6510,7 @@
       "name": "Notification Quick Mark-Read, Promo & Stranger Filter",
       "description": "Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts.",
       "default": true,
-      "category": "06 · Notifications",
+      "category": "05 · Notifications",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6555,7 +6555,7 @@
       "name": "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
       "description": "Adds a touch-through OLED night and warm amber dimmer, plus a preferred refresh rate up to the display's supported maximum.",
       "default": true,
-      "category": "04 · Appearance",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -6600,7 +6600,7 @@
       "name": "Official Accounts & zStyle Blocker",
       "description": "Hides Official Accounts & zStyle boxes from Messages with per-OA VN Bank/EVN allowlist support.",
       "default": true,
-      "category": "05 · Layout & Declutter",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -7418,8 +7418,8 @@
     {
       "name": "PrismGlass AGSL Nav Dock, Chat & Context Menu",
       "description": "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
-      "default": true,
-      "category": "04 · Appearance",
+      "default": false,
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -7588,7 +7588,7 @@
     {
       "name": "Protected Chat Screenshot & Copy Freedom",
       "description": "Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations.",
-      "default": true,
+      "default": false,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
         {
@@ -7678,7 +7678,7 @@
     {
       "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
       "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
-      "default": true,
+      "default": false,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
         {
@@ -8479,7 +8479,7 @@
       "name": "Side-by-side app clone",
       "description": "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo",
       "default": false,
-      "category": "09 · Setup & Coexistence",
+      "category": "07 · Setup & Coexistence",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -8741,7 +8741,7 @@
       "name": "Smart Media & Cache Auto-Purge",
       "description": "Review old internal cache files and their size before confirming deletion. No unattended deletion.",
       "default": true,
-      "category": "08 · Backup & System",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -9137,7 +9137,7 @@
       "name": "Timeline, Stories, zCloud & UI Clutter Blocker",
       "description": "Hides Stories bar, Feed Video & ZVideo tab, disables video autoplay & precache reload, holds stories at end, stops auto-sharing profile updates, and strips friend cards, tooltips, zCloud prompts, Birthday Hub & Discovery dots.",
       "default": true,
-      "category": "05 · Layout & Declutter",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -9230,7 +9230,7 @@
       "name": "True-Black OLED Static Theme",
       "description": "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
       "default": false,
-      "category": "04 · Appearance",
+      "category": "04 · Appearance & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -9415,7 +9415,7 @@
       "name": "VN Notification Keyword Rules & @All Mute",
       "description": "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute.",
       "default": true,
-      "category": "06 · Notifications",
+      "category": "05 · Notifications",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -9854,7 +9854,7 @@
       "name": "Zalo Core & Aurora Hub",
       "description": "[11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
       "default": true,
-      "category": "08 · Backup & System",
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -9909,7 +9909,7 @@
       "name": "Zalo custom app name",
       "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
       "default": false,
-      "category": "09 · Setup & Coexistence",
+      "category": "07 · Setup & Coexistence",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -10011,8 +10011,8 @@
     {
       "name": "Zero-Telemetry, Background Trackers & QoS Blocker",
       "description": "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
-      "default": true,
-      "category": "07 · Ads & Telemetry",
+      "default": false,
+      "category": "06 · Ads, Telemetry & System",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",

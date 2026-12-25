@@ -36,7 +36,7 @@ val changePhotosPickerPackagePatch = patch(
     default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("08 · Backup & System")
+    category("06 · Ads, Telemetry & System")
     extendWith(ZALO_EXTENSION_FILE)
 
     val photosPackage by stringOption(

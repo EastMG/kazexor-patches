@@ -103,7 +103,7 @@ val zaloRecentsBlurNotifShieldPatch = patch(
 val zaloProtectedChatFreedomPatch = patch(
     name = "Protected Chat Screenshot & Copy Freedom",
     description = "Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("01 · Security & Privacy")
@@ -237,7 +237,7 @@ val zaloHiddenChatShieldSuitePatch = patch(
 val zaloPureJavaCallRecorderPatch = patch(
     name = "Pure-Java 1:1 & Group Voice/Video Call Recorder",
     description = "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("02 · Calls & Media")
@@ -639,10 +639,10 @@ val zaloCustomReactionsThanosDeletePatch = patch(
 val zaloPrismGlassAgslChromePatch = patch(
     name = "PrismGlass AGSL Nav Dock, Chat & Context Menu",
     description = "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("04 · Appearance")
+    category("04 · Appearance & Layout")
     dependsOn(
         // Scope the suite to the shared visual components.
         liquidGlassNavigationBarPatch,
@@ -659,7 +659,7 @@ val zaloAccentTextColorAvatarCometPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("04 · Appearance")
+    category("04 · Appearance & Layout")
     dependsOn(
         nativeSignaturePatch,
         customAccentColorPatch,
@@ -676,7 +676,7 @@ val zaloWallpaperTypefaceScaleTimestampsPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("04 · Appearance")
+    category("04 · Appearance & Layout")
     dependsOn(
         nativeSignaturePatch,
         customChatWallpaperPatch,
@@ -694,7 +694,7 @@ val zaloOledNightDimmer120HzPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("04 · Appearance")
+    category("04 · Appearance & Layout")
     dependsOn(
         // Both hooks use Android activity lifecycles; no native patch is required.
         oledNightDimmerPatch,
@@ -714,7 +714,7 @@ val zaloNavTabsMinimalTopBarPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("05 · Layout & Declutter")
+    category("04 · Appearance & Layout")
     dependsOn(
         // The tab builder and top bar integration are independent of native patches.
         customizeNavigationTabsPatch,
@@ -730,7 +730,7 @@ val zaloInboxBoxesOaDeclutterPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("05 · Layout & Declutter")
+    category("04 · Appearance & Layout")
     dependsOn(
         cleanChatListPatch,
         compactInboxLayoutPatch,
@@ -748,7 +748,7 @@ val zaloOfficialAccountsZStyleBlockerPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("05 · Layout & Declutter")
+    category("04 · Appearance & Layout")
     dependsOn(
         nativeSignaturePatch,
         hideOfficialAccountsPatch,
@@ -764,7 +764,7 @@ val zaloTimelineStoriesZCloudClutterPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("05 · Layout & Declutter")
+    category("04 · Appearance & Layout")
     dependsOn(
         nativeSignaturePatch,
         hideFriendSuggestionsPatch,
@@ -790,7 +790,7 @@ val zaloContactsGridFocusReaderMusicPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("05 · Layout & Declutter")
+    category("04 · Appearance & Layout")
     dependsOn(
         nativeSignaturePatch,
         searchRecentContactsGridPatch,
@@ -808,10 +808,10 @@ val zaloContactsGridFocusReaderMusicPatch = patch(
 val zaloFastPushAcceleratorPatch = patch(
     name = "Non-Root Fast Push Accelerator & Keep-Alive",
     description = "Optional FCM wake budget, bounded reconnect delay, and a separately controlled Keep-Alive service.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("06 · Notifications")
+    category("05 · Notifications")
     dependsOn(
         // The app lifecycle, FCM and reconnect hooks do not require a signing dependency.
         fastNotificationsPatch,
@@ -826,7 +826,7 @@ val zaloSmartNotifRulesAtAllMutePatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("06 · Notifications")
+    category("05 · Notifications")
     dependsOn(
         // Uses the stock notification gates and shared ChatInfo row bridge.
         notificationRulesPatch,
@@ -842,7 +842,7 @@ val zaloNotifCooldownHistoryPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("06 · Notifications")
+    category("05 · Notifications")
     dependsOn(
         // Shares only the account-validated notification poster and Settings hooks.
         notificationHistoryPatch,
@@ -858,7 +858,7 @@ val zaloNotifQuickReadPromoStrangerPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("06 · Notifications")
+    category("05 · Notifications")
     dependsOn(
         nativeSignaturePatch,
         notificationMarkAsReadPatch,
@@ -875,7 +875,7 @@ val zaloCustomPerContactRingtonesPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("06 · Notifications")
+    category("05 · Notifications")
     dependsOn(
         // The ringtone, notification and menu hooks do not require a signing dependency.
         customSoundsPatch,
@@ -895,7 +895,7 @@ val zaloAdFreeInboxFeedZVideoPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("07 · Ads & Telemetry")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         nativeSignaturePatch,
         disableSponsoredAdsPatch,
@@ -910,10 +910,10 @@ val zaloAdFreeInboxFeedZVideoPatch = patch(
 val zaloZeroTelemetryTrackersBlockerPatch = patch(
     name = "Zero-Telemetry, Background Trackers & QoS Blocker",
     description = "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("07 · Ads & Telemetry")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         nativeSignaturePatch,
         disableTelemetryPatch,
@@ -930,7 +930,7 @@ val zaloCleanSearchPrivateDnsNagsPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("07 · Ads & Telemetry")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         nativeSignaturePatch,
         cleanGlobalSearchPatch,
@@ -952,7 +952,7 @@ val zaloMicroGDriveBackupIntervalsPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("08 · Backup & System")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         nativeSignaturePatch,
         restoreGoogleDriveBackupPatch,
@@ -971,7 +971,7 @@ val zaloMicroGMapsLocationBridgePatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("08 · Backup & System")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         nativeSignaturePatch,
         googleMapsMicroGPatch,
@@ -997,7 +997,7 @@ val zaloMediaAutoPurgeSuitePatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("08 · Backup & System")
+    category("06 · Ads, Telemetry & System")
     dependsOn(
         mediaAutoPurgePatch,
     )
@@ -1015,7 +1015,7 @@ val zaloHiddenFeaturesLabPatch = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    category("10 · Experimental Labs")
+    category("08 · Experimental Labs")
     dependsOn(
         nativeSignaturePatch,
         bugLogPatch,

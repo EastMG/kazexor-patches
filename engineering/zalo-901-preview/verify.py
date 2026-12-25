@@ -22,7 +22,6 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
     "5x2 Contacts Grid, Focus Reader & Profile MP3 Music",
     "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
-    "Adaptive Launcher Icon Studio",
     "Anti-Recall Keeper & Recalled Message Vault",
     "Biometric Chat & App Lock",
     "Bottom Navigation Customizer & Minimal Top Bar",
@@ -56,7 +55,6 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "MicroG Dynamite Google Maps Location Bridge",
     "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
     "My Cloud PIN Lock, 10-Chat & Share Pinning",
-    "Non-Root Fast Push Accelerator & Keep-Alive",
     "Notification Burst Cooldown & History Log",
     "Notification Quick Mark-Read, Promo & Stranger Filter",
     "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
@@ -67,11 +65,8 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "On-Device Image OCR, QR Scanner & Media Inspector",
     "Passcode Relock Grace Timer",
     "Per-Contact Call Auto-Record & Auto-Mute",
-    "PrismGlass AGSL Nav Dock, Chat & Context Menu",
     "Pro Camera & 1080p Video Capture",
-    "Protected Chat Screenshot & Copy Freedom",
     "Punycode Anti-Phishing & Link Redirect Sandbox",
-    "Pure-Java 1:1 & Group Voice/Video Call Recorder",
     "Read-Only Composer Lock, Custom TTL & E2EE",
     "Recents Shield, Message Blur & Lockscreen Redactor",
     "Rich Text Toolbar, Inline VN Calculator & Quick Replies",
@@ -88,9 +83,17 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Visible Profile Image Export",
     "Voice Note Mic Gain & Noise Gate DSP",
     "Zalo Core & Aurora Hub",
+}
+# Opt-in since the default review: legal, battery or heavy UI impact.
+OPT_IN_FLAGSHIPS = {
+    "Protected Chat Screenshot & Copy Freedom",
+    "Pure-Java 1:1 & Group Voice/Video Call Recorder",
+    "Adaptive Launcher Icon Studio",
+    "PrismGlass AGSL Nav Dock, Chat & Context Menu",
+    "Non-Root Fast Push Accelerator & Keep-Alive",
     "Zero-Telemetry, Background Trackers & QoS Blocker",
 }
-PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
+PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | OPT_IN_FLAGSHIPS | {
     "Wristwatch Video Speaker Routing",
     "Google Photos Picker Redirect",
     "Personal Maps SDK Credential",
@@ -167,7 +170,7 @@ def verify_catalog(catalog, *, require_preview=False):
         raise ValueError("Missing or duplicate Zalo research entries")
     opt_in = {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential", "True-Black OLED Static Theme",
               "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
-    if {p["name"] for p in zalo if not p["default"]} != (opt_in | UI_SELECTIONS.keys()):
+    if {p["name"] for p in zalo if not p["default"]} != (opt_in | OPT_IN_FLAGSHIPS | UI_SELECTIONS.keys()):
         raise ValueError("Unexpected Zalo defaults")
     preview_names = set()
     for patch in zalo:

@@ -19,7 +19,7 @@ val changeAppNamePatch = patch(
     default = false,
 ) {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
-    category("09 · Setup & Coexistence")
+    category("07 · Setup & Coexistence")
 
     val appName by stringOption(
         key = "appName",
