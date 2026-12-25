@@ -1,3 +1,14 @@
+## [1.164.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.5...v1.164.0-dev.6) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep the composer mic icon full size under liquid glass ([f7279db](https://github.com/k4z3x0r/kazexor-patches/commit/f7279dbbb10182ac99b6542a905861757506d95a))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/NOTICE)
+
 ## [1.164.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.4...v1.164.0-dev.5) (2026-12-25)
 
 ### 🐛 Bug Fixes
