@@ -225,6 +225,8 @@ public enum Patch {
         "extras.ZaxorExtras#isDiscoveryRedDotsHidden",
         "extras.ZaxorExtras#hideDiscoveryBadgeDot",
         "extras.ZaxorExtras#hideTabBadgeDotIfEnabled"),
+    HIDE_ONLINE_DOTS("hide-online-dots",
+        "navigation.ScreenTweaks#isOnlineDotHidden"),
     QUICK_RENAME_IN_CHAT_HEADER("quick-rename-in-chat-header",
         "chat.ChatQuickRename",
         "extras.ZaxorExtras#isQuickRenameInChatHeaderEnabled"),

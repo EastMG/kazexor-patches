@@ -2238,7 +2238,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 788,
+        "line": 789,
         "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
         "anchor": "name = \"5x2 Contacts Grid, Focus Reader & Profile MP3 Music\",",
         "originalLine": 596
@@ -2323,7 +2323,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 893,
+        "line": 894,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Ad-Free Inbox, Timeline, Stories & ZVideo Blocker\",",
         "originalLine": 696
@@ -2901,7 +2901,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 928,
+        "line": 929,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Clean Search, Private DNS & Block Update/Rating Nags\",",
         "originalLine": 731
@@ -2969,7 +2969,7 @@
       "kazexorChanges": "Adds a bounded per-conversation tone preview and opens Android settings for the uniquely matching channel. Resolves the notification type and conversation subtype by their serialized keys, limits contact tones to direct/group messages, and leaves intentionally silent channels alone.",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 873,
+        "line": 874,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Custom & Per-Contact Notification Ringtones\",",
         "originalLine": 676
@@ -3596,7 +3596,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 1013,
+        "line": 1014,
         "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
         "anchor": "name = \"Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)\",",
         "originalLine": 920
@@ -5625,7 +5625,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 969,
+        "line": 970,
         "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
         "anchor": "name = \"MicroG Dynamite Google Maps Location Bridge\",",
         "originalLine": 876
@@ -5650,7 +5650,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 950,
+        "line": 951,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"MicroG-RE Drive Backup, OAuth, Intervals & Media Age\",",
         "originalLine": 753
@@ -5838,7 +5838,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 809,
+        "line": 810,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Non-Root Fast Push Accelerator & Keep-Alive\",",
         "originalLine": 626
@@ -5866,7 +5866,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 840,
+        "line": 841,
         "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
         "anchor": "name = \"Notification Burst Cooldown & History Log\",",
         "originalLine": 844
@@ -5898,7 +5898,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 856,
+        "line": 857,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Notification Quick Mark-Read, Promo & Stranger Filter\",",
         "originalLine": 659
@@ -6987,7 +6987,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 995,
+        "line": 996,
         "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
         "anchor": "name = \"Smart Media & Cache Auto-Purge\",",
         "originalLine": 999
@@ -7464,7 +7464,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 824,
+        "line": 825,
         "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
         "anchor": "name = \"VN Notification Keyword Rules & @All Mute\",",
         "originalLine": 828
@@ -7752,7 +7752,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 911,
+        "line": 912,
         "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
         "anchor": "name = \"Zero-Telemetry, Background Trackers & QoS Blocker\",",
         "originalLine": 714

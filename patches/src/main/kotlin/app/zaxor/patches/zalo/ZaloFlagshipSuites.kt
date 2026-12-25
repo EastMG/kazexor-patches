@@ -772,6 +772,7 @@ val zaloTimelineStoriesZCloudClutterPatch = patch(
         hideZCloudPromptsPatch,
         hideBirthdayHubPatch,
         hideDiscoveryRedDotsPatch,
+        hideOnlineDotsPatch,
         hideStoriesBarPatch,
         hideFeedVideoSectionPatch,
         hideTimelineZVideoTabPatch,

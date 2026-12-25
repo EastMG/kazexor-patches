@@ -2524,6 +2524,26 @@ public final class ZaxorSettingsPage {
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(dotsRow), dotsLabel, dotsNote, darkMode);
             SettingsSearch.tagKeywords(dotsRow, "red dot badge discovery tabbar cham do huy hieu kham pha");
+            String[][] tweaks = {
+                { ZaxorPrefs.HIDE_ONLINE_DOTS, "Ẩn chấm xanh đang hoạt động", "Hide online green dots",
+                    "Ẩn chấm xanh trên ảnh đại diện (cần khởi động lại Zalo)", "Hides the green dot on avatars (restart required)",
+                    "online dot green cham xanh hoat dong" },
+                { ZaxorPrefs.COLLAPSE_CHAT_HEADER, "Thu gọn nút trên đầu khung chat", "Collapse chat header buttons",
+                    "Chỉ giữ nút ⋮. Ẩn nút gọi và gọi video để tránh bấm nhầm",
+                    "Keeps only ⋮ and hides the call buttons", "header call button nut goi thu gon" },
+                { ZaxorPrefs.OSM_LOCATION_PICKER, "Bản đồ OSM khi chia sẻ vị trí", "OSM map when sharing location",
+                    "Thêm nút chọn điểm trên OpenStreetMap và chép link. Ô bản đồ tải từ openstreetmap.org",
+                    "Adds an OpenStreetMap point picker that copies a link. Tiles load from openstreetmap.org",
+                    "osm map location vi tri ban do toa do" },
+            };
+            for (String[] tweak : tweaks) {
+                String tweakLabel = vietnamese ? tweak[1] : tweak[2];
+                View tweakRow = ZaloUi.toggleRow(list, context, tweakLabel, "info",
+                    prefs.getBoolean(tweak[0], tweak[0].equals(ZaxorPrefs.OSM_LOCATION_PICKER)), darkMode,
+                    (button, checked) -> prefs.edit().putBoolean(tweak[0], checked).apply());
+                ZaloUi.setRowNote(ZaloUi.rowTitle(tweakRow), tweakLabel, vietnamese ? tweak[3] : tweak[4], darkMode);
+                SettingsSearch.tagKeywords(tweakRow, tweak[5]);
+            }
         }
         if ((features2 & FEATURE2_MINIMAL_TOP_BAR) != 0) {
             LinearLayout topBarGroup = ZaloUi.linkedRows(list, context, darkMode);

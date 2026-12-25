@@ -419,6 +419,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.RESTORE_DEV_TOOLS_MENU);
     }
 
+    public static void hideOnlineDots() {
+        ZaxorLog.hit(Patch.HIDE_ONLINE_DOTS);
+    }
+
     public static void hideDiscoveryRedDots() {
         ZaxorLog.hit(Patch.HIDE_DISCOVERY_RED_DOTS);
     }

@@ -140,6 +140,7 @@ internal object PatchId {
     const val HOLD_STORIES_AT_END = "hold-stories-at-end"
     const val RESTORE_DEV_TOOLS_MENU = "restore-dev-tools-menu"
     const val HIDE_DISCOVERY_RED_DOTS = "hide-discovery-red-dots"
+    const val HIDE_ONLINE_DOTS = "hide-online-dots"
     const val QUICK_RENAME_IN_CHAT_HEADER = "quick-rename-in-chat-header"
     const val MINIMAL_TOP_BAR = "minimal-top-bar"
     const val BIOMETRIC_APP_LOCK = "biometric-app-lock"

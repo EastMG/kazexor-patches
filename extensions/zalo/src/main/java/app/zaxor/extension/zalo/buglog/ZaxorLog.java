@@ -123,6 +123,7 @@ public final class ZaxorLog {
             CrashCapture.ensureInstalled();
             if (context instanceof Application && mainProcess) {
                 app.zaxor.extension.zalo.privacy.UnfriendDetector.register((Application) context);
+                app.zaxor.extension.zalo.navigation.ScreenTweaks.register((Application) context);
             }
             if (context instanceof Application) {
                 ((Application) context).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {

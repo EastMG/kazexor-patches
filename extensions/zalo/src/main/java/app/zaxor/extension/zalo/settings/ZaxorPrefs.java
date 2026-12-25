@@ -417,6 +417,9 @@ public final class ZaxorPrefs {
     public static final String INLINE_TRANSLATOR = "inline_translator";
     /** Preferred target language code for Inline Message Translator (vi, en, zh-CN, ja, ko, fr, de, th). */
     public static final String INLINE_TRANSLATOR_LANG = "inline_translator_lang";
+    public static final String HIDE_ONLINE_DOTS = "hide_online_dots";
+    public static final String COLLAPSE_CHAT_HEADER = "collapse_chat_header";
+    public static final String OSM_LOCATION_PICKER = "osm_location_picker";
     /** Notify when a friend leaves the local friend list. */
     public static final String UNFRIEND_ALERT = "unfriend_alert";
     /** Chat voice note playback speed in percent (100, 125, 150, 200); default 100. */
